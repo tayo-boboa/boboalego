@@ -1,7 +1,8 @@
 # T-002 - Python 3.12 environment and dependencies
 
 - **Milestone:** M0
-- **Status:** Todo
+- **Status:** In Progress
+- **GitHub issue:** [#2](https://github.com/tayo-boboa/boboalego/issues/2)
 - **Depends on:** T-001
 - **Spec:** 0001 §11, M0.4; 0009 §2
 - **Estimate:** 0.25 day

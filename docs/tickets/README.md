@@ -3,6 +3,7 @@
 - **Status:** Active
 - **Source:** `docs/spec/`
 - **Rule:** one ticket, one reviewable change; do not start a ticket whose dependencies are open.
+- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are currently represented as open GitHub issues with the `status:in-progress` label; all others await approval.
 
 ## Status legend
 
@@ -43,44 +44,46 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 
 ## Board
 
-| ID | Title | Milestone | Depends | Spec | Estimate | Status |
-|---|---|---|---|---|---|---|
-| [T-001](T-001-repository-foundation-and-source-manifest.md) | Repository foundation and source manifest | M0 | - | 0001 M0; 0002 §2-§3; ADR-0008 | done | Done |
-| [T-002](T-002-python-3-12-environment-and-dependencies.md) | Python 3.12 environment and dependencies | M0 | T-001 | 0001 §11, M0.4; 0009 §2 | 0.25 day | Todo |
-| [T-003](T-003-pdf-text-extraction.md) | PDF text extraction | M1 | T-002 | 0002 §4.1, §5, §6; ING-01..ING-12 | 0.5 day | Todo |
-| [T-004](T-004-pptx-and-xlsx-extraction.md) | PPTX and XLSX extraction | M1 | T-002 | 0002 §4.3, §4.4, §5; 0010 | 0.5 day | Todo |
-| [T-005](T-005-layout-aware-chunker-and-metadata.md) | Layout-aware chunker and metadata | M1 | T-003, T-004 | 0002 §5, §6; ADR-0003 | 1 day | Todo |
-| [T-006](T-006-embeddings-chroma-and-fts5-index.md) | Embeddings, Chroma, and FTS5 index | M1 | T-005 | 0002 §3, §6; 0006 §3; ADR-0002 | 0.75 day | Todo |
-| [T-007](T-007-ingestion-cli-and-report.md) | Ingestion CLI and report | M1 | T-006 | 0002 §3, §7, §8; ING-07..ING-09 | 0.5 day | Todo |
-| [T-008](T-008-paddleocr-worker.md) | PaddleOCR worker | M2 | T-002 | 0002 §4.2; ADR-0003; 0009 §2 | 1 day | Todo |
-| [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | Build step records, vision captions, and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; FR-20 | 1.5 days | Todo |
-| [T-010](T-010-link-snapshot-and-approval-queue.md) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Todo |
-| [T-011](T-011-session-video-transcripts.md) | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Todo |
-| [T-012](T-012-ingestion-qa-gate-and-publish.md) | Ingestion QA gate and publish | M2 | T-007, T-009, T-010, T-011 | 0002 §7; ING-01..ING-12; 0008 §4 | 0.75 day | Todo |
-| [T-013](T-013-hybrid-retrieval-with-rrf.md) | Hybrid retrieval with RRF | M3 | T-006 | 0003 §4; RET-01..RET-03 | 0.75 day | Todo |
-| [T-014](T-014-intent-router-and-context-builder.md) | Intent router and context builder | M3 | T-013 | 0003 §2, §3; SAF-06 | 0.5 day | Todo |
-| [T-015](T-015-session-plan-generator.md) | Session plan generator | M3 | T-014 | 0003 §5.2, §8; 0010 §3; RET-08 | 1 day | Todo |
-| [T-016](T-016-grounding-validator-and-refusal-policy.md) | Grounding validator and refusal policy | M3 | T-015 | 0003 §6, §7; RET-04..RET-06 | 0.75 day | Todo |
-| [T-017](T-017-golden-set-safety-probes-and-evaluation-harness.md) | Golden set, safety probes, and evaluation harness | M3 | T-016 | 0008 §2-§6, §10; EVA-01..EVA-05 | 1 day | Todo |
-| [T-018](T-018-session-packs-and-offline-mode.md) | Session packs and offline mode | M3 | T-016 | 0003 §8; 0009 §6; RET-10 | 0.75 day | Todo |
-| [T-019](T-019-web-scaffold.md) | Web scaffold | M4 | T-002 | 0005; 0006 §5; 0009 §2 | 0.5 day | Todo |
-| [T-020](T-020-entry-avatars-and-modes.md) | Entry, avatars, and modes | M4 | T-019 | 0005 §3, §15; 0006 §4, §5.1; FR-01..FR-03 | 1 day | Todo |
-| [T-021](T-021-deck-view-board-view-and-projector.md) | Deck view, Board view, and projector | M4 | T-020, T-018 | 0005 §5; 0003 §8.1; ADR-0009; UX-15..UX-16 | 1.5 days | Todo |
-| [T-022](T-022-ask-push-to-talk-voice-and-tts.md) | Ask, push-to-talk voice, and TTS | M4 | T-020, T-014 | 0005 §6, §14; 0004 SAF-C10..SAF-C11; NFR-01 | 1.5 days | Todo |
-| [T-023](T-023-loading-empty-error-offline-and-blocked-states.md) | Loading, empty, error, offline, and blocked states | M4 | T-021, T-022 | 0005 §13; UX-02, UX-11; FR-22 | 0.75 day | Todo |
-| [T-024](T-024-idea-lab-and-guided-co-creation.md) | Idea Lab and guided co-creation | M5 | T-022 | 0003 §5.4, §5.5; 0010 §6-§7; FR-09..FR-10 | 1.5 days | Todo |
-| [T-025](T-025-project-upload-and-gohighlevel-adapter.md) | Project upload and GoHighLevel adapter | M5 | T-020 | 0007 §2-§4; MED-01..MED-03; ADR-0005 | 1.5 days | Todo |
-| [T-026](T-026-project-memory-and-recall.md) | Project memory and recall | M5 | T-025, T-013 | 0007 §5-§7; MED-04..MED-08 | 1 day | Todo |
-| [T-027](T-027-light-video-editor.md) | Light video editor | M5 | T-025 | 0007 §8; MED-09..MED-10 | 2 days | Todo |
-| [T-028](T-028-two-open-item-wip-limit.md) | Two-open-item WIP limit | M5 | T-020, T-024 | 0005 §16; 0006 §2; FR-14 | 0.5 day | Todo |
-| [T-029](T-029-coach-authentication-and-dashboard.md) | Coach authentication and dashboard | M6 | T-020, T-007 | 0005 §12; 0006 §4; FR-15 | 1 day | Todo |
-| [T-030](T-030-source-approvals-project-moderation-and-safety-logs.md) | Source approvals, project moderation, and safety logs | M6 | T-029, T-010 | 0004 §2, §8; 0007 §9; FR-21 | 1 day | Todo |
-| [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
-| [T-032](T-032-backup-cost-cap-and-release-checklist.md) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
+| ID | Issue | Title | Milestone | Depends | Spec | Estimate | Status |
+|---|---|---|---|---|---|---|---|
+| [T-001](T-001-repository-foundation-and-source-manifest.md) | [#1](https://github.com/tayo-boboa/boboalego/issues/1) | Repository foundation and source manifest | M0 | - | 0001 M0; 0002 §2-§3; ADR-0008 | done | In Progress |
+| [T-002](T-002-python-3-12-environment-and-dependencies.md) | [#2](https://github.com/tayo-boboa/boboalego/issues/2) | Python 3.12 environment and dependencies | M0 | T-001 | 0001 §11, M0.4; 0009 §2 | 0.25 day | In Progress |
+| [T-003](T-003-pdf-text-extraction.md) | [#3](https://github.com/tayo-boboa/boboalego/issues/3) | PDF text extraction | M1 | T-002 | 0002 §4.1, §5, §6; ING-01..ING-12 | 0.5 day | In Progress |
+| [T-004](T-004-pptx-and-xlsx-extraction.md) | — | PPTX and XLSX extraction | M1 | T-002 | 0002 §4.3, §4.4, §5; 0010 | 0.5 day | Todo |
+| [T-005](T-005-layout-aware-chunker-and-metadata.md) | — | Layout-aware chunker and metadata | M1 | T-003, T-004 | 0002 §5, §6; ADR-0003 | 1 day | Todo |
+| [T-006](T-006-embeddings-chroma-and-fts5-index.md) | — | Embeddings, Chroma, and FTS5 index | M1 | T-005 | 0002 §3, §6; 0006 §3; ADR-0002 | 0.75 day | Todo |
+| [T-007](T-007-ingestion-cli-and-report.md) | — | Ingestion CLI and report | M1 | T-006 | 0002 §3, §7, §8; ING-07..ING-09 | 0.5 day | Todo |
+| [T-008](T-008-paddleocr-worker.md) | — | PaddleOCR worker | M2 | T-002 | 0002 §4.2; ADR-0003; 0009 §2 | 1 day | Todo |
+| [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | — | Build step records, vision captions, and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; FR-20 | 1.5 days | Todo |
+| [T-010](T-010-link-snapshot-and-approval-queue.md) | — | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Todo |
+| [T-011](T-011-session-video-transcripts.md) | — | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Todo |
+| [T-012](T-012-ingestion-qa-gate-and-publish.md) | — | Ingestion QA gate and publish | M2 | T-007, T-009, T-010, T-011 | 0002 §7; ING-01..ING-12; 0008 §4 | 0.75 day | Todo |
+| [T-013](T-013-hybrid-retrieval-with-rrf.md) | — | Hybrid retrieval with RRF | M3 | T-006 | 0003 §4; RET-01..RET-03 | 0.75 day | Todo |
+| [T-014](T-014-intent-router-and-context-builder.md) | — | Intent router and context builder | M3 | T-013 | 0003 §2, §3; SAF-06 | 0.5 day | Todo |
+| [T-015](T-015-session-plan-generator.md) | — | Session plan generator | M3 | T-014 | 0003 §5.2, §8; 0010 §3; RET-08 | 1 day | Todo |
+| [T-016](T-016-grounding-validator-and-refusal-policy.md) | — | Grounding validator and refusal policy | M3 | T-015 | 0003 §6, §7; RET-04..RET-06 | 0.75 day | Todo |
+| [T-017](T-017-golden-set-safety-probes-and-evaluation-harness.md) | — | Golden set, safety probes, and evaluation harness | M3 | T-016 | 0008 §2-§6, §10; EVA-01..EVA-05 | 1 day | Todo |
+| [T-018](T-018-session-packs-and-offline-mode.md) | — | Session packs and offline mode | M3 | T-016 | 0003 §8; 0009 §6; RET-10 | 0.75 day | Todo |
+| [T-019](T-019-web-scaffold.md) | — | Web scaffold | M4 | T-002 | 0005; 0006 §5; 0009 §2 | 0.5 day | Todo |
+| [T-020](T-020-entry-avatars-and-modes.md) | — | Entry, avatars, and modes | M4 | T-019 | 0005 §3, §15; 0006 §4, §5.1; FR-01..FR-03 | 1 day | Todo |
+| [T-021](T-021-deck-view-board-view-and-projector.md) | — | Deck view, Board view, and projector | M4 | T-020, T-018 | 0005 §5; 0003 §8.1; ADR-0009; UX-15..UX-16 | 1.5 days | Todo |
+| [T-022](T-022-ask-push-to-talk-voice-and-tts.md) | — | Ask, push-to-talk voice, and TTS | M4 | T-020, T-014 | 0005 §6, §14; 0004 SAF-C10..SAF-C11; NFR-01 | 1.5 days | Todo |
+| [T-023](T-023-loading-empty-error-offline-and-blocked-states.md) | — | Loading, empty, error, offline, and blocked states | M4 | T-021, T-022 | 0005 §13; UX-02, UX-11; FR-22 | 0.75 day | Todo |
+| [T-024](T-024-idea-lab-and-guided-co-creation.md) | — | Idea Lab and guided co-creation | M5 | T-022 | 0003 §5.4, §5.5; 0010 §6-§7; FR-09..FR-10 | 1.5 days | Todo |
+| [T-025](T-025-project-upload-and-gohighlevel-adapter.md) | — | Project upload and GoHighLevel adapter | M5 | T-020 | 0007 §2-§4; MED-01..MED-03; ADR-0005 | 1.5 days | Todo |
+| [T-026](T-026-project-memory-and-recall.md) | — | Project memory and recall | M5 | T-025, T-013 | 0007 §5-§7; MED-04..MED-08 | 1 day | Todo |
+| [T-027](T-027-light-video-editor.md) | — | Light video editor | M5 | T-025 | 0007 §8; MED-09..MED-10 | 2 days | Todo |
+| [T-028](T-028-two-open-item-wip-limit.md) | — | Two-open-item WIP limit | M5 | T-020, T-024 | 0005 §16; 0006 §2; FR-14 | 0.5 day | Todo |
+| [T-029](T-029-coach-authentication-and-dashboard.md) | — | Coach authentication and dashboard | M6 | T-020, T-007 | 0005 §12; 0006 §4; FR-15 | 1 day | Todo |
+| [T-030](T-030-source-approvals-project-moderation-and-safety-logs.md) | — | Source approvals, project moderation, and safety logs | M6 | T-029, T-010 | 0004 §2, §8; 0007 §9; FR-21 | 1 day | Todo |
+| [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | — | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
+| [T-032](T-032-backup-cost-cap-and-release-checklist.md) | — | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
 
 ## Gate
 
 T-002 (Python 3.12 environment) blocks all implementation tickets except documentation and ticket maintenance.
+
+GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Remaining ticket drafts have no issue number until approved.
 
 ## Traceability
 

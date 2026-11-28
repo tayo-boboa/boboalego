@@ -1,14 +1,15 @@
 # T-003 - PDF text extraction
 
 - **Milestone:** M1
-- **Status:** Todo
+- **Status:** In Progress
+- **GitHub issue:** [#3](https://github.com/tayo-boboa/boboalego/issues/3)
 - **Depends on:** T-002
 - **Spec:** 0002 §4.1, §5, §6; ING-01..ING-12
 - **Estimate:** 0.5 day
 
 ## Goal
 
-Extract page-structured text from the seven text-layer PDFs.
+Extract page-structured text from the six canonical unique text-layer PDFs.
 
 ## Scope
 
@@ -26,7 +27,7 @@ Extract page-structured text from the seven text-layer PDFs.
 
 ## Acceptance
 
-- [ ] All seven text PDFs produce page records.
+- [ ] All six canonical unique text PDFs produce page records; the duplicate alias is recorded as skipped.
 - [ ] Every record carries page number and bbox.
 - [ ] Headers/footers are removed consistently.
 - [ ] Source files are unchanged.

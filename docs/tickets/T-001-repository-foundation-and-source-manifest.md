@@ -1,7 +1,8 @@
 # T-001 - Repository foundation and source manifest
 
 - **Milestone:** M0
-- **Status:** Done
+- **Status:** In Progress
+- **GitHub issue:** [#1](https://github.com/tayo-boboa/boboalego/issues/1)
 - **Depends on:** none
 - **Spec:** 0001 M0; 0002 §2-§3; ADR-0008
 - **Estimate:** done
