@@ -1,0 +1,73 @@
+# Glossary — BIOGLOW Companion
+
+Shared vocabulary for the club learning companion. Terms describe this product, not official FIRST definitions unless stated.
+
+## Season and curriculum
+
+**BIOGLOW**: The FIRST LEGO League Explore season the club is running. Source filenames misspell it as "biglow". The theme is rainforest biodiversity.
+
+**Session**: One of ten guided meetings in the Team Session Guide, numbered 1–10 and titled: Canopy Connections, Creature Creators, Animal Alarm, Treehouse Camp, Science Helpers, Research Tools, Dream Treehouse, Team Model, Team Poster, Prepare for Your Event.
+
+**Team Model**: The built LEGO model the team presents at the reviewing event.
+
+**Team Poster**: The poster showing the team's journey, research, and model.
+
+**Core Values**: Discovery, inclusion, innovation, impact, and fun, as described in the reviewing flowchart.
+
+**Reviewing event**: The open closing event. Format: 2 minutes of introductions, 5 minutes of team presentation, up to 10 minutes of poster/model/Core Values questions, 3 minutes of positive feedback, and 5 minutes of reviewer paperwork.
+
+**Guide**: Shorthand for `bioglow-Team-Session-Guide.pdf`, the authoritative session source.
+
+## Product surfaces
+
+**Mission Board**: The current session plan rendered as timed step cards.
+
+**Ask**: The voice-and-text question surface with grounded answers.
+
+**Idea Lab**: The project-idea surface constrained by the team's materials inventory.
+
+**Make it mine**: The guided co-creation flow in which a child shapes a suggested idea into their own game.
+
+**Our Projects**: The team's uploaded project clips and their searchable memory.
+
+**Build Mode**: The screen that shows an original building-instruction page beside its extracted step text.
+
+**Coach view**: The PIN-protected admin surface for sources, approvals, profiles, moderation, and logs.
+
+## Modes and identity
+
+**Sprout**: The 5–7 mode: audio-first, short answers, picture cards, no links.
+
+**Builder**: The 8–12 mode: step detail, vocabulary, explanations.
+
+**Team code**: The shared entry code for the club. Not a per-child account.
+
+**Avatar**: A coach-managed profile with nickname, age band, mode, three interests, and an icon. Four by default, up to twelve.
+
+## Work and state
+
+**Open item**: A project or task/game that a child has started and not completed. A child may have at most two open items.
+
+**Parked item**: An open item deliberately set aside so the child can start something else. Parked items do not count toward the two-open-item limit.
+
+**Project memory**: The transcript, keyframes, and captions generated from an uploaded project clip, stored so the assistant can recall earlier work.
+
+**Session pack**: A pre-generated, cached plan and supporting answers for one session, usable offline.
+
+## Knowledge base
+
+**Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
+
+**Layout-aware chunking**: Chunking by the structural unit that carries meaning, using page and bounding-box layout where it matters.
+
+**Source record**: A document or URL with rights status, visibility, hash, and approval state.
+
+**Rights status**: Whether a source may be fully extracted, stored as metadata only, or skipped.
+
+**Golden set**: The ten fixed evaluation questions used to judge retrieval and answer quality before release.
+
+**System of record**: The authoritative store for a piece of data. SQLite is the system of record for avatars and application state.
+
+**Derived index**: A rebuildable copy of data used for retrieval. `member_profiles_v1` and `bioglow_v1` are derived indexes.
+
+**Profile embedding**: The vector representation of an avatar's short, non-evaluative profile, used to match content and ideas to that child. It does not replace the avatar record.
