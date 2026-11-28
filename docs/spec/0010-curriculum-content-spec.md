@@ -58,6 +58,16 @@ Quality rules:
 - Clean-up is always present.
 - Materials not in inventory are replaced or the plan flags a gap.
 
+### 3.1 Deck derivation
+
+- The deck is a projection of the plan, not a second generation.
+- Required slides: title, objective, vocabulary, one or more activity slides, challenge, share, clean-up, coach note.
+- Activity slides carry at most 4 steps (Sprout 3); overflow continues on a second slide.
+- Sprout templates cap 3 bullets; Builder caps 5.
+- The coach note holds citations and timing; never shown to children.
+- Optional illustrations are generated at pack build and cached; not at session time.
+- No model-generated HTML or layout.
+
 ## 4. Event preparation
 
 From `reviewing-flowchart`:
@@ -158,3 +168,5 @@ Suggested shape: one hands-on game, one small build challenge, one "teach someon
 | CUR-10 | Build Mode shows the page image and step text |
 | CUR-11 | No uncited claim is presented as curriculum |
 | CUR-12 | No full copyrighted page is reproduced in output |
+| CUR-13 | Deck slides map to plan phases and carry no uncited content |
+| CUR-14 | Slide limits are enforced and the coach note is hidden from children |

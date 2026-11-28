@@ -14,7 +14,7 @@ The app ingests the official season materials, generates runnable session plans 
 | `docs/spec/README.md` | Spec index and traceability |
 | `docs/spec/0001-v1-implementation-spec.md` | Umbrella requirements, contracts, milestones |
 | `docs/spec/0002`–`0010` | Ingestion, retrieval, safety, UX, data/API, media, evaluation, operations, curriculum |
-| `docs/adr/` | Architecture decisions 0001–0008 |
+| `docs/adr/` | Architecture decisions 0001–0009 |
 | `GLOSSARY.md` | Shared vocabulary |
 
 ## Source materials

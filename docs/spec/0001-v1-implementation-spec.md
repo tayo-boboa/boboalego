@@ -4,7 +4,7 @@
 - **Version:** 0.1
 - **Date:** 2026-11-28
 - **Design record:** `docs/design/0001-bioglow-companion.md`
-- **Decisions:** `docs/adr/0001`–`0007`
+- **Decisions:** `docs/adr/0001`–`0009`
 - **Glossary:** `GLOSSARY.md`
 
 ## 1. Purpose
@@ -33,7 +33,7 @@ This specification converts the agreed design into buildable requirements, contr
 | FR-01 | Entry via shared team code and avatar selection | Wrong code rejected; valid code lists active avatars |
 | FR-02 | Coach-managed avatars, 4 defaults, max 12 | Add/disable/delete; 13th rejected |
 | FR-03 | Sprout (5–7) and Builder (8–12) modes | Mode derived from age band; coach override persists |
-| FR-04 | Mission Board renders the current session plan as timed step cards | All phases present; timer runs; read-aloud works |
+| FR-04 | Deck view renders the current session plan as fixed-template slides | All phases present; slide types match 0005; timer and read-aloud work |
 | FR-05 | Projector mode | Large type, no navigation, readable at 3 m |
 | FR-06 | Ask accepts text or push-to-talk voice | Answer returned and spoken; no audio stored |
 | FR-07 | Answers are grounded and cited in coach view | Every factual claim has a `source_id`; unsupported claims dropped |
@@ -330,7 +330,7 @@ Accessibility: 44 px targets, captions for audio, no colour-only meaning, keyboa
 
 - M4.1 React/Vite scaffold served by FastAPI
 - M4.2 Entry, avatars, modes
-- M4.3 Mission Board + projector
+- M4.3 Deck view + Board view + projector
 - M4.4 Ask + push-to-talk
 - M4.5 TTS playback
 - M4.6 Error, blocked, offline states

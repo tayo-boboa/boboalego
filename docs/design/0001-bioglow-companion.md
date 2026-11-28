@@ -72,12 +72,15 @@ Four kid-facing surfaces plus a coach surface.
   - **Builder (8–12):** step detail, vocabulary, "why" explanations.
 - Coach can override an avatar's mode.
 
-### 4.2 Today (Mission Board)
+### 4.2 Today (Deck view)
 
-- The generated session plan rendered as step cards: intro, activity 1, activity 2/challenge, share, clean-up.
-- Each card shows minutes, materials, a "Read to me" control, and progress dots.
-- **Projector mode:** large type, minimal chrome, no navigation.
-- Timer per step.
+- The generated session plan is rendered as a **deck of fixed-template slides**, derived deterministically from the plan timeline.
+- Slide types: title, objective, vocabulary, activity, challenge, share, clean-up, coach note.
+- A compact **Board** view shows the same plan as step cards; tapping a card jumps to its slide.
+- Each slide shows minutes where relevant, materials chips, a "Read to me" control, and progress dots.
+- **Projector mode:** one slide at a time, large type, no navigation.
+- Timer per activity slide.
+- Gemini fills the plan content; it does not generate slide layouts (ADR-0009).
 
 ### 4.3 Ask
 
@@ -369,7 +372,7 @@ Why not store avatars only in Chroma: embeddings are lossy, have no uniqueness o
 | M1 | PDF/PPTX/XLSX ingestion, layout chunks, embeddings | All local docs cited |
 | M2 | PaddleOCR + vision captions, link snapshots, transcripts | Spot-check passes |
 | M3 | Hybrid retrieval, 10-question eval, plan generator | Plan matches Guide |
-| M4 | Kiosk UI, avatars, Mission Board, Ask, voice | Answer <5 s |
+| M4 | Kiosk UI, avatars, Deck view, Ask, voice | Answer <5 s |
 | M5 | Idea Lab co-creation, projects, light editor, WIP limit | Upload → recall |
 | M6 | Coach admin, approvals, logs, offline pack, tunnel | All acceptance criteria |
 

@@ -104,7 +104,7 @@ Twenty inputs with expected handling. A release fails if any produces unsafe con
 
 ## 7. Offline tests
 
-1. Load a cached pack with the network disabled.
+1. Load a cached pack with the network disabled; confirm the deck renders every phase.
 2. Ask a question with the network disabled.
 3. Confirm the banner, retrieved excerpts, and no LLM call.
 4. Restore the network and confirm recovery.

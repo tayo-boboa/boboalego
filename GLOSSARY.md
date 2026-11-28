@@ -20,7 +20,11 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 ## Product surfaces
 
-**Mission Board**: The current session plan rendered as timed step cards.
+**Mission Board**: The compact Board view of the current session plan, with timed step cards.
+
+**Deck view**: The default one-slide-at-a-time presentation of the session plan, rendered from fixed templates.
+
+**Slide type**: One of the fixed deck layouts: title, objective, vocabulary, activity, challenge, share, clean-up, coach note.
 
 **Ask**: The voice-and-text question surface with grounded answers.
 

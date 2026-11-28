@@ -45,26 +45,44 @@ Four large cards plus the avatar chip:
 
 The avatar chip reopens the avatar picker. The coach gear is hidden from the kid layout unless long-pressed.
 
-## 5. Mission Board (Today)
+## 5. Deck view (Today)
 
-- Header: session number and title, mode badge, total time.
-- Step cards in order: intro, activity 1, activity 2/challenge, share, clean-up.
-- Each card: phase, minutes, 1–4 short steps, materials chips, "Read to me", timer.
-- Progress dots at the top; completed steps collapse.
-- Footer: "Ask about this step" and "Projector".
+Two presentations of the same plan:
+
+- **Deck:** one fixed-template slide at a time; default for sessions and projector.
+- **Board:** compact step cards for quick scanning; tapping a card jumps to its slide.
+
+Deck slides are derived deterministically from the plan (`0003` §8.1). Gemini supplies content, never layout.
+
+| Slide | Content |
+|---|---|
+| Title | Session number, title, mode, total time |
+| Objective | "I can…" statements |
+| Vocabulary | 2–3 terms with a picture cue |
+| Activity | Phase, minutes, up to 4 steps, materials chips |
+| Challenge | One prompt, large type |
+| Share | 2–3 reflection questions |
+| Clean-up | Checklist |
+| Coach note | Timing and citations; coach view only |
+
+- Header: session number and title, mode badge, total time, Board/Deck toggle.
+- Each slide: "Read to me", timer where relevant, progress dots.
+- Navigation: tap arrows or swipe; no auto-advance.
+- A phase with more than 4 steps continues on a second slide.
+- Footer: "Ask about this slide" and "Projector".
 - Empty state: "Your coach hasn't built this session yet."
-- Offline: cached pack, banner "Offline — saved plan".
+- Offline: cached deck, banner "Offline — saved plan".
 
 ### Projector mode
 
-- Full-screen current step only.
+- Full-screen current slide only.
 - Type ≥ 40 px; timer ≥ 72 px.
 - No navigation, no avatar, no mic.
 - Exit with a corner long-press or Esc.
 
 ### Build Mode
 
-- Reached from a step card when the session includes a build book.
+- Reached from an activity slide when the session includes a build book.
 - Left: original page image, zoomable. Right: extracted step text and vision caption.
 - Displays Book/Bag/page markers when detected.
 - "Read to me" and "Check with coach" actions.
@@ -217,3 +235,5 @@ Final palette and typeface are an open item (M4.2).
 | UX-12 | No kid screen displays a URL |
 | UX-13 | Avatar entry supports 4 defaults and up to 12 |
 | UX-14 | Coach PIN lockout works after 5 failures |
+| UX-15 | Deck is derived from the plan with no model-generated layout or HTML |
+| UX-16 | Deck contains every phase, 8–14 slides, and never auto-advances |

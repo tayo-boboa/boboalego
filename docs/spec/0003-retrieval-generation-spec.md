@@ -144,6 +144,30 @@ Refusals are logged with the query, reason, and member ID.
 - Invalidate packs on ingestion, profile change affecting mode, or curriculum edit.
 - Offline: serve the pack and retrieval-only excerpts; no generation.
 
+## 8.1 Deck derivation
+
+The deck is a deterministic projection of the plan. The model never emits layout, HTML, or CSS.
+
+| Slide | Source |
+|---|---|
+| Title | `session`, `title`, `mode`, total minutes |
+| Objective | `objective` |
+| Vocabulary | `vocabulary`, max 3 terms |
+| Activity | Each `timeline` phase with `minutes`, `steps`, `materials` |
+| Challenge | The challenge phase, one prompt |
+| Share | The share phase, 2–3 questions |
+| Clean-up | The clean-up phase |
+| Coach note | `citations` and timing; coach visibility only |
+
+Rules:
+
+- Required order: title, objective, vocabulary, activity(ies), challenge, share, clean-up, coach note.
+- Activity slides carry at most 4 steps (Sprout 3); overflow continues on a second slide.
+- Deck size 8–14 slides.
+- No auto-advance.
+- Optional illustration prompts are generated during pack build and cached; no image generation at session time.
+- Deck JSON is stored with the pack as `deck_json`.
+
 ## 9. Provider adapter
 
 | Concern | Rule |

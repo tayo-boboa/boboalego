@@ -25,7 +25,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 ## Reading order
 
 1. `docs/design/0001-bioglow-companion.md` — why.
-2. `docs/adr/0001`–`0008` — irreversible choices.
+2. `docs/adr/0001`–`0009` — irreversible choices.
 3. `GLOSSARY.md` — vocabulary.
 4. `0001` — system contract.
 5. `0002`–`0010` — subsystem contracts.

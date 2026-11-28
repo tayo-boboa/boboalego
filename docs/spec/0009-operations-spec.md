@@ -78,7 +78,8 @@ Requirements either way:
 ## 6. Offline behavior
 
 - Session packs are pre-generated for all 10 sessions and both modes.
-- When offline: serve the pack, show a banner, disable generation.
+- Packs include plan JSON and derived deck JSON; illustrations are cached assets.
+- When offline: serve the pack and deck, show a banner, disable generation.
 - Ask returns retrieved excerpts with citations in coach view only.
 - Queue nothing; the child can retry when online.
 - Detect offline by failed health check, not by browser events alone.
