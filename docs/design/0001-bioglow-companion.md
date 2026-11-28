@@ -346,7 +346,7 @@ Why not store avatars only in Chroma: embeddings are lossy, have no uniqueness o
 - Offline: banner + cached session pack + retrieval-only answers.
 - Backup: SQLite + `chroma/` + `media/` to external drive.
 - Cost estimate: **$5–15/month** plus ~**$2 one-time** for vision captioning.
-- Git: `data/manifest.json` committed; source binaries are excluded by `.gitignore` going forward. The existing initial commit already contains them (see §17).
+- Git: source binaries are tracked in git by decision (ADR-0008); `data/manifest.json` records their hashes for ingestion integrity.
 
 ## 14. Acceptance criteria
 
@@ -400,4 +400,4 @@ Roughly **4 weeks part-time**.
 | Final product name and visual identity | Owner | M4 |
 | Optional EPUB/PDF files for the 8 listed books | Owner | post-v1 |
 | Library scaffold (`docs/design/`, `docs/adr/`, `GLOSSARY.md`) | Agent | done |
-| Decide whether to purge the 272 MB source binaries from the initial commit, keep them, or migrate to Git LFS | Owner | before adding a remote or CI |
+| Full spec suite for ticket generation | Agent | done |

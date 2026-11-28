@@ -11,13 +11,15 @@ The app ingests the official season materials, generates runnable session plans 
 | Document | Purpose |
 |---|---|
 | `docs/design/0001-bioglow-companion.md` | Agreed design record |
-| `docs/spec/0001-v1-implementation-spec.md` | Requirements, contracts, tasks |
-| `docs/adr/` | Architecture decisions 0001–0007 |
+| `docs/spec/README.md` | Spec index and traceability |
+| `docs/spec/0001-v1-implementation-spec.md` | Umbrella requirements, contracts, milestones |
+| `docs/spec/0002`–`0010` | Ingestion, retrieval, safety, UX, data/API, media, evaluation, operations, curriculum |
+| `docs/adr/` | Architecture decisions 0001–0008 |
 | `GLOSSARY.md` | Shared vocabulary |
 
 ## Source materials
 
-The source set lives in `docs/source/First-Inspires/First-Inspires/` and is 272 MB of PDFs, decks, and video. Integrity is tracked by `data/manifest.json`, which records every file's SHA-256, size, kind, and duplicate group. See the open item in the design record about whether those binaries stay in history or move to Git LFS.
+The source set lives in `docs/source/First-Inspires/First-Inspires/` and is 272 MB of PDFs, decks, and video. It is tracked in git by decision (ADR-0008). `data/manifest.json` records every file's SHA-256, size, kind, and duplicate group so ingestion can detect drift.
 
 Inventory: 9 PDFs (2 scanned build books), 11 PPTX decks (152 slides), 1 XLSX workbook, 11 facilitator MP4s, 107 index links.
 

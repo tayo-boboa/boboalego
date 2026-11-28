@@ -1,0 +1,96 @@
+# Specification Index
+
+- **Status:** Complete — ready for `to-tickets`
+- **Date:** 2026-11-28
+
+## Purpose
+
+This directory is the build contract for BIOGLOW Companion v1. Each spec is narrow enough to generate implementation tickets and testable acceptance criteria. The umbrella spec defines the whole system; the numbered specs define each subsystem.
+
+## Specs
+
+| # | Spec | Covers | Status |
+|---|---|---|---|
+| 0001 | [V1 implementation](0001-v1-implementation-spec.md) | Requirements, API surface, milestones | Complete |
+| 0002 | [Ingestion and knowledge base](0002-ingestion-spec.md) | Extraction, chunking, metadata, QA, rights | Complete |
+| 0003 | [Retrieval and generation](0003-retrieval-generation-spec.md) | Intent routing, hybrid retrieval, prompts, grounding | Complete |
+| 0004 | [Safety](0004-safety-spec.md) | Allowlist, PII, moderation, refusal, logging | Complete |
+| 0005 | [UX](0005-ux-spec.md) | Screens, states, voice, modes, accessibility | Complete |
+| 0006 | [Data and API](0006-data-api-spec.md) | SQLite DDL, Chroma, endpoints, auth | Complete |
+| 0007 | [Media and video](0007-media-video-spec.md) | Upload, GHL, transcripts, editor, project memory | Complete |
+| 0008 | [Evaluation](0008-evaluation-spec.md) | Golden set, OCR QA, safety probes, latency | Complete |
+| 0009 | [Operations](0009-operations-spec.md) | Kiosk, LAN, tunnel, offline, backup, cost | Complete |
+| 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
+
+## Reading order
+
+1. `docs/design/0001-bioglow-companion.md` — why.
+2. `docs/adr/0001`–`0008` — irreversible choices.
+3. `GLOSSARY.md` — vocabulary.
+4. `0001` — system contract.
+5. `0002`–`0010` — subsystem contracts.
+
+## Requirement ID conventions
+
+| Prefix | Area |
+|---|---|
+| `FR-*`, `NFR-*` | Umbrella functional and non-functional requirements |
+| `ING-*` | Ingestion |
+| `RET-*`, `GEN-*` | Retrieval and generation |
+| `SAF-*` | Safety |
+| `UX-*` | User experience |
+| `API-*`, `DAT-*` | API and data |
+| `MED-*` | Media and video |
+| `EVA-*` | Evaluation |
+| `OPS-*` | Operations |
+| `CUR-*` | Curriculum content |
+
+## Traceability
+
+| Umbrella requirement | Detailed spec |
+|---|---|
+| FR-01–FR-03 | 0005, 0006 |
+| FR-04–FR-08 | 0003, 0005 |
+| FR-09–FR-10 | 0003, 0005, 0010 |
+| FR-11–FR-13 | 0007 |
+| FR-14 | 0005, 0006, 0010 |
+| FR-15 | 0006, 0009 |
+| FR-16–FR-17 | 0002 |
+| FR-18–FR-19 | 0003, 0009 |
+| FR-20 | 0002, 0005 |
+| FR-21 | 0004 |
+| FR-22 | 0003, 0009 |
+| FR-23 | 0009 |
+| FR-24 | 0009 |
+| FR-25 | 0008 |
+| NFR-01–NFR-02 | 0003, 0008 |
+| NFR-03 | 0002 |
+| NFR-04 | 0004, 0007 |
+| NFR-05 | 0009 |
+| NFR-06–NFR-07 | 0005, 0009 |
+| NFR-08 | 0004 |
+| NFR-09 | 0009 |
+| NFR-10 | 0002 |
+
+## Definition of spec-complete
+
+A spec is complete when:
+
+1. Every requirement has an ID and an acceptance test.
+2. Inputs, outputs, and failure modes are named.
+3. It references the design decision it depends on.
+4. It contains no unimplemented "TBD" except in the Open Items table.
+5. It can be turned into tickets without further product decisions.
+
+## Open items before implementation
+
+| Item | Needed by | Owner |
+|---|---|---|
+| Python 3.12 environment and dependencies | M0.4 / M1 | Owner |
+| OpenAI and Gemini API keys, monthly cap | M1.5 | Owner |
+| GHL location ID and API key | M5.3 | Owner |
+| Stable tunnel choice | M6.5 | Owner |
+| Final product name and visual identity | M4.2 | Owner |
+| Optional book files | post-v1 | Owner |
+
+No application code or dependency installation is performed until `to-tickets` completes.

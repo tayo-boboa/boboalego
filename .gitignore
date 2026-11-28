@@ -27,9 +27,6 @@ data/cache/
 data/*.sqlite3
 data/*.db
 
-# Source binaries are tracked by hash in data/manifest.json
-docs/source/
-
 # Tooling
 .ngrok
 *.log
