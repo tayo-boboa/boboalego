@@ -2,6 +2,7 @@
 
 - **Milestone:** M4
 - **Status:** Todo
+- **GitHub issue:** [#22](https://github.com/tayo-boboa/boboalego/issues/22)
 - **Depends on:** T-020, T-014
 - **Spec:** 0005 §6, §14; 0004 SAF-C10..SAF-C11; NFR-01
 - **Estimate:** 1.5 days

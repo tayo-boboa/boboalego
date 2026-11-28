@@ -2,6 +2,7 @@
 
 - **Milestone:** M6
 - **Status:** Todo
+- **GitHub issue:** [#31](https://github.com/tayo-boboa/boboalego/issues/31)
 - **Depends on:** T-019
 - **Spec:** 0009 §4-§5; FR-23; SAF-09
 - **Estimate:** 0.75 day

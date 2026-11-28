@@ -2,6 +2,7 @@
 
 - **Milestone:** M2
 - **Status:** Todo
+- **GitHub issue:** [#8](https://github.com/tayo-boboa/boboalego/issues/8)
 - **Depends on:** T-002
 - **Spec:** 0002 §4.2; ADR-0003; 0009 §2
 - **Estimate:** 1 day

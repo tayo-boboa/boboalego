@@ -2,6 +2,7 @@
 
 - **Milestone:** M1
 - **Status:** Todo
+- **GitHub issue:** [#4](https://github.com/tayo-boboa/boboalego/issues/4)
 - **Depends on:** T-002
 - **Spec:** 0002 §4.3, §4.4, §5; 0010
 - **Estimate:** 0.5 day

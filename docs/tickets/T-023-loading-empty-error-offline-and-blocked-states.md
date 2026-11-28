@@ -2,6 +2,7 @@
 
 - **Milestone:** M4
 - **Status:** Todo
+- **GitHub issue:** [#23](https://github.com/tayo-boboa/boboalego/issues/23)
 - **Depends on:** T-021, T-022
 - **Spec:** 0005 §13; UX-02, UX-11; FR-22
 - **Estimate:** 0.75 day

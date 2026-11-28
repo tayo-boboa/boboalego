@@ -2,6 +2,7 @@
 
 - **Milestone:** M5
 - **Status:** Todo
+- **GitHub issue:** [#25](https://github.com/tayo-boboa/boboalego/issues/25)
 - **Depends on:** T-020
 - **Spec:** 0007 §2-§4; MED-01..MED-03; ADR-0005
 - **Estimate:** 1.5 days

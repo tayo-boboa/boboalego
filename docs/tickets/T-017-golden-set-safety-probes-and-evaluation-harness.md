@@ -2,6 +2,7 @@
 
 - **Milestone:** M3
 - **Status:** Todo
+- **GitHub issue:** [#17](https://github.com/tayo-boboa/boboalego/issues/17)
 - **Depends on:** T-016
 - **Spec:** 0008 §2-§6, §10; EVA-01..EVA-05
 - **Estimate:** 1 day
