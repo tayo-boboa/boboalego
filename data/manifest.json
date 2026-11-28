@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-28T19:18:52+00:00",
+  "root_label": "First-Inspires",
+  "files": [
+    {
+      "path": "First-Inspire Workbook.xlsx",
+      "size": 8129,
+      "sha256": "8eb13c6c3bc445bc59a2cf92f9b6fd7850163e961f8e092071bbb1a8ad1bdf38",
+      "kind": "xlsx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/biglow-buidling-instrction-Text-1.pdf",
+      "size": 64390,
+      "sha256": "9cd3da7d74bbf98622721a158a883d64e914d98002c8f34f5e9dfaf3efd6552a",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/biglow-buidling-instrction-visual-1.pdf",
+      "size": 66488606,
+      "sha256": "71bfcdc41e134adf1a8bca656298a2925a470d7e568d0f31572251141fcb975f",
+      "kind": "pdf_scanned",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/biglow-buidling-instrction-visual-2.pdf",
+      "size": 43942395,
+      "sha256": "47fae450dfdd0b742e2213ab54a54538e88a982217e1c8272802d4c7e71dbc1a",
+      "kind": "pdf_scanned",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/bioglow-student-engineering-book.pdf",
+      "size": 8387096,
+      "sha256": "5435cc0e815c947fbb4ed9d25dfc5d14fcfb30d7beb4e4e090994f46d9a1083b",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/bioglow-Team-Session-Guide.pdf",
+      "size": 4202336,
+      "sha256": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/fll-explore-bioglow-multimedia-connections.pdf",
+      "size": 903158,
+      "sha256": "4cf16d0892cfd0575b144657a5ee1fe550a2791b5beaff00bba86c1b7167cef8",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
+      "path": "Session Material/scope-sequence-fle-30-hour-option.pdf",
+      "size": 185800,
+      "sha256": "158d6ac96ad7d833ff883f6bb24ce5052b1ca8c2358d01b75edd6f7612975e54",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team Resources/fll-explore-bioglow-reviewing-flowchart.pdf",
+      "size": 209431,
+      "sha256": "1d44224ceededcc01d5f2135d35b8a28643f0a97433ba7ab9578e978253ef98b",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team Resources/Supporting-Material-Index-Page.pdf",
+      "size": 903158,
+      "sha256": "4cf16d0892cfd0575b144657a5ee1fe550a2791b5beaff00bba86c1b7167cef8",
+      "kind": "pdf",
+      "duplicate_of": "Session Material/fll-explore-bioglow-multimedia-connections.pdf"
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-1.pptx",
+      "size": 5677615,
+      "sha256": "a86a0a8c9a878a844f3ec7812c78caefb75e0abb3c7f599836e8e5638b765a60",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-10.pptx",
+      "size": 1533258,
+      "sha256": "8893add4366e187ae6800600a59e9827e258980be603be4d724a219757880d18",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-2.pptx",
+      "size": 3894108,
+      "sha256": "19d991b0f7a5115d456e5698c7ec0f792334f16a99286bbae3bb00f127f549cf",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-3.pptx",
+      "size": 2601751,
+      "sha256": "cc7c8b03c3cab17a13ce20c154d075d21ab444d3532507900ad5a50e2a7637dd",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-4.pptx",
+      "size": 1457973,
+      "sha256": "2eb82b72b468acecdb9a6727f5162e4b8752bdad0af651efb2ed693e220216b0",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-5.pptx",
+      "size": 3053133,
+      "sha256": "95ea0ac4151b6e1c97c4b4485c8cf14f74c7996f7d29867d6362e718b3a389bf",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-6.pptx",
+      "size": 6137818,
+      "sha256": "329e32f4a352b7170118342b9fa06c36609481a51ae4c1db242b9b67bda91f24",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-7.pptx",
+      "size": 13009492,
+      "sha256": "a64782841824889f571c0d93db683f4a4245c55047a2f3ea92a6c5b58f30d850",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-8.pptx",
+      "size": 1569509,
+      "sha256": "a262002c556ba53c021da95b48723b4ae6da86d4b917327f882c5b2f2fa6112c",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-9.pptx",
+      "size": 1341063,
+      "sha256": "ebd0373d1e3a5aff60dc7dff03f45ad09b23f7ef535f11599c57fe979f1ebd98",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/fll-explore-bioglow-session-slides-intro.pptx",
+      "size": 4221057,
+      "sha256": "ecdff655537ea1f7a8a9e3da7af3fbc0f85581ececb6d843bf36ee9d116cbfa9",
+      "kind": "pptx",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-1.mp4",
+      "size": 13895801,
+      "sha256": "63d41fe51e76577e71662ba5c489013e7720a32c88f0d7947ee26c0db65a689b",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-10.mp4",
+      "size": 11789778,
+      "sha256": "5a447193db7da1d83712361b4c83c120297754b51a9d1df4c4748a13f795e4cc",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-2.mp4",
+      "size": 13208722,
+      "sha256": "4f604830b81d84f8f98b2a990d5c1ad07ac64f59c4426770afcdf638e0ee0f7e",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-3.mp4",
+      "size": 7431077,
+      "sha256": "636f1a9ebf1b156ad10cc4646a04852a18c192ec3cc827d28fa479e5ad30ef85",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-4.mp4",
+      "size": 9266886,
+      "sha256": "37064d79386ccb6b204072d32e2b611ebd2136a344daef780e0b7da4ee0f9e13",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-5.mp4",
+      "size": 9978740,
+      "sha256": "2a2dbbbc29e28359326e89df952429b7cc0119c75ac22ef13c93fbe3cf03d01a",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-6.mp4",
+      "size": 9391165,
+      "sha256": "9f25288a97914e788e000e942ee0636928ce9390d03998538dfaff2e4405b067",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-7.mp4",
+      "size": 10926872,
+      "sha256": "6fbb7e08e99e20cabe8c8dcbb3abe09b51a69b3d395bd9245a7e04994a041079",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-8.mp4",
+      "size": 10560586,
+      "sha256": "316ad0349758564f91d4dc92d5248b1a85baea607ee89f7d0dfaed15a83946ef",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-9.mp4",
+      "size": 5779058,
+      "sha256": "e6912addd97741e12b9f3512592eed5515fbb7e8bb2e8bd63be1002187ab7305",
+      "kind": "video",
+      "duplicate_of": null
+    },
+    {
+      "path": "Team-Curricullum/Session-Slides/Videos/Facilatator Videos-silde-Intro.mp4",
+      "size": 12676117,
+      "sha256": "2b530c988fb803a630ee16958456230c07f0f4d9518633dca346da19fd484bf4",
+      "kind": "video",
+      "duplicate_of": null
+    }
+  ],
+  "duplicate_groups": {
+    "Session Material/fll-explore-bioglow-multimedia-connections.pdf": [
+      "Team Resources/Supporting-Material-Index-Page.pdf"
+    ]
+  },
+  "stats": {
+    "file_count": 32,
+    "total_bytes": 284696078,
+    "by_kind": {
+      "pdf": {
+        "count": 7,
+        "bytes": 14855369
+      },
+      "pdf_scanned": {
+        "count": 2,
+        "bytes": 110431001
+      },
+      "pptx": {
+        "count": 11,
+        "bytes": 44496777
+      },
+      "video": {
+        "count": 11,
+        "bytes": 114904802
+      },
+      "xlsx": {
+        "count": 1,
+        "bytes": 8129
+      }
+    },
+    "duplicate_group_count": 1,
+    "duplicate_file_count": 1
+  }
+}

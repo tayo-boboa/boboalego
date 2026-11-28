@@ -1,6 +1,6 @@
 # BIOGLOW Companion — v1 Design Record
 
-- **Status:** Accepted for build (pending written sign-off)
+- **Status:** Accepted
 - **Date:** 2026-11-28
 - **Repo:** `boboalego`
 - **Working name:** BIOGLOW Companion (placeholder; source files spell the season "biglow")
@@ -116,11 +116,11 @@ Four kid-facing surfaces plus a coach surface.
 
 | Source | Count | Treatment | Rights |
 |---|---|---|---|
-| Local text PDFs | 8 | Full text, page-cited | Provided materials |
+| Local text PDFs | 7 | Full text, page-cited | Provided materials |
 | Scanned build books | 2 × 64 pp | OCR + step records + vision captions | Provided materials |
 | PPTX decks | 11 (152 slides) | Slide text + notes; optional slide image | Provided materials |
 | Workbook XLSX | 1 (2 sheets) | Row records | Provided materials |
-| Facilitator MP4 | 10 | Whisper transcripts | Provided materials |
+| Facilitator MP4 | 11 | Whisper transcripts | Provided materials |
 | FIRST Inspires / LEGO pages | subset of 107 links | Full snapshot text + retrieval date | Owner confirms permission |
 | Other article pages | subset of 107 links | Snapshot text, private educational use, attributed | Respect robots; no republication |
 | Listed books | 8 titles | **Metadata only** (title, author, description) | No full text until files supplied |
@@ -287,6 +287,7 @@ Approximately **1,200–1,600 chunks** across all sources.
 | Layer | Choice | Reason |
 |---|---|---|
 | API | FastAPI | Simple, async, single process |
+| Orchestration | Plain Python pipeline + Pydantic | Deterministic, one model call in the normal path (ADR-0007) |
 | UI | React + Vite + TypeScript | Audio capture, timers, projector view |
 | App state | SQLite | Zero-ops, adequate for 4 users |
 | Vectors | Chroma persistent | Owner requirement; sufficient scale |
@@ -345,7 +346,7 @@ Why not store avatars only in Chroma: embeddings are lossy, have no uniqueness o
 - Offline: banner + cached session pack + retrieval-only answers.
 - Backup: SQLite + `chroma/` + `media/` to external drive.
 - Cost estimate: **$5–15/month** plus ~**$2 one-time** for vision captioning.
-- Git: binaries ignored, `data/manifest.json` committed, no GHL URLs in the repo.
+- Git: `data/manifest.json` committed; source binaries are excluded by `.gitignore` going forward. The existing initial commit already contains them (see §17).
 
 ## 14. Acceptance criteria
 
@@ -398,4 +399,5 @@ Roughly **4 weeks part-time**.
 | Stable tunnel choice (ngrok paid vs Cloudflare Tunnel) | Owner | M6 |
 | Final product name and visual identity | Owner | M4 |
 | Optional EPUB/PDF files for the 8 listed books | Owner | post-v1 |
-| Library scaffold (`docs/design/`, `docs/adr/`, `GLOSSARY.md`) | Agent | this change |
+| Library scaffold (`docs/design/`, `docs/adr/`, `GLOSSARY.md`) | Agent | done |
+| Decide whether to purge the 272 MB source binaries from the initial commit, keep them, or migrate to Git LFS | Owner | before adding a remote or CI |

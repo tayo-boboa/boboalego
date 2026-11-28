@@ -1,0 +1,69 @@
+# BIOGLOW Companion
+
+A local-first learning companion for a four-child FIRST LEGO League Explore **BIOGLOW** club.
+
+The app ingests the official season materials, generates runnable session plans grounded in the Guide, lets children ask by voice, co-create their own games, and keeps a searchable memory of the projects they build.
+
+**Status:** M0 — foundation. Design and specification are complete; ingestion is not built yet.
+
+## Documents
+
+| Document | Purpose |
+|---|---|
+| `docs/design/0001-bioglow-companion.md` | Agreed design record |
+| `docs/spec/0001-v1-implementation-spec.md` | Requirements, contracts, tasks |
+| `docs/adr/` | Architecture decisions 0001–0007 |
+| `GLOSSARY.md` | Shared vocabulary |
+
+## Source materials
+
+The source set lives in `docs/source/First-Inspires/First-Inspires/` and is 272 MB of PDFs, decks, and video. Integrity is tracked by `data/manifest.json`, which records every file's SHA-256, size, kind, and duplicate group. See the open item in the design record about whether those binaries stay in history or move to Git LFS.
+
+Inventory: 9 PDFs (2 scanned build books), 11 PPTX decks (152 slides), 1 XLSX workbook, 11 facilitator MP4s, 107 index links.
+
+Rights rules are in the design record §5. Books are metadata-only until source files are supplied; YouTube links are skipped.
+
+## Prerequisites
+
+- Windows 11
+- Python 3.12 (3.15 is too new for the ML/OCR stack)
+- Docker Desktop, running, for the PaddleOCR worker
+- `ffmpeg` for audio extraction and video keyframes
+- Node.js 20+ for the web app (M4)
+- OpenAI and/or Gemini API keys
+
+## Quick start
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e ".[dev]"
+cp .env.example .env
+python scripts/manifest.py
+```
+
+The manifest step uses only the standard library and can run on any Python 3.11+.
+
+## Repository layout
+
+```
+src/bioglow/       application package
+  config.py        environment settings
+  manifest.py      source inventory and hashing
+scripts/           command-line entry points
+tests/             unit tests
+data/              manifest, Chroma, media (runtime data ignored)
+docs/design/       design record
+docs/spec/         implementation specification
+docs/adr/          architecture decisions
+docs/source/       official FIRST/LEGO materials (not tracked)
+web/               React app (M4)
+```
+
+## Safety
+
+The primary users are children aged roughly 5–12. The app enforces a topic allowlist, refuses personal data, hides external links from the kid view, performs no open web search at answer time, and discards audio after transcription. See ADR-0004.
+
+## License and source rights
+
+Source materials remain the property of FIRST and the LEGO Group. They are stored locally for club use and are not redistributed by this repository.
