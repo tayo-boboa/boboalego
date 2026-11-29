@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -28,9 +29,13 @@ def main(argv: list[str] | None = None) -> int:
     for summary in summaries:
         print(
             f"  {summary['doc_id']}: {summary['pages']} pages, "
-            f"{summary['blocks']} blocks, {summary['headings']} headings, "
+            f"{summary['records']} records, {summary['headings']} headings, "
             f"{summary['tables']} tables"
         )
+    skipped_path = out / "skipped.json"
+    if skipped_path.is_file():
+        skipped = json.loads(skipped_path.read_text(encoding="utf-8"))
+        print(f"  skipped {len(skipped['documents'])} sources (see {skipped_path})")
     return 0
 
 
