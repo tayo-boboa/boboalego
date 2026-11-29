@@ -48,7 +48,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 |---|---|---|---|---|---|---|---|
 | [T-001](T-001-repository-foundation-and-source-manifest.md) | [#1](https://github.com/tayo-boboa/boboalego/issues/1) | Repository foundation and source manifest | M0 | - | 0001 M0; 0002 §2-§3; ADR-0008 | done | In Progress |
 | [T-002](T-002-python-3-12-environment-and-dependencies.md) | [#2](https://github.com/tayo-boboa/boboalego/issues/2) | Python 3.12 environment and dependencies | M0 | T-001 | 0001 §11, M0.4; 0009 §2 | 0.25 day | In Progress |
-| [T-003](T-003-pdf-text-extraction.md) | [#3](https://github.com/tayo-boboa/boboalego/issues/3) | PDF text extraction | M1 | T-002 | 0002 §4.1, §5, §6; ING-01..ING-12 | 0.5 day | In Progress |
+| [T-003](T-003-pdf-text-extraction.md) | [#3](https://github.com/tayo-boboa/boboalego/issues/3) | PDF text extraction | M1 | T-002 | 0002 §4.1, §5, §6; ING-01..ING-12 | 0.5 day | Done |
 | [T-004](T-004-pptx-and-xlsx-extraction.md) | [#4](https://github.com/tayo-boboa/boboalego/issues/4) | PPTX and XLSX extraction | M1 | T-002 | 0002 §4.3, §4.4, §5; 0010 | 0.5 day | Todo |
 | [T-005](T-005-layout-aware-chunker-and-metadata.md) | [#5](https://github.com/tayo-boboa/boboalego/issues/5) | Layout-aware chunker and metadata | M1 | T-003, T-004 | 0002 §5, §6; ADR-0003 | 1 day | Todo |
 | [T-006](T-006-embeddings-chroma-and-fts5-index.md) | [#6](https://github.com/tayo-boboa/boboalego/issues/6) | Embeddings, Chroma, and FTS5 index | M1 | T-005 | 0002 §3, §6; 0006 §3; ADR-0002 | 0.75 day | Todo |
