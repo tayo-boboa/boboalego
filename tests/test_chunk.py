@@ -179,7 +179,7 @@ class PdfChunkTests(unittest.TestCase):
             [f"session-guide#p001#c{number:02d}" for number in range(1, len(chunks) + 1)],
         )
         for chunk in chunks:
-            self.assertLessEqual(count_tokens(chunk["text"]), 800)
+            self.assertLessEqual(count_tokens(chunk["text"]), 512)
             self.assertTrue(chunk["text"].startswith("Session 1: Canopy Connections"))
 
         def markers(chunk: dict) -> set[int]:
@@ -367,7 +367,7 @@ class PptxChunkTests(unittest.TestCase):
             [f"slides-4#s07#c{number:02d}" for number in range(1, len(chunks) + 1)],
         )
         for chunk in chunks:
-            self.assertLessEqual(count_tokens(chunk["text"]), 800)
+            self.assertLessEqual(count_tokens(chunk["text"]), 512)
             self.assertTrue(chunk["text"].startswith("Team Sharing"))
         for number in range(1, 31):
             self.assertEqual(

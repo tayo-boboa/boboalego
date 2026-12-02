@@ -20,7 +20,10 @@ EMBEDDING_MODEL = "bge-small-en-v1.5"
 CHUNKER_VERSION = "1"
 TOKENIZER_PATH = Path(__file__).resolve().parents[1] / "assets" / EMBEDDING_MODEL / "tokenizer.json"
 
-MAX_SECTION_TOKENS = 800
+# bge-small-en-v1.5 truncates at 512 tokens, so a longer chunk would have a
+# searchable FTS tail but an invisible vector tail. Atomic blocks may still
+# exceed this limit; they must never be split.
+MAX_SECTION_TOKENS = 512
 MIN_SECTION_TOKENS = 50
 OVERLAP_TOKENS = 100
 BULLET_PATTERN = re.compile(r"^([-*•]|\d+[.)])\s+")

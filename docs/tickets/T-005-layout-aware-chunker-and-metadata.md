@@ -44,22 +44,23 @@ also run end to end.
 
 The bge-small tokenizer is vendored at
 `src/bioglow/assets/bge-small-en-v1.5/tokenizer.json` and used for every
-800/500-token limit, so chunk boundaries do not depend on a model download or
+512/500-token limit, so chunk boundaries do not depend on a model download or
 tokenizer version. `tokenizers` is now a direct dependency.
 
-**Known mismatch:** bge-small-en-v1.5 truncates embeddings at 512 tokens.
-Spec 0002 asks for 800-token chunks, so T-006 will truncate the tail of the
-longest chunks. This needs an owner decision: lower the chunk cap to 512 or
-accept truncation.
+**Embedding-window decision:** bge-small-en-v1.5 truncates embeddings at 512
+tokens. The owner chose to lower the chunk cap from 800 to 512 so the vector
+index sees the whole chunk; spec 0002, ADR-0003, and the design record were
+updated to match. Atomic tables/lists and merged short sections can still
+exceed 512 (8 of 262 chunks do); they are never split.
 
 ### Chunking rules
 
 - Text PDF: structural headings start sections. Font-size false positives
   (single letters, `HAVE`, `FUN`, whole sentences) stay in the body.
-- Prose packs to 800 tokens with a 100-token block overlap. Sections under 50
+- Prose packs to 512 tokens with a 100-token block overlap. Sections under 50
   tokens merge into the previous chunk (or the next chunk when first).
 - Tables and lists are atomic. They are grouped with neighbours up to the
-  limit but never split; an atomic block larger than 800 is emitted whole.
+  limit but never split; an atomic block larger than 512 is emitted whole.
 - PPTX: one chunk per slide; oversized slides split on bullet boundaries;
   notes stay on the last chunk. Legal/trademark boilerplate slides are
   dropped.
@@ -84,9 +85,9 @@ unique content.
 - Duplicate chunk text: 0%.
 - Reruns produce an identical SHA-256 over all JSONL files.
 - Chunk IDs: 100% match the §5 formats (`#pNNN#cNN`, `#sNN#cNN`, `#rNNN`).
-- Three `build-text-1` page-level records exceed 800 tokens (988, 845, 849)
-  because they are numbered build-step lists; T-009 replaces this path with
-  step-level records.
+- Eight chunks exceed 512 tokens (three exceed 800: 988, 845, 849) because
+  they are atomic tables/lists or merged short sections; T-009 replaces the
+  build-step path with step-level records.
 
 The full-corpus 1,000-2,000 chunk gate belongs to T-012 and will be met once
 build steps (T-009), links (T-010), and video transcripts (T-011) are added;

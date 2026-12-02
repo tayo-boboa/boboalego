@@ -91,7 +91,7 @@ Build Mode assets: page PNG + step crop path stored in metadata.
 ### 4.3 PPTX
 
 - `python-pptx`; extract title, body bullets, speaker notes, and slide number.
-- One chunk per slide by default; split only if a slide exceeds 800 tokens.
+- One chunk per slide by default; split only if a slide exceeds 512 tokens.
 - Slide images are optional in v1; do not require LibreOffice.
 
 ### 4.4 XLSX
@@ -129,9 +129,9 @@ Build Mode assets: page PNG + step crop path stored in metadata.
 
 | Source | Unit | Rules |
 |---|---|---|
-| Text PDF | Heading section | Merge paragraphs to ≤800 tokens; 100-token overlap; never split a table or list; min 50 tokens |
+| Text PDF | Heading section | Merge paragraphs to ≤512 tokens; 100-token overlap; never split a table or list; min 50 tokens |
 | Build book | One numbered step | Step text + vision caption + bbox + crop path; never split a step |
-| PPTX | One slide | Title + bullets + notes; split by bullet only if >800 tokens |
+| PPTX | One slide | Title + bullets + notes; split by bullet only if >512 tokens |
 | XLSX | One row | Header prefix + row values |
 | Transcript | 30–60 s window | Sentence boundary; ≤400 tokens; timestamp range |
 | Link | Heading section | ≤500 tokens; boilerplate removed |
