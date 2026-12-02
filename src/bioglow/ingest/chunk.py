@@ -324,7 +324,9 @@ def chunk_xlsx(document: dict[str, Any], *, sha256: str) -> list[dict[str, Any]]
     return chunks
 
 
-def _manifest_lookup(manifest: dict[str, Any]) -> tuple[dict[str, dict], dict[str, dict]]:
+def _manifest_lookup(
+    manifest: dict[str, Any],
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     by_path: dict[str, dict[str, Any]] = {}
     by_name: dict[str, dict[str, Any]] = {}
     for entry in manifest.get("files", []):
@@ -336,8 +338,8 @@ def _manifest_lookup(manifest: dict[str, Any]) -> tuple[dict[str, dict], dict[st
 
 def _source_entry(
     source_path: str,
-    by_path: dict[str, dict],
-    by_name: dict[str, dict],
+    by_path: dict[str, dict[str, Any]],
+    by_name: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     if source_path in by_path:
         return by_path[source_path]

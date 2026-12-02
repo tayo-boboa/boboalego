@@ -92,8 +92,8 @@ The full-corpus 1,000-2,000 chunk gate belongs to T-012 and will be met once
 build steps (T-009), links (T-010), and video transcripts (T-011) are added;
 PDF/PPTX/XLSX alone produce 262.
 
-### Environment note
+### Verification tooling
 
-`mypy` and one pre-existing `tests/test_pdf.py` table test fail on this host
-because Windows Application Control blocks the PyMuPDF `_features` DLL. Both
-failures are unrelated to this ticket; `ruff` passes on all changed files.
+After Windows Application Control was disabled, the full suite passes (36
+tests), including the previously blocked PyMuPDF table test. `mypy --strict`
+and `ruff` are clean on the chunker.
