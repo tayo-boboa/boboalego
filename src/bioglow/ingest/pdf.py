@@ -333,7 +333,7 @@ def extract_pdf(path: Path, doc_id: str, source_label: str) -> dict[str, Any]:
     }
 
 
-def _normalized_records(document: dict[str, Any]) -> list[dict[str, Any]]:
+def normalized_records(document: dict[str, Any]) -> list[dict[str, Any]]:
     """Flatten page blocks into deterministic, locator-bearing records."""
     records: list[dict[str, Any]] = []
     for page in document["pages"]:
@@ -392,7 +392,7 @@ def extract_all(source_dir: Path, out_dir: Path) -> list[dict[str, Any]]:
             json.dumps(record, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
-        records = _normalized_records(record)
+        records = normalized_records(record)
         records_destination = out_dir / doc_id / "records.jsonl"
         records_destination.write_text(
             "".join(

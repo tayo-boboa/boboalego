@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -356,15 +357,32 @@ def chunk_all(
     raw_dir: Path,
     chunks_dir: Path,
     manifest_path: Path,
+    *,
+    doc_ids: Sequence[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Chunk every extracted document and write ``data/chunks/{doc_id}.jsonl``."""
+    """Chunk extracted documents and write ``data/chunks/{doc_id}.jsonl``.
+
+    ``doc_ids`` limits the run to those documents. Duplicate detection is
+    seeded from the existing chunk files of unselected documents, so a
+    targeted re-chunk keeps the same result as a full-corpus run.
+    """
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     by_path, by_name = _manifest_lookup(manifest)
     chunks_dir.mkdir(parents=True, exist_ok=True)
     summaries: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
+    selected = set(doc_ids) if doc_ids is not None else None
+    if selected is not None:
+        for path in sorted(chunks_dir.glob("*.jsonl")):
+            if path.stem in selected:
+                continue
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    seen_texts.add(normalize_text(json.loads(line)["text"]).lower())
 
     for doc_dir in sorted(path for path in raw_dir.iterdir() if path.is_dir()):
+        if selected is not None and doc_dir.name not in selected:
+            continue
         pages = doc_dir / "pages.json"
         slides = doc_dir / "slides.json"
         sheets = doc_dir / "sheets.json"
