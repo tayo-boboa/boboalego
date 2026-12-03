@@ -23,6 +23,8 @@ web/dist/
 data/chroma/
 data/media/
 data/raw/
+data/chunks/
+data/reports/
 data/cache/
 data/*.sqlite3
 data/*.db

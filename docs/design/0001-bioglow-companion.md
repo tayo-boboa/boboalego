@@ -166,7 +166,7 @@ Layout is used where it carries meaning; semantic boundaries elsewhere. No blind
 
 | Source | Chunk unit | Notes |
 |---|---|---|
-| Text PDF | Heading section | ≤800 tokens, 100-token overlap; never split tables/lists |
+| Text PDF | Heading section | ≤512 tokens, 100-token overlap; never split tables/lists |
 | Scanned build book | **One record per numbered step/page region** | Fields: `book, bag, page, step, parts, action`; bbox + image ref |
 | PPTX | One chunk per slide | Title + bullets + notes; slide image ref |
 | XLSX | One row | Header repeated |

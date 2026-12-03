@@ -11,7 +11,7 @@ The source set mixes prose, slide decks, spreadsheets, transcripts, web snapshot
 
 Chunk by the unit that carries meaning in each source:
 
-- Text PDFs: heading sections, up to 800 tokens with 100-token overlap; never split tables or lists.
+- Text PDFs: heading sections, up to 512 tokens with 100-token overlap; never split tables or lists.
 - Scanned build books: one record per numbered step or page region, with bounding box and image reference, capturing book, bag, page, step, parts, and action.
 - PPTX: one chunk per slide, including speaker notes.
 - XLSX: one row per chunk with the header repeated.
