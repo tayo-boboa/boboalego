@@ -1,0 +1,15 @@
+# Keep the OCR build context small: the image only needs src/bioglow and
+# docker/ocr/worker.py.
+.git
+.gitignore
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+data
+docs
+tests
+.env
+.pytest_cache
+.ruff_cache
+.mypy_cache

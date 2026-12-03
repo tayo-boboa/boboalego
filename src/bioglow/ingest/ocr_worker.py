@@ -1,0 +1,525 @@
+"""Render and OCR the scanned build books.
+
+The host renders pages with PyMuPDF and delegates the PaddleOCR pass to the
+Docker worker. No Paddle dependency is installed on the host.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Protocol, cast
+
+from bioglow.config import Settings
+
+
+@dataclass(frozen=True)
+class RenderedPage:
+    page: int
+    png_path: Path
+    width: float
+    height: float
+    width_px: int
+    height_px: int
+    dpi: int
+
+
+def render_pages(
+    pdf_path: Path,
+    doc_id: str,
+    out_dir: Path,
+    *,
+    dpi: int = 300,
+) -> list[RenderedPage]:
+    """Render every page to ``page-{n}.png`` and report both pixel and point size."""
+    import pymupdf
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rendered: list[RenderedPage] = []
+    document = pymupdf.open(pdf_path)  # type: ignore[no-untyped-call]
+    try:
+        for number, page in enumerate(document, start=1):  # type: ignore[arg-type, var-annotated]
+            pixmap = page.get_pixmap(dpi=dpi)
+            png_path = out_dir / f"page-{number}.png"
+            pixmap.save(png_path)
+            rendered.append(
+                RenderedPage(
+                    page=number,
+                    png_path=png_path,
+                    width=float(page.rect.width),
+                    height=float(page.rect.height),
+                    width_px=int(pixmap.width),
+                    height_px=int(pixmap.height),
+                    dpi=dpi,
+                )
+            )
+    finally:
+        document.close()  # type: ignore[no-untyped-call]
+    return rendered
+
+
+def normalize_page(
+    blocks: Sequence[Mapping[str, Any]],
+    *,
+    doc_id: str,
+    source_path: str,
+    page: int,
+    width: float,
+    height: float,
+    width_px: int,
+    height_px: int,
+    dpi: int,
+    threshold: float = 0.80,
+) -> dict[str, Any]:
+    """Turn raw OCR blocks into the stored page record.
+
+    Blocks arrive in the model's reading order and are kept in that order.
+    Bounding boxes are scaled from rendered pixels back to PDF points so
+    citations and the text-PDF extractor share one coordinate space.
+    Confidence is weighted by text length, so empty diagram boxes do not
+    drag a text page's mean down.
+    """
+    x_scale = width / width_px if width_px else 0.0
+    y_scale = height / height_px if height_px else 0.0
+    normalized: list[dict[str, Any]] = []
+    texts: list[str] = []
+    weighted = 0.0
+    weight = 0
+
+    for order, block in enumerate(blocks):
+        text = " ".join(str(block.get("text", "")).split())
+        confidence = float(block.get("confidence", 0.0) or 0.0)
+        x0, y0, x1, y1 = (float(value) for value in block.get("bbox", [0, 0, 0, 0]))
+        normalized.append(
+            {
+                "order": order,
+                "bbox": [
+                    round(x0 * x_scale, 2),
+                    round(y0 * y_scale, 2),
+                    round(x1 * x_scale, 2),
+                    round(y1 * y_scale, 2),
+                ],
+                "text": text,
+                "confidence": round(confidence, 4),
+                "type": str(block.get("type", "text")),
+            }
+        )
+        if text:
+            texts.append(text)
+            weighted += confidence * len(text)
+            weight += len(text)
+
+    mean_confidence = round(weighted / weight, 4) if weight else 0.0
+    flags: list[str] = []
+    if not texts:
+        flags.append("no_text")
+    if mean_confidence < threshold:
+        flags.append("low_confidence")
+
+    return {
+        "doc_id": doc_id,
+        "source_path": source_path,
+        "page": page,
+        "width": width,
+        "height": height,
+        "width_px": width_px,
+        "height_px": height_px,
+        "dpi": dpi,
+        "blocks": normalized,
+        "text": "\n".join(texts),
+        "mean_confidence": mean_confidence,
+        "low_confidence": "low_confidence" in flags,
+        "flags": flags,
+    }
+
+
+def parse_paddle_blocks(payload: Any) -> list[dict[str, Any]]:
+    """Convert a PaddleOCR PP-StructureV3 result to raw reading-order blocks.
+
+    PaddleOCR 3.x returns layout blocks in ``parsing_res_list``; older or
+    flattened results expose ``rec_texts`` / ``rec_scores`` / ``rec_boxes``.
+    The container calls this, so the host and image share one mapping.
+    """
+    data = _unwrap_payload(payload)
+    blocks: list[dict[str, Any]] = []
+    for item in _as_sequence(data.get("parsing_res_list")):
+        bbox = _field(item, "bbox")
+        if bbox is None:
+            continue
+        score = _field(item, "score")
+        blocks.append(
+            {
+                "bbox": [float(value) for value in bbox],
+                "text": str(_field(item, "content") or ""),
+                "confidence": float(score) if score is not None else 0.0,
+                "type": str(_field(item, "label") or "text"),
+            }
+        )
+    if blocks:
+        return blocks
+
+    ocr = data.get("overall_ocr_res")
+    if not isinstance(ocr, Mapping):
+        ocr = data
+    texts = _as_sequence(ocr.get("rec_texts"))
+    scores = _as_sequence(ocr.get("rec_scores"))
+    boxes = _as_sequence(ocr.get("rec_boxes"))
+    for text, score, box in zip(texts, scores, boxes, strict=False):
+        blocks.append(
+            {
+                "bbox": [float(value) for value in box],
+                "text": str(text),
+                "confidence": float(score),
+                "type": "text",
+            }
+        )
+    return blocks
+
+
+def _unwrap_payload(payload: Any) -> dict[str, Any]:
+    if isinstance(payload, Mapping):
+        nested = payload.get("res")
+        if isinstance(nested, Mapping):
+            return dict(nested)
+        return dict(payload)
+    data = getattr(payload, "json", None)
+    if callable(data):
+        data = data()
+    if isinstance(data, Mapping):
+        return _unwrap_payload(data)
+    return {}
+
+
+def _field(item: Any, name: str) -> Any:
+    if isinstance(item, Mapping):
+        return item.get(name)
+    return getattr(item, name, None)
+
+
+def _as_sequence(value: Any) -> list[Any]:
+    if isinstance(value, (list, tuple)):
+        return list(value)
+    return []
+
+
+class OcrRunner(Protocol):
+    def __call__(
+        self, image_paths: Sequence[Path]
+    ) -> Mapping[int, Sequence[Mapping[str, Any]]]:
+        """Return raw OCR blocks keyed by 1-based page number."""
+
+
+@dataclass(frozen=True)
+class OcrSummary:
+    doc_id: str
+    source_path: str
+    page_count: int
+    processed: int
+    skipped: int
+    flagged_pages: list[int]
+    mean_confidence: float
+    summary_path: Path
+
+
+def run_ocr(
+    pdf_path: Path,
+    doc_id: str,
+    source_path: str,
+    raw_dir: Path,
+    *,
+    runner: OcrRunner,
+    dpi: int = 300,
+    threshold: float = 0.80,
+    force: bool = False,
+    now: Callable[[], datetime] | None = None,
+) -> OcrSummary:
+    """Render, OCR, and store one ``page-{n}.json`` per page plus ``ocr.json``."""
+    rendered = render_pages(pdf_path, doc_id, raw_dir, dpi=dpi)
+    pending = [
+        page
+        for page in rendered
+        if force or not _page_is_current(raw_dir / f"page-{page.page}.json", page)
+    ]
+
+    if pending:
+        blocks_by_page = runner([page.png_path for page in pending])
+        for page in pending:
+            if page.page not in blocks_by_page:
+                raise RuntimeError(
+                    f"OCR runner returned no result for page {page.page}"
+                )
+            record = normalize_page(
+                blocks_by_page[page.page],
+                doc_id=doc_id,
+                source_path=source_path,
+                page=page.page,
+                width=page.width,
+                height=page.height,
+                width_px=page.width_px,
+                height_px=page.height_px,
+                dpi=dpi,
+                threshold=threshold,
+            )
+            (raw_dir / f"page-{page.page}.json").write_text(
+                json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+
+    records = [
+        _load_page(raw_dir / f"page-{page.page}.json") for page in rendered
+    ]
+    flagged_pages = [int(record["page"]) for record in records if record["low_confidence"]]
+    mean_confidence = (
+        round(sum(float(record["mean_confidence"]) for record in records) / len(records), 4)
+        if records
+        else 0.0
+    )
+    timestamp = (now or (lambda: datetime.now(UTC)))().isoformat(timespec="seconds")
+    summary_path = raw_dir / "ocr.json"
+    summary_path.write_text(
+        json.dumps(
+            {
+                "doc_id": doc_id,
+                "source_path": source_path,
+                "page_count": len(rendered),
+                "dpi": dpi,
+                "threshold": threshold,
+                "processed_at": timestamp,
+                "mean_confidence": mean_confidence,
+                "flagged_pages": flagged_pages,
+                "pages": [
+                    {
+                        "page": record["page"],
+                        "mean_confidence": record["mean_confidence"],
+                        "low_confidence": record["low_confidence"],
+                        "blocks": len(record["blocks"]),
+                        "flags": record["flags"],
+                    }
+                    for record in records
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return OcrSummary(
+        doc_id=doc_id,
+        source_path=source_path,
+        page_count=len(rendered),
+        processed=len(pending),
+        skipped=len(rendered) - len(pending),
+        flagged_pages=flagged_pages,
+        mean_confidence=mean_confidence,
+        summary_path=summary_path,
+    )
+
+
+def _page_is_current(path: Path, rendered: RenderedPage) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        record = _load_page(path)
+    except (json.JSONDecodeError, OSError):
+        return False
+    return (
+        record.get("page") == rendered.page
+        and record.get("dpi") == rendered.dpi
+        and record.get("width_px") == rendered.width_px
+        and record.get("height_px") == rendered.height_px
+    )
+
+
+def _load_page(path: Path) -> dict[str, Any]:
+    return cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
+
+
+CommandRunner = Callable[[Sequence[str], Path], None]
+
+
+def _run_subprocess(command: Sequence[str], output_dir: Path) -> None:
+    subprocess.run(list(command), check=True)
+
+
+class DockerOcrRunner:
+    """Run the PaddleOCR container and read its per-page block JSON."""
+
+    def __init__(
+        self,
+        *,
+        image: str = "bioglow-ocr:latest",
+        command_runner: CommandRunner | None = None,
+    ) -> None:
+        self.image = image
+        self._run = command_runner or _run_subprocess
+
+    def build_command(
+        self,
+        input_dir: Path,
+        output_dir: Path,
+        pages: Sequence[int],
+    ) -> list[str]:
+        return [
+            "docker",
+            "run",
+            "--rm",
+            "-v",
+            f"{input_dir}:/input:ro",
+            "-v",
+            f"{output_dir}:/output",
+            self.image,
+            "--input",
+            "/input",
+            "--output",
+            "/output",
+            "--pages",
+            ",".join(str(page) for page in pages),
+        ]
+
+    def __call__(
+        self, image_paths: Sequence[Path]
+    ) -> Mapping[int, Sequence[Mapping[str, Any]]]:
+        paths = list(image_paths)
+        if not paths:
+            return {}
+        input_dir = paths[0].parent
+        pages = [_page_number(path) for path in paths]
+        with tempfile.TemporaryDirectory(prefix="bioglow-ocr-") as tmp:
+            output_dir = Path(tmp)
+            self._run(self.build_command(input_dir, output_dir, pages), output_dir)
+            blocks: dict[int, list[Mapping[str, Any]]] = {}
+            for page in pages:
+                payload = _load_page(output_dir / f"page-{page}.json")
+                blocks[page] = list(payload.get("blocks", []))
+        return blocks
+
+
+def _page_number(path: Path) -> int:
+    return int(path.stem.rsplit("-", 1)[1])
+
+
+# Mirrors bioglow.ingest.pdf.DOC_IDS. Kept local so the Docker worker can
+# import this module without pulling in PyMuPDF.
+SCANNED_DOC_IDS = {
+    "biglow-buidling-instrction-visual-1.pdf": "build-visual-1",
+    "biglow-buidling-instrction-visual-2.pdf": "build-visual-2",
+}
+
+
+@dataclass(frozen=True)
+class ScannedDocument:
+    doc_id: str
+    source_path: str
+    pdf_path: Path
+
+
+def scanned_documents(settings: Settings) -> list[ScannedDocument]:
+    manifest_path = settings.data_dir / "manifest.json"
+    manifest = cast(
+        dict[str, Any], json.loads(manifest_path.read_text(encoding="utf-8"))
+    )
+    documents: list[ScannedDocument] = []
+    for entry in sorted(manifest.get("files", []), key=lambda item: str(item["path"])):
+        if entry.get("kind") != "pdf_scanned":
+            continue
+        source_path = str(entry["path"])
+        pdf_path = settings.source_dir / source_path
+        documents.append(
+            ScannedDocument(_scanned_doc_id(pdf_path), source_path, pdf_path)
+        )
+    return documents
+
+
+def _scanned_doc_id(path: Path) -> str:
+    if path.name in SCANNED_DOC_IDS:
+        return SCANNED_DOC_IDS[path.name]
+    return re.sub(r"[^a-z0-9]+", "-", path.stem.lower()).strip("-")
+
+
+def run_cli(
+    argv: Sequence[str] | None = None,
+    *,
+    settings: Settings | None = None,
+    runner: OcrRunner | None = None,
+) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Render and OCR the scanned build books."
+    )
+    parser.add_argument("--doc", default=None, help="comma-separated document IDs")
+    parser.add_argument("--all", action="store_true", help="process every scanned book")
+    parser.add_argument("--dpi", type=int, default=300)
+    parser.add_argument("--threshold", type=float, default=0.80)
+    parser.add_argument("--force", action="store_true", help="re-OCR existing pages")
+    parser.add_argument(
+        "--render-only", action="store_true", help="render PNGs without running OCR"
+    )
+    parser.add_argument("--image", default="bioglow-ocr:latest")
+    args = parser.parse_args(argv)
+
+    resolved = settings or Settings.from_env()
+    try:
+        available = scanned_documents(resolved)
+    except (OSError, json.JSONDecodeError, KeyError) as exc:
+        print(f"error: cannot read manifest: {exc}", file=sys.stderr)
+        return 2
+
+    if args.doc:
+        selected_ids = {item.strip() for item in args.doc.split(",") if item.strip()}
+        known = {document.doc_id for document in available}
+        unknown = selected_ids - known
+        if unknown:
+            print(
+                f"error: unknown document(s): {', '.join(sorted(unknown))}",
+                file=sys.stderr,
+            )
+            return 2
+        selected = [
+            document for document in available if document.doc_id in selected_ids
+        ]
+    else:
+        selected = available
+
+    if not selected:
+        print("error: no scanned documents found", file=sys.stderr)
+        return 2
+
+    ocr_runner = runner or DockerOcrRunner(image=args.image)
+    failures = 0
+    for document in selected:
+        raw_dir = resolved.data_dir / "raw" / document.doc_id
+        try:
+            if args.render_only:
+                pages = render_pages(
+                    document.pdf_path, document.doc_id, raw_dir, dpi=args.dpi
+                )
+                print(f"{document.doc_id}: {len(pages)} pages rendered")
+            else:
+                summary = run_ocr(
+                    document.pdf_path,
+                    document.doc_id,
+                    document.source_path,
+                    raw_dir,
+                    runner=ocr_runner,
+                    dpi=args.dpi,
+                    threshold=args.threshold,
+                    force=args.force,
+                )
+                print(
+                    f"{document.doc_id}: {summary.page_count} pages, "
+                    f"{summary.processed} processed, {summary.skipped} skipped, "
+                    f"{len(summary.flagged_pages)} flagged"
+                )
+        except Exception as exc:  # keep going so every document is reported
+            failures += 1
+            print(f"{document.doc_id}: {exc}", file=sys.stderr)
+    return 1 if failures else 0
