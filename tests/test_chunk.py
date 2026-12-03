@@ -542,6 +542,59 @@ class ChunkAllTests(unittest.TestCase):
         )
         self.assertEqual(pptx_chunk["sha256"], "pptx-hash")
 
+    def test_doc_filter_writes_only_selected_docs_and_dedupes_against_existing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw = root / "raw"
+            out = root / "chunks"
+            body = "Teams design a treehouse for their rainforest animal. " * 8
+            pdf = pdf_document(
+                [
+                    block("Session 4: Treehouse Camp", heading=True),
+                    block(body),
+                ]
+            )
+            pptx = pptx_document(
+                "slides-4",
+                [slide(1, "Session 4: Treehouse Camp", [body])],
+            )
+            (raw / "session-guide").mkdir(parents=True)
+            (raw / "session-guide" / "pages.json").write_text(json.dumps(pdf), encoding="utf-8")
+            (raw / "slides-4").mkdir(parents=True)
+            (raw / "slides-4" / "slides.json").write_text(json.dumps(pptx), encoding="utf-8")
+            manifest = {
+                "files": [
+                    {
+                        "path": "Session Material/bioglow-Team-Session-Guide.pdf",
+                        "sha256": "pdf-hash",
+                        "kind": "pdf",
+                    },
+                    {
+                        "path": (
+                            "Team-Curricullum/Session-Slides/"
+                            "fll-explore-bioglow-session-slides-4.pptx"
+                        ),
+                        "sha256": "pptx-hash",
+                        "kind": "pptx",
+                    },
+                ]
+            }
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            first = chunk_all(raw, out, manifest_path, doc_ids=["session-guide"])
+            guide_bytes = (out / "session-guide.jsonl").read_bytes()
+            second = chunk_all(raw, out, manifest_path, doc_ids=["slides-4"])
+            guide_after = (out / "session-guide.jsonl").read_bytes()
+            slides_text = (out / "slides-4.jsonl").read_text(encoding="utf-8")
+
+        self.assertEqual([entry["doc_id"] for entry in first], ["session-guide"])
+        self.assertEqual([entry["doc_id"] for entry in second], ["slides-4"])
+        self.assertEqual(second[0]["chunks"], 0)
+        self.assertEqual(second[0]["duplicates_skipped"], 1)
+        self.assertEqual(guide_after, guide_bytes)
+        self.assertEqual(slides_text, "")
+
 
 if __name__ == "__main__":
     unittest.main()

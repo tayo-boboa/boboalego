@@ -52,7 +52,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-004](T-004-pptx-and-xlsx-extraction.md) | [#4](https://github.com/tayo-boboa/boboalego/issues/4) | PPTX and XLSX extraction | M1 | T-002 | 0002 §4.3, §4.4, §5; 0010 | 0.5 day | Done |
 | [T-005](T-005-layout-aware-chunker-and-metadata.md) | [#5](https://github.com/tayo-boboa/boboalego/issues/5) | Layout-aware chunker and metadata | M1 | T-003, T-004 | 0002 §5, §6; ADR-0003 | 1 day | Done |
 | [T-006](T-006-embeddings-chroma-and-fts5-index.md) | [#6](https://github.com/tayo-boboa/boboalego/issues/6) | Embeddings, Chroma, and FTS5 index | M1 | T-005 | 0002 §3, §6; 0006 §3; ADR-0002 | 0.75 day | Done |
-| [T-007](T-007-ingestion-cli-and-report.md) | [#7](https://github.com/tayo-boboa/boboalego/issues/7) | Ingestion CLI and report | M1 | T-006 | 0002 §3, §7, §8; ING-07..ING-09 | 0.5 day | Todo |
+| [T-007](T-007-ingestion-cli-and-report.md) | [#7](https://github.com/tayo-boboa/boboalego/issues/7) | Ingestion CLI and report | M1 | T-006 | 0002 §3, §7, §8; ING-07..ING-09 | 0.5 day | Done |
 | [T-008](T-008-paddleocr-worker.md) | [#8](https://github.com/tayo-boboa/boboalego/issues/8) | PaddleOCR worker | M2 | T-002 | 0002 §4.2; ADR-0003; 0009 §2 | 1 day | Todo |
 | [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) | Build step records, vision captions, and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; FR-20 | 1.5 days | Todo |
 | [T-010](T-010-link-snapshot-and-approval-queue.md) | [#10](https://github.com/tayo-boboa/boboalego/issues/10) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Todo |

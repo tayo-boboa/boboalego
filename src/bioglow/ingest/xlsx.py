@@ -80,7 +80,7 @@ def extract_xlsx(path: Path, doc_id: str, source_label: str) -> dict[str, Any]:
     }
 
 
-def _normalized_records(document: dict[str, Any]) -> list[dict[str, Any]]:
+def normalized_records(document: dict[str, Any]) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     sequence = 0
     for sheet in document["sheets"]:
@@ -116,7 +116,7 @@ def extract_all_xlsx(source_dir: Path, out_dir: Path) -> list[dict[str, Any]]:
             json.dumps(record, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
-        records = _normalized_records(record)
+        records = normalized_records(record)
         (out_dir / doc_id / "records.jsonl").write_text(
             "".join(
                 json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n"
