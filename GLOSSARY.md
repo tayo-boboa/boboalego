@@ -75,3 +75,13 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 **Derived index**: A rebuildable copy of data used for retrieval. `member_profiles_v1` and `bioglow_v1` are derived indexes.
 
 **Profile embedding**: The vector representation of an avatar's short, non-evaluative profile, used to match content and ideas to that child. It does not replace the avatar record.
+
+**Build step**: A source-located unit of LEGO building instructions, identified by its document or book and any available bag, page, step, and substep markers.
+
+**Part concept**: A normalized type of LEGO part supported by source wording. Source labels and aliases are retained; an official part identifier is used only when the source establishes it.
+
+**Part occurrence**: One or more instances of a part concept used in a particular build step. It is distinct from the reusable part concept.
+
+**Step relation**: A source-grounded typed connection between a build step, action, part occurrence, or prior assembly, such as `uses`, `placed_on`, `attached_to`, or `precedes`. Spatial descriptions retain the source's frame.
+
+**Fact provenance**: The source locator and extraction/review information attached to a retrieved or extracted fact, so the fact can be checked against its source.

@@ -55,35 +55,20 @@ def page_fixture(blocks: list[dict]) -> dict:
 
 
 class DetectStepsTests(unittest.TestCase):
-    def test_plain_integers_near_margin_become_step_regions(self) -> None:
+    def test_plain_integer_near_margin_is_not_a_step(self) -> None:
+        # Part-list pages print part counts as bare integers ("2", "3") near the
+        # top-left; they are indistinguishable from step numbers by position, so
+        # only Paddle's "number" classification counts.
         page = page_fixture(
             [
-                block("1", [5.0, 5.0, 20.0, 20.0]),
-                block("Place the axle here", [30.0, 5.0, 150.0, 25.0]),
-                block("2", [5.0, 40.0, 20.0, 55.0]),
-                block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
+                block("2", [5.0, 5.0, 20.0, 20.0]),
+                block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
             ]
         )
 
         regions = detect_steps(page)
 
-        self.assertEqual([r.step for r in regions], [1, 2])
-        self.assertEqual(regions[0].ocr_text, "1\nPlace the axle here")
-        self.assertEqual(regions[1].ocr_text, "2\nAttach the wheel")
-        self.assertEqual(regions[0].bbox, [5.0, 5.0, 150.0, 25.0])
-
-    def test_circled_number_is_detected_without_margin(self) -> None:
-        page = page_fixture(
-            [
-                block("\u2460", [90.0, 40.0, 110.0, 60.0]),
-                block("Snap the bricks", [120.0, 40.0, 190.0, 60.0]),
-            ]
-        )
-
-        regions = detect_steps(page)
-
-        self.assertEqual([r.step for r in regions], [1])
-        self.assertIn("Snap the bricks", regions[0].ocr_text)
+        self.assertEqual([r.step for r in regions], [None])
 
     def test_plain_integer_away_from_margin_is_not_a_step(self) -> None:
         page = page_fixture(
@@ -98,11 +83,24 @@ class DetectStepsTests(unittest.TestCase):
         self.assertEqual([r.step for r in regions], [None])
         self.assertIn("Use 4 bricks", regions[0].ocr_text)
 
+    def test_circled_number_is_detected_without_margin(self) -> None:
+        page = page_fixture(
+            [
+                block("\u2460", [90.0, 40.0, 110.0, 60.0]),
+                block("Snap the bricks", [120.0, 40.0, 190.0, 60.0]),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([r.step for r in regions], [1])
+        self.assertIn("Snap the bricks", regions[0].ocr_text)
+
     def test_book_and_bag_markers_are_captured(self) -> None:
         page = page_fixture(
             [
                 block("Book 1 Bag 2", [5.0, 5.0, 80.0, 20.0]),
-                block("1", [5.0, 30.0, 20.0, 45.0]),
+                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
                 block("Start building", [30.0, 30.0, 150.0, 50.0]),
             ]
         )
@@ -125,6 +123,30 @@ class DetectStepsTests(unittest.TestCase):
         self.assertEqual(len(regions), 1)
         self.assertIsNone(regions[0].step)
         self.assertEqual(regions[0].bbox, [40.0, 40.0, 160.0, 60.0])
+
+    def test_number_type_block_in_lower_corner_is_a_step(self) -> None:
+        page = page_fixture(
+            [
+                block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
+                block("5", [170.0, 90.0, 190.0, 96.0], type_="number"),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([r.step for r in regions], [5])
+
+    def test_number_type_block_in_footer_is_not_a_step(self) -> None:
+        page = page_fixture(
+            [
+                block("A diagram", [30.0, 30.0, 150.0, 70.0]),
+                block("46", [130.0, 98.0, 140.0, 100.0], type_="number"),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([r.step for r in regions], [None])
 
 
 class CropRegionTests(unittest.TestCase):
@@ -290,9 +312,9 @@ class MergeAndChunkTests(unittest.TestCase):
     def test_build_step_chunks_emit_step_metadata_and_ids(self) -> None:
         page = page_fixture(
             [
-                block("1", [5.0, 5.0, 20.0, 20.0]),
+                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
                 block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
-                block("2", [5.0, 40.0, 20.0, 55.0]),
+                block("2", [5.0, 90.0, 20.0, 96.0], type_="number"),
                 block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
             ]
         )
@@ -408,9 +430,9 @@ class RunDocumentTests(unittest.TestCase):
             "build-visual-1",
             1,
             [
-                block("1", [5.0, 5.0, 20.0, 20.0]),
+                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
                 block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
-                block("2", [5.0, 40.0, 20.0, 55.0]),
+                block("2", [5.0, 90.0, 20.0, 96.0], type_="number"),
                 block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
             ],
         )
@@ -452,7 +474,10 @@ class RunDocumentTests(unittest.TestCase):
         self._write_page(
             "build-visual-1",
             1,
-            [block("1", [5.0, 5.0, 20.0,20.0]), block("Step one", [30.0, 5.0, 150.0, 25.0])],
+            [
+                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("Step one", [30.0, 5.0, 150.0, 25.0]),
+            ],
             low=True,
         )
 
@@ -474,7 +499,9 @@ class RunDocumentTests(unittest.TestCase):
         self.assertIn("[VISION]\nCheck the page image with your coach.", chunk["text"])
 
     def test_run_cli_uses_injected_captioner(self) -> None:
-        self._write_page("build-visual-1", 1, [block("1", [5.0, 5.0, 20.0, 20.0])])
+        self._write_page(
+            "build-visual-1", 1, [block("1", [5.0, 90.0, 20.0, 96.0], type_="number")]
+        )
         (self.settings.data_dir / "manifest.json").write_text(
             json.dumps(
                 {

@@ -1,10 +1,10 @@
 # V1 Implementation Specification — BIOGLOW Companion
 
 - **Status:** Accepted for build
-- **Version:** 0.1
-- **Date:** 2026-11-28
+- **Version:** 0.2
+- **Date:** 2026-12-03
 - **Design record:** `docs/design/0001-bioglow-companion.md`
-- **Decisions:** `docs/adr/0001`–`0009`
+- **Decisions:** `docs/adr/0001`–`0010`
 - **Glossary:** `GLOSSARY.md`
 
 ## 1. Purpose
@@ -310,7 +310,7 @@ Accessibility: 44 px targets, captions for audio, no colour-only meaning, keyboa
 ### M2 — Scanned, links, video
 
 - M2.1 Docker OCR worker (PaddleOCR PP-StructureV3)
-- M2.2 Step records + vision captions for 128 pages
+- M2.2 Source-located step records with typed part/action relations for 128 pages; targeted ingestion vision only for unresolved image-grounded fields or QA
 - M2.3 Build Mode page assets
 - M2.4 Link fetch, snapshot, approval queue
 - M2.5 Whisper transcripts for 11 videos

@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-28
+- **Build-knowledge amendment:** ADR-0010 (2026-12-03)
 - **Repo:** `boboalego`
 - **Working name:** BIOGLOW Companion (placeholder; source files spell the season "biglow")
 - **Source of truth:** `docs/source/First-Inspires/First-Inspires/`
@@ -120,7 +121,7 @@ Four kid-facing surfaces plus a coach surface.
 | Source | Count | Treatment | Rights |
 |---|---|---|---|
 | Local text PDFs | 7 | Full text, page-cited | Provided materials |
-| Scanned build books | 2 × 64 pp | OCR + step records + vision captions | Provided materials |
+| Scanned build books | 2 × 64 pp | OCR + source-located step records and typed part/action relations; targeted vision only for unresolved image-grounded fields or QA | Provided materials |
 | PPTX decks | 11 (152 slides) | Slide text + notes; optional slide image | Provided materials |
 | Workbook XLSX | 1 (2 sheets) | Row records | Provided materials |
 | Facilitator MP4 | 11 | Whisper transcripts | Provided materials |
@@ -151,7 +152,7 @@ Notes:
 | Type | Method |
 |---|---|
 | Text PDF | PyMuPDF per page; retain page number, headings, reading order |
-| Scanned PDF | Render at 300 dpi → PaddleOCR PP-StructureV3 (layout boxes, reading order) → vision caption per page/step |
+| Scanned PDF | Render at 300 dpi → PaddleOCR PP-StructureV3 (layout boxes, reading order) → source-located typed step facts; targeted ingestion vision only for unresolved fields or QA |
 | PPTX | Slide XML text + speaker notes; optional slide render for captions |
 | XLSX | Sheet → header-repeated row records |
 | MP4 | Whisper transcript with timestamps; align to deck/session by filename |
@@ -167,7 +168,7 @@ Layout is used where it carries meaning; semantic boundaries elsewhere. No blind
 | Source | Chunk unit | Notes |
 |---|---|---|
 | Text PDF | Heading section | ≤512 tokens, 100-token overlap; never split tables/lists |
-| Scanned build book | **One record per numbered step/page region** | Fields: `book, bag, page, step, parts, action`; bbox + image ref |
+| Scanned build book | **One record per numbered step/page region** | Fields: `book, bag, page, step, part concepts/occurrences, actions, relations`; per-fact provenance, bbox + image ref |
 | PPTX | One chunk per slide | Title + bullets + notes; slide image ref |
 | XLSX | One row | Header repeated |
 | Transcript | 30–60 s sentence window | Timestamp range |
@@ -280,7 +281,7 @@ Approximately **1,200–1,600 chunks** across all sources.
 │                        └────────────────────► OpenAI / Gemini                │
 │                                                                              │
 │  Ingestion worker (Docker, Python 3.11)                                      │
-│    PaddleOCR PP-StructureV3 + vision captions → chunks → embeddings          │
+│    PaddleOCR PP-StructureV3 + typed step facts → chunks → embeddings        │
 │                                                                              │
 │  media/ (working copies) ──► GoHighLevel Media API ──► embedded player       │
 │  ngrok tunnel ──► remote laptop/tablet access                                │
@@ -348,7 +349,7 @@ Why not store avatars only in Chroma: embeddings are lossy, have no uniqueness o
 - Remote: ngrok tunnel (free tier shows an interstitial warning page; acceptable for testing only).
 - Offline: banner + cached session pack + retrieval-only answers.
 - Backup: SQLite + `chroma/` + `media/` to external drive.
-- Cost estimate: **$5–15/month** plus ~**$2 one-time** for vision captioning.
+- Cost estimate: **$5–15/month**; targeted ingestion vision has variable one-time cost. Build Mode and build-backed retrieval/games do not call vision at runtime.
 - Git: source binaries are tracked in git by decision (ADR-0008); `data/manifest.json` records their hashes for ingestion integrity.
 
 ## 14. Acceptance criteria
@@ -370,7 +371,7 @@ Why not store avatars only in Chroma: embeddings are lossy, have no uniqueness o
 |---|---|---|
 | M0 | Scaffold, Python 3.12 env, config, manifest | Repo runs |
 | M1 | PDF/PPTX/XLSX ingestion, layout chunks, embeddings | All local docs cited |
-| M2 | PaddleOCR + vision captions, link snapshots, transcripts | Spot-check passes |
+| M2 | PaddleOCR + schema-first build records, targeted vision QA, link snapshots, transcripts | Source-located step and relation spot-check passes |
 | M3 | Hybrid retrieval, 10-question eval, plan generator | Plan matches Guide |
 | M4 | Kiosk UI, avatars, Deck view, Ask, voice | Answer <5 s |
 | M5 | Idea Lab co-creation, projects, light editor, WIP limit | Upload → recall |
@@ -383,7 +384,7 @@ Roughly **4 weeks part-time**.
 | Risk | Mitigation |
 |---|---|
 | PaddleOCR unsupported on Python 3.15 | Docker image with Python 3.11 |
-| OCR misreads dense build diagrams | Vision captions + manual spot-check; Build Mode shows source page |
+| OCR or relation extraction misreads dense build diagrams | Preserve source page/crop, explicit uncertainty, targeted vision for unresolved fields, and manual spot-check |
 | 5-year-old speech recognition | Tap-to-choose fallback; short prompts |
 | GHL CDN URLs expose clips | Coach approval, no public gallery, short retention (residual risk accepted) |
 | ngrok free interstitial confuses kids | Testing only; stable tunnel before regular use |

@@ -1,9 +1,9 @@
 # 0002 — Ingestion and Knowledge Base Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.0
-- **Date:** 2026-11-28
-- **Depends on:** design §5–§7, ADR-0002, ADR-0003, ADR-0008
+- **Version:** 1.1
+- **Date:** 2026-12-03
+- **Depends on:** design §5–§7, ADR-0002, ADR-0003, ADR-0008, ADR-0010; spec 0011
 - **Umbrella requirements:** FR-16, FR-17, FR-20, NFR-03, NFR-10
 
 ## 1. Scope
@@ -81,10 +81,11 @@ manifest → plan → extract → normalize → chunk → embed → index → QA
 3. Detect step numbers: standalone integers 1–99 near the left/top margin, or circled numbers.
 4. Detect book/bag markers (`Book 1`, `Bag 2`).
 5. For each step, union the step block with adjacent diagram blocks into one crop.
-6. Send the crop to the vision model with a fixed prompt: describe parts (colour, shape, approximate count), placement, and action; do not invent.
-7. Store OCR text and caption separately; merge into `text` with `[OCR]` and `[VISION]` labels.
-8. If no step number is detected, emit one page-level record with `step=null`.
-9. Flag pages with OCR confidence < 0.80 or missing caption.
+6. Normalize source-supported instructions into a typed build-step record: step order, part concepts and occurrences, actions, and relations. Keep exact source wording and link each populated fact to its text span or diagram bbox/crop.
+7. Preserve ambiguous references and missing values as `unknown`/`unresolved`; do not infer official part IDs, counts, colours, or geometry without evidence.
+8. Vision may be used during ingestion only for unresolved image-grounded fields or sampled QA. A prose caption is not required for every step. Store visual observations separately from OCR/source text and identify their extraction method and review state.
+9. If no step number is detected, emit one page-level record with `step=null`.
+10. Flag pages with OCR confidence < 0.80, missing source locators, or unresolved fields that need review. Missing vision captions are not a failure.
 
 Build Mode assets: page PNG + step crop path stored in metadata.
 
@@ -130,7 +131,7 @@ Build Mode assets: page PNG + step crop path stored in metadata.
 | Source | Unit | Rules |
 |---|---|---|
 | Text PDF | Heading section | Merge paragraphs to ≤512 tokens; 100-token overlap; never split a table or list; min 50 tokens |
-| Build book | One numbered step | Step text + vision caption + bbox + crop path; never split a step |
+| Build book | One numbered step | Source text + typed facts/relations + provenance + bbox/crop path; optional targeted vision observations; never split a step |
 | PPTX | One slide | Title + bullets + notes; split by bullet only if >512 tokens |
 | XLSX | One row | Header prefix + row values |
 | Transcript | 30–60 s window | Sentence boundary; ≤400 tokens; timestamp range |
@@ -189,6 +190,8 @@ book-03#meta
 | Link fetch | Every URL has a recorded status; failures listed |
 | Approval state | No unapproved external chunk visible to kid retrieval |
 | Determinism | Re-running unchanged input produces identical chunk IDs and text |
+| Build fact provenance | Every populated part/action/relation has a source text span or diagram locator and extraction/review state |
+| Build uncertainty | Ambiguous or absent facts remain unknown/unresolved and are listed; no unsupported relation is emitted as fact |
 
 Report: `data/reports/ingest-{timestamp}.json` with counts, failures, flagged pages, and durations.
 
@@ -217,3 +220,5 @@ python scripts/ingest.py --resume
 | ING-10 | Chunk IDs follow the formats in §5 |
 | ING-11 | No source file is modified during ingestion |
 | ING-12 | Total chunk count is reported and within 1,000–2,000 |
+| ING-13 | Every detected build step has a source-located typed record; each populated part/action/relation has evidence and uncertainty/review state |
+| ING-14 | Missing vision captions do not fail build ingestion; any targeted vision observation is stored separately from source text |

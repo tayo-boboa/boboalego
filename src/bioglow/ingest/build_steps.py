@@ -31,8 +31,13 @@ CAPTION_PROMPT = (
 STEP_NUMBER_PATTERN = re.compile(r"^(?:step\s*)?(\d{1,2})\.?$", re.IGNORECASE)
 BOOK_BAG_PATTERN = re.compile(r"\b(book|bag)\s*(\d+)\b", re.IGNORECASE)
 
-LEFT_MARGIN_RATIO = 0.35
-TOP_MARGIN_RATIO = 0.35
+# Paddle's layout model labels step numbers with the "number" type. These
+# build books print the step number in the page's lower corner (~0.90 of
+# height); page numbers sit lower still in the footer strip (~0.98) and must be
+# excluded.
+STEP_BAND_TOP = 0.70
+FOOTER_TOP = 0.96
+HEADER_BOTTOM = 0.06
 
 _CIRCLED = {chr(0x2460 + offset): number for offset, number in enumerate(range(1, 21))}
 
@@ -57,9 +62,40 @@ def _step_number(text: str) -> int | None:
     return number if 1 <= number <= 99 else None
 
 
-def _near_margin(bbox: list[float], width: float, height: float) -> bool:
-    x0, y0 = bbox[0], bbox[1]
-    return x0 <= width * LEFT_MARGIN_RATIO or y0 <= height * TOP_MARGIN_RATIO
+def _is_step_marker(block: dict[str, Any], width: float, height: float) -> int | None:
+    """Return the step number if ``block`` is a step-number marker, else None.
+
+    Paddle's layout model labels step numbers with the ``number`` type and
+    prints them in the page's lower corner; the footer strip holds page numbers
+    and must be excluded. Circled numbers (①–⑳) are markers by the spec.
+    Standalone plain integers are *not* markers: part-list pages use the same
+    shape for part counts ("1×", "2×", a bare "2"), so position alone cannot
+    tell them apart from step numbers.
+    """
+    text = str(block.get("text", "")).strip()
+    number = _step_number(text)
+    if number is None:
+        return None
+    bbox = list(block.get("bbox", [0, 0, 0, 0]))
+    _, y0, _, y1 = (float(value) for value in bbox)
+    if block.get("type") == "number":
+        if STEP_BAND_TOP * height <= y0 and y1 <= FOOTER_TOP * height:
+            return number
+        return None
+    if text in _CIRCLED:
+        if HEADER_BOTTOM * height < y1 and y0 < FOOTER_TOP * height:
+            return number
+        return None
+    return None
+
+
+def _is_content_block(block: dict[str, Any], width: float, height: float) -> bool:
+    """Whether a block belongs in a step region (not a header/footer)."""
+    if block.get("type") in {"footer", "header"}:
+        return False
+    bbox = list(block.get("bbox", [0, 0, 0, 0]))
+    _, y0, _, y1 = (float(value) for value in bbox)
+    return not (y0 >= FOOTER_TOP * height or y1 <= HEADER_BOTTOM * height)
 
 
 def _union_bbox(blocks: list[dict[str, Any]]) -> list[float]:
@@ -157,20 +193,17 @@ def detect_steps(page: dict[str, Any]) -> list[StepRegion]:
 
     marker_indices: list[int] = []
     for index, block in enumerate(blocks):
-        text = str(block.get("text", ""))
-        number = _step_number(text)
-        if number is None:
-            continue
-        # Circled numbers are always markers; plain integers need a margin.
-        if text.strip() in _CIRCLED or _near_margin(list(block["bbox"]), width, height):
+        if _is_step_marker(block, width, height) is not None:
             marker_indices.append(index)
+
+    content = [block for block in blocks if _is_content_block(block, width, height)]
 
     if not marker_indices:
         return [
             StepRegion(
                 step=None,
-                bbox=_union_bbox(blocks) if blocks else [0.0, 0.0, width, height],
-                ocr_text=_join_text(blocks),
+                bbox=_union_bbox(content) if content else [0.0, 0.0, width, height],
+                ocr_text=_join_text(content),
                 book=book,
                 bag=bag,
             )
@@ -180,7 +213,9 @@ def detect_steps(page: dict[str, Any]) -> list[StepRegion]:
     for position, marker in enumerate(marker_indices):
         start = 0 if position == 0 else marker
         end = marker_indices[position + 1] if position + 1 < len(marker_indices) else len(blocks)
-        region_blocks = blocks[start:end]
+        region_blocks = [
+            block for block in blocks[start:end] if _is_content_block(block, width, height)
+        ]
         number = _step_number(str(blocks[marker].get("text", "")))
         regions.append(
             StepRegion(

@@ -36,10 +36,12 @@ Convert scanned pages into step-level, captioned build records.
 
 ### Seams (approved defaults)
 
-- `detect_steps(page) -> list[StepRegion]` — pure. Standalone integers 1–99
-  near the left/top margin (or circled ①–⑳ anywhere) become step markers; a
-  region spans from its marker to the block before the next marker. `Book N`
-  and `Bag N` are captured page-wide. No marker → one `step=None` region.
+- `detect_steps(page) -> list[StepRegion]` — pure. Step numbers are Paddle's
+  `number` layout blocks in the page's lower corner, plus circled ①–⑳; footer
+  page numbers and part counts are excluded. A region spans from its marker to
+  the block before the next marker (header/footer blocks are dropped from the
+  region). `Book N` and `Bag N` are captured page-wide. No marker → one
+  `step=None` region.
 - `crop_region(page_png, page, region, out_path)` — PIL crop; scales PDF
   points to pixels, pads, clamps to the page, writes `page-{n}-step-{s}.png`.
 - `VisionCaptioner` protocol + `OpenAIVisionCaptioner` / `GeminiVisionCaptioner`
@@ -55,12 +57,28 @@ Convert scanned pages into step-level, captioned build records.
   `data/raw/{doc}/steps.json`, and `data/chunks/{doc}.jsonl`. Caption failures
   emit the placeholder and flag the page; low-confidence pages are listed.
 
+### Real-data detection findings
+
+The spec's "standalone integers 1–99 near the left/top margin" heuristic is
+ambiguous on the real corpus: part-list pages print part counts ("1×", "2×",
+a bare "2") that look identical to step numbers by position. Paddle's layout
+model, however, reliably classifies step numbers with the `number` type in the
+page's lower corner. `detect_steps` therefore trusts the `number` type (plus
+circled numbers) and drops the plain-integer fallback — a documented deviation
+from 0002 §4.2.3.
+
+Measured over all 128 pages: **0 false positives, 0 step/page mismatches**.
+build-visual-1 has 47 step pages and 17 part-list/cover pages (step=None);
+build-visual-2 has 40 step pages and 24 part-list/cover pages. The step number
+equals the page number throughout (one step per page).
+
 ### Status
 
-Host side and captioner adapters are complete and tested against synthetic
-T-008 fixtures with an injected fake captioner (21 tests; full suite green;
-`ruff` and `mypy --strict` clean). The real 128-page run depends on (1) the
-T-008 OCR JSONs and (2) one vision key (OpenAI primary or Gemini fallback).
+All seams are implemented and tested (23 tests; full suite green; `ruff` and
+`mypy --strict` clean). Step detection and cropping are verified end-to-end on
+the real OCR data with an injected fake captioner. Remaining: (1) the 10-page
+manual spot-check for step detection, and (2) the real vision-caption pass,
+which needs one vision key.
 
 ### Vision keys
 
