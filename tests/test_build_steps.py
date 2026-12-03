@@ -1,0 +1,502 @@
+from __future__ import annotations
+
+import base64
+import json
+import sys
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+import httpx  # noqa: E402
+from PIL import Image  # noqa: E402
+
+from bioglow.config import Settings  # noqa: E402
+from bioglow.ingest.build_steps import (  # noqa: E402
+    CAPTION_PROMPT,
+    PLACEHOLDER_CAPTION,
+    FallbackCaptioner,
+    GeminiVisionCaptioner,
+    OpenAIVisionCaptioner,
+    StepRegion,
+    build_captioner,
+    build_step_chunks,
+    crop_region,
+    detect_steps,
+    merge_text,
+    run_cli,
+    run_document,
+)
+
+
+def block(text: str, bbox: list[float], confidence: float = 0.9, type_: str = "text"):
+    return {"text": text, "bbox": bbox, "confidence": confidence, "type": type_}
+
+
+def page_fixture(blocks: list[dict]) -> dict:
+    return {
+        "doc_id": "build-visual-1",
+        "source_path": "Session Material/biglow-buidling-instrction-visual-1.pdf",
+        "page": 23,
+        "width": 200.0,
+        "height": 100.0,
+        "width_px": 1000,
+        "height_px": 500,
+        "dpi": 300,
+        "blocks": blocks,
+        "text": "\n".join(b["text"] for b in blocks if b["text"].strip()),
+        "mean_confidence": 0.9,
+        "low_confidence": False,
+        "flags": [],
+    }
+
+
+class DetectStepsTests(unittest.TestCase):
+    def test_plain_integers_near_margin_become_step_regions(self) -> None:
+        page = page_fixture(
+            [
+                block("1", [5.0, 5.0, 20.0, 20.0]),
+                block("Place the axle here", [30.0, 5.0, 150.0, 25.0]),
+                block("2", [5.0, 40.0, 20.0, 55.0]),
+                block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([r.step for r in regions], [1, 2])
+        self.assertEqual(regions[0].ocr_text, "1\nPlace the axle here")
+        self.assertEqual(regions[1].ocr_text, "2\nAttach the wheel")
+        self.assertEqual(regions[0].bbox, [5.0, 5.0, 150.0, 25.0])
+
+    def test_circled_number_is_detected_without_margin(self) -> None:
+        page = page_fixture(
+            [
+                block("\u2460", [90.0, 40.0, 110.0, 60.0]),
+                block("Snap the bricks", [120.0, 40.0, 190.0, 60.0]),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([r.step for r in regions], [1])
+        self.assertIn("Snap the bricks", regions[0].ocr_text)
+
+    def test_plain_integer_away_from_margin_is_not_a_step(self) -> None:
+        page = page_fixture(
+            [
+                block("Use 4 bricks in total", [60.0, 40.0, 180.0, 60.0]),
+                block("Connect them firmly", [60.0, 65.0, 180.0, 80.0]),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([r.step for r in regions], [None])
+        self.assertIn("Use 4 bricks", regions[0].ocr_text)
+
+    def test_book_and_bag_markers_are_captured(self) -> None:
+        page = page_fixture(
+            [
+                block("Book 1 Bag 2", [5.0, 5.0, 80.0, 20.0]),
+                block("1", [5.0, 30.0, 20.0, 45.0]),
+                block("Start building", [30.0, 30.0, 150.0, 50.0]),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual(regions[0].book, 1)
+        self.assertEqual(regions[0].bag, 2)
+        self.assertEqual(regions[0].step, 1)
+
+    def test_page_without_steps_emits_one_null_step_region(self) -> None:
+        page = page_fixture(
+            [
+                block("A cover page", [40.0, 40.0, 160.0, 60.0]),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual(len(regions), 1)
+        self.assertIsNone(regions[0].step)
+        self.assertEqual(regions[0].bbox, [40.0, 40.0, 160.0, 60.0])
+
+
+class CropRegionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.root = Path(self._tmp.name)
+        self.png = self.root / "page-23.png"
+        Image.new("RGB", (1000, 500), "white").save(self.png)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_scales_points_to_pixels_and_crops(self) -> None:
+        page = page_fixture([])
+        region = StepRegion(step=1, bbox=[5.0, 5.0, 20.0, 20.0], ocr_text="1", book=None, bag=None)
+
+        out = crop_region(self.png, page, region, self.root / "page-23-step-01.png", padding=0)
+
+        self.assertTrue(out.is_file())
+        with Image.open(out) as image:
+            self.assertEqual(image.size, (75, 75))
+
+    def test_padding_is_clamped_to_the_page_edges(self) -> None:
+        page = page_fixture([])
+        region = StepRegion(
+            step=2, bbox=[190.0, 90.0, 200.0, 100.0], ocr_text="2", book=None, bag=None
+        )
+
+        out = crop_region(self.png, page, region, self.root / "page-23-step-02.png", padding=20)
+
+        with Image.open(out) as image:
+            self.assertEqual(image.size, (70, 70))
+
+
+class CaptionerTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.root = Path(self._tmp.name)
+        self.png = self.root / "crop.png"
+        self.png.write_bytes(b"fakepng")
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_prompt_tells_the_model_not_to_invent(self) -> None:
+        self.assertIn("Do not invent", CAPTION_PROMPT)
+
+    def test_openai_captioner_sends_prompt_and_image_and_returns_text(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            payload = json.loads(request.content)
+            content = payload["messages"][0]["content"]
+            self.assertTrue(any(item.get("type") == "text" for item in content))
+            self.assertTrue(any(item.get("type") == "image_url" for item in content))
+            image_url = next(
+                item["image_url"]["url"] for item in content if item.get("type") == "image_url"
+            )
+            self.assertTrue(image_url.startswith("data:image/png;base64,"))
+            self.assertEqual(payload["temperature"], 0)
+            return httpx.Response(
+                200,
+                json={"choices": [{"message": {"content": "A blue axle."}}]},
+            )
+
+        captioner = OpenAIVisionCaptioner(
+            api_key="sk-test", model="gpt-4o-mini", transport=httpx.MockTransport(handler)
+        )
+
+        self.assertEqual(captioner.caption(self.png), "A blue axle.")
+
+    def test_gemini_captioner_sends_inline_image_and_returns_text(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.assertIn(":generateContent", str(request.url))
+            self.assertIn("key=test", str(request.url))
+            payload = json.loads(request.content)
+            parts = payload["contents"][0]["parts"]
+            self.assertTrue(any("text" in part for part in parts))
+            self.assertTrue(any("inline_data" in part for part in parts))
+            inline = next(part["inline_data"] for part in parts if "inline_data" in part)
+            self.assertEqual(inline["mime_type"], "image/png")
+            self.assertEqual(inline["data"], base64.b64encode(b"fakepng").decode())
+            return httpx.Response(
+                200,
+                json={"candidates": [{"content": {"parts": [{"text": "Two wheels."}]}}]},
+            )
+
+        captioner = GeminiVisionCaptioner(
+            api_key="test", model="gemini-2.0-flash", transport=httpx.MockTransport(handler)
+        )
+
+        self.assertEqual(captioner.caption(self.png), "Two wheels.")
+
+    def test_fallback_captioner_tries_the_next_provider_on_failure(self) -> None:
+        class Boom:
+            def caption(self, image_path: Path) -> str:
+                raise RuntimeError("boom")
+
+        class Good:
+            def caption(self, image_path: Path) -> str:
+                return "A brick."
+
+        self.assertEqual(FallbackCaptioner([Boom(), Good()]).caption(self.png), "A brick.")
+
+    def test_fallback_captioner_stops_at_the_first_success(self) -> None:
+        class Good:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def caption(self, image_path: Path) -> str:
+                self.calls += 1
+                return "First."
+
+        class Never:
+            def caption(self, image_path: Path) -> str:
+                raise AssertionError("must not be called")
+
+        first = Good()
+        self.assertEqual(FallbackCaptioner([first, Never()]).caption(self.png), "First.")
+        self.assertEqual(first.calls, 1)
+
+    def test_build_captioner_composes_by_provider(self) -> None:
+        openai_only = replace(
+            Settings.from_env(),
+            llm_provider="openai",
+            openai_api_key="sk",
+            gemini_api_key=None,
+        )
+        self.assertIsInstance(build_captioner(openai_only), OpenAIVisionCaptioner)
+
+        both = replace(
+            Settings.from_env(),
+            llm_provider="openai",
+            openai_api_key="sk",
+            gemini_api_key="g",
+        )
+        wrapped = build_captioner(both)
+        self.assertIsInstance(wrapped, FallbackCaptioner)
+
+        gemini_only = replace(
+            Settings.from_env(),
+            llm_provider="gemini",
+            openai_api_key=None,
+            gemini_api_key="g",
+        )
+        self.assertIsInstance(build_captioner(gemini_only), GeminiVisionCaptioner)
+
+
+class MergeAndChunkTests(unittest.TestCase):
+    def test_merge_text_labels_ocr_and_vision(self) -> None:
+        text = merge_text("1\nPlace the axle", "A blue axle goes on the red beam.")
+
+        self.assertIn("[OCR]", text)
+        self.assertIn("[VISION]", text)
+        self.assertIn("Place the axle", text)
+        self.assertIn("A blue axle", text)
+        self.assertLess(text.index("[OCR]"), text.index("[VISION]"))
+
+    def test_merge_text_without_ocr_keeps_only_vision(self) -> None:
+        text = merge_text("", "Two wheels.")
+
+        self.assertNotIn("[OCR]", text)
+        self.assertIn("[VISION]", text)
+
+    def test_build_step_chunks_emit_step_metadata_and_ids(self) -> None:
+        page = page_fixture(
+            [
+                block("1", [5.0, 5.0, 20.0, 20.0]),
+                block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
+                block("2", [5.0, 40.0, 20.0, 55.0]),
+                block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
+            ]
+        )
+        regions = detect_steps(page)
+
+        chunks = build_step_chunks(
+            page,
+            regions,
+            captions=["A blue axle.", "A yellow wheel."],
+            crop_paths=[
+                "data/media/build/build-visual-1/page-23-step-01.png",
+                "data/media/build/build-visual-1/page-23-step-02.png",
+            ],
+            source_path="Session Material/biglow-buidling-instrction-visual-1.pdf",
+            sha256="abc123",
+        )
+
+        self.assertEqual([c["step"] for c in chunks], [1, 2])
+        self.assertEqual(chunks[0]["chunk_id"], "build-visual-1#p023-step01")
+        self.assertEqual(chunks[1]["chunk_id"], "build-visual-1#p023-step02")
+        for chunk in chunks:
+            self.assertEqual(chunk["doc_type"], "pdf_scanned")
+            self.assertEqual(chunk["page"], 23)
+            self.assertEqual(chunk["doc_id"], "build-visual-1")
+            self.assertIsNotNone(chunk["bbox"])
+            self.assertTrue(chunk["crop_path"])
+            self.assertIn("[OCR]", chunk["text"])
+            self.assertIn("[VISION]", chunk["text"])
+
+    def test_build_step_chunks_emit_page_level_record_when_step_is_none(self) -> None:
+        page = page_fixture([block("A cover page", [40.0, 40.0, 160.0, 60.0])])
+        regions = detect_steps(page)
+
+        chunks = build_step_chunks(
+            page,
+            regions,
+            captions=["A cover."],
+            crop_paths=["data/media/build/build-visual-1/page-23.png"],
+            source_path="Session Material/biglow-buidling-instrction-visual-1.pdf",
+            sha256="abc123",
+        )
+
+        self.assertEqual(len(chunks), 1)
+        self.assertIsNone(chunks[0]["step"])
+        self.assertEqual(chunks[0]["chunk_id"], "build-visual-1#p023")
+        self.assertEqual(chunks[0]["crop_path"], "data/media/build/build-visual-1/page-23.png")
+
+    def test_placeholder_caption_is_available_for_failed_captioning(self) -> None:
+        self.assertTrue(PLACEHOLDER_CAPTION)
+
+
+def settings_for(root: Path) -> Settings:
+    data = root / "data"
+    source = root / "source"
+    data.mkdir(parents=True, exist_ok=True)
+    source.mkdir(parents=True, exist_ok=True)
+    return replace(
+        Settings.from_env(),
+        root=root,
+        source_dir=source,
+        data_dir=data,
+        chroma_dir=data / "chroma",
+        media_dir=data / "media",
+        db_path=data / "bioglow.sqlite3",
+    )
+
+
+class FakeCaptioner:
+    def __init__(self, fail_on: set[int] | None = None) -> None:
+        self.fail_on = fail_on or set()
+        self.calls: list[Path] = []
+
+    def caption(self, image_path: Path) -> str:
+        self.calls.append(image_path)
+        is_step = image_path.stem.count("-step-")
+        if is_step and int(image_path.stem.rsplit("-", 1)[1]) in self.fail_on:
+            raise RuntimeError("boom")
+        return f"Caption for {image_path.stem}."
+
+
+class RunDocumentTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.root = Path(self._tmp.name)
+        self.settings = settings_for(self.root)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _write_page(self, doc: str, number: int, blocks: list[dict], *, low: bool = False) -> None:
+        raw = self.settings.data_dir / "raw" / doc
+        raw.mkdir(parents=True, exist_ok=True)
+        page = {
+            "doc_id": doc,
+            "source_path": "Session Material/book.pdf",
+            "page": number,
+            "width": 200.0,
+            "height": 100.0,
+            "width_px": 1000,
+            "height_px": 500,
+            "dpi": 300,
+            "blocks": blocks,
+            "text": "\n".join(b["text"] for b in blocks),
+            "mean_confidence": 0.7 if low else 0.9,
+            "low_confidence": low,
+            "flags": ["low_confidence"] if low else [],
+        }
+        (raw / f"page-{number}.json").write_text(json.dumps(page), encoding="utf-8")
+        Image.new("RGB", (1000, 500), "white").save(raw / f"page-{number}.png")
+
+    def test_run_document_writes_chunks_and_media_assets(self) -> None:
+        self._write_page(
+            "build-visual-1",
+            1,
+            [
+                block("1", [5.0, 5.0, 20.0, 20.0]),
+                block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
+                block("2", [5.0, 40.0, 20.0, 55.0]),
+                block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
+            ],
+        )
+        self._write_page("build-visual-1", 2, [block("A cover page", [40.0, 40.0, 160.0, 60.0])])
+
+        summary = run_document(
+            "build-visual-1",
+            raw_dir=self.settings.data_dir / "raw",
+            media_dir=self.settings.media_dir,
+            chunks_dir=self.settings.data_dir / "chunks",
+            root=self.root,
+            captioner=FakeCaptioner(),
+            source_path="Session Material/book.pdf",
+            sha256="abc123",
+        )
+
+        self.assertEqual(summary.pages, 2)
+        self.assertEqual(summary.records, 3)
+        self.assertEqual(summary.steps, 2)
+        self.assertEqual(summary.missing_captions, 0)
+        self.assertEqual(summary.flagged_pages, [])
+
+        chunks_file = self.settings.data_dir / "chunks" / "build-visual-1.jsonl"
+        self.assertTrue(chunks_file.is_file())
+        lines = [json.loads(line) for line in chunks_file.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(
+            sorted(c["chunk_id"] for c in lines),
+            ["build-visual-1#p001-step01", "build-visual-1#p001-step02", "build-visual-1#p002"],
+        )
+
+        build = self.settings.media_dir / "build" / "build-visual-1"
+        self.assertTrue((build / "page-1.png").is_file())
+        self.assertTrue((build / "page-1-step-01.png").is_file())
+        self.assertTrue((build / "page-1-step-02.png").is_file())
+        self.assertTrue((build / "page-2.png").is_file())
+
+    def test_run_document_flags_low_confidence_and_missing_captions(self) -> None:
+        self._write_page(
+            "build-visual-1",
+            1,
+            [block("1", [5.0, 5.0, 20.0,20.0]), block("Step one", [30.0, 5.0, 150.0, 25.0])],
+            low=True,
+        )
+
+        summary = run_document(
+            "build-visual-1",
+            raw_dir=self.settings.data_dir / "raw",
+            media_dir=self.settings.media_dir,
+            chunks_dir=self.settings.data_dir / "chunks",
+            root=self.root,
+            captioner=FakeCaptioner(fail_on={1}),
+            source_path="Session Material/book.pdf",
+            sha256="abc123",
+        )
+
+        self.assertEqual(summary.missing_captions, 1)
+        self.assertEqual(summary.flagged_pages, [1])
+        chunks_file = self.settings.data_dir / "chunks" / "build-visual-1.jsonl"
+        chunk = json.loads(chunks_file.read_text(encoding="utf-8").splitlines()[0])
+        self.assertIn("[VISION]\nCheck the page image with your coach.", chunk["text"])
+
+    def test_run_cli_uses_injected_captioner(self) -> None:
+        self._write_page("build-visual-1", 1, [block("1", [5.0, 5.0, 20.0, 20.0])])
+        (self.settings.data_dir / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "files": [
+                        {
+                            "path": "Session Material/biglow-buidling-instrction-visual-1.pdf",
+                            "sha256": "x",
+                            "kind": "pdf_scanned",
+                        }
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        code = run_cli(
+            ["--doc", "build-visual-1"], settings=self.settings, captioner=FakeCaptioner()
+        )
+
+        self.assertEqual(code, 0)
+        self.assertTrue((self.settings.data_dir / "chunks" / "build-visual-1.jsonl").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

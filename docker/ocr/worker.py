@@ -19,7 +19,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pages", required=True, help="comma-separated page numbers")
     args = parser.parse_args(argv)
 
-    pipeline = PPStructureV3()
+    # Build instructions need layout detection + text only. Disable the heavy
+    # table/formula/chart/seal sub-models and use the mobile OCR models so the
+    # whole pipeline fits in a small Docker Desktop memory budget.
+    pipeline = PPStructureV3(
+        use_table_recognition=False,
+        use_formula_recognition=False,
+        use_chart_recognition=False,
+        use_seal_recognition=False,
+        use_doc_orientation_classify=False,
+        use_doc_unwarping=False,
+        use_textline_orientation=False,
+        text_detection_model_name="PP-OCRv5_mobile_det",
+        text_recognition_model_name="PP-OCRv5_mobile_rec",
+    )
     args.output.mkdir(parents=True, exist_ok=True)
     for page in [int(part) for part in args.pages.split(",") if part.strip()]:
         image = args.input / f"page-{page}.png"
