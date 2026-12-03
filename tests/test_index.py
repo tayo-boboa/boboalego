@@ -78,14 +78,23 @@ def chunk(
     return record
 
 
+class CountingEmbedder(FakeEmbedder):
+    def __init__(self) -> None:
+        self.document_calls = 0
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        self.document_calls += 1
+        return super().embed_documents(texts)
+
+
 @contextlib.contextmanager
-def open_index() -> Iterator[Index]:
+def open_index(embedder: FakeEmbedder | None = None) -> Iterator[Index]:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         yield Index(
             db_path=root / "bioglow.sqlite3",
             chroma_dir=root / "chroma",
-            embedder=FakeEmbedder(),
+            embedder=embedder or FakeEmbedder(),
         )
 
 
@@ -196,6 +205,19 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(index.chunk_ids(), [])
             self.assertEqual(index.fts_search("canopy"), [])
             self.assertEqual(index.vector_search("canopy"), [])
+
+    def test_build_accepts_precomputed_embeddings(self) -> None:
+        vectors = FakeEmbedder().embed_documents([str(record["text"]) for record in CHUNKS])
+        embedder = CountingEmbedder()
+        with open_index(embedder) as index:
+            stats = index.build(CHUNKS, embeddings=vectors)
+
+            self.assertEqual(embedder.document_calls, 0)
+            self.assertEqual(stats.vector_count, 3)
+            self.assertEqual(
+                [hit.chunk_id for hit in index.vector_search("rainforest canopy", limit=1)],
+                ["guide#p001#c01"],
+            )
 
     def test_fts_query_syntax_is_neutralised(self) -> None:
         with open_index() as index:

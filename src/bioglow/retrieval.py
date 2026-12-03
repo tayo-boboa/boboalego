@@ -11,7 +11,7 @@ import contextlib
 import json
 import re
 import sqlite3
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -97,7 +97,12 @@ class Index:
             settings=ChromaSettings(anonymized_telemetry=False),
         )
 
-    def build(self, chunks: Iterable[dict[str, Any]]) -> IndexStats:
+    def build(
+        self,
+        chunks: Iterable[dict[str, Any]],
+        *,
+        embeddings: Sequence[Sequence[float]] | None = None,
+    ) -> IndexStats:
         records = list(chunks)
         self._validate(records)
         self._ensure_fts()
@@ -111,15 +116,19 @@ class Index:
             )
         collection = self._collection()
         texts = [str(record["text"]) for record in records]
-        embeddings = self.embedder.embed_documents(texts)
-        if len(embeddings) != len(records):
+        vectors = (
+            [[float(value) for value in vector] for vector in embeddings]
+            if embeddings is not None
+            else self.embedder.embed_documents(texts)
+        )
+        if len(vectors) != len(records):
             raise ValueError("embedder returned a different number of vectors than chunks")
 
         collection.upsert(
             ids=[str(record["chunk_id"]) for record in records],
             documents=texts,
             metadatas=[_chroma_metadata(record) for record in records],
-            embeddings=embeddings,
+            embeddings=vectors,
         )
         with self._db() as connection:
             connection.executemany(
@@ -136,17 +145,22 @@ class Index:
             chunks=len(records),
             vector_count=collection.count(),
             fts_count=self._fts_count(),
-            duplicate_vectors=_duplicate_vectors(embeddings),
+            duplicate_vectors=_duplicate_vectors(vectors),
             embedding_model=self.embedder.model_name,
         )
 
-    def rebuild(self, chunks: Iterable[dict[str, Any]]) -> IndexStats:
+    def rebuild(
+        self,
+        chunks: Iterable[dict[str, Any]],
+        *,
+        embeddings: Sequence[Sequence[float]] | None = None,
+    ) -> IndexStats:
         """Discard both indexes and build them again from the given chunks."""
         if self.collection_name in {item.name for item in self._client.list_collections()}:
             self._client.delete_collection(self.collection_name)
         with self._db() as connection:
             connection.execute(f"DROP TABLE IF EXISTS {FTS_TABLE}")
-        return self.build(chunks)
+        return self.build(chunks, embeddings=embeddings)
 
     def chunk_ids(self) -> list[str]:
         """Return the shared IDs, failing loudly if the two indexes drift."""
