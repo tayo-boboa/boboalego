@@ -4,7 +4,7 @@ A local-first learning companion for a four-child FIRST LEGO League Explore **BI
 
 The app ingests the official season materials, generates runnable session plans grounded in the Guide, lets children ask by voice, co-create their own games, and keeps a searchable memory of the projects they build.
 
-**Status:** M0 — foundation. Design and specification are complete; ingestion is not built yet.
+**Status:** M1 — ingestion in progress. Text-layer PDF extraction is implemented; decks, workbook, OCR, media, and indexing are next.
 
 ## Documents
 
@@ -42,6 +42,7 @@ python -m venv .venv
 pip install -e ".[dev]"
 cp .env.example .env
 python scripts/manifest.py
+python scripts/extract_pdf.py
 ```
 
 The manifest step uses only the standard library and can run on any Python 3.11+.
@@ -52,6 +53,7 @@ The manifest step uses only the standard library and can run on any Python 3.11+
 src/bioglow/       application package
   config.py        environment settings
   manifest.py      source inventory and hashing
+  ingest/pdf.py    page-structured PDF extraction
 scripts/           command-line entry points
 tests/             unit tests
 data/              manifest, Chroma, media (runtime data ignored)
