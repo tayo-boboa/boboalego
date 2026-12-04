@@ -127,7 +127,7 @@
           "values": [
             2
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -184,7 +184,7 @@
           "values": [
             10
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -231,7 +231,7 @@
           "values": [
             18
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -278,7 +278,7 @@
           "values": [
             19
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -333,7 +333,7 @@
           "values": [
             26
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -387,7 +387,7 @@
             7,
             8
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -440,7 +440,7 @@
             15,
             16
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -487,7 +487,7 @@
           "values": [
             19
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -541,7 +541,7 @@
             4,
             5
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
@@ -592,7 +592,7 @@
           "values": [
             7
           ],
-          "review_state": "draft_unreviewed"
+          "review_state": "reviewed"
         },
         "printed_book_marker": null,
         "printed_bag_marker": null,
