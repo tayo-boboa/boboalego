@@ -25,6 +25,18 @@ def link_record(**overrides: object) -> dict:
         "page": 2,
         "bbox": [10.0, 10.0, 50.0, 30.0],
         "section": "Session 1: Canopy Connections",
+        "anchor_text": "Rainforest habitat resources",
+        "title": "Rainforest habitats",
+        "content_sha256": "content-hash",
+        "resource_type": "web_page",
+        "session_ids": [1],
+        "topic_ids": ["rainforest", "habitats"],
+        "taxonomy_state": "classified",
+        "taxonomy_evidence": {
+            "source": "index_heading_and_page_title",
+            "text": "Session 1: Canopy Connections; Rainforest habitats",
+        },
+        "rights_status": "article_snapshot",
         "status": "approved",
         "skip_reason": None,
         "http_status": 200,
@@ -66,6 +78,18 @@ def link_chunk(**overrides: object) -> dict:
         "link_domain_class": "other",
         "link_retrieval_date": "2026-12-04T10:00:00+00:00",
         "link_section": "Session 1: Canopy Connections",
+        "link_anchor_text": "Rainforest habitat resources",
+        "link_content_sha256": "content-hash",
+        "link_resource_type": "web_page",
+        "link_session_ids": [1],
+        "link_topic_ids": ["rainforest", "habitats"],
+        "link_taxonomy_state": "classified",
+        "link_title": "Rainforest habitats",
+        "link_rights_status": "article_snapshot",
+        "link_taxonomy_evidence": {
+            "source": "index_heading_and_page_title",
+            "text": "Session 1: Canopy Connections; Rainforest habitats",
+        },
         "link_skip_reason": None,
     }
     chunk.update(overrides)
@@ -97,6 +121,24 @@ class LinkGateTests(unittest.TestCase):
 
         failed = {gate.id for gate in result.gates if not gate.passed}
         self.assertIn("link_taxonomy", failed)
+
+    def test_uncontrolled_content_topic_fails_the_taxonomy_gate(self) -> None:
+        result = evaluate_link_gates(
+            [link_record(topic_ids=["moon_base"])],
+            [link_chunk(link_topic_ids=["moon_base"])],
+        )
+
+        failed = {gate.id for gate in result.gates if not gate.passed}
+        self.assertIn("link_taxonomy", failed)
+
+    def test_missing_content_topic_taxonomy_fails_link_schema_gate(self) -> None:
+        chunk = link_chunk()
+        del chunk["link_topic_ids"]
+
+        result = evaluate_link_gates([link_record()], [chunk])
+
+        failed = {gate.id for gate in result.gates if not gate.passed}
+        self.assertIn("link_schema", failed)
 
     def test_link_chunk_must_stay_coach_only_and_match_approval(self) -> None:
         result = evaluate_link_gates(

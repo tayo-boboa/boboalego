@@ -20,6 +20,40 @@ LINK_DOMAIN_CLASSES = {
     "other",
     "unsupported",
 }
+LINK_RESOURCE_TYPES = {
+    "web_page",
+    "video",
+    "book",
+    "tool",
+    "worksheet",
+    "lesson_plan",
+    "training",
+    "other",
+    "unknown",
+}
+LINK_TOPIC_IDS = {
+    "animals",
+    "biodiversity",
+    "camouflage",
+    "careers",
+    "coding",
+    "core_values",
+    "design",
+    "education",
+    "engineering",
+    "event_preparation",
+    "habitats",
+    "inclusion",
+    "innovation",
+    "impact",
+    "plants",
+    "rainforest",
+    "research_tools",
+    "sensors",
+    "team_model",
+    "teamwork",
+}
+LINK_TAXONOMY_STATES = {"classified", "needs_review", "uncategorized"}
 LINK_RECORD_FIELDS = {
     "link_id",
     "source_url",
@@ -28,6 +62,15 @@ LINK_RECORD_FIELDS = {
     "page",
     "bbox",
     "section",
+    "anchor_text",
+    "title",
+    "content_sha256",
+    "rights_status",
+    "resource_type",
+    "session_ids",
+    "topic_ids",
+    "taxonomy_state",
+    "taxonomy_evidence",
     "status",
     "approved",
     "review_state",
@@ -49,6 +92,15 @@ LINK_CHUNK_FIELDS = {
     "link_retrieval_date",
     "link_section",
     "link_skip_reason",
+    "link_anchor_text",
+    "link_title",
+    "link_content_sha256",
+    "link_rights_status",
+    "link_resource_type",
+    "link_session_ids",
+    "link_topic_ids",
+    "link_taxonomy_state",
+    "link_taxonomy_evidence",
 }
 
 
@@ -119,6 +171,36 @@ def evaluate_link_gates(
             taxonomy_problems.append(
                 f"{record.get('link_id')}: invalid domain_class {domain!r}"
             )
+        resource_type = str(record.get("resource_type", ""))
+        if resource_type not in LINK_RESOURCE_TYPES:
+            taxonomy_problems.append(
+                f"{record.get('link_id')}: invalid resource_type {resource_type!r}"
+            )
+        session_ids = record.get("session_ids")
+        if not isinstance(session_ids, list) or any(
+            not isinstance(session, int) or not 1 <= session <= 10
+            for session in session_ids
+        ):
+            taxonomy_problems.append(
+                f"{record.get('link_id')}: session_ids must be a list of session IDs 1-10"
+            )
+        topic_ids = record.get("topic_ids")
+        if not isinstance(topic_ids, list) or any(
+            topic not in LINK_TOPIC_IDS for topic in topic_ids
+        ):
+            taxonomy_problems.append(
+                f"{record.get('link_id')}: topic_ids contains an unknown topic"
+            )
+        taxonomy_state = str(record.get("taxonomy_state", ""))
+        if taxonomy_state not in LINK_TAXONOMY_STATES:
+            taxonomy_problems.append(
+                f"{record.get('link_id')}: invalid taxonomy_state {taxonomy_state!r}"
+            )
+        taxonomy_evidence = record.get("taxonomy_evidence")
+        if taxonomy_state == "classified" and not isinstance(taxonomy_evidence, Mapping):
+            taxonomy_problems.append(
+                f"{record.get('link_id')}: classified taxonomy requires evidence"
+            )
         if not str(record.get("section", "")).strip():
             taxonomy_problems.append(f"{record.get('link_id')}: empty section")
         approved = record.get("approved")
@@ -167,6 +249,21 @@ def evaluate_link_gates(
             schema_problems.append(
                 f"{chunk.get('chunk_id')}: link_domain_class differs from record"
             )
+        for chunk_field, record_field in (
+            ("link_resource_type", "resource_type"),
+            ("link_session_ids", "session_ids"),
+            ("link_topic_ids", "topic_ids"),
+            ("link_taxonomy_state", "taxonomy_state"),
+            ("link_taxonomy_evidence", "taxonomy_evidence"),
+            ("link_title", "title"),
+            ("link_content_sha256", "content_sha256"),
+            ("link_rights_status", "rights_status"),
+            ("link_anchor_text", "anchor_text"),
+        ):
+            if chunk.get(chunk_field) != matched_record.get(record_field):
+                schema_problems.append(
+                    f"{chunk.get('chunk_id')}: {chunk_field} differs from link record"
+                )
         if chunk.get("approved") != matched_record.get("approved"):
             approval_problems.append(
                 f"{chunk.get('chunk_id')}: approval differs from record"

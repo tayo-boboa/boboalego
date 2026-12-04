@@ -64,6 +64,16 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Layout-aware chunking**: Chunking by the structural unit that carries meaning, using page and bounding-box layout where it matters.
 
+**Content unit**: A source-located, meaning-bearing unit in the curriculum ontology, such as a slide, page, build step, transcript window, link section, or child visual region.
+
+**Learning outcome**: A Guide-sourced description of what learners should learn or be able to do in a session; mappings to delivery content retain their evidence and review state.
+
+**Pedagogical intent**: The educator's purpose for a content unit, structured as what it teaches, how it teaches, its role in the sequence, and the learner action; distinct from assistant request intent.
+
+**Assistant request intent**: A controlled description of a kind of learner request that a content unit can support, such as explaining, locating, or guiding a procedure; it does not describe the educator's teaching purpose.
+
+**Visual region**: A stable, source-located panel, diagram, or image area within a slide, optionally represented with normalized geometry for a separate UI overlay.
+
 **Source record**: A document or URL with rights status, visibility, hash, and approval state.
 
 **Rights status**: Whether a source may be fully extracted, stored as metadata only, or skipped.
