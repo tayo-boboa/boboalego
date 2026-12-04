@@ -80,10 +80,10 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-032](T-032-backup-cost-cap-and-release-checklist.md) | [#32](https://github.com/tayo-boboa/boboalego/issues/32) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
 | T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | Done |
 | T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09 | TBD | Todo |
-| [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | In Progress |
-| [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | In Progress |
+| [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | Done |
+| [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | Done |
 | [T-045](T-045-lift-mechanism-semantic-reasoning-slice.md) | [#45](https://github.com/tayo-boboa/boboalego/issues/45) | Lift mechanism semantic reasoning slice (child of T-040) | M3 | T-040, T-044, T-043 | 0013; SPO-06..SPO-13, SPO-15 | 1.5 days | In Progress |
-| T-046 | [#46](https://github.com/tayo-boboa/boboalego/issues/46) | Match inventory part images to text-build concepts (child of T-044) | M2 | T-040, T-043, T-044 | 0013; MATCH-01..MATCH-10 | 1.5 days | Todo |
+| [T-046](T-046-match-inventory-part-images-to-text-build-concepts.md) | [#46](https://github.com/tayo-boboa/boboalego/issues/46) | Match inventory part images to text-build concepts (child of T-044) | M2 | T-040, T-043, T-044 | 0013; MATCH-01..MATCH-10 | 1.5 days | In Progress |
 
 ## Gate
 
