@@ -294,6 +294,7 @@ Use the following split for implementation:
 | Build-record support for `sub_build`, occurrence attributes, and sourced function claims | **Merge** into #40 / T-040; keep current parser fixes and typed-record work there | #40, with T-009 as parent |
 | Registry for 277 elements, text-concept links, source-supported descriptions/aliases, unknown/review queue, reviewed rule registry | **Created #44 / T-044**, child of #40 | Depends on #40 and #43; not ready until dependencies close or owner waives |
 | Lift mechanism causal/affordance fixture, query/answer contract, golden tests, substitution and refusal | **Created #45 / T-045**, child of #40 | Depends on #40, #44, and #43; TDD, use fixture before parser is ready |
+| Inventory image-to-concept matching (ontology + text-build constraints) | **Created #46 / T-046**, child of #44 | Depends on #40, #43, #44; exact image/hash first, review-gated candidates |
 | Idea-use consumption and `Extra idea` in game/co-creation | **Merge** into #41 / T-041; no new game mechanics | #41 already consumes approved build facts |
 | Image references | Reuse #43 / T-043; do not duplicate image pipeline | #43 |
 
