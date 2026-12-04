@@ -5,12 +5,21 @@ import sys
 import unittest
 from pathlib import Path
 
+import pymupdf
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
+BOOK2_PDF = (
+    REPO_ROOT
+    / "docs/source/First-Inspires/First-Inspires/Session Material"
+    / "bioglow-building-instrction-Text-2.pdf"
+)
 
 from bioglow.ingest.step_records import (  # noqa: E402
+    BUILD_RECORD_SCHEMA_VERSION,
     EvidenceSource,
     ReviewState,
+    StepRecord,
     extract_build_records,
     parse_text_steps,
     parse_visual_page,
@@ -31,7 +40,118 @@ def document(*page_texts: list[str]) -> dict:
     }
 
 
+def book2_document() -> dict | None:
+    if not BOOK2_PDF.is_file():
+        return None
+    pdf = pymupdf.open(BOOK2_PDF)
+    pages = [
+        {
+            "page": index + 1,
+            "blocks": [
+                {"text": pdf[index].get_text("text"), "bbox": list(pdf[index].rect)}
+            ],
+        }
+        for index in range(pdf.page_count)
+    ]
+    return {
+        "doc_id": "build-text-2",
+        "source_path": str(BOOK2_PDF),
+        "page_count": pdf.page_count,
+        "pages": pages,
+    }
+
+
 class ParseTextStepsTests(unittest.TestCase):
+    def test_sub_build_header_scopes_step_numbers_and_ids(self) -> None:
+        doc = {
+            "doc_id": "build-text-2",
+            "source_path": "Session Material/build-text-2.pdf",
+            "page_count": 1,
+            "pages": [
+                {
+                    "page": 1,
+                    "blocks": [
+                        {
+                            "text": "\n".join(
+                                [
+                                    "Building Instructions:",
+                                    "Sub-Build: Creature A",
+                                    "1. Place a red 2x2 brick.",
+                                    "Sub-Build: Creature B",
+                                    "1. Place a blue 2x2 brick.",
+                                ]
+                            )
+                        }
+                    ],
+                }
+            ],
+        }
+
+        records = parse_text_steps(doc, source_hash="abc")
+
+        self.assertEqual(
+            [(record.sub_build, record.step, record.record_id) for record in records],
+            [
+                ("Creature A", 1, "build-text-2#p001-step01-creature-a"),
+                ("Creature B", 1, "build-text-2#p001-step01-creature-b"),
+            ],
+        )
+        self.assertTrue(all(record.book == 2 for record in records))
+
+    def test_book2_preserves_five_sub_builds_and_104_top_level_steps(self) -> None:
+        doc = book2_document()
+        if doc is None:
+            self.skipTest("Book 2 text PDF is not present")
+
+        records = parse_text_steps(doc, source_hash="book2")
+
+        step_keys = {
+            (record.sub_build, record.step)
+            for record in records
+            if record.step is not None
+        }
+        self.assertEqual(len(step_keys), 104)
+        self.assertEqual(
+            {record.sub_build for record in records if record.step is not None},
+            {
+                "Black and White Flying Creature",
+                "Colorful Flying Creature",
+                "Amphibious Creature",
+                "Lift Research Device",
+                "Hub and Sensor Frame",
+            },
+        )
+        self.assertEqual(
+            {record.bag for record in records if record.step is not None},
+            {4, 5, 6, 7, 8},
+        )
+        self.assertIn(21, {record.group for record in records if record.group is not None})
+        self.assertTrue(all(record.book == 2 for record in records))
+
+    def test_step_schema_contains_sub_build_and_no_required_caption(self) -> None:
+        record = StepRecord(
+            doc_id="build-text-2",
+            source_path="Session Material/build-text-2.pdf",
+            source_hash="source-sha",
+            page=14,
+            step=13,
+            substep=None,
+            sub_build="Lift Research Device",
+            book=2,
+            bag=7,
+            group=18,
+        )
+
+        payload = record.to_dict()
+
+        self.assertEqual(payload["sub_build"], "Lift Research Device")
+        self.assertEqual(
+            payload["record_id"],
+            "build-text-2#p014-step13-lift-research-device",
+        )
+        self.assertEqual(payload["schema_version"], BUILD_RECORD_SCHEMA_VERSION)
+        self.assertNotIn("caption", payload)
+
     def test_each_fact_carries_its_source_locator(self) -> None:
         sentence = "Place a red 2x2 brick on the previous piece."
         doc = {
@@ -310,7 +430,7 @@ class ParseTextStepsTests(unittest.TestCase):
         part = payload["parts"][0]
 
         self.assertEqual(payload["record_id"], "build-text-1#p001-step02")
-        self.assertEqual(payload["schema_version"], "1")
+        self.assertEqual(payload["schema_version"], BUILD_RECORD_SCHEMA_VERSION)
         self.assertEqual(payload["visual_observations"], [])
         self.assertIn("Parts:", payload["text"])
         self.assertIn("Source:", payload["text"])

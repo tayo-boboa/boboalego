@@ -25,12 +25,17 @@ from bioglow.ingest.build_steps import (  # noqa: E402
     OpenAIVisionCaptioner,
     StepRegion,
     build_captioner,
+    build_record_chunks,
     build_step_chunks,
     crop_region,
     detect_steps,
     merge_text,
     run_cli,
     run_document,
+)
+from bioglow.ingest.step_records import (  # noqa: E402
+    BUILD_RECORD_SCHEMA_VERSION,
+    StepRecord,
 )
 
 
@@ -661,7 +666,7 @@ class RunDocumentTests(unittest.TestCase):
         steps_path = self.settings.data_dir / "raw" / "build-visual-1" / "steps.json"
         records = json.loads(steps_path.read_text(encoding="utf-8"))
         self.assertEqual(records[0]["record_id"], "build-visual-1#p003-step03")
-        self.assertEqual(records[0]["schema_version"], "1")
+        self.assertEqual(records[0]["schema_version"], BUILD_RECORD_SCHEMA_VERSION)
         self.assertEqual(records[0]["source_hash"], "visual-sha")
         self.assertEqual(records[0]["page"], 3)
         self.assertEqual(records[0]["step"], 3)
@@ -673,7 +678,7 @@ class RunDocumentTests(unittest.TestCase):
         chunks_path = self.settings.data_dir / "chunks" / "build-visual-1.jsonl"
         chunk = json.loads(chunks_path.read_text(encoding="utf-8").splitlines()[0])
         self.assertEqual(chunk["chunk_id"], records[0]["record_id"])
-        self.assertEqual(chunk["build_schema_version"], "1")
+        self.assertEqual(chunk["build_schema_version"], BUILD_RECORD_SCHEMA_VERSION)
         self.assertIn("8 1X 1", chunk["text"])
         self.assertNotIn("[VISION]", chunk["text"])
 
@@ -877,6 +882,33 @@ class RunDocumentTests(unittest.TestCase):
             ).read_text(encoding="utf-8")
             self.assertTrue(steps)
             self.assertNotIn("[VISION]", chunks)
+
+
+class BuildRecordChunkTests(unittest.TestCase):
+    def test_chunks_include_sub_build_and_schema_without_caption(self) -> None:
+        record = StepRecord(
+            doc_id="build-text-2",
+            source_path="Session Material/build-text-2.pdf",
+            source_hash="sha",
+            page=14,
+            step=13,
+            substep=None,
+            sub_build="Lift Research Device",
+            book=2,
+            bag=7,
+            group=18,
+            ocr_text="Place a tan 20 tooth gear.",
+        )
+
+        chunks = build_record_chunks([record], doc_type="pdf")
+
+        self.assertEqual(len(chunks), 1)
+        self.assertIn("Lift Research Device", chunks[0]["title"])
+        self.assertIn("Lift Research Device", chunks[0]["text"])
+        self.assertEqual(
+            chunks[0]["build_schema_version"], BUILD_RECORD_SCHEMA_VERSION
+        )
+        self.assertNotIn("caption", chunks[0])
 
 
 if __name__ == "__main__":
