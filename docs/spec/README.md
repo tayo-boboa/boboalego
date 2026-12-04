@@ -1,7 +1,7 @@
 # Specification Index
 
-- **Status:** Complete — ready for `to-tickets`
-- **Date:** 2026-11-28
+- **Status:** Existing specs complete; 0011 approved and tracked by GitHub issues #40/#41
+- **Date:** 2026-12-03
 
 ## Purpose
 
@@ -21,14 +21,15 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0008 | [Evaluation](0008-evaluation-spec.md) | Golden set, OCR QA, safety probes, latency | Complete |
 | 0009 | [Operations](0009-operations-spec.md) | Kiosk, LAN, tunnel, offline, backup, cost | Complete |
 | 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
+| 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Approved; issues [#40](https://github.com/tayo-boboa/boboalego/issues/40), [#41](https://github.com/tayo-boboa/boboalego/issues/41) |
 
 ## Reading order
 
 1. `docs/design/0001-bioglow-companion.md` — why.
-2. `docs/adr/0001`–`0009` — irreversible choices.
+2. `docs/adr/0001`–`0010` — irreversible choices.
 3. `GLOSSARY.md` — vocabulary.
 4. `0001` — system contract.
-5. `0002`–`0010` — subsystem contracts.
+5. `0002`–`0011` — subsystem contracts.
 
 ## Requirement ID conventions
 
@@ -44,6 +45,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | `EVA-*` | Evaluation |
 | `OPS-*` | Operations |
 | `CUR-*` | Curriculum content |
+| `BKS-*` | Build-step knowledge schema and reuse |
 
 ## Traceability
 
@@ -51,13 +53,13 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 |---|---|
 | FR-01–FR-03 | 0005, 0006 |
 | FR-04–FR-08 | 0003, 0005 |
-| FR-09–FR-10 | 0003, 0005, 0010 |
+| FR-09–FR-10 | 0003, 0005, 0010; 0011 enables reuse without expanding game scope |
 | FR-11–FR-13 | 0007 |
 | FR-14 | 0005, 0006, 0010 |
 | FR-15 | 0006, 0009 |
 | FR-16–FR-17 | 0002 |
 | FR-18–FR-19 | 0003, 0009 |
-| FR-20 | 0002, 0005 |
+| FR-20 | 0002, 0005, 0011 |
 | FR-21 | 0004 |
 | FR-22 | 0003, 0009 |
 | FR-23 | 0009 |

@@ -1,9 +1,9 @@
 # 0005 — User Experience Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.0
-- **Date:** 2026-11-28
-- **Depends on:** design §4, §10, ADR-0004
+- **Version:** 1.1
+- **Date:** 2026-12-03
+- **Depends on:** design §4, §10, ADR-0004, ADR-0010; spec 0011
 - **Umbrella requirements:** FR-01–FR-05, FR-09–FR-10, FR-14, FR-20, NFR-07
 
 ## 1. Principles
@@ -83,10 +83,11 @@ Deck slides are derived deterministically from the plan (`0003` §8.1). Gemini s
 ### Build Mode
 
 - Reached from an activity slide when the session includes a build book.
-- Left: original page image, zoomable. Right: extracted step text and vision caption.
+- Left: original page image, zoomable. Right: source-located step text and extracted part/action/relationship facts; optional reviewed visual observations are distinguished from source text.
 - Displays Book/Bag/page markers when detected.
 - "Read to me" and "Check with coach" actions.
 - Low-confidence steps show: "Check the page image with your coach."
+- Build Mode reads stored build records and does not invoke a vision model at runtime; unavailable or unresolved facts remain visibly uncertain.
 
 ## 6. Ask
 

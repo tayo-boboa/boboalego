@@ -1,7 +1,7 @@
 # T-008 - PaddleOCR worker
 
 - **Milestone:** M2
-- **Status:** In Progress
+- **Status:** Done
 - **GitHub issue:** [#8](https://github.com/tayo-boboa/boboalego/issues/8)
 - **Depends on:** T-002
 - **Spec:** 0002 §4.2; ADR-0003; 0009 §2
@@ -26,7 +26,7 @@ Run PaddleOCR PP-StructureV3 in Docker for the 128 scanned pages.
 
 ## Acceptance
 
-- [ ] 128 pages processed.
+- [x] 128 pages processed.
 - [x] Reading order and confidence are stored.
 - [x] Low-confidence pages are flagged.
 - [x] The worker runs without host Paddle installs.
@@ -35,9 +35,25 @@ Run PaddleOCR PP-StructureV3 in Docker for the 128 scanned pages.
 
 ### Status
 
-Host side and container deliverables are complete and tested. The real
-PaddleOCR pass over the 128 pages is pending a running Docker daemon; this
-machine has the Docker CLI but the engine is not started.
+Complete. The real PaddleOCR pass over all 128 pages ran successfully
+(`python scripts/ocr.py --all`): 64 + 64 pages, 4 + 9 low-confidence pages
+flagged. The pipeline `ocr_flags` gate remains deferred to T-012.
+
+### Real-run fixes (found when Docker came up)
+
+- PaddlePaddle 3.3 crashes on CPU with oneDNN/PIR on PP-StructureV3; fixed with
+  `PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0` in the Dockerfile.
+- The default PP-StructureV3 loads server OCR + table/formula/chart/seal models
+  and OOM-killed a 10 GiB container; fixed by using `PP-OCRv5_mobile_det/rec`
+  and disabling table/formula/chart/seal/orientation/unwarping.
+- `parse_paddle_blocks` assumed a guessed shape. The real layout blocks are
+  `LayoutBlock` objects with `bbox`/`content`/`label` (serialized as
+  `block_bbox`/`block_content`/`block_label`); per-block confidence is mapped
+  back from `overall_ocr_res` word scores (`rec_texts`/`rec_scores`/`rec_boxes`),
+  which arrive as `numpy.ndarray`. Both the field mapping and numpy duck-typing
+  are fixed and tested.
+- Model weights are persisted in the `bioglow-paddlex-cache` volume so they are
+  not re-downloaded per document.
 
 ### Seams (owner-approved)
 
@@ -102,6 +118,15 @@ machine has the Docker CLI but the engine is not started.
   `python scripts/ocr.py --all`. Verify 128 `page-*.json` files, the
   `flagged_pages` list in each `ocr.json`, and a 10-page manual spot-check.
   The pipeline `ocr_flags` gate remains pending until T-012.
+
+### Verification (updated)
+
+- Real pass: `python scripts/ocr.py --all` → 128 `page-*.json` files,
+  `ocr.json` for each book. build-visual-1 mean confidence 0.8942 (flagged
+  [33, 38, 40, 63]); build-visual-2 mean 0.8541 (flagged [4, 14, 46, 47, 48,
+  49, 55, 57, 58]).
+- Block types confirm layout detection works: `image`, `number` (step/page
+  numbers), `text`, `header`, `footer`, `paragraph_title`, `vision_footnote`.
 
 ## Notes
 

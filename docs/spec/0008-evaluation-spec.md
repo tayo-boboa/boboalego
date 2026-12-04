@@ -1,9 +1,9 @@
 # 0008 — Evaluation Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.0
-- **Date:** 2026-11-28
-- **Depends on:** design §14, ADR-0002, ADR-0007
+- **Version:** 1.1
+- **Date:** 2026-12-03
+- **Depends on:** design §14, ADR-0002, ADR-0007, ADR-0010; spec 0011
 - **Umbrella requirements:** FR-25, NFR-01, NFR-02
 
 ## 1. Purpose
@@ -57,11 +57,19 @@ Sample 10 pages across `build-visual-1` and `build-visual-2`, covering dense dia
 |---|---|
 | Step detection | ≥ 90% |
 | Step text accuracy | ≥ 85% |
-| Vision caption present | 100% |
 | Correct bag/book marker | ≥ 90% |
 | Page image linked | 100% |
+| Source locator on every detected step record | 100% |
+| Provenance on every populated part/action/relation | 100% |
+| Unsupported populated facts in adjudicated sample | 0 |
 
-Manual review records: page, expected steps, detected steps, errors, reviewer, date.
+Manually annotate a representative 10-page sample. Report field-level precision
+and recall for parts, counts, actions, and relations; record omissions as
+unknown/unresolved rather than inventing values. Manual review records page,
+expected and detected steps/facts, errors, evidence locator, reviewer, and date.
+Caption presence is not a quality gate. Runtime evaluation must pass with
+vision disabled and record zero vision-model calls for Build Mode and
+build-backed retrieval/study-guide/game flows.
 
 ## 5. Latency
 

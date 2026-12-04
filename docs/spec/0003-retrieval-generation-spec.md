@@ -1,9 +1,9 @@
 # 0003 — Retrieval and Generation Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.0
-- **Date:** 2026-11-28
-- **Depends on:** design §7–§8, ADR-0002, ADR-0007
+- **Version:** 1.1
+- **Date:** 2026-12-03
+- **Depends on:** design §7–§8, ADR-0002, ADR-0007, ADR-0010; spec 0011
 - **Umbrella requirements:** FR-04–FR-09, FR-18, FR-19, FR-22, NFR-01, NFR-02
 
 ## 1. Pipeline
@@ -106,6 +106,8 @@ Requirements:
 - Record choices in the game draft.
 - After 3–5 turns, assemble the `Game` schema from `0001` §7.6.
 - Never introduce materials not in inventory.
+- When a game uses build-book facts, retrieve them from approved, stored step/part records with source locators; do not call a vision model at runtime. This enables future taxonomy-backed activities without adding game mechanics or UI scope.
+- Pre-authored or cached activities may use deterministic retrieval and rendering with no runtime model call. Optional text generation remains separately metered; see 0011 and ADR-0010.
 
 ### 5.6 Project recall
 

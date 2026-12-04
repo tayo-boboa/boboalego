@@ -1,9 +1,9 @@
 # 0009 — Operations Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.0
-- **Date:** 2026-11-28
-- **Depends on:** design §13, ADR-0001
+- **Version:** 1.1
+- **Date:** 2026-12-03
+- **Depends on:** design §13, ADR-0001, ADR-0010; spec 0011
 - **Umbrella requirements:** FR-22, FR-23, FR-24, NFR-05, NFR-06, NFR-09
 
 ## 1. Environments
@@ -98,8 +98,8 @@ Requirements either way:
 - Monthly cap default $15; configurable.
 - Cost log per call; alert the coach at 80%.
 - Above the cap: retrieval-only, no generation, visible coach warning.
-- Vision captioning is one-time per source version.
-- Track: LLM tokens, STT minutes, TTS characters, vision calls.
+- Targeted build-book vision extraction, when used, is an ingestion-time operation per source version; it is not called by Build Mode, build retrieval, study guides, or games at runtime.
+- Track ingestion vision calls separately from runtime vision calls, text-LLM tokens, STT minutes, and TTS characters. Build-content runtime vision calls must remain zero; optional text generation has its own cost.
 
 ## 9. Logging and health
 

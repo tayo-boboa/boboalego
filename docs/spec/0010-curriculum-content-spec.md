@@ -1,9 +1,9 @@
 # 0010 — Curriculum Content Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.0
-- **Date:** 2026-11-28
-- **Depends on:** design §2, §4, §10; spec 0002, 0003
+- **Version:** 1.1
+- **Date:** 2026-12-03
+- **Depends on:** design §2, §4, §10; spec 0002, 0003, 0011; ADR-0010
 - **Umbrella requirements:** FR-09, FR-10, FR-14, FR-19
 
 ## 1. Principle
@@ -124,10 +124,11 @@ Suggested shape: one hands-on game, one small build challenge, one "teach someon
 ## 8. Build Mode
 
 - Shows the original scanned page image beside the extracted step.
-- Step text includes OCR text and a vision caption.
+- Step details include OCR/source text and source-located typed part, action, and relation facts. Optional visual observations are distinguished from text facts; a caption is not required for every step.
 - "Book", "Bag", and page markers are displayed when detected.
 - Read-aloud available.
 - If the step is low confidence, show "Check the page image with your coach."
+- Build Mode and future build-backed study-guide/game retrieval use stored records and make no runtime vision-model calls. Optional text generation is separate and does not expand the current game scope.
 
 ## 9. Content QA
 
@@ -165,7 +166,7 @@ Suggested shape: one hands-on game, one small build challenge, one "teach someon
 | CUR-07 | Event timings and deliverables match the flowchart |
 | CUR-08 | Extensions respect materials, time, and the WIP limit |
 | CUR-09 | Ideas outside the Guide are labelled `extra` |
-| CUR-10 | Build Mode shows the page image and step text |
+| CUR-10 | Build Mode shows the page image beside source-located step details; every factual part/action/relation can be traced to source evidence |
 | CUR-11 | No uncited claim is presented as curriculum |
 | CUR-12 | No full copyrighted page is reproduced in output |
 | CUR-13 | Deck slides map to plan phases and carry no uncited content |

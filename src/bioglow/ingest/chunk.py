@@ -120,6 +120,8 @@ def _chunk(
     bbox: list[float] | None = None,
     row: int | None = None,
     sheet: str | None = None,
+    step: int | None = None,
+    crop_path: str | None = None,
 ) -> dict[str, Any]:
     return {
         "chunk_id": chunk_id,
@@ -131,11 +133,11 @@ def _chunk(
         "session": session,
         "page": page,
         "slide": slide,
-        "step": None,
+        "step": step,
         "row": row,
         "sheet": sheet,
         "bbox": bbox,
-        "crop_path": None,
+        "crop_path": crop_path,
         "text": text,
         "age_band": "all",
         "visibility": "kid",

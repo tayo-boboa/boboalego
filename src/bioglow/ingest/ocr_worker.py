@@ -143,34 +143,58 @@ def normalize_page(
 def parse_paddle_blocks(payload: Any) -> list[dict[str, Any]]:
     """Convert a PaddleOCR PP-StructureV3 result to raw reading-order blocks.
 
-    PaddleOCR 3.x returns layout blocks in ``parsing_res_list``; older or
-    flattened results expose ``rec_texts`` / ``rec_scores`` / ``rec_boxes``.
-    The container calls this, so the host and image share one mapping.
+    PaddleOCR 3.x returns layout blocks in ``parsing_res_list`` (LayoutBlock
+    objects with ``bbox``/``content``/``label`` attributes, or their serialized
+    ``block_bbox``/``block_content``/``block_label`` form). Per-block
+    confidence is not on the layout block; it is mapped back from the word-level
+    ``overall_ocr_res`` (``rec_texts``/``rec_scores``/``rec_boxes``) by bbox
+    containment. A flattened result (no layout blocks) falls back to the word
+    list directly.
     """
     data = _unwrap_payload(payload)
-    blocks: list[dict[str, Any]] = []
-    for item in _as_sequence(data.get("parsing_res_list")):
-        bbox = _field(item, "bbox")
+    ordered: list[tuple[Any, dict[str, Any]]] = []
+    for index, item in enumerate(_as_sequence(data.get("parsing_res_list"))):
+        bbox = _first_field(item, "bbox", "block_bbox")
         if bbox is None:
             continue
-        score = _field(item, "score")
-        blocks.append(
-            {
-                "bbox": [float(value) for value in bbox],
-                "text": str(_field(item, "content") or ""),
-                "confidence": float(score) if score is not None else 0.0,
-                "type": str(_field(item, "label") or "text"),
-            }
+        order = _first_field(item, "order_index", "block_order")
+        ordered.append(
+            (
+                order if order is not None else index,
+                {
+                    "bbox": [float(value) for value in bbox],
+                    "text": str(_first_field(item, "content", "block_content") or ""),
+                    "confidence": 0.0,
+                    "type": str(_first_field(item, "label", "block_label") or "text"),
+                },
+            )
         )
-    if blocks:
-        return blocks
 
+    if not ordered:
+        return _flat_ocr_blocks(data)
+
+    ordered.sort(key=lambda pair: pair[0])
+    blocks = [block for _, block in ordered]
+
+    ocr = data.get("overall_ocr_res")
+    if isinstance(ocr, Mapping):
+        texts = _as_sequence(ocr.get("rec_texts"))
+        scores = _as_sequence(ocr.get("rec_scores"))
+        boxes = _as_sequence(ocr.get("rec_boxes"))
+        for block in blocks:
+            block["confidence"] = _block_confidence(block["bbox"], texts, scores, boxes)
+
+    return blocks
+
+
+def _flat_ocr_blocks(data: Mapping[str, Any]) -> list[dict[str, Any]]:
     ocr = data.get("overall_ocr_res")
     if not isinstance(ocr, Mapping):
         ocr = data
     texts = _as_sequence(ocr.get("rec_texts"))
     scores = _as_sequence(ocr.get("rec_scores"))
     boxes = _as_sequence(ocr.get("rec_boxes"))
+    blocks: list[dict[str, Any]] = []
     for text, score, box in zip(texts, scores, boxes, strict=False):
         blocks.append(
             {
@@ -181,6 +205,42 @@ def parse_paddle_blocks(payload: Any) -> list[dict[str, Any]]:
             }
         )
     return blocks
+
+
+def _first_field(item: Any, *names: str) -> Any:
+    for name in names:
+        value = _field(item, name)
+        if value is not None:
+            return value
+    return None
+
+
+def _block_confidence(
+    bbox: list[float],
+    texts: list[Any],
+    scores: list[Any],
+    boxes: list[Any],
+) -> float:
+    """Length-weighted mean of the word scores whose box falls inside ``bbox``."""
+    bx0, by0, bx1, by1 = bbox
+    weighted = 0.0
+    weight = 0
+    for text, score, box in zip(texts, scores, boxes, strict=False):
+        try:
+            parts = [float(value) for value in box]
+        except (TypeError, ValueError):
+            continue
+        if len(parts) < 4:
+            continue
+        center_x = (parts[0] + parts[2]) / 2
+        center_y = (parts[1] + parts[3]) / 2
+        if not (bx0 <= center_x <= bx1 and by0 <= center_y <= by1):
+            continue
+        length = len(str(text).strip())
+        if length:
+            weighted += float(score) * length
+            weight += length
+    return round(weighted / weight, 4) if weight else 0.0
 
 
 def _unwrap_payload(payload: Any) -> dict[str, Any]:
@@ -206,7 +266,13 @@ def _field(item: Any, name: str) -> Any:
 def _as_sequence(value: Any) -> list[Any]:
     if isinstance(value, (list, tuple)):
         return list(value)
-    return []
+    if value is None or isinstance(value, (str, bytes, Mapping)):
+        return []
+    # numpy arrays and other iterables duck-type to a list without an import.
+    try:
+        return list(value)
+    except TypeError:
+        return []
 
 
 class OcrRunner(Protocol):
@@ -375,6 +441,10 @@ class DockerOcrRunner:
             f"{input_dir}:/input:ro",
             "-v",
             f"{output_dir}:/output",
+            # Persist the Paddle model weights across runs so they are not
+            # re-downloaded for every document.
+            "-v",
+            "bioglow-paddlex-cache:/root/.paddlex",
             self.image,
             "--input",
             "/input",
@@ -418,6 +488,7 @@ SCANNED_DOC_IDS = {
 class ScannedDocument:
     doc_id: str
     source_path: str
+    sha256: str
     pdf_path: Path
 
 
@@ -433,7 +504,12 @@ def scanned_documents(settings: Settings) -> list[ScannedDocument]:
         source_path = str(entry["path"])
         pdf_path = settings.source_dir / source_path
         documents.append(
-            ScannedDocument(_scanned_doc_id(pdf_path), source_path, pdf_path)
+            ScannedDocument(
+                _scanned_doc_id(pdf_path),
+                source_path,
+                str(entry.get("sha256", "")),
+                pdf_path,
+            )
         )
     return documents
 

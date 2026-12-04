@@ -53,8 +53,8 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-005](T-005-layout-aware-chunker-and-metadata.md) | [#5](https://github.com/tayo-boboa/boboalego/issues/5) | Layout-aware chunker and metadata | M1 | T-003, T-004 | 0002 §5, §6; ADR-0003 | 1 day | Done |
 | [T-006](T-006-embeddings-chroma-and-fts5-index.md) | [#6](https://github.com/tayo-boboa/boboalego/issues/6) | Embeddings, Chroma, and FTS5 index | M1 | T-005 | 0002 §3, §6; 0006 §3; ADR-0002 | 0.75 day | Done |
 | [T-007](T-007-ingestion-cli-and-report.md) | [#7](https://github.com/tayo-boboa/boboalego/issues/7) | Ingestion CLI and report | M1 | T-006 | 0002 §3, §7, §8; ING-07..ING-09 | 0.5 day | Done |
-| [T-008](T-008-paddleocr-worker.md) | [#8](https://github.com/tayo-boboa/boboalego/issues/8) | PaddleOCR worker | M2 | T-002 | 0002 §4.2; ADR-0003; 0009 §2 | 1 day | In Progress |
-| [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) | Build step records, vision captions, and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; FR-20 | 1.5 days | Todo |
+| [T-008](T-008-paddleocr-worker.md) | [#8](https://github.com/tayo-boboa/boboalego/issues/8) | PaddleOCR worker | M2 | T-002 | 0002 §4.2; ADR-0003; 0009 §2 | 1 day | Done |
+| [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) | Build step records, vision captions, and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; FR-20 | 1.5 days | In Progress |
 | [T-010](T-010-link-snapshot-and-approval-queue.md) | [#10](https://github.com/tayo-boboa/boboalego/issues/10) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Todo |
 | [T-011](T-011-session-video-transcripts.md) | [#11](https://github.com/tayo-boboa/boboalego/issues/11) | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Todo |
 | [T-012](T-012-ingestion-qa-gate-and-publish.md) | [#12](https://github.com/tayo-boboa/boboalego/issues/12) | Ingestion QA gate and publish | M2 | T-007, T-009, T-010, T-011 | 0002 §7; ING-01..ING-12; 0008 §4 | 0.75 day | Todo |
@@ -78,6 +78,8 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-030](T-030-source-approvals-project-moderation-and-safety-logs.md) | [#30](https://github.com/tayo-boboa/boboalego/issues/30) | Source approvals, project moderation, and safety logs | M6 | T-029, T-010 | 0004 §2, §8; 0007 §9; FR-21 | 1 day | Todo |
 | [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | [#31](https://github.com/tayo-boboa/boboalego/issues/31) | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
 | [T-032](T-032-backup-cost-cap-and-release-checklist.md) | [#32](https://github.com/tayo-boboa/boboalego/issues/32) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
+| T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | Todo |
+| T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09 | TBD | Todo |
 
 ## Gate
 

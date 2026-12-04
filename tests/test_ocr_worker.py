@@ -389,25 +389,57 @@ class OcrCliTests(unittest.TestCase):
 
 
 class ParsePaddleBlocksTests(unittest.TestCase):
-    def test_uses_parsing_res_list_in_reading_order(self) -> None:
+    def test_parses_real_layout_blocks_and_maps_confidence(self) -> None:
         payload = {
             "res": {
                 "parsing_res_list": [
-                    {"bbox": [0, 0, 10, 10], "content": "First", "score": 0.9, "label": "text"},
-                    {"bbox": [0, 20, 10, 30], "content": "Second", "score": 0.8, "label": "text"},
-                ]
+                    {
+                        "block_bbox": [0, 0, 100, 50],
+                        "block_content": "First",
+                        "block_label": "text",
+                        "block_order": 1,
+                    },
+                    {
+                        "block_bbox": [0, 60, 100, 110],
+                        "block_content": "Second",
+                        "block_label": "paragraph_title",
+                        "block_order": 0,
+                    },
+                ],
+                "overall_ocr_res": {
+                    "rec_texts": ["First", "Second"],
+                    "rec_scores": [0.9, 0.5],
+                    "rec_boxes": [[10, 10, 20, 20], [10, 70, 30, 80]],
+                },
             }
         }
 
         blocks = parse_paddle_blocks(payload)
 
-        self.assertEqual([block["text"] for block in blocks], ["First", "Second"])
-        self.assertEqual(
-            [block["bbox"] for block in blocks],
-            [[0.0, 0.0, 10.0, 10.0], [0.0, 20.0, 10.0, 30.0]],
-        )
-        self.assertEqual(blocks[0]["type"], "text")
-        self.assertEqual(blocks[0]["confidence"], 0.9)
+        # Sorted by block_order: the "Second" block comes first.
+        self.assertEqual([block["text"] for block in blocks], ["Second", "First"])
+        self.assertEqual(blocks[0]["type"], "paragraph_title")
+        self.assertEqual(blocks[1]["type"], "text")
+        self.assertEqual(blocks[1]["confidence"], 0.9)
+        self.assertEqual(blocks[0]["confidence"], 0.5)
+
+    def test_word_outside_a_block_does_not_affect_its_confidence(self) -> None:
+        payload = {
+            "res": {
+                "parsing_res_list": [
+                    {"block_bbox": [0, 0, 10, 10], "block_content": "", "block_label": "image"}
+                ],
+                "overall_ocr_res": {
+                    "rec_texts": ["far"],
+                    "rec_scores": [0.99],
+                    "rec_boxes": [[500, 500, 510, 510]],
+                },
+            }
+        }
+
+        blocks = parse_paddle_blocks(payload)
+
+        self.assertEqual(blocks[0]["confidence"], 0.0)
 
     def test_falls_back_to_flat_overall_ocr_result(self) -> None:
         payload = {
@@ -427,9 +459,15 @@ class ParsePaddleBlocksTests(unittest.TestCase):
         class Result:
             def json(self) -> dict[str, object]:
                 return {
-                    "parsing_res_list": [
-                        {"bbox": [0, 0, 1, 1], "content": "Obj", "score": 0.7, "label": "text"}
-                    ]
+                    "res": {
+                        "parsing_res_list": [
+                            {
+                                "block_bbox": [0, 0, 1, 1],
+                                "block_content": "Obj",
+                                "block_label": "text",
+                            }
+                        ]
+                    }
                 }
 
         blocks = parse_paddle_blocks(Result())
