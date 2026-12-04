@@ -1,0 +1,443 @@
+"""Versioned curriculum content ontology contract and JSON loader."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+JsonObject = dict[str, Any]
+
+PEDAGOGICAL_INTENTS = frozenset(
+    {
+        "orient_recall",
+        "define_explain",
+        "prompt_discussion",
+        "demonstrate",
+        "build_code",
+        "practice_apply",
+        "design_create",
+        "reflect_share",
+        "logistics_safety_cleanup",
+    }
+)
+ASSISTANT_INTENTS = frozenset(
+    {
+        "explain",
+        "locate",
+        "guide_procedure",
+        "summarize",
+        "prompt_reflection",
+        "brainstorm",
+        "compare",
+    }
+)
+GOVERNANCE_PRINCIPLES = frozenset(
+    {
+        "autonomy",
+        "beneficence",
+        "transparency/explainability",
+        "accountability",
+        "privacy/data protection",
+    }
+)
+REVIEW_STATES = frozenset(
+    {
+        "source_stated",
+        "extracted",
+        "reviewed",
+        "needs_review",
+        "unresolved",
+        "unknown",
+        "uncategorized",
+    }
+)
+VISUAL_ROLES = frozenset(
+    {"process", "example", "map", "callout", "finished_result", "decorative"}
+)
+REGION_UNIT_TYPES = frozenset({"region", "diagram"})
+UNIT_TYPES = frozenset(
+    {
+        "slide",
+        "page",
+        "build_step",
+        "transcript_window",
+        "link_section",
+        "region",
+        "diagram",
+    }
+)
+SOURCE_KINDS = frozenset(
+    {"guide", "slides", "notebook", "transcript", "build", "link", "vision"}
+)
+AUTHORITY_ROLES = frozenset(
+    {
+        "curriculum_authority",
+        "instructional_delivery",
+        "student_task_source",
+        "build_authority",
+        "supplemental",
+        "program_purpose",
+    }
+)
+
+
+class ContentOntologyError(ValueError):
+    """Raised when a content ontology JSON document fails validation."""
+
+
+@dataclass(frozen=True)
+class Source:
+    source_id: str
+    kind: str
+    authority_role: str
+    label: str
+    source_hash: str
+    rights_status: str
+    approval_state: str
+
+
+@dataclass(frozen=True)
+class Session:
+    session_id: str
+    number: int
+    title: str
+    outcome_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Outcome:
+    outcome_id: str
+    text: str
+    source_id: str
+    review_state: str
+
+
+@dataclass(frozen=True)
+class PedagogicalIntent:
+    primary: str
+    secondary: tuple[str, ...]
+    what: str
+    how: str
+    sequence_role: str
+    learner_action: str
+    outcome_ids: tuple[str, ...]
+    no_direct_outcome: bool
+    no_direct_outcome_rationale: str | None
+
+
+@dataclass(frozen=True)
+class ContentUnit:
+    unit_id: str
+    unit_type: str
+    source_id: str
+    parent_id: str | None
+    locator: JsonObject
+    pedagogical_intent: PedagogicalIntent | None
+    assistant_intents: tuple[str, ...]
+    timing: JsonObject
+    review_state: str | None
+    visual_role: str | None
+    visual_message: str | None
+    bounds: JsonObject | None
+
+
+@dataclass(frozen=True)
+class GovernanceMapping:
+    principle: str
+    concern: str
+    safeguard: str
+    owner: str
+    review_state: str
+
+
+@dataclass(frozen=True)
+class ContentOntology:
+    schema_version: str
+    program_purpose: str
+    sources: tuple[Source, ...]
+    sessions: tuple[Session, ...]
+    outcomes: tuple[Outcome, ...]
+    units: tuple[ContentUnit, ...]
+    governance: tuple[GovernanceMapping, ...]
+
+
+def _as_list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _append_duplicate_problems(problems: list[str], label: str, values: list[str]) -> None:
+    seen: set[str] = set()
+    for value in values:
+        if value in seen:
+            problems.append(f"duplicate {label} {value!r}")
+        seen.add(value)
+
+
+def _bounds_problems(unit_id: str, bounds: JsonObject) -> list[str]:
+    """Validate normalized slide-relative bounds in the inclusive range 0..1."""
+    problems: list[str] = []
+    for key in ("x", "y", "width", "height"):
+        value = bounds.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            problems.append(f"unit {unit_id!r}: bounds missing numeric {key}")
+    if problems:
+        return problems
+    x = float(bounds["x"])
+    y = float(bounds["y"])
+    width = float(bounds["width"])
+    height = float(bounds["height"])
+    for key, value in (("x", x), ("y", y), ("width", width), ("height", height)):
+        if not 0 <= value <= 1:
+            problems.append(f"unit {unit_id!r}: bounds {key} out of range")
+    if width <= 0:
+        problems.append(f"unit {unit_id!r}: bounds width must be positive")
+    if height <= 0:
+        problems.append(f"unit {unit_id!r}: bounds height must be positive")
+    if x + width > 1 + 1e-9:
+        problems.append(f"unit {unit_id!r}: bounds exceed slide horizontally")
+    if y + height > 1 + 1e-9:
+        problems.append(f"unit {unit_id!r}: bounds exceed slide vertically")
+    return problems
+
+
+def _as_dict(value: Any) -> JsonObject:
+    return value if isinstance(value, dict) else {}
+
+
+def _load_intent(value: Any) -> PedagogicalIntent | None:
+    raw = _as_dict(value)
+    if not raw:
+        return None
+    secondary = raw.get("secondary")
+    outcome_ids = raw.get("outcome_ids")
+    return PedagogicalIntent(
+        primary=str(raw.get("primary", "")),
+        secondary=tuple(str(item) for item in _as_list(secondary)),
+        what=str(raw.get("what", "")),
+        how=str(raw.get("how", "")),
+        sequence_role=str(raw.get("sequence_role", "")),
+        learner_action=str(raw.get("learner_action", "")),
+        outcome_ids=tuple(str(item) for item in _as_list(outcome_ids)),
+        no_direct_outcome=bool(raw.get("no_direct_outcome", False)),
+        no_direct_outcome_rationale=(
+            str(raw["no_direct_outcome_rationale"])
+            if raw.get("no_direct_outcome_rationale") is not None
+            else None
+        ),
+    )
+
+
+def _load_units(value: Any) -> tuple[ContentUnit, ...]:
+    units: list[ContentUnit] = []
+    for item in _as_list(value):
+        raw = _as_dict(item)
+        assistant_intents = raw.get("assistant_intents")
+        bounds = raw.get("bounds")
+        units.append(
+            ContentUnit(
+                unit_id=str(raw.get("unit_id", "")),
+                unit_type=str(raw.get("unit_type", "")),
+                source_id=str(raw.get("source_id", "")),
+                parent_id=str(raw["parent_id"]) if raw.get("parent_id") is not None else None,
+                locator=_as_dict(raw.get("locator")),
+                pedagogical_intent=_load_intent(raw.get("pedagogical_intent")),
+                assistant_intents=tuple(str(i) for i in _as_list(assistant_intents)),
+                timing=_as_dict(raw.get("timing")),
+                review_state=(
+                    str(raw["review_state"]) if raw.get("review_state") is not None else None
+                ),
+                visual_role=str(raw["visual_role"]) if raw.get("visual_role") else None,
+                visual_message=str(raw["visual_message"]) if raw.get("visual_message") else None,
+                bounds=_as_dict(bounds) if isinstance(bounds, dict) else None,
+            )
+        )
+    return tuple(units)
+
+
+def load_content_ontology(path: Path) -> ContentOntology:
+    """Parse and validate a content ontology JSON document into a graph."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ContentOntologyError("Content ontology must contain a JSON object.")
+
+    problems: list[str] = []
+    if not str(raw.get("schema_version", "")).strip():
+        problems.append("missing schema_version")
+
+    sources = tuple(
+        Source(
+            source_id=str(item.get("source_id", "")),
+            kind=str(item.get("kind", "")),
+            authority_role=str(item.get("authority_role", "")),
+            label=str(item.get("label", "")),
+            source_hash=str(item.get("source_hash", "")),
+            rights_status=str(item.get("rights_status", "")),
+            approval_state=str(item.get("approval_state", "")),
+        )
+        for item in _as_list(raw.get("sources"))
+        if isinstance(item, dict)
+    )
+    sessions = tuple(
+        Session(
+            session_id=str(item.get("session_id", "")),
+            number=int(item.get("number", 0)),
+            title=str(item.get("title", "")),
+            outcome_ids=tuple(str(o) for o in _as_list(item.get("outcome_ids"))),
+        )
+        for item in _as_list(raw.get("sessions"))
+        if isinstance(item, dict)
+    )
+    outcomes = tuple(
+        Outcome(
+            outcome_id=str(item.get("outcome_id", "")),
+            text=str(item.get("text", "")),
+            source_id=str(item.get("source_id", "")),
+            review_state=str(item.get("review_state", "")),
+        )
+        for item in _as_list(raw.get("outcomes"))
+        if isinstance(item, dict)
+    )
+    governance = tuple(
+        GovernanceMapping(
+            principle=str(item.get("principle", "")),
+            concern=str(item.get("concern", "")),
+            safeguard=str(item.get("safeguard", "")),
+            owner=str(item.get("owner", "")),
+            review_state=str(item.get("review_state", "")),
+        )
+        for item in _as_list(raw.get("governance"))
+        if isinstance(item, dict)
+    )
+    units = _load_units(raw.get("units"))
+
+    source_ids = [source.source_id for source in sources]
+    outcome_ids = {outcome.outcome_id for outcome in outcomes}
+    unit_ids = [unit.unit_id for unit in units]
+
+    _append_duplicate_problems(problems, "source_id", source_ids)
+    _append_duplicate_problems(problems, "unit_id", unit_ids)
+    _append_duplicate_problems(problems, "outcome_id", [o.outcome_id for o in outcomes])
+    _append_duplicate_problems(problems, "session_id", [s.session_id for s in sessions])
+    for unit_id in unit_ids:
+        if not unit_id:
+            problems.append("unit: missing or empty unit_id")
+    source_id_set = set(source_ids)
+
+    for source in sources:
+        if source.kind not in SOURCE_KINDS:
+            problems.append(f"source {source.source_id!r}: invalid kind {source.kind!r}")
+        if source.authority_role not in AUTHORITY_ROLES:
+            problems.append(
+                f"source {source.source_id!r}: invalid authority_role "
+                f"{source.authority_role!r}"
+            )
+
+    for unit in units:
+        if unit.unit_type not in UNIT_TYPES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid unit_type {unit.unit_type!r}"
+            )
+        if unit.source_id and unit.source_id not in source_id_set:
+            problems.append(
+                f"unit {unit.unit_id!r}: dangling source reference {unit.source_id!r}"
+            )
+        if unit.parent_id is not None and unit.parent_id not in set(unit_ids):
+            problems.append(
+                f"unit {unit.unit_id!r}: dangling parent reference {unit.parent_id!r}"
+            )
+        intent = unit.pedagogical_intent
+        if unit.unit_type == "slide" and (intent is None or not intent.primary):
+            problems.append(f"unit {unit.unit_id!r}: slide missing primary intent")
+        if intent is not None:
+            for outcome_id in intent.outcome_ids:
+                if outcome_id not in outcome_ids:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: dangling outcome reference "
+                        f"{outcome_id!r}"
+                    )
+    for session in sessions:
+        for outcome_id in session.outcome_ids:
+            if outcome_id not in outcome_ids:
+                problems.append(
+                    f"session {session.session_id!r}: dangling outcome reference "
+                    f"{outcome_id!r}"
+                )
+
+    for outcome in outcomes:
+        if outcome.review_state not in REVIEW_STATES:
+            problems.append(
+                f"outcome {outcome.outcome_id!r}: invalid review_state "
+                f"{outcome.review_state!r}"
+            )
+    for unit in units:
+        intent = unit.pedagogical_intent
+        if intent is not None:
+            if intent.primary not in PEDAGOGICAL_INTENTS:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid primary pedagogical intent "
+                    f"{intent.primary!r}"
+                )
+            for secondary in intent.secondary:
+                if secondary not in PEDAGOGICAL_INTENTS:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: invalid secondary pedagogical intent "
+                        f"{secondary!r}"
+                    )
+        for assistant_intent in unit.assistant_intents:
+            if assistant_intent not in ASSISTANT_INTENTS:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid assistant intent "
+                    f"{assistant_intent!r}"
+                )
+        if unit.review_state is not None and unit.review_state not in REVIEW_STATES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid review_state {unit.review_state!r}"
+            )
+        if unit.unit_type in REGION_UNIT_TYPES and unit.parent_id is None:
+            problems.append(f"unit {unit.unit_id!r}: {unit.unit_type} without parent")
+        if unit.visual_role is not None and unit.visual_role not in VISUAL_ROLES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid visual_role {unit.visual_role!r}"
+            )
+        if unit.visual_role == "decorative" and unit.visual_message:
+            problems.append(
+                f"unit {unit.unit_id!r}: decorative region must not carry a message"
+            )
+        if unit.visual_role and unit.visual_role != "decorative" and not unit.locator:
+            problems.append(
+                f"unit {unit.unit_id!r}: reviewed visual interpretation missing locator"
+            )
+        if unit.bounds is not None:
+            problems.extend(_bounds_problems(unit.unit_id, unit.bounds))
+        for field in ("source_stated_seconds", "estimate_seconds"):
+            value = unit.timing.get(field)
+            if value is None:
+                continue
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+                problems.append(f"unit {unit.unit_id!r}: invalid timing {field}")
+    for mapping in governance:
+        if mapping.principle not in GOVERNANCE_PRINCIPLES:
+            problems.append(f"governance: unselected principle {mapping.principle!r}")
+        for field in ("concern", "safeguard", "owner"):
+            if not getattr(mapping, field).strip():
+                problems.append(f"governance {mapping.principle!r}: missing {field}")
+        if mapping.review_state not in REVIEW_STATES:
+            problems.append(
+                f"governance {mapping.principle!r}: invalid review_state "
+                f"{mapping.review_state!r}"
+            )
+
+    if problems:
+        raise ContentOntologyError("; ".join(problems))
+
+    return ContentOntology(
+        schema_version=str(raw.get("schema_version", "")),
+        program_purpose=str(raw.get("program_purpose", "")),
+        sources=sources,
+        sessions=sessions,
+        outcomes=outcomes,
+        units=units,
+        governance=governance,
+    )

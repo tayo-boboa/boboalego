@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bioglow.local/schema/content-ontology/1.0",
+  "title": "BIOGLOW Curriculum Content Intent Ontology",
+  "description": "Cross-source curriculum content ontology contract (spec 0014). The Python loader is the authoritative validator; this schema documents the JSON data format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "program_purpose",
+    "sources",
+    "sessions",
+    "outcomes",
+    "units",
+    "governance"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "program_purpose": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "sessions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/session" }
+    },
+    "outcomes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/outcome" }
+    },
+    "units": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unit" }
+    },
+    "governance": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/governance" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "kind", "authority_role", "source_hash"],
+      "properties": {
+        "source_id": { "type": "string" },
+        "kind": {
+          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision"]
+        },
+        "authority_role": {
+          "enum": [
+            "curriculum_authority",
+            "instructional_delivery",
+            "student_task_source",
+            "build_authority",
+            "supplemental",
+            "program_purpose"
+          ]
+        },
+        "label": { "type": "string" },
+        "source_hash": { "type": "string" },
+        "rights_status": { "type": "string" },
+        "approval_state": { "type": "string" }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "number", "title", "outcome_ids"],
+      "properties": {
+        "session_id": { "type": "string" },
+        "number": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "title": { "type": "string" },
+        "outcome_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome_id", "text", "source_id", "review_state"],
+      "properties": {
+        "outcome_id": { "type": "string" },
+        "text": { "type": "string" },
+        "source_id": { "type": "string" },
+        "review_state": { "$ref": "#/$defs/review_state" }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "unit_type", "source_id", "locator"],
+      "properties": {
+        "unit_id": { "type": "string" },
+        "unit_type": {
+          "enum": [
+            "slide",
+            "page",
+            "build_step",
+            "transcript_window",
+            "link_section",
+            "region",
+            "diagram"
+          ]
+        },
+        "source_id": { "type": "string" },
+        "parent_id": { "type": ["string", "null"] },
+        "locator": { "type": "object" },
+        "pedagogical_intent": { "$ref": "#/$defs/intent" },
+        "assistant_intents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/assistant_intent" }
+        },
+        "timing": { "$ref": "#/$defs/timing" },
+        "review_state": { "$ref": "#/$defs/review_state" },
+        "visual_role": { "$ref": "#/$defs/visual_role" },
+        "visual_message": { "type": ["string", "null"] },
+        "bounds": { "$ref": "#/$defs/bounds" }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/pedagogical_intent" },
+        "secondary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pedagogical_intent" }
+        },
+        "what": { "type": "string" },
+        "how": { "type": "string" },
+        "sequence_role": { "type": "string" },
+        "learner_action": { "type": "string" },
+        "outcome_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "no_direct_outcome": { "type": "boolean" },
+        "no_direct_outcome_rationale": { "type": ["string", "null"] }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "source_stated_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "estimate_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "estimate_reviewer": { "type": ["string", "null"] }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principle", "concern", "safeguard", "owner", "review_state"],
+      "properties": {
+        "principle": { "$ref": "#/$defs/governance_principle" },
+        "concern": { "type": "string" },
+        "safeguard": { "type": "string" },
+        "owner": { "type": "string" },
+        "review_state": { "$ref": "#/$defs/review_state" }
+      }
+    },
+    "pedagogical_intent": {
+      "enum": [
+        "orient_recall",
+        "define_explain",
+        "prompt_discussion",
+        "demonstrate",
+        "build_code",
+        "practice_apply",
+        "design_create",
+        "reflect_share",
+        "logistics_safety_cleanup"
+      ]
+    },
+    "assistant_intent": {
+      "enum": [
+        "explain",
+        "locate",
+        "guide_procedure",
+        "summarize",
+        "prompt_reflection",
+        "brainstorm",
+        "compare"
+      ]
+    },
+    "governance_principle": {
+      "enum": [
+        "autonomy",
+        "beneficence",
+        "transparency/explainability",
+        "accountability",
+        "privacy/data protection"
+      ]
+    },
+    "review_state": {
+      "enum": [
+        "source_stated",
+        "extracted",
+        "reviewed",
+        "needs_review",
+        "unresolved",
+        "unknown",
+        "uncategorized"
+      ]
+    },
+    "visual_role": {
+      "enum": ["process", "example", "map", "callout", "finished_result", "decorative"]
+    }
+  }
+}
