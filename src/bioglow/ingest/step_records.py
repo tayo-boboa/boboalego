@@ -15,7 +15,12 @@ from dataclasses import asdict, dataclass, field, replace
 from enum import StrEnum
 from typing import Any
 
-BUILD_RECORD_SCHEMA_VERSION = "1"
+BUILD_RECORD_SCHEMA_VERSION = "2"
+
+
+def _slug(value: str) -> str:
+    """Stable lowercase identifier fragment for record IDs."""
+    return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-") or "unnamed"
 
 
 class EvidenceSource(StrEnum):
@@ -99,6 +104,7 @@ class StepRecord:
     page: int
     step: int | None
     substep: str | None
+    sub_build: str | None = None
     book: int | None = None
     bag: int | None = None
     group: int | None = None
@@ -113,12 +119,13 @@ class StepRecord:
 
     @property
     def record_id(self) -> str:
+        suffix = f"-{_slug(self.sub_build)}" if self.sub_build else ""
         if self.step is None:
-            return f"{self.doc_id}#p{self.page:03d}"
+            return f"{self.doc_id}#p{self.page:03d}{suffix}"
         step_id = f"{self.step:02d}"
         if self.substep:
             step_id = f"{step_id}.{self.substep}"
-        return f"{self.doc_id}#p{self.page:03d}-step{step_id}"
+        return f"{self.doc_id}#p{self.page:03d}-step{step_id}{suffix}"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -130,6 +137,7 @@ class StepRecord:
             "book": self.book,
             "bag": self.bag,
             "group": self.group,
+            "sub_build": self.sub_build,
             "page": self.page,
             "step": self.step,
             "substep": self.substep,
@@ -149,9 +157,10 @@ class StepRecord:
 
 # --- prose parsing -------------------------------------------------------
 
-_STEP_HEADER = re.compile(r"^(\d+)(?:\.(\d+))?\.\s*(.*)$")
+_STEP_HEADER = re.compile(r"^(\d+(?:\.\d+)*)\.\s*(.*)$")
 _BAG_HEADER = re.compile(r"^Bag\s+(\d+)\b", re.IGNORECASE)
 _GROUP_HEADER = re.compile(r"^Group\s+(\d+)\b", re.IGNORECASE)
+_SUB_BUILD_HEADER = re.compile(r"^Sub-Build:\s*(.+)$", re.IGNORECASE)
 _BOOK_HEADER = re.compile(r"^Book\s+(\d+)\b", re.IGNORECASE)
 _INSTRUCTIONS_HEADER = re.compile(r"^Building\s+Instructions:?\s*$", re.IGNORECASE)
 
@@ -280,6 +289,15 @@ def _sentences(text: str) -> list[str]:
 def _first_group(pattern: re.Pattern[str], text: str) -> str | None:
     match = pattern.search(text)
     return match.group(1) if match else None
+
+
+def _step_parts(prefix: str) -> tuple[int, str | None]:
+    parts = prefix.split(".")
+    return int(parts[0]), ".".join(parts[1:]) or None
+
+
+def _normalise_name(value: str) -> str:
+    return " ".join(value.casefold().split())
 
 
 def _colour_of(text: str) -> str | None:
@@ -505,9 +523,11 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
     source_path = str(document["source_path"])
     lines = _document_lines(document)
 
-    # Pass 1: group -> bag from the summary (everything before the instructions).
+    # Pass 1: group -> bag and sub-build -> bag from the summary.
     group_bag: dict[int, int] = {}
+    sub_build_groups: dict[str, list[int]] = {}
     current_bag: int | None = None
+    current_sub_build: str | None = None
     instructions_start = 0
     for index, (_, line, _) in enumerate(lines):
         if _INSTRUCTIONS_HEADER.match(line):
@@ -516,15 +536,38 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
     for _, line, _ in lines[:instructions_start]:
         bag_match = _BAG_HEADER.match(line)
         if bag_match:
-            current_bag = int(bag_match.group(1))
+            bag_number = int(bag_match.group(1))
+            if bag_number != 0:
+                current_bag = bag_number
+            continue
+        sub_build_match = _SUB_BUILD_HEADER.match(line)
+        if sub_build_match:
+            current_sub_build = sub_build_match.group(1).strip()
+            sub_build_groups[current_sub_build] = []
             continue
         group_match = _GROUP_HEADER.match(line)
         if group_match and current_bag is not None:
-            group_bag[int(group_match.group(1))] = current_bag
+            group_number = int(group_match.group(1))
+            group_bag[group_number] = current_bag
+            if current_sub_build is not None:
+                sub_build_groups[current_sub_build].append(group_number)
+
+    sub_build_bag: dict[str, int] = {}
+    for name, groups in sub_build_groups.items():
+        if groups and groups[0] in group_bag:
+            sub_build_bag[_normalise_name(name)] = group_bag[groups[0]]
+    sub_build_groups_by_key = {
+        _normalise_name(name): groups for name, groups in sub_build_groups.items()
+    }
 
     book: int | None = None
+    doc_book = re.search(r"-text-(\d+)$", doc_id)
+    if doc_book:
+        book = int(doc_book.group(1))
     bag: int | None = None
     group: int | None = None
+    sub_build: str | None = None
+    current_step: int | None = None
     current: dict[str, Any] | None = None
 
     def flush() -> None:
@@ -565,6 +608,7 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
             page=int(current["page"]),
             step=int(current["step"]),
             substep=current["substep"],
+            sub_build=current["sub_build"],
             book=current["book"],
             bag=current["bag"],
             group=current["group"],
@@ -614,9 +658,22 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
         if book_match:
             book = int(book_match.group(1))
             continue
+        sub_build_match = _SUB_BUILD_HEADER.match(line)
+        if sub_build_match:
+            sub_build = sub_build_match.group(1).strip()
+            sub_build_key = _normalise_name(sub_build)
+            bag = sub_build_bag.get(sub_build_key, bag)
+            sub_build_groups_for_current = sub_build_groups_by_key.get(
+                sub_build_key, []
+            )
+            group = sub_build_groups_for_current[0] if sub_build_groups_for_current else None
+            current_step = 0
+            continue
         bag_match = _BAG_HEADER.match(line)
         if bag_match:
-            bag = int(bag_match.group(1))
+            # "Bag 0." is a large-piece supplement, not a section boundary.
+            if int(bag_match.group(1)) != 0:
+                bag = int(bag_match.group(1))
             continue
         group_match = _GROUP_HEADER.match(line)
         if group_match:
@@ -625,15 +682,27 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
             continue
         header = _STEP_HEADER.match(line)
         if header:
+            step, substep = _step_parts(header.group(1))
+            if (
+                substep is None
+                and current is not None
+                and current_step is not None
+                and step <= current_step
+            ):
+                # A numbered list item inside the current step, not a new step.
+                current["body"].append((line, bbox))
+                continue
             flush()
+            current_step = step
             current = {
                 "page": page_number,
-                "step": int(header.group(1)),
-                "substep": header.group(2),
+                "step": step,
+                "substep": substep,
+                "sub_build": sub_build,
                 "book": book,
                 "bag": bag,
                 "group": group,
-                "body": [(header.group(3), bbox)],
+                "body": [(header.group(2), bbox)],
             }
             continue
         if current is not None:
@@ -746,6 +815,7 @@ def extract_build_records(
             record.step is None,
             record.step if record.step is not None else 0,
             record.substep or "",
+            record.sub_build or "",
         ),
     )
     return [record.to_dict() for record in ordered]
@@ -766,6 +836,8 @@ def verbalize(record: StepRecord) -> str:
         label = f"Step {record.step}"
         if record.substep:
             label += f".{record.substep}"
+        if record.sub_build:
+            label = f"{record.sub_build} · {label}"
         if record.bag is not None:
             label += f" · Bag {record.bag}"
         lines.append(label)

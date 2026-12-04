@@ -587,6 +587,8 @@ def build_record_chunks(
     chunks: list[dict[str, Any]] = []
     for record in records:
         title = f"Step {record.step}" if record.step is not None else f"Page {record.page}"
+        if record.sub_build:
+            title = f"{record.sub_build} · {title}"
         if record.book is not None:
             title += f" · Book {record.book}"
         if record.bag is not None:
