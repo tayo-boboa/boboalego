@@ -1,87 +1,104 @@
-# T-009 - Build step records, vision captions, and Build Mode assets
+# T-009 - Schema-first build-step records and Build Mode assets
 
 - **Milestone:** M2
 - **Status:** In Progress
 - **GitHub issue:** [#9](https://github.com/tayo-boboa/boboalego/issues/9)
 - **Depends on:** T-008, T-005
-- **Spec:** 0002 §4.2, §5; 0010 §8; FR-20
+- **Spec:** 0002 §4.2, §5; 0010 §8; 0011; ADR-0010; FR-20
 - **Estimate:** 1.5 days
 
 ## Goal
 
-Convert scanned pages into step-level, captioned build records.
+Convert the text and visual build instructions into source-located, typed
+step records and Build Mode page/crop assets. Per-step prose vision captions
+are superseded by the schema-first contract in spec 0011 / ADR-0010 and child
+issue #40.
 
 ## Scope
 
-- Step-number and Book/Bag detection.
+- Step-number and Book/Bag detection, including word-level numerals within
+  diagram image regions.
 - Crop step regions with adjacent diagrams.
-- Vision caption per step; no invented parts.
-- Merge OCR and caption; store bbox and crop path.
+- Typed part concepts/occurrences, actions, and relations from source text.
+- Preserve visual OCR evidence without inferring part facts from sparse
+  diagram labels.
+- No mandatory vision pass; any future visual observation is targeted and
+  stored separately from source/OCR text.
+- Store source locators, source hashes, bbox, and crop path.
 - Flag low-confidence pages.
 
 ## Deliverables
 
 - `src/bioglow/ingest/build_steps.py`
+- `src/bioglow/ingest/step_records.py`
 - `data/media/build/{doc_id}/page-*.png`
-- `data/chunks/build-visual-*.jsonl`
+- `data/raw/{doc_id}/steps.json`
+- `data/chunks/{doc_id}.jsonl`
 
 ## Acceptance
 
 - [ ] Step detection >= 90% on the 10-page sample.
-- [ ] 100% of steps have a caption.
-- [ ] Every record has page, step, bbox, and crop path.
+- [ ] Every detected visual step and page-level fallback has a stable schema-v1 record, page, bbox, and crop path.
+- [ ] Source-stated part/action/relation facts carry provenance; unresolved references and unknown fields are marked for review.
+- [ ] Default CLI completes without a vision key and does not emit a caption placeholder.
+- [ ] Build chunks use deterministic verbalizations of typed facts and source OCR text.
 - [ ] Low-confidence pages are listed.
 
 ## Notes
 
 ### Seams (approved defaults)
 
-- `detect_steps(page) -> list[StepRegion]` — pure. Step numbers are Paddle's
-  `number` layout blocks in the page's lower corner, plus circled ①–⑳; footer
-  page numbers and part counts are excluded. A region spans from its marker to
-  the block before the next marker (header/footer blocks are dropped from the
-  region). `Book N` and `Bag N` are captured page-wide. No marker → one
-  `step=None` region.
+- `detect_steps(page) -> list[StepRegion]` — pure. Step numbers use
+  `figure_title`/circled markers and large standalone OCR word spans in image
+  blocks; small part counts and page-number blocks are excluded. Multi-step
+  image regions are split by marker order and position. `Book N` and `Bag N`
+  are captured page-wide. No marker → one `step=None` region.
 - `crop_region(page_png, page, region, out_path)` — PIL crop; scales PDF
   points to pixels, pads, clamps to the page, writes `page-{n}-step-{s}.png`.
-- `VisionCaptioner` protocol + `OpenAIVisionCaptioner` / `GeminiVisionCaptioner`
-  / `FallbackCaptioner` / `build_captioner(settings)`. Fixed "do not invent"
-  prompt, temperature 0. Same provider as generation (OpenAI primary, Gemini
-  fallback); `BIOGLOW_VISION_MODEL` overrides the model.
-- `merge_text(ocr, caption)` — `[OCR]` and `[VISION]` labels.
-- `build_step_chunks(page, regions, captions, crop_paths)` — uses `_chunk`
-  (extended with `step`/`crop_path`), IDs `{doc}#p{page:03d}-step{step:02d}`
-  and `{doc}#p{page:03d}` for the page-level fallback.
-- `run_document(...)` + `run_cli` / `scripts/build_steps.py` — reads T-008
-  page JSONs, copies page PNGs to `data/media/build/{doc}/`, writes crops,
-  `data/raw/{doc}/steps.json`, and `data/chunks/{doc}.jsonl`. Caption failures
-  emit the placeholder and flag the page; low-confidence pages are listed.
+- `parse_text_steps` / `parse_visual_page` produce source-located typed records
+  with per-fact provenance, taxonomy IDs, and explicit review state.
+- `build_record_chunks(records)` turns deterministic text into searchable
+  chunks carrying source page, step, bbox, crop, hash, and build-schema version.
+- `run_document(...)` + `run_cli` / `scripts/build_steps.py` — reads T-008 page
+  JSONs, copies page PNGs to `data/media/build/{doc}/`, writes crops and typed
+  step records/chunks, and parses the T-003 `build-text-1` records. The default
+  path uses no vision model. Low-confidence pages are listed.
 
 ### Real-data detection findings
 
-The spec's "standalone integers 1–99 near the left/top margin" heuristic is
-ambiguous on the real corpus: part-list pages print part counts ("1×", "2×",
-a bare "2") that look identical to step numbers by position. Paddle's layout
-model, however, reliably classifies step numbers with the `number` type in the
-page's lower corner. `detect_steps` therefore trusts the `number` type (plus
-circled numbers) and drops the plain-integer fallback — a documented deviation
-from 0002 §4.2.3.
+The original T-008 page schema preserved layout blocks but discarded OCR
+word-level boxes. Number-block-only detection therefore missed multi-step
+diagram pages whose digits are OCR'd inside `image` blocks. Manual inspection
+confirmed this on visual Book 2 pages 4 (steps 1–4) and 40 (steps 6–7). OCR
+page schema v2 now preserves word spans; `detect_steps` can use large standalone
+numerals, while excluding small part-count labels and footer page numbers.
 
-Measured over all 128 pages: **0 false positives, 0 step/page mismatches**.
-build-visual-1 has 47 step pages and 17 part-list/cover pages (step=None);
-build-visual-2 has 40 step pages and 24 part-list/cover pages. The step number
-equals the page number throughout (one step per page).
+The earlier audit of 128 pages measured only recognized Paddle `number` blocks;
+its zero false-positive result did not establish recall on multi-step image
+panels. The updated 10-page manual QA and full-corpus span-aware audit remain
+the acceptance evidence still to complete.
 
 ### Status
 
-All seams are implemented and tested (23 tests; full suite green; `ruff` and
-`mypy --strict` clean). Step detection and cropping are verified end-to-end on
-the real OCR data with an injected fake captioner. Remaining: (1) the 10-page
-manual spot-check for step detection, and (2) the real vision-caption pass,
-which needs one vision key.
+Schema-first extraction, word-span OCR, step crops, and deterministic chunk
+writing are implemented. The full 10-page manual sample and full-corpus run
+remain pending; vision captioning is no longer an acceptance gate.
 
-### Vision keys
+### Vision boundary
 
-Exactly one of `OPENAI_API_KEY` or `GEMINI_API_KEY` is needed for the real
-caption pass; no GHL, tunnel, or STT/TTS key is required. T-009 uses the same
-provider switch (`BIOGLOW_LLM_PROVIDER`) as generation.
+The default extraction and chunking path requires no vision key and emits no
+per-step caption or placeholder. Any later visual observation must be
+explicitly targeted, remain separate from OCR/source facts, and retain its crop
+locator and review state.
+
+### Run order
+
+Page JSONs from before OCR schema v2 are deliberately rejected because they do
+not preserve word-level boxes needed to distinguish diagram steps from page
+numbers. Refresh OCR first (`python scripts/ocr.py --all`), then run
+`python scripts/build_steps.py --all`. Neither command requires a vision key.
+
+### Related child issues
+
+- #40 — schema-first build-step records (caption requirement superseded; spec 0011).
+- #43 — part image assets and display variants (spec 0012).

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import replace
 from pathlib import Path
 
@@ -55,6 +57,131 @@ def page_fixture(blocks: list[dict]) -> dict:
 
 
 class DetectStepsTests(unittest.TestCase):
+    def test_large_word_level_numbers_split_multi_step_image_panels(self) -> None:
+        page = page_fixture(
+            [
+                {
+                    **block("1X 1 2X 2 4", [0.0, 0.0, 100.0, 100.0], type_="image"),
+                    "spans": [
+                        {"text": "1X", "bbox": [10.0, 10.0, 20.0, 14.0], "confidence": 0.9},
+                        {"text": "1", "bbox": [10.0, 20.0, 30.0, 40.0], "confidence": 0.95},
+                        {"text": "2X", "bbox": [10.0, 55.0, 20.0, 59.0], "confidence": 0.9},
+                        {"text": "2", "bbox": [10.0, 65.0, 30.0, 85.0], "confidence": 0.95},
+                        {"text": "4", "bbox": [5.0, 85.0, 10.0, 95.0], "confidence": 0.99},
+                    ],
+                },
+                {
+                    **block("3X 3 4X 4", [100.0, 0.0, 200.0, 100.0], type_="image"),
+                    "spans": [
+                        {"text": "3X", "bbox": [110.0, 10.0, 120.0, 14.0], "confidence": 0.9},
+                        {"text": "3", "bbox": [110.0, 20.0, 130.0, 40.0], "confidence": 0.95},
+                        {"text": "4X", "bbox": [110.0, 55.0, 120.0, 59.0], "confidence": 0.9},
+                        {"text": "4", "bbox": [110.0, 65.0, 130.0, 85.0], "confidence": 0.95},
+                    ],
+                },
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [1, 2, 3, 4])
+        self.assertEqual(
+            [region.bbox for region in regions],
+            [
+                [0.0, 0.0, 100.0, 52.5],
+                [0.0, 52.5, 100.0, 100.0],
+                [100.0, 0.0, 200.0, 52.5],
+                [100.0, 52.5, 200.0, 100.0],
+            ],
+        )
+        self.assertIn("1X", regions[0].ocr_text)
+        self.assertNotIn("2X", regions[0].ocr_text)
+        self.assertIn("2X", regions[1].ocr_text)
+
+    def test_large_diagram_step_span_overrides_layout_page_number(self) -> None:
+        page = {
+            **page_fixture([]),
+            "width": 623.1,
+            "height": 566.4,
+            "blocks": [
+                {
+                    **block("1X 1", [45.0, 46.0, 504.0, 429.0], type_="image"),
+                    "spans": [
+                        {"text": "1X", "bbox": [80.0, 60.0, 90.0, 68.0], "confidence": 0.9},
+                        {"text": "1", "bbox": [48.0, 200.0, 62.0, 225.0], "confidence": 0.99},
+                    ],
+                },
+                block("3", [567.0, 508.0, 573.0, 516.0], type_="number"),
+            ],
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [1])
+
+    def test_circled_word_span_in_an_image_block_is_a_step_marker(self) -> None:
+        page = {
+            **page_fixture([]),
+            "width": 200.0,
+            "height": 100.0,
+            "blocks": [
+                {
+                    **block("1X ①", [10.0, 20.0, 30.0, 40.0], type_="image"),
+                    "spans": [
+                        {"text": "①", "bbox": [10.0, 20.0, 30.0, 40.0], "confidence": 0.99}
+                    ],
+                },
+                block("Place the axle", [40.0, 20.0, 160.0, 40.0], type_="image"),
+            ],
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [1])
+
+    def test_single_large_image_numeral_without_step_sequence_stays_page_level(self) -> None:
+        page = page_fixture(
+            [
+                {
+                    **block("Cover 1", [0.0, 0.0, 200.0, 100.0], type_="image"),
+                    "spans": [
+                        {"text": "1", "bbox": [180.0, 80.0, 195.0, 98.0], "confidence": 0.99}
+                    ],
+                }
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual(len(regions), 1)
+        self.assertIsNone(regions[0].step)
+
+    def test_real_two_panel_page_splits_steps_6_and_7_and_ignores_page_number(self) -> None:
+        page = {
+            **page_fixture([]),
+            "width": 623.104,
+            "height": 566.411,
+            "blocks": [
+                {
+                    "type": "image",
+                    "text": "1X 1X 6 7 40",
+                    "bbox": [45.35, 46.54, 548.96, 519.63],
+                    "spans": [
+                        {"text": "1X", "bbox": [67.8, 93.1, 77.3, 101.5], "confidence": 0.75},
+                        {"text": "6", "bbox": [48.0, 115.9, 66.2, 139.8], "confidence": 0.99},
+                        {"text": "7", "bbox": [313.4, 109.3, 331.6, 132.8], "confidence": 0.99},
+                        {"text": "40", "bbox": [47.8, 506.7, 63.4, 518.2], "confidence": 0.99},
+                    ],
+                }
+            ],
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [6, 7])
+        self.assertLess(regions[0].bbox[2], regions[1].bbox[2])
+        self.assertTrue(all(region.step != 40 for region in regions))
+
     def test_plain_integer_near_margin_is_not_a_step(self) -> None:
         # Part-list pages print part counts as bare integers ("2", "3") near the
         # top-left; they are indistinguishable from step numbers by position, so
@@ -86,7 +213,7 @@ class DetectStepsTests(unittest.TestCase):
     def test_circled_number_is_detected_without_margin(self) -> None:
         page = page_fixture(
             [
-                block("\u2460", [90.0, 40.0, 110.0, 60.0]),
+                block("\u2460", [90.0, 40.0, 110.0, 60.0], type_="number"),
                 block("Snap the bricks", [120.0, 40.0, 190.0, 60.0]),
             ]
         )
@@ -100,7 +227,7 @@ class DetectStepsTests(unittest.TestCase):
         page = page_fixture(
             [
                 block("Book 1 Bag 2", [5.0, 5.0, 80.0, 20.0]),
-                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("1", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
                 block("Start building", [30.0, 30.0, 150.0, 50.0]),
             ]
         )
@@ -124,7 +251,7 @@ class DetectStepsTests(unittest.TestCase):
         self.assertIsNone(regions[0].step)
         self.assertEqual(regions[0].bbox, [40.0, 40.0, 160.0, 60.0])
 
-    def test_number_type_block_in_lower_corner_is_a_step(self) -> None:
+    def test_number_type_block_in_lower_corner_is_treated_as_page_number(self) -> None:
         page = page_fixture(
             [
                 block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
@@ -134,7 +261,40 @@ class DetectStepsTests(unittest.TestCase):
 
         regions = detect_steps(page)
 
-        self.assertEqual([r.step for r in regions], [5])
+        self.assertEqual([r.step for r in regions], [None])
+
+    def test_figure_title_number_is_a_step(self) -> None:
+        page = page_fixture(
+            [
+                block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
+                block("5", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
+                block("46", [180.0, 90.0, 195.0, 96.0], type_="number"),
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [5])
+        self.assertLess(regions[0].bbox[3], 90.0)
+
+    def test_figure_title_step_suppresses_nested_diagram_substep_numbers(self) -> None:
+        page = page_fixture(
+            [
+                block("8", [5.0, 30.0, 20.0, 50.0], type_="figure_title"),
+                {
+                    **block("1 2 3", [30.0, 10.0, 190.0, 80.0], type_="image"),
+                    "spans": [
+                        {"text": "1", "bbox": [40.0, 20.0, 50.0, 30.0], "confidence": 0.99},
+                        {"text": "2", "bbox": [90.0, 20.0, 100.0, 30.0], "confidence": 0.99},
+                        {"text": "3", "bbox": [140.0, 20.0, 150.0, 30.0], "confidence": 0.99},
+                    ],
+                },
+            ]
+        )
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [8])
 
     def test_number_type_block_in_footer_is_not_a_step(self) -> None:
         page = page_fixture(
@@ -312,9 +472,9 @@ class MergeAndChunkTests(unittest.TestCase):
     def test_build_step_chunks_emit_step_metadata_and_ids(self) -> None:
         page = page_fixture(
             [
-                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("1", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
                 block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
-                block("2", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("2", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
                 block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
             ]
         )
@@ -391,10 +551,19 @@ class RunDocumentTests(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def _write_page(self, doc: str, number: int, blocks: list[dict], *, low: bool = False) -> None:
+    def _write_page(
+        self,
+        doc: str,
+        number: int,
+        blocks: list[dict],
+        *,
+        low: bool = False,
+        schema_version: int = 2,
+    ) -> None:
         raw = self.settings.data_dir / "raw" / doc
         raw.mkdir(parents=True, exist_ok=True)
         page = {
+            "schema_version": schema_version,
             "doc_id": doc,
             "source_path": "Session Material/book.pdf",
             "page": number,
@@ -417,9 +586,9 @@ class RunDocumentTests(unittest.TestCase):
             "build-visual-1",
             1,
             [
-                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("1", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
                 block("Place the axle", [30.0, 5.0, 150.0, 25.0]),
-                block("2", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("2", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
                 block("Attach the wheel", [30.0, 40.0, 150.0, 60.0]),
             ],
         )
@@ -474,7 +643,7 @@ class RunDocumentTests(unittest.TestCase):
             3,
             [
                 block("8 1X 1", [65.0, 46.0, 150.0, 80.0], type_="image"),
-                block("3", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("3", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
             ],
         )
 
@@ -508,12 +677,31 @@ class RunDocumentTests(unittest.TestCase):
         self.assertIn("8 1X 1", chunk["text"])
         self.assertNotIn("[VISION]", chunk["text"])
 
+    def test_run_document_rejects_ocr_pages_without_word_span_schema(self) -> None:
+        self._write_page(
+            "build-visual-1",
+            1,
+            [block("1", [5.0, 70.0, 20.0, 85.0], type_="figure_title")],
+            schema_version=1,
+        )
+
+        with self.assertRaisesRegex(ValueError, "OCR page schema v2"):
+            run_document(
+                "build-visual-1",
+                raw_dir=self.settings.data_dir / "raw",
+                media_dir=self.settings.media_dir,
+                chunks_dir=self.settings.data_dir / "chunks",
+                root=self.root,
+                source_path="Session Material/build-visual-1.pdf",
+                sha256="visual-sha",
+            )
+
     def test_run_document_flags_low_confidence_without_captioning(self) -> None:
         self._write_page(
             "build-visual-1",
             1,
             [
-                block("1", [5.0, 90.0, 20.0, 96.0], type_="number"),
+                block("1", [5.0, 70.0, 20.0, 85.0], type_="figure_title"),
                 block("Step one", [30.0, 5.0, 150.0, 25.0]),
             ],
             low=True,
@@ -543,7 +731,10 @@ class RunDocumentTests(unittest.TestCase):
 
     def test_run_cli_does_not_require_a_vision_key(self) -> None:
         self._write_page(
-            "build-visual-1", 1, [block("1", [5.0, 90.0, 20.0, 96.0], type_="number")]
+            "build-visual-1",
+            1,
+            [block("1", [5.0, 70.0, 20.0, 85.0], type_="figure_title")],
+            low=True,
         )
         (self.settings.data_dir / "manifest.json").write_text(
             json.dumps(
@@ -560,10 +751,13 @@ class RunDocumentTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        code = run_cli(["--doc", "build-visual-1"], settings=self.settings)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = run_cli(["--doc", "build-visual-1"], settings=self.settings)
 
         self.assertEqual(code, 0)
         self.assertTrue((self.settings.data_dir / "chunks" / "build-visual-1.jsonl").is_file())
+        self.assertIn("pages needing review: 1", output.getvalue())
 
     def test_run_cli_writes_text_instruction_records_without_vision(self) -> None:
         raw = self.settings.data_dir / "raw" / "build-text-1"
@@ -618,6 +812,71 @@ class RunDocumentTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("Parts:", chunks)
         self.assertNotIn("[VISION]", chunks)
+
+    def test_run_cli_all_sources_writes_records_without_a_vision_provider(self) -> None:
+        text_source = "Session Material/biglow-buidling-instrction-Text-1.pdf"
+        visual_source = "Session Material/biglow-buidling-instrction-visual-1.pdf"
+        text_raw = self.settings.data_dir / "raw" / "build-text-1"
+        text_raw.mkdir(parents=True, exist_ok=True)
+        (text_raw / "pages.json").write_text(
+            json.dumps(
+                {
+                    "doc_id": "build-text-1",
+                    "source_path": text_source,
+                    "page_count": 1,
+                    "pages": [
+                        {
+                            "page": 2,
+                            "blocks": [
+                                {
+                                    "text": "2. Place a red 2x2 brick on the previous piece.",
+                                    "bbox": [20.0, 30.0, 200.0, 45.0],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        self._write_page(
+            "build-visual-1",
+            1,
+            [
+                block("Step 1", [5.0, 70.0, 40.0, 85.0], type_="figure_title"),
+                block("1X", [30.0, 10.0, 40.0, 15.0], type_="image"),
+            ],
+        )
+        (self.settings.data_dir / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "files": [
+                        {"path": text_source, "sha256": "text-sha", "kind": "pdf"},
+                        {
+                            "path": visual_source,
+                            "sha256": "visual-sha",
+                            "kind": "pdf_scanned",
+                        },
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        code = run_cli(["--all"], settings=self.settings)
+
+        self.assertEqual(code, 0)
+        for doc_id in ("build-text-1", "build-visual-1"):
+            steps = json.loads(
+                (self.settings.data_dir / "raw" / doc_id / "steps.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            chunks = (
+                self.settings.data_dir / "chunks" / f"{doc_id}.jsonl"
+            ).read_text(encoding="utf-8")
+            self.assertTrue(steps)
+            self.assertNotIn("[VISION]", chunks)
 
 
 if __name__ == "__main__":

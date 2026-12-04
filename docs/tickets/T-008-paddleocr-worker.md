@@ -78,15 +78,20 @@ flagged. The pipeline `ocr_flags` gate remains deferred to T-012.
 ### Page artifacts
 
 - `data/raw/{doc_id}/page-{n}.png`: 300 dpi render, 1-based names.
-- `data/raw/{doc_id}/page-{n}.json`: `doc_id`, `source_path`, `page`,
-  `width`/`height` (PDF points), `width_px`/`height_px`, `dpi`, `blocks`
-  (`order`, `bbox` in points, `text`, `confidence`, `type`), `text`,
-  `mean_confidence`, `low_confidence`, `flags`.
+- `data/raw/{doc_id}/page-{n}.json`: `schema_version`, `doc_id`, `source_path`,
+  `page`, `width`/`height` (PDF points), `width_px`/`height_px`, `dpi`,
+  `blocks` (`order`, `bbox` in points, `text`, `confidence`, `type`, optional
+  word-level `spans` with text/bbox/confidence), `text`, `mean_confidence`,
+  `low_confidence`, `flags`.
 - `data/raw/{doc_id}/ocr.json`: page count, dpi, threshold, mean confidence,
   `flagged_pages`, and a per-page summary.
 - Flags: `no_text` when a page has no text, `low_confidence` when the weighted
   mean is below 0.80. Empty diagram boxes do not lower the page mean because
   confidence is weighted by text length.
+- Page schema v2 preserves word-level OCR spans inside layout blocks. The host
+  scales their boxes from render pixels to PDF points. This lets T-009 locate
+  large step numerals inside image regions; older page JSONs are reprocessed
+  when the schema version changes.
 - `data/raw/` stays gitignored; the 128 renders are local artifacts.
 
 ### Docker worker

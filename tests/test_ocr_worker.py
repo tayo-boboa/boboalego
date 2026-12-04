@@ -73,6 +73,46 @@ class RenderPagesTests(unittest.TestCase):
 
 
 class NormalizePageTests(unittest.TestCase):
+    def test_scales_word_spans_with_their_layout_block(self) -> None:
+        page = normalize_page(
+            [
+                {
+                    "bbox": [0, 0, 1000, 500],
+                    "text": "1 1x",
+                    "confidence": 0.9,
+                    "type": "image",
+                    "spans": [
+                        {
+                            "text": "1",
+                            "bbox": [100, 300, 200, 425],
+                            "confidence": 0.93,
+                        },
+                        {
+                            "text": "1x",
+                            "bbox": [350, 50, 500, 90],
+                            "confidence": 0.8,
+                        },
+                    ],
+                }
+            ],
+            doc_id="build-visual-2",
+            source_path="Session Material/build-visual-2.pdf",
+            page=4,
+            width=200.0,
+            height=100.0,
+            width_px=1000,
+            height_px=500,
+            dpi=300,
+        )
+
+        self.assertEqual(
+            page["blocks"][0]["spans"],
+            [
+                {"text": "1", "bbox": [20.0, 60.0, 40.0, 85.0], "confidence": 0.93},
+                {"text": "1x", "bbox": [70.0, 10.0, 100.0, 18.0], "confidence": 0.8},
+            ],
+        )
+
     def test_preserves_reading_order_and_scales_bbox_to_points(self) -> None:
         blocks = [
             {
@@ -181,6 +221,28 @@ class FakeRunner:
 
 
 class RunOcrTests(unittest.TestCase):
+    def test_reruns_page_records_from_before_word_span_schema(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            root = Path(tmp)
+            pdf = root / "build-visual-1.pdf"
+            make_pdf(pdf, pages=1, width=200.0, height=100.0)
+            raw = root / "raw" / "build-visual-1"
+            runner = FakeRunner({1: 0.9})
+            run_ocr(pdf, "build-visual-1", "book.pdf", raw, runner=runner)
+
+            page_path = raw / "page-1.json"
+            previous = json.loads(page_path.read_text(encoding="utf-8"))
+            previous["schema_version"] = 1
+            page_path.write_text(json.dumps(previous), encoding="utf-8")
+            runner.calls.clear()
+
+            result = run_ocr(pdf, "build-visual-1", "book.pdf", raw, runner=runner)
+
+            updated = json.loads(page_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(runner.calls), 1)
+            self.assertEqual(result.processed, 1)
+            self.assertEqual(updated["schema_version"], 2)
+
     def test_writes_per_page_json_and_flags_low_confidence_pages(self) -> None:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             root = Path(tmp)
@@ -389,6 +451,34 @@ class OcrCliTests(unittest.TestCase):
 
 
 class ParsePaddleBlocksTests(unittest.TestCase):
+    def test_preserves_word_level_spans_inside_layout_blocks(self) -> None:
+        payload = {
+            "res": {
+                "parsing_res_list": [
+                    {
+                        "block_bbox": [0, 0, 100, 100],
+                        "block_content": "1 1x",
+                        "block_label": "image",
+                    }
+                ],
+                "overall_ocr_res": {
+                    "rec_texts": ["1", "1x"],
+                    "rec_scores": [0.93, 0.8],
+                    "rec_boxes": [[10, 60, 30, 85], [35, 10, 50, 18]],
+                },
+            }
+        }
+
+        blocks = parse_paddle_blocks(payload)
+
+        self.assertEqual(
+            blocks[0]["spans"],
+            [
+                {"text": "1", "bbox": [10.0, 60.0, 30.0, 85.0], "confidence": 0.93},
+                {"text": "1x", "bbox": [35.0, 10.0, 50.0, 18.0], "confidence": 0.8},
+            ],
+        )
+
     def test_parses_real_layout_blocks_and_maps_confidence(self) -> None:
         payload = {
             "res": {

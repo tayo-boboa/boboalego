@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from bioglow.config import Settings
+from bioglow.ingest.ocr_worker import OCR_PAGE_SCHEMA_VERSION
 from bioglow.ingest.step_records import StepRecord, parse_text_steps, parse_visual_page
 
 CAPTION_PROMPT = (
@@ -27,16 +28,12 @@ CAPTION_PROMPT = (
     "Do not invent parts, colours, numbers, or steps."
 )
 
-# A step number is a standalone integer 1-99 near the left/top margin, or a
-# circled number 1-20 (which has no margin requirement in the spec).
+# Step markers are standalone integers 1-99 or circled ①–⑳. Paddle's `number`
+# layout blocks are treated as printed page numbers; diagram labels are read
+# from word-level spans in image blocks.
 STEP_NUMBER_PATTERN = re.compile(r"^(?:step\s*)?(\d{1,2})\.?$", re.IGNORECASE)
 BOOK_BAG_PATTERN = re.compile(r"\b(book|bag)\s*(\d+)\b", re.IGNORECASE)
 
-# Paddle's layout model labels step numbers with the "number" type. These
-# build books print the step number in the page's lower corner (~0.90 of
-# height); page numbers sit lower still in the footer strip (~0.98) and must be
-# excluded.
-STEP_BAND_TOP = 0.70
 FOOTER_TOP = 0.96
 HEADER_BOTTOM = 0.06
 
@@ -64,29 +61,31 @@ def _step_number(text: str) -> int | None:
 
 
 def _is_step_marker(block: dict[str, Any], width: float, height: float) -> int | None:
-    """Return the step number if ``block`` is a step-number marker, else None.
-
-    Paddle's layout model labels step numbers with the ``number`` type and
-    prints them in the page's lower corner; the footer strip holds page numbers
-    and must be excluded. Circled numbers (①–⑳) are markers by the spec.
-    Standalone plain integers are *not* markers: part-list pages use the same
-    shape for part counts ("1×", "2×", a bare "2"), so position alone cannot
-    tell them apart from step numbers.
-    """
+    """Return an explicit figure-title/circled step marker, never a page number."""
     text = str(block.get("text", "")).strip()
     number = _step_number(text)
     if number is None:
         return None
     bbox = list(block.get("bbox", [0, 0, 0, 0]))
     _, y0, _, y1 = (float(value) for value in bbox)
-    if block.get("type") == "number":
-        if STEP_BAND_TOP * height <= y0 and y1 <= FOOTER_TOP * height:
-            return number
-        return None
+    block_type = block.get("type")
     if text in _CIRCLED:
         if HEADER_BOTTOM * height < y1 and y0 < FOOTER_TOP * height:
             return number
         return None
+    if block_type == "number":
+        # In these books Paddle classifies the printed page number as `number`.
+        return None
+    if block_type == "figure_title":
+        center_x = (float(bbox[0]) + float(bbox[2])) / 2
+        if (
+            y1 < height * 0.90
+            and y0 >= HEADER_BOTTOM * height
+            and center_x < width * 0.82
+            and y1 - y0 >= max(8.0, height * 0.018)
+        ):
+            return number
+    return None
     return None
 
 
@@ -96,6 +95,8 @@ def _is_content_block(block: dict[str, Any], width: float, height: float) -> boo
         return False
     bbox = list(block.get("bbox", [0, 0, 0, 0]))
     _, y0, _, y1 = (float(value) for value in bbox)
+    if block.get("type") == "number" and y0 >= height * 0.85:
+        return False
     return not (y0 >= FOOTER_TOP * height or y1 <= HEADER_BOTTOM * height)
 
 
@@ -124,6 +125,136 @@ def _book_bag(text: str) -> tuple[int | None, int | None]:
         elif match.group(1).lower() == "bag" and bag is None:
             bag = value
     return book, bag
+
+
+def _span_step_number(
+    span: dict[str, Any], page_width: float, page_height: float
+) -> int | None:
+    """Recognize large standalone step numerals inside diagram image blocks."""
+    text = str(span.get("text", "")).strip()
+    number = _step_number(text)
+    if number is None:
+        return None
+    bbox = [float(value) for value in span.get("bbox", [0, 0, 0, 0])]
+    if len(bbox) < 4:
+        return None
+    x0, y0, x1, y1 = bbox[:4]
+    minimum_height = max(8.0, page_height * 0.018)
+    center_x = (x0 + x1) / 2
+    if (
+        y1 - y0 < minimum_height
+        or y1 >= page_height * 0.90
+        or center_x >= page_width * 0.82
+    ):
+        return None
+    if float(span.get("confidence", 0.0) or 0.0) < 0.80:
+        return None
+    return number
+
+
+def _span_regions(
+    blocks: list[dict[str, Any]],
+    *,
+    width: float,
+    height: float,
+    book: int | None,
+    bag: int | None,
+) -> list[StepRegion]:
+    """Split image-layout blocks when OCR has word boxes for large step labels."""
+    markers_by_block: dict[int, list[tuple[int, int, list[float]]]] = {}
+    marker_count = 0
+    for block_index, block in enumerate(blocks):
+        if block.get("type") != "image":
+            continue
+        markers: list[tuple[int, int, list[float]]] = []
+        for span_index, span in enumerate(block.get("spans", [])):
+            number = _span_step_number(span, width, height)
+            if number is not None:
+                markers.append(
+                    (
+                        span_index,
+                        number,
+                        [float(value) for value in span["bbox"]],
+                    )
+                )
+        if markers:
+            markers_by_block[block_index] = markers
+            marker_count += len(markers)
+
+    if marker_count == 0:
+        return []
+
+    regions: list[StepRegion] = []
+    for block_index, markers in sorted(markers_by_block.items()):
+        block = blocks[block_index]
+        block_bbox = [float(value) for value in block.get("bbox", [0, 0, width, height])]
+        centers = [
+            ((bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2)
+            for _, _, bbox in markers
+        ]
+        x_spread = max((center[0] for center in centers), default=0.0) - min(
+            (center[0] for center in centers), default=0.0
+        )
+        y_spread = max((center[1] for center in centers), default=0.0) - min(
+            (center[1] for center in centers), default=0.0
+        )
+        horizontal = len(markers) > 1 and x_spread > y_spread * 1.5
+        marker_order = sorted(
+            markers,
+            key=lambda item: (
+                (item[2][0] + item[2][2]) / 2
+                if horizontal
+                else (item[2][1] + item[2][3]) / 2
+            ),
+        )
+        marker_centers = [
+            (bbox[0] + bbox[2]) / 2 if horizontal else (bbox[1] + bbox[3]) / 2
+            for _, _, bbox in marker_order
+        ]
+        lower_bound = block_bbox[0] if horizontal else block_bbox[1]
+        upper_bound = block_bbox[2] if horizontal else block_bbox[3]
+        boundaries = [lower_bound]
+        boundaries.extend(
+            (first + second) / 2
+            for first, second in zip(marker_centers, marker_centers[1:], strict=False)
+        )
+        boundaries.append(upper_bound)
+        all_marker_indexes = {span_index for span_index, _, _ in markers}
+        spans = list(block.get("spans", []))
+
+        for marker_index, (_, step, _) in enumerate(marker_order):
+            start = boundaries[marker_index]
+            end = boundaries[marker_index + 1]
+            if horizontal:
+                region_bbox = [start, block_bbox[1], end, block_bbox[3]]
+            else:
+                region_bbox = [block_bbox[0], start, block_bbox[2], end]
+            region_text: list[str] = []
+            for index, span in enumerate(spans):
+                if index in all_marker_indexes:
+                    continue
+                bbox = [float(value) for value in span.get("bbox", [0, 0, 0, 0])]
+                if len(bbox) < 4:
+                    continue
+                center_x = (bbox[0] + bbox[2]) / 2
+                center_y = (bbox[1] + bbox[3]) / 2
+                if (
+                    region_bbox[0] <= center_x <= region_bbox[2]
+                    and region_bbox[1] <= center_y <= region_bbox[3]
+                ):
+                    text = " ".join(str(span.get("text", "")).split())
+                    if text:
+                        region_text.append(text)
+            regions.append(
+                StepRegion(
+                    step=step,
+                    bbox=region_bbox,
+                    ocr_text="\n".join(region_text),
+                    book=book,
+                    bag=bag,
+                )
+            )
+    return regions
 
 
 def _scale_point_box(
@@ -200,6 +331,15 @@ def detect_steps(page: dict[str, Any]) -> list[StepRegion]:
     content = [block for block in blocks if _is_content_block(block, width, height)]
 
     if not marker_indices:
+        span_regions = _span_regions(
+            blocks,
+            width=width,
+            height=height,
+            book=book,
+            bag=bag,
+        )
+        if span_regions:
+            return span_regions
         return [
             StepRegion(
                 step=None,
@@ -568,6 +708,11 @@ def run_document(
 
     for page_file in page_files:
         page = json.loads(page_file.read_text(encoding="utf-8"))
+        if page.get("schema_version") != OCR_PAGE_SCHEMA_VERSION:
+            raise ValueError(
+                f"OCR page schema v{OCR_PAGE_SCHEMA_VERSION} required for word-level "
+                f"step detection; rerun scripts/ocr.py --all: {page_file}"
+            )
         page = {**page, "source_path": source_path}
         page_number = int(page["page"])
         page_png = page_dir / f"page-{page_number}.png"
@@ -696,9 +841,11 @@ def run_cli(
                 chunks_dir=resolved.data_dir / "chunks",
                 source_hash=str(text_source["sha256"]),
             )
+            review_pages = ",".join(str(page) for page in summary.flagged_pages) or "none"
             print(
                 f"{text_doc_id}: {summary.pages} pages, {summary.records} records, "
-                f"{summary.steps} steps, {summary.unresolved_records} records needing review"
+                f"{summary.steps} steps, {summary.unresolved_records} records needing review, "
+                f"pages needing review: {review_pages}"
             )
         except Exception as exc:  # continue so each selected document is reported
             failures += 1
@@ -717,10 +864,11 @@ def run_cli(
                 padding=args.padding,
                 limit=args.limit,
             )
+            review_pages = ",".join(str(page) for page in summary.flagged_pages) or "none"
             print(
                 f"{document.doc_id}: {summary.pages} pages, {summary.records} records, "
                 f"{summary.steps} steps, {summary.unresolved_records} records needing review, "
-                f"{len(summary.flagged_pages)} flagged"
+                f"pages needing review: {review_pages}"
             )
         except Exception as exc:  # keep going so every document is reported
             failures += 1

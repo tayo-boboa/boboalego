@@ -19,6 +19,8 @@ from typing import Any, Protocol, cast
 
 from bioglow.config import Settings
 
+OCR_PAGE_SCHEMA_VERSION = 2
+
 
 @dataclass(frozen=True)
 class RenderedPage:
@@ -97,20 +99,43 @@ def normalize_page(
         text = " ".join(str(block.get("text", "")).split())
         confidence = float(block.get("confidence", 0.0) or 0.0)
         x0, y0, x1, y1 = (float(value) for value in block.get("bbox", [0, 0, 0, 0]))
-        normalized.append(
-            {
-                "order": order,
-                "bbox": [
-                    round(x0 * x_scale, 2),
-                    round(y0 * y_scale, 2),
-                    round(x1 * x_scale, 2),
-                    round(y1 * y_scale, 2),
-                ],
-                "text": text,
-                "confidence": round(confidence, 4),
-                "type": str(block.get("type", "text")),
-            }
-        )
+        normalized_block: dict[str, Any] = {
+            "order": order,
+            "bbox": [
+                round(x0 * x_scale, 2),
+                round(y0 * y_scale, 2),
+                round(x1 * x_scale, 2),
+                round(y1 * y_scale, 2),
+            ],
+            "text": text,
+            "confidence": round(confidence, 4),
+            "type": str(block.get("type", "text")),
+        }
+        spans: list[dict[str, Any]] = []
+        for span in block.get("spans", []):
+            try:
+                sx0, sy0, sx1, sy1 = (float(value) for value in span["bbox"])
+                span_confidence = float(span.get("confidence", 0.0) or 0.0)
+            except (KeyError, TypeError, ValueError):
+                continue
+            span_text = " ".join(str(span.get("text", "")).split())
+            if not span_text:
+                continue
+            spans.append(
+                {
+                    "text": span_text,
+                    "bbox": [
+                        round(sx0 * x_scale, 2),
+                        round(sy0 * y_scale, 2),
+                        round(sx1 * x_scale, 2),
+                        round(sy1 * y_scale, 2),
+                    ],
+                    "confidence": round(span_confidence, 4),
+                }
+            )
+        if spans:
+            normalized_block["spans"] = spans
+        normalized.append(normalized_block)
         if text:
             texts.append(text)
             weighted += confidence * len(text)
@@ -124,6 +149,7 @@ def normalize_page(
         flags.append("low_confidence")
 
     return {
+        "schema_version": OCR_PAGE_SCHEMA_VERSION,
         "doc_id": doc_id,
         "source_path": source_path,
         "page": page,
@@ -148,8 +174,10 @@ def parse_paddle_blocks(payload: Any) -> list[dict[str, Any]]:
     ``block_bbox``/``block_content``/``block_label`` form). Per-block
     confidence is not on the layout block; it is mapped back from the word-level
     ``overall_ocr_res`` (``rec_texts``/``rec_scores``/``rec_boxes``) by bbox
-    containment. A flattened result (no layout blocks) falls back to the word
-    list directly.
+    containment. Word text, boxes, and scores are also retained as ``spans`` so
+    downstream step detection can distinguish large diagram numerals from
+    small part-count labels. A flattened result (no layout blocks) falls back
+    to the word list directly.
     """
     data = _unwrap_payload(payload)
     ordered: list[tuple[Any, dict[str, Any]]] = []
@@ -182,9 +210,41 @@ def parse_paddle_blocks(payload: Any) -> list[dict[str, Any]]:
         scores = _as_sequence(ocr.get("rec_scores"))
         boxes = _as_sequence(ocr.get("rec_boxes"))
         for block in blocks:
+            block["spans"] = _block_spans(block["bbox"], texts, scores, boxes)
             block["confidence"] = _block_confidence(block["bbox"], texts, scores, boxes)
 
     return blocks
+
+
+def _block_spans(
+    bbox: list[float],
+    texts: list[Any],
+    scores: list[Any],
+    boxes: list[Any],
+) -> list[dict[str, Any]]:
+    """Keep OCR word boxes inside a layout block for later fine-grained parsing."""
+    bx0, by0, bx1, by1 = bbox
+    spans: list[dict[str, Any]] = []
+    for text, score, box in zip(texts, scores, boxes, strict=False):
+        try:
+            word_bbox = [float(value) for value in box]
+            confidence = float(score)
+        except (TypeError, ValueError):
+            continue
+        if len(word_bbox) < 4:
+            continue
+        center_x = (word_bbox[0] + word_bbox[2]) / 2
+        center_y = (word_bbox[1] + word_bbox[3]) / 2
+        text_value = str(text).strip()
+        if text_value and bx0 <= center_x <= bx1 and by0 <= center_y <= by1:
+            spans.append(
+                {
+                    "text": text_value,
+                    "bbox": word_bbox[:4],
+                    "confidence": confidence,
+                }
+            )
+    return spans
 
 
 def _flat_ocr_blocks(data: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -397,6 +457,8 @@ def _page_is_current(path: Path, rendered: RenderedPage) -> bool:
     except (json.JSONDecodeError, OSError):
         return False
     return (
+        record.get("schema_version") == OCR_PAGE_SCHEMA_VERSION
+        and
         record.get("page") == rendered.page
         and record.get("dpi") == rendered.dpi
         and record.get("width_px") == rendered.width_px

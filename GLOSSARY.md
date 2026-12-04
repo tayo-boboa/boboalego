@@ -82,6 +82,14 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Part occurrence**: One or more instances of a part concept used in a particular build step. It is distinct from the reusable part concept.
 
+**Part capability (affordance)**: A supported possibility of what a part can do because of its reviewed shape, interfaces, or attributes. A capability describes what the part can do generally, not what it does in a particular build.
+
+**Function-in-build**: The source-grounded role or purpose of a particular part occurrence in a step or sub-build. It is distinct from the part's general capability.
+
+**Idea use**: An inventory-bounded suggestion for using a part outside the documented instructions. It is labelled “Extra idea” and is not a build fact.
+
+**Semantic claim**: A statement about a part, occurrence, capability, function, or idea whose source or derivation state is explicit, so the assistant can distinguish evidence from inference and suggestion.
+
 **Step relation**: A source-grounded typed connection between a build step, action, part occurrence, or prior assembly, such as `uses`, `placed_on`, `attached_to`, or `precedes`. Spatial descriptions retain the source's frame.
 
 **Fact provenance**: The source locator and extraction/review information attached to a retrieved or extracted fact, so the fact can be checked against its source.
