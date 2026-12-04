@@ -219,7 +219,7 @@ Use this map to create only what cannot merge. The new issue **#43** is a child 
 
 | Work item | Existing issue | Action |
 |---|---|---|
-| Native extraction + variant pipeline (Q0–Q2b, manifest, caps, tests) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) T-009 | **Created [#43](https://github.com/tayo-boboa/boboalego/issues/43)** ("Part image assets and display variants"), child of #9. Waiting on #9; not `ready-for-agent` until #9 closes or the dependency is waived. |
+| Native extraction + variant pipeline (Q0–Q2b, manifest, caps, tests) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) T-009 | **Created [#43](https://github.com/tayo-boboa/boboalego/issues/43)** ("Part image assets and display variants"), child of #9. Owner waived the dependency gate for this scoped work; #9's build-step QA remains independent. |
 | `asset_id` + variant refs on the part concept | [#40](https://github.com/tayo-boboa/boboalego/issues/40) T-040 | **Merge**: add the asset reference and provenance link to the part concept/occurrence schema. |
 | Low-res/missing/enriched asset checks in the QA gate | [#12](https://github.com/tayo-boboa/boboalego/issues/12) T-012 | **Merge**: add PIA-07/PIA-09/PIA-15 checks to the ingestion QA gate. |
 | Offline pack inclusion and size budget | [#18](https://github.com/tayo-boboa/boboalego/issues/18) T-018 | **Merge**: add `large_512` default, `xl_1024` optional, and the PIA-11 budget. |
@@ -237,7 +237,7 @@ Use this map to create only what cannot merge. The new issue **#43** is a child 
 ### Created issue #43
 
 - **GitHub:** [#43](https://github.com/tayo-boboa/boboalego/issues/43)
-- **Status:** Todo; blocked by #9 per the board rule (native seams implemented; #9 QA pending). `ready-for-agent` is withheld until #9 closes or the owner waives the dependency.
+- **Status:** In Progress; owner waived the dependency gate for scoped image-asset work while #9's build-step QA remains pending.
 - **Title:** T-043: Part image assets and display variants (child of T-009 / #9)
 - **Parent:** #9 T-009
 - **Spec:** 0012; 0002 §4.2/§5; 0011 BKS-03/BKS-08/BKS-10

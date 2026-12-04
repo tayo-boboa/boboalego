@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pymupdf
 from PIL import Image, ImageFilter
-
 
 _VARIANT_TARGETS = {
     "thumb": 128,
@@ -42,7 +43,7 @@ def _sha256(path: Path) -> str:
 def _placements(page: pymupdf.Page, page_number: int) -> list[_Placement]:
     placements: list[_Placement] = []
     seen: set[tuple[int, float, float, float, float]] = set()
-    for image_info in page.get_images(full=True):
+    for image_info in page.get_images(full=True):  # type: ignore[no-untyped-call]
         xref, smask, width_px, height_px = (
             int(image_info[0]),
             int(image_info[1]),
@@ -93,12 +94,12 @@ def _match_placement(
 
 
 def _extract_pixmap(document: pymupdf.Document, placement: _Placement) -> pymupdf.Pixmap:
-    pixmap = pymupdf.Pixmap(document, placement.xref)
+    pixmap = pymupdf.Pixmap(document, placement.xref)  # type: ignore[no-untyped-call]
     if placement.smask:
-        mask = pymupdf.Pixmap(document, placement.smask)
-        pixmap = pymupdf.Pixmap(pixmap, mask)
+        mask = pymupdf.Pixmap(document, placement.smask)  # type: ignore[no-untyped-call]
+        pixmap = pymupdf.Pixmap(pixmap, mask)  # type: ignore[no-untyped-call]
     if pixmap.colorspace is None or pixmap.colorspace.n != 3:
-        pixmap = pymupdf.Pixmap(pymupdf.csRGB, pixmap)
+        pixmap = pymupdf.Pixmap(pymupdf.csRGB, pixmap)  # type: ignore[no-untyped-call]
     return pixmap
 
 
@@ -137,7 +138,8 @@ def extract_part_assets(
     if len(set(element_ids)) != len(element_ids):
         raise ValueError("Part inventory contains duplicate element_id values.")
 
-    document = pymupdf.open(source_pdf)
+    source_hash = _sha256(source_pdf)
+    document = pymupdf.open(source_pdf)  # type: ignore[no-untyped-call]
     page_placements: dict[int, list[_Placement]] = {}
     used: dict[int, set[tuple[int, float, float, float, float]]] = {}
     results: list[dict[str, Any]] = []
@@ -172,17 +174,25 @@ def extract_part_assets(
             asset_dir.mkdir(parents=True, exist_ok=True)
             image_path = asset_dir / "native.png"
             pixmap = _extract_pixmap(document, placement)
-            pixmap.save(image_path)
+            pixmap.save(image_path)  # type: ignore[no-untyped-call]
             ppi_x = placement.width_px * 72 / rect.width
             ppi_y = placement.height_px * 72 / rect.height
             results.append(
                 {
+                    "asset_id": f"part-image:{element_id}",
                     "element_id": element_id,
+                    "project_id": "bioglow-core",
                     "quantity": int(row["quantity"]),
                     "instruction_page": page_number,
-                    "bbox_pt": [round(value, 2) for value in rect],
+                    "bbox_pt": [
+                        round(rect.x0, 2),
+                        round(rect.y0, 2),
+                        round(rect.x1, 2),
+                        round(rect.y1, 2),
+                    ],
                     "native_px": [pixmap.width, pixmap.height],
                     "source_ppi": round((ppi_x + ppi_y) / 2, 2),
+                    "source_hash": source_hash,
                     "image_path": image_path.relative_to(output_dir).as_posix(),
                     "sha256": _sha256(image_path),
                     "method": "native_pdf_extract",
@@ -191,7 +201,7 @@ def extract_part_assets(
                 }
             )
     finally:
-        document.close()
+        document.close()  # type: ignore[no-untyped-call]
     return results
 
 
@@ -264,3 +274,210 @@ def generate_variant(
         "bytes": output_path.stat().st_size,
         "sha256": _sha256(output_path),
     }
+
+
+def select_part_image(asset: dict[str, Any], *, purpose: str) -> dict[str, Any]:
+    """Select an asset variant without exposing enlarged/generated pixels as evidence."""
+    if purpose not in {"identification", "colour", "qa", "display"}:
+        raise ValueError(f"Unknown part image purpose: {purpose}")
+    variants = [
+        variant
+        for variant in asset.get("variants", [])
+        if not variant.get("is_enriched", False)
+    ]
+    if purpose in {"identification", "colour", "qa"}:
+        safe = [variant for variant in variants if float(variant.get("scale", 1)) <= 4]
+        if safe:
+            return max(
+                safe,
+                key=lambda variant: (
+                    int(variant.get("output_px", 0)),
+                    str(variant.get("variant", "")),
+                ),
+            )
+        return {
+            "variant": "native",
+            "path": asset["image_path"],
+            "scale": 1.0,
+            "is_enriched": False,
+            "claim_type": "source_stated",
+            "method": "native_pdf_extract",
+        }
+
+    named_large = next(
+        (variant for variant in variants if variant.get("variant") == "large_512"),
+        None,
+    )
+    if named_large is not None:
+        return dict(named_large)
+    display_candidates = [
+        variant for variant in variants if float(variant.get("scale", 1)) <= 8
+    ]
+    if display_candidates:
+        return max(
+            display_candidates,
+            key=lambda variant: (
+                int(variant.get("output_px", 0)),
+                str(variant.get("variant", "")),
+            ),
+        )
+    return {
+        "variant": "native",
+        "path": asset["image_path"],
+        "scale": 1.0,
+        "is_enriched": False,
+        "claim_type": "source_stated",
+        "method": "native_pdf_extract",
+    }
+
+
+def remove_part_image_variants(output_dir: Path, element_id: str) -> bool:
+    """Remove only generated variants for a part, preserving its native source."""
+    if not element_id.isdigit():
+        raise ValueError("element_id must contain only digits.")
+    output_dir = Path(output_dir)
+    manifest_path = output_dir / "_manifest.json"
+    if not manifest_path.is_file():
+        return False
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    part = next(
+        (item for item in manifest.get("parts", []) if item.get("element_id") == element_id),
+        None,
+    )
+    if part is None:
+        return False
+
+    root = output_dir.resolve()
+    part_dir = (root / element_id).resolve()
+    native_path = (output_dir / str(part["image_path"])).resolve()
+    variant_paths: list[Path] = []
+    for variant in part.get("variants", []):
+        variant_path = (output_dir / str(variant["path"])).resolve()
+        try:
+            variant_path.relative_to(root)
+        except ValueError as exc:
+            raise ValueError("Variant path escapes the asset output directory.") from exc
+        try:
+            variant_path.relative_to(part_dir)
+        except ValueError as exc:
+            raise ValueError("Variant path belongs to a different part.") from exc
+        if variant_path == native_path or variant_path.name == "native.png":
+            raise ValueError("A variant path cannot target a native source image.")
+        variant_paths.append(variant_path)
+    for variant_path in variant_paths:
+        variant_path.unlink(missing_ok=True)
+    part["variants"] = []
+    manifest["counts"]["variants"] = sum(
+        len(item.get("variants", [])) for item in manifest.get("parts", [])
+    )
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return True
+
+
+def build_part_image_assets(
+    inventory_csv: Path,
+    source_pdf: Path,
+    output_dir: Path,
+    *,
+    include_xl: bool = False,
+) -> dict[str, Any]:
+    """Extract native part images, build default variants, and write a manifest."""
+    inventory_csv = Path(inventory_csv)
+    source_pdf = Path(source_pdf)
+    output_dir = Path(output_dir)
+    source_hash = _sha256(source_pdf)
+    parts = extract_part_assets(inventory_csv, source_pdf, output_dir)
+    variant_names = ["thumb", "card", "detail", "large_512"]
+    if include_xl:
+        variant_names.append("xl_1024")
+
+    variant_count = 0
+    for part in parts:
+        variants: list[dict[str, Any]] = []
+        for variant_name in variant_names:
+            variant_path = output_dir / part["element_id"] / f"{variant_name}.png"
+            variant = generate_variant(
+                output_dir / part["image_path"],
+                variant_name,
+                variant_path,
+            )
+            variant["path"] = variant_path.relative_to(output_dir).as_posix()
+            variants.append(variant)
+            variant_count += 1
+        part["variants"] = variants
+
+    manifest: dict[str, Any] = {
+        "schema_version": "1.0",
+        "project_id": "bioglow-core",
+        "method": "native extraction; Lanczos variants; mild unsharp for large display",
+        "sources": {
+            "inventory_csv": {
+                "filename": inventory_csv.name,
+                "sha256": _sha256(inventory_csv),
+            },
+            "source_pdf": {
+                "filename": source_pdf.name,
+                "sha256": source_hash,
+                "doc_id": "build-visual-2",
+            },
+        },
+        "counts": {
+            "parts": len(parts),
+            "pieces": sum(part["quantity"] for part in parts),
+            "variants": variant_count,
+        },
+        "parts": parts,
+    }
+    manifest_path = output_dir / "_manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return manifest
+
+
+def run_cli(argv: list[str] | None = None) -> int:
+    """Build part-image assets from the inventory CSV and source PDF."""
+    repo_root = Path(__file__).resolve().parents[3]
+    source_dir = (
+        repo_root
+        / "docs/source/First-Inspires/First-Inspires/Session Material"
+    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--inventory-csv",
+        type=Path,
+        default=source_dir / "LEGO-part-inventory.csv",
+    )
+    parser.add_argument(
+        "--source-pdf",
+        type=Path,
+        default=source_dir / "biglow-buidling-instrction-visual-2.pdf",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=repo_root / "data/media/parts",
+    )
+    parser.add_argument(
+        "--include-xl",
+        action="store_true",
+        help="also generate optional 1024 px display variants",
+    )
+    args = parser.parse_args(argv)
+    manifest = build_part_image_assets(
+        args.inventory_csv,
+        args.source_pdf,
+        args.output_dir,
+        include_xl=args.include_xl,
+    )
+    print(f"wrote {args.output_dir / '_manifest.json'}")
+    print(
+        f"  parts={manifest['counts']['parts']} "
+        f"pieces={manifest['counts']['pieces']} "
+        f"variants={manifest['counts']['variants']}"
+    )
+    return 0
