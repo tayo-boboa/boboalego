@@ -655,7 +655,25 @@ class Pipeline:
             )
 
         gates.append(GateResult("ocr_flags", None, "OCR worker not implemented until T-008"))
-        gates.append(GateResult("failed_links", None, "link fetch not implemented until T-010"))
+        links_path = self.chunks_dir.parent / "raw" / "links" / "links.jsonl"
+        if links_path.is_file():
+            link_records = [
+                json.loads(line)
+                for line in links_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+            failed = [record for record in link_records if record.get("status") == "failed"]
+            gates.append(
+                GateResult(
+                    "failed_links",
+                    not failed,
+                    f"{len(failed)} failed, {len(link_records)} recorded link statuses",
+                )
+            )
+        else:
+            gates.append(
+                GateResult("failed_links", None, "link snapshot has not been generated")
+            )
         return gates
 
     def _selected_chunks(self, documents: Sequence[PlannedDocument]) -> list[dict[str, Any]]:
