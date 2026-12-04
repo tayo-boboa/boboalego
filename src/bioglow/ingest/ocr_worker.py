@@ -67,6 +67,21 @@ def render_pages(
     return rendered
 
 
+def _is_improbable_ocr_span(
+    text: str, confidence: float, block_type: str = "text"
+) -> bool:
+    """Reject tiny inspection artifacts in diagram/header OCR blocks."""
+    if block_type not in {"header", "image"}:
+        return False
+    if re.fullmatch(r"0{4,}", text) or re.fullmatch(r"[18]{5,}", text):
+        return True
+    if confidence < 0.50 and re.fullmatch(r"[A-Za-z]", text):
+        return True
+    if confidence < 0.50 and re.fullmatch(r"[Oo]{1,2}", text):
+        return True
+    return bool(confidence < 0.35 and re.fullmatch(r"\d+", text))
+
+
 def normalize_page(
     blocks: Sequence[Mapping[str, Any]],
     *,
@@ -119,7 +134,11 @@ def normalize_page(
             except (KeyError, TypeError, ValueError):
                 continue
             span_text = " ".join(str(span.get("text", "")).split())
-            if not span_text:
+            if not span_text or _is_improbable_ocr_span(
+                span_text,
+                span_confidence,
+                str(block.get("type", "text")),
+            ):
                 continue
             spans.append(
                 {

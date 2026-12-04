@@ -20,6 +20,7 @@ DOC_IDS = {
     "bioglow-Team-Session-Guide.pdf": "session-guide",
     "bioglow-student-engineering-book.pdf": "student-engineering-book",
     "biglow-buidling-instrction-Text-1.pdf": "build-text-1",
+    "bioglow-building-instrction-Text-2.pdf": "build-text-2",
     "scope-sequence-fle-30-hour-option.pdf": "scope-sequence",
     "fll-explore-bioglow-reviewing-flowchart.pdf": "reviewing-flowchart",
     "Supporting-Material-Index-Page.pdf": "index-page",

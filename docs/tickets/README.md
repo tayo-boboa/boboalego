@@ -54,9 +54,9 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-006](T-006-embeddings-chroma-and-fts5-index.md) | [#6](https://github.com/tayo-boboa/boboalego/issues/6) | Embeddings, Chroma, and FTS5 index | M1 | T-005 | 0002 §3, §6; 0006 §3; ADR-0002 | 0.75 day | Done |
 | [T-007](T-007-ingestion-cli-and-report.md) | [#7](https://github.com/tayo-boboa/boboalego/issues/7) | Ingestion CLI and report | M1 | T-006 | 0002 §3, §7, §8; ING-07..ING-09 | 0.5 day | Done |
 | [T-008](T-008-paddleocr-worker.md) | [#8](https://github.com/tayo-boboa/boboalego/issues/8) | PaddleOCR worker | M2 | T-002 | 0002 §4.2; ADR-0003; 0009 §2 | 1 day | Done |
-| [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) | Schema-first build-step records and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; 0011; BKS-*; FR-20 | 1.5 days | In Progress |
-| [T-010](T-010-link-snapshot-and-approval-queue.md) | [#10](https://github.com/tayo-boboa/boboalego/issues/10) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Todo |
-| [T-011](T-011-session-video-transcripts.md) | [#11](https://github.com/tayo-boboa/boboalego/issues/11) | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Todo |
+| [T-009](T-009-build-step-records-vision-captions-and-build-mode-assets.md) | [#9](https://github.com/tayo-boboa/boboalego/issues/9) | Schema-first build-step records and Build Mode assets | M2 | T-008, T-005 | 0002 §4.2, §5; 0010 §8; 0011; BKS-*; FR-20 | 1.5 days | Done |
+| [T-010](T-010-link-snapshot-and-approval-queue.md) | [#10](https://github.com/tayo-boboa/boboalego/issues/10) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Done |
+| [T-011](T-011-session-video-transcripts.md) | [#11](https://github.com/tayo-boboa/boboalego/issues/11) | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Done |
 | [T-012](T-012-ingestion-qa-gate-and-publish.md) | [#12](https://github.com/tayo-boboa/boboalego/issues/12) | Ingestion QA gate and publish | M2 | T-007, T-009, T-010, T-011 | 0002 §7; ING-01..ING-12; 0008 §4 | 0.75 day | Todo |
 | [T-013](T-013-hybrid-retrieval-with-rrf.md) | [#13](https://github.com/tayo-boboa/boboalego/issues/13) | Hybrid retrieval with RRF | M3 | T-006 | 0003 §4; RET-01..RET-03 | 0.75 day | Todo |
 | [T-014](T-014-intent-router-and-context-builder.md) | [#14](https://github.com/tayo-boboa/boboalego/issues/14) | Intent router and context builder | M3 | T-013 | 0003 §2, §3; SAF-06 | 0.5 day | Todo |
@@ -78,12 +78,12 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-030](T-030-source-approvals-project-moderation-and-safety-logs.md) | [#30](https://github.com/tayo-boboa/boboalego/issues/30) | Source approvals, project moderation, and safety logs | M6 | T-029, T-010 | 0004 §2, §8; 0007 §9; FR-21 | 1 day | Todo |
 | [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | [#31](https://github.com/tayo-boboa/boboalego/issues/31) | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
 | [T-032](T-032-backup-cost-cap-and-release-checklist.md) | [#32](https://github.com/tayo-boboa/boboalego/issues/32) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
-| T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | In Progress |
+| T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | Done |
 | T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09 | TBD | Todo |
-| [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | In Progress |
-| [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | In Progress |
+| [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | Done |
+| [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | Done |
 | [T-045](T-045-lift-mechanism-semantic-reasoning-slice.md) | [#45](https://github.com/tayo-boboa/boboalego/issues/45) | Lift mechanism semantic reasoning slice (child of T-040) | M3 | T-040, T-044, T-043 | 0013; SPO-06..SPO-13, SPO-15 | 1.5 days | In Progress |
-| T-046 | [#46](https://github.com/tayo-boboa/boboalego/issues/46) | Match inventory part images to text-build concepts (child of T-044) | M2 | T-040, T-043, T-044 | 0013; MATCH-01..MATCH-10 | 1.5 days | Todo |
+| [T-046](T-046-match-inventory-part-images-to-text-build-concepts.md) | [#46](https://github.com/tayo-boboa/boboalego/issues/46) | Match inventory part images to text-build concepts (child of T-044) | M2 | T-040, T-043, T-044 | 0013; MATCH-01..MATCH-10 | 1.5 days | In Progress |
 
 ## Gate
 

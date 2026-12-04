@@ -18,6 +18,13 @@
       "duplicate_of": null
     },
     {
+      "path": "Session Material/bioglow-building-instrction-Text-2.pdf",
+      "size": 105880,
+      "sha256": "12a69aaac6c0b01d98a83fd9bdc34119619d8735bf53f61c278260ed6ad87278",
+      "kind": "pdf",
+      "duplicate_of": null
+    },
+    {
       "path": "Session Material/biglow-buidling-instrction-visual-1.pdf",
       "size": 66488606,
       "sha256": "71bfcdc41e134adf1a8bca656298a2925a470d7e568d0f31572251141fcb975f",
@@ -234,12 +241,12 @@
     ]
   },
   "stats": {
-    "file_count": 32,
-    "total_bytes": 284696078,
+    "file_count": 33,
+    "total_bytes": 284801958,
     "by_kind": {
       "pdf": {
-        "count": 7,
-        "bytes": 14855369
+        "count": 8,
+        "bytes": 14961249
       },
       "pdf_scanned": {
         "count": 2,
