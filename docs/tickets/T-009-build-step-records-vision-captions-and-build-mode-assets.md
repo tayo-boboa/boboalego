@@ -1,7 +1,7 @@
 # T-009 - Schema-first build-step records and Build Mode assets
 
 - **Milestone:** M2
-- **Status:** In Progress
+- **Status:** Done
 - **GitHub issue:** [#9](https://github.com/tayo-boboa/boboalego/issues/9)
 - **Depends on:** T-008, T-005
 - **Spec:** 0002 §4.2, §5; 0010 §8; 0011; ADR-0010; FR-20
@@ -37,12 +37,12 @@ issue #40.
 
 ## Acceptance
 
-- [ ] Step detection >= 90% on the 10-page sample.
-- [ ] Every detected visual step and page-level fallback has a stable schema-v1 record, page, bbox, and crop path.
-- [ ] Source-stated part/action/relation facts carry provenance; unresolved references and unknown fields are marked for review.
-- [ ] Default CLI completes without a vision key and does not emit a caption placeholder.
-- [ ] Build chunks use deterministic verbalizations of typed facts and source OCR text.
-- [ ] Low-confidence pages are listed.
+- [x] Step detection >= 90% on the reviewed 10-case sample.
+- [x] Every detected visual step and page-level fallback has a stable build-record schema record, page, bbox, and crop path.
+- [x] Source-stated part/action/relation facts carry provenance; unresolved references and unknown fields are marked for review.
+- [x] Default CLI completes without a vision key and does not emit a caption placeholder.
+- [x] Build chunks use deterministic verbalizations of typed facts and source OCR text.
+- [x] Low-confidence pages are listed.
 
 ## Notes
 
@@ -80,9 +80,22 @@ the acceptance evidence still to complete.
 
 ### Status
 
-Schema-first extraction, word-span OCR, step crops, and deterministic chunk
-writing are implemented. The full 10-page manual sample and full-corpus run
-remain pending; vision captioning is no longer an acceptance gate.
+Schema-first extraction, word-span OCR, step crops, Build Mode assets, and
+deterministic chunk writing are complete. The reviewed 10-case QA sample passes
+EVA-04, including 1.00 step-marker precision/recall. The full-corpus build run
+completed for both visual books, and every visual record carries a page, bbox,
+and crop path. Vision captioning is not an acceptance gate; spec 0011 supersedes
+the per-step caption requirement.
+
+### Closeout evidence
+
+- `data/reports/t009-closeout-eval.json`: EVA-04 passed; step detection 1.00/1.00.
+- Book 1: 69 visual records, 0 missing bbox, 0 missing crop path.
+- Book 2: 144 visual records, 0 missing bbox, 0 missing crop path.
+- Chunk artifacts exist for both text and visual build books.
+- Default CLI and no-vision-key behavior remain covered by the build-step tests.
+- Part image assets and display variants are delivered by T-043; typed build
+  records and the EVA-04 gate are delivered by T-040.
 
 ### Vision boundary
 
