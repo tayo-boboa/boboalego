@@ -36,6 +36,7 @@ from bioglow.ingest.pptx import (
 from bioglow.ingest.pptx import (
     normalized_records as pptx_records,
 )
+from bioglow.ingest.qa import evaluate_link_gates
 from bioglow.ingest.xlsx import (
     doc_id_for as xlsx_doc_id,
 )
@@ -662,13 +663,25 @@ class Pipeline:
                 for line in links_path.read_text(encoding="utf-8").splitlines()
                 if line.strip()
             ]
-            failed = [record for record in link_records if record.get("status") == "failed"]
+            link_chunks = [
+                json.loads(line)
+                for path in sorted(self.chunks_dir.glob("link-*.jsonl"))
+                for line in path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+            failed = [
+                record for record in link_records if record.get("status") == "failed"
+            ]
             gates.append(
                 GateResult(
                     "failed_links",
                     not failed,
                     f"{len(failed)} failed, {len(link_records)} recorded link statuses",
                 )
+            )
+            gates.extend(
+                GateResult(gate.id, gate.passed, gate.detail)
+                for gate in evaluate_link_gates(link_records, link_chunks).gates
             )
         else:
             gates.append(
