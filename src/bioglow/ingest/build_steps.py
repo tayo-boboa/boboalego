@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from bioglow.config import Settings
+from bioglow.ingest.digit_glyphs import digit_templates
 from bioglow.ingest.ocr_worker import OCR_PAGE_SCHEMA_VERSION
 from bioglow.ingest.pdf import DOC_IDS
 from bioglow.ingest.step_records import StepRecord, parse_text_steps, parse_visual_page
@@ -77,16 +78,22 @@ def _is_step_marker(block: dict[str, Any], width: float, height: float) -> int |
     if block_type == "number":
         # In these books Paddle classifies the printed page number as `number`.
         return None
-    if block_type == "figure_title":
+    if block_type in {"figure_title", "paragraph_title"} or block_type == "text":
         center_x = (float(bbox[0]) + float(bbox[2])) / 2
+        top_left_text_marker = (
+            block_type == "text" and center_x < width * 0.18
+        )
         if (
             y1 < height * 0.90
             and y0 >= HEADER_BOTTOM * height
-            and center_x < width * 0.82
+            and (
+                center_x < width * 0.82
+                if block_type in {"figure_title", "paragraph_title"}
+                else top_left_text_marker
+            )
             and y1 - y0 >= max(8.0, height * 0.018)
         ):
             return number
-    return None
     return None
 
 
@@ -140,7 +147,7 @@ def _span_step_number(
     if len(bbox) < 4:
         return None
     x0, y0, x1, y1 = bbox[:4]
-    minimum_height = max(8.0, page_height * 0.018)
+    minimum_height = max(8.0, page_height * 0.028)
     center_x = (x0 + x1) / 2
     if (
         y1 - y0 < minimum_height
@@ -307,6 +314,248 @@ def crop_region(
     return out_path
 
 
+def _normalized_glyph(
+    image: Any, bbox: tuple[int, int, int, int]
+) -> Any | None:
+    import numpy as np
+
+    x0, y0, x1, y1 = bbox
+    glyph = image.crop((x0, y0, x1 + 1, y1 + 1)).point(
+        lambda value: 255 if value < 100 else 0
+    )
+    bounds = glyph.getbbox()
+    if bounds is None:
+        return None
+    glyph = glyph.crop(bounds)
+    return np.array(glyph.resize((40, 60))) > 128
+
+
+def _classify_digit(glyph: Any) -> tuple[str, float] | None:
+    if glyph is None:
+        return None
+    scores = sorted(
+        (
+            (float((glyph == template).mean()), digit)
+            for digit, template in digit_templates().items()
+        ),
+        reverse=True,
+    )
+    if not scores or scores[0][0] < 0.70:
+        return None
+    score, digit = scores[0]
+    return digit, score
+
+
+def _image_step_markers(
+    page: dict[str, Any],
+) -> list[tuple[int, list[float]]]:
+    """Recover large printed step numerals that layout OCR dropped."""
+    import numpy as np
+    from PIL import Image
+
+    image_path = page.get("image_path")
+    if not isinstance(image_path, str):
+        return []
+    path = Path(image_path)
+    if not path.is_file():
+        return []
+
+    image = Image.open(path).convert("L")
+    full_width, full_height = image.size
+    if full_width == 0 or full_height == 0:
+        image.close()
+        return []
+    scale = 2
+    reduced = image.resize(
+        (full_width // scale, full_height // scale),
+        Image.Resampling.LANCZOS,
+    )
+
+    pixels = np.array(reduced)
+    reduced_height, reduced_width = pixels.shape
+    x_limit = int(reduced_width * 0.75)
+    y_limit = int(reduced_height * 0.90)
+    mask = pixels[:y_limit, :x_limit] < 100
+    visited = np.zeros_like(mask, dtype=bool)
+    glyphs: list[tuple[str, float, tuple[int, int, int, int]]] = []
+
+    for y in range(y_limit):
+        for x in range(x_limit):
+            if not mask[y, x] or visited[y, x]:
+                continue
+            stack = [(y, x)]
+            visited[y, x] = True
+            points: list[tuple[int, int]] = []
+            while stack:
+                current_y, current_x = stack.pop()
+                points.append((current_y, current_x))
+                for next_y, next_x in (
+                    (current_y - 1, current_x),
+                    (current_y + 1, current_x),
+                    (current_y, current_x - 1),
+                    (current_y, current_x + 1),
+                ):
+                    if (
+                        0 <= next_y < y_limit
+                        and 0 <= next_x < x_limit
+                        and mask[next_y, next_x]
+                        and not visited[next_y, next_x]
+                    ):
+                        visited[next_y, next_x] = True
+                        stack.append((next_y, next_x))
+            if len(points) < 50:
+                continue
+            ys = [point[0] for point in points]
+            xs = [point[1] for point in points]
+            y0, y1 = min(ys), max(ys)
+            x0, x1 = min(xs), max(xs)
+            height = y1 - y0 + 1
+            width = x1 - x0 + 1
+            if (
+                height < 30
+                or height > 55
+                or width > 60
+                or y0 < reduced_height * 0.05
+                or y1 >= reduced_height * 0.93
+            ):
+                continue
+            classified = _classify_digit(
+                _normalized_glyph(
+                    image,
+                    (x0 * scale, y0 * scale, x1 * scale, y1 * scale),
+                )
+            )
+            if classified is None:
+                continue
+            digit, confidence = classified
+            glyphs.append((digit, confidence, (y0, x0, y1, x1)))
+
+    glyphs.sort(key=lambda item: ((item[2][0] + item[2][2]) / 2, item[2][1]))
+    groups: list[list[tuple[str, float, tuple[int, int, int, int]]]] = []
+    for glyph in glyphs:
+        if not groups:
+            groups.append([glyph])
+            continue
+        previous = groups[-1][-1]
+        vertical_overlap = min(glyph[2][2], previous[2][2]) - max(
+            glyph[2][0], previous[2][0]
+        )
+        minimum_height = min(
+            glyph[2][2] - glyph[2][0], previous[2][2] - previous[2][0]
+        )
+        same_row = vertical_overlap >= minimum_height * 0.50
+        gap = max(0, max(glyph[2][1], previous[2][1]) - min(glyph[2][3], previous[2][3]))
+        if same_row and gap <= (glyph[2][2] - glyph[2][0]) * 0.60:
+            groups[-1].append(glyph)
+        else:
+            groups.append([glyph])
+
+    markers: list[tuple[int, list[float]]] = []
+    x_scale = float(page.get("width", full_width)) / full_width
+    y_scale = float(page.get("height", full_height)) / full_height
+    for group in groups:
+        if len(group) > 2:
+            continue
+        group.sort(key=lambda item: item[2][1])
+        text = "".join(item[0] for item in group)
+        if not text.isdigit():
+            continue
+        number = int(text)
+        if not 1 <= number <= 99:
+            continue
+        marker_x0 = float(min(item[2][1] for item in group)) * scale * x_scale
+        marker_y0 = float(min(item[2][0] for item in group)) * scale * y_scale
+        marker_x1 = float(max(item[2][3] for item in group)) * scale * x_scale
+        marker_y1 = float(max(item[2][2] for item in group)) * scale * y_scale
+        markers.append((number, [marker_x0, marker_y0, marker_x1, marker_y1]))
+    image.close()
+    return markers
+
+
+def _image_step_regions(
+    markers: list[tuple[int, list[float]]],
+    blocks: list[dict[str, Any]],
+    *,
+    width: float,
+    height: float,
+    book: int | None,
+    bag: int | None,
+) -> list[StepRegion]:
+    """Build source-shaped regions around image-detected step markers."""
+    content_blocks = [
+        block for block in blocks if _is_content_block(block, width, height)
+    ]
+    ordered = sorted(
+        markers,
+        key=lambda item: ((item[1][0] + item[1][2]) / 2, (item[1][1] + item[1][3]) / 2),
+    )
+    columns: list[list[tuple[int, list[float]]]] = []
+    for marker in ordered:
+        center_x = (marker[1][0] + marker[1][2]) / 2
+        if (
+            columns
+            and center_x
+            - ((columns[-1][-1][1][0] + columns[-1][-1][1][2]) / 2)
+            <= width * 0.18
+        ):
+            columns[-1].append(marker)
+        else:
+            columns.append([marker])
+
+    column_centers = [
+        sum((marker[1][0] + marker[1][2]) / 2 for marker in column) / len(column)
+        for column in columns
+    ]
+    boundaries = [0.0]
+    boundaries.extend(
+        (first + second) / 2
+        for first, second in zip(column_centers, column_centers[1:], strict=False)
+    )
+    boundaries.append(width)
+
+    regions: list[StepRegion] = []
+    for column_index, column in enumerate(columns):
+        column.sort(key=lambda marker: (marker[1][1] + marker[1][3]) / 2)
+        y_boundaries = [0.0]
+        y_boundaries.extend(
+            (first[1][1] + first[1][3] + second[1][1] + second[1][3]) / 4
+            for first, second in zip(column, column[1:], strict=False)
+        )
+        y_boundaries.append(height)
+        for marker_index, (step, _marker_bbox) in enumerate(column):
+            region_bbox = [
+                boundaries[column_index],
+                y_boundaries[marker_index],
+                boundaries[column_index + 1],
+                y_boundaries[marker_index + 1],
+            ]
+            region_text: list[str] = []
+            for block in content_blocks:
+                for span in block.get("spans", []):
+                    bbox = [float(value) for value in span.get("bbox", [0, 0, 0, 0])]
+                    if len(bbox) < 4:
+                        continue
+                    center_x = (bbox[0] + bbox[2]) / 2
+                    center_y = (bbox[1] + bbox[3]) / 2
+                    if (
+                        region_bbox[0] <= center_x <= region_bbox[2]
+                        and region_bbox[1] <= center_y <= region_bbox[3]
+                    ):
+                        text = " ".join(str(span.get("text", "")).split())
+                        if text:
+                            region_text.append(text)
+            regions.append(
+                StepRegion(
+                    step=step,
+                    bbox=region_bbox,
+                    ocr_text="\n".join(region_text),
+                    book=book,
+                    bag=bag,
+                )
+            )
+    return regions
+
+
 def detect_steps(page: dict[str, Any]) -> list[StepRegion]:
     """Detect step numbers and Book/Bag markers from one T-008 page record.
 
@@ -323,6 +572,16 @@ def detect_steps(page: dict[str, Any]) -> list[StepRegion]:
         " ".join(str(block.get("text", "")).split()) for block in blocks
     )
     book, bag = _book_bag(page_text)
+    image_markers = _image_step_markers(page)
+    if image_markers:
+        return _image_step_regions(
+            image_markers,
+            blocks,
+            width=width,
+            height=height,
+            book=book,
+            bag=bag,
+        )
 
     marker_indices: list[int] = []
     for index, block in enumerate(blocks):
@@ -719,6 +978,7 @@ def run_document(
         page = {**page, "source_path": source_path}
         page_number = int(page["page"])
         page_png = page_dir / f"page-{page_number}.png"
+        page["image_path"] = str(page_png)
         page_media = build_dir / f"page-{page_number}.png"
         page_media.write_bytes(page_png.read_bytes())
 

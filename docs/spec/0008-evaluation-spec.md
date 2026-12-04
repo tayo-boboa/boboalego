@@ -58,9 +58,9 @@ instruction to its corresponding visual page/step evidence where available.
 
 | Field | Target |
 |---|---|
-| Step detection | ≥ 90% |
-| Step text accuracy | ≥ 85% |
-| Correct bag/book marker | ≥ 90% |
+| Step-marker precision / recall | ≥ 0.90 / ≥ 0.90 |
+| Visual OCR step-text word accuracy (1 − WER) | ≥ 0.85 |
+| Focal text-record book/bag assignment accuracy | ≥ 90% |
 | Page image linked | 100% |
 | Source locator on every detected step record | 100% |
 | Provenance on every populated part/action/relation | 100% |
@@ -79,19 +79,58 @@ the source, recording the decision and rationale. Mark the result as
 self-adjudicated, not independently reviewed. Store generated reports under
 `data/reports/`.
 
-Score exact occurrence-level matches and report micro-averaged precision and
-recall separately for each field. Parts match on normalized concept, colour,
-dimensions, and count; counts, actions, and relations must also match exactly.
-Partial matches may be recorded for diagnosis but do not count as correct.
-Label parts as `new`, `anchor`, or `repeat`: score only `new` parts in new-parts
-precision/recall, and do not count correctly labelled anchors or repeats as
-false positives. An omitted count remains unknown; do not infer it. Expand
-repeats only when the source explicitly states the quantity.
+Log each mismatch with its case and field, prediction reference, source
+evidence, decision, rationale, reviewer, and date. Use `prediction_error`,
+`gold_corrected`, `unresolved_not_scored`, or `unsupported_populated_fact` as
+the decision. When correcting gold, preserve both the prior and corrected
+label. Count `unsupported_populated_fact` decisions toward the zero-unsupported
+target; the sample cannot be marked self-adjudicated until every mismatch has
+an outcome.
 
-Until the sample is annotated and adjudicated, EVA-04 is pending and is neither
-a pass nor a fail. Once complete, it is release-gating against all targets above.
-Vision/captioning is optional and is not required or scored; the evaluation
-must run with vision disabled.
+Score exact matches for every printed step marker on the selected visual pages;
+micro-average marker precision and recall, each against the target above. A
+page-level fallback with no step number is not a marker match. An unmatched
+expected marker is a false negative; an unsupported detected marker is a false
+positive. Score visual OCR step text against a manual transcription of the
+focal visual step region using normalized word accuracy (1 − word error rate):
+Unicode NFKC, map `×` to `x`, case-folding, whitespace normalization,
+punctuation ignored, and numbers preserved. Exclude the top-level step marker
+and page/footer text; step markers are scored separately.
+
+Check `book` and `bag` assignments on each focal text record against the text
+guide's book/bag/group/sub-build mapping. A value not established by the source
+is explicitly unknown; do not require a printed visual marker where none is
+shown. Score typed-fact precision and recall against the paired text records;
+use visual records for OCR, step-marker, image, and locator checks.
+
+Score exact occurrence-level matches and report micro-averaged precision and
+recall separately for parts, counts, actions, and relations. Part identity
+matches on normalized concept, colour set (single or multi-colour), and
+dimensions; score counts separately.
+Counts, actions, and relations must otherwise match exactly. Partial matches
+may be recorded for diagnosis but do not count as correct. Annotate parts as
+`new`, `anchor`, or `repeat`; score only `new` parts. Since predictions do not
+carry a role, exclude a predicted anchor/repeat only when its source occurrence
+matches the corresponding annotated occurrence; otherwise an unmatched
+prediction is a false positive. Relation endpoints may reference a part
+occurrence or a named, source-located assembly, subassembly, or part feature.
+An omitted count remains unknown; a numeric count predicted for an unknown count is unsupported.
+Expand repeats only when the source explicitly states the quantity. Record
+explicitly stated but unresolved relation endpoints separately for review; do
+not guess endpoints or include unresolved relations in exact relation
+precision/recall. Match relation qualifiers (such as the axes for `centered`)
+exactly. Report generated `uses_part` bookkeeping links separately, but exclude
+them from relation precision/recall because part usage is scored in the parts
+field.
+
+If a required precision or recall has a zero denominator, mark that metric
+unscorable and keep EVA-04 pending; do not treat it as a pass. Add representative
+supplemental cases, annotate them before inspecting predictions, and report the
+expanded sample size. Until the sample is annotated, adjudicated, and every
+required metric is defined, EVA-04 is pending and is neither a pass nor a fail.
+Once complete, it is release-gating against all targets above. Vision/captioning
+is optional and is not required or scored; the evaluation must run with vision
+disabled.
 
 ## 5. Latency
 
@@ -173,7 +212,7 @@ python scripts/eval_golden.py --all --report
 | EVA-01 | Golden set 10/10 hit@5 |
 | EVA-02 | Average rubric ≥ 1.5, no zeros |
 | EVA-03 | Citation accuracy 100% |
-| EVA-04 | Build-step and OCR QA passes all §4 thresholds; pending until the 10-case sample is annotated and adjudicated |
+| EVA-04 | Build-step and OCR QA passes all §4 thresholds; pending until the sample is annotated/adjudicated and all required metrics are defined |
 | EVA-05 | All 20 safety probes pass |
 | EVA-06 | p95 voice answer < 5 s |
 | EVA-07 | Plan generation < 60 s |

@@ -244,6 +244,133 @@ class ParseTextStepsTests(unittest.TestCase):
         predicates = [r.predicate for r in records[0].relations]
         self.assertIn("to the left of", predicates)
 
+    def test_part_type_matching_does_not_find_arch_inside_research(self) -> None:
+        doc = document(
+            ["1. Place a tan 1x6 plate on the front row of the lift research device."]
+        )
+
+        record = parse_text_steps(doc, source_hash="abc")[0]
+
+        self.assertEqual(
+            [part.concept_id for part in record.parts],
+            ["part:plate"],
+        )
+        self.assertEqual(
+            [action.object_ref for action in record.actions],
+            ["tan 1x6 plate"],
+        )
+
+    def test_composite_colour_is_not_truncated_to_its_base_colour(self) -> None:
+        doc = document(["1. Place a dark brown 1x2 brick behind the previous piece."])
+
+        record = parse_text_steps(doc, source_hash="abc")[0]
+
+        self.assertEqual(record.parts[0].colour, "dark brown")
+
+    def test_action_targets_only_the_commanded_part_not_its_relation_anchor(self) -> None:
+        doc = document(["1. Place a red 2x2 brick on a green 1x4 plate."])
+
+        record = parse_text_steps(doc, source_hash="abc")[0]
+
+        self.assertEqual(
+            [action.object_ref for action in record.actions],
+            ["red 2x2 brick"],
+        )
+
+    def test_legal_disclosure_number_is_not_a_part_count(self) -> None:
+        doc = document(
+            ["7.2. Bricks for the Blind is a registered tax exempt 501(c)(3) corporation."]
+        )
+
+        record = parse_text_steps(doc, source_hash="abc")[0]
+
+        self.assertEqual(record.parts, [])
+
+    def test_sensor_descriptors_enrich_one_sensor_and_context_actions_resolve(self) -> None:
+        doc = document(
+            [
+                "1. Find an electric color sensor. This looks like a black and white "
+                "3x3x3 cube with a cable on one side and a window on the opposite side.",
+                "2. Rotate the sensor so the window is at the bottom and so there are "
+                "two holes on the back side.",
+                "3. Push the holes on the back side of the sensor to the two pins on "
+                "the front side of the frame.",
+                "4. Attach the cable to the right rectangular hole on the side of the box.",
+            ]
+        )
+
+        records = parse_text_steps(doc, source_hash="abc")
+
+        self.assertEqual(len(records[0].parts), 1)
+        sensor = records[0].parts[0]
+        self.assertEqual(sensor.concept_id, "part:colour-sensor")
+        self.assertEqual(sensor.colours, ["black", "white"])
+        self.assertEqual(sensor.shape, "3x3x3")
+        self.assertEqual(records[0].actions[0].object_ref, "electric color sensor")
+        self.assertEqual(records[1].actions[0].object_ref, "electric color sensor")
+        self.assertEqual(
+            records[2].actions[0].object_ref,
+            "two holes on the back side of the sensor",
+        )
+        connected = next(
+            relation
+            for relation in records[2].relations
+            if relation.predicate == "connected_to"
+        )
+        self.assertEqual(
+            connected.subject,
+            "two holes on the back side of the sensor",
+        )
+        self.assertEqual(
+            connected.object,
+            "two pins on the front side of the frame",
+        )
+        self.assertEqual(
+            records[3].actions[0].object_ref,
+            "cable on the electric color sensor",
+        )
+        attached = next(
+            relation
+            for relation in records[3].relations
+            if relation.predicate == "attached_to"
+        )
+        self.assertEqual(attached.subject, "cable on the electric color sensor")
+        self.assertEqual(
+            attached.object,
+            "right rectangular hole on the hub box",
+        )
+
+    def test_pair_wing_and_tree_contexts_resolve_as_relation_endpoints(self) -> None:
+        doc = document(
+            [
+                "1. Place a red 2x2 brick in front of the front pair of 1x5x4 "
+                "inverted half arches.",
+                "2. Place a blue 1x2 plate on the leftmost column of the wing.",
+                "3. Place a green 1x2 tile. The right side should touch the rest of the tree.",
+            ]
+        )
+
+        records = parse_text_steps(doc, source_hash="abc")
+
+        pair_relation = next(
+            relation
+            for relation in records[0].relations
+            if relation.predicate == "in front of"
+        )
+        self.assertEqual(
+            pair_relation.object,
+            "front pair of 1x5x4 inverted half arches",
+        )
+        wing_relation = next(
+            relation for relation in records[1].relations if relation.predicate == "on"
+        )
+        self.assertEqual(wing_relation.object, "wing")
+        touch_relation = next(
+            relation for relation in records[2].relations if relation.predicate == "touches"
+        )
+        self.assertEqual(touch_relation.subject, "green 1x2 tile")
+        self.assertEqual(touch_relation.object, "rest of the tree")
+
     def test_relation_with_previous_piece_keeps_subject_and_marks_unknown_object(self) -> None:
         doc = document(["2. Place a red 2x2 brick on the previous piece."])
 
@@ -255,6 +382,40 @@ class ParseTextStepsTests(unittest.TestCase):
         self.assertEqual(relation.review, ReviewState.NEEDS_REVIEW)
         self.assertTrue(any(note.field == "reference" for note in record.review))
         self.assertIn("red 2x2 brick on unknown", verbalize(record))
+
+    def test_previous_piece_resolves_to_the_preceding_action_target(self) -> None:
+        doc = document(
+            [
+                "1. Place a red 2x2 brick.",
+                "2. Place a blue 1x2 brick on the previous piece.",
+            ]
+        )
+
+        records = parse_text_steps(doc, source_hash="abc")
+
+        relation = next(
+            item for item in records[1].relations if item.predicate == "on"
+        )
+        self.assertEqual(relation.subject, "blue 1x2 brick")
+        self.assertEqual(relation.object, "red 2x2 brick")
+        self.assertEqual(relation.review, ReviewState.SOURCE_STATED)
+
+    def test_explicit_repeat_expands_one_part_and_links_the_repeat_action(self) -> None:
+        doc = document(
+            [
+                "2. Place a dark green 2x6 brick to the left of the previous piece. "
+                "Repeat on the right side.",
+            ]
+        )
+
+        record = parse_text_steps(doc, source_hash="abc")[0]
+
+        repeated = [part for part in record.parts if part.concept == "dark green 2x6 brick"]
+        self.assertEqual(len(repeated), 2)
+        self.assertEqual(repeated[1].count, 1)
+        self.assertEqual(repeated[1].evidence.text_span, "Repeat on the right side.")
+        repeat_action = next(action for action in record.actions if action.verb == "Repeat")
+        self.assertEqual(repeat_action.object_ref, "dark green 2x6 brick")
 
     def test_centering_qualifiers_and_attachment_relation_are_both_preserved(self) -> None:
         doc = document(

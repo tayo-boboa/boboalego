@@ -282,6 +282,115 @@ class DetectStepsTests(unittest.TestCase):
         self.assertEqual([region.step for region in regions], [5])
         self.assertLess(regions[0].bbox[3], 90.0)
 
+    def test_paragraph_title_number_is_a_step(self) -> None:
+        page = {
+            **page_fixture(
+                [
+                    block("19", [47.5, 139.0, 74.0, 161.0], type_="paragraph_title"),
+                    block("Assembly image", [20.0, 200.0, 190.0, 400.0], type_="image"),
+                ]
+            ),
+            "width": 612.0,
+            "height": 792.0,
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [19])
+
+    def test_standalone_top_left_text_number_is_a_step(self) -> None:
+        page = {
+            **page_fixture(
+                [
+                    block("2", [48.0, 121.0, 65.0, 144.0], type_="text"),
+                    block("Assembly image", [20.0, 200.0, 190.0, 400.0], type_="image"),
+                ]
+            ),
+            "width": 612.0,
+            "height": 792.0,
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [2])
+
+    def test_image_marker_detection_recovers_a_missed_step_numeral(self) -> None:
+        page_path = REPO_ROOT / "data/raw/build-visual-1/page-20.json"
+        image_path = REPO_ROOT / "data/raw/build-visual-1/page-20.png"
+        if not page_path.is_file() or not image_path.is_file():
+            self.skipTest("local visual page fixture is unavailable")
+        page = json.loads(page_path.read_text(encoding="utf-8"))
+        page["image_path"] = str(image_path)
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [18])
+        self.assertIn("688", regions[0].ocr_text)
+
+    def test_image_marker_detection_recovers_both_left_steps_on_a_two_panel_page(self) -> None:
+        page_path = REPO_ROOT / "data/raw/build-visual-2/page-5.json"
+        image_path = REPO_ROOT / "data/raw/build-visual-2/page-5.png"
+        if not page_path.is_file() or not image_path.is_file():
+            self.skipTest("local visual page fixture is unavailable")
+        page = json.loads(page_path.read_text(encoding="utf-8"))
+        page["image_path"] = str(image_path)
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [5, 6, 7, 8])
+
+    def test_image_marker_detection_preserves_multi_digit_step_numbers(self) -> None:
+        fixtures = [
+            ("build-visual-1", 12, [10]),
+            ("build-visual-1", 29, [26]),
+            ("build-visual-2", 34, [19]),
+        ]
+        for doc_id, page_number, expected in fixtures:
+            page_path = REPO_ROOT / f"data/raw/{doc_id}/page-{page_number}.json"
+            image_path = REPO_ROOT / f"data/raw/{doc_id}/page-{page_number}.png"
+            if not page_path.is_file() or not image_path.is_file():
+                self.skipTest("local visual page fixture is unavailable")
+            with self.subTest(doc_id=doc_id, page=page_number):
+                page = json.loads(page_path.read_text(encoding="utf-8"))
+                page["image_path"] = str(image_path)
+
+                regions = detect_steps(page)
+
+                self.assertEqual([region.step for region in regions], expected)
+
+    def test_small_inset_numbers_are_not_promoted_to_top_level_steps(self) -> None:
+        page = {
+            **page_fixture([]),
+            "width": 612.0,
+            "height": 792.0,
+            "blocks": [
+                {
+                    **block("5 1 2", [65.0, 46.0, 576.0, 520.0], type_="image"),
+                    "spans": [
+                        {
+                            "text": "5",
+                            "bbox": [334.0, 109.0, 352.0, 134.0],
+                            "confidence": 0.999,
+                        },
+                        {
+                            "text": "1",
+                            "bbox": [347.0, 164.0, 357.0, 179.0],
+                            "confidence": 0.999,
+                        },
+                        {
+                            "text": "2",
+                            "bbox": [471.0, 164.0, 482.0, 179.0],
+                            "confidence": 0.999,
+                        },
+                    ],
+                }
+            ],
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [5])
+
     def test_figure_title_step_suppresses_nested_diagram_substep_numbers(self) -> None:
         page = page_fixture(
             [
