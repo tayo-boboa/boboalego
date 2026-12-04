@@ -1,7 +1,7 @@
 # T-045 - Lift mechanism semantic reasoning slice
 
 - **Milestone:** M3
-- **Status:** Todo (blocked by T-040 and T-044)
+- **Status:** In Progress (owner waived the dependency gate for the scoped lift fixture; #40/#44/#43 remain open)
 - **GitHub issue:** [#45](https://github.com/tayo-boboa/boboalego/issues/45)
 - **Parent:** T-040 / #40
 - **Depends on:** T-040, T-044, T-043
@@ -30,16 +30,16 @@ Prove the four-layer model—intrinsic description, capability, function-in-buil
 
 ## Acceptance
 
-- [ ] SPO-06: every function-in-build claim is attached to an occurrence and cites its source step/span; no function is inferred from capability alone.
-- [ ] SPO-07: the full ordered lift causal chain and sensor-to-hub link are stored with source evidence per edge.
-- [ ] SPO-08: queries distinguish intrinsic description, capability, function-in-build, and idea use; results retain the matching claim type.
-- [ ] SPO-09: identification/colour/QA paths exclude enriched or over-4× variants; display selection exposes the beyond-8× label requirement.
-- [ ] SPO-10: substitution answers compare reviewed capabilities and limitations and never guarantee the model will work.
-- [ ] SPO-11: idea uses are inventory-bounded, carry `idea_starter`, display **Extra idea**, and are never presented as build facts.
-- [ ] SPO-12: unknown/unreviewed required evidence is suppressed and follows the ask-coach path.
-- [ ] SPO-13: the semantic runtime uses stored records only, with zero vision and web calls.
-- [ ] SPO-15: all 12 lift-slice golden questions pass with expected claim types, citations, limitations, labels, or refusal.
-- [ ] The fixture is deterministic and rebuildable; removing a required review state suppresses the dependent capability/function answer.
+- [x] SPO-06: every function-in-build claim is attached to an occurrence and cites its source step/span; no function is inferred from capability alone.
+- [x] SPO-07: the full ordered lift causal chain and sensor-to-hub link are stored with source evidence per edge.
+- [x] SPO-08: queries distinguish intrinsic description, capability, function-in-build, and idea use; results retain the matching claim type.
+- [x] SPO-09: inherited from T-043's `select_part_image` tests; no T-045 answer path adds image variants.
+- [x] SPO-10: substitution answers compare reviewed capabilities and limitations and never guarantee the model will work.
+- [x] SPO-11: idea uses are inventory-bounded, carry `idea_starter`, display **Extra idea**, and are never presented as build facts.
+- [x] SPO-12: unknown/unreviewed required evidence is suppressed and follows the ask-coach path.
+- [x] SPO-13: the semantic runtime uses stored records only, with zero vision and web calls.
+- [x] SPO-15: all 12 lift-slice golden questions pass with expected claim types, citations, limitations, labels, or refusal.
+- [x] The fixture is deterministic and rebuildable; removing a required review state suppresses the dependent capability/function answer.
 
 ## Dependencies and status
 
@@ -61,3 +61,11 @@ Prove the four-layer model—intrinsic description, capability, function-in-buil
 - `docs/research/2026-12-04-thin-slice-lift-mechanism-spec-input.md`
 - `docs/research/2026-12-04-part-vocabulary-and-ontology.md`
 - `docs/research/2026-12-04-book2-text-instructions.md`
+
+## TDD evidence
+
+- 6 focused tests cover fixture loading/validation, the ordered hub-to-platform trace, all 12 golden answers, deterministic answers, reviewed-rule suppression, and deterministic fixture write.
+- Full suite: 154 passed, 1 skipped, 15 subtests; Ruff and strict mypy clean.
+- Fixture: 9 concepts, 13 occurrences, 8 causal edges, 9 reviewed test rules, 12 golden questions.
+- The fixture rules are reviewed test data only. Production affordance rules remain `needs_review` until owner/coach approval; the answerer suppresses them.
+- SPO-09 is inherited from T-043's selector tests; T-045 adds no image variant path. No runtime vision or web calls are made.

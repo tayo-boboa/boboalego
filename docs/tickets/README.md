@@ -82,7 +82,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09 | TBD | Todo |
 | [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | In Progress |
 | [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | In Progress |
-| [T-045](T-045-lift-mechanism-semantic-reasoning-slice.md) | [#45](https://github.com/tayo-boboa/boboalego/issues/45) | Lift mechanism semantic reasoning slice (child of T-040) | M3 | T-040, T-044, T-043 | 0013; SPO-06..SPO-13, SPO-15 | 1.5 days | Todo |
+| [T-045](T-045-lift-mechanism-semantic-reasoning-slice.md) | [#45](https://github.com/tayo-boboa/boboalego/issues/45) | Lift mechanism semantic reasoning slice (child of T-040) | M3 | T-040, T-044, T-043 | 0013; SPO-06..SPO-13, SPO-15 | 1.5 days | In Progress |
 
 ## Gate
 

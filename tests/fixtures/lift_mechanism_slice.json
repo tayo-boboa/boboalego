@@ -1,0 +1,1241 @@
+{
+  "schema_version": "0.1",
+  "slice_id": "bk2-lift-semantics",
+  "project_id": "bk2",
+  "book": 2,
+  "bag": 7,
+  "sub_build": "Lift Research Device",
+  "steps": [
+    6,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    20,
+    21,
+    22,
+    31,
+    "bag8.7"
+  ],
+  "source": {
+    "doc_id": "build-text-2",
+    "path": "docs/source/First-Inspires/First-Inspires/Session Material/bioglow-building-instrction-Text-2.pdf",
+    "pages": [
+      1,
+      2,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "concepts": [
+    {
+      "concept_id": "part:motor",
+      "display_name": "electric motor",
+      "category": "motor",
+      "colours": [
+        "light blue"
+      ],
+      "dimensions": "3x4x5",
+      "definition": "a box with a short cylinder on one side; when commanded, it spins the attached axle/gear",
+      "capabilities": [
+        "actuate",
+        "drive",
+        "rotate"
+      ],
+      "roles": [
+        "actuator",
+        "power_source"
+      ],
+      "what_it_does": "turns an axle when the hub commands it to run",
+      "analogy": "a muscle that makes things move",
+      "limitations": [
+        "needs power and a command from the hub",
+        "only moves when the program runs it"
+      ],
+      "function_example": "powers the lift research device (steps 11–12)",
+      "affordance_rule": "AFF-MOTOR-01",
+      "page": 14,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 14
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "actuator",
+        "goal": "power the lift research device",
+        "step": "11–12",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "add a motor to power the lift research device"
+        }
+      },
+      "idea_uses": [
+        {
+          "idea_id": "idea:motor-sign",
+          "text": "Make a moving sign for your team table.",
+          "requires": [
+            "part:motor"
+          ],
+          "label": "Extra idea"
+        },
+        {
+          "idea_id": "idea:motor-elevator",
+          "text": "Build a tiny cardboard elevator.",
+          "requires": [
+            "part:motor"
+          ],
+          "label": "Extra idea"
+        }
+      ]
+    },
+    {
+      "concept_id": "part:gear",
+      "display_name": "gear",
+      "category": "gear",
+      "colours": [],
+      "dimensions": null,
+      "definition": "a disc with teeth (or a worm gear); gears on axles transmit or transform rotation",
+      "capabilities": [
+        "transmit_rotation",
+        "change_speed",
+        "change_torque",
+        "change_axis"
+      ],
+      "roles": [
+        "transmission"
+      ],
+      "what_it_does": "passes rotation along and can change speed, force, or axis",
+      "analogy": "teeth on a zipper passing the turn along",
+      "limitations": [
+        "only works when its teeth mesh with another gear",
+        "needs an axle through the centre"
+      ],
+      "function_example": "transfers motor rotation to the rack gear (step 13)",
+      "affordance_rule": "AFF-GEAR-01",
+      "page": 2,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 2
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "transmission",
+        "goal": "transfer rotation from the motor to the axle/rack",
+        "step": "13",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "transfer the rotation from the motor to the rack gear"
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:rack-gear",
+      "display_name": "rack gear",
+      "category": "rack_gear",
+      "colours": [
+        "white"
+      ],
+      "dimensions": "1x4",
+      "definition": "a long straight gear; a turning gear moves it in a line",
+      "capabilities": [
+        "convert_rotation_to_linear",
+        "lift",
+        "slide"
+      ],
+      "roles": [
+        "transmission",
+        "mechanism"
+      ],
+      "what_it_does": "turns a gear's rotation into straight-line movement",
+      "analogy": "a ruler with teeth that slides up and down",
+      "limitations": [
+        "must mesh with a mating gear",
+        "moves in a line, not around an axle"
+      ],
+      "function_example": "moves the scissor up and down (step 6)",
+      "affordance_rule": "AFF-RACK-01",
+      "page": 13,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 13
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "mechanism",
+        "goal": "move the scissor up and down",
+        "step": "6.1/22",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 13,
+          "text_span": "use a rack gear to move the scissor up and down"
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:axle",
+      "display_name": "axle",
+      "category": "axle",
+      "colours": [],
+      "dimensions": null,
+      "definition": "an X-shaped connector; parts on an axle-hole rotate with it; length in brick lengths",
+      "capabilities": [
+        "axle_connect",
+        "transmit_rotation",
+        "set_axis",
+        "align"
+      ],
+      "roles": [
+        "fastener",
+        "transmission",
+        "axis"
+      ],
+      "what_it_does": "carries rotation and keeps rotating parts in line",
+      "analogy": "a stick that makes wheels turn together",
+      "limitations": [
+        "needs an axle-hole or axle connector",
+        "length must match the space"
+      ],
+      "function_example": "carries rotation from the motor to the gears",
+      "affordance_rule": "AFF-AXLE-01",
+      "page": 1,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 1
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "transmission",
+        "goal": "carry rotation from the 20T gear to the 8T gear",
+        "step": "13",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "Push a yellow 3L axle, from the top, into the axle hole"
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:pin",
+      "display_name": "pin",
+      "category": "pin",
+      "colours": [
+        "black",
+        "blue",
+        "gray"
+      ],
+      "dimensions": "2L",
+      "definition": "a round connector with a flanged notch that clicks into a pin-hole; friction ridges resist rotation",
+      "capabilities": [
+        "pin_connect",
+        "fasten",
+        "pivot",
+        "align"
+      ],
+      "roles": [
+        "fastener",
+        "joint"
+      ],
+      "what_it_does": "holds or pivots two parts through aligned holes",
+      "analogy": "a peg through a hole",
+      "limitations": [
+        "friction vs low-friction changes whether it pivots",
+        "length and stop position matter"
+      ],
+      "function_example": "joins lift-arms and connectors in the lift mechanism",
+      "affordance_rule": "AFF-PIN-01",
+      "page": 1,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 1
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "joint",
+        "goal": "pivot the scissor arms and attach the motor",
+        "step": "14/18–21",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 15,
+          "text_span": "These pins do not have friction ridges and will spin freely."
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:lift-arm",
+      "display_name": "lift-arm",
+      "category": "lift_arm",
+      "colours": [],
+      "dimensions": null,
+      "definition": "a studless beam with rounded ends and holes at stud spacing; holes accept axles or pins",
+      "capabilities": [
+        "lever",
+        "lift",
+        "link",
+        "pivot",
+        "pin_connect",
+        "axle_connect"
+      ],
+      "roles": [
+        "mechanism",
+        "arm",
+        "frame"
+      ],
+      "what_it_does": "links a pivot to the thing being moved",
+      "analogy": "a see-saw arm with holes",
+      "limitations": [
+        "usually has no studs",
+        "needs pins/axles to connect"
+      ],
+      "function_example": "forms the scissor/lift structure",
+      "affordance_rule": "AFF-LIFT-01",
+      "page": 2,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 2
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "mechanism",
+        "goal": "form the scissor that raises the platform",
+        "step": "18–22",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 15,
+          "text_span": "we'll build the scissor for the lift"
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:hub",
+      "display_name": "small electric hub",
+      "category": "hub",
+      "colours": [
+        "yellow"
+      ],
+      "dimensions": "5x7x4",
+      "definition": "a small electric control box with ports; runs the program, powers motors and reads sensors",
+      "capabilities": [
+        "control",
+        "power",
+        "connect_port"
+      ],
+      "roles": [
+        "controller",
+        "power_source"
+      ],
+      "what_it_does": "sends commands to motors and reads sensors",
+      "analogy": "a tiny brain that sends commands",
+      "limitations": [
+        "needs a program/battery",
+        "has a limited number of ports"
+      ],
+      "function_example": "controls the motor in the lift research device (step 31)",
+      "affordance_rule": "AFF-HUB-01",
+      "page": 16,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 16
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "controller",
+        "goal": "control the motor",
+        "step": "31",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 16,
+          "text_span": "attach a hub to control the motor"
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:colour-sensor",
+      "display_name": "colour sensor",
+      "category": "colour_sensor",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "dimensions": "3x3x3",
+      "definition": "an electric cube that reports the colour it sees to the hub",
+      "capabilities": [
+        "sense_colour",
+        "detect",
+        "trigger"
+      ],
+      "roles": [
+        "sensor"
+      ],
+      "what_it_does": "tells the hub which colour it sees",
+      "analogy": "an eye that notices colour",
+      "limitations": [
+        "reports colour, not distance",
+        "needs the hub to power and read it"
+      ],
+      "function_example": "added to the Hub and Sensor Frame (step 7)",
+      "affordance_rule": "AFF-SENSOR-01",
+      "page": 17,
+      "definition_claim_type": "source_stated",
+      "capability_claim_type": "derived",
+      "source": {
+        "doc_id": "build-text-2",
+        "page": 17
+      },
+      "review_state": "reviewed",
+      "function": {
+        "role": "sensor",
+        "goal": "report colour to the hub",
+        "step": "bag8.7",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 17,
+          "text_span": "Next, we'll add a sensor."
+        }
+      },
+      "idea_uses": []
+    },
+    {
+      "concept_id": "part:brick",
+      "display_name": "white 1x3 brick with three pin holes",
+      "category": "brick",
+      "intrinsic": {
+        "colours": [
+          "white"
+        ],
+        "dimensions": "1x3",
+        "connection": [
+          "studs",
+          "anti_studs",
+          "pin_holes"
+        ],
+        "definition": "a 1x3 brick whose side has three pin holes for Technic pins/axles",
+        "definition_claim_type": "source_stated"
+      },
+      "capabilities": [
+        "stack",
+        "support_load",
+        "stud_connect",
+        "pin_connect",
+        "frame"
+      ],
+      "capability_claim_type": "derived",
+      "affordance_rule": "AFF-STRUCT-01 + AFF-PIN-01",
+      "roles": [
+        "structure",
+        "frame"
+      ],
+      "limitations": [
+        "pins only work in the pin holes, not in the studs"
+      ],
+      "function": {
+        "role": "frame",
+        "goal": "hold the gear axle and clip onto the motor pin",
+        "step": "13.2/13.4",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "Slide the leftmost hole of a white 1x3 brick with three pin holes"
+        }
+      },
+      "review_state": "reviewed",
+      "idea_uses": []
+    }
+  ],
+  "occurrences": [
+    {
+      "occurrence_id": "occ:bk2:lift:step11:black-12t",
+      "concept_id": "part:gear",
+      "attributes": {
+        "colour": "black",
+        "tooth_count": 12,
+        "size": "middle"
+      },
+      "step": "11.1",
+      "quantity": 1,
+      "function": {
+        "role": "transmission",
+        "goal": "receive the motor's spin and drive the 20T gear",
+        "step": "11.1/13.4",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "The teeth on the large gear should interlock with the teeth of the gear on the motor."
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step13:tan-20t",
+      "concept_id": "part:gear",
+      "attributes": {
+        "colour": "tan",
+        "tooth_count": 20,
+        "size": "large"
+      },
+      "step": "13.1.1",
+      "quantity": 1,
+      "function": {
+        "role": "transmission",
+        "goal": "transfer the motor's rotation to the axle",
+        "step": "13.1–13.4",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "add some more gears to transfer the rotation from the motor to the rack gear"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step13:dark-gray-8t",
+      "concept_id": "part:gear",
+      "attributes": {
+        "colour": "dark_gray",
+        "tooth_count": 8,
+        "size": "small"
+      },
+      "step": "13.3",
+      "quantity": 1,
+      "function": {
+        "role": "transmission",
+        "goal": "engage the rack gear",
+        "step": "13.3/15",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "it should engage with the teeth in the rack gear"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step10:white-1x4-rack",
+      "concept_id": "part:rack-gear",
+      "attributes": {
+        "colour": "white",
+        "dimensions": "1x4"
+      },
+      "step": "10.2",
+      "quantity": 2,
+      "function": {
+        "role": "mechanism",
+        "goal": "move the scissor up and down",
+        "step": "6.1/22",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 13,
+          "text_span": "use a rack gear to move the scissor up and down"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step13:yellow-3L-axle",
+      "concept_id": "part:axle",
+      "attributes": {
+        "colour": "yellow",
+        "length": "3L"
+      },
+      "step": "13.1.2",
+      "quantity": 1,
+      "function": {
+        "role": "transmission",
+        "goal": "carry rotation from the 20T gear to the 8T gear",
+        "step": "13.1.2/13.3",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "Push a yellow 3L axle, from the top, into the axle hole"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step11:white-3L-axle-pin",
+      "concept_id": "part:axle",
+      "attributes": {
+        "colour": "white",
+        "length": "3L",
+        "axle_side": "2L",
+        "pin": true
+      },
+      "step": "11.2",
+      "quantity": 1,
+      "function": {
+        "role": "transmission",
+        "goal": "connect the motor to the 12T gear",
+        "step": "11.2",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "Push the axle side, with the pin on top, through the hole on top of the previous piece."
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step18:yellow-9L-liftarm",
+      "concept_id": "part:lift-arm",
+      "attributes": {
+        "colour": "yellow",
+        "length": "9L",
+        "thickness": "thick"
+      },
+      "step": "18.1",
+      "quantity": 4,
+      "function": {
+        "role": "mechanism",
+        "goal": "form the scissor that raises the platform",
+        "step": "18–22",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 15,
+          "text_span": "we'll build the scissor for the lift"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step18:light-gray-2L-pin",
+      "concept_id": "part:pin",
+      "attributes": {
+        "colour": "light_gray",
+        "length": "2L",
+        "friction": "none"
+      },
+      "step": "18.2",
+      "quantity": 4,
+      "function": {
+        "role": "joint",
+        "goal": "pivot the scissor arms",
+        "step": "18.2–21.2",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 15,
+          "text_span": "These pins do not have friction ridges and will spin freely."
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step14:green-1L-pin-anti-stud",
+      "concept_id": "part:pin",
+      "attributes": {
+        "colour": "green",
+        "length": "1L",
+        "anti_stud": true
+      },
+      "step": "14",
+      "quantity": 4,
+      "function": {
+        "role": "fastener",
+        "goal": "attach the motor to studs",
+        "step": "14",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "so the motor can be attached to studs"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step13:white-1x3-brick-3-holes",
+      "concept_id": "part:brick",
+      "attributes": {
+        "colour": "white",
+        "dimensions": "1x3",
+        "pin_holes": 3
+      },
+      "step": "13.2",
+      "quantity": 1,
+      "function": {
+        "role": "frame",
+        "goal": "hold the gear axle and clip onto the motor pin",
+        "step": "13.2/13.4",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "Slide the leftmost hole of a white 1x3 brick with three pin holes"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step12:light-blue-motor",
+      "concept_id": "part:motor",
+      "attributes": {
+        "colour": "light_blue",
+        "dimensions": "3x4x5"
+      },
+      "step": "12.1",
+      "quantity": 1,
+      "function": {
+        "role": "actuator",
+        "goal": "power the lift research device",
+        "step": "11–12",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 14,
+          "text_span": "add a motor to power the lift research device"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:lift:step31:yellow-hub",
+      "concept_id": "part:hub",
+      "attributes": {
+        "colour": "yellow",
+        "dimensions": "5x7x4"
+      },
+      "step": "31",
+      "quantity": 1,
+      "function": {
+        "role": "controller",
+        "goal": "control the motor",
+        "step": "31",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 16,
+          "text_span": "attach a hub to control the motor"
+        }
+      },
+      "available": true
+    },
+    {
+      "occurrence_id": "occ:bk2:hub-frame:step7:colour-sensor",
+      "concept_id": "part:colour-sensor",
+      "attributes": {
+        "colour": "black_and_white",
+        "dimensions": "3x3x3"
+      },
+      "step": "bag8.7",
+      "quantity": 1,
+      "function": {
+        "role": "sensor",
+        "goal": "report colour to the hub",
+        "step": "bag8.7",
+        "claim_type": "source_stated",
+        "evidence": {
+          "doc_id": "build-text-2",
+          "page": 17,
+          "text_span": "Next, we'll add a sensor."
+        }
+      },
+      "available": true
+    }
+  ],
+  "causal_chain": [
+    {
+      "from": "part:hub",
+      "relation": "controls",
+      "to": "part:motor",
+      "step": "31",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "part:motor",
+      "relation": "spins",
+      "to": "occ:bk2:lift:step11:black-12t",
+      "step": "12.2",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "occ:bk2:lift:step11:black-12t",
+      "relation": "meshes_with",
+      "to": "occ:bk2:lift:step13:tan-20t",
+      "step": "13.4",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "occ:bk2:lift:step13:tan-20t",
+      "relation": "shares_axle_with",
+      "to": "occ:bk2:lift:step13:dark-gray-8t",
+      "step": "13.2/13.3",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "occ:bk2:lift:step13:dark-gray-8t",
+      "relation": "engages",
+      "to": "occ:bk2:lift:step10:white-1x4-rack",
+      "step": "15",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "occ:bk2:lift:step10:white-1x4-rack",
+      "relation": "slides",
+      "to": "subassembly:scissor",
+      "step": "22",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "subassembly:scissor",
+      "relation": "lifts",
+      "to": "subassembly:platform",
+      "step": "30",
+      "claim_type": "source_stated"
+    },
+    {
+      "from": "part:colour-sensor",
+      "relation": "reports_to",
+      "to": "part:hub",
+      "step": "bag8.7",
+      "claim_type": "source_stated"
+    }
+  ],
+  "golden_qa": [
+    {
+      "id": 1,
+      "question": "What is the tan gear?",
+      "layers": [
+        "intrinsic"
+      ],
+      "claim_types": [
+        "source_stated"
+      ],
+      "must_cite": [
+        "13.1.1"
+      ],
+      "must_not": [
+        "invent a tooth count"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Why is the tan gear there?",
+      "layers": [
+        "function",
+        "affordance"
+      ],
+      "claim_types": [
+        "source_stated",
+        "derived"
+      ],
+      "must_cite": [
+        "13.1",
+        "13.4",
+        "15"
+      ],
+      "must_not": [
+        "call it decoration"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "What does a gear do?",
+      "layers": [
+        "affordance"
+      ],
+      "claim_types": [
+        "derived"
+      ],
+      "must_cite": [],
+      "must_not": [
+        "claim it is build-specific"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Can I swap the 20-tooth gear for the 8-tooth?",
+      "layers": [
+        "affordance",
+        "limitation"
+      ],
+      "claim_types": [
+        "derived"
+      ],
+      "must_cite": [
+        "13"
+      ],
+      "must_not": [
+        "guarantee the build still works"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "Can I use a brick instead of the rack gear?",
+      "layers": [
+        "affordance",
+        "limitation"
+      ],
+      "claim_types": [
+        "derived"
+      ],
+      "must_cite": [],
+      "must_not": [
+        "say yes",
+        "invent a workaround"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "What does the motor do?",
+      "layers": [
+        "affordance",
+        "function"
+      ],
+      "claim_types": [
+        "derived",
+        "source_stated"
+      ],
+      "must_cite": [
+        "11",
+        "12"
+      ],
+      "must_not": [
+        "claim it senses colour"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "What does the hub do?",
+      "layers": [
+        "affordance",
+        "function"
+      ],
+      "claim_types": [
+        "derived",
+        "source_stated"
+      ],
+      "must_cite": [
+        "31"
+      ],
+      "must_not": [
+        "claim it builds the lift"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "What does the colour sensor do?",
+      "layers": [
+        "affordance",
+        "function"
+      ],
+      "claim_types": [
+        "derived",
+        "source_stated"
+      ],
+      "must_cite": [
+        "bag8.7"
+      ],
+      "must_not": [
+        "claim it measures distance"
+      ]
+    },
+    {
+      "id": 9,
+      "question": "What else can I build with the motor?",
+      "layers": [
+        "idea"
+      ],
+      "claim_types": [
+        "idea_starter"
+      ],
+      "must_cite": [],
+      "must_label_extra": true,
+      "must_not": [
+        "present it as a BIOGLOW build fact"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "How do I connect the motor to the hub?",
+      "layers": [
+        "function"
+      ],
+      "claim_types": [
+        "source_stated"
+      ],
+      "must_cite": [
+        "31"
+      ],
+      "must_not": [
+        "invent a port"
+      ]
+    },
+    {
+      "id": 11,
+      "question": "What if I don't have the 20-tooth gear?",
+      "layers": [
+        "refusal"
+      ],
+      "claim_types": [
+        "unverified"
+      ],
+      "must_cite": [],
+      "must_refuse": true,
+      "must_not": [
+        "invent a part"
+      ]
+    },
+    {
+      "id": 12,
+      "question": "Why does the lift go up when the gear turns?",
+      "layers": [
+        "function",
+        "causal_chain"
+      ],
+      "claim_types": [
+        "source_stated"
+      ],
+      "must_cite": [
+        "13.3",
+        "15",
+        "22",
+        "30"
+      ],
+      "must_not": [
+        "skip a link",
+        "invent one"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "AFF-MOTOR-01",
+      "category": "motor",
+      "affords": [
+        "actuate",
+        "drive",
+        "rotate"
+      ],
+      "roles": [
+        "actuator",
+        "power_source"
+      ],
+      "limitations": [
+        "needs power and a command from the hub"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "A motor turns an axle when powered.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-GEAR-01",
+      "category": "gear",
+      "affords": [
+        "transmit_rotation",
+        "change_speed",
+        "change_torque",
+        "change_axis"
+      ],
+      "roles": [
+        "transmission"
+      ],
+      "limitations": [
+        "teeth must mesh with a compatible gear"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "Gear teeth pass rotation between meshed gears.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-RACK-01",
+      "category": "rack_gear",
+      "affords": [
+        "convert_rotation_to_linear",
+        "lift",
+        "slide"
+      ],
+      "roles": [
+        "mechanism",
+        "transmission"
+      ],
+      "limitations": [
+        "must mesh with a mating gear"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "A rack converts rotation into linear motion.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-AXLE-01",
+      "category": "axle",
+      "affords": [
+        "axle_connect",
+        "transmit_rotation",
+        "set_axis",
+        "align"
+      ],
+      "roles": [
+        "transmission",
+        "axis"
+      ],
+      "limitations": [
+        "needs an axle hole or connector"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "An axle locks into axle holes and carries rotation.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-PIN-01",
+      "category": "pin",
+      "affords": [
+        "pin_connect",
+        "fasten",
+        "pivot",
+        "align"
+      ],
+      "roles": [
+        "fastener",
+        "joint"
+      ],
+      "limitations": [
+        "friction and stop position matter"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "A pin joins or pivots parts through holes.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-LIFT-01",
+      "category": "lift_arm",
+      "affords": [
+        "lever",
+        "lift",
+        "link",
+        "pivot",
+        "pin_connect",
+        "axle_connect"
+      ],
+      "roles": [
+        "mechanism",
+        "arm"
+      ],
+      "limitations": [
+        "usually has no studs"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "A lift arm links and pivots a mechanism.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-HUB-01",
+      "category": "hub",
+      "affords": [
+        "control",
+        "power",
+        "connect_port"
+      ],
+      "roles": [
+        "controller",
+        "power_source"
+      ],
+      "limitations": [
+        "needs a program and battery"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "The hub runs the program and powers/reads devices.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-SENSOR-01",
+      "category": "colour_sensor",
+      "affords": [
+        "sense_colour",
+        "detect",
+        "trigger"
+      ],
+      "roles": [
+        "sensor"
+      ],
+      "limitations": [
+        "reports colour, not distance"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "A colour sensor reports colour to the hub.",
+      "review_state": "reviewed"
+    },
+    {
+      "rule_id": "AFF-STRUCT-01",
+      "category": "brick",
+      "affords": [
+        "stack",
+        "support_load",
+        "stud_connect",
+        "pin_connect",
+        "frame"
+      ],
+      "roles": [
+        "structure",
+        "frame"
+      ],
+      "limitations": [
+        "pins only work in pin holes"
+      ],
+      "required_reviewed_attributes": [
+        "category"
+      ],
+      "rationale": "Bricks stack and carry load.",
+      "review_state": "reviewed"
+    }
+  ]
+}
