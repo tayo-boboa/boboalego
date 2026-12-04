@@ -19,6 +19,7 @@ from typing import Any, Protocol
 
 from bioglow.config import Settings
 from bioglow.ingest.ocr_worker import OCR_PAGE_SCHEMA_VERSION
+from bioglow.ingest.pdf import DOC_IDS
 from bioglow.ingest.step_records import StepRecord, parse_text_steps, parse_visual_page
 
 CAPTION_PROMPT = (
@@ -796,45 +797,43 @@ def run_cli(
         return 2
 
     raw_dir = resolved.data_dir / "raw"
-    text_doc_id = "build-text-1"
-    text_pages_path = raw_dir / text_doc_id / "pages.json"
-    text_source = next(
-        (
-            entry
-            for entry in manifest.get("files", [])
-            if entry.get("kind") == "pdf"
-            and str(entry.get("path", "")).endswith(
-                "biglow-buidling-instrction-Text-1.pdf"
-            )
-        ),
-        None,
-    )
-    text_available = text_source is not None
+    text_sources: list[tuple[str, dict[str, Any]]] = []
+    for entry in manifest.get("files", []):
+        if entry.get("kind") != "pdf":
+            continue
+        doc_id = DOC_IDS.get(Path(str(entry.get("path", ""))).name)
+        if doc_id is not None and doc_id.startswith("build-text-"):
+            text_sources.append((doc_id, entry))
+    text_sources.sort(key=lambda item: item[0])
+    text_ids = {doc_id for doc_id, _ in text_sources}
 
     if args.doc:
         selected_ids = {item.strip() for item in args.doc.split(",") if item.strip()}
-        known = {document.doc_id for document in available}
-        if text_source is not None:
-            known.add(text_doc_id)
+        known = {document.doc_id for document in available} | text_ids
         unknown = selected_ids - known
         if unknown:
             print(f"error: unknown document(s): {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
         selected = [document for document in available if document.doc_id in selected_ids]
-        selected_text = text_doc_id in selected_ids
+        selected_text_ids = text_ids & selected_ids
     else:
         selected = available
-        selected_text = text_available
+        selected_text_ids = set(text_ids)
 
-    if not selected and not selected_text:
+    if not selected and not selected_text_ids:
         print("error: no build documents found", file=sys.stderr)
         return 2
 
     failures = 0
-    if selected_text:
+    for text_doc_id, text_source in text_sources:
+        if text_doc_id not in selected_text_ids:
+            continue
         try:
-            if text_source is None:
-                raise ValueError("build-text-1 is missing from the source manifest")
+            text_pages_path = raw_dir / text_doc_id / "pages.json"
+            if not text_pages_path.is_file():
+                raise ValueError(
+                    f"{text_doc_id} pages.json is missing; extract the PDF first"
+                )
             text_document = json.loads(text_pages_path.read_text(encoding="utf-8"))
             text_document["source_path"] = str(text_source["path"])
             summary = run_text_document(

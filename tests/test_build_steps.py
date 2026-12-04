@@ -819,31 +819,49 @@ class RunDocumentTests(unittest.TestCase):
         self.assertNotIn("[VISION]", chunks)
 
     def test_run_cli_all_sources_writes_records_without_a_vision_provider(self) -> None:
-        text_source = "Session Material/biglow-buidling-instrction-Text-1.pdf"
+        text1_source = "Session Material/biglow-buidling-instrction-Text-1.pdf"
+        text2_source = "Session Material/bioglow-building-instrction-Text-2.pdf"
         visual_source = "Session Material/biglow-buidling-instrction-visual-1.pdf"
-        text_raw = self.settings.data_dir / "raw" / "build-text-1"
-        text_raw.mkdir(parents=True, exist_ok=True)
-        (text_raw / "pages.json").write_text(
-            json.dumps(
-                {
-                    "doc_id": "build-text-1",
-                    "source_path": text_source,
-                    "page_count": 1,
-                    "pages": [
-                        {
-                            "page": 2,
-                            "blocks": [
-                                {
-                                    "text": "2. Place a red 2x2 brick on the previous piece.",
-                                    "bbox": [20.0, 30.0, 200.0, 45.0],
-                                }
-                            ],
-                        }
-                    ],
-                }
+        text_inputs = (
+            (
+                "build-text-1",
+                text1_source,
+                ["2. Place a red 2x2 brick on the previous piece."],
             ),
-            encoding="utf-8",
+            (
+                "build-text-2",
+                text2_source,
+                [
+                    "Building Instructions:",
+                    "Sub-Build: Creature A",
+                    "1. Place a red 2x2 brick.",
+                ],
+            ),
         )
+        for doc_id, source_path, lines in text_inputs:
+            text_raw = self.settings.data_dir / "raw" / doc_id
+            text_raw.mkdir(parents=True, exist_ok=True)
+            (text_raw / "pages.json").write_text(
+                json.dumps(
+                    {
+                        "doc_id": doc_id,
+                        "source_path": source_path,
+                        "page_count": 1,
+                        "pages": [
+                            {
+                                "page": 2,
+                                "blocks": [
+                                    {
+                                        "text": "\n".join(lines),
+                                        "bbox": [20.0, 30.0, 200.0, 45.0],
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
         self._write_page(
             "build-visual-1",
             1,
@@ -856,7 +874,8 @@ class RunDocumentTests(unittest.TestCase):
             json.dumps(
                 {
                     "files": [
-                        {"path": text_source, "sha256": "text-sha", "kind": "pdf"},
+                        {"path": text1_source, "sha256": "text-1-sha", "kind": "pdf"},
+                        {"path": text2_source, "sha256": "text-2-sha", "kind": "pdf"},
                         {
                             "path": visual_source,
                             "sha256": "visual-sha",
@@ -871,7 +890,7 @@ class RunDocumentTests(unittest.TestCase):
         code = run_cli(["--all"], settings=self.settings)
 
         self.assertEqual(code, 0)
-        for doc_id in ("build-text-1", "build-visual-1"):
+        for doc_id in ("build-text-1", "build-text-2", "build-visual-1"):
             steps = json.loads(
                 (self.settings.data_dir / "raw" / doc_id / "steps.json").read_text(
                     encoding="utf-8"
@@ -882,6 +901,13 @@ class RunDocumentTests(unittest.TestCase):
             ).read_text(encoding="utf-8")
             self.assertTrue(steps)
             self.assertNotIn("[VISION]", chunks)
+        text2_steps = json.loads(
+            (
+                self.settings.data_dir / "raw" / "build-text-2" / "steps.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(text2_steps[0]["sub_build"], "Creature A")
+        self.assertEqual(text2_steps[0]["book"], 2)
 
 
 class BuildRecordChunkTests(unittest.TestCase):
