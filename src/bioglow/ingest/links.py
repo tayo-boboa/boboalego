@@ -389,6 +389,13 @@ class LinkStore:
                 "rights_status": "article_snapshot",
                 "approved": record.approved,
                 "review_state": record.review_state,
+                "visibility": "coach",
+                "link_schema_version": "1",
+                "link_status": record.status,
+                "link_domain_class": record.domain_class,
+                "link_retrieval_date": record.retrieval_date,
+                "link_section": record.section,
+                "link_skip_reason": record.skip_reason,
             }
             chunk_path.write_text(
                 json.dumps(chunk, ensure_ascii=False, sort_keys=True) + "\n",
