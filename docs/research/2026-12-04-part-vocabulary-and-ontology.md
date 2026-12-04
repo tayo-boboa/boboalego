@@ -3,7 +3,7 @@
 **Research date:** 2026-12-04
 **Question:** Given 277 printed element IDs, how do we build a **taxonomy vocabulary** with descriptions rich enough for the assistant to understand a part, deduce **how it is used in the steps**, and reason about **what it can be used for**?
 
-**Status:** Research / handoff. Builds on `2026-12-04-part-inventory-assets-and-crisp-extraction.md`, `2026-12-04-part-taxonomy-from-text-builds.md` and `2026-12-04-book2-text-instructions.md`. A seed artifact was regenerated in gitignored `data/media/`; no production code or ticket changed.
+**Status:** Research basis for approved spec `docs/spec/0013-part-vocabulary-and-semantic-ontology.md`; implementation issues #44/#45 are tracked. Builds on `2026-12-04-part-inventory-assets-and-crisp-extraction.md`, `2026-12-04-part-taxonomy-from-text-builds.md` and `2026-12-04-book2-text-instructions.md`. The seed artifact remains in gitignored `data/media/`.
 
 ## Verdict
 

@@ -1,6 +1,6 @@
 # Specification Index
 
-- **Status:** Existing specs complete; 0011 approved and tracked by GitHub issues #40/#41; 0012 approved and tracked by #43
+- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45
 - **Date:** 2026-12-04
 
 ## Purpose
@@ -23,6 +23,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
 | 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Approved; issues [#40](https://github.com/tayo-boboa/boboalego/issues/40), [#41](https://github.com/tayo-boboa/boboalego/issues/41) |
 | 0012 | [Part image assets and display enrichment](0012-part-image-assets-and-enrichment.md) | Native part crops, variant caps, Q2b large display, provenance, issue merge map | Approved; issue [#43](https://github.com/tayo-boboa/boboalego/issues/43) |
+| 0013 | [Part vocabulary and semantic ontology](0013-part-vocabulary-and-semantic-ontology.md) | Intrinsic descriptions, capabilities, function-in-build, idea uses, claim provenance | Approved; issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45) |
 
 ## Reading order
 
@@ -30,7 +31,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 2. `docs/adr/0001`–`0010` — irreversible choices.
 3. `GLOSSARY.md` — vocabulary.
 4. `0001` — system contract.
-5. `0002`–`0012` — subsystem contracts.
+5. `0002`–`0013` — subsystem contracts.
 
 ## Requirement ID conventions
 
@@ -48,6 +49,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | `CUR-*` | Curriculum content |
 | `BKS-*` | Build-step knowledge schema and reuse |
 | `PIA-*` | Part image assets and display enrichment |
+| `SPO-*` | Semantic part ontology and understanding |
 
 ## Traceability
 
@@ -55,13 +57,13 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 |---|---|
 | FR-01–FR-03 | 0005, 0006 |
 | FR-04–FR-08 | 0003, 0005 |
-| FR-09–FR-10 | 0003, 0005, 0010; 0011 enables reuse without expanding game scope |
+| FR-09–FR-10 | 0003, 0005, 0010, 0013; 0011 enables reuse without expanding game scope |
 | FR-11–FR-13 | 0007 |
 | FR-14 | 0005, 0006, 0010 |
 | FR-15 | 0006, 0009 |
 | FR-16–FR-17 | 0002 |
 | FR-18–FR-19 | 0003, 0009 |
-| FR-20 | 0002, 0005, 0011, 0012 |
+| FR-20 | 0002, 0005, 0011, 0012, 0013 |
 | FR-21 | 0004 |
 | FR-22 | 0003, 0009 |
 | FR-23 | 0009 |
@@ -96,6 +98,7 @@ A spec is complete when:
 | Stable tunnel choice | M6.5 | Owner |
 | Final product name and visual identity | M4.2 | Owner |
 | Part image display sizes and Q3 policy (defaults in 0012) | Ticket mapping / UI polish | Owner |
+| Initial affordance-rule pack approval (0013; rules remain `needs_review` until approved) | Before child-facing semantic explanations | Owner/Coach |
 | Optional book files | post-v1 | Owner |
 
 No application code or dependency installation is performed until `to-tickets` completes.

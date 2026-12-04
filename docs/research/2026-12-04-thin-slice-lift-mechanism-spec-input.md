@@ -1,7 +1,7 @@
 # Thin slice: lift-mechanism semantic reasoning — spec input
 
 **Research date:** 2026-12-04
-**Status:** Spec input / handoff. This is **not** a ticket. It is the material the `to-spec` skill should turn into a narrow spec; `to-tickets` creates the implementation issue only after that spec is approved.
+**Status:** Research fixture / handoff. This is **not** a ticket. Its data contract and acceptance cases are incorporated into approved spec `docs/spec/0013-part-vocabulary-and-semantic-ontology.md` and implementation issue #45.
 **Depends on:** `docs/research/2026-12-04-part-vocabulary-and-ontology.md` (four-layer model, claim types, rules), `docs/research/2026-12-04-book2-text-instructions.md` (Book 2 structure), `docs/research/2026-12-04-part-inventory-assets-and-crisp-extraction.md` (inventory/crops).
 **Slice source:** `bioglow-building-instrction-Text-2.pdf`, Bag 7 `Lift Research Device` (steps 6, 10–22, 31) and Bag 8 `Hub and Sensor Frame` (step 7), plus the glossary on pp. 1–2.
 
@@ -16,7 +16,7 @@ The full 277-part vocabulary is too large to validate first. The lift mechanism 
 
 If the assistant can explain this chain, answer "why is it here?", reason about substitutions, and keep speculation labelled, the model is sound. If it cannot, no amount of 277-part coverage will fix it.
 
-**Deliverable for `to-spec`:** a spec for a single vertical slice (data contract + retrieval/answer contract + golden tests), not the full taxonomy.
+**Spec 0013 uses this as the vertical validation slice** (data contract + retrieval/answer contract + golden tests), rather than making it a separate taxonomy or ontology.
 
 ## 2. Scope
 
@@ -296,7 +296,7 @@ The slice is not only a retrieval test; it is an **understanding** test. After i
 
 If the assistant can support those six statements with the right citations and claim types, the semantic model is doing its job.
 
-## 14. Dependencies and open questions
+## 14. Dependencies and decisions recorded in spec 0013
 
 **Dependencies**
 
@@ -306,15 +306,15 @@ If the assistant can support those six statements with the right citations and c
 - `StepRecord` needs `sub_build` before the slice can consume parsed steps directly; the slice can start from a hand-curated fixture (recommended for the first spec).
 - Spec 0011 BKS-02/03/04/05/08/10; 0003 §5.4/§6; 0005 §7; 0004.
 
-**Open questions for `to-spec`**
+The proposed spec records these defaults; the owner may revise them during review:
 
-1. Is the slice a **test fixture** first, or a production artifact from day one?
-2. Do we store function claims on the occurrence or in a separate claim table?
-3. How do we model composite parts ("brick with pin holes") — subtype, qualifier, or occurrence attributes?
-4. Do gear tooth counts belong on the concept, the occurrence, or a `GearSpec` value object?
-5. Which audience gets the first descriptions — Sprout or Builder — or both?
-6. Is substitution advice allowed in v1, or only explanation + Idea Lab?
-7. How is "reviewed" recorded for the 19 rules (owner sign-off, test, or both)?
+1. Use a hand-curated fixture for the first slice; retain source locators and deterministic rebuild.
+2. Keep function as a sourced claim on the occurrence (with a claim/evidence identity).
+3. Model composite details as reviewed qualifiers/attributes, not invented official subtypes.
+4. Store gear tooth count and similar size-specific details on the occurrence.
+5. Store both Sprout and Builder description variants; publish only reviewed text.
+6. Permit cautious substitution comparison, never a success guarantee.
+7. Keep affordance rules `needs_review` until owner/coach sign-off; tests verify the rule and its inputs.
 
 ## 15. Source references
 
