@@ -30,3 +30,7 @@ Pre-generate 20 session packs and serve them offline.
 - [ ] Offline mode serves a pack with no LLM call.
 - [ ] Invalidation triggers on content or profile change.
 - [ ] Banner appears within 1 s.
+
+## Related part-image work (spec 0012 / #43)
+
+- Offline packs include `large_512` by default; `xl_1024` is optional and counted against the pack budget (PIA-11).

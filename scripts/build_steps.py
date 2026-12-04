@@ -1,4 +1,4 @@
-"""Build step records, vision captions, and Build Mode assets."""
+"""Build schema-first step records and Build Mode assets."""
 
 from __future__ import annotations
 

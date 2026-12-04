@@ -329,7 +329,15 @@ class ParseTextStepsTests(unittest.TestCase):
             "height": 566.4,
             "low_confidence": False,
             "blocks": [
-                {"type": "image", "text": "8 1X 1", "bbox": [65.7, 46.5, 504.1, 428.9]},
+                {
+                    "type": "image",
+                    "text": "1X 1",
+                    "bbox": [65.7, 46.5, 504.1, 428.9],
+                    "spans": [
+                        {"text": "1X", "bbox": [80.0, 60.0, 90.0, 68.0], "confidence": 0.9},
+                        {"text": "1", "bbox": [48.0, 200.0, 62.0, 225.0], "confidence": 0.99},
+                    ],
+                },
                 {"type": "number", "text": "3", "bbox": [567.0, 508.6, 573.2, 516.5]},
                 {"type": "footer", "text": "footer 3", "bbox": [45.1, 554.1, 135.3, 559.9]},
             ],
@@ -338,7 +346,7 @@ class ParseTextStepsTests(unittest.TestCase):
         records = parse_visual_page(
             page,
             source_hash="visual-sha",
-            crop_paths=["data/media/build/build-visual-1/page-3-step-03.png"],
+            crop_paths=["data/media/build/build-visual-1/page-3-step-01.png"],
         )
 
         self.assertEqual(len(records), 1)
@@ -346,9 +354,10 @@ class ParseTextStepsTests(unittest.TestCase):
         self.assertEqual(record.doc_id, "build-visual-1")
         self.assertEqual(record.source_hash, "visual-sha")
         self.assertEqual(record.page, 3)
-        self.assertEqual(record.step, 3)
-        self.assertEqual(record.crop_path, "data/media/build/build-visual-1/page-3-step-03.png")
-        self.assertIn("8 1X 1", record.ocr_text)
+        self.assertEqual(record.step, 1)
+        self.assertEqual(record.crop_path, "data/media/build/build-visual-1/page-3-step-01.png")
+        self.assertIn("1X", record.ocr_text)
+        self.assertNotIn("1\n", record.ocr_text)
         self.assertEqual(record.parts, [])
         self.assertEqual(record.actions, [])
         self.assertEqual(record.relations, [])
@@ -364,7 +373,15 @@ class ParseTextStepsTests(unittest.TestCase):
             "height": 566.4,
             "low_confidence": False,
             "blocks": [
-                {"type": "image", "text": "8 1X 1", "bbox": [65.7, 46.5, 504.1, 428.9]},
+                {
+                    "type": "image",
+                    "text": "1X 1",
+                    "bbox": [65.7, 46.5, 504.1, 428.9],
+                    "spans": [
+                        {"text": "1X", "bbox": [80.0, 60.0, 90.0, 68.0], "confidence": 0.9},
+                        {"text": "1", "bbox": [48.0, 200.0, 62.0, 225.0], "confidence": 0.99},
+                    ],
+                },
                 {"type": "number", "text": "3", "bbox": [567.0, 508.6, 573.2, 516.5]},
             ],
         }
@@ -380,22 +397,22 @@ class ParseTextStepsTests(unittest.TestCase):
             text_doc,
             [visual_page, fallback_page],
             source_hashes={"build-text-1": "text-sha", "build-visual-1": "visual-sha"},
-            crop_paths={"build-visual-1#p003-step03": "media/visual-1/page-3-step-3.png"},
+            crop_paths={"build-visual-1#p003-step01": "media/visual-1/page-3-step-1.png"},
         )
         reversed_records = extract_build_records(
             text_doc,
             [fallback_page, visual_page],
             source_hashes={"build-text-1": "text-sha", "build-visual-1": "visual-sha"},
-            crop_paths={"build-visual-1#p003-step03": "media/visual-1/page-3-step-3.png"},
+            crop_paths={"build-visual-1#p003-step01": "media/visual-1/page-3-step-1.png"},
         )
 
         serialized = json.dumps(records, sort_keys=True)
         self.assertEqual(records, reversed_records)
         self.assertIn('"build-text-1#p001-step02"', serialized)
-        self.assertIn('"build-visual-1#p003-step03"', serialized)
+        self.assertIn('"build-visual-1#p003-step01"', serialized)
         self.assertEqual(records[0]["parts"][0]["evidence"]["source_hash"], "text-sha")
         self.assertEqual(records[1]["source_hash"], "visual-sha")
-        self.assertEqual(records[1]["crop_path"], "media/visual-1/page-3-step-3.png")
+        self.assertEqual(records[1]["crop_path"], "media/visual-1/page-3-step-1.png")
         self.assertEqual(records[2]["record_id"], "build-visual-1#p004")
         self.assertIsNone(records[2]["step"])
         self.assertTrue(any(note["field"] == "step" for note in records[2]["review"]))

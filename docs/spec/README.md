@@ -1,7 +1,7 @@
 # Specification Index
 
-- **Status:** Existing specs complete; 0011 approved and tracked by GitHub issues #40/#41
-- **Date:** 2026-12-03
+- **Status:** Existing specs complete; 0011 approved and tracked by GitHub issues #40/#41; 0012 approved and tracked by #43
+- **Date:** 2026-12-04
 
 ## Purpose
 
@@ -22,6 +22,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0009 | [Operations](0009-operations-spec.md) | Kiosk, LAN, tunnel, offline, backup, cost | Complete |
 | 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
 | 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Approved; issues [#40](https://github.com/tayo-boboa/boboalego/issues/40), [#41](https://github.com/tayo-boboa/boboalego/issues/41) |
+| 0012 | [Part image assets and display enrichment](0012-part-image-assets-and-enrichment.md) | Native part crops, variant caps, Q2b large display, provenance, issue merge map | Approved; issue [#43](https://github.com/tayo-boboa/boboalego/issues/43) |
 
 ## Reading order
 
@@ -29,7 +30,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 2. `docs/adr/0001`–`0010` — irreversible choices.
 3. `GLOSSARY.md` — vocabulary.
 4. `0001` — system contract.
-5. `0002`–`0011` — subsystem contracts.
+5. `0002`–`0012` — subsystem contracts.
 
 ## Requirement ID conventions
 
@@ -46,6 +47,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | `OPS-*` | Operations |
 | `CUR-*` | Curriculum content |
 | `BKS-*` | Build-step knowledge schema and reuse |
+| `PIA-*` | Part image assets and display enrichment |
 
 ## Traceability
 
@@ -59,7 +61,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | FR-15 | 0006, 0009 |
 | FR-16–FR-17 | 0002 |
 | FR-18–FR-19 | 0003, 0009 |
-| FR-20 | 0002, 0005, 0011 |
+| FR-20 | 0002, 0005, 0011, 0012 |
 | FR-21 | 0004 |
 | FR-22 | 0003, 0009 |
 | FR-23 | 0009 |
@@ -93,6 +95,7 @@ A spec is complete when:
 | GHL location ID and API key | M5.3 | Owner |
 | Stable tunnel choice | M6.5 | Owner |
 | Final product name and visual identity | M4.2 | Owner |
+| Part image display sizes and Q3 policy (defaults in 0012) | Ticket mapping / UI polish | Owner |
 | Optional book files | post-v1 | Owner |
 
 No application code or dependency installation is performed until `to-tickets` completes.

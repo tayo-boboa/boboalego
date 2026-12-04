@@ -30,3 +30,7 @@ Enforce ingestion thresholds and gate publication.
 - [ ] Failed gates block publish.
 - [ ] Report lists flagged pages and failed links.
 - [ ] A clean run publishes atomically.
+
+## Related part-image work (spec 0012 / #43)
+
+- Flag `low_source_resolution`, missing variants, and any Q3/enriched variant used on an identification path (PIA-07/PIA-09/PIA-15).

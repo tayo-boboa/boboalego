@@ -1,8 +1,8 @@
 # 0002 — Ingestion and Knowledge Base Specification
 
 - **Status:** Complete — ready for tickets
-- **Version:** 1.1
-- **Date:** 2026-12-03
+- **Version:** 1.2
+- **Date:** 2026-12-04
 - **Depends on:** design §5–§7, ADR-0002, ADR-0003, ADR-0008, ADR-0010; spec 0011
 - **Umbrella requirements:** FR-16, FR-17, FR-20, NFR-03, NFR-10
 
@@ -77,10 +77,10 @@ manifest → plan → extract → normalize → chunk → embed → index → QA
 ### 4.2 Scanned build books
 
 1. Render each page at 300 dpi to `data/raw/{doc_id}/page-{n}.png`.
-2. Run PaddleOCR PP-StructureV3: layout blocks, text, reading order, confidence.
-3. Detect step numbers: standalone integers 1–99 near the left/top margin, or circled numbers.
+2. Run PaddleOCR PP-StructureV3: layout blocks, text, reading order, confidence, and word-level spans with boxes.
+3. Detect step numbers from circled markers, numeric `figure_title` blocks, or large standalone numeric word spans inside diagram image blocks. Treat layout `number` blocks near the page edge as page-number candidates, not step markers; exclude small part-count labels and footer numerals.
 4. Detect book/bag markers (`Book 1`, `Bag 2`).
-5. For each step, union the step block with adjacent diagram blocks into one crop.
+5. For each step, crop its panel with adjacent diagram blocks. When a layout image block contains multiple steps, split it by the ordered word-span marker positions.
 6. Normalize source-supported instructions into a typed build-step record: step order, part concepts and occurrences, actions, and relations. Keep exact source wording and link each populated fact to its text span or diagram bbox/crop.
 7. Preserve ambiguous references and missing values as `unknown`/`unresolved`; do not infer official part IDs, counts, colours, or geometry without evidence.
 8. Vision may be used during ingestion only for unresolved image-grounded fields or sampled QA. A prose caption is not required for every step. Store visual observations separately from OCR/source text and identify their extraction method and review state.

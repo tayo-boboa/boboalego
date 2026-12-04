@@ -31,3 +31,7 @@ Generate buildable ideas and help a child make one their own.
 - [ ] Extra ideas are labelled.
 - [ ] A finished game is saved and visible.
 - [ ] The WIP limit blocks a third item.
+
+## Related part-image work (spec 0012 / #43)
+
+- Part cards use `large_512`; generated/enriched details are never presented as source facts.
