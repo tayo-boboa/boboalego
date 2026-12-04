@@ -1,6 +1,6 @@
 # Specification Index
 
-- **Status:** Existing specs complete; 0011 owner-approved direction, ticket decomposition pending
+- **Status:** Existing specs complete; 0011 approved and tracked by GitHub issues #40/#41
 - **Date:** 2026-12-03
 
 ## Purpose
@@ -21,7 +21,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0008 | [Evaluation](0008-evaluation-spec.md) | Golden set, OCR QA, safety probes, latency | Complete |
 | 0009 | [Operations](0009-operations-spec.md) | Kiosk, LAN, tunnel, offline, backup, cost | Complete |
 | 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
-| 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Owner-approved direction; ticket acceptance pending |
+| 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Approved; issues [#40](https://github.com/tayo-boboa/boboalego/issues/40), [#41](https://github.com/tayo-boboa/boboalego/issues/41) |
 
 ## Reading order
 
@@ -94,6 +94,5 @@ A spec is complete when:
 | Stable tunnel choice | M6.5 | Owner |
 | Final product name and visual identity | M4.2 | Owner |
 | Optional book files | post-v1 | Owner |
-| Ticket breakdown and tracker setup for 0011 amendments | before implementation | Owner |
 
 No application code or dependency installation is performed until `to-tickets` completes.

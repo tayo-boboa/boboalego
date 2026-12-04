@@ -382,19 +382,6 @@ def settings_for(root: Path) -> Settings:
     )
 
 
-class FakeCaptioner:
-    def __init__(self, fail_on: set[int] | None = None) -> None:
-        self.fail_on = fail_on or set()
-        self.calls: list[Path] = []
-
-    def caption(self, image_path: Path) -> str:
-        self.calls.append(image_path)
-        is_step = image_path.stem.count("-step-")
-        if is_step and int(image_path.stem.rsplit("-", 1)[1]) in self.fail_on:
-            raise RuntimeError("boom")
-        return f"Caption for {image_path.stem}."
-
-
 class RunDocumentTests(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -444,7 +431,6 @@ class RunDocumentTests(unittest.TestCase):
             media_dir=self.settings.media_dir,
             chunks_dir=self.settings.data_dir / "chunks",
             root=self.root,
-            captioner=FakeCaptioner(),
             source_path="Session Material/book.pdf",
             sha256="abc123",
         )
@@ -452,7 +438,7 @@ class RunDocumentTests(unittest.TestCase):
         self.assertEqual(summary.pages, 2)
         self.assertEqual(summary.records, 3)
         self.assertEqual(summary.steps, 2)
-        self.assertEqual(summary.missing_captions, 0)
+        self.assertEqual(summary.unresolved_records, 3)
         self.assertEqual(summary.flagged_pages, [])
 
         chunks_file = self.settings.data_dir / "chunks" / "build-visual-1.jsonl"
@@ -463,6 +449,18 @@ class RunDocumentTests(unittest.TestCase):
             sorted(c["chunk_id"] for c in lines),
             ["build-visual-1#p001-step01", "build-visual-1#p001-step02", "build-visual-1#p002"],
         )
+        self.assertTrue(all("[VISION]" not in chunk["text"] for chunk in lines))
+        self.assertTrue(all("Source:" in chunk["text"] for chunk in lines))
+        steps = json.loads(
+            (self.settings.data_dir / "raw" / "build-visual-1" / "steps.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(len(steps), 3)
+        self.assertEqual(
+            {step["record_id"] for step in steps},
+            {chunk["chunk_id"] for chunk in lines},
+        )
 
         build = self.settings.media_dir / "build" / "build-visual-1"
         self.assertTrue((build / "page-1.png").is_file())
@@ -470,7 +468,47 @@ class RunDocumentTests(unittest.TestCase):
         self.assertTrue((build / "page-1-step-02.png").is_file())
         self.assertTrue((build / "page-2.png").is_file())
 
-    def test_run_document_flags_low_confidence_and_missing_captions(self) -> None:
+    def test_run_document_writes_typed_records_without_a_vision_captioner(self) -> None:
+        self._write_page(
+            "build-visual-1",
+            3,
+            [
+                block("8 1X 1", [65.0, 46.0, 150.0, 80.0], type_="image"),
+                block("3", [5.0, 90.0, 20.0, 96.0], type_="number"),
+            ],
+        )
+
+        summary = run_document(
+            "build-visual-1",
+            raw_dir=self.settings.data_dir / "raw",
+            media_dir=self.settings.media_dir,
+            chunks_dir=self.settings.data_dir / "chunks",
+            root=self.root,
+            source_path="Session Material/build-visual-1.pdf",
+            sha256="visual-sha",
+        )
+
+        self.assertEqual(summary.records, 1)
+        steps_path = self.settings.data_dir / "raw" / "build-visual-1" / "steps.json"
+        records = json.loads(steps_path.read_text(encoding="utf-8"))
+        self.assertEqual(records[0]["record_id"], "build-visual-1#p003-step03")
+        self.assertEqual(records[0]["schema_version"], "1")
+        self.assertEqual(records[0]["source_hash"], "visual-sha")
+        self.assertEqual(records[0]["page"], 3)
+        self.assertEqual(records[0]["step"], 3)
+        self.assertTrue(records[0]["bbox"])
+        self.assertTrue(records[0]["crop_path"])
+        self.assertEqual(records[0]["parts"], [])
+        self.assertTrue(any(note["field"] == "facts" for note in records[0]["review"]))
+
+        chunks_path = self.settings.data_dir / "chunks" / "build-visual-1.jsonl"
+        chunk = json.loads(chunks_path.read_text(encoding="utf-8").splitlines()[0])
+        self.assertEqual(chunk["chunk_id"], records[0]["record_id"])
+        self.assertEqual(chunk["build_schema_version"], "1")
+        self.assertIn("8 1X 1", chunk["text"])
+        self.assertNotIn("[VISION]", chunk["text"])
+
+    def test_run_document_flags_low_confidence_without_captioning(self) -> None:
         self._write_page(
             "build-visual-1",
             1,
@@ -487,18 +525,23 @@ class RunDocumentTests(unittest.TestCase):
             media_dir=self.settings.media_dir,
             chunks_dir=self.settings.data_dir / "chunks",
             root=self.root,
-            captioner=FakeCaptioner(fail_on={1}),
             source_path="Session Material/book.pdf",
             sha256="abc123",
         )
 
-        self.assertEqual(summary.missing_captions, 1)
+        self.assertEqual(summary.unresolved_records, 1)
         self.assertEqual(summary.flagged_pages, [1])
         chunks_file = self.settings.data_dir / "chunks" / "build-visual-1.jsonl"
         chunk = json.loads(chunks_file.read_text(encoding="utf-8").splitlines()[0])
-        self.assertIn("[VISION]\nCheck the page image with your coach.", chunk["text"])
+        self.assertNotIn("[VISION]", chunk["text"])
+        step = json.loads(
+            (self.settings.data_dir / "raw" / "build-visual-1" / "steps.json").read_text(
+                encoding="utf-8"
+            )
+        )[0]
+        self.assertTrue(any(note["field"] == "ocr" for note in step["review"]))
 
-    def test_run_cli_uses_injected_captioner(self) -> None:
+    def test_run_cli_does_not_require_a_vision_key(self) -> None:
         self._write_page(
             "build-visual-1", 1, [block("1", [5.0, 90.0, 20.0, 96.0], type_="number")]
         )
@@ -517,12 +560,64 @@ class RunDocumentTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        code = run_cli(
-            ["--doc", "build-visual-1"], settings=self.settings, captioner=FakeCaptioner()
-        )
+        code = run_cli(["--doc", "build-visual-1"], settings=self.settings)
 
         self.assertEqual(code, 0)
         self.assertTrue((self.settings.data_dir / "chunks" / "build-visual-1.jsonl").is_file())
+
+    def test_run_cli_writes_text_instruction_records_without_vision(self) -> None:
+        raw = self.settings.data_dir / "raw" / "build-text-1"
+        raw.mkdir(parents=True, exist_ok=True)
+        source_path = "Session Material/biglow-buidling-instrction-Text-1.pdf"
+        (raw / "pages.json").write_text(
+            json.dumps(
+                {
+                    "doc_id": "build-text-1",
+                    "source_path": source_path,
+                    "page_count": 1,
+                    "pages": [
+                        {
+                            "page": 2,
+                            "blocks": [
+                                {
+                                    "text": "2. Place a red 2x2 brick on the previous piece.",
+                                    "bbox": [20.0, 30.0, 200.0, 45.0],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.settings.data_dir / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "files": [
+                        {
+                            "path": source_path,
+                            "sha256": "text-sha",
+                            "kind": "pdf",
+                        }
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        code = run_cli(["--doc", "build-text-1"], settings=self.settings)
+
+        self.assertEqual(code, 0)
+        steps = json.loads((raw / "steps.json").read_text(encoding="utf-8"))
+        self.assertEqual(steps[0]["doc_id"], "build-text-1")
+        self.assertEqual(steps[0]["source_hash"], "text-sha")
+        self.assertEqual(steps[0]["parts"][0]["concept_id"], "part:brick")
+        self.assertEqual(steps[0]["parts"][0]["evidence"]["page"], 2)
+        chunks = (
+            self.settings.data_dir / "chunks" / "build-text-1.jsonl"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Parts:", chunks)
+        self.assertNotIn("[VISION]", chunks)
 
 
 if __name__ == "__main__":

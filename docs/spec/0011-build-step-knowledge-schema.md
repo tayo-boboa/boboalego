@@ -1,6 +1,6 @@
 # 0011 — Build-Step Knowledge Schema and Reuse
 
-- **Status:** Owner-approved direction; ticket acceptance pending
+- **Status:** Owner-approved; implementation issues created
 - **Version:** 1.0
 - **Date:** 2026-12-03
 - **Depends on:** 0002 §§4.2, 5–7; 0003 §§4–6, 8–9; 0010 §§6, 8–10; ADR-0003
@@ -163,11 +163,12 @@ the stored approved records without adding new game mechanics or UI scope.
 - This amendment supersedes the requirement for a caption on every scanned
   build step in 0002 §4.2/§5, 0005 Build Mode, 0008 OCR QA, and 0010 §8. It
   retains image/crop evidence and targeted ingestion-time visual extraction.
-- T-009's current local and GitHub acceptance checklist still says “100% of
-  steps have a caption.” Update its implementation acceptance through the
-  approved ticket workflow before treating the code change as ready.
+- T-009's parent issue body remains unchanged and still says “100% of steps
+  have a caption.” Child issue [#40](https://github.com/tayo-boboa/boboalego/issues/40)
+  implements this approved amendment without editing the parent issue.
 - T-024 remains the implementation home for game co-creation. It should consume
   typed build records when available, but this spec does not expand its
-  mechanics or UI scope.
+  mechanics or UI scope. Child issue
+  [#41](https://github.com/tayo-boboa/boboalego/issues/41) covers that reuse.
 - The research basis and source-by-source observations are recorded in
   `docs/research/2026-12-03-legorag-vision-caption-need.md`.

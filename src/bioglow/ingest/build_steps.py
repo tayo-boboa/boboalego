@@ -1,10 +1,10 @@
-"""Turn scanned build-book pages into step-level, captioned build records.
+"""Turn scanned build-book pages into source-located step records.
 
 T-009 consumes the T-008 page JSON (reading-order blocks with PDF-point
 bounding boxes) and the rendered page PNG, detects step numbers and Book/Bag
-markers, crops each step region with its adjacent diagram, and asks a vision
-model for a caption. OCR text and the caption are stored separately and merged
-into the chunk text with ``[OCR]`` and ``[VISION]`` labels.
+markers, and crops each step region with its adjacent diagram. OCR and page
+locators are preserved in a typed record; diagram OCR alone does not invent
+part identities or relations, and no vision model is required for ingestion.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from bioglow.config import Settings
+from bioglow.ingest.step_records import StepRecord, parse_text_steps, parse_visual_page
 
 CAPTION_PROMPT = (
     "Describe this LEGO building instruction step for a young child. "
@@ -437,16 +438,95 @@ def build_step_chunks(
     return chunks
 
 
+def build_record_chunks(
+    records: list[StepRecord], *, doc_type: str
+) -> list[dict[str, Any]]:
+    """Create retrievable chunks from typed records using deterministic text."""
+    from bioglow.ingest.chunk import _chunk
+
+    chunks: list[dict[str, Any]] = []
+    for record in records:
+        title = f"Step {record.step}" if record.step is not None else f"Page {record.page}"
+        if record.book is not None:
+            title += f" · Book {record.book}"
+        if record.bag is not None:
+            title += f" · Bag {record.bag}"
+        chunk = _chunk(
+            chunk_id=record.record_id,
+            doc_id=record.doc_id,
+            source_path=record.source_path,
+            doc_type=doc_type,
+            title=title,
+            session=None,
+            page=record.page,
+            bbox=record.bbox,
+            step=record.step,
+            crop_path=record.crop_path,
+            text=record.to_dict()["text"],
+            sha256=record.source_hash,
+        )
+        chunk["build_schema_version"] = record.to_dict()["schema_version"]
+        chunks.append(chunk)
+    return chunks
+
+
 @dataclass(frozen=True)
 class BuildStepSummary:
     doc_id: str
     pages: int
     records: int
     steps: int
-    missing_captions: int
+    unresolved_records: int
     flagged_pages: list[int]
     chunks_path: Path
     steps_path: Path
+
+
+def run_text_document(
+    document: dict[str, Any],
+    *,
+    raw_dir: Path,
+    chunks_dir: Path,
+    source_hash: str,
+) -> BuildStepSummary:
+    """Write typed step records and retrieval chunks for the text build guide."""
+    doc_id = str(document["doc_id"])
+    records = parse_text_steps(document, source_hash=source_hash)
+    steps_path = raw_dir / doc_id / "steps.json"
+    steps_path.parent.mkdir(parents=True, exist_ok=True)
+    steps_path.write_text(
+        json.dumps(
+            [record.to_dict() for record in records],
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    chunks = build_record_chunks(records, doc_type="pdf")
+    chunks_path = chunks_dir / f"{doc_id}.jsonl"
+    chunks_path.write_text(
+        "".join(
+            json.dumps(chunk, ensure_ascii=False, sort_keys=True) + "\n"
+            for chunk in chunks
+        ),
+        encoding="utf-8",
+    )
+    unresolved_pages = sorted(
+        {record.page for record in records if record.review}
+    )
+    return BuildStepSummary(
+        doc_id=doc_id,
+        pages=int(document.get("page_count", 0)),
+        records=len(records),
+        steps=sum(record.step is not None for record in records),
+        unresolved_records=sum(bool(record.review) for record in records),
+        flagged_pages=unresolved_pages,
+        chunks_path=chunks_path,
+        steps_path=steps_path,
+    )
 
 
 def _relative_posix(path: Path, root: Path) -> str:
@@ -467,13 +547,12 @@ def run_document(
     media_dir: Path,
     chunks_dir: Path,
     root: Path,
-    captioner: VisionCaptioner,
     source_path: str,
     sha256: str,
     padding: int = 16,
     limit: int | None = None,
 ) -> BuildStepSummary:
-    """Convert one document's T-008 page JSONs into step records and assets."""
+    """Convert T-008 page JSONs into typed records and page/crop assets."""
     page_dir = raw_dir / doc_id
     page_files = sorted(page_dir.glob("page-*.json"), key=lambda p: _page_number(p))
     if limit is not None:
@@ -483,22 +562,20 @@ def run_document(
     build_dir.mkdir(parents=True, exist_ok=True)
     chunks_dir.mkdir(parents=True, exist_ok=True)
 
-    all_chunks: list[dict[str, Any]] = []
+    all_records: list[StepRecord] = []
     steps = 0
-    missing_captions = 0
     flagged_pages: list[int] = []
 
     for page_file in page_files:
         page = json.loads(page_file.read_text(encoding="utf-8"))
+        page = {**page, "source_path": source_path}
         page_number = int(page["page"])
         page_png = page_dir / f"page-{page_number}.png"
         page_media = build_dir / f"page-{page_number}.png"
         page_media.write_bytes(page_png.read_bytes())
 
         regions = detect_steps(page)
-        captions: list[str] = []
         crop_paths: list[str] = []
-        missing: list[bool] = []
         for region in regions:
             if region.step is None:
                 crop_file = page_media
@@ -506,33 +583,25 @@ def run_document(
                 crop_file = build_dir / f"page-{page_number}-step-{region.step:02d}.png"
                 crop_region(page_png, page, region, crop_file, padding=padding)
             crop_paths.append(_relative_posix(crop_file, root))
-            try:
-                captions.append(captioner.caption(crop_file))
-                missing.append(False)
-            except Exception:
-                captions.append(PLACEHOLDER_CAPTION)
-                missing.append(True)
 
         steps += sum(1 for region in regions if region.step is not None)
-        missing_captions += sum(missing)
-        if page.get("low_confidence") or any(missing):
+        if page.get("low_confidence"):
             flagged_pages.append(page_number)
-
-        all_chunks.extend(
-            build_step_chunks(
-                page,
-                regions,
-                captions=captions,
-                crop_paths=crop_paths,
-                source_path=source_path,
-                sha256=sha256,
-            )
+        all_records.extend(
+            parse_visual_page(page, source_hash=sha256, crop_paths=crop_paths)
         )
 
     steps_path = page_dir / "steps.json"
     steps_path.write_text(
-        json.dumps(all_chunks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(
+            [record.to_dict() for record in all_records],
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
     )
+    all_chunks = build_record_chunks(all_records, doc_type="pdf_scanned")
     chunks_path = chunks_dir / f"{doc_id}.jsonl"
     chunks_path.write_text(
         "".join(
@@ -546,7 +615,7 @@ def run_document(
         pages=len(page_files),
         records=len(all_chunks),
         steps=steps,
-        missing_captions=missing_captions,
+        unresolved_records=sum(bool(record.review) for record in all_records),
         flagged_pages=flagged_pages,
         chunks_path=chunks_path,
         steps_path=steps_path,
@@ -557,16 +626,15 @@ def run_cli(
     argv: list[str] | None = None,
     *,
     settings: Settings | None = None,
-    captioner: VisionCaptioner | None = None,
 ) -> int:
     import argparse
     import sys
 
     from bioglow.ingest.ocr_worker import scanned_documents
 
-    parser = argparse.ArgumentParser(description="Build step records and captions.")
+    parser = argparse.ArgumentParser(description="Build schema-first step records.")
     parser.add_argument("--doc", default=None, help="comma-separated document IDs")
-    parser.add_argument("--all", action="store_true", help="process every scanned book")
+    parser.add_argument("--all", action="store_true", help="process all build sources")
     parser.add_argument("--limit", type=int, default=None, help="pages per document")
     parser.add_argument("--padding", type=int, default=16, help="crop padding in pixels")
     args = parser.parse_args(argv)
@@ -574,36 +642,76 @@ def run_cli(
     resolved = settings or Settings.from_env()
     try:
         available = scanned_documents(resolved)
+        manifest_path = resolved.data_dir / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, KeyError) as exc:
         print(f"error: cannot read manifest: {exc}", file=sys.stderr)
         return 2
 
+    raw_dir = resolved.data_dir / "raw"
+    text_doc_id = "build-text-1"
+    text_pages_path = raw_dir / text_doc_id / "pages.json"
+    text_source = next(
+        (
+            entry
+            for entry in manifest.get("files", [])
+            if entry.get("kind") == "pdf"
+            and str(entry.get("path", "")).endswith(
+                "biglow-buidling-instrction-Text-1.pdf"
+            )
+        ),
+        None,
+    )
+    text_available = text_source is not None
+
     if args.doc:
         selected_ids = {item.strip() for item in args.doc.split(",") if item.strip()}
         known = {document.doc_id for document in available}
+        if text_source is not None:
+            known.add(text_doc_id)
         unknown = selected_ids - known
         if unknown:
             print(f"error: unknown document(s): {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
         selected = [document for document in available if document.doc_id in selected_ids]
+        selected_text = text_doc_id in selected_ids
     else:
         selected = available
+        selected_text = text_available
 
-    if not selected:
-        print("error: no scanned documents found", file=sys.stderr)
+    if not selected and not selected_text:
+        print("error: no build documents found", file=sys.stderr)
         return 2
 
-    captioner = captioner or build_captioner(resolved)
     failures = 0
+    if selected_text:
+        try:
+            if text_source is None:
+                raise ValueError("build-text-1 is missing from the source manifest")
+            text_document = json.loads(text_pages_path.read_text(encoding="utf-8"))
+            text_document["source_path"] = str(text_source["path"])
+            summary = run_text_document(
+                text_document,
+                raw_dir=raw_dir,
+                chunks_dir=resolved.data_dir / "chunks",
+                source_hash=str(text_source["sha256"]),
+            )
+            print(
+                f"{text_doc_id}: {summary.pages} pages, {summary.records} records, "
+                f"{summary.steps} steps, {summary.unresolved_records} records needing review"
+            )
+        except Exception as exc:  # continue so each selected document is reported
+            failures += 1
+            print(f"{text_doc_id}: {exc}", file=sys.stderr)
+
     for document in selected:
         try:
             summary = run_document(
                 document.doc_id,
-                raw_dir=resolved.data_dir / "raw",
+                raw_dir=raw_dir,
                 media_dir=resolved.media_dir,
                 chunks_dir=resolved.data_dir / "chunks",
                 root=resolved.root,
-                captioner=captioner,
                 source_path=document.source_path,
                 sha256=document.sha256,
                 padding=args.padding,
@@ -611,7 +719,7 @@ def run_cli(
             )
             print(
                 f"{document.doc_id}: {summary.pages} pages, {summary.records} records, "
-                f"{summary.steps} steps, {summary.missing_captions} missing captions, "
+                f"{summary.steps} steps, {summary.unresolved_records} records needing review, "
                 f"{len(summary.flagged_pages)} flagged"
             )
         except Exception as exc:  # keep going so every document is reported

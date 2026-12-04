@@ -78,6 +78,8 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-030](T-030-source-approvals-project-moderation-and-safety-logs.md) | [#30](https://github.com/tayo-boboa/boboalego/issues/30) | Source approvals, project moderation, and safety logs | M6 | T-029, T-010 | 0004 §2, §8; 0007 §9; FR-21 | 1 day | Todo |
 | [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | [#31](https://github.com/tayo-boboa/boboalego/issues/31) | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
 | [T-032](T-032-backup-cost-cap-and-release-checklist.md) | [#32](https://github.com/tayo-boboa/boboalego/issues/32) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
+| T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | Todo |
+| T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09 | TBD | Todo |
 
 ## Gate
 
