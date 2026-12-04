@@ -1,7 +1,7 @@
 # T-043 - Part image assets and display variants
 
 - **Milestone:** M2
-- **Status:** In Progress (owner waived the dependency gate for scoped image-asset work; #9 QA remains pending)
+- **Status:** Done
 - **GitHub issue:** [#43](https://github.com/tayo-boboa/boboalego/issues/43)
 - **Depends on:** T-009
 - **Spec:** 0012; 0002 §4.2, §5; 0011 BKS-03/BKS-08/BKS-10

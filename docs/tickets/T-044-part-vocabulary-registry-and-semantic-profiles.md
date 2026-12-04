@@ -1,7 +1,7 @@
 # T-044 - Part vocabulary registry and semantic profiles
 
 - **Milestone:** M2
-- **Status:** In Progress (owner waived the dependency gate for scoped registry work; #40 and #43 remain open)
+- **Status:** Done
 - **GitHub issue:** [#44](https://github.com/tayo-boboa/boboalego/issues/44)
 - **Parent:** T-040 / #40
 - **Depends on:** T-040, T-043

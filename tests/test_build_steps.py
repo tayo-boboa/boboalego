@@ -282,6 +282,115 @@ class DetectStepsTests(unittest.TestCase):
         self.assertEqual([region.step for region in regions], [5])
         self.assertLess(regions[0].bbox[3], 90.0)
 
+    def test_paragraph_title_number_is_a_step(self) -> None:
+        page = {
+            **page_fixture(
+                [
+                    block("19", [47.5, 139.0, 74.0, 161.0], type_="paragraph_title"),
+                    block("Assembly image", [20.0, 200.0, 190.0, 400.0], type_="image"),
+                ]
+            ),
+            "width": 612.0,
+            "height": 792.0,
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [19])
+
+    def test_standalone_top_left_text_number_is_a_step(self) -> None:
+        page = {
+            **page_fixture(
+                [
+                    block("2", [48.0, 121.0, 65.0, 144.0], type_="text"),
+                    block("Assembly image", [20.0, 200.0, 190.0, 400.0], type_="image"),
+                ]
+            ),
+            "width": 612.0,
+            "height": 792.0,
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [2])
+
+    def test_image_marker_detection_recovers_a_missed_step_numeral(self) -> None:
+        page_path = REPO_ROOT / "data/raw/build-visual-1/page-20.json"
+        image_path = REPO_ROOT / "data/raw/build-visual-1/page-20.png"
+        if not page_path.is_file() or not image_path.is_file():
+            self.skipTest("local visual page fixture is unavailable")
+        page = json.loads(page_path.read_text(encoding="utf-8"))
+        page["image_path"] = str(image_path)
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [18])
+        self.assertIn("688", regions[0].ocr_text)
+
+    def test_image_marker_detection_recovers_both_left_steps_on_a_two_panel_page(self) -> None:
+        page_path = REPO_ROOT / "data/raw/build-visual-2/page-5.json"
+        image_path = REPO_ROOT / "data/raw/build-visual-2/page-5.png"
+        if not page_path.is_file() or not image_path.is_file():
+            self.skipTest("local visual page fixture is unavailable")
+        page = json.loads(page_path.read_text(encoding="utf-8"))
+        page["image_path"] = str(image_path)
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [5, 6, 7, 8])
+
+    def test_image_marker_detection_preserves_multi_digit_step_numbers(self) -> None:
+        fixtures = [
+            ("build-visual-1", 12, [10]),
+            ("build-visual-1", 29, [26]),
+            ("build-visual-2", 34, [19]),
+        ]
+        for doc_id, page_number, expected in fixtures:
+            page_path = REPO_ROOT / f"data/raw/{doc_id}/page-{page_number}.json"
+            image_path = REPO_ROOT / f"data/raw/{doc_id}/page-{page_number}.png"
+            if not page_path.is_file() or not image_path.is_file():
+                self.skipTest("local visual page fixture is unavailable")
+            with self.subTest(doc_id=doc_id, page=page_number):
+                page = json.loads(page_path.read_text(encoding="utf-8"))
+                page["image_path"] = str(image_path)
+
+                regions = detect_steps(page)
+
+                self.assertEqual([region.step for region in regions], expected)
+
+    def test_small_inset_numbers_are_not_promoted_to_top_level_steps(self) -> None:
+        page = {
+            **page_fixture([]),
+            "width": 612.0,
+            "height": 792.0,
+            "blocks": [
+                {
+                    **block("5 1 2", [65.0, 46.0, 576.0, 520.0], type_="image"),
+                    "spans": [
+                        {
+                            "text": "5",
+                            "bbox": [334.0, 109.0, 352.0, 134.0],
+                            "confidence": 0.999,
+                        },
+                        {
+                            "text": "1",
+                            "bbox": [347.0, 164.0, 357.0, 179.0],
+                            "confidence": 0.999,
+                        },
+                        {
+                            "text": "2",
+                            "bbox": [471.0, 164.0, 482.0, 179.0],
+                            "confidence": 0.999,
+                        },
+                    ],
+                }
+            ],
+        }
+
+        regions = detect_steps(page)
+
+        self.assertEqual([region.step for region in regions], [5])
+
     def test_figure_title_step_suppresses_nested_diagram_substep_numbers(self) -> None:
         page = page_fixture(
             [
@@ -819,31 +928,49 @@ class RunDocumentTests(unittest.TestCase):
         self.assertNotIn("[VISION]", chunks)
 
     def test_run_cli_all_sources_writes_records_without_a_vision_provider(self) -> None:
-        text_source = "Session Material/biglow-buidling-instrction-Text-1.pdf"
+        text1_source = "Session Material/biglow-buidling-instrction-Text-1.pdf"
+        text2_source = "Session Material/bioglow-building-instrction-Text-2.pdf"
         visual_source = "Session Material/biglow-buidling-instrction-visual-1.pdf"
-        text_raw = self.settings.data_dir / "raw" / "build-text-1"
-        text_raw.mkdir(parents=True, exist_ok=True)
-        (text_raw / "pages.json").write_text(
-            json.dumps(
-                {
-                    "doc_id": "build-text-1",
-                    "source_path": text_source,
-                    "page_count": 1,
-                    "pages": [
-                        {
-                            "page": 2,
-                            "blocks": [
-                                {
-                                    "text": "2. Place a red 2x2 brick on the previous piece.",
-                                    "bbox": [20.0, 30.0, 200.0, 45.0],
-                                }
-                            ],
-                        }
-                    ],
-                }
+        text_inputs = (
+            (
+                "build-text-1",
+                text1_source,
+                ["2. Place a red 2x2 brick on the previous piece."],
             ),
-            encoding="utf-8",
+            (
+                "build-text-2",
+                text2_source,
+                [
+                    "Building Instructions:",
+                    "Sub-Build: Creature A",
+                    "1. Place a red 2x2 brick.",
+                ],
+            ),
         )
+        for doc_id, source_path, lines in text_inputs:
+            text_raw = self.settings.data_dir / "raw" / doc_id
+            text_raw.mkdir(parents=True, exist_ok=True)
+            (text_raw / "pages.json").write_text(
+                json.dumps(
+                    {
+                        "doc_id": doc_id,
+                        "source_path": source_path,
+                        "page_count": 1,
+                        "pages": [
+                            {
+                                "page": 2,
+                                "blocks": [
+                                    {
+                                        "text": "\n".join(lines),
+                                        "bbox": [20.0, 30.0, 200.0, 45.0],
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
         self._write_page(
             "build-visual-1",
             1,
@@ -856,7 +983,8 @@ class RunDocumentTests(unittest.TestCase):
             json.dumps(
                 {
                     "files": [
-                        {"path": text_source, "sha256": "text-sha", "kind": "pdf"},
+                        {"path": text1_source, "sha256": "text-1-sha", "kind": "pdf"},
+                        {"path": text2_source, "sha256": "text-2-sha", "kind": "pdf"},
                         {
                             "path": visual_source,
                             "sha256": "visual-sha",
@@ -871,7 +999,7 @@ class RunDocumentTests(unittest.TestCase):
         code = run_cli(["--all"], settings=self.settings)
 
         self.assertEqual(code, 0)
-        for doc_id in ("build-text-1", "build-visual-1"):
+        for doc_id in ("build-text-1", "build-text-2", "build-visual-1"):
             steps = json.loads(
                 (self.settings.data_dir / "raw" / doc_id / "steps.json").read_text(
                     encoding="utf-8"
@@ -882,6 +1010,13 @@ class RunDocumentTests(unittest.TestCase):
             ).read_text(encoding="utf-8")
             self.assertTrue(steps)
             self.assertNotIn("[VISION]", chunks)
+        text2_steps = json.loads(
+            (
+                self.settings.data_dir / "raw" / "build-text-2" / "steps.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(text2_steps[0]["sub_build"], "Creature A")
+        self.assertEqual(text2_steps[0]["book"], 2)
 
 
 class BuildRecordChunkTests(unittest.TestCase):

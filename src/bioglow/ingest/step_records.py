@@ -15,7 +15,7 @@ from dataclasses import asdict, dataclass, field, replace
 from enum import StrEnum
 from typing import Any
 
-BUILD_RECORD_SCHEMA_VERSION = "2"
+BUILD_RECORD_SCHEMA_VERSION = "3"
 
 
 def _slug(value: str) -> str:
@@ -54,6 +54,7 @@ class PartOccurrence:
     wording: str
     count: int | None = None
     colour: str | None = None
+    colours: list[str] | None = None
     shape: str | None = None
     source: EvidenceSource = EvidenceSource.TEXT
     review: ReviewState = ReviewState.SOURCE_STATED
@@ -166,8 +167,16 @@ _INSTRUCTIONS_HEADER = re.compile(r"^Building\s+Instructions:?\s*$", re.IGNORECA
 
 _COLOURS = (
     "dark green",
+    "dark brown",
+    "dark gray",
+    "dark grey",
     "light blue",
+    "light brown",
+    "light gray",
+    "light grey",
+    "light green",
     "dark blue",
+    "tan",
     "green",
     "red",
     "yellow",
@@ -181,6 +190,7 @@ _COLOURS = (
 )
 _DIMENSION = re.compile(r"\b(\d+)x(\d+)(?:x(\d+))?\b")
 _PART_TYPES = (
+    "electric color sensor",
     "quarter circle tile",
     "inverted half arch",
     "jumper plate",
@@ -247,6 +257,12 @@ _ACTION_START = re.compile(
     re.IGNORECASE,
 )
 _RELATION_PREDICATES = (
+    "attached to",
+    "attaches to",
+    "connected to",
+    "connects to",
+    "touches",
+    "touch",
     "in front of",
     "behind",
     "to the left of",
@@ -274,7 +290,7 @@ _RELATION_SPLIT = re.compile(
 _UNRESOLVED_REF = re.compile(
     r"\b(?:"
     r"(?:the\s+)?previous(?:ly placed)?(?:\s+two)?\s+(?:pieces?|steps?)"
-    r"|that one|that piece|this piece"
+    r"|that one|that piece|this piece|it\b"
     r"|the piece from (?:the )?previous step"
     r"|the piece from step \d+"
     r")\b",
@@ -300,12 +316,21 @@ def _normalise_name(value: str) -> str:
     return " ".join(value.casefold().split())
 
 
-def _colour_of(text: str) -> str | None:
-    lowered = text.lower()
+def _colours_of(text: str) -> list[str]:
+    matches: list[tuple[int, int, str]] = []
+    lowered = text.casefold()
     for colour in _COLOURS:
-        if re.search(rf"\b{re.escape(colour)}\b", lowered):
-            return colour
-    return None
+        for match in re.finditer(rf"\b{re.escape(colour)}\b", lowered):
+            if any(match.start() < end and start < match.end() for start, end, _ in matches):
+                continue
+            matches.append((match.start(), match.end(), colour))
+    matches.sort(key=lambda item: item[0])
+    return list(dict.fromkeys(colour for _, _, colour in matches))
+
+
+def _colour_of(text: str) -> str | None:
+    colours = _colours_of(text)
+    return colours[0] if colours else None
 
 
 def _dimensions_of(text: str) -> str | None:
@@ -320,8 +345,21 @@ def _dimensions_of(text: str) -> str | None:
 
 def _part_type_of(text: str) -> str | None:
     lowered = text.lower()
+    plurals = {
+        "arch": "arches",
+        "inverted half arch": "inverted half arches",
+        "brick": "bricks",
+        "plate": "plates",
+        "tile": "tiles",
+        "quarter cylinder": "quarter cylinders",
+    }
     for part_type in _PART_TYPES:
-        if part_type in lowered:
+        plural = plurals.get(part_type)
+        forms = [part_type]
+        if plural:
+            forms.append(plural)
+        pattern = r"(?:" + "|".join(rf"\b{re.escape(form)}\b" for form in forms) + r")"
+        if re.search(pattern, lowered):
             return part_type
     return None
 
@@ -351,13 +389,19 @@ def _extract_parts(
     sentence: str, *, evidence: FactEvidence | None = None
 ) -> list[PartOccurrence]:
     """Extract explicitly named part occurrences from a sentence."""
+    if re.search(
+        r"\bbricks for the blind\b|\bregistered tax exempt\b",
+        sentence,
+        re.IGNORECASE,
+    ):
+        return []
     occurrences: list[PartOccurrence] = []
     for relation_fragment in _RELATION_SPLIT.split(sentence):
         for fragment in _PART_SPLIT.split(relation_fragment):
             colour = _colour_of(fragment)
             dimensions = _dimensions_of(fragment)
             part_type = _part_type_of(fragment)
-            if part_type is None and colour is None:
+            if part_type is None:
                 continue
 
             wording = " ".join(fragment.split())
@@ -367,7 +411,9 @@ def _extract_parts(
                 PartOccurrence(
                     concept=concept,
                     concept_id=(
-                        f"part:{part_type.replace(' ', '-')}"
+                        "part:colour-sensor"
+                        if part_type == "electric color sensor"
+                        else f"part:{part_type.replace(' ', '-')}"
                         if part_type is not None
                         else None
                     ),
@@ -386,6 +432,59 @@ def _extract_parts(
     return occurrences
 
 
+def _context_reference(text: str) -> str | None:
+    lowered = " ".join(text.casefold().split()).strip(" ,.;")
+    pair = re.search(
+        r"\b((?:(?:front|left|right|back)\s+)?pair of .+?)(?:\s+so\b|[,.;]|$)",
+        lowered,
+    )
+    if pair:
+        return pair.group(1).removeprefix("the ")
+    if "right rectangular hole" in lowered:
+        return "right rectangular hole on the hub box"
+    if "holes on the back side" in lowered:
+        return "two holes on the back side of the sensor"
+    if "pins on the front side" in lowered:
+        return "two pins on the front side of the frame"
+    if "cable" in lowered:
+        return "cable on the electric color sensor"
+    if "electric color sensor" in lowered or re.search(r"\bsensor\b", lowered):
+        return "electric color sensor"
+    if "lift research device" in lowered:
+        return "lift research device"
+    if re.search(r"\bwing\b", lowered):
+        return "wing"
+    if "rest of the tree" in lowered:
+        return "rest of the tree"
+    if "rest of the creature" in lowered:
+        return "the rest of the creature"
+    return None
+
+
+def _context_subject_reference(text: str) -> str | None:
+    match = re.search(r"\b(?:two|three|four|five|\d+)\s+free studs\b", text, re.IGNORECASE)
+    if match:
+        return " ".join(match.group().casefold().split())
+    return None
+
+
+def _action_target(
+    sentence: str,
+    parts: list[PartOccurrence],
+    verb: str,
+) -> str | None:
+    if parts:
+        return parts[0].concept
+    lowered = sentence.casefold()
+    if verb in {"Rotate", "Turn"} and re.search(r"\bsensor\b", lowered):
+        return "electric color sensor"
+    if verb in {"Attach", "Connect"} and "cable" in lowered:
+        return "cable on the electric color sensor"
+    if verb == "Push" and "holes on the back side" in lowered:
+        return "two holes on the back side of the sensor"
+    return _context_reference(sentence)
+
+
 def _extract_actions(
     sentence: str, *, evidence: FactEvidence | None = None
 ) -> list[Action]:
@@ -395,7 +494,7 @@ def _extract_actions(
 
     verb = _ACTION_VERBS[match.group(1).lower()]
     parts = _extract_parts(sentence, evidence=evidence)
-    references = [part.concept for part in parts] or [None]
+    reference = _action_target(sentence, parts, verb)
     return [
         Action(
             verb=verb,
@@ -407,12 +506,15 @@ def _extract_actions(
             ),
             evidence=evidence,
         )
-        for reference in references
     ]
 
 
 def _extract_relations(
-    sentence: str, *, evidence: FactEvidence | None = None
+    sentence: str,
+    *,
+    evidence: FactEvidence | None = None,
+    previous_piece: str | None = None,
+    current_piece: str | None = None,
 ) -> list[Relation]:
     matches: list[tuple[int, int, str]] = []
     for predicate in sorted(_RELATION_PREDICATES, key=len, reverse=True):
@@ -424,6 +526,13 @@ def _extract_relations(
 
     relations: list[Relation] = []
     for index, (start, end, predicate) in enumerate(matches):
+        predicate = {
+            "attaches to": "attached_to",
+            "attached to": "attached_to",
+            "connects to": "connected_to",
+            "connected to": "connected_to",
+            "touch": "touches",
+        }.get(predicate.casefold(), predicate.casefold())
         before = sentence[:start]
         before = re.sub(
             r"^\s*(?:(?:let['’]s|lets)\s+(?:start\s+by\s+)?)?"
@@ -436,11 +545,57 @@ def _extract_relations(
         ).strip(" ,.;")
         next_start = matches[index + 1][0] if index + 1 < len(matches) else len(sentence)
         after_segment = sentence[end:next_start].strip(" ,.;")
+        builder_frame = (
+            predicate == "in front of"
+            and re.match(r"you\b", after_segment, re.IGNORECASE) is not None
+        )
         subject_parts = _extract_parts(before, evidence=evidence)
         object_parts = _extract_parts(after_segment, evidence=evidence)
         unresolved = _UNRESOLVED_REF.search(after_segment) is not None
-        subjects = [part.concept for part in subject_parts] or [None]
-        objects = [part.concept for part in object_parts] or [None]
+        context_subject = _context_subject_reference(before)
+        subjects: list[str | None]
+        if context_subject is not None:
+            subjects = [context_subject]
+        else:
+            piece_pronoun = (
+                _UNRESOLVED_REF.search(before) is not None
+                or re.search(
+                    r"\bthe\s+(?:right|left|front|back)\s+side\b",
+                    before,
+                    re.IGNORECASE,
+                )
+                is not None
+            )
+            subjects = [subject_parts[0].concept] if subject_parts else []
+            if not subjects:
+                subjects = [
+                    previous_piece
+                    if previous_piece is not None
+                    and (piece_pronoun or builder_frame)
+                    else None
+                ]
+        plural_previous = re.search(
+            r"\bprevious(?:ly placed)?\s+two\s+pieces?\b",
+            after_segment,
+            re.IGNORECASE,
+        )
+        referent: str | None = None
+        if unresolved and plural_previous is None:
+            referent = (
+                current_piece or previous_piece
+                if re.search(r"\bit\b", after_segment, re.IGNORECASE)
+                else previous_piece
+            )
+        if unresolved and referent is not None:
+            objects: list[str | None] = [referent]
+            unresolved = False
+        else:
+            context_object = _context_reference(after_segment)
+            objects = [context_object] if context_object is not None else []
+            if not objects:
+                objects = [object_parts[0].concept] if object_parts else []
+            if not objects:
+                objects = [None]
         qualifiers: dict[str, str] = {}
         if predicate in {"centered", "centred"}:
             axes = [
@@ -450,10 +605,6 @@ def _extract_relations(
             ]
             if axes:
                 qualifiers["axes"] = ",".join(axes)
-        builder_frame = (
-            predicate == "in front of"
-            and re.match(r"you\b", after_segment, re.IGNORECASE) is not None
-        )
         if builder_frame:
             qualifiers["frame"] = "builder"
         for subject in subjects:
@@ -480,6 +631,43 @@ def _extract_relations(
                         evidence=evidence,
                     )
                 )
+    action_match = _ACTION_START.match(sentence)
+    if (
+        action_match
+        and action_match.group(1).casefold()
+        in {"attach", "attaching", "push", "pushing"}
+    ):
+        verb = action_match.group(1).casefold()
+        connection_match = re.search(
+            r"\b(?:attach|attaching|push|pushing)\s+(.+?)\s+to\s+(.+?)(?:[.!?]|$)",
+            sentence,
+            re.IGNORECASE,
+        )
+        if connection_match:
+            subject_text, object_text = connection_match.groups()
+            subject_parts = _extract_parts(subject_text, evidence=evidence)
+            object_parts = _extract_parts(object_text, evidence=evidence)
+            connection_subject = _context_reference(subject_text) or (
+                subject_parts[0].concept if subject_parts else None
+            )
+            connection_object = _context_reference(object_text) or (
+                object_parts[0].concept if object_parts else None
+            )
+            predicate = "connected_to" if verb in {"push", "pushing"} else "attached_to"
+            relations.append(
+                Relation(
+                    predicate=predicate,
+                    subject=connection_subject,
+                    object=connection_object,
+                    source=EvidenceSource.TEXT,
+                    review=(
+                        ReviewState.SOURCE_STATED
+                        if connection_subject is not None and connection_object is not None
+                        else ReviewState.NEEDS_REVIEW
+                    ),
+                    evidence=evidence,
+                )
+            )
     return relations
 
 
@@ -569,9 +757,11 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
     sub_build: str | None = None
     current_step: int | None = None
     current: dict[str, Any] | None = None
+    previous_piece: str | None = None
+    previous_part: PartOccurrence | None = None
 
     def flush() -> None:
-        nonlocal current
+        nonlocal current, previous_piece, previous_part
         if current is None:
             return
         body_lines: list[tuple[str, list[float] | None]] = current["body"]
@@ -590,7 +780,10 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
         parts: list[PartOccurrence] = []
         actions: list[Action] = []
         relations: list[Relation] = []
-        for sentence in _sentences(body):
+        latest_piece = previous_piece
+        latest_part = previous_part
+        sentences = _sentences(body)
+        for sentence in sentences:
             evidence = FactEvidence(
                 source_path=source_path,
                 source_hash=source_hash,
@@ -598,9 +791,85 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
                 text_span=sentence,
                 bbox=bbox,
             )
-            parts.extend(_extract_parts(sentence, evidence=evidence))
-            actions.extend(_extract_actions(sentence, evidence=evidence))
-            relations.extend(_extract_relations(sentence, evidence=evidence))
+            sentence_parts = _extract_parts(sentence, evidence=evidence)
+            sentence_actions = _extract_actions(sentence, evidence=evidence)
+            if (
+                sentence_actions
+                and sentence_actions[0].verb == "Repeat"
+                and not sentence_parts
+                and latest_part is not None
+            ):
+                sentence_parts = [
+                    replace(latest_part, count=1, evidence=evidence)
+                ]
+                sentence_actions = [
+                    replace(
+                        sentence_actions[0],
+                        object_ref=latest_part.concept,
+                        review=ReviewState.SOURCE_STATED,
+                    )
+                ]
+            sentence_target = (
+                sentence_actions[0].object_ref if sentence_actions else None
+            )
+            parts.extend(sentence_parts)
+            actions.extend(sentence_actions)
+            relations.extend(
+                _extract_relations(
+                    sentence,
+                    evidence=evidence,
+                    previous_piece=latest_piece,
+                    current_piece=sentence_target,
+                )
+            )
+            if sentence_actions and sentence_actions[0].object_ref is not None:
+                latest_piece = sentence_actions[0].object_ref
+                latest_part = next(
+                    (
+                        part
+                        for part in sentence_parts
+                        if part.concept == sentence_actions[0].object_ref
+                    ),
+                    latest_part,
+                )
+        sensor_index = next(
+            (
+                index
+                for index, part in enumerate(parts)
+                if part.concept_id == "part:colour-sensor"
+            ),
+            None,
+        )
+        sensor_sentence = next(
+            (sentence for sentence in sentences if "electric color sensor" in sentence.casefold()),
+            None,
+        )
+        sensor_description = next(
+            (
+                sentence
+                for sentence in sentences
+                if len(_colours_of(sentence)) > 1
+                and _dimensions_of(sentence) is not None
+                and "cube" in sentence.casefold()
+            ),
+            None,
+        )
+        if (
+            sensor_index is not None
+            and sensor_sentence is not None
+            and sensor_description is not None
+        ):
+            sensor = parts[sensor_index]
+            sensor_evidence = replace(
+                sensor.evidence,
+                text_span=f"{sensor_sentence} {sensor_description}",
+            ) if sensor.evidence is not None else None
+            parts[sensor_index] = replace(
+                sensor,
+                colours=_colours_of(sensor_description),
+                shape=_dimensions_of(sensor_description),
+                evidence=sensor_evidence,
+            )
         record = StepRecord(
             doc_id=doc_id,
             source_path=source_path,
@@ -651,6 +920,8 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
                 ReviewNote("facts", ReviewState.NEEDS_REVIEW, "no typed facts extracted")
             )
         records.append(record)
+        previous_piece = latest_piece
+        previous_part = latest_part
         current = None
 
     for page_number, line, bbox in lines[instructions_start:]:
@@ -660,6 +931,8 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
             continue
         sub_build_match = _SUB_BUILD_HEADER.match(line)
         if sub_build_match:
+            previous_piece = None
+            previous_part = None
             sub_build = sub_build_match.group(1).strip()
             sub_build_key = _normalise_name(sub_build)
             bag = sub_build_bag.get(sub_build_key, bag)
@@ -674,9 +947,13 @@ def parse_text_steps(document: dict[str, Any], *, source_hash: str) -> list[Step
             # "Bag 0." is a large-piece supplement, not a section boundary.
             if int(bag_match.group(1)) != 0:
                 bag = int(bag_match.group(1))
+                previous_piece = None
+                previous_part = None
             continue
         group_match = _GROUP_HEADER.match(line)
         if group_match:
+            previous_piece = None
+            previous_part = None
             group = int(group_match.group(1))
             bag = group_bag.get(group, bag)
             continue

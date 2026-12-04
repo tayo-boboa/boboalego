@@ -113,6 +113,80 @@ class NormalizePageTests(unittest.TestCase):
             ],
         )
 
+    def test_drops_improbable_glyph_noise_from_word_spans(self) -> None:
+        page = normalize_page(
+            [
+                {
+                    "bbox": [0, 0, 1000, 500],
+                    "text": "E 1888888 O 1x 000000 D 2×",
+                    "confidence": 0.9,
+                    "type": "image",
+                    "spans": [
+                        {"text": "E", "bbox": [10, 10, 20, 40], "confidence": 0.07},
+                        {
+                            "text": "1888888",
+                            "bbox": [30, 10, 80, 40],
+                            "confidence": 0.95,
+                        },
+                        {"text": "O", "bbox": [90, 10, 100, 40], "confidence": 0.33},
+                        {"text": "1x", "bbox": [110, 10, 130, 40], "confidence": 0.8},
+                        {
+                            "text": "000000",
+                            "bbox": [140, 10, 190, 40],
+                            "confidence": 0.29,
+                        },
+                        {"text": "D", "bbox": [200, 10, 210, 40], "confidence": 0.18},
+                        {"text": "2×", "bbox": [220, 10, 240, 40], "confidence": 0.9},
+                    ],
+                }
+            ],
+            doc_id="build-visual-2",
+            source_path="Session Material/build-visual-2.pdf",
+            page=5,
+            width=200.0,
+            height=100.0,
+            width_px=1000,
+            height_px=500,
+            dpi=300,
+        )
+
+        self.assertEqual(
+            [span["text"] for span in page["blocks"][0]["spans"]],
+            ["1x", "2×"],
+        )
+
+    def test_keeps_element_numbers_in_inventory_image_blocks(self) -> None:
+        page = normalize_page(
+            [
+                {
+                    "bbox": [0, 0, 1000, 500],
+                    "text": "6655731",
+                    "confidence": 0.99,
+                    "type": "image",
+                    "spans": [
+                        {
+                            "text": "6655731",
+                            "bbox": [10, 10, 80, 40],
+                            "confidence": 0.99,
+                        }
+                    ],
+                }
+            ],
+            doc_id="build-visual-2",
+            source_path="Session Material/build-visual-2.pdf",
+            page=60,
+            width=200.0,
+            height=100.0,
+            width_px=1000,
+            height_px=500,
+            dpi=300,
+        )
+
+        self.assertEqual(
+            [span["text"] for span in page["blocks"][0]["spans"]],
+            ["6655731"],
+        )
+
     def test_preserves_reading_order_and_scales_bbox_to_points(self) -> None:
         blocks = [
             {
