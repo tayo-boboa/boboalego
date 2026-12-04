@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "sample_id": "t040-build-step-qa-10",
+  "status": "awaiting_annotation",
+  "sample_date": "2026-12-04",
+  "reviewer": null,
+  "review_method": "single_reviewer_two_pass",
+  "normalization": {
+    "ocr_text": [
+      "Unicode NFKC",
+      "case-fold",
+      "normalize whitespace",
+      "ignore punctuation",
+      "preserve numbers and words"
+    ],
+    "part_identity": "Use an existing canonical concept_id when supported; preserve source wording; unresolved when no reliable mapping exists."
+  },
+  "annotation_schema": {
+    "parts": {
+      "occurrence_level": true,
+      "fields": [
+        "occurrence_id",
+        "concept_id",
+        "source_phrase",
+        "colour",
+        "dimensions",
+        "count",
+        "role",
+        "evidence"
+      ],
+      "role_values": [
+        "new",
+        "anchor",
+        "repeat"
+      ],
+      "count_shape": {
+        "status_values": [
+          "known",
+          "unknown"
+        ],
+        "value": "Integer when known; null when unknown."
+      }
+    },
+    "counts": "Score count states separately from part identity; an unstated count is unknown, never zero.",
+    "actions": {
+      "fields": [
+        "verb",
+        "object_ref",
+        "evidence"
+      ],
+      "object_ref": "Part occurrence ID when the source identifies one; otherwise preserve the source-grounded object wording."
+    },
+    "relations": {
+      "fields": [
+        "predicate",
+        "subject_occurrence_id",
+        "object_occurrence_id",
+        "evidence"
+      ],
+      "endpoints": "Reference part occurrence IDs from the same case."
+    },
+    "evidence": {
+      "fields": [
+        "doc_id",
+        "page",
+        "text_span",
+        "bbox"
+      ],
+      "note": "Use text_span for text evidence or bbox for visual evidence; retain the raw wording."
+    },
+    "partial_matches": "May be noted in adjudication records for diagnosis but do not count as correct."
+  },
+  "annotation_notes": [
+    "Null expected values mean annotation is pending; an empty array means reviewed and no occurrences were found.",
+    "Draft visual step markers must be confirmed or corrected by the reviewer before the case is marked reviewed.",
+    "Detected records are not stored in this gold fixture; the evaluator report captures predictions and run details.",
+    "Annotate expected facts from source evidence before inspecting detected records. In the second pass, log each mismatch decision and rationale."
+  ],
+  "sources": {
+    "build-text-1": {
+      "path": "Session Material/biglow-buidling-instrction-Text-1.pdf",
+      "sha256": "9cd3da7d74bbf98622721a158a883d64e914d98002c8f34f5e9dfaf3efd6552a"
+    },
+    "build-visual-1": {
+      "path": "Session Material/biglow-buidling-instrction-visual-1.pdf",
+      "sha256": "71bfcdc41e134adf1a8bca656298a2925a470d7e568d0f31572251141fcb975f"
+    },
+    "build-text-2": {
+      "path": "Session Material/bioglow-building-instrction-Text-2.pdf",
+      "sha256": "12a69aaac6c0b01d98a83fd9bdc34119619d8735bf53f61c278260ed6ad87278"
+    },
+    "build-visual-2": {
+      "path": "Session Material/biglow-buidling-instrction-visual-2.pdf",
+      "sha256": "47fae450dfdd0b742e2213ab54a54538e88a982217e1c8272802d4c7e71dbc1a"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "b1-page04-step02",
+      "book": 1,
+      "density": "sparse",
+      "selection_rationale": "One clear part placement with a simple visual update.",
+      "focal_text_step": {
+        "sub_build": null,
+        "step": 2,
+        "substeps": []
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-1",
+          "page": 2,
+          "record_ids": [
+            "build-text-1#p002-step02"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-1",
+          "page": 4,
+          "page_image": "data/raw/build-visual-1/page-4.png",
+          "ocr_page": "data/raw/build-visual-1/page-4.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            2
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b1-page12-step10",
+      "book": 1,
+      "density": "dense",
+      "selection_rationale": "Five text substeps and an explicit 5x visual callout.",
+      "focal_text_step": {
+        "sub_build": null,
+        "step": 10,
+        "substeps": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-1",
+          "page": 3,
+          "record_ids": [
+            "build-text-1#p003-step10.1",
+            "build-text-1#p003-step10.2",
+            "build-text-1#p003-step10.3",
+            "build-text-1#p003-step10.4",
+            "build-text-1#p003-step10.5"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-1",
+          "page": 12,
+          "page_image": "data/raw/build-visual-1/page-12.png",
+          "ocr_page": "data/raw/build-visual-1/page-12.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            10
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b1-page20-step18",
+      "book": 1,
+      "density": "typical_edge",
+      "selection_rationale": "The diagram explicitly shows 2x while the paired prose needs a careful count/unknown annotation.",
+      "focal_text_step": {
+        "sub_build": null,
+        "step": 18,
+        "substeps": []
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-1",
+          "page": 4,
+          "record_ids": [
+            "build-text-1#p004-step18"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-1",
+          "page": 20,
+          "page_image": "data/raw/build-visual-1/page-20.png",
+          "ocr_page": "data/raw/build-visual-1/page-20.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            18
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b1-page21-step19",
+      "book": 1,
+      "density": "sparse",
+      "selection_rationale": "One clear part placement on the existing tree assembly.",
+      "focal_text_step": {
+        "sub_build": null,
+        "step": 19,
+        "substeps": []
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-1",
+          "page": 4,
+          "record_ids": [
+            "build-text-1#p004-step19"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-1",
+          "page": 21,
+          "page_image": "data/raw/build-visual-1/page-21.png",
+          "ocr_page": "data/raw/build-visual-1/page-21.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            19
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b1-page29-step26",
+      "book": 1,
+      "density": "dense",
+      "selection_rationale": "Multiple part types and an explicit 2x callout on a progressed assembly.",
+      "focal_text_step": {
+        "sub_build": null,
+        "step": 26,
+        "substeps": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-1",
+          "page": 5,
+          "record_ids": [
+            "build-text-1#p005-step26.1",
+            "build-text-1#p005-step26.2",
+            "build-text-1#p005-step26.3",
+            "build-text-1#p005-step26.4"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-1",
+          "page": 29,
+          "page_image": "data/raw/build-visual-1/page-29.png",
+          "ocr_page": "data/raw/build-visual-1/page-29.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            26
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b2-page05-bwfc-step05",
+      "book": 2,
+      "density": "dense",
+      "selection_rationale": "Four numbered step panels with multiple part callouts.",
+      "focal_text_step": {
+        "sub_build": "Black and White Flying Creature",
+        "step": 5,
+        "substeps": [
+          "1",
+          "2"
+        ]
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-2",
+          "page": 4,
+          "record_ids": [
+            "build-text-2#p004-step05.1-black-and-white-flying-creature",
+            "build-text-2#p004-step05.2-black-and-white-flying-creature"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-2",
+          "page": 5,
+          "page_image": "data/raw/build-visual-2/page-5.png",
+          "ocr_page": "data/raw/build-visual-2/page-5.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b2-page20-cfc-step14",
+      "book": 2,
+      "density": "typical_edge",
+      "selection_rationale": "Three step panels and a two-substep focal instruction provide a representative middle-density case.",
+      "focal_text_step": {
+        "sub_build": "Colorful Flying Creature",
+        "step": 14,
+        "substeps": [
+          "1",
+          "2"
+        ]
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-2",
+          "page": 8,
+          "record_ids": [
+            "build-text-2#p008-step14.1-colorful-flying-creature",
+            "build-text-2#p008-step14.2-colorful-flying-creature"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-2",
+          "page": 20,
+          "page_image": "data/raw/build-visual-2/page-20.png",
+          "ocr_page": "data/raw/build-visual-2/page-20.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            14,
+            15,
+            16
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b2-page34-ac-step19",
+      "book": 2,
+      "density": "sparse",
+      "selection_rationale": "A single final-assembly relation with a clear arrow and little text.",
+      "focal_text_step": {
+        "sub_build": "Amphibious Creature",
+        "step": 19,
+        "substeps": []
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-2",
+          "page": 12,
+          "record_ids": [
+            "build-text-2#p012-step19-amphibious-creature"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-2",
+          "page": 34,
+          "page_image": "data/raw/build-visual-2/page-34.png",
+          "ocr_page": "data/raw/build-visual-2/page-34.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            19
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b2-page39-lrd-step05",
+      "book": 2,
+      "density": "dense",
+      "selection_rationale": "Two step panels, several parts, and a numbered assembly inset; focal step 5 spans three text substeps.",
+      "focal_text_step": {
+        "sub_build": "Lift Research Device",
+        "step": 5,
+        "substeps": [
+          "1.1",
+          "1.2",
+          "2"
+        ]
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-2",
+          "page": 13,
+          "record_ids": [
+            "build-text-2#p013-step05.1.1-lift-research-device",
+            "build-text-2#p013-step05.1.2-lift-research-device",
+            "build-text-2#p013-step05.2-lift-research-device"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-2",
+          "page": 39,
+          "page_image": "data/raw/build-visual-2/page-39.png",
+          "ocr_page": "data/raw/build-visual-2/page-39.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            4,
+            5
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    },
+    {
+      "case_id": "b2-page59-hsf-step07",
+      "book": 2,
+      "density": "sparse",
+      "selection_rationale": "A single sensor placement/attachment on the completed frame.",
+      "focal_text_step": {
+        "sub_build": "Hub and Sensor Frame",
+        "step": 7,
+        "substeps": [
+          "1",
+          "2"
+        ]
+      },
+      "source_locators": {
+        "text": {
+          "doc_id": "build-text-2",
+          "page": 17,
+          "record_ids": [
+            "build-text-2#p017-step07.1-hub-and-sensor-frame",
+            "build-text-2#p017-step07.2-hub-and-sensor-frame"
+          ]
+        },
+        "visual": {
+          "doc_id": "build-visual-2",
+          "page": 59,
+          "page_image": "data/raw/build-visual-2/page-59.png",
+          "ocr_page": "data/raw/build-visual-2/page-59.json",
+          "focal_bbox": null,
+          "crop_path": null
+        }
+      },
+      "expected": {
+        "visual_step_markers": {
+          "values": [
+            7
+          ],
+          "review_state": "draft_unreviewed"
+        },
+        "printed_book_marker": null,
+        "printed_bag_marker": null,
+        "visual_ocr_transcription": null,
+        "facts": {
+          "parts": null,
+          "counts": null,
+          "actions": null,
+          "relations": null
+        }
+      },
+      "annotation_status": "awaiting_first_pass",
+      "adjudication_log": []
+    }
+  ]
+}

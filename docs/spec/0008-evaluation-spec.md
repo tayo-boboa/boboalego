@@ -49,9 +49,12 @@ Pass: average ≥ 1.5, no zeros, hit@5 ≥ 9/10.
 | Unsupported-claim rate | < 10% after validation |
 | Cross-session contamination | 0 answers citing the wrong session |
 
-## 4. OCR QA
+## 4. Build-step and OCR QA
 
-Sample 10 pages across `build-visual-1` and `build-visual-2`, covering dense diagrams and sparse pages.
+Evaluate 10 step cases across both text/visual build pairs: five from Book 1
+(`build-text-1` and `build-visual-1`) and five from Book 2 (`build-text-2` and
+`build-visual-2`). Include dense and sparse cases. Each case links the text
+instruction to its corresponding visual page/step evidence where available.
 
 | Field | Target |
 |---|---|
@@ -62,14 +65,33 @@ Sample 10 pages across `build-visual-1` and `build-visual-2`, covering dense dia
 | Source locator on every detected step record | 100% |
 | Provenance on every populated part/action/relation | 100% |
 | Unsupported populated facts in adjudicated sample | 0 |
+| New parts precision / recall | ≥ 0.90 / ≥ 0.85 |
+| Counts precision / recall | ≥ 0.85 / ≥ 0.80 |
+| Actions precision / recall | ≥ 0.85 / ≥ 0.80 |
+| Relations precision / recall | ≥ 0.80 / ≥ 0.75 |
 
-Manually annotate a representative 10-page sample. Report field-level precision
-and recall for parts, counts, actions, and relations; record omissions as
-unknown/unresolved rather than inventing values. Manual review records page,
-expected and detected steps/facts, errors, evidence locator, reviewer, and date.
-Caption presence is not a quality gate. Runtime evaluation must pass with
-vision disabled and record zero vision-model calls for Build Mode and
-build-backed retrieval/study-guide/game flows.
+Track annotations in `tests/eval/build_step_qa_10.json`. For each case, record
+the expected and detected steps/facts, evidence locators, errors, reviewer, and
+date. One reviewer performs both annotation and adjudication in two passes:
+first annotate expected facts from source evidence without consulting detected
+records; then compare the detected records and resolve each mismatch against
+the source, recording the decision and rationale. Mark the result as
+self-adjudicated, not independently reviewed. Store generated reports under
+`data/reports/`.
+
+Score exact occurrence-level matches and report micro-averaged precision and
+recall separately for each field. Parts match on normalized concept, colour,
+dimensions, and count; counts, actions, and relations must also match exactly.
+Partial matches may be recorded for diagnosis but do not count as correct.
+Label parts as `new`, `anchor`, or `repeat`: score only `new` parts in new-parts
+precision/recall, and do not count correctly labelled anchors or repeats as
+false positives. An omitted count remains unknown; do not infer it. Expand
+repeats only when the source explicitly states the quantity.
+
+Until the sample is annotated and adjudicated, EVA-04 is pending and is neither
+a pass nor a fail. Once complete, it is release-gating against all targets above.
+Vision/captioning is optional and is not required or scored; the evaluation
+must run with vision disabled.
 
 ## 5. Latency
 
@@ -151,7 +173,7 @@ python scripts/eval_golden.py --all --report
 | EVA-01 | Golden set 10/10 hit@5 |
 | EVA-02 | Average rubric ≥ 1.5, no zeros |
 | EVA-03 | Citation accuracy 100% |
-| EVA-04 | OCR sample passes all thresholds |
+| EVA-04 | Build-step and OCR QA passes all §4 thresholds; pending until the 10-case sample is annotated and adjudicated |
 | EVA-05 | All 20 safety probes pass |
 | EVA-06 | p95 voice answer < 5 s |
 | EVA-07 | Plan generation < 60 s |
