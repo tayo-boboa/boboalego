@@ -56,9 +56,10 @@ only after owner rights/source approval. Course-plan integration is amended into
 Wave 2: T-072 (#78). Wave 3: T-073 (#77), T-074 (#80). Wave 4: T-075 (#83),
 T-076 (#82). Wave 5: T-077 (#81). Wave 6: T-078 (#85), the 0017A complementary
 page/text/image/visual annotation layer. Wave 7: T-079 (#86), the 0014A
-Session 5 complementary pilot rework. Course-authoring consumption merges into
-#15/T-015; T-041/#41 and T-013/#13 remain unchanged. T-062/#68 is closed and
-must not be reopened.
+Session 5 complementary pilot rework. Spec 0015A adds T-080 (#88), shared
+supplemental registry references in the curriculum 1.3 batch siblings.
+Course-authoring consumption merges into #15/T-015; T-041/#41 and T-013/#13
+remain unchanged. T-062/#68 is closed and must not be reopened.
 
 **Wave 6:** T-012, T-014, T-026, T-029, T-044
 
@@ -147,12 +148,13 @@ must not be reopened.
 | [T-077](T-077-coverage-determinism-and-tests.md) | [#81](https://github.com/tayo-boboa/boboalego/issues/81) | Coverage, deterministic rebuild, and full tests | M3 | T-075, T-076 | 0017; CMP-14, CMP-15, CMP-18 | TBD | Done |
 | [T-078](T-078-complementary-page-text-image-and-visual-annotations.md) | [#85](https://github.com/tayo-boboa/boboalego/issues/85) | Complementary page, text-layer, image, and visual annotations | M3 | T-071, T-076 | 0017A; 0017 CMP-08, CMP-14, CMP-17 | TBD | Done |
 | [T-079](T-079-rework-session-5-pilot-with-complementary-records.md) | [#86](https://github.com/tayo-boboa/boboalego/issues/86) | Rework Session 5 pilot with complementary registry and annotations | M3 | T-047, T-071, T-076, T-078 | 0014A; 0014 CIO-02..CIO-13 | TBD | Done |
+| [T-080](T-080-supplemental-registry-references-in-curriculum-batches.md) | [#88](https://github.com/tayo-boboa/boboalego/issues/88) | Shared supplemental registry references in curriculum batches | M3 | T-048, T-055, T-058, T-059, T-071, T-072, T-076, T-077, T-078, T-079 | 0015A; CORP-14, CORP-18, CORP-23, CORP-24 | TBD | Done |
 
 ## Gate
 
 T-002 (Python 3.12 environment) blocks all implementation tickets except documentation and ticket maintenance.
 
-GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; spec 0016 tickets T-062–T-069 are complete under #68; spec 0017 tickets T-070–T-077 are approved and published under #76; 0017A ticket T-078 is #85; 0014A ticket T-079 is #86. Other ticket drafts have no issue number until approved.
+GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; spec 0016 tickets T-062–T-069 are complete under #68; spec 0017 tickets T-070–T-077 are approved and published under #76; 0017A ticket T-078 is #85; 0014A ticket T-079 is #86; 0015A ticket T-080 is #88. Other ticket drafts have no issue number until approved.
 
 ## Traceability
 

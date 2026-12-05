@@ -45,6 +45,10 @@
     "visual_context_links": {
       "type": "array",
       "items": { "$ref": "#/$defs/visual_context_link" }
+    },
+    "supplemental_registry_refs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/supplemental_registry_ref" }
     }
   },
   "$defs": {
@@ -407,6 +411,59 @@
         "unit_ids": {
           "type": "array",
           "items": { "type": "string" }
+        }
+      }
+    },
+    "supplemental_registry_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registry_id",
+        "schema_version",
+        "semantic_units_annotation_id",
+        "semantic_units_schema_version",
+        "page_annotations_id",
+        "page_annotations_schema_version",
+        "coverage_id",
+        "coverage_schema_version",
+        "source_family_ids",
+        "snapshot_ids"
+      ],
+      "properties": {
+        "registry_id": { "type": "string", "minLength": 1 },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "semantic_units_annotation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_units_schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "page_annotations_id": { "type": "string", "minLength": 1 },
+        "page_annotations_schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "coverage_id": { "type": "string", "minLength": 1 },
+        "coverage_schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "source_family_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "snapshot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },

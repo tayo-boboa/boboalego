@@ -379,6 +379,20 @@ class VisualContextLink:
 
 
 @dataclass(frozen=True)
+class SupplementalRegistryReference:
+    registry_id: str
+    schema_version: str
+    semantic_units_annotation_id: str
+    semantic_units_schema_version: str
+    page_annotations_id: str
+    page_annotations_schema_version: str
+    coverage_id: str
+    coverage_schema_version: str
+    source_family_ids: tuple[str, ...]
+    snapshot_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class EligibleRecord:
     record_id: str
     record_type: str
@@ -432,6 +446,7 @@ class ContentOntology:
     facilitation: FacilitationPolicy | None
     coverage: tuple[CoverageEntry, ...]
     visual_context_links: tuple[VisualContextLink, ...] = ()
+    supplemental_registry_refs: tuple[SupplementalRegistryReference, ...] = ()
 
     def audience_for_source(self, source_id: str) -> str:
         """Return a source's declared default audience, or unknown."""
@@ -469,6 +484,10 @@ def _version_tuple(value: str) -> tuple[int, int]:
 
 def _supports_1_2(schema_version: str) -> bool:
     return _version_tuple(schema_version) >= (1, 2)
+
+
+def _supports_1_3(schema_version: str) -> bool:
+    return _version_tuple(schema_version) >= (1, 3)
 
 
 def _append_duplicate_problems(problems: list[str], label: str, values: list[str]) -> None:
@@ -762,6 +781,43 @@ def _load_visual_context_links(value: Any) -> tuple[VisualContextLink, ...]:
     return tuple(links)
 
 
+def _load_supplemental_registry_refs(
+    value: Any,
+) -> tuple[SupplementalRegistryReference, ...]:
+    references: list[SupplementalRegistryReference] = []
+    for item in _as_list(value):
+        raw = _as_dict(item)
+        references.append(
+            SupplementalRegistryReference(
+                registry_id=str(raw.get("registry_id", "")),
+                schema_version=str(raw.get("schema_version", "")),
+                semantic_units_annotation_id=str(
+                    raw.get("semantic_units_annotation_id", "")
+                ),
+                semantic_units_schema_version=str(
+                    raw.get("semantic_units_schema_version", "")
+                ),
+                page_annotations_id=str(raw.get("page_annotations_id", "")),
+                page_annotations_schema_version=str(
+                    raw.get("page_annotations_schema_version", "")
+                ),
+                coverage_id=str(raw.get("coverage_id", "")),
+                coverage_schema_version=str(
+                    raw.get("coverage_schema_version", "")
+                ),
+                source_family_ids=tuple(
+                    str(source_id)
+                    for source_id in _as_list(raw.get("source_family_ids"))
+                ),
+                snapshot_ids=tuple(
+                    str(snapshot_id)
+                    for snapshot_id in _as_list(raw.get("snapshot_ids"))
+                ),
+            )
+        )
+    return tuple(references)
+
+
 def _evidence_problems(label: str, evidence: JsonObject) -> list[str]:
     problems: list[str] = []
     if not evidence:
@@ -864,6 +920,70 @@ def load_content_ontology(path: Path) -> ContentOntology:
     units = _load_units(raw.get("units"))
     facilitation = _load_facilitation(raw.get("facilitation"))
     visual_context_links = _load_visual_context_links(raw.get("visual_context_links"))
+    supplemental_registry_refs = _load_supplemental_registry_refs(
+        raw.get("supplemental_registry_refs")
+    )
+    registry_ref_fields = frozenset(
+        {
+            "registry_id",
+            "schema_version",
+            "semantic_units_annotation_id",
+            "semantic_units_schema_version",
+            "page_annotations_id",
+            "page_annotations_schema_version",
+            "coverage_id",
+            "coverage_schema_version",
+            "source_family_ids",
+            "snapshot_ids",
+        }
+    )
+    registry_ref_versions = (
+        "schema_version",
+        "semantic_units_schema_version",
+        "page_annotations_schema_version",
+        "coverage_schema_version",
+    )
+    raw_registry_refs = raw.get("supplemental_registry_refs", [])
+    if not isinstance(raw_registry_refs, list):
+        problems.append("supplemental_registry_refs must be an array")
+    else:
+        for index, raw_ref in enumerate(raw_registry_refs):
+            if not isinstance(raw_ref, dict):
+                problems.append(
+                    f"supplemental registry reference {index}: must be an object"
+                )
+                continue
+            ref_label = str(raw_ref.get("registry_id", index))
+            unknown_fields = set(raw_ref) - registry_ref_fields
+            if unknown_fields:
+                problems.append(
+                    f"supplemental registry {ref_label!r}: unknown fields "
+                    f"{sorted(unknown_fields)}"
+                )
+            for version_field in registry_ref_versions:
+                version = raw_ref.get(version_field)
+                if not isinstance(version, str) or re.fullmatch(
+                    r"\d+\.\d+", version
+                ) is None:
+                    problems.append(
+                        f"supplemental registry {ref_label!r}: invalid "
+                        f"{version_field} {version!r}"
+                    )
+            for ids_field in ("source_family_ids", "snapshot_ids"):
+                ids = raw_ref.get(ids_field)
+                if not isinstance(ids, list):
+                    problems.append(
+                        f"supplemental registry {ref_label!r}: "
+                        f"{ids_field} must be an array"
+                    )
+                elif any(
+                    not isinstance(value, str) or not value.strip()
+                    for value in ids
+                ):
+                    problems.append(
+                        f"supplemental registry {ref_label!r}: "
+                        f"{ids_field} must contain non-empty strings"
+                    )
     coverage = tuple(
         CoverageEntry(
             source_kind=str(item.get("source_kind", "")),
@@ -879,6 +999,46 @@ def load_content_ontology(path: Path) -> ContentOntology:
     outcome_ids = {outcome.outcome_id for outcome in outcomes}
     unit_ids = [unit.unit_id for unit in units]
     units_by_id = {unit.unit_id: unit for unit in units}
+
+    if supplemental_registry_refs and not _supports_1_3(schema_version):
+        problems.append("supplemental_registry_refs require ontology 1.3")
+    _append_duplicate_problems(
+        problems,
+        "supplemental registry_id",
+        [reference.registry_id for reference in supplemental_registry_refs],
+    )
+    for reference in supplemental_registry_refs:
+        label = f"supplemental registry {reference.registry_id!r}"
+        for field in (
+            "registry_id",
+            "schema_version",
+            "semantic_units_annotation_id",
+            "semantic_units_schema_version",
+            "page_annotations_id",
+            "page_annotations_schema_version",
+            "coverage_id",
+            "coverage_schema_version",
+        ):
+            if not getattr(reference, field).strip():
+                problems.append(f"{label}: missing {field}")
+        if not reference.source_family_ids:
+            problems.append(f"{label}: source_family_ids must not be empty")
+        if not reference.snapshot_ids:
+            problems.append(f"{label}: snapshot_ids must not be empty")
+        if any(not value.strip() for value in reference.source_family_ids):
+            problems.append(f"{label}: source_family_ids contains an empty ID")
+        if any(not value.strip() for value in reference.snapshot_ids):
+            problems.append(f"{label}: snapshot_ids contains an empty ID")
+        _append_duplicate_problems(
+            problems,
+            f"{reference.registry_id} source_family_id",
+            list(reference.source_family_ids),
+        )
+        _append_duplicate_problems(
+            problems,
+            f"{reference.registry_id} snapshot_id",
+            list(reference.snapshot_ids),
+        )
 
     _append_duplicate_problems(problems, "source_id", source_ids)
     _append_duplicate_problems(problems, "unit_id", unit_ids)
@@ -1249,11 +1409,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
             )
         if not entry.reason.strip():
             problems.append(f"coverage {entry.source_kind!r}: missing reason")
-        for reference in entry.unit_ids:
-            if reference not in set(unit_ids):
+        for unit_reference in entry.unit_ids:
+            if unit_reference not in set(unit_ids):
                 problems.append(
                     f"coverage {entry.source_kind!r}: dangling unit reference "
-                    f"{reference!r}"
+                    f"{unit_reference!r}"
                 )
 
     if problems:
@@ -1270,6 +1430,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
         facilitation=facilitation,
         coverage=coverage,
         visual_context_links=visual_context_links,
+        supplemental_registry_refs=supplemental_registry_refs,
     )
 
 

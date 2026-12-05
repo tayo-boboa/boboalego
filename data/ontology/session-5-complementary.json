@@ -780,6 +780,37 @@
       "storage": "metadata_only"
     }
   ],
+  "supplemental_registry_refs": [
+    {
+      "coverage_id": "complementary-source-coverage",
+      "coverage_schema_version": "1.0",
+      "page_annotations_id": "complementary-source-page-annotations",
+      "page_annotations_schema_version": "1.0",
+      "registry_id": "complementary-learning-resources",
+      "schema_version": "1.1",
+      "semantic_units_annotation_id": "complementary-source-semantic-units",
+      "semantic_units_schema_version": "1.1",
+      "snapshot_ids": [
+        "XLR-001-S001",
+        "XLR-002-S001",
+        "XLR-003-S001",
+        "XLR-004-S001",
+        "XLR-004-S002",
+        "XLR-005-S001",
+        "XLR-005-S002",
+        "XLR-006-S001",
+        "XLR-006-S002"
+      ],
+      "source_family_ids": [
+        "XLR-001",
+        "XLR-002",
+        "XLR-003",
+        "XLR-004",
+        "XLR-005",
+        "XLR-006"
+      ]
+    }
+  ],
   "units": [
     {
       "assistant_intents": [

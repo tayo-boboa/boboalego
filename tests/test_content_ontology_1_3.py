@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -96,6 +97,23 @@ def ontology() -> dict:
     }
 
 
+def registry_reference() -> dict:
+    return {
+        "registry_id": "complementary-learning-resources",
+        "schema_version": "1.1",
+        "semantic_units_annotation_id": (
+            "complementary-source-semantic-units"
+        ),
+        "semantic_units_schema_version": "1.1",
+        "page_annotations_id": "complementary-source-page-annotations",
+        "page_annotations_schema_version": "1.0",
+        "coverage_id": "complementary-source-coverage",
+        "coverage_schema_version": "1.0",
+        "source_family_ids": ["XLR-001", "XLR-002"],
+        "snapshot_ids": ["XLR-001-S001", "XLR-002-S001"],
+    }
+
+
 def write_json(path: Path, payload: dict) -> Path:
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
@@ -126,6 +144,124 @@ class ContentOntology13Tests(unittest.TestCase):
         self.assertEqual(unit.game_profile["scoring_policy"], "no_score")
         self.assertEqual(unit.source_use, ("curriculum_subject",))
         self.assertEqual(unit.delivery_lane, ("course",))
+
+    def test_loads_typed_supplemental_registry_reference(self) -> None:
+        raw = ontology()
+        raw["supplemental_registry_refs"] = [registry_reference()]
+
+        loaded = self.load(raw)
+
+        self.assertEqual(len(loaded.supplemental_registry_refs), 1)
+        reference = loaded.supplemental_registry_refs[0]
+        self.assertEqual(
+            reference.registry_id, "complementary-learning-resources"
+        )
+        self.assertEqual(
+            reference.semantic_units_annotation_id,
+            "complementary-source-semantic-units",
+        )
+        self.assertEqual(reference.source_family_ids, ("XLR-001", "XLR-002"))
+        self.assertEqual(
+            reference.snapshot_ids, ("XLR-001-S001", "XLR-002-S001")
+        )
+
+    def test_legacy_ontology_defaults_to_no_registry_references(self) -> None:
+        loaded = self.load(ontology())
+        self.assertEqual(loaded.supplemental_registry_refs, ())
+
+    def test_rejects_malformed_and_duplicate_registry_references(self) -> None:
+        raw = ontology()
+        bad_reference = registry_reference()
+        bad_reference["registry_id"] = ""
+        raw["supplemental_registry_refs"] = [bad_reference]
+        with self.assertRaises(ContentOntologyError):
+            self.load(raw)
+
+        for field, value in (
+            ("schema_version", "latest"),
+            ("semantic_units_schema_version", "v1"),
+            ("page_annotations_schema_version", "../1.0"),
+            ("coverage_schema_version", ""),
+            ("source_family_ids", ["XLR-001", "XLR-001"]),
+            ("snapshot_ids", []),
+            ("path", "data/ontology/complementary-learning-source-register.json"),
+        ):
+            with self.subTest(field=field):
+                raw = ontology()
+                reference = registry_reference()
+                reference[field] = value
+                raw["supplemental_registry_refs"] = [reference]
+                with self.assertRaises(ContentOntologyError):
+                    self.load(raw)
+
+        raw = ontology()
+        raw["supplemental_registry_refs"] = [
+            registry_reference(),
+            registry_reference(),
+        ]
+        with self.assertRaises(ContentOntologyError):
+            self.load(raw)
+
+    def test_registry_references_require_ontology_1_3(self) -> None:
+        raw = ontology()
+        raw["schema_version"] = "1.2"
+        raw["supplemental_registry_refs"] = [registry_reference()]
+        with self.assertRaises(ContentOntologyError):
+            self.load(raw)
+
+    def test_registry_reference_loading_never_resolves_or_uses_network(self) -> None:
+        raw = ontology()
+        reference = registry_reference()
+        reference["registry_id"] = "a-reference-that-is-not-installed"
+        raw["supplemental_registry_refs"] = [reference]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "ontology.json", raw)
+            with (
+                patch(
+                    "socket.socket",
+                    side_effect=AssertionError("network disabled"),
+                ),
+                patch(
+                    "socket.create_connection",
+                    side_effect=AssertionError("network disabled"),
+                ),
+            ):
+                loaded = load_content_ontology(path)
+
+        loaded_reference = loaded.supplemental_registry_refs[0]
+        self.assertEqual(
+            loaded_reference.registry_id,
+            "a-reference-that-is-not-installed",
+        )
+        self.assertFalse(hasattr(loaded_reference, "path"))
+        self.assertFalse(hasattr(loaded_reference, "url"))
+
+    def test_schema_documents_supplemental_registry_references(self) -> None:
+        schema = json.loads(
+            (
+                REPO_ROOT
+                / "src"
+                / "bioglow"
+                / "assets"
+                / "content_ontology.schema.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertIn("supplemental_registry_refs", schema["properties"])
+        ref_schema = schema["$defs"]["supplemental_registry_ref"]
+        self.assertFalse(ref_schema["additionalProperties"])
+        for field in (
+            "registry_id",
+            "schema_version",
+            "semantic_units_annotation_id",
+            "semantic_units_schema_version",
+            "page_annotations_id",
+            "page_annotations_schema_version",
+            "coverage_id",
+            "coverage_schema_version",
+            "source_family_ids",
+            "snapshot_ids",
+        ):
+            self.assertIn(field, ref_schema["required"])
 
     def test_existing_1_0_ontology_loads_with_defaults(self) -> None:
         loaded = load_content_ontology(
