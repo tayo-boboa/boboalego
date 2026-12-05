@@ -1,7 +1,7 @@
 # T-048 — Define and validate the content ontology contract
 
 - **Milestone:** M3
-- **Status:** In Progress (0014 contract complete; 0015 v1.1 extension active)
+- **Status:** Done (0014 contract plus 0015 v1.1 extension and release seam)
 - **GitHub issue:** [#53](https://github.com/tayo-boboa/boboalego/issues/53)
 - **Parent:** T-047 / #52
 - **Depends on:** None
@@ -37,21 +37,24 @@ cross-source data remains in T-050; the Bag 7 rationale data remains in T-054.
 - [x] Governance mappings accept only autonomy, beneficence, transparency/explainability, accountability, and privacy/data protection, with the required concern/safeguard/review fields.
 - [x] Unknown and needs-review states remain explicit; validation performs no network access.
 - [x] Public-boundary tests cover valid and invalid input without coupling to private implementation details.
-- [ ] Version 1.1 accepts explicit source/unit audience and typed
+- [x] Version 1.1 accepts explicit source/unit audience and typed
   visual-context links; version 1.0 remains loadable without inferred audience.
-- [ ] The public eligibility/release seam filters source approval, audience,
-  claim/review state, and supported crosswalks, with visible suppression
-  reasons for both consumer uses.
-- [ ] Session 5 and Bag 7 pilot records pass through the seam without changing
+- [x] The public eligibility/release seam filters source approval, audience,
+  and claim/review state, with visible suppression reasons for both consumer
+  uses. Crosswalks remain optional, as agreed.
+- [x] Session 5 and Bag 7 pilot records pass through the seam without changing
   T-013 ranking or T-041 constraints.
 
 ## Closeout evidence
 
 - `src/bioglow/content_ontology.py` — public `load_content_ontology(path)` seam returning a frozen `ContentOntology` dataclass; raises `ContentOntologyError(ValueError)` with all validation problems. Includes the Guide-grounded `FacilitationPolicy`, per-unit facilitation moves, `Outcome.locator` provenance, source coverage, and slide → region → optional diagram validation.
-- `src/bioglow/assets/content_ontology.schema.json` — versioned JSON Schema (draft 2020-12, `$id` …/1.0) documenting ontology, facilitation, coverage, and visual-unit constraints; loader remains authoritative for cross-record relationships.
-- `tests/test_content_ontology.py` — 42 tests: minimal valid load, taxonomy/governance/facilitation rejection, ID/reference validation, visual-region bounds/parentage/outcome rules, provenance/locator, coverage, timing, and schema version.
+- 0015 extension — additive audience on sources/units with unit → source → `unknown` resolution; typed `visual_context_links` with both locators, `instruction_derived` / `visual_reviewed` kind, review state, and exact evidence; public `release_content_batch(ontology, *, consumer, source_ids=None, vocabulary=None)` returning eligible records, excluded records with stable reason codes, and coverage.
+- `src/bioglow/assets/content_ontology.schema.json` — versioned JSON Schema (draft 2020-12, `$id` …/1.1) documenting ontology, audience, visual-context links, facilitation, coverage, and visual-unit constraints; loader remains authoritative for cross-record relationships.
+- `tests/test_content_ontology.py` — 50 tests: minimal valid load, taxonomy/governance/facilitation rejection, ID/reference validation, visual-region bounds/parentage/outcome rules, provenance/locator, coverage, timing, audience resolution, and visual-context-link validation.
+- `tests/test_content_batch.py` — 16 tests: audience gating, source approval, review/claim suppression, source-batch scoping, coverage, visual-context release, and part occurrence/rationale/function-claim release.
+- `tests/test_content_batch_pilot.py` — 5 integration tests over the real 1.0 Session 5 ontology and Bag 7 vocabulary, including legacy unknown-audience exclusion and deterministic release.
 - Full suite, Ruff, and strict mypy pass.
-- The 0015 extension and batch release seam remain open for implementation.
+- The extension is additive: `data/ontology/session-5.json` remains version 1.0 and loads with audience `unknown`.
 
 ## Blocked by
 

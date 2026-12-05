@@ -126,6 +126,175 @@ class LoadContentOntologyTests(unittest.TestCase):
         self.assertEqual(ontology.units[0].pedagogical_intent.primary, "define_explain")
 
 
+class ContentAudienceTests(unittest.TestCase):
+    def test_legacy_records_load_with_unknown_audience(self) -> None:
+        ontology = load_content_ontology(write_ontology(minimal_ontology()))
+
+        self.assertEqual(ontology.sources[0].audience, "unknown")
+        self.assertEqual(ontology.units[0].audience, "unknown")
+        self.assertEqual(ontology.effective_audience("slides-5#s1"), "unknown")
+
+    def test_source_audience_is_default_and_unit_override_wins(self) -> None:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["sources"][1]["audience"] = "coach"
+        ontology = load_content_ontology(write_ontology(raw))
+
+        self.assertEqual(ontology.audience_for_source("slides-5"), "coach")
+        self.assertEqual(ontology.effective_audience("slides-5#s1"), "coach")
+
+        raw["units"][0]["audience"] = "learner"
+        ontology = load_content_ontology(write_ontology(raw))
+
+        self.assertEqual(ontology.effective_audience("slides-5#s1"), "learner")
+
+    def test_invalid_audience_is_rejected(self) -> None:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["sources"][0]["audience"] = "child"
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
+
+def visual_ontology() -> dict:
+    raw = minimal_ontology()
+    raw["schema_version"] = "1.1"
+    raw["sources"].extend(
+        [
+            {
+                "source_id": "build-text-2",
+                "kind": "build",
+                "authority_role": "build_authority",
+                "label": "Book 2 build instructions",
+                "source_hash": "build789",
+                "rights_status": "provided",
+                "approval_state": "approved",
+                "audience": "learner",
+            },
+            {
+                "source_id": "vision-5",
+                "kind": "vision",
+                "authority_role": "instructional_delivery",
+                "label": "Session 5 slide visuals",
+                "source_hash": "vision123",
+                "rights_status": "provided",
+                "approval_state": "approved",
+                "audience": "learner",
+            },
+        ]
+    )
+    raw["units"].extend(
+        [
+            {
+                "unit_id": "slides-5#s1-region1",
+                "unit_type": "region",
+                "source_id": "vision-5",
+                "parent_id": "slides-5#s1",
+                "locator": {
+                    "slide": 1,
+                    "shape_name": "Rectangle 3",
+                    "chunk_id": "slides-5#s1#c02",
+                    "bbox": {"x": 0.1, "y": 0.2, "width": 0.3, "height": 0.4},
+                },
+                "pedagogical_intent": {
+                    "primary": "define_explain",
+                    "secondary": [],
+                    "what": "A lift platform.",
+                    "how": "Point at the diagram.",
+                    "sequence_role": "example",
+                    "learner_action": "Observe the platform.",
+                    "outcome_ids": ["outcome-5-1"],
+                    "no_direct_outcome": False,
+                    "no_direct_outcome_rationale": None,
+                },
+                "assistant_intents": ["explain"],
+                "timing": {},
+                "review_state": "source_stated",
+                "visual_role": "process",
+                "visual_message": "A lift platform assembled from beams.",
+                "bounds": {"x": 0.1, "y": 0.2, "width": 0.3, "height": 0.4},
+            },
+            {
+                "unit_id": "build-text-2#p012-step1",
+                "unit_type": "build_step",
+                "source_id": "build-text-2",
+                "parent_id": None,
+                "locator": {"page": 12, "step": "1", "bag": 7},
+                "pedagogical_intent": None,
+                "assistant_intents": [],
+                "timing": {},
+                "review_state": "source_stated",
+                "visual_role": None,
+                "visual_message": None,
+                "bounds": None,
+            },
+        ]
+    )
+    raw["visual_context_links"] = [
+        {
+            "visual_unit_id": "slides-5#s1-region1",
+            "build_step_id": "build-text-2#p012-step1",
+            "visual_locator": {
+                "slide": 1,
+                "shape_name": "Rectangle 3",
+                "chunk_id": "slides-5#s1#c02",
+                "bbox": {"x": 0.1, "y": 0.2, "width": 0.3, "height": 0.4},
+            },
+            "build_locator": {"page": 12, "step": "1", "bag": 7},
+            "context_kind": "instruction_derived",
+            "review_state": "source_stated",
+            "evidence": {
+                "source_id": "build-text-2",
+                "page": 12,
+                "step": "1",
+            },
+        }
+    ]
+    return raw
+
+
+class VisualContextLinkTests(unittest.TestCase):
+    def test_valid_link_preserves_both_locators_and_kind(self) -> None:
+        ontology = load_content_ontology(write_ontology(visual_ontology()))
+
+        self.assertEqual(len(ontology.visual_context_links), 1)
+        link = ontology.visual_context_links[0]
+        self.assertEqual(link.visual_unit_id, "slides-5#s1-region1")
+        self.assertEqual(link.build_step_id, "build-text-2#p012-step1")
+        self.assertEqual(link.context_kind, "instruction_derived")
+        self.assertEqual(link.review_state, "source_stated")
+        self.assertEqual(link.visual_locator.get("slide"), 1)
+        self.assertEqual(link.build_locator.get("page"), 12)
+        self.assertEqual(link.evidence.get("step"), "1")
+
+    def test_dangling_build_step_is_rejected(self) -> None:
+        raw = visual_ontology()
+        raw["visual_context_links"][0]["build_step_id"] = "build-text-2#missing"
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
+    def test_invalid_context_kind_is_rejected(self) -> None:
+        raw = visual_ontology()
+        raw["visual_context_links"][0]["context_kind"] = "observed"
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
+    def test_link_to_non_visual_unit_is_rejected(self) -> None:
+        raw = visual_ontology()
+        raw["visual_context_links"][0]["visual_unit_id"] = "slides-5#s1"
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
+    def test_evidence_without_locator_is_rejected(self) -> None:
+        raw = visual_ontology()
+        raw["visual_context_links"][0]["evidence"] = {"source_id": "build-text-2"}
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
+
 class LoadContentOntologyValidationTests(unittest.TestCase):
     def test_invalid_pedagogical_intent_is_rejected(self) -> None:
         raw = copy.deepcopy(minimal_ontology())

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://bioglow.local/schema/content-ontology/1.0",
+  "$id": "https://bioglow.local/schema/content-ontology/1.1",
   "title": "BIOGLOW Curriculum Content Intent Ontology",
-  "description": "Cross-source curriculum content ontology contract (spec 0014). The Python loader is the authoritative validator; this schema documents the JSON data format.",
+  "description": "Cross-source curriculum content ontology contract (specs 0014 and 0015). The Python loader is the authoritative validator; this schema documents the JSON data format.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -41,6 +41,10 @@
     "coverage": {
       "type": "array",
       "items": { "$ref": "#/$defs/coverage" }
+    },
+    "visual_context_links": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/visual_context_link" }
     }
   },
   "$defs": {
@@ -66,7 +70,8 @@
         "label": { "type": "string" },
         "source_hash": { "type": "string" },
         "rights_status": { "type": "string" },
-        "approval_state": { "type": "string" }
+        "approval_state": { "type": "string" },
+        "audience": { "$ref": "#/$defs/audience" }
       }
     },
     "session": {
@@ -143,7 +148,8 @@
             { "$ref": "#/$defs/bounds" },
             { "type": "null" }
           ]
-        }
+        },
+        "audience": { "$ref": "#/$defs/audience" }
       },
       "allOf": [
         {
@@ -316,6 +322,33 @@
           "items": { "type": "string" }
         }
       }
+    },
+    "visual_context_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_unit_id",
+        "build_step_id",
+        "visual_locator",
+        "build_locator",
+        "context_kind",
+        "review_state",
+        "evidence"
+      ],
+      "properties": {
+        "visual_unit_id": { "type": "string" },
+        "build_step_id": { "type": "string" },
+        "visual_locator": { "type": "object" },
+        "build_locator": { "type": "object" },
+        "context_kind": {
+          "enum": ["instruction_derived", "visual_reviewed"]
+        },
+        "review_state": { "$ref": "#/$defs/review_state" },
+        "evidence": { "type": "object" }
+      }
+    },
+    "audience": {
+      "enum": ["coach", "learner", "mixed"]
     },
     "pedagogical_intent": {
       "enum": [
