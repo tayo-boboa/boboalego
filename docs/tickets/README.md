@@ -38,7 +38,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 
 **Wave 5.4:** T-054
 
-**Wave 5.5:** T-013 (starts after T-048, T-050, T-051, and T-054; ontology work does not expand T-013's retrieval scope)
+**Wave 5.5:** T-013 (starts after T-048, T-050, T-051, and T-054; T-071/T-072/T-073 add supplemental-register and content-ontology compatibility, but do not change RRF ranking)
 
 **Wave 5.6:** T-057 (canonical link candidate recovery; no blockers)
 
@@ -80,7 +80,7 @@ only after owner rights/source approval. Course-plan integration is amended into
 | [T-010](T-010-link-snapshot-and-approval-queue.md) | [#10](https://github.com/tayo-boboa/boboalego/issues/10) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Done |
 | [T-011](T-011-session-video-transcripts.md) | [#11](https://github.com/tayo-boboa/boboalego/issues/11) | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Done |
 | [T-012](T-012-ingestion-qa-gate-and-publish.md) | [#12](https://github.com/tayo-boboa/boboalego/issues/12) | Ingestion QA gate and publish | M2 | T-007, T-009, T-010, T-011 | 0002 §7; ING-01..ING-12; 0008 §4 | 0.75 day | In Progress |
-| [T-013](T-013-hybrid-retrieval-with-rrf.md) | [#13](https://github.com/tayo-boboa/boboalego/issues/13) | Hybrid retrieval with RRF | M3 | T-006, T-048, T-050, T-051, T-054 | 0003 §4; RET-01..RET-03 | 0.75 day | Todo |
+| [T-013](T-013-hybrid-retrieval-with-rrf.md) | [#13](https://github.com/tayo-boboa/boboalego/issues/13) | Hybrid retrieval with RRF | M3 | T-006, T-048, T-050, T-051, T-054, T-071, T-072, T-073 | 0003 §4; RET-01..RET-03; 0017 §4.2–4.5, §4.7; CMP-02, CMP-04, CMP-16 | 1 day | Todo |
 | [T-014](T-014-intent-router-and-context-builder.md) | [#14](https://github.com/tayo-boboa/boboalego/issues/14) | Intent router and context builder | M3 | T-013 | 0003 §2, §3; SAF-06 | 0.5 day | Todo |
 | [T-015](T-015-session-plan-generator.md) | [#15](https://github.com/tayo-boboa/boboalego/issues/15) | Session plan generator | M3 | T-014; T-063, T-064, T-065, T-066, T-067 (0016 amendment) | 0003 §5.2, §8; 0010 §3; RET-08; 0016 | 1 day | Todo |
 | [T-016](T-016-grounding-validator-and-refusal-policy.md) | [#16](https://github.com/tayo-boboa/boboalego/issues/16) | Grounding validator and refusal policy | M3 | T-015 | 0003 §6, §7; RET-04..RET-06 | 0.75 day | Todo |
