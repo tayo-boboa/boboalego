@@ -103,6 +103,18 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-053](T-053-versioned-part-selection-rationale-contract.md) | [#58](https://github.com/tayo-boboa/boboalego/issues/58) | Add the versioned part-selection rationale contract (child of T-052) | M3 | - | 0013; SPO-17..SPO-24 | TBD | Done |
 | [T-054](T-054-bag7-rationale-pilot-and-retrieval-projection.md) | [#59](https://github.com/tayo-boboa/boboalego/issues/59) | Populate Bag 7 rationales and project them for retrieval (child of T-052) | M3 | T-053 | 0013; SPO-18, SPO-20..SPO-27 | TBD | Done |
 
+## Proposed rollout tickets (draft; owner approval required)
+
+These local drafts have no GitHub issues and are not implementation authorization.
+They operationalize draft spec 0015; approve the spec and ticket scope before
+creating issues or starting work.
+
+| Draft | Ticket | Workstream | Depends on | Spec | Status |
+|---|---|---|---|---|---|
+| T-055 | [First-party curriculum ontology corpus coverage](T-055-curriculum-ontology-corpus-coverage.md) | Content ontology 1.1 audience seam, all first-party sessions, team/coach sources, and evidence-backed outcome crosswalks | T-048..T-051 | 0015; CORP-01..CORP-06, CORP-12, CORP-19..CORP-20, CORP-23 | Draft |
+| T-056 | [Build-part occurrence and visual context rollout](T-056-build-part-occurrence-and-visual-context-rollout.md) | Book 1/2 build occurrences, part catalog, rationales, and typed text-to-visual context | T-040, T-044, T-053, T-055 | 0015; CORP-07..CORP-14, CORP-19..CORP-24 | Draft |
+| T-057 | [Canonical link corpus recovery and ontology](T-057-canonical-link-corpus-recovery-and-ontology.md) | Link recovery, snapshots, section units, approval, and supplemental use | T-010, T-048 | 0015; CORP-01..CORP-02, CORP-05..CORP-06, CORP-15..CORP-20, CORP-22 | Draft |
+
 ## Gate
 
 T-002 (Python 3.12 environment) blocks all implementation tickets except documentation and ticket maintenance.

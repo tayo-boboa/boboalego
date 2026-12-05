@@ -1,7 +1,7 @@
 # Specification Index
 
-- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52
-- **Date:** 2026-12-04
+- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52; 0015 is a draft for owner review
+- **Date:** 2026-12-05
 
 ## Purpose
 
@@ -25,6 +25,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0012 | [Part image assets and display enrichment](0012-part-image-assets-and-enrichment.md) | Native part crops, variant caps, Q2b large display, provenance, issue merge map | Approved; issue [#43](https://github.com/tayo-boboa/boboalego/issues/43) |
 | 0013 | [Part vocabulary and semantic ontology](0013-part-vocabulary-and-semantic-ontology.md) | Intrinsic descriptions, capabilities, function-in-build, part-selection rationales, session-linked build use, idea uses | Approved; issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45), [#57](https://github.com/tayo-boboa/boboalego/issues/57), [#58](https://github.com/tayo-boboa/boboalego/issues/58), [#59](https://github.com/tayo-boboa/boboalego/issues/59) |
 | 0014 | [Curriculum content intent ontology](0014-curriculum-content-intent-ontology.md) | Cross-source curriculum ontology, pedagogical intent, outcomes, visual regions, Session 5 pilot | Approved; issue [#52](https://github.com/tayo-boboa/boboalego/issues/52) |
+| 0015 | [Corpus-wide content and part ontology rollout](0015-corpus-wide-content-and-part-ontology-rollout.md) | Full curriculum/build/link source coverage, visual context, downstream consumption policy | Draft; owner approval required |
 
 ## Reading order
 
@@ -32,7 +33,8 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 2. `docs/adr/0001`–`0010` — irreversible choices.
 3. `GLOSSARY.md` — vocabulary.
 4. `0001` — system contract.
-5. `0002`–`0014` — subsystem contracts.
+5. `0002`–`0014` — approved subsystem contracts and pilots.
+6. `0015` — proposed corpus-wide rollout; do not implement until approved.
 
 ## Requirement ID conventions
 
@@ -52,6 +54,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | `PIA-*` | Part image assets and display enrichment |
 | `SPO-*` | Semantic part ontology and understanding |
 | `CIO-*` | Curriculum content intent ontology |
+| `CORP-*` | Corpus-wide content and part ontology rollout |
 
 ## Traceability
 
