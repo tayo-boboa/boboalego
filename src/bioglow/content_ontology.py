@@ -6,7 +6,7 @@ import json
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeGuard
 
 if TYPE_CHECKING:
     from bioglow.vocabulary.registry import VocabularyRegistry
@@ -330,6 +330,42 @@ def _as_dict(value: Any) -> JsonObject:
     return value if isinstance(value, dict) else {}
 
 
+def _is_number(value: Any) -> TypeGuard[int | float]:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _locator_problems(
+    unit_id: str, unit_type: str, locator: JsonObject
+) -> list[str]:
+    """Validate the source locator keys required by a unit type."""
+    problems: list[str] = []
+    if unit_type in {"slide", "region", "diagram"} and not _is_number(
+        locator.get("slide")
+    ):
+        problems.append(f"unit {unit_id!r}: locator missing numeric slide")
+    if unit_type in {"page", "build_step"} and not _is_number(locator.get("page")):
+        problems.append(f"unit {unit_id!r}: locator missing numeric page")
+    if unit_type == "build_step":
+        step = locator.get("step")
+        if step is None or (isinstance(step, str) and not step.strip()):
+            problems.append(f"unit {unit_id!r}: locator missing step")
+    if unit_type == "transcript_window":
+        start = locator.get("start")
+        end = locator.get("end")
+        if not _is_number(start):
+            problems.append(f"unit {unit_id!r}: locator missing numeric start")
+        if not _is_number(end):
+            problems.append(f"unit {unit_id!r}: locator missing numeric end")
+        if _is_number(start) and _is_number(end):
+            if float(start) < 0:
+                problems.append(f"unit {unit_id!r}: locator start must be non-negative")
+            if float(start) >= float(end):
+                problems.append(
+                    f"unit {unit_id!r}: locator start must precede end"
+                )
+    return problems
+
+
 def _load_intent(value: Any) -> PedagogicalIntent | None:
     raw = _as_dict(value)
     if not raw:
@@ -516,6 +552,12 @@ def load_content_ontology(path: Path) -> ContentOntology:
     source_id_set = set(source_ids)
 
     for source in sources:
+        if not source.source_id.strip():
+            problems.append("source: missing or empty source_id")
+        if not source.source_hash.strip():
+            problems.append(
+                f"source {source.source_id!r}: missing content hash"
+            )
         if source.kind not in SOURCE_KINDS:
             problems.append(f"source {source.source_id!r}: invalid kind {source.kind!r}")
         if source.authority_role not in AUTHORITY_ROLES:
@@ -537,6 +579,9 @@ def load_content_ontology(path: Path) -> ContentOntology:
             problems.append(
                 f"unit {unit.unit_id!r}: invalid audience {unit.audience!r}"
             )
+        problems.extend(
+            _locator_problems(unit.unit_id, unit.unit_type, unit.locator)
+        )
         if unit.source_id and unit.source_id not in source_id_set:
             problems.append(
                 f"unit {unit.unit_id!r}: dangling source reference {unit.source_id!r}"
@@ -621,6 +666,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
         problems.extend(_evidence_problems(label, link.evidence))
 
     for outcome in outcomes:
+        if outcome.source_id not in source_id_set:
+            problems.append(
+                f"outcome {outcome.outcome_id!r}: dangling source reference "
+                f"{outcome.source_id!r}"
+            )
         if outcome.review_state not in REVIEW_STATES:
             problems.append(
                 f"outcome {outcome.outcome_id!r}: invalid review_state "

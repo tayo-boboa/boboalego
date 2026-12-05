@@ -1,7 +1,7 @@
 # T-047 — Curriculum content intent ontology and Session 5 pilot
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#52](https://github.com/tayo-boboa/boboalego/issues/52)
 - **Depends on:** T-005, T-010, T-011, T-040
 - **Blocks:** T-013 content retrieval implementation
@@ -31,8 +31,18 @@ Create a versioned cross-source curriculum ontology that captures learning outco
 
 ## Acceptance
 
-- [ ] CIO-01..CIO-14 in spec 0014 pass.
-- [ ] Every Session 5 slide has a primary pedagogical intent and a Guide outcome link or explicit reviewed no-direct-outcome rationale.
-- [ ] Loader rejects invalid identifiers, references, taxonomies, provenance, review states, and visual geometry.
-- [ ] Unapproved external snapshots are excluded from eligible pilot content.
-- [ ] T-013 consumes this contract without expanding its retrieval scope.
+- [x] CIO-01..CIO-14 in spec 0014 pass.
+- [x] Every Session 5 slide has a primary pedagogical intent and a Guide outcome link or explicit reviewed no-direct-outcome rationale.
+- [x] Loader rejects invalid identifiers, references, taxonomies, provenance, review states, and visual geometry.
+- [x] Unapproved external snapshots are excluded from eligible pilot content.
+- [x] T-013 consumes this contract without expanding its retrieval scope.
+
+## Closeout evidence
+
+- T-048 / #53: versioned schema, public loader, and 0015 1.1 extension with audience, visual-context links, and the batch release seam.
+- T-049 / #54: all 12 Session 5 slides mapped to the two Guide outcomes or explicit no-direct-outcome rationale.
+- T-050 / #55: 27 cross-source core units plus 9 visual units covering Guide, slides, Engineering Notebook page 16, five transcript windows, and eight Book 2 Bag 7 build steps. The `link` coverage state is explicitly `unavailable` because zero links are approved.
+- T-051 / #56: reviewed visual regions/diagram, decorative suppression, immutable source hash check, and the human-readable schematic.
+- Loader tightening: source identity/hash, outcome source references, unit-type locators, and ordered transcript bounds are validated by `tests/test_content_ontology.py`.
+- `tests/test_session_5_schematic.py` verifies every source, outcome, and visual unit is documented, and that pedagogical intent, assistant request intent, overlay data, and unchanged source media remain distinct.
+- Full suite, Ruff, and strict mypy pass. Session 5 remains schema version 1.0 and loads unchanged under the 1.1-compatible loader.

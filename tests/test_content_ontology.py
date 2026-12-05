@@ -295,6 +295,86 @@ class VisualContextLinkTests(unittest.TestCase):
             load_content_ontology(write_ontology(raw))
 
 
+class ContentSourceAndLocatorValidationTests(unittest.TestCase):
+    def test_outcome_source_must_resolve(self) -> None:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["outcomes"][0]["source_id"] = "missing-source"
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
+    def test_source_requires_identity_and_content_hash(self) -> None:
+        for field in ("source_id", "source_hash"):
+            with self.subTest(field=field):
+                raw = copy.deepcopy(minimal_ontology())
+                raw["sources"][0][field] = ""
+
+                with self.assertRaises(ContentOntologyError):
+                    load_content_ontology(write_ontology(raw))
+
+    def test_unit_locator_must_match_its_type(self) -> None:
+        cases = [
+            ("slide", {"page": 9}),
+            ("page", {"slide": 9}),
+            ("build_step", {"page": 9}),
+            ("transcript_window", {"end": 9.0}),
+        ]
+        for unit_type, locator in cases:
+            with self.subTest(unit_type=unit_type):
+                raw = copy.deepcopy(minimal_ontology())
+                if unit_type == "slide":
+                    raw["units"][0]["locator"] = locator
+                else:
+                    raw["units"].append(
+                        {
+                            "unit_id": f"slides-5#{unit_type}-1",
+                            "unit_type": unit_type,
+                            "source_id": "slides-5",
+                            "parent_id": None,
+                            "locator": locator,
+                            "pedagogical_intent": None,
+                            "assistant_intents": [],
+                            "timing": {},
+                            "review_state": "source_stated",
+                            "visual_role": None,
+                            "visual_message": None,
+                            "bounds": None,
+                        }
+                    )
+
+                with self.assertRaises(ContentOntologyError):
+                    load_content_ontology(write_ontology(raw))
+
+    def test_transcript_window_requires_ordered_numeric_bounds(self) -> None:
+        cases = [
+            {"start": 10.0, "end": 5.0},
+            {"start": "ten", "end": 5.0},
+            {"start": 0.0, "end": True},
+        ]
+        for locator in cases:
+            with self.subTest(locator=locator):
+                raw = copy.deepcopy(minimal_ontology())
+                raw["units"].append(
+                    {
+                        "unit_id": "video-5#t-bad",
+                        "unit_type": "transcript_window",
+                        "source_id": "slides-5",
+                        "parent_id": None,
+                        "locator": locator,
+                        "pedagogical_intent": None,
+                        "assistant_intents": [],
+                        "timing": {},
+                        "review_state": "source_stated",
+                        "visual_role": None,
+                        "visual_message": None,
+                        "bounds": None,
+                    }
+                )
+
+                with self.assertRaises(ContentOntologyError):
+                    load_content_ontology(write_ontology(raw))
+
+
 class LoadContentOntologyValidationTests(unittest.TestCase):
     def test_invalid_pedagogical_intent_is_rejected(self) -> None:
         raw = copy.deepcopy(minimal_ontology())

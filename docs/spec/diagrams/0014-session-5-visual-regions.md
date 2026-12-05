@@ -1,9 +1,51 @@
 # Session 5 visual-region schematic
 
-The diagram shows selected visual regions in the Session 5 pilot. It is an
-annotation map, not a reconstruction of the source slides. Only the decorative
-character region has no message; all visual interpretations are coach-reviewed.
-Source PPTX and embedded images are unchanged.
+This schematic documents the Session 5 pilot as an annotation map, not a
+reconstruction of the source media. It covers source relationships, the unit
+hierarchy, the separate pedagogical intent and assistant request intent layers,
+and the slide-region-overlay distinction.
+
+## Sources and unit hierarchy
+
+| Source ID | Role | Pilot units |
+|---|---|---|
+| `session-guide` | Curriculum authority | `outcome-5-1`, `outcome-5-2` |
+| `slides-5` | Instructional delivery | `slides-5#s01`–`slides-5#s12` plus visual regions |
+| `student-engineering-book` | Student task source | Engineering Notebook page-16 activity units |
+| `video-5` | Instructional delivery | Five transcript windows |
+| `build-text-2` | Build authority | Eight Book 2 Bag 7 build-step units |
+
+```mermaid
+flowchart TD
+    GUIDE[session-guide: Team Session Guide]
+    SLIDES[slides-5: Session 5 slides]
+    NOTEBOOK[student-engineering-book: Engineering Notebook]
+    VIDEO[video-5: facilitator video transcript]
+    BUILD[build-text-2: Book 2 Bag 7 build]
+
+    GUIDE --> O1[outcome-5-1]
+    GUIDE --> O2[outcome-5-2]
+    SLIDES --> S[Session 5 slide units]
+    NOTEBOOK --> P[page activity units]
+    VIDEO --> T[transcript windows]
+    BUILD --> B[build-step units]
+
+    S --> PI[pedagogical intent: what / how / sequence / learner action]
+    S --> AI[assistant request intent: explain / locate / guide_procedure]
+    PI --> OUT[outcome link or explicit no-direct-outcome]
+    AI --> ROUTE[future request routing]
+    S --> VIS[region / diagram hierarchy]
+```
+
+Pedagogical intent and assistant request intent are separate layers. A slide
+keeps its curriculum purpose even when it also advertises a supported request
+intent such as `explain` or `locate`.
+
+## Visual regions
+
+The diagram below shows selected visual regions in the Session 5 pilot. Only the
+decorative character region has no message; all visual interpretations are
+coach-reviewed. Source PPTX and embedded images are unchanged.
 
 ```mermaid
 flowchart LR
