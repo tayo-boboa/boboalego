@@ -247,7 +247,11 @@
             "properties": {
               "locator": {
                 "type": "object",
-                "required": ["slide", "shape_name", "chunk_id", "bbox"]
+                "required": ["shape_name", "chunk_id", "bbox"],
+                "anyOf": [
+                  { "required": ["slide"] },
+                  { "required": ["page"] }
+                ]
               }
             }
           }

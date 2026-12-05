@@ -523,10 +523,14 @@ def _locator_problems(
 ) -> list[str]:
     """Validate the source locator keys required by a unit type."""
     problems: list[str] = []
-    if unit_type in {"slide", "region", "diagram"} and not _is_number(
-        locator.get("slide")
-    ):
+    if unit_type == "slide" and not _is_number(locator.get("slide")):
         problems.append(f"unit {unit_id!r}: locator missing numeric slide")
+    if unit_type in {"region", "diagram"} and not (
+        _is_number(locator.get("slide")) or _is_number(locator.get("page"))
+    ):
+        problems.append(
+            f"unit {unit_id!r}: locator missing numeric slide or page"
+        )
     if unit_type in {"page", "build_step"} and not _is_number(locator.get("page")):
         problems.append(f"unit {unit_id!r}: locator missing numeric page")
     if unit_type == "build_step":
@@ -966,23 +970,36 @@ def load_content_ontology(path: Path) -> ContentOntology:
             )
         parent = units_by_id.get(unit.parent_id) if unit.parent_id is not None else None
         if unit.unit_type == "region" and parent is not None:
-            if parent.unit_type != "slide":
+            if parent.unit_type not in {"slide", "page"}:
                 problems.append(
-                    f"unit {unit.unit_id!r}: region parent must be a slide"
+                    f"unit {unit.unit_id!r}: region parent must be a slide or page"
                 )
-            if unit.locator.get("slide") != parent.locator.get("slide"):
+            if parent.unit_type == "slide" and unit.locator.get(
+                "slide"
+            ) != parent.locator.get("slide"):
                 problems.append(
                     f"unit {unit.unit_id!r}: region locator must match parent slide"
+                )
+            if parent.unit_type == "page" and unit.locator.get(
+                "page"
+            ) != parent.locator.get("page"):
+                problems.append(
+                    f"unit {unit.unit_id!r}: region locator must match parent page"
                 )
         if unit.unit_type == "diagram" and parent is not None:
             if parent.unit_type != "region":
                 problems.append(
                     f"unit {unit.unit_id!r}: diagram parent must be a region"
                 )
-            if unit.locator.get("slide") != parent.locator.get("slide"):
-                problems.append(
-                    f"unit {unit.unit_id!r}: diagram locator must match parent slide"
-                )
+            for key in ("slide", "page"):
+                if (
+                    parent.locator.get(key) is not None
+                    and unit.locator.get(key) != parent.locator.get(key)
+                ):
+                    problems.append(
+                        f"unit {unit.unit_id!r}: diagram locator must match "
+                        f"parent {key}"
+                    )
         intent = unit.pedagogical_intent
         if unit.unit_type == "slide" and (intent is None or not intent.primary):
             problems.append(f"unit {unit.unit_id!r}: slide missing primary intent")
@@ -1129,7 +1146,14 @@ def load_content_ontology(path: Path) -> ContentOntology:
                 )
             if unit.bounds is None:
                 problems.append(f"unit {unit.unit_id!r}: visual region missing bounds")
-            for locator_field in ("slide", "shape_name", "chunk_id", "bbox"):
+            if not (
+                _is_number(unit.locator.get("slide"))
+                or _is_number(unit.locator.get("page"))
+            ):
+                problems.append(
+                    f"unit {unit.unit_id!r}: visual locator missing slide or page"
+                )
+            for locator_field in ("shape_name", "chunk_id", "bbox"):
                 if locator_field not in unit.locator:
                     problems.append(
                         f"unit {unit.unit_id!r}: visual locator missing {locator_field}"

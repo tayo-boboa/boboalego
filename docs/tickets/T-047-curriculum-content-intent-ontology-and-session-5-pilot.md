@@ -1,7 +1,7 @@
 # T-047 — Curriculum content intent ontology and Session 5 pilot
 
 - **Milestone:** M3
-- **Status:** Done
+- **Status:** Done — reworked by T-079 / [#86](https://github.com/tayo-boboa/boboalego/issues/86)
 - **GitHub issue:** [#52](https://github.com/tayo-boboa/boboalego/issues/52)
 - **Depends on:** T-005, T-010, T-011, T-040
 - **Blocks:** T-013 content retrieval implementation
@@ -46,3 +46,8 @@ Create a versioned cross-source curriculum ontology that captures learning outco
 - Loader tightening: source identity/hash, outcome source references, unit-type locators, and ordered transcript bounds are validated by `tests/test_content_ontology.py`.
 - `tests/test_session_5_schematic.py` verifies every source, outcome, and visual unit is documented, and that pedagogical intent, assistant request intent, overlay data, and unchanged source media remain distinct.
 - Full suite, Ruff, and strict mypy pass. Session 5 remains schema version 1.0 and loads unchanged under the 1.1-compatible loader.
+- **Rework (T-079 / #86):** a new 1.3 pilot instance,
+  `data/ontology/session-5-complementary.json`, keeps Session 5 as authority
+  and adds the six complementary source families, nine snapshots, 141 page
+  units, and 103 page-parented region units as supplemental, source-only
+  records. See `0014A`. The approved `session-5.json` is not rewritten.

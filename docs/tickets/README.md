@@ -3,7 +3,7 @@
 - **Status:** Active
 - **Source:** `docs/spec/`
 - **Rule:** one ticket, one reviewable change; do not start a ticket whose dependencies are open.
-- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Spec 0015 is tracked by #60; T-055–T-061 are its rollout tickets. Spec 0016 is approved for ticketing; T-062 (#68) is its parent under #60, with T-063–T-069 (#70, #69, #71, #73, #72, #74, #75). Spec 0017 is approved for ticketing; T-070 (#76) is its parent, with T-071–T-077 (#79, #78, #77, #80, #83, #82, #81). Spec 0017A adds T-078 (#85) for complementary page, text-layer, image, and visual annotations.
+- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Spec 0015 is tracked by #60; T-055–T-061 are its rollout tickets. Spec 0016 is approved for ticketing; T-062 (#68) is its parent under #60, with T-063–T-069 (#70, #69, #71, #73, #72, #74, #75). Spec 0017 is approved for ticketing; T-070 (#76) is its parent, with T-071–T-077 (#79, #78, #77, #80, #83, #82, #81). Spec 0017A adds T-078 (#85) for complementary page, text-layer, image, and visual annotations. Spec 0014A adds T-079 (#86), reworking the Session 5 content-ontology pilot with the complementary registry and page/region annotations.
 
 ## Status legend
 
@@ -55,9 +55,10 @@ only after owner rights/source approval. Course-plan integration is amended into
 **Approved 0017 waves:** T-070 (#76) is the parent. Wave 1: T-071 (#79).
 Wave 2: T-072 (#78). Wave 3: T-073 (#77), T-074 (#80). Wave 4: T-075 (#83),
 T-076 (#82). Wave 5: T-077 (#81). Wave 6: T-078 (#85), the 0017A complementary
-page/text/image/visual annotation layer. Course-authoring consumption merges
-into #15/T-015; T-041/#41 and T-013/#13 remain unchanged. T-062/#68 is closed
-and must not be reopened.
+page/text/image/visual annotation layer. Wave 7: T-079 (#86), the 0014A
+Session 5 complementary pilot rework. Course-authoring consumption merges into
+#15/T-015; T-041/#41 and T-013/#13 remain unchanged. T-062/#68 is closed and
+must not be reopened.
 
 **Wave 6:** T-012, T-014, T-026, T-029, T-044
 
@@ -145,12 +146,13 @@ and must not be reopened.
 | [T-076](T-076-populate-six-source-families-and-units.md) | [#82](https://github.com/tayo-boboa/boboalego/issues/82) | Populate six source families and 63 candidate units | M3 | T-071..T-074 | 0017; CMP-01, CMP-04, CMP-15, CMP-17 | TBD | Done |
 | [T-077](T-077-coverage-determinism-and-tests.md) | [#81](https://github.com/tayo-boboa/boboalego/issues/81) | Coverage, deterministic rebuild, and full tests | M3 | T-075, T-076 | 0017; CMP-14, CMP-15, CMP-18 | TBD | Done |
 | [T-078](T-078-complementary-page-text-image-and-visual-annotations.md) | [#85](https://github.com/tayo-boboa/boboalego/issues/85) | Complementary page, text-layer, image, and visual annotations | M3 | T-071, T-076 | 0017A; 0017 CMP-08, CMP-14, CMP-17 | TBD | Done |
+| [T-079](T-079-rework-session-5-pilot-with-complementary-records.md) | [#86](https://github.com/tayo-boboa/boboalego/issues/86) | Rework Session 5 pilot with complementary registry and annotations | M3 | T-047, T-071, T-076, T-078 | 0014A; 0014 CIO-02..CIO-13 | TBD | Done |
 
 ## Gate
 
 T-002 (Python 3.12 environment) blocks all implementation tickets except documentation and ticket maintenance.
 
-GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; spec 0016 tickets T-062–T-069 are complete under #68; spec 0017 tickets T-070–T-077 are approved and published under #76; 0017A ticket T-078 is #85. Other ticket drafts have no issue number until approved.
+GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; spec 0016 tickets T-062–T-069 are complete under #68; spec 0017 tickets T-070–T-077 are approved and published under #76; 0017A ticket T-078 is #85; 0014A ticket T-079 is #86. Other ticket drafts have no issue number until approved.
 
 ## Traceability
 
