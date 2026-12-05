@@ -430,6 +430,12 @@ class LinkSection:
     approved_by: str | None = None
     approved_at: str | None = None
     aliases: tuple[str, ...] = ()
+    audience: str = "unknown"
+
+
+LINK_CONSUMER_USES = frozenset({"course_authoring", "child_game_suggestion"})
+PERMITTED_LINK_RIGHTS = frozenset({"article_snapshot", "provided", "local"})
+CHILD_LINK_AUDIENCES = frozenset({"learner", "mixed"})
 
 
 class LinkStore:
@@ -844,6 +850,133 @@ def build_link_report(
         covered_section_ids=covered,
         needs_review_section_ids=needs_review,
         rejected_section_ids=rejected,
+    )
+
+
+@dataclass(frozen=True)
+class LinkSuggestion:
+    section_id: str
+    link_id: str
+    canonical_url: str
+    source_hash: str
+    retrieval_date: str | None
+    rights_status: str
+    audience: str
+    locator: dict[str, Any]
+    heading: str
+    text: str
+    approval_state: str
+    supplemental: bool
+    curriculum_aligned: bool
+
+
+@dataclass(frozen=True)
+class ExcludedLinkSection:
+    section_id: str
+    link_id: str
+    canonical_url: str
+    reason_code: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class LinkSuggestionBatch:
+    consumer: str
+    eligible: tuple[LinkSuggestion, ...]
+    excluded: tuple[ExcludedLinkSection, ...]
+
+
+def release_link_suggestions(
+    records: Sequence[LinkRecord],
+    sections: Sequence[LinkSection],
+    *,
+    consumer: str,
+) -> LinkSuggestionBatch:
+    """Release approved link sections for one downstream consumer.
+
+    Every released section stays supplemental: no section-level crosswalk is
+    stored, so it is never labelled curriculum-aligned.
+    """
+    if consumer not in LINK_CONSUMER_USES:
+        raise ValueError(
+            f"Unsupported consumer {consumer!r}; expected one of "
+            f"{sorted(LINK_CONSUMER_USES)}."
+        )
+    records_by_id = {record.link_id: record for record in records}
+    eligible: list[LinkSuggestion] = []
+    excluded: list[ExcludedLinkSection] = []
+
+    for section in sections:
+        record = records_by_id.get(section.link_id)
+        reason: tuple[str, str] | None = None
+        if record is None:
+            reason = ("source_missing", "link source record is missing")
+        elif record.status in {"failed", "skipped", "duplicate"}:
+            reason = (
+                "source_unavailable",
+                f"link source status is {record.status!r}",
+            )
+        elif section.rights_status not in PERMITTED_LINK_RIGHTS:
+            reason = (
+                "rights_not_permitted",
+                f"rights_status {section.rights_status!r} is not permitted",
+            )
+        elif (
+            record.source_hash is not None
+            and section.source_hash != record.source_hash
+        ):
+            reason = (
+                "snapshot_changed",
+                "section hash does not match the current source snapshot",
+            )
+        elif not section.approved or section.review_state != "approved":
+            reason = (
+                "section_not_approved",
+                f"section review_state is {section.review_state!r}",
+            )
+        elif consumer == "child_game_suggestion":
+            if section.audience == "unknown":
+                reason = (
+                    "audience_unknown",
+                    "unknown audience is not eligible for child-facing use",
+                )
+            elif section.audience not in CHILD_LINK_AUDIENCES:
+                reason = (
+                    "audience_disallowed",
+                    f"audience {section.audience!r} is not child-facing",
+                )
+        if reason is not None:
+            excluded.append(
+                ExcludedLinkSection(
+                    section_id=section.section_id,
+                    link_id=section.link_id,
+                    canonical_url=section.canonical_url,
+                    reason_code=reason[0],
+                    reason=reason[1],
+                )
+            )
+            continue
+        eligible.append(
+            LinkSuggestion(
+                section_id=section.section_id,
+                link_id=section.link_id,
+                canonical_url=section.canonical_url,
+                source_hash=section.source_hash,
+                retrieval_date=section.retrieval_date,
+                rights_status=section.rights_status,
+                audience=section.audience,
+                locator=dict(section.locator),
+                heading=section.heading,
+                text=section.text,
+                approval_state=section.review_state,
+                supplemental=True,
+                curriculum_aligned=False,
+            )
+        )
+    return LinkSuggestionBatch(
+        consumer=consumer,
+        eligible=tuple(eligible),
+        excluded=tuple(excluded),
     )
 
 

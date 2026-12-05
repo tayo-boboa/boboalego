@@ -1,7 +1,7 @@
 # T-061 — Use approved link sections in course suggestions
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done — approved link sections released through a consumer seam; unapproved and changed sections stay suppressed
 - **GitHub issue:** [#67](https://github.com/tayo-boboa/boboalego/issues/67)
 - **Parent:** Spec 0015 / #60
 - **Blocked by:** #53 — content ontology 1.1 and batch eligibility seam; T-057 — canonical link candidates
@@ -15,16 +15,26 @@ unless the evidence supports it.
 
 ## Acceptance criteria
 
-- [ ] Only source-approved sections with permitted rights and reviewed
+- [x] Only source-approved sections with permitted rights and reviewed
   relevance reach course-authoring suggestions.
-- [ ] Approved, unlinked sections remain labelled supplemental and are not
+- [x] Approved, unlinked sections remain labelled supplemental and are not
   presented as curriculum-aligned.
-- [ ] Child game suggestions exclude unapproved sections and apply the source,
+- [x] Child game suggestions exclude unapproved sections and apply the source,
   claim, review, and audience gates.
-- [ ] Every suggestion retains the canonical source, snapshot hash, section
+- [x] Every suggestion retains the canonical source, snapshot hash, section
   locator, and approval state.
-- [ ] Changed source snapshots do not inherit approval or crosswalks without
+- [x] Changed source snapshots do not inherit approval or crosswalks without
   review.
-- [ ] Tests use a reviewed approved-section fixture and verify that an
+- [x] Tests use a reviewed approved-section fixture and verify that an
   unapproved candidate stays suppressed.
-- [ ] T-013 ranking and T-041 game constraints do not change.
+- [x] T-013 ranking and T-041 game constraints do not change.
+
+## Progress
+
+- Added `release_link_suggestions(records, sections, *, consumer)` as the public downstream boundary over T-057 sections.
+- Released sections retain canonical URL, source hash, section locator, heading, text, rights, audience, and approval state.
+- All released sections carry `supplemental=True` and `curriculum_aligned=False`; no section-level crosswalk exists, so no curriculum alignment is claimed.
+- Course authoring accepts approved sections with permitted rights. Unapproved, changed-snapshot, unavailable-source, and disallowed-rights sections are excluded with stable reason codes.
+- Child game suggestions additionally reject unknown or coach-only audiences.
+- `LinkSection` now carries an explicit `audience` defaulting to `unknown`; old section files remain loadable.
+- `tests/test_link_suggestions.py` covers approved/unapproved behavior, child audience gating, changed snapshots, unavailable sources, rights, and link-level approval.
