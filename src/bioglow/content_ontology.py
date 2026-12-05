@@ -10,6 +10,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeGuard
 
 if TYPE_CHECKING:
+    from bioglow.coach_archive_annotations import (
+        AnnotatedSourceUnit,
+        CoachArchiveAnnotationBatch,
+    )
+    from bioglow.crosswalks import CrosswalkRegister
+    from bioglow.source_register import SourceFamily, SourceRegister
     from bioglow.vocabulary.registry import VocabularyRegistry
 
 JsonObject = dict[str, Any]
@@ -387,6 +393,13 @@ class EligibleRecord:
     provenance: JsonObject
     source_kind: str = ""
     supplemental: bool = False
+    unit_type: str = ""
+    title: str = ""
+    snapshot_id: str | None = None
+    source_use: tuple[str, ...] = ()
+    delivery_lane: tuple[str, ...] = ()
+    alignment_status: str = ""
+    crosswalk_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -395,6 +408,7 @@ class ExcludedRecord:
     record_type: str
     reason_code: str
     reason: str
+    source_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -1297,12 +1311,351 @@ def _evidence_source_id(value: JsonObject) -> str:
     return ""
 
 
+COURSE_AUDIENCES = frozenset({"coach", "learner", "mixed"})
+COURSE_SOURCE_USES = frozenset(
+    {
+        "curriculum_subject",
+        "coach_practice",
+        "optional_learner_activity",
+        "game_inspiration",
+    }
+)
+COURSE_LANES = frozenset({"course", "coach_challenge", "game_design"})
+FAMILY_SOURCE_USES = frozenset({"family_engagement"})
+FAMILY_LANES = frozenset({"family"})
+
+
+def _consumer_suppression(consumer: str, unit: AnnotatedSourceUnit) -> tuple[str, str] | None:
+    controlled = unit.audience.controlled_value
+    if consumer == "course_authoring":
+        if controlled is None:
+            return (
+                "audience_unknown",
+                "course authoring requires a reviewed audience value",
+            )
+        if controlled not in COURSE_AUDIENCES:
+            return (
+                "audience_disallowed",
+                f"audience {controlled!r} is not eligible for course authoring",
+            )
+        if not set(unit.source_use) & COURSE_SOURCE_USES:
+            return (
+                "source_use_not_allowed",
+                f"source_use {unit.source_use!r} is not eligible for course authoring",
+            )
+        if not set(unit.delivery_lane) & COURSE_LANES:
+            return (
+                "lane_not_eligible",
+                f"delivery_lane {unit.delivery_lane!r} is not eligible for course authoring",
+            )
+    elif consumer == "family_engagement":
+        if controlled is None:
+            return (
+                "audience_unknown",
+                "family engagement requires controlled_value=caregiver",
+            )
+        if controlled != "caregiver":
+            return (
+                "audience_disallowed",
+                f"audience {controlled!r} is not eligible for family engagement",
+            )
+        if not set(unit.source_use) & FAMILY_SOURCE_USES:
+            return (
+                "source_use_not_allowed",
+                f"source_use {unit.source_use!r} is not eligible for family engagement",
+            )
+        if not set(unit.delivery_lane) & FAMILY_LANES:
+            return (
+                "lane_not_eligible",
+                f"delivery_lane {unit.delivery_lane!r} is not eligible for family engagement",
+            )
+    return None
+
+
+def _material_safety_suppression(
+    consumer: str, unit: AnnotatedSourceUnit
+) -> tuple[str, str] | None:
+    profile = unit.material_profile or {}
+    if not profile:
+        return (
+            "material_not_inventory",
+            "unit has no material profile",
+        )
+    material_classes = set(profile.get("material_class") or ())
+    if consumer == "family_engagement" and "dangerous_tool" in material_classes:
+        return (
+            "material_not_inventory",
+            "dangerous tools are not eligible for family engagement",
+        )
+    safety = unit.safety_profile or {}
+    hazards = safety.get("hazards") or ()
+    if (hazards or "dangerous_tool" in material_classes) and safety.get(
+        "review_state"
+    ) != "reviewed":
+        return (
+            "safety_not_reviewed",
+            "unit has hazards but no reviewed safety profile",
+        )
+    if consumer == "family_engagement":
+        game = unit.game_profile or {}
+        if game.get("scoring_policy") == "source_scored_reference_only":
+            return (
+                "scoring_not_allowed",
+                "source-scored games are not eligible for family engagement",
+            )
+    return None
+
+
+def _semantic_audience(unit: AnnotatedSourceUnit) -> str:
+    return unit.audience.controlled_value or unit.audience.inferred_audience or UNKNOWN_AUDIENCE
+
+
+def _semantic_record(
+    unit: AnnotatedSourceUnit,
+    family: SourceFamily,
+    *,
+    alignment_status: str,
+    crosswalk_ids: tuple[str, ...] = (),
+    session_ids: tuple[str, ...] = (),
+) -> EligibleRecord:
+    return EligibleRecord(
+        record_id=unit.unit_id,
+        record_type="semantic_unit",
+        source_id=unit.source_id,
+        authority_role=family.authority_role,
+        locator={
+            "source_locator": unit.source_locator,
+            "snapshot_id": unit.snapshot_id,
+        },
+        audience=_semantic_audience(unit),
+        review_state=unit.review_state,
+        claim_type=None,
+        context_kind=None,
+        session_ids=session_ids,
+        provenance={
+            "unit_id": unit.unit_id,
+            "unit_type": unit.unit_type,
+            "title": unit.title,
+            "snapshot_id": unit.snapshot_id,
+            "source_use": list(unit.source_use),
+            "delivery_lane": list(unit.delivery_lane),
+            "alignment_status": alignment_status,
+            "crosswalk_ids": list(crosswalk_ids),
+            "rights_basis": family.rights_basis,
+            "license_id": family.license_id,
+            "attribution": family.attribution,
+            "material_profile": unit.material_profile,
+            "safety_profile": unit.safety_profile,
+            "game_profile": unit.game_profile,
+        },
+        source_kind=family.source_kind,
+        supplemental=True,
+        unit_type=unit.unit_type,
+        title=unit.title,
+        snapshot_id=unit.snapshot_id,
+        source_use=unit.source_use,
+        delivery_lane=unit.delivery_lane,
+        alignment_status=alignment_status,
+        crosswalk_ids=crosswalk_ids,
+    )
+
+
+def _append_semantic_units(
+    *,
+    consumer: str,
+    semantic_units: CoachArchiveAnnotationBatch,
+    source_register: SourceRegister,
+    crosswalks: CrosswalkRegister | None,
+    requested_sources: set[str] | None,
+    eligible: list[EligibleRecord],
+    excluded: list[ExcludedRecord],
+) -> None:
+    if (
+        crosswalks is not None
+        and crosswalks.semantic_units_annotation_id != semantic_units.annotation_id
+    ):
+        raise ValueError("crosswalk register does not belong to these semantic units")
+    families = {family.source_id: family for family in source_register.source_families}
+    snapshots = {snapshot.snapshot_id: snapshot for snapshot in source_register.snapshots}
+    for unit in semantic_units.units:
+        if requested_sources is not None and unit.source_id not in requested_sources:
+            continue
+        family = families.get(unit.source_id)
+        if family is None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="source_not_approved",
+                    reason=f"source family {unit.source_id!r} is not registered",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        snapshot = snapshots.get(unit.snapshot_id or "")
+        if snapshot is None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="snapshot_unavailable",
+                    reason=f"snapshot {unit.snapshot_id!r} is not registered",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if consumer == "child_game_suggestion":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="lane_not_eligible",
+                    reason="complementary source units are not T-041 inventory",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if snapshot.approval_state != "approved" or snapshot.review_state != "reviewed":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="snapshot_unavailable",
+                    reason=(
+                        f"snapshot {snapshot.snapshot_id!r} is "
+                        f"{snapshot.approval_state!r}/{snapshot.review_state!r}"
+                    ),
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if family.approval_state != "approved":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="approval_missing",
+                    reason=(f"source family approval_state is {family.approval_state!r}"),
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if family.rights_state != "approved":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="rights_not_cleared",
+                    reason=(f"source family rights_state is {family.rights_state!r}"),
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if unit.approval_state != "approved":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="approval_missing",
+                    reason=f"unit approval_state is {unit.approval_state!r}",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if unit.review_state not in APPROVED_REVIEW_STATES:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="claim_not_approved",
+                    reason=f"unit review_state is {unit.review_state!r}",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        suppression = _consumer_suppression(consumer, unit)
+        if suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code=suppression[0],
+                    reason=suppression[1],
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        suppression = _material_safety_suppression(consumer, unit)
+        if suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code=suppression[0],
+                    reason=suppression[1],
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        alignment_status = "supplemental"
+        crosswalk_ids: tuple[str, ...] = ()
+        session_ids: tuple[str, ...] = ()
+        if consumer == "course_authoring" and crosswalks is not None:
+            unit_crosswalks = [
+                crosswalk
+                for crosswalk in crosswalks.crosswalks
+                if crosswalk.unit_id == unit.unit_id
+            ]
+            approved_crosswalks = [
+                crosswalk
+                for crosswalk in unit_crosswalks
+                if crosswalk.approval_state == "approved" and crosswalk.review_state == "reviewed"
+            ]
+            if unit_crosswalks and not approved_crosswalks:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=unit.unit_id,
+                        record_type="semantic_unit",
+                        reason_code="crosswalk_not_approved",
+                        reason="unit has crosswalks but none is approved",
+                        source_id=unit.source_id,
+                    )
+                )
+                continue
+            if approved_crosswalks:
+                alignment_status = "crosswalk_approved"
+                crosswalk_ids = tuple(
+                    sorted(crosswalk.crosswalk_id for crosswalk in approved_crosswalks)
+                )
+                session_ids = tuple(
+                    sorted(
+                        {
+                            crosswalk.session_id
+                            for crosswalk in approved_crosswalks
+                            if crosswalk.session_id
+                        }
+                    )
+                )
+        eligible.append(
+            _semantic_record(
+                unit,
+                family,
+                alignment_status=alignment_status,
+                crosswalk_ids=crosswalk_ids,
+                session_ids=session_ids,
+            )
+        )
+
+
 def release_content_batch(
     ontology: ContentOntology,
     *,
     consumer: str,
     source_ids: Sequence[str] | None = None,
     vocabulary: VocabularyRegistry | None = None,
+    semantic_units: CoachArchiveAnnotationBatch | None = None,
+    source_register: SourceRegister | None = None,
+    crosswalks: CrosswalkRegister | None = None,
 ) -> ContentBatch:
     """Release the eligible records of a source batch for one consumer use."""
     if consumer not in CONSUMER_USES:
@@ -1623,6 +1976,19 @@ def release_content_batch(
                     supplemental=_is_supplemental(source),
                 )
             )
+
+    if semantic_units is not None:
+        if source_register is None:
+            raise ValueError("source_register is required when semantic_units are released")
+        _append_semantic_units(
+            consumer=consumer,
+            semantic_units=semantic_units,
+            source_register=source_register,
+            crosswalks=crosswalks,
+            requested_sources=(batch_sources if source_ids is not None else None),
+            eligible=eligible,
+            excluded=excluded,
+        )
 
     if source_ids is None:
         coverage = ontology.coverage

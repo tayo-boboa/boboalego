@@ -1,7 +1,7 @@
 # T-075 — Release seam for course, family, and child-game consumers
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#83](https://github.com/tayo-boboa/boboalego/issues/83)
 - **Parent:** T-070 / [#76](https://github.com/tayo-boboa/boboalego/issues/76)
 - **Depends on:** T-073, T-074
@@ -31,19 +31,49 @@ remain excluded from child game suggestions by default.
 
 ## Acceptance criteria
 
-- [ ] `course_authoring` returns eligible approved units and explicit
+- [x] `course_authoring` returns eligible approved units and explicit
   exclusions with supplemental labels.
-- [ ] `family_engagement` returns only approved caregiver units; units with
+- [x] `family_engagement` returns only approved caregiver units; units with
   `controlled_value=null` remain ineligible.
-- [ ] `child_game_suggestion` returns no complementary-source unit and an
+- [x] `child_game_suggestion` returns no complementary-source unit and an
   explicit reason for each exclusion.
-- [ ] Rights, approval, audience, source-use, lane, material, safety, scoring,
+- [x] Rights, approval, audience, source-use, lane, material, safety, scoring,
   snapshot, and crosswalk gates are enforced.
-- [ ] No household/printed/device unit enters T-041.
-- [ ] T-015 is the only course-plan consumer; no duplicate ticket.
-- [ ] T-013 and T-041 behavior is unchanged.
+- [x] No household/printed/device unit enters T-041.
+- [x] T-015 is the only course-plan consumer; no duplicate ticket.
+- [x] T-013 and T-041 behavior is unchanged.
+
+## Closeout evidence
+
+- `src/bioglow/content_ontology.py` extends the existing public
+  `release_content_batch(...)` seam with optional `semantic_units`,
+  `source_register`, and `crosswalks` inputs. Existing ontology-only calls and
+  result behavior are unchanged.
+- Released semantic records carry `record_type="semantic_unit"`,
+  `supplemental=True`, source/snapshot IDs, unit type/title, source use,
+  delivery lane, rights/attribution, material/safety/game profiles, and an
+  `alignment_status` of `supplemental` or `crosswalk_approved`.
+- Gate order returns stable reason codes: `snapshot_unavailable`,
+  `approval_missing`, `rights_not_cleared`, `claim_not_approved`,
+  `audience_unknown`, `audience_disallowed`, `source_use_not_allowed`,
+  `lane_not_eligible`, `material_not_inventory`, `safety_not_reviewed`,
+  `scoring_not_allowed`, and `crosswalk_not_approved`.
+- `child_game_suggestion` excludes every complementary semantic unit as
+  `lane_not_eligible`; no complementary unit can enter T-041.
+- `family_engagement` requires `controlled_value=caregiver`, a family source
+  use, the family lane, a material profile, reviewed hazards, and no
+  source-scored game. `controlled_value=null` remains `audience_unknown`.
+- `course_authoring` releases approved coach/learner/mixed units as supplemental
+  and only labels `crosswalk_approved` when the unit has an approved, reviewed
+  crosswalk; an unresolved crosswalk blocks the course release.
+- `tests/test_semantic_release.py` adds 22 tests covering course release,
+  candidate exclusion, family caregiver gating, child-game exclusion, source
+  rights/approval, snapshot approval, reviewed evidence, source-use/lane,
+  material/safety/scoring, crosswalk gating and mismatch, source filters, and
+  the real 63-unit corpus.
+- Full suite, Ruff, and strict mypy pass. No T-013 ranking, T-041 mechanics,
+  source file, manifest, content ontology schema, or approved spec was changed.
 
 ## Blocked by
 
-- T-073 ontology 1.3.
-- T-074 crosswalk register.
+- None. T-073 and T-074 are complete.
