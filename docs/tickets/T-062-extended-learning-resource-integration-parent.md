@@ -57,7 +57,7 @@ engagement without changing BIOGLOW curriculum authority or T-041 constraints.
 - All seven children are complete and closed: T-063 / #70, T-064 / #69, T-065 / #71, T-066 / #73, T-067 / #72, T-068 / #74, and T-069 / #75.
 - Governed register: 57 sources with owner rights/child-safety approval recorded 2026-12-05; content, audience, and semantic review remain `needs_review`.
 - Semantic artifacts: `coach-archive-semantic-units.json`, `learner-activity-semantic-units.json`, and `family-engagement-semantic-units.json`, all source-located and `needs_review`.
-- Extraction artifacts: `extended-learning-extraction.json` (1,032 layers; 1,007 native, 17 OCR, 8 explicit missing-text, 794 page images) and `extended-learning-visual-descriptions.json` (8 reviewed descriptions, 2 blank pages).
+- Extraction artifacts: `extended-learning-extraction.json` (1,032 layers; 1,007 native, 17 OCR, 8 explicit missing-text, 794 page images) and `extended-learning-visual-descriptions.json` (6 owner-approved descriptions; 2 blank pages explicitly omitted).
 - Archived FIRST material remains comparative-only. Family participation is optional; caregiver audience stays unknown at source level, and no family-facing release is authorized.
 - No source file, `data/manifest.json`, T-013 ranking, T-041 constraint, or approval state was changed.
 - Remaining course-authoring consumption is tracked separately by #15 / T-015; #41 / T-041 remains unchanged and blocked by its existing dependencies.

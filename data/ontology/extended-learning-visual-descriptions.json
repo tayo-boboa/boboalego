@@ -1,4 +1,10 @@
 {
+  "approval": {
+    "date": "2026-12-05",
+    "reviewer": "owner",
+    "scope": "six remaining visual descriptions",
+    "statement": "Owner approved the six visual descriptions. Curriculum alignment, audience fit, and any child-facing release remain separate decisions."
+  },
   "description_id": "extended-learning-visual-descriptions",
   "descriptions": [
     {
@@ -25,7 +31,7 @@
         "page": 1
       },
       "method": "visual_review",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "short_description": "Five-column by seven-row grid with rows numbered 7 down to 1 on the left. The bottom row contains a blue car, a child holding a ball and wearing a backpack, a pink bus, and a yellow van.",
       "source_id": "ELR-001"
     },
@@ -53,7 +59,7 @@
         "page": 1
       },
       "method": "visual_review",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "short_description": "Five-by-five grid with a centered Care for Education logo. The top-center and bottom-center cells are pale yellow; the middle-left and middle-right cells are pale blue.",
       "source_id": "ELR-032"
     },
@@ -81,7 +87,7 @@
         "page": 3
       },
       "method": "visual_review",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "short_description": "Six large colored building bricks in an overlapping vertical arrangement: blue on the left, yellow above, orange to the right, red below, green at the base, with another blue brick visible.",
       "source_id": "ELR-035"
     },
@@ -110,7 +116,7 @@
         "page": 5
       },
       "method": "visual_review",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "short_description": "Six large colored building bricks in an overlapping horizontal arrangement: orange, red, light blue, blue, yellow, and green.",
       "source_id": "ELR-035"
     },
@@ -139,7 +145,7 @@
         "page": 6
       },
       "method": "visual_review",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "short_description": "Six large colored building bricks in a different overlapping horizontal arrangement: orange and red on the left, light blue in the center, blue on the right, with yellow and green lower down.",
       "source_id": "ELR-035"
     },
@@ -164,60 +170,25 @@
         "page": 1
       },
       "method": "visual_review",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "short_description": "Twelve-column by eight-row grid. The top-left cell is green and the bottom-right cell is red; all other cells are white.",
       "source_id": "ELR-052"
-    },
-    {
-      "blank": true,
-      "elements": [],
-      "image_path": "data/media/extended-learning/ELR-053/page-3.png",
-      "image_sha256": "0e2638f3d207b5ae73c3d7b12fbca8561afd43602167822eaec57a58bd37b68a",
-      "layer_id": "ELR-053#p003",
-      "locator": {
-        "bbox": [
-          0.0,
-          0.0,
-          595.3200073242188,
-          841.9199829101562
-        ],
-        "layer": "page",
-        "page": 3
-      },
-      "method": "visual_review",
-      "review_state": "needs_review",
-      "short_description": "Blank white page with no visible content.",
-      "source_id": "ELR-053"
-    },
-    {
-      "blank": true,
-      "elements": [],
-      "image_path": "data/media/extended-learning/ELR-053/page-4.png",
-      "image_sha256": "0e2638f3d207b5ae73c3d7b12fbca8561afd43602167822eaec57a58bd37b68a",
-      "layer_id": "ELR-053#p004",
-      "locator": {
-        "bbox": [
-          0.0,
-          0.0,
-          595.3200073242188,
-          841.9199829101562
-        ],
-        "layer": "page",
-        "page": 4
-      },
-      "method": "visual_review",
-      "review_state": "needs_review",
-      "short_description": "Blank white page with no visible content.",
-      "source_id": "ELR-053"
     }
   ],
   "extraction_id": "extended-learning-extraction",
   "schema_version": "1.0",
   "source_register_id": "extended-learning-resources",
   "summary": {
-    "blank_layers": 2,
-    "described_layer_count": 8,
+    "blank_layers": 0,
+    "described_layer_count": 6,
     "described_visual_layers": 6,
-    "reviewed_layers": 0
+    "needs_review_layers": 0,
+    "omitted_blank_layer_count": 2,
+    "omitted_blank_layer_ids": [
+      "ELR-053#p003",
+      "ELR-053#p004"
+    ],
+    "reviewed_layers": 6,
+    "text_missing_layer_count": 8
   }
 }
