@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.0",
+  "program_purpose": "To transform our culture by creating a world where science and technology are celebrated and where young people dream of becoming science and technology leaders.",
+  "facilitation": {
+    "stance": "facilitator",
+    "moves": [
+      "ask_open_ended_question",
+      "guide_not_tell",
+      "let_team_lead",
+      "provide_resources_when_needed",
+      "encourage_collaboration",
+      "model_core_values",
+      "celebrate_progress",
+      "keep_team_focused",
+      "step_in_when_needed",
+      "prompt_reflection",
+      "encourage_sharing"
+    ],
+    "avoid": [
+      "give_answer",
+      "take_over",
+      "solve_for_child"
+    ],
+    "evidence": {
+      "source_id": "session-guide",
+      "pages": [
+        4,
+        9
+      ],
+      "text": "your job is to guide and support your team while allowing the children to take ownership of their learning"
+    },
+    "review_state": "source_stated"
+  },
+  "sources": [
+    {
+      "source_id": "session-guide",
+      "kind": "guide",
+      "authority_role": "curriculum_authority",
+      "label": "bioglow-Team-Session-Guide.pdf",
+      "source_hash": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    {
+      "source_id": "slides-5",
+      "kind": "slides",
+      "authority_role": "instructional_delivery",
+      "label": "fll-explore-bioglow-session-slides-5.pptx",
+      "source_hash": "95ea0ac4151b6e1c97c4b4485c8cf14f74c7996f7d29867d6362e718b3a389bf",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "session-5",
+      "number": 5,
+      "title": "Science Helpers",
+      "outcome_ids": [
+        "outcome-5-1",
+        "outcome-5-2"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "outcome_id": "outcome-5-1",
+      "text": "The team will build the lift platform model and use the provided code.",
+      "source_id": "session-guide",
+      "review_state": "source_stated",
+      "locator": {
+        "page": 18,
+        "section": "Outcomes",
+        "chunk_id": "session-guide#p018#c02"
+      }
+    },
+    {
+      "outcome_id": "outcome-5-2",
+      "text": "The team will talk about how people collaborate to study the rainforest.",
+      "source_id": "session-guide",
+      "review_state": "source_stated",
+      "locator": {
+        "page": 18,
+        "section": "Outcomes",
+        "chunk_id": "session-guide#p018#c02"
+      }
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "slides-5#s01",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 1,
+        "chunk_id": "slides-5#s01#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "orient_recall",
+        "secondary": [],
+        "what": "The session goals: build and code the lift platform, and discuss how people collaborate to study the rainforest.",
+        "how": "State the 'I can' objectives and the session summary.",
+        "sequence_role": "Opening and objectives; sets the session purpose.",
+        "learner_action": "Read and understand the session goals with the team.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "locate",
+        "summarize"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "let_team_lead",
+        "keep_team_focused"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s02",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 2,
+        "chunk_id": "slides-5#s02#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "orient_recall",
+        "secondary": [],
+        "what": "Recall of the coding and motors used in the previous session's treehouse.",
+        "how": "Ask 'What did we do last session?' and discuss.",
+        "sequence_role": "Recall bridge from the previous session.",
+        "learner_action": "Discuss the coding and motors from last session.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "summarize"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "prompt_reflection"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s03",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 3,
+        "chunk_id": "slides-5#s03#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "define_explain",
+        "secondary": [],
+        "what": "Session vocabulary: platform (a raised surface to stand on) and protect (keep safe from danger).",
+        "how": "Define the session-specific vocabulary terms.",
+        "sequence_role": "Vocabulary support before the build.",
+        "learner_action": "Learn and use the words platform and protect.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s04",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 4,
+        "chunk_id": "slides-5#s04#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "prompt_discussion",
+        "secondary": [
+          "define_explain",
+          "design_create"
+        ],
+        "what": "The FIRST Core Value innovation: using creativity and persistence to solve problems.",
+        "how": "Introduce Core Values, read the innovation definition, discuss examples, and draw one.",
+        "sequence_role": "Introduction and Core Values connection.",
+        "learner_action": "Discuss innovation examples and draw an example in the Engineering Notebook.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Introduces the FIRST Core Value innovation; the Guide's Session 5 Outcomes do not name this Core Values activity."
+      },
+      "assistant_intents": [
+        "explain",
+        "brainstorm"
+      ],
+      "timing": {
+        "source_stated_seconds": 600,
+        "source_stated_locator": {
+          "source_id": "session-guide",
+          "page": 6,
+          "text": "Intro 10 minutes"
+        },
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "model_core_values",
+        "celebrate_progress"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s05",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 5,
+        "chunk_id": "slides-5#s05#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "what": "Framing questions about the provided code, how a scientist could use a lift to study biodiversity, and other rainforest tools.",
+        "how": "Share and talk through the guiding questions.",
+        "sequence_role": "Framing questions before Activity 1.",
+        "learner_action": "Think about and discuss the questions with the team.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "explain",
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "prompt_reflection"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s06",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 6,
+        "chunk_id": "slides-5#s06#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [
+          "practice_apply"
+        ],
+        "what": "Building the lift platform with Bag 2 and Bag 7, adding a scientist, and running the provided SPIKE program.",
+        "how": "Follow Book 2 and Bag 7 instructions, open the SPIKE app, and try the provided program.",
+        "sequence_role": "Activity 1: build and run the lift.",
+        "learner_action": "Build the lift platform, add a scientist, and run the provided code.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s07",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 7,
+        "chunk_id": "slides-5#s07#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "practice_apply",
+        "secondary": [
+          "build_code"
+        ],
+        "what": "Trying the provided program and connecting the lift to how a scientist could use it in the rainforest.",
+        "how": "Run the program, discuss as a team, and write ideas on Engineering Notebook page 16.",
+        "sequence_role": "Activity 1 application and reflection.",
+        "learner_action": "Run the program, discuss its use, and write ideas on page 16.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "explain"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "guide_not_tell",
+        "prompt_reflection",
+        "encourage_collaboration"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s08",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 8,
+        "chunk_id": "slides-5#s08#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "what": "Other uses for a lifting platform, why scientists share knowledge, and coding a different height.",
+        "how": "Talk through the guiding questions with the team.",
+        "sequence_role": "Reflection questions between activities.",
+        "learner_action": "Discuss the questions and plan a coding change.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "explain",
+        "brainstorm",
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "prompt_reflection"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s09",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 9,
+        "chunk_id": "slides-5#s09#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "design_create",
+        "secondary": [
+          "build_code"
+        ],
+        "what": "Adapting the lift model so it can be used with the Session 1 tree model and reach different areas.",
+        "how": "Rebuild the tree if needed, modify the lift, and practice positioning it.",
+        "sequence_role": "Activity 2: adapt the model to the rainforest tree.",
+        "learner_action": "Change the lift model and practice reaching different parts of the tree.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "compare"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s10",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 10,
+        "chunk_id": "slides-5#s10#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "design_create",
+        "secondary": [
+          "build_code",
+          "practice_apply"
+        ],
+        "what": "A team challenge to decide what the scientists research and change the program to raise and lower them safely.",
+        "how": "Place the tree and lift on the mat, add two scientists, decide the research, and modify the program.",
+        "sequence_role": "Challenge extending the build and code.",
+        "learner_action": "Decide a research goal, adapt the program, and prepare to explain the coding.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "brainstorm"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "let_team_lead",
+        "encourage_collaboration"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s11",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 11,
+        "chunk_id": "slides-5#s11#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "reflect_share",
+        "secondary": [],
+        "what": "Sharing how coding skills were applied and how scientists collaborate and share knowledge.",
+        "how": "Have the team share with the whole room.",
+        "sequence_role": "Share and reflection.",
+        "learner_action": "Share coding work and explain how scientists collaborate.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": 600,
+        "source_stated_locator": {
+          "source_id": "session-guide",
+          "page": 6,
+          "text": "Share 10 minutes"
+        },
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "encourage_sharing",
+        "prompt_reflection",
+        "celebrate_progress"
+      ]
+    },
+    {
+      "unit_id": "slides-5#s12",
+      "unit_type": "slide",
+      "source_id": "slides-5",
+      "parent_id": null,
+      "locator": {
+        "slide": 12,
+        "chunk_id": "slides-5#s12#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "what": "Cleanup pointers: keep the tree and lift assembled and charge the set.",
+        "how": "Follow the cleanup pointers.",
+        "sequence_role": "Clean up and prepare for the next session.",
+        "learner_action": "Keep models assembled and charge the LEGO Education set.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup is a logistical end-of-session routine, not one of the Guide's Session 5 learning outcomes."
+      },
+      "assistant_intents": [
+        "locate"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null,
+      "facilitation_moves": [
+        "keep_team_focused",
+        "let_team_lead"
+      ]
+    }
+  ],
+  "governance": [
+    {
+      "principle": "transparency/explainability",
+      "concern": "Children and coaches should be able to see which source a session answer comes from.",
+      "safeguard": "Retrieved content keeps its source locator and review state, and answers cite the session source.",
+      "owner": "coach",
+      "review_state": "needs_review"
+    },
+    {
+      "principle": "privacy/data protection",
+      "concern": "Session content and assistant interactions may involve children's data.",
+      "safeguard": "Use the minimum child data needed for personalization and keep it out of content ontology records.",
+      "owner": "coach",
+      "review_state": "needs_review"
+    }
+  ]
+}

@@ -354,6 +354,86 @@ class LoadContentOntologySchemaTests(unittest.TestCase):
         with self.assertRaises(ContentOntologyError):
             load_content_ontology(write_ontology(raw))
 
+    def test_outcome_locator_is_exposed(self) -> None:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["outcomes"][0]["locator"] = {
+            "page": 18,
+            "chunk_id": "session-guide#p018#c02",
+        }
+
+        ontology = load_content_ontology(write_ontology(raw))
+
+        self.assertEqual(ontology.outcomes[0].locator["page"], 18)
+        self.assertEqual(
+            ontology.outcomes[0].locator["chunk_id"], "session-guide#p018#c02"
+        )
+
+
+class LoadContentOntologyFacilitationTests(unittest.TestCase):
+    def _facilitation_policy(self, **overrides: object) -> dict:
+        policy = {
+            "stance": "facilitator",
+            "moves": ["ask_open_ended_question", "guide_not_tell"],
+            "avoid": ["give_answer"],
+            "evidence": {
+                "source_id": "session-guide",
+                "pages": [4, 9],
+                "text": "guide and support your team while allowing the children to take ownership",
+            },
+            "review_state": "source_stated",
+        }
+        policy.update(overrides)
+        return policy
+
+    def _with_facilitation(self, policy: dict) -> dict:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["facilitation"] = policy
+        return raw
+
+    def test_facilitation_policy_loads(self) -> None:
+        ontology = load_content_ontology(
+            write_ontology(self._with_facilitation(self._facilitation_policy()))
+        )
+
+        self.assertIsNotNone(ontology.facilitation)
+        assert ontology.facilitation is not None
+        self.assertEqual(ontology.facilitation.stance, "facilitator")
+        self.assertIn("ask_open_ended_question", ontology.facilitation.moves)
+        self.assertIn("give_answer", ontology.facilitation.avoid)
+
+    def test_invalid_facilitation_move_is_rejected(self) -> None:
+        policy = self._facilitation_policy(moves=["shout_answer"])
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(self._with_facilitation(policy)))
+
+    def test_invalid_avoid_behavior_is_rejected(self) -> None:
+        policy = self._facilitation_policy(avoid=["ignore_child"])
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(self._with_facilitation(policy)))
+
+    def test_facilitation_requires_evidence(self) -> None:
+        policy = self._facilitation_policy(evidence={})
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(self._with_facilitation(policy)))
+
+    def test_unit_facilitation_moves_are_exposed(self) -> None:
+        raw = self._with_facilitation(self._facilitation_policy())
+        raw["units"][0]["facilitation_moves"] = ["ask_open_ended_question"]
+
+        ontology = load_content_ontology(write_ontology(raw))
+
+        self.assertIn("ask_open_ended_question", ontology.units[0].facilitation_moves)
+
+    def test_unit_invalid_facilitation_move_is_rejected(self) -> None:
+        raw = self._with_facilitation(self._facilitation_policy())
+        raw["units"][0]["facilitation_moves"] = ["shout_answer"]
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
 
 if __name__ == "__main__":
     unittest.main()

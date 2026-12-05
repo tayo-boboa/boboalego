@@ -99,6 +99,8 @@ flowchart TD
     Units --> Intent[Pedagogical intent: what / how / sequence / learner action]
     Units --> OutcomeLink[Outcome relationship or explicit no-direct-outcome]
     Units --> Assistant[Supported assistant request intents]
+    Units --> Facilitation[Facilitation moves]
+    Stance[Guide-grounded facilitator stance] --> Facilitation
     Units --> Evidence[Source locator, provenance, review state]
     Units --> Region[Optional panel / visual region]
     Region --> Diagram[Optional meaningful diagram or image]
@@ -151,6 +153,23 @@ The initial assistant request-intent vocabulary is:
 `explain`, `locate`, `guide_procedure`, `summarize`, `prompt_reflection`, `brainstorm`, and `compare`.
 
 Assistant request intents are routing metadata, not content facts, learner goals, or replacements for T-014’s runtime intent classifier.
+
+### 5.1 Facilitation approach
+
+The assistant adopts the Guide’s facilitator stance rather than acting as an answer-giver. The Team Session Guide defines the coach’s role as guiding and supporting the team while letting children take ownership of their learning, asking open-ended questions, providing tools or resources when needed, encouraging collaboration and turn-taking, modeling and celebrating Core Values, stepping in only when needed, and encouraging sharing and reflection (Guide pp4, 9).
+
+Model facilitation separately from pedagogical intent and assistant request intent:
+
+- a program-level `facilitation` policy with `stance: facilitator`, controlled `moves`, controlled `avoid` behaviors, Guide evidence, and review state;
+- optional per-unit `facilitation_moves` selecting the moves appropriate to that content.
+
+Controlled facilitation moves:
+
+`ask_open_ended_question`, `guide_not_tell`, `let_team_lead`, `provide_resources_when_needed`, `encourage_collaboration`, `model_core_values`, `celebrate_progress`, `keep_team_focused`, `step_in_when_needed`, `prompt_reflection`, `encourage_sharing`.
+
+Avoid behaviors: `give_answer`, `take_over`, `solve_for_child`.
+
+Facilitation data guides assistant behavior; it is not a curriculum fact. Content without a selected move stays absent rather than being guessed.
 
 ### 6. Ethical governance mapping
 
@@ -238,6 +257,7 @@ The schematic is a design artifact for course and UI/UX discussions. A determini
 | CIO-12 | Unknown, ambiguous, unapproved, or unreviewed content is not promoted to a supported fact or silently included as approved supplemental material |
 | CIO-13 | A human-readable visual ontology schematic documents source relationships, unit hierarchy, intent layers, and the slide-region-overlay distinction |
 | CIO-14 | T-013 remains scoped to hybrid retrieval and consumes this versioned contract rather than defining curriculum ontology |
+| CIO-15 | The ontology records a Guide-grounded facilitator stance with controlled moves and avoid behaviors, plus optional per-unit facilitation moves, kept separate from pedagogical intent and assistant request intent |
 
 ## Out of Scope
 

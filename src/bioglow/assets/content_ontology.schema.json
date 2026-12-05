@@ -36,7 +36,8 @@
     "governance": {
       "type": "array",
       "items": { "$ref": "#/$defs/governance" }
-    }
+    },
+    "facilitation": { "$ref": "#/$defs/facilitation" }
   },
   "$defs": {
     "source": {
@@ -86,7 +87,8 @@
         "outcome_id": { "type": "string" },
         "text": { "type": "string" },
         "source_id": { "type": "string" },
-        "review_state": { "$ref": "#/$defs/review_state" }
+        "review_state": { "$ref": "#/$defs/review_state" },
+        "locator": { "type": "object" }
       }
     },
     "unit": {
@@ -113,6 +115,10 @@
         "assistant_intents": {
           "type": "array",
           "items": { "$ref": "#/$defs/assistant_intent" }
+        },
+        "facilitation_moves": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/facilitation_move" }
         },
         "timing": { "$ref": "#/$defs/timing" },
         "review_state": { "$ref": "#/$defs/review_state" },
@@ -175,6 +181,24 @@
         "review_state": { "$ref": "#/$defs/review_state" }
       }
     },
+    "facilitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stance", "moves", "avoid", "evidence", "review_state"],
+      "properties": {
+        "stance": { "$ref": "#/$defs/facilitation_stance" },
+        "moves": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/facilitation_move" }
+        },
+        "avoid": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/facilitation_avoid" }
+        },
+        "evidence": { "type": "object" },
+        "review_state": { "$ref": "#/$defs/review_state" }
+      }
+    },
     "pedagogical_intent": {
       "enum": [
         "orient_recall",
@@ -221,6 +245,27 @@
     },
     "visual_role": {
       "enum": ["process", "example", "map", "callout", "finished_result", "decorative"]
+    },
+    "facilitation_stance": {
+      "enum": ["facilitator"]
+    },
+    "facilitation_move": {
+      "enum": [
+        "ask_open_ended_question",
+        "guide_not_tell",
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration",
+        "model_core_values",
+        "celebrate_progress",
+        "keep_team_focused",
+        "step_in_when_needed",
+        "prompt_reflection",
+        "encourage_sharing"
+      ]
+    },
+    "facilitation_avoid": {
+      "enum": ["give_answer", "take_over", "solve_for_child"]
     }
   }
 }

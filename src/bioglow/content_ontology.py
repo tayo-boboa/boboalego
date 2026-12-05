@@ -57,6 +57,23 @@ VISUAL_ROLES = frozenset(
     {"process", "example", "map", "callout", "finished_result", "decorative"}
 )
 REGION_UNIT_TYPES = frozenset({"region", "diagram"})
+FACILITATION_STANCES = frozenset({"facilitator"})
+FACILITATION_MOVES = frozenset(
+    {
+        "ask_open_ended_question",
+        "guide_not_tell",
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration",
+        "model_core_values",
+        "celebrate_progress",
+        "keep_team_focused",
+        "step_in_when_needed",
+        "prompt_reflection",
+        "encourage_sharing",
+    }
+)
+FACILITATION_AVOID = frozenset({"give_answer", "take_over", "solve_for_child"})
 UNIT_TYPES = frozenset(
     {
         "slide",
@@ -112,6 +129,7 @@ class Outcome:
     text: str
     source_id: str
     review_state: str
+    locator: JsonObject
 
 
 @dataclass(frozen=True)
@@ -136,11 +154,21 @@ class ContentUnit:
     locator: JsonObject
     pedagogical_intent: PedagogicalIntent | None
     assistant_intents: tuple[str, ...]
+    facilitation_moves: tuple[str, ...]
     timing: JsonObject
     review_state: str | None
     visual_role: str | None
     visual_message: str | None
     bounds: JsonObject | None
+
+
+@dataclass(frozen=True)
+class FacilitationPolicy:
+    stance: str
+    moves: tuple[str, ...]
+    avoid: tuple[str, ...]
+    evidence: JsonObject
+    review_state: str
 
 
 @dataclass(frozen=True)
@@ -161,6 +189,7 @@ class ContentOntology:
     outcomes: tuple[Outcome, ...]
     units: tuple[ContentUnit, ...]
     governance: tuple[GovernanceMapping, ...]
+    facilitation: FacilitationPolicy | None
 
 
 def _as_list(value: Any) -> list[Any]:
@@ -229,11 +258,25 @@ def _load_intent(value: Any) -> PedagogicalIntent | None:
     )
 
 
+def _load_facilitation(value: Any) -> FacilitationPolicy | None:
+    raw = _as_dict(value)
+    if not raw:
+        return None
+    return FacilitationPolicy(
+        stance=str(raw.get("stance", "")),
+        moves=tuple(str(item) for item in _as_list(raw.get("moves"))),
+        avoid=tuple(str(item) for item in _as_list(raw.get("avoid"))),
+        evidence=_as_dict(raw.get("evidence")),
+        review_state=str(raw.get("review_state", "")),
+    )
+
+
 def _load_units(value: Any) -> tuple[ContentUnit, ...]:
     units: list[ContentUnit] = []
     for item in _as_list(value):
         raw = _as_dict(item)
         assistant_intents = raw.get("assistant_intents")
+        facilitation_moves = raw.get("facilitation_moves")
         bounds = raw.get("bounds")
         units.append(
             ContentUnit(
@@ -244,6 +287,7 @@ def _load_units(value: Any) -> tuple[ContentUnit, ...]:
                 locator=_as_dict(raw.get("locator")),
                 pedagogical_intent=_load_intent(raw.get("pedagogical_intent")),
                 assistant_intents=tuple(str(i) for i in _as_list(assistant_intents)),
+                facilitation_moves=tuple(str(i) for i in _as_list(facilitation_moves)),
                 timing=_as_dict(raw.get("timing")),
                 review_state=(
                     str(raw["review_state"]) if raw.get("review_state") is not None else None
@@ -295,6 +339,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
             text=str(item.get("text", "")),
             source_id=str(item.get("source_id", "")),
             review_state=str(item.get("review_state", "")),
+            locator=_as_dict(item.get("locator")),
         )
         for item in _as_list(raw.get("outcomes"))
         if isinstance(item, dict)
@@ -311,6 +356,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
         if isinstance(item, dict)
     )
     units = _load_units(raw.get("units"))
+    facilitation = _load_facilitation(raw.get("facilitation"))
 
     source_ids = [source.source_id for source in sources]
     outcome_ids = {outcome.outcome_id for outcome in outcomes}
@@ -391,6 +437,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
                     f"unit {unit.unit_id!r}: invalid assistant intent "
                     f"{assistant_intent!r}"
                 )
+        for move in unit.facilitation_moves:
+            if move not in FACILITATION_MOVES:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid facilitation move {move!r}"
+                )
         if unit.review_state is not None and unit.review_state not in REVIEW_STATES:
             problems.append(
                 f"unit {unit.unit_id!r}: invalid review_state {unit.review_state!r}"
@@ -429,6 +480,22 @@ def load_content_ontology(path: Path) -> ContentOntology:
                 f"{mapping.review_state!r}"
             )
 
+    if facilitation is not None:
+        if facilitation.stance not in FACILITATION_STANCES:
+            problems.append(f"facilitation: invalid stance {facilitation.stance!r}")
+        for move in facilitation.moves:
+            if move not in FACILITATION_MOVES:
+                problems.append(f"facilitation: invalid move {move!r}")
+        for behavior in facilitation.avoid:
+            if behavior not in FACILITATION_AVOID:
+                problems.append(f"facilitation: invalid avoid behavior {behavior!r}")
+        if not facilitation.evidence:
+            problems.append("facilitation: missing evidence")
+        if facilitation.review_state not in REVIEW_STATES:
+            problems.append(
+                f"facilitation: invalid review_state {facilitation.review_state!r}"
+            )
+
     if problems:
         raise ContentOntologyError("; ".join(problems))
 
@@ -440,4 +507,5 @@ def load_content_ontology(path: Path) -> ContentOntology:
         outcomes=outcomes,
         units=units,
         governance=governance,
+        facilitation=facilitation,
     )
