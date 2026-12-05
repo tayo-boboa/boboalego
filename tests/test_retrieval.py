@@ -353,6 +353,34 @@ class HybridDiversityTests(unittest.TestCase):
 
 
 class FtsMigrationTests(unittest.TestCase):
+    def test_legacy_fts_table_is_migrated_on_open(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            root = Path(tmp)
+            db_path = root / "bioglow.sqlite3"
+            connection = sqlite3.connect(db_path)
+            connection.execute(
+                "CREATE VIRTUAL TABLE chunk_fts USING fts5("
+                "chunk_id UNINDEXED, doc_id UNINDEXED, session UNINDEXED, "
+                "visibility UNINDEXED, approved UNINDEXED, age_band UNINDEXED, "
+                "text)"
+            )
+            connection.execute(
+                "INSERT INTO chunk_fts VALUES (?, ?, ?, ?, ?, ?, ?)",
+                ("legacy#a", "legacy", "", "kid", "1", "all", "legacyword"),
+            )
+            connection.commit()
+            connection.close()
+
+            index = Index(
+                db_path=db_path,
+                chroma_dir=root / "chroma",
+                embedder=FakeEmbedder(),
+            )
+
+            hits = index.fts_search("legacyword")
+
+        self.assertEqual([item.chunk_id for item in hits], ["legacy#a"])
+
     def test_existing_fts_table_keeps_rows_when_new_columns_are_added(self) -> None:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             root = Path(tmp)

@@ -137,6 +137,7 @@ class Index:
             path=str(self.chroma_dir),
             settings=ChromaSettings(anonymized_telemetry=False),
         )
+        self._ensure_fts()
 
     def build(
         self,
