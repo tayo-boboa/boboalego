@@ -46,6 +46,24 @@ OWNER_APPROVAL = {
 SOURCE_FORMATS = frozenset({"pdf", "pptx", "xlsx"})
 HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 
+# T-063 records pre-processing governance state. T-068 (extraction) and T-069
+# (visual descriptions) are the authoritative processing outcomes. Keeping both
+# explicit prevents the register's untouched `not_run`/`not_extracted` fields
+# from being mistaken for current processing results.
+PROCESSING_OUTCOMES = {
+    "register_statuses_are_pre_processing": True,
+    "extraction_artifact": "data/ontology/extended-learning-extraction.json",
+    "visual_descriptions_artifact": (
+        "data/ontology/extended-learning-visual-descriptions.json"
+    ),
+    "authority": (
+        "Processing outcomes are recorded in the extraction and "
+        "visual-description artifacts; those artifacts supersede the "
+        "register's ocr_status and image_layer_status fields, which retain "
+        "the pre-processing governance snapshot."
+    ),
+}
+
 RELATED_GROUPS = (
     ("ELR-034", "ELR-056"),
     ("ELR-050", "ELR-051", "ELR-031", "ELR-054", "ELR-055"),
@@ -128,6 +146,7 @@ class SourceRegister:
     manifest_policy: dict[str, Any]
     sources: tuple[RegisteredSource, ...]
     summary: dict[str, Any]
+    processing_outcomes: dict[str, Any]
 
 
 def _as_dict(value: Any) -> dict[str, Any]:
@@ -419,6 +438,9 @@ def load_source_register(path: Path) -> SourceRegister:
             )
     if problems:
         raise SourceRegisterError("; ".join(problems))
+    processing_outcomes = (
+        _as_dict(raw.get("processing_outcomes")) or dict(PROCESSING_OUTCOMES)
+    )
     return SourceRegister(
         schema_version=schema_version,
         register_id=register_id,
@@ -426,6 +448,7 @@ def load_source_register(path: Path) -> SourceRegister:
         manifest_policy=policy,
         sources=tuple(sorted(sources, key=lambda item: item.source_id)),
         summary=_summary(sources),
+        processing_outcomes=processing_outcomes,
     )
 
 
@@ -575,6 +598,7 @@ def build_source_register(
         },
         sources=tuple(sorted(sources, key=lambda item: item.source_id)),
         summary=_summary(tuple(sources)),
+        processing_outcomes=dict(PROCESSING_OUTCOMES),
     )
 
 
@@ -586,6 +610,7 @@ def register_to_dict(register: SourceRegister) -> dict[str, Any]:
         "manifest_policy": register.manifest_policy,
         "sources": [asdict(source) for source in register.sources],
         "summary": register.summary,
+        "processing_outcomes": register.processing_outcomes,
     }
 
 

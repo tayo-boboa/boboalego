@@ -107,6 +107,13 @@ class SourceRegisterLoaderTests(unittest.TestCase):
             self.assertEqual(source.source_id, "ELR-001")
             self.assertEqual(source.audience.declared, None)
             self.assertFalse(register.manifest_policy["mutates_manifest"])
+            self.assertTrue(
+                register.processing_outcomes["register_statuses_are_pre_processing"]
+            )
+            self.assertIn(
+                "extended-learning-extraction.json",
+                register.processing_outcomes["extraction_artifact"],
+            )
 
     def test_rejects_duplicate_source_ids(self) -> None:
         raw = minimal_register()

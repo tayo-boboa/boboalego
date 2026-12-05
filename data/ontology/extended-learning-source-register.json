@@ -3,6 +3,12 @@
     "mutates_manifest": false,
     "source_approval": "not_granted"
   },
+  "processing_outcomes": {
+    "authority": "Processing outcomes are recorded in the extraction and visual-description artifacts; those artifacts supersede the register's ocr_status and image_layer_status fields, which retain the pre-processing governance snapshot.",
+    "extraction_artifact": "data/ontology/extended-learning-extraction.json",
+    "register_statuses_are_pre_processing": true,
+    "visual_descriptions_artifact": "data/ontology/extended-learning-visual-descriptions.json"
+  },
   "register_id": "extended-learning-resources",
   "schema_version": "1.0",
   "scope": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources",
