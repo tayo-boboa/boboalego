@@ -67,6 +67,12 @@ class AnnotatedSourceUnit:
     review_state: str
     visual_review_status: str
     disposition: str
+    extraction_method: str
+    materials: str | None = None
+    time: str | None = None
+    age: str | None = None
+    safety: str | None = None
+    accessibility: str | None = None
 
 
 @dataclass(frozen=True)
@@ -105,6 +111,12 @@ def _field_value(value: Any) -> str:
     if isinstance(value, dict):
         return str(value.get("value", ""))
     return str(value) if value is not None else ""
+
+
+def _optional_str(value: Any) -> str | None:
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    return str(value)
 
 
 def _audience(raw: Any) -> AnnotationAudience:
@@ -147,6 +159,7 @@ def _summary(
 def _unit_from_research(
     raw: dict[str, Any],
     register: SourceRegister,
+    archived_source_ids: frozenset[str] = ARCHIVED_SOURCE_IDS,
 ) -> AnnotatedSourceUnit:
     source_id = str(raw.get("resource_id", ""))
     source = next(
@@ -154,7 +167,7 @@ def _unit_from_research(
     )
     alignment = (
         "comparative_only"
-        if source_id in ARCHIVED_SOURCE_IDS
+        if source_id in archived_source_ids
         else "not_established"
     )
     evidence = _dict(raw.get("evidence"))
@@ -194,7 +207,7 @@ def _unit_from_research(
         ),
         evidence=AnnotationEvidence(
             text_or_paraphrase=str(evidence.get("text_or_paraphrase", "")),
-            exact_locator=str(evidence.get("exact_locator", "")),
+            exact_locator=str(raw.get("source_locator", "")),
             review_state=str(evidence.get("review_state", "needs_review")),
         ),
         bioglow_alignment=alignment,
@@ -202,27 +215,41 @@ def _unit_from_research(
         review_state="needs_review",
         visual_review_status=source.visual_review_status,
         disposition=source.disposition,
+        extraction_method=source.extraction_method,
+        materials=_optional_str(raw.get("materials")),
+        time=_optional_str(raw.get("time")),
+        age=_optional_str(raw.get("age")),
+        safety=_optional_str(raw.get("safety")),
+        accessibility=_optional_str(raw.get("accessibility")),
     )
 
 
-def build_coach_archive_annotations(
+def build_source_annotations(
     root: Path,
     research_register_path: Path,
     register: SourceRegister,
+    *,
+    annotation_id: str,
+    target_source_ids: frozenset[str],
+    archived_source_ids: frozenset[str],
+    scope: str,
 ) -> CoachArchiveAnnotationBatch:
-    """Build deterministic coach/archive annotations from research units."""
+    """Build a deterministic source-annotation batch from research units."""
     _ = Path(root)  # source bytes are validated by the register seam
     research = json.loads(Path(research_register_path).read_text(encoding="utf-8"))
     raw_units = [
         unit
         for unit in _list(research.get("semantic_units"))
         if isinstance(unit, dict)
-        and unit.get("resource_id") in TARGET_SOURCE_IDS
+        and unit.get("resource_id") in target_source_ids
         and unit.get("unit_type") != "unit_group"
     ]
     units = tuple(
         sorted(
-            (_unit_from_research(unit, register) for unit in raw_units),
+            (
+                _unit_from_research(unit, register, archived_source_ids)
+                for unit in raw_units
+            ),
             key=lambda unit: unit.unit_id,
         )
     )
@@ -238,30 +265,52 @@ def build_coach_archive_annotations(
             review_state="needs_review",
         )
         for source in sorted(register.sources, key=lambda item: item.source_id)
-        if source.source_id in TARGET_SOURCE_IDS
+        if source.source_id in target_source_ids
     )
     return CoachArchiveAnnotationBatch(
         schema_version=SCHEMA_VERSION,
-        annotation_id=ANNOTATION_ID,
+        annotation_id=annotation_id,
         source_register_id=register.register_id,
-        scope="coach practices and archived FIRST comparisons",
+        scope=scope,
         sources=sources,
         units=units,
         summary=_summary(sources, units),
     )
 
 
-def load_coach_archive_annotations(
-    path: Path, register: SourceRegister
+def build_coach_archive_annotations(
+    root: Path,
+    research_register_path: Path,
+    register: SourceRegister,
 ) -> CoachArchiveAnnotationBatch:
-    """Load a coach/archive annotation batch and validate it against a register."""
+    """Build deterministic coach/archive annotations from research units."""
+    return build_source_annotations(
+        root,
+        research_register_path,
+        register,
+        annotation_id=ANNOTATION_ID,
+        target_source_ids=TARGET_SOURCE_IDS,
+        archived_source_ids=ARCHIVED_SOURCE_IDS,
+        scope="coach practices and archived FIRST comparisons",
+    )
+
+
+def load_source_annotations(
+    path: Path,
+    register: SourceRegister,
+    *,
+    annotation_id: str,
+    target_source_ids: frozenset[str],
+    archived_source_ids: frozenset[str],
+) -> CoachArchiveAnnotationBatch:
+    """Load and validate a source-annotation batch against a register."""
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise CoachArchiveAnnotationError("Annotation batch must be an object.")
     problems: list[str] = []
     if not str(raw.get("schema_version", "")).strip():
         problems.append("missing schema_version")
-    if str(raw.get("annotation_id", "")) != ANNOTATION_ID:
+    if str(raw.get("annotation_id", "")) != annotation_id:
         problems.append("unexpected annotation_id")
     if str(raw.get("source_register_id", "")) != register.register_id:
         problems.append("source_register_id does not match the register")
@@ -296,11 +345,11 @@ def load_coach_archive_annotations(
         alignment = str(unit.get("bioglow_alignment", ""))
         if alignment not in ALIGNMENTS:
             problems.append(f"unit {unit_id!r}: invalid alignment")
-        if source_id in ARCHIVED_SOURCE_IDS and alignment != "comparative_only":
+        if source_id in archived_source_ids and alignment != "comparative_only":
             problems.append(
                 f"unit {unit_id!r}: archived source must be comparative_only"
             )
-        if source_id not in ARCHIVED_SOURCE_IDS and alignment == "comparative_only":
+        if source_id not in archived_source_ids and alignment == "comparative_only":
             problems.append(
                 f"unit {unit_id!r}: non-archive source cannot be comparative_only"
             )
@@ -324,6 +373,13 @@ def load_coach_archive_annotations(
             problems.append(f"unit {unit_id!r}: visual review status mismatch")
         if any(key in unit for key in ("outcome_ids", "session_ids")):
             problems.append(f"unit {unit_id!r}: BIOGLOW alignment fields present")
+        if any(
+            key in unit
+            for key in ("regions", "image_layers", "ocr_blocks", "crop_layers")
+        ):
+            problems.append(
+                f"unit {unit_id!r}: OCR/image-layer annotation is out of scope"
+            )
         units.append(
             AnnotatedSourceUnit(
                 unit_id=unit_id,
@@ -377,6 +433,12 @@ def load_coach_archive_annotations(
                     unit.get("visual_review_status", "")
                 ),
                 disposition=str(unit.get("disposition", "")),
+                extraction_method=str(unit.get("extraction_method", "")),
+                materials=_optional_str(unit.get("materials")),
+                time=_optional_str(unit.get("time")),
+                age=_optional_str(unit.get("age")),
+                safety=_optional_str(unit.get("safety")),
+                accessibility=_optional_str(unit.get("accessibility")),
             )
         )
     if not units:
@@ -396,7 +458,7 @@ def load_coach_archive_annotations(
     expected = {
         source.source_id
         for source in register.sources
-        if source.source_id in TARGET_SOURCE_IDS
+        if source.source_id in target_source_ids
     }
     if covered != expected:
         missing = sorted(expected - covered)
@@ -437,6 +499,19 @@ def load_coach_archive_annotations(
         sources=coverage_tuple,
         units=units_tuple,
         summary=_summary(coverage_tuple, units_tuple),
+    )
+
+
+def load_coach_archive_annotations(
+    path: Path, register: SourceRegister
+) -> CoachArchiveAnnotationBatch:
+    """Load a coach/archive annotation batch and validate it against a register."""
+    return load_source_annotations(
+        path,
+        register,
+        annotation_id=ANNOTATION_ID,
+        target_source_ids=TARGET_SOURCE_IDS,
+        archived_source_ids=ARCHIVED_SOURCE_IDS,
     )
 
 
