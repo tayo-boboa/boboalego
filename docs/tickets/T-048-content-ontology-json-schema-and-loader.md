@@ -1,7 +1,7 @@
 # T-048 — Define and validate the content ontology contract
 
 - **Milestone:** M3
-- **Status:** Done (0014 contract plus 0015 v1.1 extension and release seam)
+- **Status:** Done (0014 contract, 0015 v1.1, 0017 v1.3, 0014A page → region)
 - **GitHub issue:** [#53](https://github.com/tayo-boboa/boboalego/issues/53)
 - **Parent:** T-047 / #52
 - **Depends on:** None
@@ -55,6 +55,24 @@ cross-source data remains in T-050; the Bag 7 rationale data remains in T-054.
 - `tests/test_content_batch_pilot.py` — 6 integration tests over the real 1.0 Session 5 ontology and Bag 7 vocabulary, including legacy unknown-audience exclusion, deterministic release, and the T-041 consumer record set.
 - Full suite, Ruff, and strict mypy pass.
 - The extension is additive: `data/ontology/session-5.json` remains version 1.0 and loads with audience `unknown`.
+
+## 1.3 and registry readiness (T-079 / 0014A)
+
+No further contract rework is needed to consume the complementary registry:
+
+- The schema `$id` is `.../1.3` and already defines the supplemental source
+  fields, structured profiles, source use, delivery lane, snapshot IDs, and
+  page/region unit types.
+- The loader now also accepts `page → region` parentage and page-based visual
+  locators, without changing slide → region behavior.
+- `data/ontology/session-5-complementary.json` validates against the JSON
+  Schema with **zero errors** and loads through the public loader.
+- The registry remains a separate source-of-truth register. The pilot merges it
+  by reference: six family sources, nine snapshot sources, 63 semantic units,
+  141 page units, and 103 region units. Merging the registry file itself into
+  the content ontology would duplicate governance state and is not required.
+- The 1.3 schema and loader support the batch; the remaining release action is
+  a branch merge/push, not another contract change.
 
 ## Blocked by
 
