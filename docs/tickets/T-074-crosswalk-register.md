@@ -1,7 +1,7 @@
 # T-074 — Separate crosswalk register
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#80](https://github.com/tayo-boboa/boboalego/issues/80)
 - **Parent:** T-070 / [#76](https://github.com/tayo-boboa/boboalego/issues/76)
 - **Depends on:** T-072
@@ -29,15 +29,29 @@ semantic units to Guide sessions/outcomes without putting `session_ids` or
 
 ## Acceptance criteria
 
-- [ ] A crosswalk validates and resolves its unit, session, and outcomes.
-- [ ] Dangling references are rejected.
-- [ ] A unit may have zero or many crosswalks.
-- [ ] `no_direct_outcome` is explicit and requires a reason.
-- [ ] A crosswalk cannot be approved unless the unit is approved and the
+- [x] A crosswalk validates and resolves its unit, session, and outcomes.
+- [x] Dangling references are rejected.
+- [x] A unit may have zero or many crosswalks.
+- [x] `no_direct_outcome` is explicit and requires a reason.
+- [x] A crosswalk cannot be approved unless the unit is approved and the
   evidence is reviewed.
-- [ ] No `session_ids`/`outcome_ids` appear on semantic units.
-- [ ] Unsupported alignment remains absent rather than guessed.
+- [x] No `session_ids`/`outcome_ids` appear on semantic units.
+- [x] Unsupported alignment remains absent rather than guessed.
+
+## Closeout evidence
+
+- `src/bioglow/crosswalks.py` adds the separate 1.0 crosswalk register with
+  stable IDs, unit/session/outcome resolution, explicit `no_direct_outcome`,
+  evidence validation, approval gating, and deterministic write/load seams.
+- `tests/test_crosswalks.py` adds 6 tests covering valid loads, dangling
+  unit/session/outcome references, explicit no-direct-outcome, approved-unit and
+  reviewed-evidence gating, duplicate IDs, and deterministic round trips.
+- Crosswalks remain outside semantic units; no `session_ids`/`outcome_ids` are
+  added to source units.
+- Full suite passes; Ruff passes; mypy passes for `crosswalks.py`. No source,
+  manifest, T-013, T-015, or T-041 artifact was modified.
 
 ## Blocked by
 
-- T-072 semantic-unit contract.
+- None for the register. T-075 owns release-seam consumption; T-015 remains the
+  course consumer.
