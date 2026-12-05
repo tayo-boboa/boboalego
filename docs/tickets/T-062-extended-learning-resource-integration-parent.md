@@ -22,6 +22,7 @@ engagement without changing BIOGLOW curriculum authority or T-041 constraints.
 - T-066 / [#73](https://github.com/tayo-boboa/boboalego/issues/73) — Optional learner activity, Six Bricks, puzzle, and template units.
 - T-067 / [#72](https://github.com/tayo-boboa/boboalego/issues/72) — Family-engagement semantic units and optional-family design.
 - T-068 / [#74](https://github.com/tayo-boboa/boboalego/issues/74) — OCR text and image-layer extraction for approved sources after rights review.
+- T-069 / [#75](https://github.com/tayo-boboa/boboalego/issues/75) — Reviewed visual descriptions for text-missing extracted page layers.
 
 ## Existing issue merge targets
 
