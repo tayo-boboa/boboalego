@@ -167,57 +167,21 @@
       "review_state": "needs_review",
       "short_description": "Twelve-column by eight-row grid. The top-left cell is green and the bottom-right cell is red; all other cells are white.",
       "source_id": "ELR-052"
-    },
-    {
-      "blank": true,
-      "elements": [],
-      "image_path": "data/media/extended-learning/ELR-053/page-3.png",
-      "image_sha256": "0e2638f3d207b5ae73c3d7b12fbca8561afd43602167822eaec57a58bd37b68a",
-      "layer_id": "ELR-053#p003",
-      "locator": {
-        "bbox": [
-          0.0,
-          0.0,
-          595.3200073242188,
-          841.9199829101562
-        ],
-        "layer": "page",
-        "page": 3
-      },
-      "method": "visual_review",
-      "review_state": "needs_review",
-      "short_description": "Blank white page with no visible content.",
-      "source_id": "ELR-053"
-    },
-    {
-      "blank": true,
-      "elements": [],
-      "image_path": "data/media/extended-learning/ELR-053/page-4.png",
-      "image_sha256": "0e2638f3d207b5ae73c3d7b12fbca8561afd43602167822eaec57a58bd37b68a",
-      "layer_id": "ELR-053#p004",
-      "locator": {
-        "bbox": [
-          0.0,
-          0.0,
-          595.3200073242188,
-          841.9199829101562
-        ],
-        "layer": "page",
-        "page": 4
-      },
-      "method": "visual_review",
-      "review_state": "needs_review",
-      "short_description": "Blank white page with no visible content.",
-      "source_id": "ELR-053"
     }
   ],
   "extraction_id": "extended-learning-extraction",
   "schema_version": "1.0",
   "source_register_id": "extended-learning-resources",
   "summary": {
-    "blank_layers": 2,
-    "described_layer_count": 8,
+    "blank_layers": 0,
+    "described_layer_count": 6,
     "described_visual_layers": 6,
-    "reviewed_layers": 0
+    "omitted_blank_layer_count": 2,
+    "omitted_blank_layer_ids": [
+      "ELR-053#p003",
+      "ELR-053#p004"
+    ],
+    "reviewed_layers": 0,
+    "text_missing_layer_count": 8
   }
 }

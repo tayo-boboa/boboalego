@@ -13,6 +13,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from bioglow.extended_extraction import load_extended_extraction  # noqa: E402
 from bioglow.source_register import load_source_register  # noqa: E402
 from bioglow.visual_descriptions import (  # noqa: E402
+    OMITTED_BLANK_LAYER_IDS,
     VisualDescriptionError,
     build_visual_descriptions,
     load_visual_descriptions,
@@ -44,16 +45,24 @@ class VisualDescriptionTests(unittest.TestCase):
             path.write_text(json.dumps(raw), encoding="utf-8")
             return load_visual_descriptions(path, self.extraction)
 
-    def test_covers_every_text_missing_layer(self) -> None:
+    def test_covers_every_reviewed_text_missing_layer(self) -> None:
         missing = {
             layer.layer_id
             for layer in self.extraction.layers
             if layer.text_method == "none"
         }
         described = {item.layer_id for item in self.batch.descriptions}
+        omitted = set(OMITTED_BLANK_LAYER_IDS)
 
-        self.assertEqual(described, missing)
-        self.assertEqual(len(described), 8)
+        self.assertEqual(described, missing - omitted)
+        self.assertEqual(len(described), 6)
+        self.assertEqual(len(missing), 8)
+        self.assertEqual(
+            self.batch.summary["text_missing_layer_count"], 8
+        )
+        self.assertEqual(
+            self.batch.summary["omitted_blank_layer_ids"], list(omitted)
+        )
 
     def test_descriptions_preserve_image_hash_and_locator(self) -> None:
         layers = {layer.layer_id: layer for layer in self.extraction.layers}
@@ -69,16 +78,18 @@ class VisualDescriptionTests(unittest.TestCase):
             self.assertFalse(hasattr(item, "bioglow_alignment"))
             self.assertFalse(hasattr(item, "ocr_text"))
 
-    def test_blank_pages_are_explicit(self) -> None:
-        blank = [
-            item for item in self.batch.descriptions if item.blank
-        ]
+    def test_blank_pages_are_explicitly_omitted(self) -> None:
         self.assertEqual(
-            {item.layer_id for item in blank},
+            {item.layer_id for item in self.batch.descriptions}
+            & set(OMITTED_BLANK_LAYER_IDS),
+            set(),
+        )
+        self.assertEqual(self.batch.summary["blank_layers"], 0)
+        self.assertEqual(self.batch.summary["omitted_blank_layer_count"], 2)
+        self.assertEqual(
+            set(self.batch.summary["omitted_blank_layer_ids"]),
             {"ELR-053#p003", "ELR-053#p004"},
         )
-        for item in blank:
-            self.assertEqual(item.elements, ())
 
     def test_loader_rejects_unknown_layer_and_duplicate(self) -> None:
         raw = copy.deepcopy(self.raw)
