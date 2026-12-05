@@ -7,6 +7,15 @@
 - **Spec:** 0003 §4; RET-01..RET-03; 0017 §4.2–4.5, §4.7; CMP-02, CMP-04, CMP-16
 - **Estimate:** 1 day (revised from 0.75 day for register/ontology compatibility)
 
+## Schema inputs
+
+- [T-071 / #79](https://github.com/tayo-boboa/boboalego/issues/79) — source-family and snapshot register 1.1. **Closed.**
+- [T-072 / #78](https://github.com/tayo-boboa/boboalego/issues/78) — semantic-unit register 1.1 with structured profiles. **Closed.**
+- [T-073 / #77](https://github.com/tayo-boboa/boboalego/issues/77) — content ontology 1.3 additive fields and compatibility. **Closed.**
+
+These artifacts are complete. This ticket consumes them; it does not reopen them
+or change RRF ranking.
+
 ## Goal
 
 Retrieve with vector and BM25, fuse, filter, and diversify across canonical Guide
