@@ -1,6 +1,6 @@
 # Specification Index
 
-- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52; 0015 approved for ticketing under #60; 0016 approved for ticketing under #68; 0017 approved for ticketing under #76
+- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52; 0015 approved for ticketing under #60; 0016 approved for ticketing under #68; 0017 approved for ticketing under #76; 0017B approved for ticketing under #76
 - **Date:** 2026-12-05
 
 ## Purpose
@@ -28,6 +28,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0015 | [Corpus-wide content and part ontology rollout](0015-corpus-wide-content-and-part-ontology-rollout.md) | Full curriculum/build/link source coverage, visual context, downstream consumption policy | Approved for ticketing; parent issue [#60](https://github.com/tayo-boboa/boboalego/issues/60), rollout issues #61–#67 |
 | 0016 | [Extended learning resources for course and family engagement](0016-extended-learning-resources-for-course-and-family-engagement.md) | Source-grounded facilitator practices, optional learner activities, family engagement, and supplemental resource governance | Approved for ticketing; ontology 1.2 contract via [#69](https://github.com/tayo-boboa/boboalego/issues/69); parent [#68](https://github.com/tayo-boboa/boboalego/issues/68) |
 | 0017 | [First-batch complementary-source integration](0017-first-batch-complementary-source-integration.md) | Six external source families, snapshots, semantic units, ontology 1.3, crosswalks, and course/family release with T-041 exclusion | Approved for ticketing; parent [#76](https://github.com/tayo-boboa/boboalego/issues/76), rollout #77–#83 |
+| 0017B | [Approved supplemental-unit retrieval and review evidence](0017b-approved-supplemental-unit-retrieval-and-review-evidence.md) | Explicit review evidence, retrieval-only approval, supplemental unit chunks, rights-pending gate, release exclusion | Approved for ticketing; parent [#76](https://github.com/tayo-boboa/boboalego/issues/76) |
 
 ## Reading order
 
@@ -39,6 +40,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 6. `0015` — approved corpus-wide rollout; follow its child-ticket blockers and source-approval rules.
 7. `0016` — approved extended-resource rollout; follow its child-ticket blockers, source-approval rules, and #15 amendment.
 8. `0017` — approved first-batch complementary-source integration; follow the T-070 parent and T-071–T-077 rollout tickets.
+9. `0017B` — approved retrieval-only indexing of reviewed complementary units; rights and release gates remain closed.
 
 ## Requirement ID conventions
 
