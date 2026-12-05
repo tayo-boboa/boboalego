@@ -1,6 +1,6 @@
 # Specification Index
 
-- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52; 0015 approved for ticketing under #60; 0016 approved for ticketing under #68
+- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52; 0015 approved for ticketing under #60; 0016 approved for ticketing under #68; 0017 approved for ticketing under #76
 - **Date:** 2026-12-05
 
 ## Purpose
@@ -27,6 +27,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0014 | [Curriculum content intent ontology](0014-curriculum-content-intent-ontology.md) | Cross-source curriculum ontology, pedagogical intent, outcomes, visual regions, Session 5 pilot | Approved; issue [#52](https://github.com/tayo-boboa/boboalego/issues/52) |
 | 0015 | [Corpus-wide content and part ontology rollout](0015-corpus-wide-content-and-part-ontology-rollout.md) | Full curriculum/build/link source coverage, visual context, downstream consumption policy | Approved for ticketing; parent issue [#60](https://github.com/tayo-boboa/boboalego/issues/60), rollout issues #61–#67 |
 | 0016 | [Extended learning resources for course and family engagement](0016-extended-learning-resources-for-course-and-family-engagement.md) | Source-grounded facilitator practices, optional learner activities, family engagement, and supplemental resource governance | Approved for ticketing; ontology 1.2 contract via [#69](https://github.com/tayo-boboa/boboalego/issues/69); parent [#68](https://github.com/tayo-boboa/boboalego/issues/68) |
+| 0017 | [First-batch complementary-source integration](0017-first-batch-complementary-source-integration.md) | Six external source families, snapshots, semantic units, ontology 1.3, crosswalks, and course/family release with T-041 exclusion | Approved for ticketing; parent [#76](https://github.com/tayo-boboa/boboalego/issues/76), rollout #77–#83 |
 
 ## Reading order
 
@@ -37,6 +38,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 5. `0002`–`0014` — approved subsystem contracts and pilots.
 6. `0015` — approved corpus-wide rollout; follow its child-ticket blockers and source-approval rules.
 7. `0016` — approved extended-resource rollout; follow its child-ticket blockers, source-approval rules, and #15 amendment.
+8. `0017` — approved first-batch complementary-source integration; follow the T-070 parent and T-071–T-077 rollout tickets.
 
 ## Requirement ID conventions
 
@@ -58,6 +60,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | `CIO-*` | Curriculum content intent ontology |
 | `CORP-*` | Corpus-wide content and part ontology rollout |
 | `ELR-*` | Extended learning resource integration |
+| `CMP-*` | First-batch complementary-source integration |
 
 ## Traceability
 
@@ -65,13 +68,13 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 |---|---|
 | FR-01–FR-03 | 0005, 0006 |
 | FR-04–FR-08 | 0003, 0005 |
-| FR-09–FR-10 | 0003, 0005, 0010, 0013; 0011 enables reuse without expanding game scope; 0016 governs reviewed supplemental course resources |
+| FR-09–FR-10 | 0003, 0005, 0010, 0013; 0011 enables reuse without expanding game scope; 0016 governs reviewed supplemental course resources; 0017 governs the six complementary source families |
 | FR-11–FR-13 | 0007 |
-| FR-14 | 0005, 0006, 0010; 0016 keeps family participation optional |
+| FR-14 | 0005, 0006, 0010; 0016 keeps family participation optional; 0017 adds the family-engagement release consumer |
 | FR-15 | 0006, 0009 |
 | FR-16–FR-17 | 0002 |
 | FR-18–FR-19 | 0003, 0009 |
-| FR-20 | 0002, 0005, 0011, 0012, 0013; 0016 governs reviewed supplemental resources |
+| FR-20 | 0002, 0005, 0011, 0012, 0013; 0016 governs reviewed supplemental resources; 0017 governs snapshots and structured complementary-source units |
 | FR-21 | 0004 |
 | FR-22 | 0003, 0009 |
 | FR-23 | 0009 |

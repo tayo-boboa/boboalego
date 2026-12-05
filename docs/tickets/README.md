@@ -3,7 +3,7 @@
 - **Status:** Active
 - **Source:** `docs/spec/`
 - **Rule:** one ticket, one reviewable change; do not start a ticket whose dependencies are open.
-- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Spec 0015 is tracked by #60; T-055–T-061 are its rollout tickets. Spec 0016 is approved for ticketing; T-062 (#68) is its parent under #60, with T-063–T-067 (#70, #69, #71, #73, #72).
+- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Spec 0015 is tracked by #60; T-055–T-061 are its rollout tickets. Spec 0016 is approved for ticketing; T-062 (#68) is its parent under #60, with T-063–T-069 (#70, #69, #71, #73, #72, #74, #75). Spec 0017 is approved for ticketing; T-070 (#76) is its parent, with T-071–T-077 (#79, #78, #77, #80, #83, #82, #81).
 
 ## Status legend
 
@@ -51,6 +51,12 @@ T-064 (#69) can run in parallel; T-065 (#71), T-066 (#73), and T-067 (#72)
 follow once both are complete. T-068 (#74) covers OCR/image-layer processing
 only after owner rights/source approval. Course-plan integration is amended into
 #15/T-015, not a duplicate ticket. T-041/#41 remains unchanged.
+
+**Approved 0017 waves:** T-070 (#76) is the parent. Wave 1: T-071 (#79).
+Wave 2: T-072 (#78). Wave 3: T-073 (#77), T-074 (#80). Wave 4: T-075 (#83),
+T-076 (#82). Wave 5: T-077 (#81). Course-authoring consumption merges into
+#15/T-015; T-041/#41 and T-013/#13 remain unchanged. T-062/#68 is closed and
+must not be reopened.
 
 **Wave 6:** T-012, T-014, T-026, T-029, T-044
 
@@ -129,12 +135,20 @@ only after owner rights/source approval. Course-plan integration is amended into
 | [T-067](T-067-extended-resource-family-engagement.md) | [#72](https://github.com/tayo-boboa/boboalego/issues/72) | Model optional family-engagement resources | M3 | T-063, T-064 | 0016; ELR-03..ELR-05, ELR-09..ELR-10 | TBD | Done |
 | [T-068](T-068-extended-resource-ocr-and-image-layers.md) | [#74](https://github.com/tayo-boboa/boboalego/issues/74) | Extract OCR text and image layers for approved extended resources | M3 | T-063, T-064, owner source approval | 0016; ELR-01..ELR-03, ELR-08, ELR-15 | TBD | Done |
 | [T-069](T-069-extended-resource-visual-descriptions.md) | [#75](https://github.com/tayo-boboa/boboalego/issues/75) | Add reviewed visual descriptions for extracted page layers | M3 | T-068 | 0016; ELR-03..ELR-05, ELR-08 | TBD | Done |
+| [T-070](T-070-first-batch-complementary-source-integration-parent.md) | [#76](https://github.com/tayo-boboa/boboalego/issues/76) | First-batch complementary-source integration (parent) | M3 | Owner approval | 0017 | TBD | Todo |
+| [T-071](T-071-source-family-and-snapshot-register.md) | [#79](https://github.com/tayo-boboa/boboalego/issues/79) | Source-family and snapshot register 1.1 | M3 | T-070 | 0017; CMP-01..CMP-03, CMP-07, CMP-08, CMP-14 | TBD | Todo |
+| [T-072](T-072-semantic-unit-register-1-1.md) | [#78](https://github.com/tayo-boboa/boboalego/issues/78) | Semantic-unit register 1.1 with structured profiles | M3 | T-071 | 0017; CMP-04, CMP-06, CMP-17 | TBD | Todo |
+| [T-073](T-073-content-ontology-1-3.md) | [#77](https://github.com/tayo-boboa/boboalego/issues/77) | Content ontology 1.3 additive fields and compatibility | M3 | T-071, T-072 | 0017; CMP-05, CMP-07, CMP-13, CMP-16 | TBD | Todo |
+| [T-074](T-074-crosswalk-register.md) | [#80](https://github.com/tayo-boboa/boboalego/issues/80) | Separate crosswalk register | M3 | T-072 | 0017; CMP-09 | TBD | Todo |
+| [T-075](T-075-release-seam-course-family-child-game.md) | [#83](https://github.com/tayo-boboa/boboalego/issues/83) | Release seam for course, family, and child-game consumers | M3 | T-073, T-074 | 0017; CMP-10..CMP-13, CMP-16 | TBD | Todo |
+| [T-076](T-076-populate-six-source-families-and-units.md) | [#82](https://github.com/tayo-boboa/boboalego/issues/82) | Populate six source families and 63 candidate units | M3 | T-071..T-074 | 0017; CMP-01, CMP-04, CMP-15, CMP-17 | TBD | Todo |
+| [T-077](T-077-coverage-determinism-and-tests.md) | [#81](https://github.com/tayo-boboa/boboalego/issues/81) | Coverage, deterministic rebuild, and full tests | M3 | T-075, T-076 | 0017; CMP-14, CMP-15, CMP-18 | TBD | Todo |
 
 ## Gate
 
 T-002 (Python 3.12 environment) blocks all implementation tickets except documentation and ticket maintenance.
 
-GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; other ticket drafts have no issue number until approved.
+GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; spec 0016 tickets T-062–T-069 are complete under #68; spec 0017 tickets T-070–T-077 are approved and published under #76. Other ticket drafts have no issue number until approved.
 
 ## Traceability
 
