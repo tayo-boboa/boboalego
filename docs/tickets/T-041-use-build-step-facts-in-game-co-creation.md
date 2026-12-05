@@ -10,6 +10,7 @@
 - **Related:** T-056/T-060 build ontologies; T-063/T-068/T-069 archive
   evidence; T-079 Session 5 complementary pilot; T-080 shared supplemental
   registry references
+- **Content design:** [`docs/design/t041-game-co-creation-content-plan.md`](../design/t041-game-co-creation-content-plan.md)
 - **Estimate:** TBD
 
 ## Goal
@@ -18,6 +19,11 @@ Ground the existing game co-creation flow in stored, source-located build-step
 facts and approved part-selection rationale from the content ontology 1.3
 artifacts. This is a data-consumption change only: it adds no game mechanics,
 UI, scoring, assessment, or runtime vision.
+
+The session-by-session content direction is documented in the linked design
+plan. It contains ten candidate co-create flows and up to three coach-led lab
+extensions. It is design content, not approval or a release payload; the T-041
+acceptance criteria below remain authoritative.
 
 ## New content-ontology integration
 
@@ -65,6 +71,20 @@ shape:
   and costed.
 - Add regression coverage for 1.3 eligibility, rationale review states,
   supplemental-source exclusion, and legacy 1.0–1.2 compatibility.
+
+## Content-design plan
+
+The linked design draft defines one interactive co-create flow for each of
+Sessions 1–10 and three optional lab candidates (Sessions 1, 5, and 6). It uses
+the Guide outcomes and source locators, with four bounded turns, Sprout/Builder
+variants, optional voice as an adapter, and no score or competition.
+
+The lab candidates are **not release-ready**: available media is limited to
+source-page/step references; native part-image files are absent in the current
+workspace and the 277 inventory elements have no reviewed build-concept links.
+Their part identities/image assets remain unresolved. Complementary/extended
+sources are coach-only references, not child-facing content. T-041 must keep
+the existing T-075 eligibility and inventory gates.
 
 ## Out of scope
 
