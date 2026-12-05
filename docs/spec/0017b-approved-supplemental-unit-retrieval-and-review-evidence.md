@@ -260,7 +260,7 @@ No product decision remains for retrieval indexing; the open items block release
 
 ## 12. Ticket plan
 
-Suggested ticket: **T-081 — Index approved supplemental units with review evidence**
+Ticket: **T-081 — Index approved supplemental units with review evidence** ([#90](https://github.com/tayo-boboa/boboalego/issues/90))
 
 - **Parent:** T-070 / #76
 - **Depends on:** T-071 / #79, T-072 / #78, T-076 / #82, T-013 / #13
