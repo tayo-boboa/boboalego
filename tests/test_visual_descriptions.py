@@ -61,7 +61,7 @@ class VisualDescriptionTests(unittest.TestCase):
             self.batch.summary["text_missing_layer_count"], 8
         )
         self.assertEqual(
-            self.batch.summary["omitted_blank_layer_ids"], list(omitted)
+            set(self.batch.summary["omitted_blank_layer_ids"]), omitted
         )
 
     def test_descriptions_preserve_image_hash_and_locator(self) -> None:
@@ -73,10 +73,21 @@ class VisualDescriptionTests(unittest.TestCase):
             self.assertEqual(item.image_path, layer.image_path)
             self.assertEqual(item.locator, layer.locator)
             self.assertEqual(item.method, "visual_review")
-            self.assertEqual(item.review_state, "needs_review")
+            self.assertEqual(item.review_state, "reviewed")
             self.assertTrue(item.short_description)
             self.assertFalse(hasattr(item, "bioglow_alignment"))
             self.assertFalse(hasattr(item, "ocr_text"))
+
+    def test_owner_approval_is_recorded_for_all_six(self) -> None:
+        self.assertEqual(self.batch.summary["reviewed_layers"], 6)
+        self.assertEqual(self.batch.summary["needs_review_layers"], 0)
+        self.assertEqual(self.batch.approval["reviewer"], "owner")
+        self.assertEqual(self.batch.approval["date"], "2026-12-05")
+        self.assertTrue(self.batch.approval["statement"])
+        self.assertEqual(
+            {item.review_state for item in self.batch.descriptions},
+            {"reviewed"},
+        )
 
     def test_blank_pages_are_explicitly_omitted(self) -> None:
         self.assertEqual(
@@ -110,6 +121,22 @@ class VisualDescriptionTests(unittest.TestCase):
 
         raw = copy.deepcopy(self.raw)
         raw["descriptions"][0]["locator"] = {}
+        with self.assertRaises(VisualDescriptionError):
+            self.load_modified(raw)
+
+    def test_loader_rejects_missing_approval_or_bad_review_state(self) -> None:
+        raw = copy.deepcopy(self.raw)
+        del raw["approval"]
+        with self.assertRaises(VisualDescriptionError):
+            self.load_modified(raw)
+
+        raw = copy.deepcopy(self.raw)
+        raw["approval"]["reviewer"] = ""
+        with self.assertRaises(VisualDescriptionError):
+            self.load_modified(raw)
+
+        raw = copy.deepcopy(self.raw)
+        raw["descriptions"][0]["review_state"] = "needs_review"
         with self.assertRaises(VisualDescriptionError):
             self.load_modified(raw)
 

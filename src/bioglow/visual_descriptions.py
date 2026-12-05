@@ -123,6 +123,28 @@ DESCRIPTION_SEEDS: dict[str, dict[str, Any]] = {
 # omission is visible instead of silent.
 OMITTED_BLANK_LAYER_IDS = ("ELR-053#p003", "ELR-053#p004")
 
+# The owner approved these six descriptions on 2026-12-05. Any future seed is
+# added as `needs_review` until a separate owner review moves it here.
+REVIEWED_LAYER_IDS = frozenset(
+    {
+        "ELR-001#p001",
+        "ELR-032#p001",
+        "ELR-035#p003",
+        "ELR-035#p005",
+        "ELR-035#p006",
+        "ELR-052#p001",
+    }
+)
+OWNER_APPROVAL = {
+    "reviewer": "owner",
+    "date": "2026-12-05",
+    "scope": "six remaining visual descriptions",
+    "statement": (
+        "Owner approved the six visual descriptions. Curriculum alignment, "
+        "audience fit, and any child-facing release remain separate decisions."
+    ),
+}
+
 
 class VisualDescriptionError(ValueError):
     """Raised when visual descriptions fail validation."""
@@ -150,6 +172,7 @@ class VisualDescriptionBatch:
     source_register_id: str
     descriptions: tuple[VisualDescription, ...]
     summary: dict[str, Any]
+    approval: dict[str, Any]
 
 
 def _summary(
@@ -167,6 +190,9 @@ def _summary(
         "omitted_blank_layer_ids": list(omitted_blank_layer_ids),
         "reviewed_layers": sum(
             1 for item in descriptions if item.review_state == "reviewed"
+        ),
+        "needs_review_layers": sum(
+            1 for item in descriptions if item.review_state == "needs_review"
         ),
         "text_missing_layer_count": text_missing_layer_count,
     }
@@ -204,7 +230,11 @@ def _from_layer(
         elements=elements,
         blank=blank,
         method="visual_review",
-        review_state="needs_review",
+        review_state=(
+            "reviewed"
+            if layer.layer_id in REVIEWED_LAYER_IDS
+            else "needs_review"
+        ),
     )
 
 
@@ -222,11 +252,13 @@ def build_visual_descriptions(
     unknown_omissions = omitted_blank_ids - missing_ids
     overlap = described_ids & omitted_blank_ids
     uncovered = missing_ids - described_ids - omitted_blank_ids
-    if extra or unknown_omissions or overlap or uncovered:
+    unknown_reviews = set(REVIEWED_LAYER_IDS) - described_ids
+    if extra or unknown_omissions or overlap or uncovered or unknown_reviews:
         raise VisualDescriptionError(
             f"description coverage mismatch extra={sorted(extra)} "
             f"unknown_omissions={sorted(unknown_omissions)} "
-            f"overlap={sorted(overlap)} uncovered={sorted(uncovered)}"
+            f"overlap={sorted(overlap)} uncovered={sorted(uncovered)} "
+            f"unknown_reviews={sorted(unknown_reviews)}"
         )
     descriptions = tuple(
         sorted(
@@ -247,6 +279,7 @@ def build_visual_descriptions(
         summary=_summary(
             descriptions, len(missing), OMITTED_BLANK_LAYER_IDS
         ),
+        approval=dict(OWNER_APPROVAL),
     )
 
 
@@ -293,8 +326,11 @@ def load_visual_descriptions(
             problems.append(f"description {layer_id!r}: locator mismatch")
         if str(item.get("method", "")) != "visual_review":
             problems.append(f"description {layer_id!r}: method must be visual_review")
-        if str(item.get("review_state", "")) != "needs_review":
-            problems.append(f"description {layer_id!r}: must remain needs_review")
+        review_state = str(item.get("review_state", ""))
+        if review_state not in {"needs_review", "reviewed"}:
+            problems.append(
+                f"description {layer_id!r}: invalid review_state {review_state!r}"
+            )
         blank = bool(item.get("blank", False))
         elements = tuple(str(value) for value in item.get("elements", []))
         if not str(item.get("short_description", "")).strip():
@@ -326,7 +362,7 @@ def load_visual_descriptions(
                 elements=elements,
                 blank=blank,
                 method=str(item.get("method", "")),
-                review_state=str(item.get("review_state", "")),
+                review_state=review_state,
             )
         )
     seen: set[str] = set()
@@ -345,6 +381,25 @@ def load_visual_descriptions(
     omitted = set(OMITTED_BLANK_LAYER_IDS)
     if omitted - missing:
         problems.append("omitted blank layers are not text-missing layers")
+    reviewed = {
+        item.layer_id
+        for item in descriptions
+        if item.review_state == "reviewed"
+    }
+    if reviewed != set(REVIEWED_LAYER_IDS):
+        problems.append(
+            "reviewed layers do not match owner approval "
+            f"missing={sorted(set(REVIEWED_LAYER_IDS) - reviewed)} "
+            f"extra={sorted(reviewed - set(REVIEWED_LAYER_IDS))}"
+        )
+    approval = raw.get("approval")
+    if reviewed:
+        if not isinstance(approval, dict):
+            problems.append("missing owner approval block")
+        else:
+            for key in ("reviewer", "date", "scope", "statement"):
+                if not str(approval.get(key, "")).strip():
+                    problems.append(f"approval block missing {key}")
     if problems:
         raise VisualDescriptionError("; ".join(problems))
     descriptions_tuple = tuple(
@@ -357,6 +412,7 @@ def load_visual_descriptions(
         source_register_id=str(raw.get("source_register_id", "")),
         descriptions=descriptions_tuple,
         summary=_summary(descriptions_tuple, len(missing), OMITTED_BLANK_LAYER_IDS),
+        approval=dict(approval) if isinstance(approval, dict) else {},
     )
 
 
@@ -368,6 +424,7 @@ def visual_descriptions_to_dict(batch: VisualDescriptionBatch) -> dict[str, Any]
         "source_register_id": batch.source_register_id,
         "descriptions": [asdict(item) for item in batch.descriptions],
         "summary": batch.summary,
+        "approval": batch.approval,
     }
 
 
