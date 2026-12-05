@@ -1,0 +1,2666 @@
+{
+  "coverage": [
+    {
+      "reason": "Guide pages 10-15 supply Session 1-3 outcomes; team planning pages are coach-only.",
+      "source_kind": "guide",
+      "status": "covered",
+      "unit_ids": [
+        "team-reviewing-flowchart#p001",
+        "team-scope-sequence#p001"
+      ]
+    },
+    {
+      "reason": "Intro and Sessions 1-3 decks only; Sessions 4-10 are outside this batch.",
+      "source_kind": "slides",
+      "status": "covered",
+      "unit_ids": [
+        "slides-intro#s01",
+        "slides-intro#s02",
+        "slides-intro#s03",
+        "slides-intro#s04",
+        "slides-intro#s05",
+        "slides-intro#s06",
+        "slides-intro#s07",
+        "slides-intro#s08",
+        "slides-intro#s09",
+        "slides-intro#s10",
+        "slides-intro#s11",
+        "slides-intro#s12",
+        "slides-intro#s13",
+        "slides-intro#s14",
+        "slides-1#s01",
+        "slides-1#s02",
+        "slides-1#s03",
+        "slides-1#s04",
+        "slides-1#s05",
+        "slides-1#s06",
+        "slides-1#s07",
+        "slides-1#s08",
+        "slides-1#s09",
+        "slides-1#s10",
+        "slides-1#s11",
+        "slides-1#s12",
+        "slides-1#s13",
+        "slides-2#s01",
+        "slides-2#s02",
+        "slides-2#s03",
+        "slides-2#s04",
+        "slides-2#s05",
+        "slides-2#s06",
+        "slides-2#s07",
+        "slides-2#s08",
+        "slides-2#s09",
+        "slides-2#s10",
+        "slides-2#s11",
+        "slides-2#s12",
+        "slides-2#s13",
+        "slides-3#s01",
+        "slides-3#s02",
+        "slides-3#s03",
+        "slides-3#s04",
+        "slides-3#s05",
+        "slides-3#s06",
+        "slides-3#s07",
+        "slides-3#s08",
+        "slides-3#s09",
+        "slides-3#s10",
+        "slides-3#s11",
+        "slides-3#s12"
+      ]
+    },
+    {
+      "reason": "Relevant Session 1-3 notebook pages are included.",
+      "source_kind": "notebook",
+      "status": "covered",
+      "unit_ids": [
+        "student-engineering-book#p008",
+        "student-engineering-book#p011",
+        "student-engineering-book#p012",
+        "student-engineering-book#p013",
+        "student-engineering-book#p030"
+      ]
+    },
+    {
+      "reason": "No transcript extraction is available for the intro/Session 1-3 facilitator videos.",
+      "source_kind": "transcript",
+      "status": "unavailable",
+      "unit_ids": []
+    },
+    {
+      "reason": "Session 1 tree-build records are outside this text batch.",
+      "source_kind": "build",
+      "status": "not_applicable",
+      "unit_ids": []
+    },
+    {
+      "reason": "T-057 link candidates remain unapproved; no link sections are released.",
+      "source_kind": "link",
+      "status": "needs_review",
+      "unit_ids": []
+    },
+    {
+      "reason": "Visual regions for these decks are not typed yet; no visual claims are released.",
+      "source_kind": "vision",
+      "status": "needs_review",
+      "unit_ids": []
+    },
+    {
+      "reason": "Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.",
+      "source_kind": "supplemental",
+      "status": "needs_review",
+      "unit_ids": []
+    }
+  ],
+  "governance": [],
+  "outcomes": [
+    {
+      "locator": {
+        "chunk_id": "session-guide#p010#c02",
+        "page": 10
+      },
+      "outcome_id": "outcome-1-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p010#c02",
+        "page": 10
+      },
+      "outcome_id": "outcome-1-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will build the tree model from the Explore Set."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p010#c02",
+        "page": 10
+      },
+      "outcome_id": "outcome-1-3",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will share what they built to tell their story."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p012#c02",
+        "page": 12
+      },
+      "outcome_id": "outcome-2-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will build the animals from the Explore set."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p012#c02",
+        "page": 12
+      },
+      "outcome_id": "outcome-2-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will create new animals."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p014#c02",
+        "page": 14
+      },
+      "outcome_id": "outcome-3-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will build the LEGO model from the lesson and explore sensor blocks."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p014#c02",
+        "page": 14
+      },
+      "outcome_id": "outcome-3-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will learn about how biologists detect animals in the rainforest."
+    }
+  ],
+  "program_purpose": "To transform our culture by creating a world where science and technology are celebrated and young people dream of becoming science and technology leaders.",
+  "schema_version": "1.3",
+  "sessions": [
+    {
+      "number": 1,
+      "outcome_ids": [
+        "outcome-1-1",
+        "outcome-1-2",
+        "outcome-1-3"
+      ],
+      "session_id": "session-1",
+      "title": "Canopy Connections"
+    },
+    {
+      "number": 2,
+      "outcome_ids": [
+        "outcome-2-1",
+        "outcome-2-2"
+      ],
+      "session_id": "session-2",
+      "title": "Creature Creators"
+    },
+    {
+      "number": 3,
+      "outcome_ids": [
+        "outcome-3-1",
+        "outcome-3-2"
+      ],
+      "session_id": "session-3",
+      "title": "Animal Alarm"
+    }
+  ],
+  "sources": [
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "curriculum_authority",
+      "kind": "guide",
+      "label": "bioglow-Team-Session-Guide.pdf",
+      "rights_status": "provided",
+      "source_hash": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
+      "source_id": "session-guide"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-intro.pptx",
+      "rights_status": "provided",
+      "source_hash": "ecdff655537ea1f7a8a9e3da7af3fbc0f85581ececb6d843bf36ee9d116cbfa9",
+      "source_id": "slides-intro"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-1.pptx",
+      "rights_status": "provided",
+      "source_hash": "a86a0a8c9a878a844f3ec7812c78caefb75e0abb3c7f599836e8e5638b765a60",
+      "source_id": "slides-1"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-2.pptx",
+      "rights_status": "provided",
+      "source_hash": "19d991b0f7a5115d456e5698c7ec0f792334f16a99286bbae3bb00f127f549cf",
+      "source_id": "slides-2"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-3.pptx",
+      "rights_status": "provided",
+      "source_hash": "cc7c8b03c3cab17a13ce20c154d075d21ab444d3532507900ad5a50e2a7637dd",
+      "source_id": "slides-3"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "student_task_source",
+      "kind": "notebook",
+      "label": "bioglow-student-engineering-book.pdf",
+      "rights_status": "provided",
+      "source_hash": "5435cc0e815c947fbb4ed9d25dfc5d14fcfb30d7beb4e4e090994f46d9a1083b",
+      "source_id": "student-engineering-book"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "supplemental",
+      "kind": "guide",
+      "label": "fll-explore-bioglow-reviewing-flowchart.pdf",
+      "rights_status": "provided",
+      "source_hash": "1d44224ceededcc01d5f2135d35b8a28643f0a97433ba7ab9578e978253ef98b",
+      "source_id": "team-reviewing-flowchart"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "supplemental",
+      "kind": "guide",
+      "label": "scope-sequence-fle-30-hour-option.pdf",
+      "rights_status": "provided",
+      "source_hash": "158d6ac96ad7d833ff883f6bb24ce5052b1ca8c2358d01b75edd6f7612975e54",
+      "source_id": "team-scope-sequence"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-Intro.mp4",
+      "rights_status": "provided",
+      "source_hash": "2b530c988fb803a630ee16958456230c07f0f4d9518633dca346da19fd484bf4",
+      "source_id": "video-intro"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-1.mp4",
+      "rights_status": "provided",
+      "source_hash": "63d41fe51e76577e71662ba5c489013e7720a32c88f0d7947ee26c0db65a689b",
+      "source_id": "video-1"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-2.mp4",
+      "rights_status": "provided",
+      "source_hash": "4f604830b81d84f8f98b2a990d5c1ad07ac64f59c4426770afcdf638e0ee0f7e",
+      "source_id": "video-2"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-3.mp4",
+      "rights_status": "provided",
+      "source_hash": "636f1a9ebf1b156ad10cc4646a04852a18c192ec3cc827d28fa479e5ad30ef85",
+      "source_id": "video-3"
+    }
+  ],
+  "supplemental_registry_refs": [
+    {
+      "coverage_id": "complementary-source-coverage",
+      "coverage_schema_version": "1.0",
+      "page_annotations_id": "complementary-source-page-annotations",
+      "page_annotations_schema_version": "1.0",
+      "registry_id": "complementary-learning-resources",
+      "schema_version": "1.1",
+      "semantic_units_annotation_id": "complementary-source-semantic-units",
+      "semantic_units_schema_version": "1.1",
+      "snapshot_ids": [
+        "XLR-001-S001",
+        "XLR-002-S001",
+        "XLR-003-S001",
+        "XLR-004-S001",
+        "XLR-004-S002",
+        "XLR-005-S001",
+        "XLR-005-S002",
+        "XLR-006-S001",
+        "XLR-006-S002"
+      ],
+      "source_family_ids": [
+        "XLR-001",
+        "XLR-002",
+        "XLR-003",
+        "XLR-004",
+        "XLR-005",
+        "XLR-006"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "opening",
+        "what": "INTRODUCTION Let’s Get Started"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Show the example and explain what it represents.",
+        "learner_action": "Observe and describe the example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "orientation",
+        "what": "INTRODUCTION — slide 2 Explore Story"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Show the example and explain what it represents.",
+        "learner_action": "Observe and describe the example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "orientation",
+        "what": "INTRODUCTION — slide 3 Explore Story"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Show the example and explain what it represents.",
+        "learner_action": "Observe and describe the example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "orientation",
+        "what": "INTRODUCTION — slide 4 Explore Story"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "program overview",
+        "what": "Explore the Challenge Learn about Core Values Team Journey Working in Teams Together with your teammates, you will: Discover real-world challenges and opportunities in this season’s theme. Create a team model and program"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Show the example and explain what it represents.",
+        "learner_action": "Observe and describe the example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "program overview",
+        "what": "Create Team Model Engineering Design Process Explore Test Create Share During each session, they will experience the engineering design process. There is no set order for this process, and they may go through each part s"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Show the example and explain what it represents.",
+        "learner_action": "Observe and describe the example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "program overview",
+        "what": "Celebrate at Festival Make Team Poster Team Journey Working in Teams Together with your teammates, you will: Discover real-world challenges and opportunities in this season’s theme. Create a team model and program it to"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "team roles",
+        "what": "Material Manager Gathers materials needed for the session and returns materials at end of session. Reporter Captures the team’s journey by taking pictures or notes that can be used at the festival event. Builder Assemble"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "setup",
+        "what": "Write your Team Name and Members names in your Engineering Notebook, page 3. Now it is time to form teams of students and write their names and their team name in their Engineering Notebook, page 3."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "goal setting",
+        "what": "Write your goals in your Engineering Notebook, page 6. My goals for the season are... Have the students reflect on what they think they want to learn with FIRST LEGO League Explore this season. Write these down in your E"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "Core Values",
+        "what": "DISCOVERY INCLUSION INNOVATION TEAMWORK IMPACT FUN Throughout the season you will have your students refer back to page 7 of their Engineering Notebook to provide examples of how they demonstrated each Core Value. Draw o"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "materials",
+        "what": "BIOGLOWTM Explore Set Each session lists the materials needed. You might provide any instructions your students need about managing materials during the Explore sessions. Material Management Place any extra or found LEGO"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s13#c01",
+        "slide": 13
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Show the example and explain what it represents.",
+        "learner_action": "Observe and describe the example.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "media",
+        "what": "UNEARTHEDTM Visit the FIRST LEGO League YouTube Channel for more videos. Click \"Play\" to view the 2026-2027 BIOGLOWTM Season Playlist."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s13",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-intro#s14#c01",
+        "slide": 14
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Intro deck orientation; no numbered Session 1–3 Guide outcome applies.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-intro",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-intro#s14",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 1 | Canopy Connections I can work with my team using discovery to explore the BIOGLOWTM theme and share what I know about biodiversity. I can work with my team to build the tree model. I can work with my team to"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "Can your team provide examples of how they have used discovery? We explore new skills and ideas. Introduction - Let’s Discover (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition for discovery to the"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Biodiversity: the many different types of plant and animal life on Earth Canopy: a giant, leafy room that covers a forest Habitat: a plant or animal's natural home Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What do you know about the rainforest and biodiversity? What does a wildlife biologist do? What do you think is happening in the Explore Story? Each session has Guiding Questions that can be shared to frame the session."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "Explore Story",
+        "what": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "notebook response",
+        "what": "Share what you know about animals in rainforests with your team. Write or draw what your team shared in your Engineering Notebook on page 8. Activity 1 Tasks Look at the Explore story on page 4. Look closely at each pict"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What are the different layers of the rainforest? What kinds of animals live in trees? Why do you think some animals live on the forest floor while others live high up in the canopy? Each session has Guiding Questions tha"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "tree build",
+        "what": "Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "habitat discussion",
+        "what": "Talk about what animals live on the forest floor and in the canopy. Draw a picture of the animals your team talked about on page 9 of your Engineering Notebook. Activity 2 Tasks Build the tree model from the Explore Set"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Change the tree model by moving the leaves to new places. Challenge Change the tree model by moving the leaves to new places. Draw or describe the animals you talked about with your team. Session Tips The layers of the r"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-3"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you built. What do you think happened in the Explore Story? What do you know about rainforests? What animals might live in your tree? Share Have the team share with the whole room: Talk about what they think h"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Wildlife Biologist A wildlife biologist is a scientist who studies wild animals and their homes. They investigate what animals eat, how they behave, and what keeps them healthy. Their main goal is to protect creatures an"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-1#s13#c01",
+        "slide": 13
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers • Keep the tree model assembled for use in future sessions! You may wish to play a video or song during clean up time Link on GoNoodle:. https://family.gonoodle.com/activities/clean-up Link on Y"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-1",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-1#s13",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 2 | Creature Creators I can work with my team to build the animals from the Explore Set. I can work with my team to create new animals. Students will build the different animal models and learn about their differ"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the term biodiversity & habitat and review what wildlife biologists do. ​"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Camouflage: a special way that animals use their colors, patterns, or body shapes to blend right into their surroundings Behaviors: the way an animal or plant acts or behaves Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What colors and patterns do you notice on the animals? How do the animal’s body parts help it survive in the rainforest? Where in the rainforest do these animals live? Each session has Guiding Questions that can be share"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "Can your team provide examples of how they have used impact? We apply what we learn to improve our world. Introduction – Make an Impact (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition for impact"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "animal build",
+        "what": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "animal discussion",
+        "what": "What do you notice about the animals you built? Can you describe them? What makes them different from each other? Where do these animals live in the rainforest? Activity 1 Tasks Use book 2 and bags 4-6 to build the anima"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "animal parts",
+        "what": "Label the parts of the animals. Wings Eyes Legs What else? Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describe them? What make"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "Where would your new animal live on the mat? What behaviors does your new animal have? What area of the mat would be the best place for your animal to live? Each session has Guiding Questions that can be shared to frame"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "habitat mat",
+        "what": "Look at the Explore mat. Talk about the different areas on the mat. You Need… Where would each animal live? Activity 2 Tasks Place the Explore mat on a flat surface. Look at the mat and decide with your team where each o"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Take apart your animal, trade some pieces with another animal to make a new animal. Where would this new animal live on the mat? What would you call this animal? What does it like to eat? How does it move? Is it friendly"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you learned. What was different about each animal? Why do they live in different places? Share Have the team share with the whole room: Talk about the animals. Share what they learned the different parts of an"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-2#s13#c01",
+        "slide": 13
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers • Fold the mat and store it to keep it from being damaged. • The animal models can be restored to their original design or kept in their new form Charge your LEGO Education set for the next sess"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-2",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-2#s13",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1",
+          "outcome-3-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 3 | Animal Alarm I can work with my team to build the LEGO® model from the lesson and explore sensor blocks. I can work with my team to learn about how biologists detect animals in the rainforest. Students will b"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1",
+          "outcome-3-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the animals, their habitats and behaviors they learned about last session. ​"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1",
+          "outcome-3-2"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Detect: to notice, discover, or find something that is hidden or hard to see Program: to direct the thinking or behavior of Sensor: a special tool or device that detects changes like light, temperature, or movement Sessi"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "Can your team provide examples of how they have used teamwork? We are stronger when we work together. Introduction – Teamwork makes the dream work! (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "Which blocks can you use to code the LEGO model? How do you change the program so the model shows a different color? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Animal Alarm lesson",
+        "what": "In the SPIKE App, complete the Animal Alarm lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE App on your team’s device. Complete Coding Lesson 1 in the FIRST®LEGO®"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "sensor program",
+        "what": "Change the program so the color changes when one of the animals moves in front of the sensor. Write your ideas on page 12 of your Engineering Notebook. Activity 1 Tasks Open the SPIKE App on your team’s device. Complete"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What kinds of sounds might you hear in the rainforest? How can you test your program to make sure the sound plays at the right time? Each session has Guiding Questions that can be shared to frame the session. Talk throug"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "sound program",
+        "what": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Create a new sound for each animal you built. Share about your animal and why is makes that sound. Challenge Create a sound for each new animal you built. Place the Animal Alarm and the animals you built on the mat. Chan"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you learned. What coding blocks did you learn? What sounds do these animals make? Share Have the team share with the whole room: Share the motor-coding skills they learned. Talk about the sounds each animals m"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-3#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-3",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-3#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p008#c01",
+        "page": 8,
+        "section": "Session 1 Activity 1 and 2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1",
+          "outcome-1-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "Session 1 notebook task",
+        "what": "Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and biodiversity with yo"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p008",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p011#c01",
+        "page": 11,
+        "section": "Session 2 Challenge"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "Session 2 challenge",
+        "what": "Challenge Change one of the animals you built by swapping its pieces with other animals’ pieces. Think about where this new kind of animal would live on the mat. Tell a story about the new kind of animal you created. Wha"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p011",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p012#c01",
+        "page": 12,
+        "section": "Session 3 Activity 1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Session 3 coding task",
+        "what": "Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 1 in the FIRST® LEGO® League Explore Unit – Animal Alarm. Change the program so the color changes when one of the animals from the Explore"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p012",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p013#c01",
+        "page": 13,
+        "section": "Session 3 Challenge"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "Session 3 challenge",
+        "what": "Challenge Create a sound for each new animal you built. Place the Animal Alarm and the animals you built on the mat. Change the program so the model will play a sound when the animal is detected by the sensor. Tell a sto"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p013",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p030#c01",
+        "page": 30,
+        "section": "The Layers of the Rainforest"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "Rainforest layers reference",
+        "what": "The Layers of the Rainforest It’s darker and cooler under the shade of the canopy. Snakes, frogs, and jaguars hide here. Emergent Layer This layer is like a big green roof made of trees. Many animals, like sloths and par"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p030",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "reviewing-flowchart#p001#c01",
+        "page": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Coach planning material, not a learner Session 1–3 outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "Coach planning reference",
+        "what": "reviewing-flowchart :) :) Reviewing Session Flowchart During the reviewing session, teams will share how they used discovery, inclusion, innovation, impact, and fun as they explored the season theme and created their tea"
+      },
+      "review_state": "reviewed",
+      "source_id": "team-reviewing-flowchart",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "team-reviewing-flowchart#p001",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "scope-sequence#p001#c01",
+        "page": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Coach planning material, not a learner Session 1–3 outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "Coach planning reference",
+        "what": "scope-sequence Units Hours Getting Started Tutorial Activities (located within either SPIKE Essential or WeDo 2.0 App) 2 Pulling Speed Robust Structures Frog’s Metamorphosis Plants and Pollinators Prevent Flooding Drop a"
+      },
+      "review_state": "reviewed",
+      "source_id": "team-scope-sequence",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "team-scope-sequence#p001",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    }
+  ]
+}

@@ -467,7 +467,7 @@ Use this one-page check before any household-material activity:
 ## 10. Recommended next actions
 
 1. **Rights check.** Manually review the terms for Rainforest Alliance, WWF, PBS, Exploratorium Tinkering Studio, Build the Change, and Institute of Play. Record `rights_state`, attribution text, and adaptation permission per source.
-2. **Create a candidate unit register.** Add the ~50 units above to a JSON/YAML register with `unit_id`, `source_id`, `locator`, `audience`, `time`, `grouping`, `materials`, `intent`, `structure`, `T-041`, `rights_state`, `review_state`. Keep every row `candidate`.
+2. **Create a candidate unit register.** Add the 63 units above to a JSON/YAML register with `unit_id`, `source_id`, `locator`, `audience`, `time`, `grouping`, `materials`, `intent`, `structure`, `T-041`, `rights_state`, `review_state`. Keep every row `candidate`.
 3. **Pilot one course insert.** Start with Session 1 (Rainforest Alliance layers + Shadow Skyline) or Session 5 (PBS Paper Table + Exploratorium mechanisms). Run it as a coach-led session, not a child-facing release.
 4. **Pilot one game seed.** Build a paper prototype of **Canopy Keep-Up** or **Creature Automata**. Playtest with 2–4 children; record what was fun, what was confusing, and what needed adaptation. No scoring.
 5. **Write the household-material lane decision.** Confirm that household/common materials are a separate coach/family lane, T-041 remains inventory-only, and safety/availability review is required.

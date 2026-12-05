@@ -3,7 +3,7 @@
 - **Status:** Research input for the spec author. This is **not** a source approval, rights decision, ontology import, implementation authorization, or replacement for `0013`, `0014`, `0015`, or `0016`.
 - **Date:** 2026-12-05
 - **Spec target:** `0017 — First-Batch Complementary-Source Integration and Ontology 1.3` (working title).
-- **Baseline:** local `content-ontology-spec` HEAD `f6b4559` — 32 commits ahead of `main` (`b61db70`) and 9 commits ahead of `origin/content-ontology-spec` (`3e504f5`). The branch is active; re-check HEAD before the spec author starts. `main` does not contain the content-ontology rollout, the 57-source register, or the extended-resource work.
+- **Baseline:** local `content-ontology-spec` HEAD `4eda394` — 34 commits ahead of `main` (`b61db70`) and 11 commits ahead of `origin/content-ontology-spec` (`3e504f5`). This is the `f6b4559` handoff baseline plus T-067 family engagement and T-062 closeout. The branch is active; re-check HEAD before the spec author starts. `main` does not contain the content-ontology rollout, the 57-source register, or the extended-resource work.
 - **Scope:** the six sources selected for the first review batch:
   1. Rainforest Alliance Environmental Curriculum
   2. WWF Wild Classroom Biodiversity Toolkit
@@ -61,11 +61,12 @@ The six sources are mostly **websites with multiple page/PDF snapshots**, and th
 | `data/ontology/learner-activity-semantic-units.json` | 1.0 | 274 units | All `needs_review`, 0 approved |
 | `data/ontology/extended-learning-extraction.json` | T-068 | New | OCR text and image layers for approved sources |
 | `data/ontology/extended-learning-visual-descriptions.json` | T-069 | New | Reviewed visual descriptions for text-missing page layers |
+| `data/ontology/family-engagement-semantic-units.json` | T-067 | 28 units | Optional family prompts/game tasks; all `needs_review`; caregiver `controlled_value=null` |
 
 ### 2.2 Branch delta
 
 - `main` lacks the content-ontology rollout. The spec must **not** baseline on `main`.
-- Local HEAD is **9 commits ahead of origin**. The spec author should work from a worktree or wait for a push; do not overwrite the current checkout.
+- Local HEAD is **11 commits ahead of origin**. The spec author should work from a worktree or wait for a push; do not overwrite the current checkout.
 - **T-069 / #75** is committed and registered for “Reviewed visual descriptions for text-missing extracted page layers.” Do not reuse the T-069 ticket ID.
 - The working tree contains in-progress **T-067 family-engagement** work (`data/ontology/family-engagement-semantic-units.json`, `scripts/build_family_engagement_annotations.py`, `src/bioglow/family_engagement_annotations.py`, `tests/test_family_engagement_annotations.py`, and modified T-067/README ticket docs). This research did not create it; coordinate with the owner before touching family annotations.
 - The only uncommitted files from this research are the three dossiers (this file, the landscape, and the first-batch review). They are not part of the spec contract.
@@ -600,7 +601,7 @@ The spec author can adjust, but this split matches the existing T-062–T-069 pa
 | T-072 | Content ontology 1.3 schema/loader additive fields | T-070, T-071 |
 | T-073 | Crosswalk register and validation | T-071 |
 | T-074 | Release seam extension: course/family/T-041 exclusion | T-072, T-073 |
-| T-075 | Populate the six source families and ~50 units | T-070–T-073 |
+| T-075 | Populate the six source families and 63 candidate units | T-070–T-073 |
 | T-076 | Coverage/reporting, deterministic rebuild, tests | T-074, T-075 |
 
 **ID note:** T-069 / #75 is already used for “Reviewed visual descriptions for text-missing extracted page layers.” Do not reuse it. Start this spec’s tickets at T-070 or the next free number at publication time.
@@ -680,7 +681,7 @@ If the owner does not answer the remaining items, the spec author should use the
 
 ## 16. Handoff checklist for the spec author
 
-- [ ] Create a worktree from the current local `content-ontology-spec` HEAD (recorded here as `f6b4559`; re-check before starting); do not work in the current checkout.
+- [ ] Create a worktree from the current local `content-ontology-spec` HEAD (recorded here as `4eda394`; re-check before starting); do not work in the current checkout.
 - [ ] Read `0015`, `0016`, T-062–T-069 (including T-069/#75), `source_register.py`, `content_ontology.py`, and both semantic-unit registers.
 - [ ] Read the first-batch review for the six source/unit tables.
 - [ ] Apply confirmed G3–G5; decide G1/G2/G6–G12 or adopt the recommendations.

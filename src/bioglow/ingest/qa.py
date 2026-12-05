@@ -5,11 +5,31 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
+import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+MANIFEST_SCHEMA_VERSION = "1"
+EXPECTED_UNIQUE_FILES = 32
+EXPECTED_DUPLICATE_GROUPS = 1
+CHUNK_COUNT_MIN = 1000
+CHUNK_COUNT_MAX = 2000
+DUPLICATE_TEXT_PCT_LIMIT = 1.0
+CITATION_LOCATOR_KEYS = (
+    "page",
+    "slide",
+    "step",
+    "row",
+    "start",
+    "source_url",
+    "timestamp",
+    "sheet",
+)
+MANIFEST_KINDS = frozenset({"pdf", "pdf_scanned", "pptx", "xlsx", "video"})
 
 LINK_STATUSES = {"pending", "approved", "rejected", "failed", "skipped"}
 LINK_DOMAIN_CLASSES = {
@@ -109,6 +129,7 @@ class QaGate:
     id: str
     passed: bool
     detail: str
+    applicable: bool = True
 
 
 @dataclass(frozen=True)
@@ -281,6 +302,428 @@ def evaluate_link_gates(
     return LinkQaResult(gates, len(records), len(chunks))
 
 
+def _normalize_chunk_text(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    normalized = "".join(
+        character if character.isalnum() else " "
+        for character in normalized
+    )
+    return " ".join(normalized.split())
+
+
+def chunk_fingerprint(chunks: Sequence[Mapping[str, Any]]) -> str:
+    """Return a deterministic fingerprint of chunk IDs and normalized text."""
+    digest = hashlib.sha256()
+    for chunk in sorted(
+        chunks, key=lambda item: str(item.get("chunk_id", ""))
+    ):
+        digest.update(str(chunk.get("chunk_id", "")).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(
+            _normalize_chunk_text(str(chunk.get("text", ""))).encode("utf-8")
+        )
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def evaluate_manifest_gate(
+    manifest: Mapping[str, Any] | None,
+) -> QaGate:
+    """Validate manifest counts, duplicate groups, and source classification."""
+    if not manifest:
+        return QaGate(
+            "manifest_reconciliation", False, "manifest.json is missing"
+        )
+    problems: list[str] = []
+    if str(manifest.get("schema_version", "")) != MANIFEST_SCHEMA_VERSION:
+        problems.append("unexpected manifest schema_version")
+    files = [
+        item for item in manifest.get("files", []) if isinstance(item, Mapping)
+    ]
+    stats = manifest.get("stats")
+    if not isinstance(stats, Mapping):
+        stats = {}
+        problems.append("manifest stats is missing")
+    groups = manifest.get("duplicate_groups")
+    if not isinstance(groups, Mapping):
+        groups = {}
+        problems.append("duplicate_groups is missing")
+    duplicate_files = [
+        item for item in files if item.get("duplicate_of")
+    ]
+    unique_count = len(files) - len(duplicate_files)
+    if unique_count != EXPECTED_UNIQUE_FILES:
+        problems.append(
+            f"unique files {unique_count} != {EXPECTED_UNIQUE_FILES}"
+        )
+    if len(groups) != EXPECTED_DUPLICATE_GROUPS:
+        problems.append(
+            f"duplicate groups {len(groups)} != {EXPECTED_DUPLICATE_GROUPS}"
+        )
+    if int(stats.get("file_count") or 0) != len(files):
+        problems.append("stats.file_count does not match files")
+    if int(stats.get("duplicate_file_count") or 0) != len(duplicate_files):
+        problems.append("stats.duplicate_file_count does not match files")
+    if int(stats.get("duplicate_group_count") or 0) != len(groups):
+        problems.append("stats.duplicate_group_count does not match groups")
+    for item in files:
+        path = str(item.get("path", ""))
+        kind = str(item.get("kind", ""))
+        if not path.strip():
+            problems.append("file with empty path")
+        if kind not in MANIFEST_KINDS:
+            problems.append(f"{path}: unclassified kind {kind!r}")
+        if not str(item.get("sha256", "")).strip():
+            problems.append(f"{path}: missing sha256")
+    return _gate("manifest_reconciliation", problems)
+
+
+def evaluate_chunk_gates(
+    manifest: Mapping[str, Any] | None,
+    chunks: Sequence[Mapping[str, Any]],
+) -> tuple[list[QaGate], dict[str, Any]]:
+    """Evaluate coverage, citations, emptiness, duplicates, size, approval."""
+    files = [
+        item
+        for item in (manifest or {}).get("files", [])
+        if isinstance(item, Mapping)
+    ]
+    unique_paths = {
+        str(item.get("path", ""))
+        for item in files
+        if item.get("path") and not item.get("duplicate_of")
+    }
+    chunk_paths = {
+        str(chunk.get("source_path", ""))
+        for chunk in chunks
+        if chunk.get("source_path")
+    }
+    missing_docs = sorted(unique_paths - chunk_paths)
+    coverage_gate = _gate(
+        "chunk_coverage",
+        [f"missing chunk for {path}" for path in missing_docs],
+    )
+    citation_missing = [
+        str(chunk.get("chunk_id", ""))
+        for chunk in chunks
+        if not any(
+            chunk.get(key) not in (None, "", [])
+            for key in CITATION_LOCATOR_KEYS
+        )
+    ]
+    citation_gate = _gate(
+        "citation_completeness",
+        [f"{chunk_id}: missing locator" for chunk_id in citation_missing],
+    )
+    empty_ids = [
+        str(chunk.get("chunk_id", ""))
+        for chunk in chunks
+        if not str(chunk.get("text", "")).strip()
+    ]
+    empty_gate = _gate(
+        "empty_chunks", [f"{chunk_id}: empty text" for chunk_id in empty_ids]
+    )
+    normalized = [
+        _normalize_chunk_text(str(chunk.get("text", "")))
+        for chunk in chunks
+        if str(chunk.get("text", "")).strip()
+    ]
+    counts: dict[str, int] = {}
+    for text in normalized:
+        counts[text] = counts.get(text, 0) + 1
+    duplicate_count = sum(count - 1 for count in counts.values() if count > 1)
+    duplicate_pct = (
+        100.0 * duplicate_count / len(normalized) if normalized else 0.0
+    )
+    duplicate_gate = _gate(
+        "duplicate_chunks",
+        (
+            []
+            if duplicate_pct < DUPLICATE_TEXT_PCT_LIMIT
+            else [
+                f"duplicate text {duplicate_pct:.2f}% "
+                f">= {DUPLICATE_TEXT_PCT_LIMIT:.2f}%"
+            ]
+        ),
+    )
+    chunk_count_gate = _gate(
+        "chunk_count",
+        (
+            []
+            if CHUNK_COUNT_MIN <= len(chunks) <= CHUNK_COUNT_MAX
+            else [
+                f"chunk count {len(chunks)} outside "
+                f"{CHUNK_COUNT_MIN}-{CHUNK_COUNT_MAX}"
+            ]
+        ),
+    )
+    unapproved_kid = [
+        str(chunk.get("chunk_id", ""))
+        for chunk in chunks
+        if chunk.get("visibility") == "kid" and chunk.get("approved") is not True
+    ]
+    approval_gate = _gate(
+        "approval_state",
+        [
+            f"{chunk_id}: unapproved kid-visible chunk"
+            for chunk_id in unapproved_kid
+        ],
+    )
+    stats = {
+        "chunk_count": len(chunks),
+        "empty_chunk_count": len(empty_ids),
+        "duplicate_chunk_count": duplicate_count,
+        "duplicate_chunk_pct": round(duplicate_pct, 4),
+        "citation_missing_count": len(citation_missing),
+        "coverage_missing_docs": missing_docs,
+        "unapproved_kid_chunk_count": len(unapproved_kid),
+        "chunk_fingerprint": chunk_fingerprint(chunks),
+    }
+    return (
+        [
+            coverage_gate,
+            citation_gate,
+            empty_gate,
+            duplicate_gate,
+            chunk_count_gate,
+            approval_gate,
+        ],
+        stats,
+    )
+
+
+def evaluate_ocr_gate(
+    data_dir: Path,
+) -> tuple[QaGate, list[dict[str, Any]]]:
+    pages: list[dict[str, Any]] = []
+    for page_path in sorted(
+        (data_dir / "raw").glob("build-visual-*/page-*.json")
+    ):
+        try:
+            page = json.loads(page_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(page, dict):
+            pages.append(page)
+    if not pages:
+        return (
+            QaGate(
+                "ocr_confidence",
+                True,
+                "not applicable: no OCR page records",
+                applicable=False,
+            ),
+            [],
+        )
+    flagged = [
+        page
+        for page in pages
+        if page.get("low_confidence")
+        or float(page.get("mean_confidence") or 0.0) < 0.80
+    ]
+    problems = [
+        f"{page.get('doc_id')} page {page.get('page')}: "
+        f"confidence {page.get('mean_confidence')}"
+        for page in flagged
+    ]
+    flagged_pages = [
+        {
+            "doc_id": page.get("doc_id"),
+            "page": page.get("page"),
+            "flags": page.get("flags", []),
+        }
+        for page in flagged
+    ]
+    return _gate("ocr_confidence", problems), flagged_pages
+
+
+def evaluate_link_fetch_gate(
+    records: Sequence[Mapping[str, Any]],
+) -> QaGate:
+    if not records:
+        return QaGate(
+            "link_fetch",
+            True,
+            "not applicable: no link records",
+            applicable=False,
+        )
+    missing = [
+        str(record.get("link_id", ""))
+        for record in records
+        if str(record.get("status", "")) not in LINK_STATUSES
+    ]
+    return _gate(
+        "link_fetch",
+        [f"{link_id}: missing recorded fetch status" for link_id in missing],
+    )
+
+
+def evaluate_step_detection_gate(data_dir: Path) -> QaGate:
+    reports = sorted(
+        (data_dir / "reports").glob("eval-*.json"),
+        key=lambda path: path.name,
+    )
+    if not reports:
+        return QaGate(
+            "step_detection",
+            False,
+            "no build-step QA evaluation report found",
+        )
+    try:
+        report = json.loads(reports[-1].read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return QaGate(
+            "step_detection", False, f"unreadable evaluation report: {exc}"
+        )
+    metrics = report.get("metrics", {})
+    step = metrics.get("step_detection", {}) if isinstance(metrics, dict) else {}
+    gate = report.get("gate", {})
+    status = str(gate.get("status", "")) if isinstance(gate, dict) else ""
+    precision = step.get("precision") if isinstance(step, dict) else None
+    recall = step.get("recall") if isinstance(step, dict) else None
+    problems: list[str] = []
+    if status != "passed":
+        problems.append(f"evaluation gate status is {status!r}")
+    if not isinstance(precision, (int, float)) or precision < 0.90:
+        problems.append(f"step precision {precision!r} below 0.90")
+    if not isinstance(recall, (int, float)) or recall < 0.90:
+        problems.append(f"step recall {recall!r} below 0.90")
+    return _gate("step_detection", problems)
+
+
+def evaluate_build_uncertainty_gate(data_dir: Path) -> QaGate:
+    reports = sorted(
+        (data_dir / "reports").glob("eval-*.json"),
+        key=lambda path: path.name,
+    )
+    if not reports:
+        return QaGate(
+            "build_uncertainty",
+            False,
+            "no build-step QA evaluation report found",
+        )
+    try:
+        report = json.loads(reports[-1].read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return QaGate(
+            "build_uncertainty", False, f"unreadable evaluation report: {exc}"
+        )
+    metrics = report.get("metrics", {})
+    gate = report.get("gate", {})
+    problems: list[str] = []
+    if not isinstance(gate, dict) or gate.get("status") != "passed":
+        problems.append("evaluation gate is not passed")
+    if not isinstance(metrics, dict):
+        problems.append("evaluation metrics are missing")
+    else:
+        unsupported = metrics.get("unsupported_populated_facts")
+        if unsupported != 0:
+            problems.append(
+                f"unsupported populated facts {unsupported!r} must be 0"
+            )
+        provenance = metrics.get("fact_provenance")
+        accuracy = (
+            provenance.get("accuracy")
+            if isinstance(provenance, dict)
+            else None
+        )
+        if accuracy is not None and (
+            not isinstance(accuracy, (int, float)) or accuracy < 1.0
+        ):
+            problems.append(
+                f"build fact provenance accuracy {accuracy!r} below 1.0"
+            )
+    return _gate("build_uncertainty", problems)
+
+
+def evaluate_build_provenance_gate(data_dir: Path) -> QaGate:
+    paths = [
+        data_dir / "ontology" / "book1-build-ontology.json",
+        data_dir / "ontology" / "book2-build-ontology.json",
+    ]
+    existing = [path for path in paths if path.is_file()]
+    if not existing:
+        return QaGate(
+            "build_provenance",
+            True,
+            "not applicable: no build ontology artifacts",
+            applicable=False,
+        )
+    problems: list[str] = []
+    checked = 0
+    for path in existing:
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            problems.append(f"{path.name}: unreadable ({exc})")
+            continue
+        units = raw.get("units", []) if isinstance(raw, dict) else []
+        for unit in units:
+            if not isinstance(unit, dict):
+                continue
+            if unit.get("unit_type") != "build_step":
+                continue
+            checked += 1
+            unit_id = str(unit.get("unit_id", ""))
+            locator = unit.get("locator", {})
+            if not isinstance(locator, dict):
+                problems.append(f"{unit_id}: missing locator")
+                continue
+            if not isinstance(locator.get("page"), int):
+                problems.append(f"{unit_id}: missing page locator")
+            if locator.get("step") is None:
+                problems.append(f"{unit_id}: missing step locator")
+            if not str(locator.get("chunk_id", "")).strip():
+                problems.append(f"{unit_id}: missing chunk_id locator")
+            if not str(unit.get("source_id", "")).strip():
+                problems.append(f"{unit_id}: missing source_id")
+            if str(unit.get("review_state", "")) not in {
+                "source_stated",
+                "extracted",
+                "reviewed",
+                "needs_review",
+                "unresolved",
+                "unknown",
+                "uncategorized",
+            }:
+                problems.append(f"{unit_id}: missing review_state")
+    if checked == 0:
+        problems.append("no build_step units found")
+    return _gate("build_provenance", problems)
+
+
+def evaluate_determinism_gate(
+    data_dir: Path, fingerprint: str
+) -> QaGate:
+    reports = sorted(
+        (data_dir / "reports").glob("ingest-qa-*.json"),
+        key=lambda path: path.name,
+    )
+    prior: str | None = None
+    for path in reports:
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        value = raw.get("chunk_fingerprint")
+        if isinstance(value, str):
+            prior = value
+    if prior is None:
+        return QaGate(
+            "determinism",
+            True,
+            "not applicable: no prior chunk fingerprint",
+            applicable=False,
+        )
+    if prior != fingerprint:
+        return QaGate(
+            "determinism",
+            False,
+            f"chunk fingerprint changed: {prior} != {fingerprint}",
+        )
+    return QaGate("determinism", True, "chunk fingerprint matches prior run")
+
+
 def run_qa(
     data_dir: Path,
     *,
@@ -289,7 +732,14 @@ def run_qa(
 ) -> dict[str, Any]:
     """Write an ingestion QA report and optionally publish a clean run."""
     root = Path(data_dir)
+    started = time.perf_counter()
     timestamp = now or datetime.now(UTC).isoformat(timespec="seconds")
+    manifest_path = root / "manifest.json"
+    manifest = (
+        json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest_path.is_file()
+        else None
+    )
     links_path = root / "raw" / "links" / "links.jsonl"
     records = (
         [
@@ -300,15 +750,21 @@ def run_qa(
         if links_path.is_file()
         else []
     )
+    manifest_done = time.perf_counter()
     chunks = [
         json.loads(line)
-        for path in sorted((root / "chunks").glob("link-*.jsonl"))
+        for path in sorted((root / "chunks").glob("*.jsonl"))
         for line in path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    link_result = evaluate_link_gates(records, chunks) if records else LinkQaResult(
-        (), 0, 0
-    )
+    link_chunks = [
+        chunk
+        for chunk in chunks
+        if chunk.get("doc_type") == "link"
+    ]
+    link_result = evaluate_link_gates(
+        records, link_chunks
+    ) if records else LinkQaResult((), 0, 0)
     failed_links = [
         {
             "link_id": record.get("link_id"),
@@ -318,39 +774,80 @@ def run_qa(
         for record in records
         if record.get("status") == "failed"
     ]
+    chunks_done = time.perf_counter()
+    ocr_gate, flagged_pages = evaluate_ocr_gate(root)
+    manifest_gate = evaluate_manifest_gate(manifest)
+    chunk_gates, chunk_stats = evaluate_chunk_gates(manifest, chunks)
     gates = [
+        manifest_gate,
+        *chunk_gates,
         QaGate(
             "failed_links",
             not failed_links if records else True,
-            "ok" if not failed_links else f"{len(failed_links)} failed link(s)",
+            "no link records" if not records else (
+                "ok" if not failed_links else f"{len(failed_links)} failed link(s)"
+            ),
         ),
         *link_result.gates,
+        evaluate_link_fetch_gate(records),
+        ocr_gate,
+        evaluate_step_detection_gate(root),
+        evaluate_build_provenance_gate(root),
+        evaluate_build_uncertainty_gate(root),
+        evaluate_determinism_gate(
+            root, chunk_stats["chunk_fingerprint"]
+        ),
     ]
-    flagged_pages = []
-    for page_path in sorted((root / "raw").glob("build-visual-*/page-*.json")):
-        try:
-            page = json.loads(page_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        if page.get("low_confidence"):
-            flagged_pages.append(
-                {
-                    "doc_id": page.get("doc_id"),
-                    "page": page.get("page"),
-                    "flags": page.get("flags", []),
-                }
-            )
+    gates_done = time.perf_counter()
     published = publish_if_clean(root, gates, now=timestamp) if publish else None
+    publish_done = time.perf_counter()
     payload = {
         "schema_version": "1",
         "generated_at": timestamp,
         "gates": [
-            {"id": gate.id, "passed": gate.passed, "detail": gate.detail}
+            {
+                "id": gate.id,
+                "passed": gate.passed,
+                "applicable": gate.applicable,
+                "detail": gate.detail,
+            }
             for gate in gates
         ],
+        "manifest": (
+            {
+                "file_count": len(manifest.get("files", [])),
+                "unique_count": sum(
+                    1
+                    for item in manifest.get("files", [])
+                    if isinstance(item, dict) and not item.get("duplicate_of")
+                ),
+                "duplicate_group_count": len(
+                    manifest.get("duplicate_groups", {})
+                ),
+                "unclassified_count": sum(
+                    1
+                    for item in manifest.get("files", [])
+                    if isinstance(item, dict)
+                    and item.get("kind") not in MANIFEST_KINDS
+                ),
+            }
+            if isinstance(manifest, dict)
+            else None
+        ),
+        "chunk_stats": chunk_stats,
+        "chunk_fingerprint": chunk_stats["chunk_fingerprint"],
+        "durations": {
+            "total_seconds": round(publish_done - started, 6),
+            "stages": {
+                "manifest": round(manifest_done - started, 6),
+                "chunks": round(chunks_done - manifest_done, 6),
+                "gates": round(gates_done - chunks_done, 6),
+                "publish": round(publish_done - gates_done, 6),
+            },
+        },
         "link_counts": {
             "records": len(records),
-            "chunks": len(chunks),
+            "chunks": len(link_chunks),
         },
         "failed_links": failed_links,
         "flagged_pages": flagged_pages,
@@ -414,6 +911,7 @@ def publish_if_clean(
     root = Path(data_dir)
     chunks_dir = root / "chunks"
     manifest_chunks: dict[str, dict[str, Any]] = {}
+    chunk_records: list[dict[str, Any]] = []
     if chunks_dir.is_dir():
         for path in sorted(chunks_dir.glob("*.jsonl")):
             lines = [
@@ -425,11 +923,15 @@ def publish_if_clean(
                 "count": len(lines),
                 "sha256": _sha256(path),
             }
+            chunk_records.extend(
+                json.loads(line) for line in lines
+            )
     payload = {
         "schema_version": "1",
         "published_at": now or datetime.now(UTC).isoformat(timespec="seconds"),
         "gates": {gate.id: gate.passed for gate in gates},
         "chunks": manifest_chunks,
+        "chunk_fingerprint": chunk_fingerprint(chunk_records),
     }
     published_dir = root / "published"
     published_dir.mkdir(parents=True, exist_ok=True)

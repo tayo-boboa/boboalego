@@ -1,0 +1,372 @@
+{
+  "manifest_policy": {
+    "mutates_manifest": false,
+    "source_approval": "not_granted"
+  },
+  "processing_outcomes": {
+    "authority": "Processing outcomes are recorded in the extraction and visual-description artifacts; those artifacts supersede the register's ocr_status and image_layer_status fields, which retain the pre-processing governance snapshot.",
+    "extraction_artifact": "data/ontology/extended-learning-extraction.json",
+    "register_statuses_are_pre_processing": true,
+    "visual_descriptions_artifact": "data/ontology/extended-learning-visual-descriptions.json"
+  },
+  "register_id": "complementary-learning-resources",
+  "schema_version": "1.1",
+  "scope": "six reviewed complementary source families",
+  "snapshots": [
+    {
+      "approval_state": "candidate",
+      "content_hash": "63edfed79ad507a8d22fb0cd4b78336e0d4c0a9d8cd9623444269d8c6ca4d0eb",
+      "http_status": 200,
+      "locator": {
+        "scope": "curriculum landing page"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-001-S001",
+      "source_id": "XLR-001",
+      "storage": "metadata_only",
+      "url": "https://www.rainforest-alliance.org/environmental-curriculum"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "98374e2107825a36ba43729782d342279d83a32ff3dc36b124aeb2c42387a855",
+      "http_status": 200,
+      "locator": {
+        "scope": "biodiversity educator guide"
+      },
+      "media_type": "application/pdf",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-002-S001",
+      "source_id": "XLR-002",
+      "storage": "metadata_only",
+      "url": "https://c402277.ssl.cf1.rackcdn.com/educators_toolkit_files/96/toolkit_files/original/Educators_ToolKit_BIODIVERSITY_LPR2020.pdf"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "1555f5a371ccc83028b3111fdb4a8337b82a6d262182cbcea3f1e95e4a87ec13",
+      "http_status": 200,
+      "locator": {
+        "scope": "Design Squad landing page"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-003-S001",
+      "source_id": "XLR-003",
+      "storage": "metadata_only",
+      "url": "https://pbskids.org/designsquad/"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "e45ec0bcb5570e908e45c1c28780e99ce47d49e751271c0ee20a1e51b123930e",
+      "http_status": 200,
+      "locator": {
+        "scope": "Tinkering projects index"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-004-S001",
+      "source_id": "XLR-004",
+      "storage": "metadata_only",
+      "url": "https://www.exploratorium.edu/tinkering/projects"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "c1a47ecafbf13d09c9babe851e3d6f1f78226365c013e9f92a5c9c9f7ef22495",
+      "http_status": 200,
+      "locator": {
+        "scope": "Science Snacks index"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-004-S002",
+      "source_id": "XLR-004",
+      "storage": "metadata_only",
+      "url": "https://www.exploratorium.edu/snacks"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "5eba07fccdd30bdbd37661f30ffd420a034bc820c71b0fdad6b627657655096c",
+      "http_status": 200,
+      "locator": {
+        "scope": "Build the Change landing page"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-005-S001",
+      "source_id": "XLR-005",
+      "storage": "metadata_only",
+      "url": "https://www.lego.com/en-us/sustainability/children/build-the-change"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "b05b01da1714a8c115e745eaf44156ba09cac6465751a3169dc8312bd092e75a",
+      "http_status": 200,
+      "locator": {
+        "scope": "Build the Change courses page"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-005-S002",
+      "source_id": "XLR-005",
+      "storage": "metadata_only",
+      "url": "https://www.lego.com/sustainability/buildthechange/courses"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "701f972b56e589eb5bdbec0f0eb222880372d16067b8a6ec8fabbda987e42e58",
+      "http_status": 200,
+      "locator": {
+        "scope": "Institute of Play resource page"
+      },
+      "media_type": "text/html",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-006-S001",
+      "source_id": "XLR-006",
+      "storage": "metadata_only",
+      "url": "https://clalliance.org/institute-of-play/"
+    },
+    {
+      "approval_state": "candidate",
+      "content_hash": "0bba8b5760bed92e930c55d1af4d6e9797336982dd271b0cec6c625185f2fc33",
+      "http_status": 200,
+      "locator": {
+        "scope": "Games and Learning design pack"
+      },
+      "media_type": "application/pdf",
+      "retrieved_at": "2026-12-05T00:00:00Z",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "snapshot_id": "XLR-006-S002",
+      "source_id": "XLR-006",
+      "storage": "metadata_only",
+      "url": "https://clalliance.org/wp-content/uploads/2020/02/Design-Pack-Games-And-Learning.pdf"
+    }
+  ],
+  "source_families": [
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "Rainforest Alliance Environmental Curriculum",
+      "audience": {
+        "confidence": "medium",
+        "declared": null,
+        "inferred": "mixed",
+        "review_state": "inferred_needs_owner_review"
+      },
+      "authority_role": "supplemental",
+      "canonical_url": "https://www.rainforest-alliance.org/environmental-curriculum",
+      "license_id": "Rainforest Alliance curriculum terms",
+      "publisher": "Rainforest Alliance",
+      "redistribution": "not_allowed",
+      "related_sources": [],
+      "review_state": "needs_review",
+      "rights_basis": "free_access",
+      "rights_state": "pending",
+      "scope": [
+        "ages 5-8",
+        "ages 8-11"
+      ],
+      "snapshot_ids": [
+        "XLR-001-S001"
+      ],
+      "source_id": "XLR-001",
+      "source_kind": "supplemental",
+      "source_type": "web",
+      "title": "Rainforest Alliance Environmental Curriculum"
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "WWF Wild Classroom",
+      "audience": {
+        "confidence": "medium",
+        "declared": null,
+        "inferred": "learner",
+        "review_state": "inferred_needs_owner_review"
+      },
+      "authority_role": "supplemental",
+      "canonical_url": "https://www.worldwildlife.org/teaching-resources/toolkits/biodiversity",
+      "license_id": "WWF Wild Classroom terms",
+      "publisher": "WWF",
+      "redistribution": "not_allowed",
+      "related_sources": [],
+      "review_state": "needs_review",
+      "rights_basis": "free_access",
+      "rights_state": "pending",
+      "scope": [
+        "grades 3-8",
+        "PreK-2",
+        "3-5",
+        "6-8"
+      ],
+      "snapshot_ids": [
+        "XLR-002-S001"
+      ],
+      "source_id": "XLR-002",
+      "source_kind": "supplemental",
+      "source_type": "web",
+      "title": "WWF Wild Classroom Biodiversity Toolkit"
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "PBS Kids Design Squad",
+      "audience": {
+        "confidence": "medium",
+        "declared": null,
+        "inferred": "learner",
+        "review_state": "inferred_needs_owner_review"
+      },
+      "authority_role": "supplemental",
+      "canonical_url": "https://pbskids.org/designsquad/",
+      "license_id": "PBS/WGBH educational terms",
+      "publisher": "PBS/WGBH",
+      "redistribution": "not_allowed",
+      "related_sources": [],
+      "review_state": "needs_review",
+      "rights_basis": "free_access",
+      "rights_state": "pending",
+      "scope": [
+        "ages 9-12"
+      ],
+      "snapshot_ids": [
+        "XLR-003-S001"
+      ],
+      "source_id": "XLR-003",
+      "source_kind": "supplemental",
+      "source_type": "web",
+      "title": "PBS Kids Design Squad"
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "Exploratorium",
+      "audience": {
+        "confidence": "medium",
+        "declared": null,
+        "inferred": "mixed",
+        "review_state": "inferred_needs_owner_review"
+      },
+      "authority_role": "supplemental",
+      "canonical_url": "https://www.exploratorium.edu/tinkering/projects",
+      "license_id": "Science Snacks CC BY-NC-SA 4.0; Tinkering free educational use",
+      "publisher": "Exploratorium",
+      "redistribution": "not_allowed",
+      "related_sources": [],
+      "review_state": "needs_review",
+      "rights_basis": "free_access",
+      "rights_state": "pending",
+      "scope": [
+        "PreK-12"
+      ],
+      "snapshot_ids": [
+        "XLR-004-S001",
+        "XLR-004-S002"
+      ],
+      "source_id": "XLR-004",
+      "source_kind": "supplemental",
+      "source_type": "web",
+      "title": "Exploratorium Tinkering Studio and Science Snacks"
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "LEGO Build the Change",
+      "audience": {
+        "confidence": "medium",
+        "declared": null,
+        "inferred": "mixed",
+        "review_state": "inferred_needs_owner_review"
+      },
+      "authority_role": "supplemental",
+      "canonical_url": "https://www.lego.com/en-us/sustainability/children/build-the-change",
+      "license_id": "LEGO Build the Change terms",
+      "publisher": "LEGO Group",
+      "redistribution": "not_allowed",
+      "related_sources": [],
+      "review_state": "needs_review",
+      "rights_basis": "free_access",
+      "rights_state": "pending",
+      "scope": [
+        "ages 7-12"
+      ],
+      "snapshot_ids": [
+        "XLR-005-S001",
+        "XLR-005-S002"
+      ],
+      "source_id": "XLR-005",
+      "source_kind": "supplemental",
+      "source_type": "web",
+      "title": "LEGO Build the Change"
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "Institute of Play",
+      "audience": {
+        "confidence": "medium",
+        "declared": null,
+        "inferred": "coach",
+        "review_state": "inferred_needs_owner_review"
+      },
+      "authority_role": "supplemental",
+      "canonical_url": "https://clalliance.org/institute-of-play/",
+      "license_id": "CC BY-NC-SA 4.0",
+      "publisher": "Institute of Play / Connected Learning Alliance",
+      "redistribution": "not_allowed",
+      "related_sources": [],
+      "review_state": "needs_review",
+      "rights_basis": "open_license",
+      "rights_state": "pending",
+      "scope": [
+        "educator/game-design reference"
+      ],
+      "snapshot_ids": [
+        "XLR-006-S001",
+        "XLR-006-S002"
+      ],
+      "source_id": "XLR-006",
+      "source_kind": "supplemental",
+      "source_type": "web",
+      "title": "Institute of Play — Games and Learning"
+    }
+  ],
+  "sources": [],
+  "summary": {
+    "approved_sources": 0,
+    "formats": {},
+    "grouped_variant_count": 0,
+    "image_layers_not_extracted_sources": 0,
+    "meaningful_unit_count": 0,
+    "ocr_not_run_sources": 0,
+    "processing_approved_sources": 0,
+    "related_groups": 11,
+    "residual_source_gaps": 0,
+    "rights_approved_sources": 0,
+    "rights_pending_sources": 0,
+    "safety_confirmed_sources": 0,
+    "snapshots_by_storage": {
+      "metadata_only": 9
+    },
+    "total_snapshots": 9,
+    "total_source_families": 6,
+    "total_sources": 0,
+    "visual_review_incomplete_sources": 0
+  }
+}

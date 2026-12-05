@@ -10,6 +10,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeGuard
 
 if TYPE_CHECKING:
+    from bioglow.coach_archive_annotations import (
+        AnnotatedSourceUnit,
+        CoachArchiveAnnotationBatch,
+    )
+    from bioglow.crosswalks import CrosswalkRegister
+    from bioglow.source_register import SourceFamily, SourceRegister
     from bioglow.vocabulary.registry import VocabularyRegistry
 
 JsonObject = dict[str, Any]
@@ -60,7 +66,116 @@ REVIEW_STATES = frozenset(
 )
 AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 UNKNOWN_AUDIENCE = "unknown"
-CONSUMER_USES = frozenset({"course_authoring", "child_game_suggestion"})
+CONSUMER_USES = frozenset(
+    {"course_authoring", "family_engagement", "child_game_suggestion"}
+)
+SOURCE_TYPES = frozenset({"local_file", "web", "api"})
+RIGHTS_BASES = frozenset(
+    {
+        "open_license",
+        "free_access",
+        "official_program",
+        "api_terms",
+        "permission",
+        "unknown",
+    }
+)
+REDISTRIBUTION_STATES = frozenset(
+    {"allowed", "allowed_with_conditions", "not_allowed", "unknown"}
+)
+ADAPTATION_STATES = frozenset(
+    {"allowed", "allowed_with_conditions", "permission_required", "unknown"}
+)
+STORAGE_MODES = frozenset({"metadata_only", "private_cache", "tracked"})
+APPROVAL_STATES = frozenset({"candidate", "approved", "retired"})
+MATERIAL_CLASSES = frozenset(
+    {
+        "team_inventory",
+        "household_reusable",
+        "household_consumable",
+        "natural_found",
+        "printed_paper",
+        "digital",
+        "purchased_kit",
+        "dangerous_tool",
+    }
+)
+TIME_BANDS = frozenset({"under_5", "5_10", "10_20", "20_40", "40_plus", "NS"})
+SUPERVISION_LEVELS = frozenset(
+    {"independent", "coach_nearby", "adult_required", "outdoor_supervision"}
+)
+GAME_STRUCTURES = frozenset(
+    {
+        "cooperative_mission",
+        "solo_challenge",
+        "turn_based",
+        "free_play",
+        "story_game",
+        "puzzle",
+        "build_challenge",
+        "matching",
+        "sorting",
+        "relay",
+    }
+)
+GAME_MECHANICS = frozenset(
+    {
+        "build_to_constraint",
+        "memory",
+        "matching",
+        "sorting",
+        "sequencing",
+        "balancing",
+        "hide_and_find",
+        "describe_and_build",
+        "storytelling",
+        "role_play",
+        "pattern_making",
+        "cause_and_effect",
+        "mystery_identification",
+        "relay",
+    }
+)
+SCORING_POLICIES = frozenset(
+    {"no_score", "source_scored_reference_only"}
+)
+PLAYER_PATTERNS = frozenset({"solo", "pair", "small_group", "whole_team", "family"})
+END_CONDITIONS = frozenset(
+    {"cooperative", "time_end", "stop_when", "source_defined"}
+)
+SOURCE_USES = frozenset(
+    {
+        "curriculum_subject",
+        "coach_practice",
+        "optional_learner_activity",
+        "family_engagement",
+        "game_inspiration",
+        "part_ontology_reference",
+        "visual_support",
+        "reference_only",
+    }
+)
+DELIVERY_LANES = frozenset(
+    {"course", "coach_challenge", "family", "game_design", "reference"}
+)
+EXCLUSION_REASON_CODES = frozenset(
+    {
+        "source_not_approved",
+        "audience_unknown",
+        "audience_disallowed",
+        "claim_not_approved",
+        "endpoint_not_eligible",
+        "lane_not_eligible",
+        "source_use_not_allowed",
+        "rights_not_cleared",
+        "approval_missing",
+        "material_not_inventory",
+        "safety_not_reviewed",
+        "scoring_not_allowed",
+        "snapshot_unavailable",
+        "crosswalk_not_approved",
+    }
+)
 APPROVED_SOURCE_STATES = frozenset({"approved"})
 APPROVED_REVIEW_STATES = frozenset({"source_stated", "reviewed"})
 CHILD_FACING_AUDIENCES = frozenset({"learner", "mixed"})
@@ -102,6 +217,15 @@ UNIT_TYPES = frozenset(
         "link_section",
         "region",
         "diagram",
+        "lesson",
+        "activity",
+        "game",
+        "challenge",
+        "practice",
+        "story",
+        "template",
+        "reference",
+        "family_prompt",
     }
 )
 SOURCE_KINDS = frozenset(
@@ -132,6 +256,13 @@ class ContentOntologyError(ValueError):
     """Raised when a content ontology JSON document fails validation."""
 
 
+def validate_exclusion_reason(code: str) -> str:
+    """Return a known exclusion reason code or raise."""
+    if code not in EXCLUSION_REASON_CODES:
+        raise ContentOntologyError(f"unknown exclusion reason {code!r}")
+    return code
+
+
 @dataclass(frozen=True)
 class Source:
     source_id: str
@@ -142,6 +273,14 @@ class Source:
     rights_status: str
     approval_state: str
     audience: str = UNKNOWN_AUDIENCE
+    source_type: str = "local_file"
+    snapshot_id: str | None = None
+    rights_basis: str = "unknown"
+    license_id: str | None = None
+    attribution: str | None = None
+    redistribution: str = "unknown"
+    adaptation: str = "unknown"
+    storage: str | None = None
 
 
 @dataclass(frozen=True)
@@ -190,6 +329,16 @@ class ContentUnit:
     visual_message: str | None
     bounds: JsonObject | None
     audience: str = UNKNOWN_AUDIENCE
+    approval_state: str = "candidate"
+    snapshot_id: str | None = None
+    material_profile: JsonObject | None = None
+    time_profile: JsonObject | None = None
+    age_profile: JsonObject | None = None
+    safety_profile: JsonObject | None = None
+    adaptation_profile: JsonObject | None = None
+    game_profile: JsonObject | None = None
+    source_use: tuple[str, ...] = ()
+    delivery_lane: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -230,6 +379,20 @@ class VisualContextLink:
 
 
 @dataclass(frozen=True)
+class SupplementalRegistryReference:
+    registry_id: str
+    schema_version: str
+    semantic_units_annotation_id: str
+    semantic_units_schema_version: str
+    page_annotations_id: str
+    page_annotations_schema_version: str
+    coverage_id: str
+    coverage_schema_version: str
+    source_family_ids: tuple[str, ...]
+    snapshot_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class EligibleRecord:
     record_id: str
     record_type: str
@@ -244,6 +407,13 @@ class EligibleRecord:
     provenance: JsonObject
     source_kind: str = ""
     supplemental: bool = False
+    unit_type: str = ""
+    title: str = ""
+    snapshot_id: str | None = None
+    source_use: tuple[str, ...] = ()
+    delivery_lane: tuple[str, ...] = ()
+    alignment_status: str = ""
+    crosswalk_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -252,6 +422,7 @@ class ExcludedRecord:
     record_type: str
     reason_code: str
     reason: str
+    source_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -275,6 +446,7 @@ class ContentOntology:
     facilitation: FacilitationPolicy | None
     coverage: tuple[CoverageEntry, ...]
     visual_context_links: tuple[VisualContextLink, ...] = ()
+    supplemental_registry_refs: tuple[SupplementalRegistryReference, ...] = ()
 
     def audience_for_source(self, source_id: str) -> str:
         """Return a source's declared default audience, or unknown."""
@@ -312,6 +484,10 @@ def _version_tuple(value: str) -> tuple[int, int]:
 
 def _supports_1_2(schema_version: str) -> bool:
     return _version_tuple(schema_version) >= (1, 2)
+
+
+def _supports_1_3(schema_version: str) -> bool:
+    return _version_tuple(schema_version) >= (1, 3)
 
 
 def _append_duplicate_problems(problems: list[str], label: str, values: list[str]) -> None:
@@ -353,6 +529,10 @@ def _as_dict(value: Any) -> JsonObject:
     return value if isinstance(value, dict) else {}
 
 
+def _optional_dict(value: Any) -> JsonObject | None:
+    return value if isinstance(value, dict) else None
+
+
 def _is_number(value: Any) -> TypeGuard[int | float]:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
@@ -362,10 +542,14 @@ def _locator_problems(
 ) -> list[str]:
     """Validate the source locator keys required by a unit type."""
     problems: list[str] = []
-    if unit_type in {"slide", "region", "diagram"} and not _is_number(
-        locator.get("slide")
-    ):
+    if unit_type == "slide" and not _is_number(locator.get("slide")):
         problems.append(f"unit {unit_id!r}: locator missing numeric slide")
+    if unit_type in {"region", "diagram"} and not (
+        _is_number(locator.get("slide")) or _is_number(locator.get("page"))
+    ):
+        problems.append(
+            f"unit {unit_id!r}: locator missing numeric slide or page"
+        )
     if unit_type in {"page", "build_step"} and not _is_number(locator.get("page")):
         problems.append(f"unit {unit_id!r}: locator missing numeric page")
     if unit_type == "build_step":
@@ -425,6 +609,112 @@ def _load_facilitation(value: Any) -> FacilitationPolicy | None:
     )
 
 
+def _enum_list_problems(
+    label: str, values: Any, allowed: frozenset[str]
+) -> list[str]:
+    problems: list[str] = []
+    if values is None:
+        return problems
+    if not isinstance(values, list):
+        return [f"{label} must be a list"]
+    for value in values:
+        if value not in allowed:
+            problems.append(f"invalid {label} {value!r}")
+    return problems
+
+
+def _material_profile_problems(
+    unit_id: str, profile: JsonObject
+) -> list[str]:
+    problems = [
+        f"unit {unit_id!r}: {problem}"
+        for problem in _enum_list_problems(
+            "material_class",
+            profile.get("material_class"),
+            MATERIAL_CLASSES,
+        )
+    ]
+    if not profile.get("material_class"):
+        problems.append(
+            f"unit {unit_id!r}: material_profile.material_class is required"
+        )
+    return problems
+
+
+def _time_profile_problems(unit_id: str, profile: JsonObject) -> list[str]:
+    problems: list[str] = []
+    for key in ("source_stated_minutes", "estimate_minutes"):
+        value = profile.get(key)
+        if value is None:
+            continue
+        if not _is_number(value) or value < 0:
+            problems.append(
+                f"unit {unit_id!r}: invalid time_profile.{key}"
+            )
+    band = profile.get("time_band")
+    if band is not None and band not in TIME_BANDS:
+        problems.append(f"unit {unit_id!r}: invalid time_band {band!r}")
+    return problems
+
+
+def _safety_profile_problems(
+    unit_id: str, profile: JsonObject
+) -> list[str]:
+    problems: list[str] = []
+    supervision = profile.get("supervision")
+    if supervision is not None and supervision not in SUPERVISION_LEVELS:
+        problems.append(
+            f"unit {unit_id!r}: invalid supervision {supervision!r}"
+        )
+    review_state = profile.get("review_state")
+    if review_state is not None and review_state not in REVIEW_STATES:
+        problems.append(
+            f"unit {unit_id!r}: invalid safety review_state {review_state!r}"
+        )
+    return problems
+
+
+def _game_profile_problems(unit_id: str, profile: JsonObject) -> list[str]:
+    problems: list[str] = []
+    for key, allowed in (
+        ("structure", GAME_STRUCTURES),
+        ("mechanic", GAME_MECHANICS),
+        ("scoring_policy", SCORING_POLICIES),
+        ("players", PLAYER_PATTERNS),
+        ("end_condition", END_CONDITIONS),
+    ):
+        value = profile.get(key)
+        if value is not None and value not in allowed:
+            problems.append(
+                f"unit {unit_id!r}: invalid game_profile.{key} {value!r}"
+            )
+    return problems
+
+
+def _adaptation_profile_problems(
+    unit_id: str, profile: JsonObject
+) -> list[str]:
+    return [
+        f"unit {unit_id!r}: {problem}"
+        for problem in _enum_list_problems(
+            "adaptation tag",
+            profile.get("tags"),
+            frozenset(
+                {
+                    "visual",
+                    "auditory",
+                    "motor",
+                    "sensory",
+                    "language",
+                    "cognitive",
+                    "attention",
+                    "social",
+                }
+            ),
+        )
+    ]
+
+
 def _load_units(value: Any) -> tuple[ContentUnit, ...]:
     units: list[ContentUnit] = []
     for item in _as_list(value):
@@ -450,6 +740,24 @@ def _load_units(value: Any) -> tuple[ContentUnit, ...]:
                 visual_message=str(raw["visual_message"]) if raw.get("visual_message") else None,
                 bounds=_as_dict(bounds) if isinstance(bounds, dict) else None,
                 audience=_audience_value(raw.get("audience")),
+                approval_state=str(raw.get("approval_state", "candidate")),
+                snapshot_id=(
+                    str(raw["snapshot_id"])
+                    if raw.get("snapshot_id") is not None
+                    else None
+                ),
+                material_profile=_optional_dict(raw.get("material_profile")),
+                time_profile=_optional_dict(raw.get("time_profile")),
+                age_profile=_optional_dict(raw.get("age_profile")),
+                safety_profile=_optional_dict(raw.get("safety_profile")),
+                adaptation_profile=_optional_dict(raw.get("adaptation_profile")),
+                game_profile=_optional_dict(raw.get("game_profile")),
+                source_use=tuple(
+                    str(item) for item in _as_list(raw.get("source_use"))
+                ),
+                delivery_lane=tuple(
+                    str(item) for item in _as_list(raw.get("delivery_lane"))
+                ),
             )
         )
     return tuple(units)
@@ -471,6 +779,43 @@ def _load_visual_context_links(value: Any) -> tuple[VisualContextLink, ...]:
             )
         )
     return tuple(links)
+
+
+def _load_supplemental_registry_refs(
+    value: Any,
+) -> tuple[SupplementalRegistryReference, ...]:
+    references: list[SupplementalRegistryReference] = []
+    for item in _as_list(value):
+        raw = _as_dict(item)
+        references.append(
+            SupplementalRegistryReference(
+                registry_id=str(raw.get("registry_id", "")),
+                schema_version=str(raw.get("schema_version", "")),
+                semantic_units_annotation_id=str(
+                    raw.get("semantic_units_annotation_id", "")
+                ),
+                semantic_units_schema_version=str(
+                    raw.get("semantic_units_schema_version", "")
+                ),
+                page_annotations_id=str(raw.get("page_annotations_id", "")),
+                page_annotations_schema_version=str(
+                    raw.get("page_annotations_schema_version", "")
+                ),
+                coverage_id=str(raw.get("coverage_id", "")),
+                coverage_schema_version=str(
+                    raw.get("coverage_schema_version", "")
+                ),
+                source_family_ids=tuple(
+                    str(source_id)
+                    for source_id in _as_list(raw.get("source_family_ids"))
+                ),
+                snapshot_ids=tuple(
+                    str(snapshot_id)
+                    for snapshot_id in _as_list(raw.get("snapshot_ids"))
+                ),
+            )
+        )
+    return tuple(references)
 
 
 def _evidence_problems(label: str, evidence: JsonObject) -> list[str]:
@@ -512,6 +857,30 @@ def load_content_ontology(path: Path) -> ContentOntology:
             rights_status=str(item.get("rights_status", "")),
             approval_state=str(item.get("approval_state", "")),
             audience=_audience_value(item.get("audience")),
+            source_type=str(item.get("source_type", "local_file")),
+            snapshot_id=(
+                str(item["snapshot_id"])
+                if item.get("snapshot_id") is not None
+                else None
+            ),
+            rights_basis=str(item.get("rights_basis", "unknown")),
+            license_id=(
+                str(item["license_id"])
+                if item.get("license_id") is not None
+                else None
+            ),
+            attribution=(
+                str(item["attribution"])
+                if item.get("attribution") is not None
+                else None
+            ),
+            redistribution=str(item.get("redistribution", "unknown")),
+            adaptation=str(item.get("adaptation", "unknown")),
+            storage=(
+                str(item["storage"])
+                if item.get("storage") is not None
+                else None
+            ),
         )
         for item in _as_list(raw.get("sources"))
         if isinstance(item, dict)
@@ -551,6 +920,70 @@ def load_content_ontology(path: Path) -> ContentOntology:
     units = _load_units(raw.get("units"))
     facilitation = _load_facilitation(raw.get("facilitation"))
     visual_context_links = _load_visual_context_links(raw.get("visual_context_links"))
+    supplemental_registry_refs = _load_supplemental_registry_refs(
+        raw.get("supplemental_registry_refs")
+    )
+    registry_ref_fields = frozenset(
+        {
+            "registry_id",
+            "schema_version",
+            "semantic_units_annotation_id",
+            "semantic_units_schema_version",
+            "page_annotations_id",
+            "page_annotations_schema_version",
+            "coverage_id",
+            "coverage_schema_version",
+            "source_family_ids",
+            "snapshot_ids",
+        }
+    )
+    registry_ref_versions = (
+        "schema_version",
+        "semantic_units_schema_version",
+        "page_annotations_schema_version",
+        "coverage_schema_version",
+    )
+    raw_registry_refs = raw.get("supplemental_registry_refs", [])
+    if not isinstance(raw_registry_refs, list):
+        problems.append("supplemental_registry_refs must be an array")
+    else:
+        for index, raw_ref in enumerate(raw_registry_refs):
+            if not isinstance(raw_ref, dict):
+                problems.append(
+                    f"supplemental registry reference {index}: must be an object"
+                )
+                continue
+            ref_label = str(raw_ref.get("registry_id", index))
+            unknown_fields = set(raw_ref) - registry_ref_fields
+            if unknown_fields:
+                problems.append(
+                    f"supplemental registry {ref_label!r}: unknown fields "
+                    f"{sorted(unknown_fields)}"
+                )
+            for version_field in registry_ref_versions:
+                version = raw_ref.get(version_field)
+                if not isinstance(version, str) or re.fullmatch(
+                    r"\d+\.\d+", version
+                ) is None:
+                    problems.append(
+                        f"supplemental registry {ref_label!r}: invalid "
+                        f"{version_field} {version!r}"
+                    )
+            for ids_field in ("source_family_ids", "snapshot_ids"):
+                ids = raw_ref.get(ids_field)
+                if not isinstance(ids, list):
+                    problems.append(
+                        f"supplemental registry {ref_label!r}: "
+                        f"{ids_field} must be an array"
+                    )
+                elif any(
+                    not isinstance(value, str) or not value.strip()
+                    for value in ids
+                ):
+                    problems.append(
+                        f"supplemental registry {ref_label!r}: "
+                        f"{ids_field} must contain non-empty strings"
+                    )
     coverage = tuple(
         CoverageEntry(
             source_kind=str(item.get("source_kind", "")),
@@ -566,6 +999,46 @@ def load_content_ontology(path: Path) -> ContentOntology:
     outcome_ids = {outcome.outcome_id for outcome in outcomes}
     unit_ids = [unit.unit_id for unit in units]
     units_by_id = {unit.unit_id: unit for unit in units}
+
+    if supplemental_registry_refs and not _supports_1_3(schema_version):
+        problems.append("supplemental_registry_refs require ontology 1.3")
+    _append_duplicate_problems(
+        problems,
+        "supplemental registry_id",
+        [reference.registry_id for reference in supplemental_registry_refs],
+    )
+    for reference in supplemental_registry_refs:
+        label = f"supplemental registry {reference.registry_id!r}"
+        for field in (
+            "registry_id",
+            "schema_version",
+            "semantic_units_annotation_id",
+            "semantic_units_schema_version",
+            "page_annotations_id",
+            "page_annotations_schema_version",
+            "coverage_id",
+            "coverage_schema_version",
+        ):
+            if not getattr(reference, field).strip():
+                problems.append(f"{label}: missing {field}")
+        if not reference.source_family_ids:
+            problems.append(f"{label}: source_family_ids must not be empty")
+        if not reference.snapshot_ids:
+            problems.append(f"{label}: snapshot_ids must not be empty")
+        if any(not value.strip() for value in reference.source_family_ids):
+            problems.append(f"{label}: source_family_ids contains an empty ID")
+        if any(not value.strip() for value in reference.snapshot_ids):
+            problems.append(f"{label}: snapshot_ids contains an empty ID")
+        _append_duplicate_problems(
+            problems,
+            f"{reference.registry_id} source_family_id",
+            list(reference.source_family_ids),
+        )
+        _append_duplicate_problems(
+            problems,
+            f"{reference.registry_id} snapshot_id",
+            list(reference.snapshot_ids),
+        )
 
     _append_duplicate_problems(problems, "source_id", source_ids)
     _append_duplicate_problems(problems, "unit_id", unit_ids)
@@ -604,6 +1077,31 @@ def load_content_ontology(path: Path) -> ContentOntology:
                 f"source {source.source_id!r}: caregiver audience requires "
                 "ontology 1.2"
             )
+        if source.source_type not in SOURCE_TYPES:
+            problems.append(
+                f"source {source.source_id!r}: invalid source_type "
+                f"{source.source_type!r}"
+            )
+        if source.rights_basis not in RIGHTS_BASES:
+            problems.append(
+                f"source {source.source_id!r}: invalid rights_basis "
+                f"{source.rights_basis!r}"
+            )
+        if source.redistribution not in REDISTRIBUTION_STATES:
+            problems.append(
+                f"source {source.source_id!r}: invalid redistribution "
+                f"{source.redistribution!r}"
+            )
+        if source.adaptation not in ADAPTATION_STATES:
+            problems.append(
+                f"source {source.source_id!r}: invalid adaptation "
+                f"{source.adaptation!r}"
+            )
+        if source.storage is not None and source.storage not in STORAGE_MODES:
+            problems.append(
+                f"source {source.source_id!r}: invalid storage "
+                f"{source.storage!r}"
+            )
 
     for unit in units:
         if unit.unit_type not in UNIT_TYPES:
@@ -632,23 +1130,36 @@ def load_content_ontology(path: Path) -> ContentOntology:
             )
         parent = units_by_id.get(unit.parent_id) if unit.parent_id is not None else None
         if unit.unit_type == "region" and parent is not None:
-            if parent.unit_type != "slide":
+            if parent.unit_type not in {"slide", "page"}:
                 problems.append(
-                    f"unit {unit.unit_id!r}: region parent must be a slide"
+                    f"unit {unit.unit_id!r}: region parent must be a slide or page"
                 )
-            if unit.locator.get("slide") != parent.locator.get("slide"):
+            if parent.unit_type == "slide" and unit.locator.get(
+                "slide"
+            ) != parent.locator.get("slide"):
                 problems.append(
                     f"unit {unit.unit_id!r}: region locator must match parent slide"
+                )
+            if parent.unit_type == "page" and unit.locator.get(
+                "page"
+            ) != parent.locator.get("page"):
+                problems.append(
+                    f"unit {unit.unit_id!r}: region locator must match parent page"
                 )
         if unit.unit_type == "diagram" and parent is not None:
             if parent.unit_type != "region":
                 problems.append(
                     f"unit {unit.unit_id!r}: diagram parent must be a region"
                 )
-            if unit.locator.get("slide") != parent.locator.get("slide"):
-                problems.append(
-                    f"unit {unit.unit_id!r}: diagram locator must match parent slide"
-                )
+            for key in ("slide", "page"):
+                if (
+                    parent.locator.get(key) is not None
+                    and unit.locator.get(key) != parent.locator.get(key)
+                ):
+                    problems.append(
+                        f"unit {unit.unit_id!r}: diagram locator must match "
+                        f"parent {key}"
+                    )
         intent = unit.pedagogical_intent
         if unit.unit_type == "slide" and (intent is None or not intent.primary):
             problems.append(f"unit {unit.unit_id!r}: slide missing primary intent")
@@ -745,6 +1256,47 @@ def load_content_ontology(path: Path) -> ContentOntology:
             problems.append(
                 f"unit {unit.unit_id!r}: invalid review_state {unit.review_state!r}"
             )
+        if unit.approval_state not in APPROVAL_STATES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid approval_state "
+                f"{unit.approval_state!r}"
+            )
+        problems.extend(
+            f"unit {unit.unit_id!r}: {problem}"
+            for problem in _enum_list_problems(
+                "source_use", list(unit.source_use), SOURCE_USES
+            )
+        )
+        problems.extend(
+            f"unit {unit.unit_id!r}: {problem}"
+            for problem in _enum_list_problems(
+                "delivery_lane", list(unit.delivery_lane), DELIVERY_LANES
+            )
+        )
+        if unit.material_profile is not None:
+            problems.extend(
+                _material_profile_problems(
+                    unit.unit_id, unit.material_profile
+                )
+            )
+        if unit.time_profile is not None:
+            problems.extend(
+                _time_profile_problems(unit.unit_id, unit.time_profile)
+            )
+        if unit.safety_profile is not None:
+            problems.extend(
+                _safety_profile_problems(unit.unit_id, unit.safety_profile)
+            )
+        if unit.game_profile is not None:
+            problems.extend(
+                _game_profile_problems(unit.unit_id, unit.game_profile)
+            )
+        if unit.adaptation_profile is not None:
+            problems.extend(
+                _adaptation_profile_problems(
+                    unit.unit_id, unit.adaptation_profile
+                )
+            )
         if unit.unit_type in REGION_UNIT_TYPES and unit.parent_id is None:
             problems.append(f"unit {unit.unit_id!r}: {unit.unit_type} without parent")
         if unit.unit_type in REGION_UNIT_TYPES:
@@ -754,7 +1306,14 @@ def load_content_ontology(path: Path) -> ContentOntology:
                 )
             if unit.bounds is None:
                 problems.append(f"unit {unit.unit_id!r}: visual region missing bounds")
-            for locator_field in ("slide", "shape_name", "chunk_id", "bbox"):
+            if not (
+                _is_number(unit.locator.get("slide"))
+                or _is_number(unit.locator.get("page"))
+            ):
+                problems.append(
+                    f"unit {unit.unit_id!r}: visual locator missing slide or page"
+                )
+            for locator_field in ("shape_name", "chunk_id", "bbox"):
                 if locator_field not in unit.locator:
                     problems.append(
                         f"unit {unit.unit_id!r}: visual locator missing {locator_field}"
@@ -850,11 +1409,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
             )
         if not entry.reason.strip():
             problems.append(f"coverage {entry.source_kind!r}: missing reason")
-        for reference in entry.unit_ids:
-            if reference not in set(unit_ids):
+        for unit_reference in entry.unit_ids:
+            if unit_reference not in set(unit_ids):
                 problems.append(
                     f"coverage {entry.source_kind!r}: dangling unit reference "
-                    f"{reference!r}"
+                    f"{unit_reference!r}"
                 )
 
     if problems:
@@ -871,6 +1430,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
         facilitation=facilitation,
         coverage=coverage,
         visual_context_links=visual_context_links,
+        supplemental_registry_refs=supplemental_registry_refs,
     )
 
 
@@ -936,12 +1496,351 @@ def _evidence_source_id(value: JsonObject) -> str:
     return ""
 
 
+COURSE_AUDIENCES = frozenset({"coach", "learner", "mixed"})
+COURSE_SOURCE_USES = frozenset(
+    {
+        "curriculum_subject",
+        "coach_practice",
+        "optional_learner_activity",
+        "game_inspiration",
+    }
+)
+COURSE_LANES = frozenset({"course", "coach_challenge", "game_design"})
+FAMILY_SOURCE_USES = frozenset({"family_engagement"})
+FAMILY_LANES = frozenset({"family"})
+
+
+def _consumer_suppression(consumer: str, unit: AnnotatedSourceUnit) -> tuple[str, str] | None:
+    controlled = unit.audience.controlled_value
+    if consumer == "course_authoring":
+        if controlled is None:
+            return (
+                "audience_unknown",
+                "course authoring requires a reviewed audience value",
+            )
+        if controlled not in COURSE_AUDIENCES:
+            return (
+                "audience_disallowed",
+                f"audience {controlled!r} is not eligible for course authoring",
+            )
+        if not set(unit.source_use) & COURSE_SOURCE_USES:
+            return (
+                "source_use_not_allowed",
+                f"source_use {unit.source_use!r} is not eligible for course authoring",
+            )
+        if not set(unit.delivery_lane) & COURSE_LANES:
+            return (
+                "lane_not_eligible",
+                f"delivery_lane {unit.delivery_lane!r} is not eligible for course authoring",
+            )
+    elif consumer == "family_engagement":
+        if controlled is None:
+            return (
+                "audience_unknown",
+                "family engagement requires controlled_value=caregiver",
+            )
+        if controlled != "caregiver":
+            return (
+                "audience_disallowed",
+                f"audience {controlled!r} is not eligible for family engagement",
+            )
+        if not set(unit.source_use) & FAMILY_SOURCE_USES:
+            return (
+                "source_use_not_allowed",
+                f"source_use {unit.source_use!r} is not eligible for family engagement",
+            )
+        if not set(unit.delivery_lane) & FAMILY_LANES:
+            return (
+                "lane_not_eligible",
+                f"delivery_lane {unit.delivery_lane!r} is not eligible for family engagement",
+            )
+    return None
+
+
+def _material_safety_suppression(
+    consumer: str, unit: AnnotatedSourceUnit
+) -> tuple[str, str] | None:
+    profile = unit.material_profile or {}
+    if not profile:
+        return (
+            "material_not_inventory",
+            "unit has no material profile",
+        )
+    material_classes = set(profile.get("material_class") or ())
+    if consumer == "family_engagement" and "dangerous_tool" in material_classes:
+        return (
+            "material_not_inventory",
+            "dangerous tools are not eligible for family engagement",
+        )
+    safety = unit.safety_profile or {}
+    hazards = safety.get("hazards") or ()
+    if (hazards or "dangerous_tool" in material_classes) and safety.get(
+        "review_state"
+    ) != "reviewed":
+        return (
+            "safety_not_reviewed",
+            "unit has hazards but no reviewed safety profile",
+        )
+    if consumer == "family_engagement":
+        game = unit.game_profile or {}
+        if game.get("scoring_policy") == "source_scored_reference_only":
+            return (
+                "scoring_not_allowed",
+                "source-scored games are not eligible for family engagement",
+            )
+    return None
+
+
+def _semantic_audience(unit: AnnotatedSourceUnit) -> str:
+    return unit.audience.controlled_value or unit.audience.inferred_audience or UNKNOWN_AUDIENCE
+
+
+def _semantic_record(
+    unit: AnnotatedSourceUnit,
+    family: SourceFamily,
+    *,
+    alignment_status: str,
+    crosswalk_ids: tuple[str, ...] = (),
+    session_ids: tuple[str, ...] = (),
+) -> EligibleRecord:
+    return EligibleRecord(
+        record_id=unit.unit_id,
+        record_type="semantic_unit",
+        source_id=unit.source_id,
+        authority_role=family.authority_role,
+        locator={
+            "source_locator": unit.source_locator,
+            "snapshot_id": unit.snapshot_id,
+        },
+        audience=_semantic_audience(unit),
+        review_state=unit.review_state,
+        claim_type=None,
+        context_kind=None,
+        session_ids=session_ids,
+        provenance={
+            "unit_id": unit.unit_id,
+            "unit_type": unit.unit_type,
+            "title": unit.title,
+            "snapshot_id": unit.snapshot_id,
+            "source_use": list(unit.source_use),
+            "delivery_lane": list(unit.delivery_lane),
+            "alignment_status": alignment_status,
+            "crosswalk_ids": list(crosswalk_ids),
+            "rights_basis": family.rights_basis,
+            "license_id": family.license_id,
+            "attribution": family.attribution,
+            "material_profile": unit.material_profile,
+            "safety_profile": unit.safety_profile,
+            "game_profile": unit.game_profile,
+        },
+        source_kind=family.source_kind,
+        supplemental=True,
+        unit_type=unit.unit_type,
+        title=unit.title,
+        snapshot_id=unit.snapshot_id,
+        source_use=unit.source_use,
+        delivery_lane=unit.delivery_lane,
+        alignment_status=alignment_status,
+        crosswalk_ids=crosswalk_ids,
+    )
+
+
+def _append_semantic_units(
+    *,
+    consumer: str,
+    semantic_units: CoachArchiveAnnotationBatch,
+    source_register: SourceRegister,
+    crosswalks: CrosswalkRegister | None,
+    requested_sources: set[str] | None,
+    eligible: list[EligibleRecord],
+    excluded: list[ExcludedRecord],
+) -> None:
+    if (
+        crosswalks is not None
+        and crosswalks.semantic_units_annotation_id != semantic_units.annotation_id
+    ):
+        raise ValueError("crosswalk register does not belong to these semantic units")
+    families = {family.source_id: family for family in source_register.source_families}
+    snapshots = {snapshot.snapshot_id: snapshot for snapshot in source_register.snapshots}
+    for unit in semantic_units.units:
+        if requested_sources is not None and unit.source_id not in requested_sources:
+            continue
+        family = families.get(unit.source_id)
+        if family is None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="source_not_approved",
+                    reason=f"source family {unit.source_id!r} is not registered",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        snapshot = snapshots.get(unit.snapshot_id or "")
+        if snapshot is None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="snapshot_unavailable",
+                    reason=f"snapshot {unit.snapshot_id!r} is not registered",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if consumer == "child_game_suggestion":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="lane_not_eligible",
+                    reason="complementary source units are not T-041 inventory",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if snapshot.approval_state != "approved" or snapshot.review_state != "reviewed":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="snapshot_unavailable",
+                    reason=(
+                        f"snapshot {snapshot.snapshot_id!r} is "
+                        f"{snapshot.approval_state!r}/{snapshot.review_state!r}"
+                    ),
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if family.approval_state != "approved":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="approval_missing",
+                    reason=(f"source family approval_state is {family.approval_state!r}"),
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if family.rights_state != "approved":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="rights_not_cleared",
+                    reason=(f"source family rights_state is {family.rights_state!r}"),
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if unit.approval_state != "approved":
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="approval_missing",
+                    reason=f"unit approval_state is {unit.approval_state!r}",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        if unit.review_state not in APPROVED_REVIEW_STATES:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code="claim_not_approved",
+                    reason=f"unit review_state is {unit.review_state!r}",
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        suppression = _consumer_suppression(consumer, unit)
+        if suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code=suppression[0],
+                    reason=suppression[1],
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        suppression = _material_safety_suppression(consumer, unit)
+        if suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="semantic_unit",
+                    reason_code=suppression[0],
+                    reason=suppression[1],
+                    source_id=unit.source_id,
+                )
+            )
+            continue
+        alignment_status = "supplemental"
+        crosswalk_ids: tuple[str, ...] = ()
+        session_ids: tuple[str, ...] = ()
+        if consumer == "course_authoring" and crosswalks is not None:
+            unit_crosswalks = [
+                crosswalk
+                for crosswalk in crosswalks.crosswalks
+                if crosswalk.unit_id == unit.unit_id
+            ]
+            approved_crosswalks = [
+                crosswalk
+                for crosswalk in unit_crosswalks
+                if crosswalk.approval_state == "approved" and crosswalk.review_state == "reviewed"
+            ]
+            if unit_crosswalks and not approved_crosswalks:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=unit.unit_id,
+                        record_type="semantic_unit",
+                        reason_code="crosswalk_not_approved",
+                        reason="unit has crosswalks but none is approved",
+                        source_id=unit.source_id,
+                    )
+                )
+                continue
+            if approved_crosswalks:
+                alignment_status = "crosswalk_approved"
+                crosswalk_ids = tuple(
+                    sorted(crosswalk.crosswalk_id for crosswalk in approved_crosswalks)
+                )
+                session_ids = tuple(
+                    sorted(
+                        {
+                            crosswalk.session_id
+                            for crosswalk in approved_crosswalks
+                            if crosswalk.session_id
+                        }
+                    )
+                )
+        eligible.append(
+            _semantic_record(
+                unit,
+                family,
+                alignment_status=alignment_status,
+                crosswalk_ids=crosswalk_ids,
+                session_ids=session_ids,
+            )
+        )
+
+
 def release_content_batch(
     ontology: ContentOntology,
     *,
     consumer: str,
     source_ids: Sequence[str] | None = None,
     vocabulary: VocabularyRegistry | None = None,
+    semantic_units: CoachArchiveAnnotationBatch | None = None,
+    source_register: SourceRegister | None = None,
+    crosswalks: CrosswalkRegister | None = None,
 ) -> ContentBatch:
     """Release the eligible records of a source batch for one consumer use."""
     if consumer not in CONSUMER_USES:
@@ -1262,6 +2161,19 @@ def release_content_batch(
                     supplemental=_is_supplemental(source),
                 )
             )
+
+    if semantic_units is not None:
+        if source_register is None:
+            raise ValueError("source_register is required when semantic_units are released")
+        _append_semantic_units(
+            consumer=consumer,
+            semantic_units=semantic_units,
+            source_register=source_register,
+            crosswalks=crosswalks,
+            requested_sources=(batch_sources if source_ids is not None else None),
+            eligible=eligible,
+            excluded=excluded,
+        )
 
     if source_ids is None:
         coverage = ontology.coverage

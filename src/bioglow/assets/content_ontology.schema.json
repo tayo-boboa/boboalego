@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://bioglow.local/schema/content-ontology/1.2",
+  "$id": "https://bioglow.local/schema/content-ontology/1.3",
   "title": "BIOGLOW Curriculum Content Intent Ontology",
-  "description": "Cross-source curriculum content ontology contract (specs 0014, 0015, and 0016). The Python loader is the authoritative validator; this schema documents the JSON data format.",
+  "description": "Cross-source curriculum content ontology contract (specs 0014, 0015, 0016, and 0017). The Python loader is the authoritative validator; this schema documents the JSON data format.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -45,6 +45,10 @@
     "visual_context_links": {
       "type": "array",
       "items": { "$ref": "#/$defs/visual_context_link" }
+    },
+    "supplemental_registry_refs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/supplemental_registry_ref" }
     }
   },
   "$defs": {
@@ -71,7 +75,35 @@
         "source_hash": { "type": "string" },
         "rights_status": { "type": "string" },
         "approval_state": { "type": "string" },
-        "audience": { "$ref": "#/$defs/audience" }
+        "audience": { "$ref": "#/$defs/audience" },
+        "source_type": { "enum": ["local_file", "web", "api"] },
+        "snapshot_id": { "type": ["string", "null"] },
+        "rights_basis": {
+          "enum": [
+            "open_license",
+            "free_access",
+            "official_program",
+            "api_terms",
+            "permission",
+            "unknown"
+          ]
+        },
+        "license_id": { "type": ["string", "null"] },
+        "attribution": { "type": ["string", "null"] },
+        "redistribution": {
+          "enum": ["allowed", "allowed_with_conditions", "not_allowed", "unknown"]
+        },
+        "adaptation": {
+          "enum": [
+            "allowed",
+            "allowed_with_conditions",
+            "permission_required",
+            "unknown"
+          ]
+        },
+        "storage": {
+          "enum": ["metadata_only", "private_cache", "tracked"]
+        }
       }
     },
     "session": {
@@ -114,7 +146,16 @@
             "transcript_window",
             "link_section",
             "region",
-            "diagram"
+            "diagram",
+            "lesson",
+            "activity",
+            "game",
+            "challenge",
+            "practice",
+            "story",
+            "template",
+            "reference",
+            "family_prompt"
           ]
         },
         "source_id": { "type": "string" },
@@ -149,7 +190,53 @@
             { "type": "null" }
           ]
         },
-        "audience": { "$ref": "#/$defs/audience" }
+        "audience": { "$ref": "#/$defs/audience" },
+        "approval_state": { "enum": ["candidate", "approved", "retired"] },
+        "snapshot_id": { "type": ["string", "null"] },
+        "material_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/material_profile" },
+            { "type": "null" }
+          ]
+        },
+        "time_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/time_profile" },
+            { "type": "null" }
+          ]
+        },
+        "age_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/age_profile" },
+            { "type": "null" }
+          ]
+        },
+        "safety_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/safety_profile" },
+            { "type": "null" }
+          ]
+        },
+        "adaptation_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/adaptation_profile" },
+            { "type": "null" }
+          ]
+        },
+        "game_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/game_profile" },
+            { "type": "null" }
+          ]
+        },
+        "source_use": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_use" }
+        },
+        "delivery_lane": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/delivery_lane" }
+        }
       },
       "allOf": [
         {
@@ -164,7 +251,11 @@
             "properties": {
               "locator": {
                 "type": "object",
-                "required": ["slide", "shape_name", "chunk_id", "bbox"]
+                "required": ["shape_name", "chunk_id", "bbox"],
+                "anyOf": [
+                  { "required": ["slide"] },
+                  { "required": ["page"] }
+                ]
               }
             }
           }
@@ -323,6 +414,59 @@
         }
       }
     },
+    "supplemental_registry_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registry_id",
+        "schema_version",
+        "semantic_units_annotation_id",
+        "semantic_units_schema_version",
+        "page_annotations_id",
+        "page_annotations_schema_version",
+        "coverage_id",
+        "coverage_schema_version",
+        "source_family_ids",
+        "snapshot_ids"
+      ],
+      "properties": {
+        "registry_id": { "type": "string", "minLength": 1 },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "semantic_units_annotation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_units_schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "page_annotations_id": { "type": "string", "minLength": 1 },
+        "page_annotations_schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "coverage_id": { "type": "string", "minLength": 1 },
+        "coverage_schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "source_family_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "snapshot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "visual_context_link": {
       "type": "object",
       "additionalProperties": false,
@@ -420,6 +564,149 @@
     },
     "coverage_status": {
       "enum": ["covered", "not_applicable", "unavailable", "needs_review"]
+    },
+    "material_profile": {
+      "type": "object",
+      "properties": {
+        "material_class": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "team_inventory",
+              "household_reusable",
+              "household_consumable",
+              "natural_found",
+              "printed_paper",
+              "digital",
+              "purchased_kit",
+              "dangerous_tool"
+            ]
+          }
+        },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "substitutions": { "type": "array", "items": { "type": "string" } },
+        "availability": { "type": "string" },
+        "cost": { "type": "string" },
+        "prep": { "type": "string" }
+      },
+      "required": ["material_class"]
+    },
+    "time_profile": {
+      "type": "object",
+      "properties": {
+        "source_stated_minutes": { "type": ["integer", "null"], "minimum": 0 },
+        "estimate_minutes": { "type": ["integer", "null"], "minimum": 0 },
+        "time_band": {
+          "enum": ["under_5", "5_10", "10_20", "20_40", "40_plus", "NS"]
+        }
+      }
+    },
+    "age_profile": {
+      "type": "object",
+      "properties": {
+        "source_stated": { "type": ["string", "null"] },
+        "reviewed": { "type": ["string", "null"] }
+      }
+    },
+    "safety_profile": {
+      "type": "object",
+      "properties": {
+        "hazards": { "type": "array", "items": { "type": "string" } },
+        "supervision": {
+          "enum": [
+            "independent",
+            "coach_nearby",
+            "adult_required",
+            "outdoor_supervision"
+          ]
+        },
+        "mitigations": { "type": "string" },
+        "review_state": { "$ref": "#/$defs/review_state" }
+      }
+    },
+    "adaptation_profile": {
+      "type": "object",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "visual",
+              "auditory",
+              "motor",
+              "sensory",
+              "language",
+              "cognitive",
+              "attention",
+              "social"
+            ]
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "game_profile": {
+      "type": "object",
+      "properties": {
+        "structure": {
+          "enum": [
+            "cooperative_mission",
+            "solo_challenge",
+            "turn_based",
+            "free_play",
+            "story_game",
+            "puzzle",
+            "build_challenge",
+            "matching",
+            "sorting",
+            "relay"
+          ]
+        },
+        "mechanic": {
+          "enum": [
+            "build_to_constraint",
+            "memory",
+            "matching",
+            "sorting",
+            "sequencing",
+            "balancing",
+            "hide_and_find",
+            "describe_and_build",
+            "storytelling",
+            "role_play",
+            "pattern_making",
+            "cause_and_effect",
+            "mystery_identification",
+            "relay"
+          ]
+        },
+        "scoring_policy": {
+          "enum": ["no_score", "source_scored_reference_only"]
+        },
+        "players": {
+          "enum": ["solo", "pair", "small_group", "whole_team", "family"]
+        },
+        "end_condition": {
+          "enum": ["cooperative", "time_end", "stop_when", "source_defined"]
+        },
+        "reflection_prompt": { "type": ["string", "null"] }
+      }
+    },
+    "source_use": {
+      "enum": [
+        "curriculum_subject",
+        "coach_practice",
+        "optional_learner_activity",
+        "family_engagement",
+        "game_inspiration",
+        "part_ontology_reference",
+        "visual_support",
+        "reference_only"
+      ]
+    },
+    "delivery_lane": {
+      "enum": ["course", "coach_challenge", "family", "game_design", "reference"]
     }
   }
 }
