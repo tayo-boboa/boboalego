@@ -1,7 +1,7 @@
 # T-072 — Semantic-unit register 1.1 with structured profiles
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#78](https://github.com/tayo-boboa/boboalego/issues/78)
 - **Parent:** T-070 / [#76](https://github.com/tayo-boboa/boboalego/issues/76)
 - **Depends on:** T-071
@@ -32,17 +32,32 @@ separate from `review_state`.
 
 ## Acceptance criteria
 
-- [ ] A 1.1 unit validates with a source/snapshot reference and exact locator.
-- [ ] Existing 1.0 semantic-unit registers load unchanged.
-- [ ] Material, time, age, safety, accessibility, and game profiles use
+- [x] A 1.1 unit validates with a source/snapshot reference and exact locator.
+- [x] Existing 1.0 semantic-unit registers load unchanged.
+- [x] Material, time, age, safety, accessibility, and game profiles use
   controlled/validated values; unknown source values remain `null`.
-- [ ] `approval_state=approved` is rejected without reviewed evidence and a
+- [x] `approval_state=approved` is rejected without reviewed evidence and a
   named reviewer.
-- [ ] `session_ids`/`outcome_ids` and flat scoring/points fields are rejected.
-- [ ] Family units with `controlled_value=null` remain ineligible for family
+- [x] `session_ids`/`outcome_ids` and flat scoring/points fields are rejected.
+- [x] Family units with `controlled_value=null` remain ineligible for family
   release.
-- [ ] Rebuilds are deterministic and do not mutate source files.
+- [x] Rebuilds are deterministic and do not mutate source files.
+
+## Closeout evidence
+
+- `src/bioglow/coach_archive_annotations.py` adds the additive 1.1
+  `AnnotatedSourceUnit` fields, profile validators, source-family/snapshot
+  resolution, approval/review separation, forbidden-field rejection, and the
+  `load_semantic_units` / `write_semantic_units` public seams.
+- `tests/test_semantic_units.py` adds 8 tests covering valid profiles,
+  unknown-audience family units, snapshot resolution, profile enums, flat
+  scoring/alignment rejection, approval evidence/reviewer, deterministic
+  round-trip, and 1.0 serialization compatibility.
+- Existing 1.0 coach, learner, and family annotation tests still pass.
+- Full suite passes; Ruff passes; mypy passes for
+  `coach_archive_annotations.py`. No source file, manifest, T-013, or T-041
+  artifact was modified.
 
 ## Blocked by
 
-- T-071 source/snapshot register contract.
+- None for the contract. T-076 owns population of the 63 units.
