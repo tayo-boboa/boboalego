@@ -1,0 +1,2194 @@
+{
+  "coverage": [
+    {
+      "reason": "Guide pages 16, 20, and 22 supply Session 4/6/7 outcomes; team planning pages are coach-only.",
+      "source_kind": "guide",
+      "status": "covered",
+      "unit_ids": [
+        "team-reviewing-flowchart#p001",
+        "team-scope-sequence#p001"
+      ]
+    },
+    {
+      "reason": "Sessions 4, 6, and 7 only; Session 5 and Sessions 8-10 are outside this batch.",
+      "source_kind": "slides",
+      "status": "covered",
+      "unit_ids": [
+        "slides-4#s01",
+        "slides-4#s02",
+        "slides-4#s03",
+        "slides-4#s04",
+        "slides-4#s05",
+        "slides-4#s06",
+        "slides-4#s07",
+        "slides-4#s08",
+        "slides-4#s09",
+        "slides-4#s10",
+        "slides-4#s11",
+        "slides-6#s01",
+        "slides-6#s02",
+        "slides-6#s03",
+        "slides-6#s04",
+        "slides-6#s05",
+        "slides-6#s06",
+        "slides-6#s07",
+        "slides-6#s08",
+        "slides-6#s09",
+        "slides-6#s10",
+        "slides-6#s11",
+        "slides-6#s12",
+        "slides-6#s13",
+        "slides-6#s14",
+        "slides-7#s01",
+        "slides-7#s02",
+        "slides-7#s03",
+        "slides-7#s04",
+        "slides-7#s05",
+        "slides-7#s06",
+        "slides-7#s09",
+        "slides-7#s10",
+        "slides-7#s11",
+        "slides-7#s12",
+        "slides-7#s13",
+        "slides-7#s14",
+        "slides-7#s15",
+        "slides-7#s16",
+        "slides-7#s17"
+      ]
+    },
+    {
+      "reason": "Relevant Session 4/6/7 notebook pages are included.",
+      "source_kind": "notebook",
+      "status": "covered",
+      "unit_ids": [
+        "student-engineering-book#p014",
+        "student-engineering-book#p015",
+        "student-engineering-book#p019",
+        "student-engineering-book#p020",
+        "student-engineering-book#p028",
+        "student-engineering-book#p029"
+      ]
+    },
+    {
+      "reason": "No transcript extraction is available for the Session 4/6/7 facilitator videos.",
+      "source_kind": "transcript",
+      "status": "unavailable",
+      "unit_ids": []
+    },
+    {
+      "reason": "Book 2 research-device build steps for Session 6 are not typed in this batch.",
+      "source_kind": "build",
+      "status": "needs_review",
+      "unit_ids": []
+    },
+    {
+      "reason": "No approved canonical link sections are available.",
+      "source_kind": "link",
+      "status": "needs_review",
+      "unit_ids": []
+    },
+    {
+      "reason": "Visual regions for these decks are not typed yet.",
+      "source_kind": "vision",
+      "status": "needs_review",
+      "unit_ids": []
+    }
+  ],
+  "governance": [],
+  "outcomes": [
+    {
+      "locator": {
+        "chunk_id": "session-guide#p016#c02",
+        "page": 16
+      },
+      "outcome_id": "outcome-4-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will build the LEGO model from the lesson and explore motor-coding blocks."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p016#c02",
+        "page": 16
+      },
+      "outcome_id": "outcome-4-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will discuss how scientists can observe and learn about wildlife from treehouses."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p020#c02",
+        "page": 20
+      },
+      "outcome_id": "outcome-6-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will build tools used by scientists to study animals in the rainforest."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p020#c02",
+        "page": 20
+      },
+      "outcome_id": "outcome-6-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will add the sensor and hub to the research device model."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p022#c02",
+        "page": 22
+      },
+      "outcome_id": "outcome-7-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will learn about jobs that study biodiversity."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p022#c02",
+        "page": 22
+      },
+      "outcome_id": "outcome-7-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will design a treehouse where scientists can conduct their work."
+    }
+  ],
+  "program_purpose": "To transform our culture by creating a world where science and technology are celebrated and young people dream of becoming science and technology leaders.",
+  "schema_version": "1.1",
+  "sessions": [
+    {
+      "number": 4,
+      "outcome_ids": [
+        "outcome-4-1",
+        "outcome-4-2"
+      ],
+      "session_id": "session-4",
+      "title": "Treehouse Camp"
+    },
+    {
+      "number": 6,
+      "outcome_ids": [
+        "outcome-6-1",
+        "outcome-6-2"
+      ],
+      "session_id": "session-6",
+      "title": "Research Tools"
+    },
+    {
+      "number": 7,
+      "outcome_ids": [
+        "outcome-7-1",
+        "outcome-7-2"
+      ],
+      "session_id": "session-7",
+      "title": "Dream Treehouse"
+    }
+  ],
+  "sources": [
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "curriculum_authority",
+      "kind": "guide",
+      "label": "bioglow-Team-Session-Guide.pdf",
+      "rights_status": "provided",
+      "source_hash": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
+      "source_id": "session-guide"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-4.pptx",
+      "rights_status": "provided",
+      "source_hash": "2eb82b72b468acecdb9a6727f5162e4b8752bdad0af651efb2ed693e220216b0",
+      "source_id": "slides-4"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-6.pptx",
+      "rights_status": "provided",
+      "source_hash": "329e32f4a352b7170118342b9fa06c36609481a51ae4c1db242b9b67bda91f24",
+      "source_id": "slides-6"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-7.pptx",
+      "rights_status": "provided",
+      "source_hash": "a64782841824889f571c0d93db683f4a4245c55047a2f3ea92a6c5b58f30d850",
+      "source_id": "slides-7"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "student_task_source",
+      "kind": "notebook",
+      "label": "bioglow-student-engineering-book.pdf",
+      "rights_status": "provided",
+      "source_hash": "5435cc0e815c947fbb4ed9d25dfc5d14fcfb30d7beb4e4e090994f46d9a1083b",
+      "source_id": "student-engineering-book"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "supplemental",
+      "kind": "guide",
+      "label": "fll-explore-bioglow-reviewing-flowchart.pdf",
+      "rights_status": "provided",
+      "source_hash": "1d44224ceededcc01d5f2135d35b8a28643f0a97433ba7ab9578e978253ef98b",
+      "source_id": "team-reviewing-flowchart"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "supplemental",
+      "kind": "guide",
+      "label": "scope-sequence-fle-30-hour-option.pdf",
+      "rights_status": "provided",
+      "source_hash": "158d6ac96ad7d833ff883f6bb24ce5052b1ca8c2358d01b75edd6f7612975e54",
+      "source_id": "team-scope-sequence"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-4.mp4",
+      "rights_status": "provided",
+      "source_hash": "37064d79386ccb6b204072d32e2b611ebd2136a344daef780e0b7da4ee0f9e13",
+      "source_id": "video-4"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-6.mp4",
+      "rights_status": "provided",
+      "source_hash": "9f25288a97914e788e000e942ee0636928ce9390d03998538dfaff2e4405b067",
+      "source_id": "video-6"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-7.mp4",
+      "rights_status": "provided",
+      "source_hash": "6fbb7e08e99e20cabe8c8dcbb3abe09b51a69b3d395bd9245a7e04994a041079",
+      "source_id": "video-7"
+    }
+  ],
+  "units": [
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 4 | Treehouse Camp I can work with my team to build the LEGO® model from the lesson and explore motor-coding blocks. I can work with my team to discuss how scientists can observe and learn about wildlife from tre"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the coding and sensors used by biologists they learned about last session. ​"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Motor: a device that creates movement Observe: to look closely at something Treehouse: a shelter built high up in the branches of a tree Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "Can your team provide examples of how they have used fun? We enjoy and celebrate what we do. Introduction – Have Fun (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition for fun to the team. (see TMG"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "How can you change the program so the LEGO model opens slowly? How can you code the model to make a sound? What kind of animals could you watch from a treehouse? Each session has Guiding Questions that can be shared to f"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp lesson",
+        "what": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "motor program",
+        "what": "Change the program so the treehouse roof can open slowly. How could this model help a scientist in the rainforest? Write your ideas on page 14 of your Engineering Notebook. Activity 1 Tasks Open the SPIKE app on your tea"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "How can you change the model so it can be hidden in the rainforest? Where could you observe the most animals on the mat? How did you include your team members’ ideas? Each session has Guiding Questions that can be shared"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "camouflage challenge",
+        "what": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Change the program so the roof will open for 5 seconds and then close, repeat 3 times. Share what built and explain how you coded the model. Challenge Change the program so the model will open for 5 seconds and then clos"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-4#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you learned. What did you learn about motors? What did you learn about coding motors? How do biologists use treehouses to study animals in the rainforest? Share Have the team share with the whole room: Share t"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-4",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-4#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1",
+          "outcome-6-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 6 | Research Tools I can work with my team to build tools used by scientists to student animals in the rainforest. I can work with my team to add the sensor and hub to the research device model. Students will lea"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1",
+          "outcome-6-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the coding and lifts that scientists use in the rainforest they learned about last session. ​"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1",
+          "outcome-6-2"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Research: a careful study of something in order to find out information about it Tool: any thing that helps to get something done Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "Can your team provide examples of how they have used inclusion? We respect each other and embrace our differences. Introduction – Be Inclusive (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition for"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What are some tools that are used to study the rainforest? How do scientists use the tools you talked about with your team? Which tools will you draw or describe in your Engineering Notebook? Each session has Guiding Que"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "tool discussion",
+        "what": "Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "tool build",
+        "what": "Select a tool to build with your team. Use the prototyping pieces to create a tool used in the rainforest. Put the tool on the mat. Activity 1 Tasks Talk to your team about tools used to study the rainforest. What tools"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1",
+          "outcome-6-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "Why do scientists use cameras to learn about nature? What other technology could you use in the rainforest? What are some jobs that study biodiversity in the rainforest? Each session has Guiding Questions that can be sha"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "research device build",
+        "what": "Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "sensor program",
+        "what": "Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Wildlife Biologist A wildlife biologist studies animals in the rainforest to learn how they live and what they need to survive. They help protect animals by finding ways to keep their homes safe. They use tools like came"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Conservation Scientist A conservation scientist helps take care of the rainforest and the animals that live there. They find ways to protect nature and fix places that have been damaged. They use maps and computer tools"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s13#c01",
+        "slide": 13
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1",
+          "outcome-6-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you learned. What tools and technology are used in the rainforest? What have you learned about biodiversity? Share Have the team share with the whole room: - Talk about the tools and technology used to work in"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s13",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s14#c01",
+        "slide": 14
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers Keep the research device assembled. Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean up time Link on GoNoodle:. https://family."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-6",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-6#s14",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 7 | Dream Treehouse I can work with my team to learn about jobs related to biodiversity. I can work with my team to design a treehouse where scientists can conduct their work. Students will learn about the differ"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the tools and technology used by scientists in the rainforest they learned about last session. ​And the two jobs covered last session."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Ecosystem: a community of living things, together with their environment Nature: living things in their natural state Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "How has your team used discovery throughout the sessions? We explore new skills and ideas. Introduction – Model Discovery (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition for discovery to the team"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What jobs support biodiversity in the rainforest? What are some animals that people like to study? What job studies wild animals in the rainforest? Each session has Guiding Questions that can be shared to frame the sessi"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "jobs and treehouse",
+        "what": "Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Botanist A botanist studies plants, trees, and flowers in the rainforest. They help make sure plants stay healthy so animals and people can use them. They use magnifying tools and computers to look closely at plants and"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Environmental Scientist An environmental scientist studies air, water, soil, plants, and animals in the rainforest. They use water testing tools to check water in rivers and streams to make sure it is clean for animals."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Ecologist An ecologist studies how plants, animals, and the environment work together in the rainforest. They look for patterns to know what happens when one plant or animal is missing. They use charts and data tools to"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "career connection",
+        "what": "Forestry Technician A forestry technician helps care for rainforest trees and plants. They help plant new trees to replace ones that were cut down or damaged by storms. They use measuring tools and GPS devices to check t"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s13#c01",
+        "slide": 13
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "treehouse design",
+        "what": "Design a treehouse where a wildlife biologist can safely watch animals. Choose an animal. What tools would a scientist need to study that animal? Write your ideas on page 20 of your Engineering Notebook. Activity 1 Tasks"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s13",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s14#c01",
+        "slide": 14
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "tool build",
+        "what": "Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s14",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s15#c01",
+        "slide": 15
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s15",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s16#c01",
+        "slide": 16
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you learned. What did you learn about biodiversity jobs? What jobs and technology are used to study biodiversity in the rainforest? Share Have the team share with the whole room: - Share what they learned abou"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s16",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-7#s17#c01",
+        "slide": 17
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers Everything built in this session should be taken apart and returned to storage. Store the SPIKE™ Essential set and the Explore Set separately. You may wish to play a video or song during clean u"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-7",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-7#s17",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p014#c01",
+        "page": 14,
+        "section": "Session 4 Activity 1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1",
+          "outcome-4-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "Session 4 Activity 1",
+        "what": "Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp. Change the program so the treehouse roof can open slowly. Talk with your team ab"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p014",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p015#c01",
+        "page": 15,
+        "section": "Session 4 Challenge"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "Session 4 Challenge",
+        "what": "Challenge Change the program so the model will open for 5 seconds and then close for 5 seconds. Make the program repeat two or three times. Share what you built and explain how you coded the model. Your team needs: Check"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p015",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p019#c01",
+        "page": 19,
+        "section": "Session 6 Activity 2 and Challenge"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Session 6 Activity 2 and Challenge",
+        "what": "Activity 2 Tasks Use the building instructions in Book 2 and bag 8 to build the research device. Open the SPIKE app on your team’s device. Try the program provided in the box below to activate the research device. Take t"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p019",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p020#c01",
+        "page": 20,
+        "section": "Session 7 Activity 1 and 2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "Session 7 Activity 1 and 2",
+        "what": "Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an animal to study. What tools does the scientist need? Write or draw your ideas b"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p020",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p028#c01",
+        "page": 28,
+        "section": "Session 7 biodiversity jobs"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "Session 7 biodiversity jobs",
+        "what": "Prepare for Your Event Look at the jobs on these pages. Pick a job, learn about it, and discuss these questions with your team. • What are some of this job’s daily tasks? • What education or training is required? • What"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p028",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p029#c01",
+        "page": 29,
+        "section": "Session 7 jobs and technology"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "Session 7 jobs and technology",
+        "what": "Jobs and Technology • Zoologist • Park Ranger • Entomologist • Wildlife Photographer A forestry technician helps care for rainforest trees and plants. They help plant new trees to replace ones that were cut down or damag"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p029",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "reviewing-flowchart#p001#c01",
+        "page": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Coach planning material, not a learner Session 4/6/7 outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "Coach planning reference",
+        "what": "reviewing-flowchart :) :) Reviewing Session Flowchart During the reviewing session, teams will share how they used discovery, inclusion, innovation, impact, and fun as they explored the season theme and created their tea"
+      },
+      "review_state": "reviewed",
+      "source_id": "team-reviewing-flowchart",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "team-reviewing-flowchart#p001",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "scope-sequence#p001#c01",
+        "page": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Coach planning material, not a learner Session 4/6/7 outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "Coach planning reference",
+        "what": "scope-sequence Units Hours Getting Started Tutorial Activities (located within either SPIKE Essential or WeDo 2.0 App) 2 Pulling Speed Robust Structures Frog’s Metamorphosis Plants and Pollinators Prevent Flooding Drop a"
+      },
+      "review_state": "reviewed",
+      "source_id": "team-scope-sequence",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "team-scope-sequence#p001",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    }
+  ]
+}
