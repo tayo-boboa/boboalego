@@ -98,6 +98,44 @@ class CapabilityClaim:
 
 
 @dataclass(frozen=True)
+class FunctionClaimRecord:
+    claim_id: str
+    occurrence_id: str
+    role: str
+    goal: str | None
+    step: str | None
+    claim_type: str
+    review_state: str
+    evidence: JsonObject
+
+
+@dataclass(frozen=True)
+class StepSessionLink:
+    step_id: str
+    session_id: str
+    claim_type: str
+    review_state: str
+    evidence: JsonObject
+
+
+@dataclass(frozen=True)
+class PartSelectionRationale:
+    rationale_id: str
+    occurrence_id: str
+    step_id: str
+    goal: str | None
+    rationale_text: str
+    basis_claim_ids: tuple[str, ...]
+    function_claim_id: str | None
+    outcome_ids: tuple[str, ...]
+    no_direct_outcome: bool
+    no_direct_outcome_rationale: str | None
+    claim_type: str
+    review_state: str
+    evidence: JsonObject
+
+
+@dataclass(frozen=True)
 class ReviewItem:
     subject_id: str
     field: str
@@ -131,6 +169,9 @@ class VocabularyRegistry:
     concepts: tuple[PartConcept, ...]
     occurrences: tuple[PartOccurrence, ...]
     rules: tuple[AffordanceRule, ...]
+    function_claims: tuple[FunctionClaimRecord, ...]
+    selection_rationales: tuple[PartSelectionRationale, ...]
+    step_sessions: tuple[StepSessionLink, ...]
     counts: dict[str, int]
     sources: JsonObject
 
@@ -151,6 +192,30 @@ class VocabularyRegistry:
     @property
     def rule_by_id(self) -> dict[str, AffordanceRule]:
         return {rule.rule_id: rule for rule in self.rules}
+
+    @property
+    def function_claim_by_id(self) -> dict[str, FunctionClaimRecord]:
+        return {claim.claim_id: claim for claim in self.function_claims}
+
+    @property
+    def rationale_by_id(self) -> dict[str, PartSelectionRationale]:
+        return {
+            rationale.rationale_id: rationale
+            for rationale in self.selection_rationales
+        }
+
+    def session_ids_for_step(self, step_id: str) -> tuple[str, ...]:
+        return tuple(
+            link.session_id
+            for link in self.step_sessions
+            if link.step_id == step_id
+        )
+
+    def session_ids_for_occurrence(self, occurrence_id: str) -> tuple[str, ...]:
+        occurrence = self.occurrence_by_id.get(occurrence_id)
+        if occurrence is None or occurrence.step is None:
+            return ()
+        return self.session_ids_for_step(occurrence.step)
 
 
 def _require(raw: JsonObject, key: str, context: str) -> Any:
@@ -185,6 +250,311 @@ def _text_concept_key(item: JsonObject, base_id: str) -> str:
     colour = item.get("colour") or "unknown"
     dimensions = item.get("dimensions") or "unknown"
     return f"{base_id}:{colour}:{dimensions}"
+
+
+_RATIONALE_CLAIM_TYPES = {"source_stated", "reviewed", "derived", "unverified"}
+_REVIEW_STATES = {
+    "source_stated",
+    "extracted",
+    "reviewed",
+    "needs_review",
+    "unresolved",
+    "unknown",
+    "uncategorized",
+}
+_EVIDENCE_SOURCE_KEYS = ("source_id", "doc_id", "source_hash")
+_EVIDENCE_LOCATOR_KEYS = ("page", "step", "chunk_id", "span", "locator", "bbox")
+
+
+def _optional_str(value: Any) -> str | None:
+    return str(value) if value is not None else None
+
+
+def _is_populated(value: Any) -> bool:
+    return value is not None and value != "" and value != {} and value != [] and value != ()
+
+
+def _require_id_list(value: Any, field: str, context: str) -> tuple[str, ...]:
+    ids = _as_str_list(value)
+    if any(not item.strip() for item in ids):
+        raise ValueError(f"{context} {field} must not contain blank entries.")
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{context} has duplicate {field}.")
+    return ids
+
+
+def _require_claim_type(raw: JsonObject, context: str) -> str:
+    claim_type = str(raw.get("claim_type", "unverified"))
+    if claim_type not in _RATIONALE_CLAIM_TYPES:
+        raise ValueError(
+            f"{context} has unsupported claim_type {claim_type!r}; expected one of "
+            f"{sorted(_RATIONALE_CLAIM_TYPES)}."
+        )
+    return claim_type
+
+
+def _require_review_state(raw: JsonObject, context: str) -> str:
+    review_state = str(raw.get("review_state", "needs_review"))
+    if review_state not in _REVIEW_STATES:
+        raise ValueError(
+            f"{context} has unsupported review_state {review_state!r}; expected one of "
+            f"{sorted(_REVIEW_STATES)}."
+        )
+    return review_state
+
+
+def _require_evidence(raw: JsonObject, context: str) -> JsonObject:
+    evidence = raw.get("evidence")
+    if not isinstance(evidence, dict) or not evidence:
+        raise ValueError(f"{context} is missing required evidence object.")
+    if not any(evidence.get(key) for key in _EVIDENCE_SOURCE_KEYS):
+        raise ValueError(
+            f"{context} evidence must identify a source via one of "
+            f"{list(_EVIDENCE_SOURCE_KEYS)}."
+        )
+    if not any(evidence.get(key) for key in _EVIDENCE_LOCATOR_KEYS):
+        raise ValueError(
+            f"{context} evidence must include a locator via one of "
+            f"{list(_EVIDENCE_LOCATOR_KEYS)}."
+        )
+    return dict(evidence)
+
+
+def _build_basis_claim_ids(
+    raw_text_concepts: list[Any],
+    raw_supplements: list[Any],
+    raw_parts: list[Any],
+    raw_occurrences: list[Any],
+) -> set[str]:
+    """Enumerate the attribute, capability, and role claims a rationale may cite."""
+    ids: set[str] = set()
+    for item in raw_text_concepts:
+        if not isinstance(item, dict):
+            continue
+        source_id = item.get("concept_id")
+        if not isinstance(source_id, str) or not source_id:
+            continue
+        concept_id = _text_concept_key(item, source_id)
+        for field in _CONCEPT_CLAIM_FIELDS:
+            if _is_populated(item.get(field)):
+                ids.add(f"concept:{concept_id}:{field}")
+        for capability in _as_list(item.get("derived_capabilities")):
+            ids.add(f"concept:{concept_id}:capability:{capability}")
+        for role in _as_list(item.get("derived_roles")):
+            ids.add(f"concept:{concept_id}:role:{role}")
+    for item in raw_supplements:
+        if not isinstance(item, dict):
+            continue
+        supplement_concept_id = item.get("concept_id")
+        if not isinstance(supplement_concept_id, str) or not supplement_concept_id:
+            continue
+        for field in _CONCEPT_CLAIM_FIELDS:
+            if _is_populated(item.get(field)):
+                ids.add(f"concept:{supplement_concept_id}:{field}")
+        for capability in _as_list(item.get("capabilities")):
+            ids.add(f"concept:{supplement_concept_id}:capability:{capability}")
+        for role in _as_list(item.get("roles")):
+            ids.add(f"concept:{supplement_concept_id}:role:{role}")
+    for item in raw_parts:
+        if not isinstance(item, dict):
+            continue
+        element_id = item.get("element_id")
+        if not isinstance(element_id, str) or not element_id:
+            continue
+        for field in _ELEMENT_CLAIM_FIELDS:
+            if _is_populated(item.get(field)):
+                ids.add(f"element:{element_id}:{field}")
+        for capability in _as_list(item.get("capabilities")):
+            ids.add(f"element:{element_id}:capability:{capability}")
+        for role in _as_list(item.get("functional_roles")):
+            ids.add(f"element:{element_id}:role:{role}")
+    for item in raw_occurrences:
+        if not isinstance(item, dict):
+            continue
+        occurrence_id = item.get("occurrence_id")
+        if not isinstance(occurrence_id, str) or not occurrence_id:
+            continue
+        attributes = item.get("attributes")
+        if isinstance(attributes, dict):
+            for key in attributes:
+                ids.add(f"occurrence:{occurrence_id}:attribute:{key}")
+    return ids
+
+
+def _load_function_claims(
+    raw_claims: list[Any],
+    occurrence_by_id: dict[str, PartOccurrence],
+) -> tuple[FunctionClaimRecord, ...]:
+    claims: list[FunctionClaimRecord] = []
+    seen: set[str] = set()
+    for index, item in enumerate(raw_claims):
+        if not isinstance(item, dict):
+            raise ValueError(f"Function claim #{index} must be an object.")
+        claim_id = _require_str(item, "claim_id", f"Function claim #{index}")
+        context = f"Function claim {claim_id!r}"
+        if claim_id in seen:
+            raise ValueError(f"Duplicate function claim_id {claim_id!r}.")
+        seen.add(claim_id)
+        occurrence_id = _require_str(item, "occurrence_id", context)
+        occurrence = occurrence_by_id.get(occurrence_id)
+        if occurrence is None:
+            raise ValueError(
+                f"{context} references unknown occurrence_id {occurrence_id!r}."
+            )
+        step = _optional_str(item.get("step"))
+        if (
+            step is not None
+            and occurrence.step is not None
+            and step != occurrence.step
+        ):
+            raise ValueError(
+                f"{context} step {step!r} does not match occurrence "
+                f"{occurrence_id!r} step {occurrence.step!r}."
+            )
+        claims.append(
+            FunctionClaimRecord(
+                claim_id=claim_id,
+                occurrence_id=occurrence_id,
+                role=_require_str(item, "role", context),
+                goal=_optional_str(item.get("goal")),
+                step=step,
+                claim_type=_require_claim_type(item, context),
+                review_state=_require_review_state(item, context),
+                evidence=_require_evidence(item, context),
+            )
+        )
+    return tuple(claims)
+
+
+def _load_selection_rationales(
+    raw_rationales: list[Any],
+    occurrence_by_id: dict[str, PartOccurrence],
+    known_basis_claim_ids: set[str],
+    function_claims_by_id: dict[str, FunctionClaimRecord],
+) -> tuple[PartSelectionRationale, ...]:
+    rationales: list[PartSelectionRationale] = []
+    seen: set[str] = set()
+    for index, item in enumerate(raw_rationales):
+        if not isinstance(item, dict):
+            raise ValueError(f"Selection rationale #{index} must be an object.")
+        rationale_id = _require_str(item, "rationale_id", f"Selection rationale #{index}")
+        context = f"Selection rationale {rationale_id!r}"
+        if rationale_id in seen:
+            raise ValueError(f"Duplicate rationale_id {rationale_id!r}.")
+        seen.add(rationale_id)
+
+        occurrence_id = _require_str(item, "occurrence_id", context)
+        occurrence = occurrence_by_id.get(occurrence_id)
+        if occurrence is None:
+            raise ValueError(
+                f"{context} references unknown occurrence_id {occurrence_id!r}."
+            )
+        step_id = _require_str(item, "step_id", context)
+        if occurrence.step is None:
+            raise ValueError(
+                f"{context} occurrence has no step: {occurrence_id!r}."
+            )
+        if occurrence.step != step_id:
+            raise ValueError(
+                f"{context} step_id {step_id!r} does not match occurrence "
+                f"{occurrence_id!r} step {occurrence.step!r}."
+            )
+
+        rationale_text = _require_str(item, "rationale_text", context)
+        goal = _optional_str(item.get("goal"))
+        basis_claim_ids = _require_id_list(
+            item.get("basis_claim_ids"), "basis_claim_ids", context
+        )
+        for claim_id in basis_claim_ids:
+            if claim_id not in known_basis_claim_ids:
+                raise ValueError(
+                    f"{context} references unknown basis_claim_id {claim_id!r}."
+                )
+        function_claim_id = _optional_str(item.get("function_claim_id"))
+        if function_claim_id is not None:
+            if not function_claim_id.strip():
+                raise ValueError(f"{context} function_claim_id must not be blank.")
+            function_claim = function_claims_by_id.get(function_claim_id)
+            if function_claim is None:
+                raise ValueError(
+                    f"{context} references unknown function_claim_id "
+                    f"{function_claim_id!r}."
+                )
+            if function_claim.occurrence_id != occurrence_id:
+                raise ValueError(
+                    f"{context} function_claim_id {function_claim_id!r} does not "
+                    f"match rationale occurrence {occurrence_id!r}."
+                )
+        outcome_ids = _require_id_list(item.get("outcome_ids"), "outcome_ids", context)
+        no_direct_outcome = bool(item.get("no_direct_outcome", not outcome_ids))
+        no_direct_outcome_rationale = _optional_str(
+            item.get("no_direct_outcome_rationale")
+        )
+        if no_direct_outcome:
+            if outcome_ids:
+                raise ValueError(
+                    f"{context} sets no_direct_outcome but also lists outcome_ids."
+                )
+            if not no_direct_outcome_rationale:
+                raise ValueError(
+                    f"{context} sets no_direct_outcome without "
+                    "no_direct_outcome_rationale."
+                )
+        elif not outcome_ids:
+            raise ValueError(
+                f"{context} must list outcome_ids or set no_direct_outcome."
+            )
+
+        rationales.append(
+            PartSelectionRationale(
+                rationale_id=rationale_id,
+                occurrence_id=occurrence_id,
+                step_id=step_id,
+                goal=goal,
+                rationale_text=rationale_text,
+                basis_claim_ids=basis_claim_ids,
+                function_claim_id=function_claim_id,
+                outcome_ids=outcome_ids,
+                no_direct_outcome=no_direct_outcome,
+                no_direct_outcome_rationale=no_direct_outcome_rationale,
+                claim_type=_require_claim_type(item, context),
+                review_state=_require_review_state(item, context),
+                evidence=_require_evidence(item, context),
+            )
+        )
+    return tuple(rationales)
+
+
+def _load_step_sessions(
+    raw_links: list[Any],
+    known_step_ids: set[str],
+) -> tuple[StepSessionLink, ...]:
+    links: list[StepSessionLink] = []
+    seen: set[tuple[str, str]] = set()
+    for index, item in enumerate(raw_links):
+        if not isinstance(item, dict):
+            raise ValueError(f"Step-session link #{index} must be an object.")
+        step_id = _require_str(item, "step_id", f"Step-session link #{index}")
+        session_id = _require_str(item, "session_id", f"Step-session link #{index}")
+        context = f"Step-session link {step_id!r} -> {session_id!r}"
+        if step_id not in known_step_ids:
+            raise ValueError(
+                f"{context} references unknown step_id {step_id!r}."
+            )
+        key = (step_id, session_id)
+        if key in seen:
+            raise ValueError(f"Duplicate step-session link {step_id!r} -> {session_id!r}.")
+        seen.add(key)
+        links.append(
+            StepSessionLink(
+                step_id=step_id,
+                session_id=session_id,
+                claim_type=_require_claim_type(item, context),
+                review_state=_require_review_state(item, context),
+                evidence=_require_evidence(item, context),
+            )
+        )
+    return tuple(links)
 
 
 _CONCEPT_CLAIM_FIELDS = (
@@ -765,6 +1135,9 @@ def write_registry(registry: VocabularyRegistry, output_path: Path) -> None:
     counts["concepts"] = len(registry.concepts)
     counts["occurrences"] = len(registry.occurrences)
     counts["rules"] = len(registry.rules)
+    counts["function_claims"] = len(registry.function_claims)
+    counts["selection_rationales"] = len(registry.selection_rationales)
+    counts["step_sessions"] = len(registry.step_sessions)
     payload = {
         "schema_version": "1.0",
         "source_hash": registry.source_hash,
@@ -774,6 +1147,13 @@ def write_registry(registry: VocabularyRegistry, output_path: Path) -> None:
         "concepts": [asdict(concept) for concept in registry.concepts],
         "occurrences": [asdict(occurrence) for occurrence in registry.occurrences],
         "rules": [asdict(rule) for rule in registry.rules],
+        "function_claims": [
+            asdict(claim) for claim in registry.function_claims
+        ],
+        "selection_rationales": [
+            asdict(rationale) for rationale in registry.selection_rationales
+        ],
+        "step_sessions": [asdict(link) for link in registry.step_sessions],
         "review_queue": [asdict(item) for item in review_queue(registry)],
     }
     path = Path(output_path)
@@ -839,6 +1219,9 @@ def load_vocabulary(
     raw_rules = _as_list(raw.get("affordance_rules"))
     raw_parts = _as_list(raw.get("parts"))
     raw_occurrences = _as_list(raw.get("occurrences"))
+    raw_rationales = _as_list(raw.get("selection_rationales"))
+    raw_step_sessions = _as_list(raw.get("step_sessions"))
+    raw_function_claims = _as_list(raw.get("function_claims"))
     rules = _load_rules(raw_rules)
     rule_ids = {rule.rule_id for rule in rules}
     concepts = _load_concepts(raw_text_concepts, raw_supplements)
@@ -851,6 +1234,31 @@ def load_vocabulary(
             )
     parts = _load_parts(raw_parts, concepts_by_id, source_hash or "")
     occurrences = _load_occurrences(raw_occurrences, concepts_by_id)
+    occurrences_by_id = {
+        occurrence.occurrence_id: occurrence for occurrence in occurrences
+    }
+    known_step_ids = {
+        occurrence.step
+        for occurrence in occurrences
+        if occurrence.step is not None
+    }
+    function_claims = _load_function_claims(raw_function_claims, occurrences_by_id)
+    function_claims_by_id = {
+        claim.claim_id: claim for claim in function_claims
+    }
+    known_basis_claim_ids = _build_basis_claim_ids(
+        raw_text_concepts,
+        raw_supplements,
+        raw_parts,
+        raw_occurrences,
+    )
+    selection_rationales = _load_selection_rationales(
+        raw_rationales,
+        occurrences_by_id,
+        known_basis_claim_ids,
+        function_claims_by_id,
+    )
+    step_sessions = _load_step_sessions(raw_step_sessions, known_step_ids)
     counts: dict[str, int] = {}
     for key, value in dict(raw.get("counts") or {}).items():
         if isinstance(value, (int, float)):
@@ -882,6 +1290,27 @@ def load_vocabulary(
             f"Seed counts.occurrences={counts['occurrences']} but loaded "
             f"{len(raw_occurrences)} occurrences."
         )
+    if (
+        "function_claims" in counts
+        and counts["function_claims"] != len(raw_function_claims)
+    ):
+        raise ValueError(
+            f"Seed counts.function_claims={counts['function_claims']} but loaded "
+            f"{len(raw_function_claims)} function claims."
+        )
+    if (
+        "selection_rationales" in counts
+        and counts["selection_rationales"] != len(raw_rationales)
+    ):
+        raise ValueError(
+            f"Seed counts.selection_rationales={counts['selection_rationales']} but "
+            f"loaded {len(raw_rationales)} selection rationales."
+        )
+    if "step_sessions" in counts and counts["step_sessions"] != len(raw_step_sessions):
+        raise ValueError(
+            f"Seed counts.step_sessions={counts['step_sessions']} but loaded "
+            f"{len(raw_step_sessions)} step-session links."
+        )
     sources_raw = raw.get("sources")
     return VocabularyRegistry(
         schema_version=str(raw.get("schema_version", "unknown")),
@@ -890,6 +1319,9 @@ def load_vocabulary(
         concepts=concepts,
         occurrences=occurrences,
         rules=rules,
+        function_claims=function_claims,
+        selection_rationales=selection_rationales,
+        step_sessions=step_sessions,
         counts=counts,
         sources=dict(sources_raw) if isinstance(sources_raw, dict) else {},
     )

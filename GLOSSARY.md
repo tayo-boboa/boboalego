@@ -96,6 +96,8 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Function-in-build**: The source-grounded role or purpose of a particular part occurrence in a step or sub-build. It is distinct from the part's general capability.
 
+**Part selection rationale**: A source- or coach-reviewed reason an occurrence is selected for a specific build step, linked to the supported feature or claim that makes it suitable. It is distinct from function-in-build and general capability.
+
 **Idea use**: An inventory-bounded suggestion for using a part outside the documented instructions. It is labelled “Extra idea” and is not a build fact.
 
 **Semantic claim**: A statement about a part, occurrence, capability, function, or idea whose source or derivation state is explicit, so the assistant can distinguish evidence from inference and suggestion.

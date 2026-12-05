@@ -3,7 +3,7 @@
 - **Status:** Active
 - **Source:** `docs/spec/`
 - **Rule:** one ticket, one reviewable change; do not start a ticket whose dependencies are open.
-- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its approved child tickets. Other ticket drafts await approval.
+- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Other ticket drafts await approval.
 
 ## Status legend
 
@@ -34,7 +34,11 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 
 **Wave 5.2:** T-050, T-051
 
-**Wave 5.5:** T-013 (starts after T-048, T-050, and T-051; ontology work does not expand T-013's retrieval scope)
+**Wave 5.3:** T-053
+
+**Wave 5.4:** T-054
+
+**Wave 5.5:** T-013 (starts after T-048, T-050, T-051, and T-054; ontology work does not expand T-013's retrieval scope)
 
 **Wave 6:** T-012, T-014, T-026, T-029, T-044
 
@@ -64,7 +68,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-010](T-010-link-snapshot-and-approval-queue.md) | [#10](https://github.com/tayo-boboa/boboalego/issues/10) | Link snapshot and approval queue | M2 | T-002, T-005 | 0002 §4.6; 0004 §2; FR-21 | 1 day | Done |
 | [T-011](T-011-session-video-transcripts.md) | [#11](https://github.com/tayo-boboa/boboalego/issues/11) | Session video transcripts | M2 | T-002, T-005 | 0002 §4.5; 0007 §5; NFR-04 | 0.5 day | Done |
 | [T-012](T-012-ingestion-qa-gate-and-publish.md) | [#12](https://github.com/tayo-boboa/boboalego/issues/12) | Ingestion QA gate and publish | M2 | T-007, T-009, T-010, T-011 | 0002 §7; ING-01..ING-12; 0008 §4 | 0.75 day | In Progress |
-| [T-013](T-013-hybrid-retrieval-with-rrf.md) | [#13](https://github.com/tayo-boboa/boboalego/issues/13) | Hybrid retrieval with RRF | M3 | T-006, T-048, T-050, T-051 | 0003 §4; RET-01..RET-03 | 0.75 day | Todo |
+| [T-013](T-013-hybrid-retrieval-with-rrf.md) | [#13](https://github.com/tayo-boboa/boboalego/issues/13) | Hybrid retrieval with RRF | M3 | T-006, T-048, T-050, T-051, T-054 | 0003 §4; RET-01..RET-03 | 0.75 day | Todo |
 | [T-014](T-014-intent-router-and-context-builder.md) | [#14](https://github.com/tayo-boboa/boboalego/issues/14) | Intent router and context builder | M3 | T-013 | 0003 §2, §3; SAF-06 | 0.5 day | Todo |
 | [T-015](T-015-session-plan-generator.md) | [#15](https://github.com/tayo-boboa/boboalego/issues/15) | Session plan generator | M3 | T-014 | 0003 §5.2, §8; 0010 §3; RET-08 | 1 day | Todo |
 | [T-016](T-016-grounding-validator-and-refusal-policy.md) | [#16](https://github.com/tayo-boboa/boboalego/issues/16) | Grounding validator and refusal policy | M3 | T-015 | 0003 §6, §7; RET-04..RET-06 | 0.75 day | Todo |
@@ -85,7 +89,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | [#31](https://github.com/tayo-boboa/boboalego/issues/31) | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
 | [T-032](T-032-backup-cost-cap-and-release-checklist.md) | [#32](https://github.com/tayo-boboa/boboalego/issues/32) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
 | T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | Done |
-| T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09 | TBD | Todo |
+| T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09; 0013 SPO-23, SPO-27 | TBD | Todo |
 | [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | Done |
 | [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | Done |
 | [T-045](T-045-lift-mechanism-semantic-reasoning-slice.md) | [#45](https://github.com/tayo-boboa/boboalego/issues/45) | Lift mechanism semantic reasoning slice (child of T-040) | M3 | T-040, T-044, T-043 | 0013; SPO-06..SPO-13, SPO-15 | 1.5 days | In Progress |
@@ -95,6 +99,9 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-049](T-049-session-5-slide-intent-and-guide-outcomes.md) | [#54](https://github.com/tayo-boboa/boboalego/issues/54) | Map Session 5 slides to Guide outcomes and teaching intent (child of T-047) | M3 | T-048 | 0014; CIO-02..CIO-05, CIO-08, CIO-15 | TBD | Done |
 | [T-050](T-050-session-5-cross-source-pilot.md) | [#55](https://github.com/tayo-boboa/boboalego/issues/55) | Complete Session 5 cross-source pilot records (child of T-047) | M3 | T-049 | 0014; CIO-02, CIO-11, CIO-12, CIO-16 | TBD | Done |
 | [T-051](T-051-session-5-visual-regions-and-schematic.md) | [#56](https://github.com/tayo-boboa/boboalego/issues/56) | Add Session 5 visual regions and ontology schematic (child of T-047) | M3 | T-049 | 0014; CIO-06, CIO-07, CIO-13 | TBD | Done |
+| [T-052](T-052-part-selection-rationale-and-session-linked-build-use.md) | [#57](https://github.com/tayo-boboa/boboalego/issues/57) | Part-selection rationale and session-linked build use (parent) | M3 | T-040, T-044, T-045 | 0013 v0.2; SPO-17..SPO-27 | TBD | Todo |
+| [T-053](T-053-versioned-part-selection-rationale-contract.md) | [#58](https://github.com/tayo-boboa/boboalego/issues/58) | Add the versioned part-selection rationale contract (child of T-052) | M3 | - | 0013; SPO-17..SPO-24 | TBD | Done |
+| [T-054](T-054-bag7-rationale-pilot-and-retrieval-projection.md) | [#59](https://github.com/tayo-boboa/boboalego/issues/59) | Populate Bag 7 rationales and project them for retrieval (child of T-052) | M3 | T-053 | 0013; SPO-18, SPO-20..SPO-27 | TBD | Todo |
 
 ## Gate
 

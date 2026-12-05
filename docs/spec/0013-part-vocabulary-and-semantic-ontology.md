@@ -1,7 +1,7 @@
 # 0013 — Part Vocabulary and Semantic Ontology
 
-- **Status:** Approved; implementation issues [#44](https://github.com/tayo-boboa/boboalego/issues/44) and [#45](https://github.com/tayo-boboa/boboalego/issues/45)
-- **Version:** 0.1
+- **Status:** Approved; implementation issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45), [#57](https://github.com/tayo-boboa/boboalego/issues/57), [#58](https://github.com/tayo-boboa/boboalego/issues/58), and [#59](https://github.com/tayo-boboa/boboalego/issues/59)
+- **Version:** 0.2
 - **Date:** 2026-12-04
 - **Depends on:** 0003 §§5.3–5.5, §6; 0004; 0005 §7; 0006 §2–§4; 0011 BKS-02/03/04/05/08/10; ADR-0007; ADR-0010
 - **Related:** 0012; T-009, T-024, T-040, T-041, T-043
@@ -297,8 +297,10 @@ Use the following split for implementation:
 | Inventory image-to-concept matching (ontology + text-build constraints) | **Created #46 / T-046**, child of #44 | Depends on #40, #43, #44; exact image/hash first, review-gated candidates |
 | Idea-use consumption and `Extra idea` in game/co-creation | **Merge** into #41 / T-041; no new game mechanics | #41 already consumes approved build facts |
 | Image references | Reuse #43 / T-043; do not duplicate image pipeline | #43 |
+| Versioned PartSelectionRationale and step-to-session contract | **Created #58 / T-053**, child of #57 / T-052 | Additive schema v0.3; retains v0.2 load support |
+| Bag 7 source-backed rationale pilot and retrieval projection | **Created #59 / T-054**, child of #57 / T-052 | Depends on #58; blocks #13 / T-013 without expanding retrieval algorithm scope; T-041 consumes approved claims |
 
-Merge comments describing the #40, #41, and #43 hooks were posted after approval. Issues #44 and #45 are open but intentionally are not labelled `ready-for-agent` because their dependencies remain open.
+Merge comments describing the #40, #41, and #43 hooks were posted after approval. Issues #44 and #45 are closed. Issue #57 / T-052 tracks this approved amendment; child issues #58 / T-053 and #59 / T-054 implement it.
 
 ## 15. Open items for owner review
 
@@ -324,3 +326,161 @@ These do not block drafting tickets, but must be decided before child-facing sem
 - `docs/research/2026-12-04-book2-text-instructions.md` — Book 2 glossary, sub-builds, groups, parser gaps.
 - `docs/research/2026-12-04-part-inventory-assets-and-crisp-extraction.md` — 277 elements / 761 pieces / native crops.
 - `GLOSSARY.md` — Part concept, occurrence, capability, function-in-build, idea use, semantic claim.
+
+## 17. Part-selection rationale and session-linked build use (version 0.2 addendum)
+
+### Problem Statement
+
+The existing model can explain what a part is, what it may be capable of, and what a particular occurrence does in a build. It does not consistently express **why that occurrence was selected for the step**, which source-supported feature makes it suitable, or which curriculum session uses the source build step. Without those links, retrieval and future co-creation can find a part or step but cannot reliably explain the choice or connect it to the lesson.
+
+The reason must not be guessed from a part's general capability. A gear may be capable of transferring rotation, while the reason a particular gear is used in a particular step must come from that step's evidence or a separately reviewed derivation.
+
+### Solution
+
+Add a source-grounded **PartSelectionRationale** claim to the existing part vocabulary and semantic claim model. Keep it distinct from `FunctionClaim`:
+
+- `FunctionClaim` says what a particular occurrence does in the build.
+- `PartSelectionRationale` says why that occurrence was selected for a step, based on supported attributes, capabilities, constraints, or explicit source purpose.
+- `PartConcept` and `PartElement` continue to describe reusable part identity and properties; selection rationale belongs to a contextual `PartOccurrence`.
+- Installation instructions remain source-located build-step actions and relations. This amendment does not add free-floating installation tips or an ungrounded installation-pattern ontology.
+
+Add an evidence-bearing step-to-session relationship. Occurrences inherit session use through their existing `used_in_step` relationship; session membership is not copied onto the global part concept. A rationale may link to Guide-sourced learning outcome IDs where evidence supports the connection.
+
+The initial validation slice is Book 2, Bag 7, **Lift Research Device**, cross-walked to Session 5. It uses production source build records and Guide/slide evidence; T-045's hand-curated fixture is test reference material, not production evidence. Populate explicit rationales only when source wording or approved review supports them. Unsupported reasons remain absent or explicitly unresolved.
+
+This amendment is a prerequisite to T-013. T-013 consumes the versioned rationale/session data through the existing hybrid-retrieval path; it does not gain a new ranking algorithm or part-specific ranking rules. T-041 later consumes only approved claims and source-located installation steps within its existing co-creation constraints.
+
+### User Stories
+
+1. As a child, I want to ask why a particular part is used in a build step, so that I understand the part's role in the model.
+2. As a child, I want the answer to explain which supported feature or attribute makes the part suitable, so that I can connect the part to the step's goal.
+3. As a child, I want the assistant to distinguish what a part can generally do from what this occurrence does here, so that a capability is not presented as the build's reason.
+4. As a child, I want to see the source instruction for how a part is installed, so that I can follow the actual build rather than a guessed tip.
+5. As a child, I want to find which session uses a build step, so that I can relate the model to what my team is learning.
+6. As a child, I want a rationale tied to a session outcome only when the curriculum supports that link, so that mechanical details are not forced into an unrelated lesson.
+7. As a child, I want an unknown or unreviewed reason marked as such, so that the assistant does not invent why a part was chosen.
+8. As a coach, I want every selection rationale linked to a source occurrence, step, and evidence locator, so that I can review the explanation against the instructions.
+9. As a coach, I want the source's explicit reason kept distinct from a reviewed or derived explanation, so that the assistant communicates its certainty accurately.
+10. As a coach, I want to review multiple distinct reasons for one occurrence separately, so that one claim does not conceal conflicting evidence.
+11. As a coach, I want occurrences to remain useful when their global part concept is unresolved, so that valid step evidence is not discarded because identity mapping is incomplete.
+12. As a retrieval designer, I want rationale claims to have a deterministic text/metadata projection, so that existing hybrid retrieval can find them without changing its ranking rules.
+13. As a future co-creation designer, I want T-041 to consume approved rationale and source-located installation evidence, so that build-related choices and prompts stay source-grounded.
+14. As a maintainer, I want existing version 0.2 vocabulary seeds to remain loadable, so that adding rationales does not require a destructive migration.
+15. As an operator, I want schema/index version changes to rebuild derived retrieval data deterministically, so that source records remain unchanged.
+
+### Implementation Decisions
+
+#### PartSelectionRationale claim
+
+Each rationale is a stable, typed claim with:
+
+| Field | Meaning |
+|---|---|
+| `rationale_id` | Stable identity for this reason claim |
+| `occurrence_id` | Contextual `PartOccurrence`; concept identity may remain unresolved |
+| `step_id` | Source-located build step where the occurrence is selected/used |
+| `goal` | Step need or goal, only when source-stated or reviewed |
+| `rationale_text` | Concise normalized explanation; not a substitute for evidence |
+| `basis_claim_ids` | Optional references to supported attribute, capability, or function claims |
+| `function_claim_id` | Optional link to a distinct function-in-build claim; do not copy it into rationale text as a second fact |
+| `outcome_ids` | Optional Guide-sourced outcome references, only where the crosswalk is evidenced |
+| `no_direct_outcome` | Explicit flag when no outcome link is supported |
+| `no_direct_outcome_rationale` | Required explanation when `no_direct_outcome` is true |
+| `claim_type` | Existing claim types: `source_stated`, `reviewed`, `derived`, or `unverified` |
+| `review_state` | Existing review vocabulary; unknown and `needs_review` remain explicit |
+| `evidence` | Source document/hash, step/page, text span or diagram locator, method, and review state |
+
+Use the existing capability, attribute, and functional-role vocabularies as the rationale's basis. Do not invent a parallel free-text category taxonomy for “why”. If a reason cannot be expressed by existing supported properties, retain the source phrase and mark it `needs_review` rather than creating a confident new category.
+
+#### Claim references in the v0.3 seed
+
+The loader resolves `basis_claim_ids` and `function_claim_id` locally so a dangling reference fails at load time:
+
+- Attribute and capability basis IDs use a deterministic namespace: `concept:<concept_id>:<field>`, `concept:<concept_id>:capability:<name>`, `concept:<concept_id>:role:<name>`, `element:<element_id>:<field>`, `element:<element_id>:capability:<name>`, `element:<element_id>:role:<name>`, and `occurrence:<occurrence_id>:attribute:<key>`.
+- A v0.3 seed may declare optional `function_claims` records with `claim_id`, `occurrence_id`, `role`, `goal`, `step`, `claim_type`, `review_state`, and `evidence`. `function_claim_id` must resolve to one of those records for the same occurrence.
+- `step_sessions` `step_id` values must match a step recorded on a known occurrence; the loader does not copy build-step records into the registry.
+- The v0.2 seed remains loadable because all new collections are optional and default to empty.
+
+#### Occurrence and step boundaries
+
+- Attach a rationale to a contextual occurrence and step, never to a reusable concept alone.
+- Add rationales only where the source establishes that a part is selected or used; a mention as an anchor, already-placed part, or spatial reference is not sufficient by itself.
+- Group repeated occurrences only when the source supports the shared action/rationale and count.
+- A source-labelled occurrence may carry a valid source-grounded rationale even when `concept_id` is unresolved. Do not infer a canonical identity to make the rationale fit.
+- A `FunctionClaim` remains separate. It describes the role achieved by the occurrence; selection rationale describes why supported properties make it suitable for the step.
+
+#### Session and outcome links
+
+Represent session use as an evidence-bearing relationship from a build step to a `session_id`:
+
+- retain the source locator and claim/review state for each step-to-session link;
+- resolve an occurrence's session use through its `used_in_step` relationship;
+- do not attach session IDs to `PartConcept`;
+- link a selection rationale to one or more content-ontology outcome IDs only when the Guide/slide crosswalk supports it; otherwise use explicit no-direct-outcome state.
+
+Session and outcome IDs reference the content ontology; their authoritative text remains in the curriculum content records.
+
+#### Evidence, uncertainty, and child-facing use
+
+- Explicit instruction text is `source_stated` with its exact source span and a concise normalized rationale.
+- Coach-checked explanations are `reviewed` and retain the evidence checked.
+- Derived rationales identify their inputs and derivation; they remain suppressed while required inputs or review are incomplete.
+- `unknown`, `unresolved`, and `needs_review` are not paraphrased as confident reasons.
+- T-041 and child-facing semantic answers may use only `source_stated` or coach-reviewed claims. Installation guidance cites actual build steps; no generic step-free tips are added in this amendment.
+
+#### Versioning, retrieval, and downstream use
+
+- Extend the existing vocabulary JSON seed/export additively to schema version `0.3`, with a distinct `selection_rationales` collection and evidence-bearing step/session links.
+- Version `0.2` seeds remain loadable and are interpreted as containing no selection-rationale records; no destructive migration or source rewrite is allowed.
+- The public `load_vocabulary(path)` boundary loads both versions into the typed registry and validates local occurrence, claim, and evidence references. Source build-step IDs remain locators, not copied build records.
+- Build a deterministic textual/metadata projection of approved rationale claims into the associated existing build-step retrieval unit. T-013 uses its existing vector/FTS, RRF, and filters; no part-specific ranking rule is added.
+- T-041 may consume approved typed rationale/session links and source-located installation steps, but keeps its current game flow, materials, age, time, safety, and no-scoring constraints.
+- SQLite remains the system of record where the production registry is persisted; versioned JSON remains a deterministic import/export and review format. No RDF/OWL runtime is required.
+
+### Testing Decisions
+
+- Test the public `load_vocabulary(path)` boundary, not private parser helpers.
+- Good tests assert observable loading, validation, claim resolution, evidence retention, and deterministic projection; they do not depend on internal class layout.
+- Accept existing version 0.2 seeds unchanged and version 0.3 seeds with selection rationales/session links.
+- Reject duplicate/missing rationale IDs, dangling occurrence/basis/function references, missing source evidence, unsupported claim/review states, and invalid session/outcome link evidence.
+- Verify unresolved concept identity does not suppress valid occurrence-level source evidence.
+- Verify anchors/mentions without evidence of use do not receive fabricated selection rationales.
+- Verify source-stated reasons preserve their locator and remain distinct from FunctionClaim, capabilities, and derived explanations.
+- Verify derived or `needs_review` rationales are unavailable to child-facing/T-041 answer behavior; approved source/reviewed rationale retains its citation.
+- Verify session links attach to steps and are inherited by occurrences through `used_in_step`; no session tag is added to the global concept.
+- Validate the Bag 7 lift pilot against production source build records and Guide/slide crosswalks. T-045's fixture is test reference only.
+- Prior art: T-044 vocabulary registry tests cover seed loading, unresolved identity, review queues, claims, and deterministic output; T-045 lift-slice tests cover occurrence/function claims, causal-chain evidence, and unknown suppression; T-040 tests cover step locators and explicit unresolved relations.
+
+### Acceptance Criteria
+
+| ID | Criterion |
+|---|---|
+| SPO-17 | A versioned `PartSelectionRationale` is distinct from `FunctionClaim`, capability, and idea-use claims and attaches to a specific occurrence/step |
+| SPO-18 | Each rationale records its step goal, concise reason, optional supporting claim references, claim/review state, and source evidence |
+| SPO-19 | Valid occurrence-level rationale remains representable when the global part concept is unresolved; no canonical identity is inferred |
+| SPO-20 | Rationale claims are emitted only for supported part uses, not incidental mentions or anchors; repeated parts are grouped only when source evidence supports it |
+| SPO-21 | Step-to-session links carry their own evidence and review state; occurrences inherit session use through their step, not through the global concept |
+| SPO-22 | Rationale-to-outcome links use content ontology IDs only where the Guide/slide crosswalk supports them; unsupported links remain explicitly absent/unresolved |
+| SPO-23 | Existing claim and review vocabularies are reused; derived/unreviewed reasons remain suppressed from child-facing and T-041 use |
+| SPO-24 | Version 0.2 vocabulary seeds remain loadable; version 0.3 supports the new rationale collection and step/session evidence links |
+| SPO-25 | The Bag 7 Lift Research Device pilot uses production source step evidence; T-045's hand-curated fixture is not treated as production provenance |
+| SPO-26 | Approved rationale data has a deterministic text/metadata projection for existing retrieval; T-013's RRF ranking and filters are unchanged |
+| SPO-27 | T-041 can consume approved rationale and installation evidence without adding game mechanics or relaxing its existing constraints |
+
+### Out of Scope
+
+- Replacing or merging the PartConcept, PartOccurrence, FunctionClaim, capability, or idea-use layers.
+- Assigning a rationale to every inventory element or guessing why an unsupported part was chosen.
+- Building a second controlled taxonomy for rationale kinds when existing attributes/capabilities/roles suffice.
+- Generalized installation-pattern rules or free-floating LEGO tips; installation remains in source-located actions and relations.
+- Reconstructing the full Book 2 parser, repairing sub-build extraction, or copying build-step records into the vocabulary registry.
+- New T-013 ranking algorithms, part-specific ranking signals, or retrieval filters.
+- New T-041 game mechanics, UI, scoring, assessment, physical build verification, or runtime vision/web access.
+- RDF/OWL reasoning, a new database/system of record, or modifying source documents.
+
+### Further Notes
+
+- T-013 is hybrid retrieval with RRF. This extension must be completed first and must not broaden T-013's algorithmic scope.
+- T-041 is the later consumer of approved part rationale and build-step evidence; it does not implement this ontology.
+- T-052 (#57) is the tracking parent; T-053 (#58) defines the backward-compatible claim contract, and T-054 (#59) populates/projects the source-backed Bag 7 slice.
+- T-054 blocks T-013 (#13); T-013's RRF ranking and filters remain unchanged. T-041 (#41) consumes approved part-selection claims under its existing co-creation constraints.

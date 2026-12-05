@@ -1,6 +1,6 @@
 # Specification Index
 
-- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45; 0014 approved and tracked by #52
+- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52
 - **Date:** 2026-12-04
 
 ## Purpose
@@ -23,7 +23,7 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
 | 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Approved; issues [#40](https://github.com/tayo-boboa/boboalego/issues/40), [#41](https://github.com/tayo-boboa/boboalego/issues/41) |
 | 0012 | [Part image assets and display enrichment](0012-part-image-assets-and-enrichment.md) | Native part crops, variant caps, Q2b large display, provenance, issue merge map | Approved; issue [#43](https://github.com/tayo-boboa/boboalego/issues/43) |
-| 0013 | [Part vocabulary and semantic ontology](0013-part-vocabulary-and-semantic-ontology.md) | Intrinsic descriptions, capabilities, function-in-build, idea uses, claim provenance | Approved; issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45) |
+| 0013 | [Part vocabulary and semantic ontology](0013-part-vocabulary-and-semantic-ontology.md) | Intrinsic descriptions, capabilities, function-in-build, part-selection rationales, session-linked build use, idea uses | Approved; issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45), [#57](https://github.com/tayo-boboa/boboalego/issues/57), [#58](https://github.com/tayo-boboa/boboalego/issues/58), [#59](https://github.com/tayo-boboa/boboalego/issues/59) |
 | 0014 | [Curriculum content intent ontology](0014-curriculum-content-intent-ontology.md) | Cross-source curriculum ontology, pedagogical intent, outcomes, visual regions, Session 5 pilot | Approved; issue [#52](https://github.com/tayo-boboa/boboalego/issues/52) |
 
 ## Reading order

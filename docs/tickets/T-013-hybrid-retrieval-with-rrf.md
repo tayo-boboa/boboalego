@@ -3,7 +3,7 @@
 - **Milestone:** M3
 - **Status:** Todo
 - **GitHub issue:** [#13](https://github.com/tayo-boboa/boboalego/issues/13)
-- **Depends on:** T-006, T-048 (#53 schema), T-050 (#55 cross-source pilot), T-051 (#56 visual-region metadata)
+- **Depends on:** T-006, T-048 (#53 schema), T-050 (#55 cross-source pilot), T-051 (#56 visual-region metadata), T-054 (#59 rationale retrieval projection)
 - **Spec:** 0003 §4; RET-01..RET-03
 - **Estimate:** 0.75 day
 
