@@ -1033,6 +1033,7 @@ def release_content_batch(
         )
 
     if vocabulary is not None:
+        eligible_occurrence_ids: set[str] = set()
         for occurrence in vocabulary.occurrences:
             provenance = dict(occurrence.provenance)
             source_id = _evidence_source_id(provenance)
@@ -1079,6 +1080,7 @@ def release_content_batch(
                     provenance=provenance,
                 )
             )
+            eligible_occurrence_ids.add(occurrence.occurrence_id)
 
         for claim in vocabulary.function_claims:
             evidence = dict(claim.evidence)
@@ -1101,6 +1103,19 @@ def release_content_batch(
                         record_type="function_claim",
                         reason_code=suppression[0],
                         reason=suppression[1],
+                    )
+                )
+                continue
+            if claim.occurrence_id not in eligible_occurrence_ids:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=claim.claim_id,
+                        record_type="function_claim",
+                        reason_code="occurrence_not_eligible",
+                        reason=(
+                            f"occurrence {claim.occurrence_id!r} is not "
+                            "eligible for this consumer"
+                        ),
                     )
                 )
                 continue
@@ -1152,6 +1167,19 @@ def release_content_batch(
                         record_type="selection_rationale",
                         reason_code=suppression[0],
                         reason=suppression[1],
+                    )
+                )
+                continue
+            if rationale.occurrence_id not in eligible_occurrence_ids:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=rationale.rationale_id,
+                        record_type="selection_rationale",
+                        reason_code="occurrence_not_eligible",
+                        reason=(
+                            f"occurrence {rationale.occurrence_id!r} is not "
+                            "eligible for this consumer"
+                        ),
                     )
                 )
                 continue

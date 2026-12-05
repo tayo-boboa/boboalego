@@ -537,6 +537,39 @@ class ReleaseContentBatchVocabularyTests(unittest.TestCase):
         self.assertEqual(record.provenance["evidence"]["step"], "1.1")
         self.assertEqual(record.claim_type, "source_stated")
 
+    def test_rationale_for_excluded_occurrence_is_not_released(self) -> None:
+        seed = vocabulary_seed()
+        seed["selection_rationales"][1]["review_state"] = "source_stated"
+        vocabulary = load_vocabulary_fixture(seed)
+
+        batch = release(
+            visual_batch_ontology(),
+            "child_game_suggestion",
+            vocabulary=vocabulary,
+        )
+
+        ids = {record.record_id for record in batch.eligible}
+        self.assertNotIn("rat:2", ids)
+        excluded = {record.record_id: record for record in batch.excluded}
+        self.assertEqual(excluded["rat:2"].reason_code, "occurrence_not_eligible")
+
+    def test_function_claim_for_excluded_occurrence_is_not_released(self) -> None:
+        seed = vocabulary_seed()
+        seed["function_claims"][0]["occurrence_id"] = "occ:2"
+        seed["selection_rationales"] = []
+        vocabulary = load_vocabulary_fixture(seed)
+
+        batch = release(
+            visual_batch_ontology(),
+            "child_game_suggestion",
+            vocabulary=vocabulary,
+        )
+
+        ids = {record.record_id for record in batch.eligible}
+        self.assertNotIn("fn:1", ids)
+        excluded = {record.record_id: record for record in batch.excluded}
+        self.assertEqual(excluded["fn:1"].reason_code, "occurrence_not_eligible")
+
 
 class ReleaseContentBatchScopeTests(unittest.TestCase):
     def test_unknown_consumer_is_rejected(self) -> None:

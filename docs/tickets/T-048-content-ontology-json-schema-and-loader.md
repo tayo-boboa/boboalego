@@ -51,8 +51,8 @@ cross-source data remains in T-050; the Bag 7 rationale data remains in T-054.
 - 0015 extension — additive audience on sources/units with unit → source → `unknown` resolution; typed `visual_context_links` with both locators, `instruction_derived` / `visual_reviewed` kind, review state, and exact evidence; public `release_content_batch(ontology, *, consumer, source_ids=None, vocabulary=None)` returning eligible records, excluded records with stable reason codes, and coverage.
 - `src/bioglow/assets/content_ontology.schema.json` — versioned JSON Schema (draft 2020-12, `$id` …/1.1) documenting ontology, audience, visual-context links, facilitation, coverage, and visual-unit constraints; loader remains authoritative for cross-record relationships.
 - `tests/test_content_ontology.py` — 54 tests: minimal valid load, taxonomy/governance/facilitation rejection, ID/reference validation, source identity/hash, unit-type locators, transcript bounds, visual-region bounds/parentage/outcome rules, provenance/locator, coverage, timing, audience resolution, and visual-context-link validation.
-- `tests/test_content_batch.py` — 16 tests: audience gating, source approval, review/claim suppression, source-batch scoping, coverage, visual-context release, and part occurrence/rationale/function-claim release.
-- `tests/test_content_batch_pilot.py` — 5 integration tests over the real 1.0 Session 5 ontology and Bag 7 vocabulary, including legacy unknown-audience exclusion and deterministic release.
+- `tests/test_content_batch.py` — 18 tests: audience gating, source approval, review/claim suppression, occurrence-gated rationale/function release, source-batch scoping, coverage, visual-context release, and part occurrence/rationale/function-claim release.
+- `tests/test_content_batch_pilot.py` — 6 integration tests over the real 1.0 Session 5 ontology and Bag 7 vocabulary, including legacy unknown-audience exclusion, deterministic release, and the T-041 consumer record set.
 - Full suite, Ruff, and strict mypy pass.
 - The extension is additive: `data/ontology/session-5.json` remains version 1.0 and loads with audience `unknown`.
 

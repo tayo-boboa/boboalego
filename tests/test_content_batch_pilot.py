@@ -131,6 +131,30 @@ class Session5AndBag7BatchTests(unittest.TestCase):
 
         self.assertEqual(first, second)
 
+    def test_t041_can_read_approved_motor_step_records(self) -> None:
+        batch = release_content_batch(
+            self.reviewed,
+            consumer="child_game_suggestion",
+            vocabulary=self.bag7,
+        )
+        by_id = {record.record_id: record for record in batch.eligible}
+
+        occurrence = by_id["occ:bag7:step12.1-electric-motor"]
+        rationale = by_id["rat:bag7:step12.1-electric-motor"]
+        function = by_id["fn:bag7:step12.1-electric-motor"]
+
+        self.assertEqual(occurrence.session_ids, ("session-5",))
+        self.assertEqual(occurrence.claim_type, None)
+        self.assertEqual(rationale.claim_type, "source_stated")
+        self.assertEqual(rationale.review_state, "source_stated")
+        self.assertEqual(rationale.provenance["evidence"]["page"], 14)
+        self.assertEqual(function.claim_type, "source_stated")
+        self.assertEqual(function.provenance["occurrence_id"], occurrence.record_id)
+        self.assertEqual(
+            {record.record_type for record in (occurrence, rationale, function)},
+            {"part_occurrence", "selection_rationale", "function_claim"},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

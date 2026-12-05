@@ -158,6 +158,20 @@ class Bag7SelectionPilotDataTests(unittest.TestCase):
             self.assertEqual(explanation.rationales, ())
             self.assertEqual(explanation.session_ids, ("session-5",))
 
+    def test_repeated_pin_is_grouped_with_source_supported_count(self) -> None:
+        occurrence = self.registry.occurrence_by_id[
+            "occ:bag7:step14-green-1l-pin"
+        ]
+        rationales = [
+            rationale
+            for rationale in self.registry.selection_rationales
+            if rationale.occurrence_id == occurrence.occurrence_id
+        ]
+
+        self.assertEqual(occurrence.quantity, 4)
+        self.assertEqual(len(rationales), 1)
+        self.assertIn("each of these four holes", self.pages[14])
+
     def test_motor_rationale_explains_why_it_powers_the_lift(self) -> None:
         explanation = explain_part_selection(
             self.registry, "occ:bag7:step12.1-electric-motor"
