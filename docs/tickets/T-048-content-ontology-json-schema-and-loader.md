@@ -25,9 +25,9 @@ This ticket establishes the contract and validation seam; it does not populate t
 
 ## Closeout evidence
 
-- `src/bioglow/content_ontology.py` — public `load_content_ontology(path)` seam returning a frozen `ContentOntology` dataclass; raises `ContentOntologyError(ValueError)` with all validation problems. Includes the Guide-grounded `FacilitationPolicy` (stance/moves/avoid/evidence) and per-unit `facilitation_moves`, plus `Outcome.locator` provenance.
-- `src/bioglow/assets/content_ontology.schema.json` — versioned JSON Schema (draft 2020-12, `$id` …/1.0) documenting the data format; loader remains authoritative.
-- `tests/test_content_ontology.py` — 36 tests: minimal valid load, taxonomy/governance/facilitation rejection, ID/reference validation, visual-region bounds and parentage, provenance/locator, timing, and schema version.
+- `src/bioglow/content_ontology.py` — public `load_content_ontology(path)` seam returning a frozen `ContentOntology` dataclass; raises `ContentOntologyError(ValueError)` with all validation problems. Includes the Guide-grounded `FacilitationPolicy`, per-unit facilitation moves, `Outcome.locator` provenance, source coverage, and slide → region → optional diagram validation.
+- `src/bioglow/assets/content_ontology.schema.json` — versioned JSON Schema (draft 2020-12, `$id` …/1.0) documenting ontology, facilitation, coverage, and visual-unit constraints; loader remains authoritative for cross-record relationships.
+- `tests/test_content_ontology.py` — 42 tests: minimal valid load, taxonomy/governance/facilitation rejection, ID/reference validation, visual-region bounds/parentage/outcome rules, provenance/locator, coverage, timing, and schema version.
 - Full suite, Ruff, and strict mypy pass.
 
 ## Blocked by

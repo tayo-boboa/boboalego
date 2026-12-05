@@ -93,8 +93,8 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-047](T-047-curriculum-content-intent-ontology-and-session-5-pilot.md) | [#52](https://github.com/tayo-boboa/boboalego/issues/52) | Curriculum content intent ontology and Session 5 pilot | M3 | T-005, T-010, T-011, T-040 | 0014; CIO-01..CIO-14 | TBD | Todo |
 | [T-048](T-048-content-ontology-json-schema-and-loader.md) | [#53](https://github.com/tayo-boboa/boboalego/issues/53) | Define and validate the content ontology contract (child of T-047) | M3 | - | 0014; CIO-01, CIO-09, CIO-10, CIO-15 | TBD | In Progress |
 | [T-049](T-049-session-5-slide-intent-and-guide-outcomes.md) | [#54](https://github.com/tayo-boboa/boboalego/issues/54) | Map Session 5 slides to Guide outcomes and teaching intent (child of T-047) | M3 | T-048 | 0014; CIO-02..CIO-05, CIO-08, CIO-15 | TBD | Done |
-| [T-050](T-050-session-5-cross-source-pilot.md) | [#55](https://github.com/tayo-boboa/boboalego/issues/55) | Complete Session 5 cross-source pilot records (child of T-047) | M3 | T-049 | 0014; CIO-02, CIO-11, CIO-12 | TBD | Todo |
-| [T-051](T-051-session-5-visual-regions-and-schematic.md) | [#56](https://github.com/tayo-boboa/boboalego/issues/56) | Add Session 5 visual regions and ontology schematic (child of T-047) | M3 | T-049 | 0014; CIO-06, CIO-07, CIO-13 | TBD | Todo |
+| [T-050](T-050-session-5-cross-source-pilot.md) | [#55](https://github.com/tayo-boboa/boboalego/issues/55) | Complete Session 5 cross-source pilot records (child of T-047) | M3 | T-049 | 0014; CIO-02, CIO-11, CIO-12, CIO-16 | TBD | Done |
+| [T-051](T-051-session-5-visual-regions-and-schematic.md) | [#56](https://github.com/tayo-boboa/boboalego/issues/56) | Add Session 5 visual regions and ontology schematic (child of T-047) | M3 | T-049 | 0014; CIO-06, CIO-07, CIO-13 | TBD | Done |
 
 ## Gate
 

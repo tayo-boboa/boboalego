@@ -218,6 +218,8 @@ Populate a cross-source pilot for Session 5, **Science Helpers**, containing:
 
 The pilot includes the source registry, stable unit IDs, evidence locators, relationships, and explicit coverage/review states. If a source type has no relevant item, record that fact rather than fabricating a unit. Do not include unapproved link snapshots as eligible supplemental content.
 
+Top-level `coverage` entries declare each source kind’s status—`covered`, `not_applicable`, `unavailable`, or `needs_review`—with a reason and optional unit references. A source kind with no approved or applicable content (for example, no approved related links) is recorded as `unavailable`/`not_applicable` instead of being omitted or filled with unapproved material.
+
 The first specification implementation produces:
 
 1. the versioned JSON Schema;
@@ -258,6 +260,7 @@ The schematic is a design artifact for course and UI/UX discussions. A determini
 | CIO-13 | A human-readable visual ontology schematic documents source relationships, unit hierarchy, intent layers, and the slide-region-overlay distinction |
 | CIO-14 | T-013 remains scoped to hybrid retrieval and consumes this versioned contract rather than defining curriculum ontology |
 | CIO-15 | The ontology records a Guide-grounded facilitator stance with controlled moves and avoid behaviors, plus optional per-unit facilitation moves, kept separate from pedagogical intent and assistant request intent |
+| CIO-16 | The pilot declares source coverage explicitly, recording unavailable or non-applicable sources (such as unapproved links) with a reason and excluding them from eligible units |
 
 ## Out of Scope
 

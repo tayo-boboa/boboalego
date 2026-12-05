@@ -74,6 +74,9 @@ FACILITATION_MOVES = frozenset(
     }
 )
 FACILITATION_AVOID = frozenset({"give_answer", "take_over", "solve_for_child"})
+COVERAGE_STATUSES = frozenset(
+    {"covered", "not_applicable", "unavailable", "needs_review"}
+)
 UNIT_TYPES = frozenset(
     {
         "slide",
@@ -181,6 +184,14 @@ class GovernanceMapping:
 
 
 @dataclass(frozen=True)
+class CoverageEntry:
+    source_kind: str
+    status: str
+    reason: str
+    unit_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class ContentOntology:
     schema_version: str
     program_purpose: str
@@ -190,6 +201,7 @@ class ContentOntology:
     units: tuple[ContentUnit, ...]
     governance: tuple[GovernanceMapping, ...]
     facilitation: FacilitationPolicy | None
+    coverage: tuple[CoverageEntry, ...]
 
 
 def _as_list(value: Any) -> list[Any]:
@@ -357,10 +369,21 @@ def load_content_ontology(path: Path) -> ContentOntology:
     )
     units = _load_units(raw.get("units"))
     facilitation = _load_facilitation(raw.get("facilitation"))
+    coverage = tuple(
+        CoverageEntry(
+            source_kind=str(item.get("source_kind", "")),
+            status=str(item.get("status", "")),
+            reason=str(item.get("reason", "")),
+            unit_ids=tuple(str(u) for u in _as_list(item.get("unit_ids"))),
+        )
+        for item in _as_list(raw.get("coverage"))
+        if isinstance(item, dict)
+    )
 
     source_ids = [source.source_id for source in sources]
     outcome_ids = {outcome.outcome_id for outcome in outcomes}
     unit_ids = [unit.unit_id for unit in units]
+    units_by_id = {unit.unit_id: unit for unit in units}
 
     _append_duplicate_problems(problems, "source_id", source_ids)
     _append_duplicate_problems(problems, "unit_id", unit_ids)
@@ -393,6 +416,25 @@ def load_content_ontology(path: Path) -> ContentOntology:
             problems.append(
                 f"unit {unit.unit_id!r}: dangling parent reference {unit.parent_id!r}"
             )
+        parent = units_by_id.get(unit.parent_id) if unit.parent_id is not None else None
+        if unit.unit_type == "region" and parent is not None:
+            if parent.unit_type != "slide":
+                problems.append(
+                    f"unit {unit.unit_id!r}: region parent must be a slide"
+                )
+            if unit.locator.get("slide") != parent.locator.get("slide"):
+                problems.append(
+                    f"unit {unit.unit_id!r}: region locator must match parent slide"
+                )
+        if unit.unit_type == "diagram" and parent is not None:
+            if parent.unit_type != "region":
+                problems.append(
+                    f"unit {unit.unit_id!r}: diagram parent must be a region"
+                )
+            if unit.locator.get("slide") != parent.locator.get("slide"):
+                problems.append(
+                    f"unit {unit.unit_id!r}: diagram locator must match parent slide"
+                )
         intent = unit.pedagogical_intent
         if unit.unit_type == "slide" and (intent is None or not intent.primary):
             problems.append(f"unit {unit.unit_id!r}: slide missing primary intent")
@@ -448,18 +490,61 @@ def load_content_ontology(path: Path) -> ContentOntology:
             )
         if unit.unit_type in REGION_UNIT_TYPES and unit.parent_id is None:
             problems.append(f"unit {unit.unit_id!r}: {unit.unit_type} without parent")
+        if unit.unit_type in REGION_UNIT_TYPES:
+            if unit.visual_role is None:
+                problems.append(
+                    f"unit {unit.unit_id!r}: {unit.unit_type} missing visual_role"
+                )
+            if unit.bounds is None:
+                problems.append(f"unit {unit.unit_id!r}: visual region missing bounds")
+            for locator_field in ("slide", "shape_name", "chunk_id", "bbox"):
+                if locator_field not in unit.locator:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: visual locator missing {locator_field}"
+                    )
+            source_bbox = unit.locator.get("bbox")
+            if isinstance(source_bbox, dict):
+                problems.extend(_bounds_problems(unit.unit_id, source_bbox))
         if unit.visual_role is not None and unit.visual_role not in VISUAL_ROLES:
             problems.append(
                 f"unit {unit.unit_id!r}: invalid visual_role {unit.visual_role!r}"
             )
-        if unit.visual_role == "decorative" and unit.visual_message:
-            problems.append(
-                f"unit {unit.unit_id!r}: decorative region must not carry a message"
-            )
-        if unit.visual_role and unit.visual_role != "decorative" and not unit.locator:
-            problems.append(
-                f"unit {unit.unit_id!r}: reviewed visual interpretation missing locator"
-            )
+        if unit.unit_type in REGION_UNIT_TYPES:
+            if unit.visual_role == "decorative":
+                if unit.visual_message is not None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: decorative region must not carry a message"
+                    )
+                if unit.pedagogical_intent is not None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: decorative region must not carry an intent"
+                    )
+            elif unit.visual_role is not None:
+                if not unit.visual_message or not unit.visual_message.strip():
+                    problems.append(
+                        f"unit {unit.unit_id!r}: meaningful visual missing message"
+                    )
+                if unit.pedagogical_intent is None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: meaningful visual missing outcome links"
+                    )
+                elif unit.pedagogical_intent.no_direct_outcome:
+                    if unit.pedagogical_intent.outcome_ids:
+                        problems.append(
+                            f"unit {unit.unit_id!r}: no-direct-outcome visual "
+                            "must not list outcome links"
+                        )
+                    if not (
+                        unit.pedagogical_intent.no_direct_outcome_rationale or ""
+                    ).strip():
+                        problems.append(
+                            f"unit {unit.unit_id!r}: no-direct-outcome visual "
+                            "requires rationale"
+                        )
+                elif not unit.pedagogical_intent.outcome_ids:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: meaningful visual needs an outcome link"
+                    )
         if unit.bounds is not None:
             problems.extend(_bounds_problems(unit.unit_id, unit.bounds))
         for field in ("source_stated_seconds", "estimate_seconds"):
@@ -496,6 +581,25 @@ def load_content_ontology(path: Path) -> ContentOntology:
                 f"facilitation: invalid review_state {facilitation.review_state!r}"
             )
 
+    _append_duplicate_problems(
+        problems, "coverage source_kind", [entry.source_kind for entry in coverage]
+    )
+    for entry in coverage:
+        if entry.source_kind not in SOURCE_KINDS:
+            problems.append(f"coverage: invalid source_kind {entry.source_kind!r}")
+        if entry.status not in COVERAGE_STATUSES:
+            problems.append(
+                f"coverage {entry.source_kind!r}: invalid status {entry.status!r}"
+            )
+        if not entry.reason.strip():
+            problems.append(f"coverage {entry.source_kind!r}: missing reason")
+        for reference in entry.unit_ids:
+            if reference not in set(unit_ids):
+                problems.append(
+                    f"coverage {entry.source_kind!r}: dangling unit reference "
+                    f"{reference!r}"
+                )
+
     if problems:
         raise ContentOntologyError("; ".join(problems))
 
@@ -508,4 +612,5 @@ def load_content_ontology(path: Path) -> ContentOntology:
         units=units,
         governance=governance,
         facilitation=facilitation,
+        coverage=coverage,
     )

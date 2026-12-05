@@ -67,7 +67,7 @@ def minimal_ontology() -> dict:
                 "unit_type": "slide",
                 "source_id": "slides-5",
                 "parent_id": None,
-                "locator": {"page": 1},
+                "locator": {"page": 1, "slide": 1},
                 "pedagogical_intent": {
                     "primary": "define_explain",
                     "secondary": [],
@@ -240,8 +240,24 @@ class LoadContentOntologyVisualTests(unittest.TestCase):
             "unit_type": "region",
             "source_id": "slides-5",
             "parent_id": "slides-5#s1",
-            "locator": {"page": 1, "bbox": [0.1, 0.1, 0.5, 0.4]},
-            "pedagogical_intent": None,
+            "locator": {
+                "page": 1,
+                "slide": 1,
+                "shape_name": "Picture 1",
+                "chunk_id": "slides-5#s1#c01",
+                "bbox": {"x": 0.1, "y": 0.1, "width": 0.5, "height": 0.4},
+            },
+            "pedagogical_intent": {
+                "primary": "demonstrate",
+                "secondary": [],
+                "what": "The visual demonstrates the outcome.",
+                "how": "Show an example.",
+                "sequence_role": "Example.",
+                "learner_action": "Observe.",
+                "outcome_ids": ["outcome-5-1"],
+                "no_direct_outcome": False,
+                "no_direct_outcome_rationale": None,
+            },
             "assistant_intents": [],
             "timing": {},
             "review_state": "reviewed",
@@ -433,6 +449,62 @@ class LoadContentOntologyFacilitationTests(unittest.TestCase):
 
         with self.assertRaises(ContentOntologyError):
             load_content_ontology(write_ontology(raw))
+
+
+class LoadContentOntologyCoverageTests(unittest.TestCase):
+    def _entry(self, **overrides: object) -> dict:
+        entry = {
+            "source_kind": "notebook",
+            "status": "covered",
+            "reason": "Notebook p16 supplies the session task.",
+            "unit_ids": ["slides-5#s1"],
+        }
+        entry.update(overrides)
+        return entry
+
+    def _with_coverage(self, coverage: list) -> dict:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["coverage"] = coverage
+        return raw
+
+    def test_coverage_entry_loads(self) -> None:
+        ontology = load_content_ontology(
+            write_ontology(self._with_coverage([self._entry()]))
+        )
+
+        self.assertEqual(len(ontology.coverage), 1)
+        self.assertEqual(ontology.coverage[0].source_kind, "notebook")
+        self.assertEqual(ontology.coverage[0].status, "covered")
+
+    def test_invalid_coverage_status_is_rejected(self) -> None:
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(
+                write_ontology(self._with_coverage([self._entry(status="maybe")]))
+            )
+
+    def test_invalid_coverage_source_kind_is_rejected(self) -> None:
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(
+                write_ontology(self._with_coverage([self._entry(source_kind="mystery")]))
+            )
+
+    def test_coverage_requires_reason(self) -> None:
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(
+                write_ontology(self._with_coverage([self._entry(reason="")]))
+            )
+
+    def test_coverage_unit_reference_is_validated(self) -> None:
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(
+                write_ontology(self._with_coverage([self._entry(unit_ids=["ghost"])]))
+            )
+
+    def test_duplicate_coverage_kind_is_rejected(self) -> None:
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(
+                write_ontology(self._with_coverage([self._entry(), self._entry()]))
+            )
 
 
 if __name__ == "__main__":

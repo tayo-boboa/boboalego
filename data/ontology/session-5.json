@@ -49,6 +49,33 @@
       "source_hash": "95ea0ac4151b6e1c97c4b4485c8cf14f74c7996f7d29867d6362e718b3a389bf",
       "rights_status": "provided",
       "approval_state": "approved"
+    },
+    {
+      "source_id": "student-engineering-book",
+      "kind": "notebook",
+      "authority_role": "student_task_source",
+      "label": "bioglow-student-engineering-book.pdf",
+      "source_hash": "5435cc0e815c947fbb4ed9d25dfc5d14fcfb30d7beb4e4e090994f46d9a1083b",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    {
+      "source_id": "video-5",
+      "kind": "transcript",
+      "authority_role": "instructional_delivery",
+      "label": "Facilator Videos-silde-5.mp4",
+      "source_hash": "2a2dbbbc29e28359326e89df952429b7cc0119c75ac22ef13c93fbe3cf03d01a",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    {
+      "source_id": "build-text-2",
+      "kind": "build",
+      "authority_role": "build_authority",
+      "label": "bioglow-building-instrction-Text-2.pdf",
+      "source_hash": "12a69aaac6c0b01d98a83fd9bdc34119619d8735bf53f61c278260ed6ad87278",
+      "rights_status": "provided",
+      "approval_state": "approved"
     }
   ],
   "sessions": [
@@ -595,6 +622,1110 @@
         "keep_team_focused",
         "let_team_lead"
       ]
+    },
+    {
+      "unit_id": "notebook-5#p016#activity-1",
+      "unit_type": "page",
+      "source_id": "student-engineering-book",
+      "parent_id": null,
+      "locator": {
+        "page": 16,
+        "section": "Activity 1 Tasks",
+        "chunk_id": "student-engineering-book#p016#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [
+          "practice_apply"
+        ],
+        "what": "Use Book 2 and Bag 7 to build the lifting platform, add a scientist, run the provided SPIKE program, and write ideas about how it helps a scientist.",
+        "how": "The Notebook task lists the build, coding, discussion, and writing steps.",
+        "sequence_role": "Activity 1 student task page referenced by slides 6-7.",
+        "learner_action": "Build, run the program, discuss, and write ideas on page 16.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "notebook-5#p016#activity-2",
+      "unit_type": "page",
+      "source_id": "student-engineering-book",
+      "parent_id": null,
+      "locator": {
+        "page": 16,
+        "section": "Activity 2 Tasks",
+        "chunk_id": "student-engineering-book#p016#c01"
+      },
+      "pedagogical_intent": {
+        "primary": "design_create",
+        "secondary": [
+          "build_code"
+        ],
+        "what": "Find or rebuild the Session 1 tree model and change the lifting platform so it can be used in the rainforest.",
+        "how": "The Notebook task directs rebuilding the tree and adapting the lift.",
+        "sequence_role": "Activity 2 student task page referenced by slide 9.",
+        "learner_action": "Rebuild the tree if needed and adapt the lifting platform.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "compare"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "video-5#t01",
+      "unit_type": "transcript_window",
+      "source_id": "video-5",
+      "parent_id": null,
+      "locator": {
+        "start": 5.0,
+        "end": 13.0,
+        "segment_ids": [
+          0,
+          1
+        ]
+      },
+      "pedagogical_intent": {
+        "primary": "orient_recall",
+        "secondary": [],
+        "what": "Recall the previous session's coding and motors and introduce session vocabulary.",
+        "how": "The facilitator prompts recall and names the session vocabulary.",
+        "sequence_role": "Opening recall and vocabulary.",
+        "learner_action": "Recall prior coding and learn the session words.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "summarize"
+      ],
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": 8.0,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "video-5#t02",
+      "unit_type": "transcript_window",
+      "source_id": "video-5",
+      "parent_id": null,
+      "locator": {
+        "start": 15.0,
+        "end": 35.0,
+        "segment_ids": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "pedagogical_intent": {
+        "primary": "prompt_discussion",
+        "secondary": [
+          "define_explain"
+        ],
+        "what": "The Introduction and Core Value innovation, including the definition and team examples.",
+        "how": "The facilitator reads the innovation definition and invites examples and drawing.",
+        "sequence_role": "Introduction and Core Values.",
+        "learner_action": "Discuss innovation and draw an example.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "The video segment covers the Core Values introduction, which the Guide's Session 5 Outcomes do not name."
+      },
+      "assistant_intents": [
+        "explain",
+        "brainstorm"
+      ],
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "model_core_values"
+      ],
+      "timing": {
+        "source_stated_seconds": 20.0,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "video-5#t03",
+      "unit_type": "transcript_window",
+      "source_id": "video-5",
+      "parent_id": null,
+      "locator": {
+        "start": 35.0,
+        "end": 156.5,
+        "segment_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [
+          "prompt_discussion"
+        ],
+        "what": "Framing questions followed by Activity 1: build the lift, add a scientist, run the program, and discuss how it helps a scientist.",
+        "how": "The facilitator walks through the guiding questions and Activity 1 tasks.",
+        "sequence_role": "Guiding questions and Activity 1.",
+        "learner_action": "Build, run the program, discuss, and write ideas.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "explain"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": 121.5,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "video-5#t04",
+      "unit_type": "transcript_window",
+      "source_id": "video-5",
+      "parent_id": null,
+      "locator": {
+        "start": 157.0,
+        "end": 213.5,
+        "segment_ids": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ]
+      },
+      "pedagogical_intent": {
+        "primary": "design_create",
+        "secondary": [
+          "build_code"
+        ],
+        "what": "Activity 2 and the challenge: adapt the lift to the tree, add scientists, decide a research goal, and change the program to raise and lower safely.",
+        "how": "The facilitator gives the Activity 2 and challenge tasks.",
+        "sequence_role": "Activity 2 and challenge.",
+        "learner_action": "Adapt the model, decide a research goal, and change the program.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "brainstorm"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "encourage_collaboration"
+      ],
+      "timing": {
+        "source_stated_seconds": 56.5,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "video-5#t05",
+      "unit_type": "transcript_window",
+      "source_id": "video-5",
+      "parent_id": null,
+      "locator": {
+        "start": 213.5,
+        "end": 269.0,
+        "segment_ids": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53
+        ]
+      },
+      "pedagogical_intent": {
+        "primary": "reflect_share",
+        "secondary": [],
+        "what": "Sharing coding and collaboration, then cleanup pointers.",
+        "how": "The facilitator has the team share with the room and gives cleanup pointers.",
+        "sequence_role": "Share and cleanup.",
+        "learner_action": "Share coding and collaboration, then clean up.",
+        "outcome_ids": [
+          "outcome-5-1",
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "facilitation_moves": [
+        "encourage_sharing",
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": 55.5,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p012-step01.1-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 12,
+        "step": "1.1",
+        "bag": "7",
+        "chunk_id": "build-text-2#p012-step01.1-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Place the tan 2x8 base plate for the lift research device.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 1.1.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p013-step05.1.2-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 13,
+        "step": "5.1.2",
+        "bag": "7",
+        "chunk_id": "build-text-2#p013-step05.1.2-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Add the dark gray 1x2 plate attachment point for the scissor portion of the lift.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 5.1.2.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p014-step11.1-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 14,
+        "step": "11.1",
+        "bag": "7",
+        "chunk_id": "build-text-2#p014-step11.1-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Place the black 12-tooth gear for the motor assembly.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 11.1.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p014-step13.1.1-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 14,
+        "step": "13.1.1",
+        "bag": "7",
+        "chunk_id": "build-text-2#p014-step13.1.1-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Place the tan 20-tooth gear that transfers motor rotation toward the rack gear.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 13.1.1.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p015-step18.1-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 15,
+        "step": "18.1",
+        "bag": "7",
+        "chunk_id": "build-text-2#p015-step18.1-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Begin the scissor with a yellow 9L thick liftarm.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 18.1.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p015-step23.1-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 15,
+        "step": "23.1",
+        "bag": "7",
+        "chunk_id": "build-text-2#p015-step23.1-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Begin the platform with a tan 2x4 plate.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 23.1.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p016-step30-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 16,
+        "step": "30",
+        "bag": "7",
+        "chunk_id": "build-text-2#p016-step30-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Attach the platform to the lift research device.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 30.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "build-text-2#p016-step31-lift-research-device",
+      "unit_type": "build_step",
+      "source_id": "build-text-2",
+      "parent_id": null,
+      "locator": {
+        "page": 16,
+        "step": "31",
+        "bag": "7",
+        "chunk_id": "build-text-2#p016-step31-lift-research-device"
+      },
+      "pedagogical_intent": {
+        "primary": "build_code",
+        "secondary": [],
+        "what": "Attach the yellow 5x7x4 hub to control the motor.",
+        "how": "Follow the Book 2 Bag 7 building instruction step.",
+        "sequence_role": "Bag 7 lift research device build step 31.",
+        "learner_action": "Follow the step with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "facilitation_moves": [
+        "let_team_lead",
+        "provide_resources_when_needed"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": null,
+      "visual_message": null,
+      "bounds": null
+    },
+    {
+      "unit_id": "slides-5#s03#r-lift-photo",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s03",
+      "locator": {
+        "slide": 3,
+        "shape_name": "Picture 13",
+        "chunk_id": "slides-5#s03#c01",
+        "bbox": {
+          "x": 0.745374,
+          "y": 0.176016,
+          "width": 0.170976,
+          "height": 0.303957
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "A scissor lift is an example of a raised platform, matching the vocabulary on this slide.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "example",
+      "visual_message": "A scissor lift is an example of a raised platform, matching the vocabulary on this slide.",
+      "bounds": {
+        "x": 0.745374,
+        "y": 0.176016,
+        "width": 0.170976,
+        "height": 0.303957
+      }
+    },
+    {
+      "unit_id": "slides-5#s03#r-rainforest-globe",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s03",
+      "locator": {
+        "slide": 3,
+        "shape_name": "Picture 9",
+        "chunk_id": "slides-5#s03#c01",
+        "bbox": {
+          "x": 0.708152,
+          "y": 0.552815,
+          "width": 0.245419,
+          "height": 0.308704
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "Hands holding a globe containing a rainforest illustrate the idea of protecting the rainforest.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "This vocabulary illustration supports the word Protect, which is not a stated Session 5 outcome."
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "example",
+      "visual_message": "Hands holding a globe containing a rainforest illustrate the idea of protecting the rainforest.",
+      "bounds": {
+        "x": 0.708152,
+        "y": 0.552815,
+        "width": 0.245419,
+        "height": 0.308704
+      }
+    },
+    {
+      "unit_id": "slides-5#s04#r-innovation-panel",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s04",
+      "locator": {
+        "slide": 4,
+        "shape_name": "Picture 6",
+        "chunk_id": "slides-5#s04#c01",
+        "bbox": {
+          "x": 0.121412,
+          "y": 0.355539,
+          "width": 0.758962,
+          "height": 0.533649
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "The innovation panel frames a Core Values discussion and drawing prompt.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "The Session 5 Guide outcomes do not include the separate innovation Core Values introduction."
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "callout",
+      "visual_message": "The innovation panel frames a Core Values discussion and drawing prompt.",
+      "bounds": {
+        "x": 0.121412,
+        "y": 0.355539,
+        "width": 0.758962,
+        "height": 0.533649
+      }
+    },
+    {
+      "unit_id": "slides-5#s04#d-innovation-icon",
+      "unit_type": "diagram",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s04#r-innovation-panel",
+      "locator": {
+        "slide": 4,
+        "shape_name": "Picture 7",
+        "chunk_id": "slides-5#s04#c01",
+        "bbox": {
+          "x": 0.170161,
+          "y": 0.428674,
+          "width": 0.16129,
+          "height": 0.286738
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "A lightbulb icon and Innovation label identify the Core Value being discussed.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "The Core Values visual is not directly linked to either stated Session 5 outcome."
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "callout",
+      "visual_message": "A lightbulb icon and Innovation label identify the Core Value being discussed.",
+      "bounds": {
+        "x": 0.170161,
+        "y": 0.428674,
+        "width": 0.16129,
+        "height": 0.286738
+      }
+    },
+    {
+      "unit_id": "slides-5#s05#r-decorative-character",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s05",
+      "locator": {
+        "slide": 5,
+        "shape_name": "Picture 3",
+        "chunk_id": "slides-5#s05#c01",
+        "bbox": {
+          "x": 0.737509,
+          "y": 0.179039,
+          "width": 0.241495,
+          "height": 0.686336
+        }
+      },
+      "pedagogical_intent": null,
+      "assistant_intents": [],
+      "facilitation_moves": [],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "decorative",
+      "visual_message": null,
+      "bounds": {
+        "x": 0.737509,
+        "y": 0.179039,
+        "width": 0.241495,
+        "height": 0.686336
+      }
+    },
+    {
+      "unit_id": "slides-5#s06#r-lift-model",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s06",
+      "locator": {
+        "slide": 6,
+        "shape_name": "Picture 5",
+        "chunk_id": "slides-5#s06#c01",
+        "bbox": {
+          "x": 0.681272,
+          "y": 0.316592,
+          "width": 0.272299,
+          "height": 0.588379
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "A completed LEGO lift carries two scientists on its raised platform, illustrating the model teams build and code.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "finished_result",
+      "visual_message": "A completed LEGO lift carries two scientists on its raised platform, illustrating the model teams build and code.",
+      "bounds": {
+        "x": 0.681272,
+        "y": 0.316592,
+        "width": 0.272299,
+        "height": 0.588379
+      }
+    },
+    {
+      "unit_id": "slides-5#s07#r-notebook-response",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s07",
+      "locator": {
+        "slide": 7,
+        "shape_name": "Picture 6",
+        "chunk_id": "slides-5#s07#c01",
+        "bbox": {
+          "x": 0.429545,
+          "y": 0.356599,
+          "width": 0.531392,
+          "height": 0.5472
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "An open response area with a speech bubble invites teams to record and discuss ideas about the lift.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [],
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "The illustration supports recording and discussion, but depicts no separate Guide outcome beyond the slide text."
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "callout",
+      "visual_message": "An open response area with a speech bubble invites teams to record and discuss ideas about the lift.",
+      "bounds": {
+        "x": 0.429545,
+        "y": 0.356599,
+        "width": 0.531392,
+        "height": 0.5472
+      }
+    },
+    {
+      "unit_id": "slides-5#s09#r-tree-model",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s09",
+      "locator": {
+        "slide": 9,
+        "shape_name": "Picture 2",
+        "chunk_id": "slides-5#s09#c01",
+        "bbox": {
+          "x": 0.639041,
+          "y": 0.364991,
+          "width": 0.276871,
+          "height": 0.529169
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "The assembled tree model provides the rainforest setting for adapting and positioning the lift.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "finished_result",
+      "visual_message": "The assembled tree model provides the rainforest setting for adapting and positioning the lift.",
+      "bounds": {
+        "x": 0.639041,
+        "y": 0.364991,
+        "width": 0.276871,
+        "height": 0.529169
+      }
+    },
+    {
+      "unit_id": "slides-5#s09#r-scientists",
+      "unit_type": "region",
+      "source_id": "slides-5",
+      "parent_id": "slides-5#s09",
+      "locator": {
+        "slide": 9,
+        "shape_name": "Picture 4",
+        "chunk_id": "slides-5#s09#c01",
+        "bbox": {
+          "x": 0.154746,
+          "y": 0.556111,
+          "width": 0.327754,
+          "height": 0.296747
+        }
+      },
+      "pedagogical_intent": {
+        "primary": "demonstrate",
+        "secondary": [],
+        "what": "Several scientists with different tools represent people working together to study the rainforest.",
+        "how": "Use the source visual to illustrate the associated slide content.",
+        "sequence_role": "Visual support for the Session 5 slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "outcome_ids": [
+          "outcome-5-2"
+        ],
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null
+      },
+      "assistant_intents": [],
+      "facilitation_moves": [
+        "prompt_reflection"
+      ],
+      "timing": {
+        "source_stated_seconds": null,
+        "estimate_seconds": null,
+        "estimate_reviewer": null
+      },
+      "review_state": "reviewed",
+      "visual_role": "example",
+      "visual_message": "Several scientists with different tools represent people working together to study the rainforest.",
+      "bounds": {
+        "x": 0.154746,
+        "y": 0.556111,
+        "width": 0.327754,
+        "height": 0.296747
+      }
     }
   ],
   "governance": [
@@ -611,6 +1742,73 @@
       "safeguard": "Use the minimum child data needed for personalization and keep it out of content ontology records.",
       "owner": "coach",
       "review_state": "needs_review"
+    }
+  ],
+  "coverage": [
+    {
+      "source_kind": "guide",
+      "status": "covered",
+      "reason": "Guide p18 supplies Session 5 outcomes and pp4/9 facilitation guidance."
+    },
+    {
+      "source_kind": "slides",
+      "status": "covered",
+      "reason": "Slides 1-12 supply Session 5 delivery and intent.",
+      "unit_ids": [
+        "slides-5#s01",
+        "slides-5#s02",
+        "slides-5#s03",
+        "slides-5#s04",
+        "slides-5#s05",
+        "slides-5#s06",
+        "slides-5#s07",
+        "slides-5#s08",
+        "slides-5#s09",
+        "slides-5#s10",
+        "slides-5#s11",
+        "slides-5#s12"
+      ]
+    },
+    {
+      "source_kind": "notebook",
+      "status": "covered",
+      "reason": "Engineering Notebook p16 supplies the referenced Activity 1 and Activity 2 tasks.",
+      "unit_ids": [
+        "notebook-5#p016#activity-1",
+        "notebook-5#p016#activity-2"
+      ]
+    },
+    {
+      "source_kind": "transcript",
+      "status": "covered",
+      "reason": "The Session 5 facilitator video supplies five transcript windows.",
+      "unit_ids": [
+        "video-5#t01",
+        "video-5#t02",
+        "video-5#t03",
+        "video-5#t04",
+        "video-5#t05"
+      ]
+    },
+    {
+      "source_kind": "build",
+      "status": "covered",
+      "reason": "Book 2 Bag 7 supplies the lift research device build steps.",
+      "unit_ids": [
+        "build-text-2#p012-step01.1-lift-research-device",
+        "build-text-2#p013-step05.1.2-lift-research-device",
+        "build-text-2#p014-step11.1-lift-research-device",
+        "build-text-2#p014-step13.1.1-lift-research-device",
+        "build-text-2#p015-step18.1-lift-research-device",
+        "build-text-2#p015-step23.1-lift-research-device",
+        "build-text-2#p016-step30-lift-research-device",
+        "build-text-2#p016-step31-lift-research-device"
+      ]
+    },
+    {
+      "source_kind": "link",
+      "status": "unavailable",
+      "reason": "No approved Session 5 link snapshots; all 99 captured links are pending/unapproved."
     }
   ]
 }
