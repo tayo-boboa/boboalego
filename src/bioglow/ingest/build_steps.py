@@ -793,6 +793,52 @@ def _chunk_id(doc_id: str, page: int, step: int | None) -> str:
     return f"{doc_id}#p{page:03d}-step{step:02d}"
 
 
+def unique_chunk_ids(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep the first ID stable and suffix later collisions deterministically."""
+    counts: dict[str, int] = {}
+    unique: list[dict[str, Any]] = []
+    for chunk in chunks:
+        base = str(chunk["chunk_id"])
+        count = counts.get(base, 0) + 1
+        counts[base] = count
+        if count > 1:
+            chunk = {**chunk, "chunk_id": f"{base}#c{count:02d}"}
+        unique.append(chunk)
+    return unique
+
+
+def repair_chunk_ids(chunks_dir: Path) -> int:
+    """Repair duplicate chunk IDs in existing JSONL files deterministically."""
+    counts: dict[str, int] = {}
+    changed = 0
+    for path in sorted(Path(chunks_dir).glob("*.jsonl")):
+        rows = [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        updated: list[dict[str, Any]] = []
+        file_changed = False
+        for row in rows:
+            base = str(row["chunk_id"])
+            count = counts.get(base, 0) + 1
+            counts[base] = count
+            if count > 1:
+                row = {**row, "chunk_id": f"{base}#c{count:02d}"}
+                file_changed = True
+                changed += 1
+            updated.append(row)
+        if file_changed:
+            path.write_text(
+                "".join(
+                    json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                    for row in updated
+                ),
+                encoding="utf-8",
+            )
+    return changed
+
+
 def _title(region: StepRegion, page_number: int) -> str:
     base = f"Step {region.step}" if region.step is not None else f"Page {page_number}"
     labels = [base]
@@ -835,7 +881,7 @@ def build_step_chunks(
                 sha256=sha256,
             )
         )
-    return chunks
+    return unique_chunk_ids(chunks)
 
 
 def build_record_chunks(
@@ -853,6 +899,7 @@ def build_record_chunks(
             title += f" · Book {record.book}"
         if record.bag is not None:
             title += f" · Bag {record.bag}"
+        record_text = str(record.to_dict()["text"]).strip() or title
         chunk = _chunk(
             chunk_id=record.record_id,
             doc_id=record.doc_id,
@@ -864,12 +911,12 @@ def build_record_chunks(
             bbox=record.bbox,
             step=record.step,
             crop_path=record.crop_path,
-            text=record.to_dict()["text"],
+            text=record_text,
             sha256=record.source_hash,
         )
         chunk["build_schema_version"] = record.to_dict()["schema_version"]
         chunks.append(chunk)
-    return chunks
+    return unique_chunk_ids(chunks)
 
 
 @dataclass(frozen=True)

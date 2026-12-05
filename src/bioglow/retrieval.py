@@ -583,6 +583,8 @@ def _chroma_metadata(record: dict[str, Any]) -> dict[str, Any]:
             metadata[field] = value
         else:
             metadata[field] = str(value)
+    metadata.setdefault("visibility", "coach")
+    metadata.setdefault("age_band", "all")
     return metadata
 
 
@@ -591,9 +593,9 @@ def _fts_row(record: dict[str, Any]) -> tuple[str, ...]:
         str(record["chunk_id"]),
         str(record["doc_id"]),
         "" if record.get("session") is None else str(record["session"]),
-        str(record["visibility"]),
+        str(record.get("visibility") or "coach"),
         "1" if record.get("approved") else "0",
-        str(record["age_band"]),
+        str(record.get("age_band") or "all"),
         *(_fts_value(record.get(field)) for field in SUPPLEMENTAL_FIELDS),
         str(record["text"]),
     )

@@ -87,7 +87,7 @@ keeping rights pending, release closed, and visual review untouched.
 
 ## Known follow-up
 
-`scripts/index.py --rebuild` still fails on pre-existing duplicate chunk IDs in `build-text-2.jsonl` and `build-visual-2.jsonl`; this predates T-081. The 63 complementary chunks were loaded into the existing index with `Index.build()` and verified by retrieval. A separate ticket should resolve the duplicate chunk sources before the next full rebuild.
+`scripts/index.py --rebuild` previously failed on pre-existing duplicate chunk IDs in `build-text-2.jsonl` and `build-visual-2.jsonl`; this predates T-081. The 63 complementary chunks were loaded into the existing index with `Index.build()` and verified by retrieval. Follow-up T-082 / #91 resolves the duplicate and empty build chunks before the next full rebuild.
 
 ## Tests
 

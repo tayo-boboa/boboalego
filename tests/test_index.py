@@ -219,6 +219,22 @@ class BuildTests(unittest.TestCase):
                 ["guide#p001#c01"],
             )
 
+    def test_missing_legacy_visibility_and_age_band_use_safe_defaults(self) -> None:
+        record = chunk("legacy#p001", "legacy link snapshot canopy")
+        record.pop("visibility")
+        record.pop("age_band")
+        with open_index() as index:
+            index.build([record])
+
+            hits = index.fts_search(
+                "canopy",
+                filters=IndexFilters(visibility="coach", age_band="all"),
+            )
+
+        self.assertEqual([hit.chunk_id for hit in hits], ["legacy#p001"])
+        self.assertEqual(hits[0].metadata["visibility"], "coach")
+        self.assertEqual(hits[0].metadata["age_band"], "all")
+
     def test_fts_query_syntax_is_neutralised(self) -> None:
         with open_index() as index:
             index.build(CHUNKS)
