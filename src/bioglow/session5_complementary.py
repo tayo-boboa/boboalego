@@ -14,6 +14,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+from bioglow.coach_archive_annotations import (
+    AnnotatedSourceUnit,
+    CoachArchiveAnnotationBatch,
+)
 from bioglow.complementary_annotations import (
     ComplementaryAnnotationBatch,
     VisualRegion,
@@ -163,9 +167,48 @@ def _region_unit(
     }
 
 
+def _semantic_unit(unit: AnnotatedSourceUnit) -> dict[str, Any]:
+    record: dict[str, Any] = {
+        "unit_id": unit.unit_id,
+        "unit_type": unit.unit_type,
+        "source_id": unit.source_id,
+        "parent_id": None,
+        "locator": {
+            "source_locator": unit.source_locator,
+            "snapshot_id": unit.snapshot_id,
+        },
+        "pedagogical_intent": None,
+        "assistant_intents": list(unit.assistant_intents),
+        "facilitation_moves": [],
+        "timing": {},
+        "review_state": unit.review_state,
+        "visual_role": None,
+        "visual_message": None,
+        "bounds": None,
+        "audience": (unit.audience.controlled_value or unit.audience.inferred_audience),
+        "approval_state": unit.approval_state,
+        "snapshot_id": unit.snapshot_id,
+        "source_use": list(unit.source_use),
+        "delivery_lane": list(unit.delivery_lane),
+    }
+    for field in (
+        "material_profile",
+        "time_profile",
+        "age_profile",
+        "safety_profile",
+        "adaptation_profile",
+        "game_profile",
+    ):
+        value = getattr(unit, field)
+        if value is not None:
+            record[field] = value
+    return record
+
+
 def build_session5_complementary_pilot(
     session5: dict[str, Any],
     register: SourceRegister,
+    semantic_units: CoachArchiveAnnotationBatch,
     annotations: ComplementaryAnnotationBatch,
 ) -> dict[str, Any]:
     """Return the deterministic 1.3 pilot document."""
@@ -227,11 +270,17 @@ def build_session5_complementary_pilot(
     for region in sorted(annotations.regions, key=lambda item: item.region_id):
         family = families[region.source_id]
         region_units.append(_region_unit(region, family.audience.inferred))
+    semantic_records = [
+        _semantic_unit(unit) for unit in sorted(semantic_units.units, key=lambda item: item.unit_id)
+    ]
     pilot["units"].extend(page_units)
     pilot["units"].extend(region_units)
+    pilot["units"].extend(semantic_records)
 
     supplemental_ids = sorted(
-        [unit["unit_id"] for unit in page_units] + [unit["unit_id"] for unit in region_units]
+        [unit["unit_id"] for unit in page_units]
+        + [unit["unit_id"] for unit in region_units]
+        + [unit["unit_id"] for unit in semantic_records]
     )
     pilot["coverage"].append(
         {

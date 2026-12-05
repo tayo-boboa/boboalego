@@ -60,11 +60,14 @@ The pilot starts from the approved Session 5 1.0 document and adds:
   snapshot hashes.
 - **9 snapshot sources** (`XLR-###-S###`) with the register’s exact content
   hash, URL scope, rights/approval state, and metadata-only storage.
+- **63 semantic registry units** (`lesson`, `activity`, `challenge`, `game`,
+  `practice`, `reference`, `template`) with source/snapshot IDs, source use,
+  delivery lane, profiles, and no invented pedagogical intent or outcome link.
 - **141 page units** with page/snapshot locators and page-image hashes.
 - **103 region units** parented to their page, using the curated page-annotation
   region boxes, labels, and asset hashes.
-- **1 `supplemental` coverage entry** covering all 244 complementary page and
-  region units with `needs_review` status.
+- **1 `supplemental` coverage entry** covering all 307 complementary units with
+  `needs_review` status.
 
 Each complementary region unit carries:
 
@@ -82,7 +85,7 @@ Each complementary region unit carries:
 - Output is sorted and written with sorted keys; retrieval timestamps and
   volatile headers are not included.
 - Rebuilding unchanged inputs is byte-identical
-  (`9c0e154387cab47f303a9141cc6f202994f3781bb88e3b26d8f936c026c6e94c`).
+  (`93531b45be823992b2a9377c1e1d57b60c93f8536b89e3e765a3329d5a84a552`).
 - Every complementary unit remains `candidate`/`needs_review`.
 - No source or unit approval, redistribution, child-facing release, or
   curriculum alignment is granted.
@@ -90,7 +93,8 @@ Each complementary region unit carries:
 ## 6. First result
 
 - 20 sources: 5 Session 5 sources + 6 family sources + 9 snapshot sources.
-- 280 units: 36 original Session 5 units + 141 page units + 103 region units.
-- 244 supplemental unit IDs in the `supplemental` coverage entry.
+- 343 units: 36 original Session 5 units + 63 semantic registry units + 141
+  page units + 103 region units.
+- 307 supplemental unit IDs in the `supplemental` coverage entry.
 - Session 5 sources, outcomes, and original units are preserved byte-for-byte
   inside the new pilot.

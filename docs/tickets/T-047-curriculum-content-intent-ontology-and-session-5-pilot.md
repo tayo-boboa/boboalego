@@ -48,6 +48,7 @@ Create a versioned cross-source curriculum ontology that captures learning outco
 - Full suite, Ruff, and strict mypy pass. Session 5 remains schema version 1.0 and loads unchanged under the 1.1-compatible loader.
 - **Rework (T-079 / #86):** a new 1.3 pilot instance,
   `data/ontology/session-5-complementary.json`, keeps Session 5 as authority
-  and adds the six complementary source families, nine snapshots, 141 page
-  units, and 103 page-parented region units as supplemental, source-only
-  records. See `0014A`. The approved `session-5.json` is not rewritten.
+  and adds the six complementary source families, nine snapshots, 63 semantic
+  registry units, 141 page units, and 103 page-parented region units as
+  supplemental, source-only records. See `0014A`. The approved
+  `session-5.json` is not rewritten.

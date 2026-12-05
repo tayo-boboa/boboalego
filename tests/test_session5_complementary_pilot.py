@@ -9,6 +9,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from bioglow.coach_archive_annotations import (  # noqa: E402
+    load_semantic_units,
+)
 from bioglow.complementary_annotations import (  # noqa: E402
     load_complementary_annotations,
 )
@@ -21,6 +24,7 @@ from bioglow.source_register import load_source_register  # noqa: E402
 
 SESSION_5_PATH = REPO_ROOT / "data" / "ontology" / "session-5.json"
 REGISTER_PATH = REPO_ROOT / "data" / "ontology" / "complementary-learning-source-register.json"
+UNITS_PATH = REPO_ROOT / "data" / "ontology" / "complementary-semantic-units.json"
 ANNOTATION_PATH = REPO_ROOT / "data" / "ontology" / "complementary-page-annotations.json"
 PILOT_PATH = REPO_ROOT / "data" / "ontology" / "session-5-complementary.json"
 MANIFEST_PATH = REPO_ROOT / "data" / "manifest.json"
@@ -128,8 +132,11 @@ class Session5ComplementaryPilotTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.session5 = json.loads(SESSION_5_PATH.read_text(encoding="utf-8"))
         cls.register = load_source_register(REGISTER_PATH)
+        cls.units = load_semantic_units(UNITS_PATH, cls.register)
         cls.annotations = load_complementary_annotations(ANNOTATION_PATH, cls.register)
-        cls.pilot = build_session5_complementary_pilot(cls.session5, cls.register, cls.annotations)
+        cls.pilot = build_session5_complementary_pilot(
+            cls.session5, cls.register, cls.units, cls.annotations
+        )
 
     def load_raw(self, raw: dict):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -209,13 +216,32 @@ class Session5ComplementaryPilotTests(unittest.TestCase):
         self.assertEqual(len(supplemental), 1)
         self.assertEqual(supplemental[0].status, "needs_review")
         snapshot_ids = {snapshot.snapshot_id for snapshot in self.register.snapshots}
+        semantic_ids = {unit.unit_id for unit in self.units.units}
         expected = {
             unit.unit_id
             for unit in ontology.units
-            if unit.unit_type in {"page", "region"} and unit.source_id in snapshot_ids
+            if (unit.unit_type in {"page", "region"} and unit.source_id in snapshot_ids)
+            or unit.unit_id in semantic_ids
         }
         self.assertEqual(set(supplemental[0].unit_ids), expected)
-        self.assertEqual(len(expected), 244)
+        self.assertEqual(len(expected), 307)
+
+    def test_pilot_adds_semantic_registry_units(self) -> None:
+        family_ids = {family.source_id for family in self.register.source_families}
+        source_units = {unit.unit_id: unit for unit in self.units.units}
+        pilot_units = {unit["unit_id"]: unit for unit in self.pilot["units"]}
+        self.assertEqual(set(source_units) - set(pilot_units), set())
+        for unit_id, unit in source_units.items():
+            pilot_unit = pilot_units[unit_id]
+            self.assertEqual(pilot_unit["unit_type"], unit.unit_type)
+            self.assertIn(pilot_unit["source_id"], family_ids)
+            self.assertEqual(pilot_unit["snapshot_id"], unit.snapshot_id)
+            self.assertIsNone(pilot_unit["parent_id"])
+            self.assertIsNone(pilot_unit["pedagogical_intent"])
+            self.assertEqual(tuple(pilot_unit["source_use"]), unit.source_use)
+            self.assertEqual(tuple(pilot_unit["delivery_lane"]), unit.delivery_lane)
+            self.assertNotIn("outcome_ids", pilot_unit)
+            self.assertNotIn("session_ids", pilot_unit)
 
     def test_committed_pilot_artifact_loads(self) -> None:
         if not PILOT_PATH.is_file():
@@ -223,14 +249,18 @@ class Session5ComplementaryPilotTests(unittest.TestCase):
         ontology = load_content_ontology(PILOT_PATH)
         self.assertEqual(ontology.schema_version, "1.3")
         self.assertEqual(len(ontology.sources), 20)
-        self.assertEqual(len(ontology.units), 280)
+        self.assertEqual(len(ontology.units), 343)
         supplemental = [entry for entry in ontology.coverage if entry.source_kind == "supplemental"]
         self.assertEqual(len(supplemental), 1)
-        self.assertEqual(len(supplemental[0].unit_ids), 244)
+        self.assertEqual(len(supplemental[0].unit_ids), 307)
 
     def test_pilot_is_deterministic_and_preserves_inputs(self) -> None:
-        first = build_session5_complementary_pilot(self.session5, self.register, self.annotations)
-        second = build_session5_complementary_pilot(self.session5, self.register, self.annotations)
+        first = build_session5_complementary_pilot(
+            self.session5, self.register, self.units, self.annotations
+        )
+        second = build_session5_complementary_pilot(
+            self.session5, self.register, self.units, self.annotations
+        )
         self.assertEqual(first, second)
         before = {
             path: path.read_bytes() for path in (SESSION_5_PATH, MANIFEST_PATH, ANNOTATION_PATH)
