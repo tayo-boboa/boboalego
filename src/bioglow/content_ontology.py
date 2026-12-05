@@ -60,7 +60,116 @@ REVIEW_STATES = frozenset(
 )
 AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 UNKNOWN_AUDIENCE = "unknown"
-CONSUMER_USES = frozenset({"course_authoring", "child_game_suggestion"})
+CONSUMER_USES = frozenset(
+    {"course_authoring", "family_engagement", "child_game_suggestion"}
+)
+SOURCE_TYPES = frozenset({"local_file", "web", "api"})
+RIGHTS_BASES = frozenset(
+    {
+        "open_license",
+        "free_access",
+        "official_program",
+        "api_terms",
+        "permission",
+        "unknown",
+    }
+)
+REDISTRIBUTION_STATES = frozenset(
+    {"allowed", "allowed_with_conditions", "not_allowed", "unknown"}
+)
+ADAPTATION_STATES = frozenset(
+    {"allowed", "allowed_with_conditions", "permission_required", "unknown"}
+)
+STORAGE_MODES = frozenset({"metadata_only", "private_cache", "tracked"})
+APPROVAL_STATES = frozenset({"candidate", "approved", "retired"})
+MATERIAL_CLASSES = frozenset(
+    {
+        "team_inventory",
+        "household_reusable",
+        "household_consumable",
+        "natural_found",
+        "printed_paper",
+        "digital",
+        "purchased_kit",
+        "dangerous_tool",
+    }
+)
+TIME_BANDS = frozenset({"under_5", "5_10", "10_20", "20_40", "40_plus", "NS"})
+SUPERVISION_LEVELS = frozenset(
+    {"independent", "coach_nearby", "adult_required", "outdoor_supervision"}
+)
+GAME_STRUCTURES = frozenset(
+    {
+        "cooperative_mission",
+        "solo_challenge",
+        "turn_based",
+        "free_play",
+        "story_game",
+        "puzzle",
+        "build_challenge",
+        "matching",
+        "sorting",
+        "relay",
+    }
+)
+GAME_MECHANICS = frozenset(
+    {
+        "build_to_constraint",
+        "memory",
+        "matching",
+        "sorting",
+        "sequencing",
+        "balancing",
+        "hide_and_find",
+        "describe_and_build",
+        "storytelling",
+        "role_play",
+        "pattern_making",
+        "cause_and_effect",
+        "mystery_identification",
+        "relay",
+    }
+)
+SCORING_POLICIES = frozenset(
+    {"no_score", "source_scored_reference_only"}
+)
+PLAYER_PATTERNS = frozenset({"solo", "pair", "small_group", "whole_team", "family"})
+END_CONDITIONS = frozenset(
+    {"cooperative", "time_end", "stop_when", "source_defined"}
+)
+SOURCE_USES = frozenset(
+    {
+        "curriculum_subject",
+        "coach_practice",
+        "optional_learner_activity",
+        "family_engagement",
+        "game_inspiration",
+        "part_ontology_reference",
+        "visual_support",
+        "reference_only",
+    }
+)
+DELIVERY_LANES = frozenset(
+    {"course", "coach_challenge", "family", "game_design", "reference"}
+)
+EXCLUSION_REASON_CODES = frozenset(
+    {
+        "source_not_approved",
+        "audience_unknown",
+        "audience_disallowed",
+        "claim_not_approved",
+        "endpoint_not_eligible",
+        "lane_not_eligible",
+        "source_use_not_allowed",
+        "rights_not_cleared",
+        "approval_missing",
+        "material_not_inventory",
+        "safety_not_reviewed",
+        "scoring_not_allowed",
+        "snapshot_unavailable",
+        "crosswalk_not_approved",
+    }
+)
 APPROVED_SOURCE_STATES = frozenset({"approved"})
 APPROVED_REVIEW_STATES = frozenset({"source_stated", "reviewed"})
 CHILD_FACING_AUDIENCES = frozenset({"learner", "mixed"})
@@ -102,6 +211,15 @@ UNIT_TYPES = frozenset(
         "link_section",
         "region",
         "diagram",
+        "lesson",
+        "activity",
+        "game",
+        "challenge",
+        "practice",
+        "story",
+        "template",
+        "reference",
+        "family_prompt",
     }
 )
 SOURCE_KINDS = frozenset(
@@ -132,6 +250,13 @@ class ContentOntologyError(ValueError):
     """Raised when a content ontology JSON document fails validation."""
 
 
+def validate_exclusion_reason(code: str) -> str:
+    """Return a known exclusion reason code or raise."""
+    if code not in EXCLUSION_REASON_CODES:
+        raise ContentOntologyError(f"unknown exclusion reason {code!r}")
+    return code
+
+
 @dataclass(frozen=True)
 class Source:
     source_id: str
@@ -142,6 +267,14 @@ class Source:
     rights_status: str
     approval_state: str
     audience: str = UNKNOWN_AUDIENCE
+    source_type: str = "local_file"
+    snapshot_id: str | None = None
+    rights_basis: str = "unknown"
+    license_id: str | None = None
+    attribution: str | None = None
+    redistribution: str = "unknown"
+    adaptation: str = "unknown"
+    storage: str | None = None
 
 
 @dataclass(frozen=True)
@@ -190,6 +323,16 @@ class ContentUnit:
     visual_message: str | None
     bounds: JsonObject | None
     audience: str = UNKNOWN_AUDIENCE
+    approval_state: str = "candidate"
+    snapshot_id: str | None = None
+    material_profile: JsonObject | None = None
+    time_profile: JsonObject | None = None
+    age_profile: JsonObject | None = None
+    safety_profile: JsonObject | None = None
+    adaptation_profile: JsonObject | None = None
+    game_profile: JsonObject | None = None
+    source_use: tuple[str, ...] = ()
+    delivery_lane: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -353,6 +496,10 @@ def _as_dict(value: Any) -> JsonObject:
     return value if isinstance(value, dict) else {}
 
 
+def _optional_dict(value: Any) -> JsonObject | None:
+    return value if isinstance(value, dict) else None
+
+
 def _is_number(value: Any) -> TypeGuard[int | float]:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
@@ -425,6 +572,112 @@ def _load_facilitation(value: Any) -> FacilitationPolicy | None:
     )
 
 
+def _enum_list_problems(
+    label: str, values: Any, allowed: frozenset[str]
+) -> list[str]:
+    problems: list[str] = []
+    if values is None:
+        return problems
+    if not isinstance(values, list):
+        return [f"{label} must be a list"]
+    for value in values:
+        if value not in allowed:
+            problems.append(f"invalid {label} {value!r}")
+    return problems
+
+
+def _material_profile_problems(
+    unit_id: str, profile: JsonObject
+) -> list[str]:
+    problems = [
+        f"unit {unit_id!r}: {problem}"
+        for problem in _enum_list_problems(
+            "material_class",
+            profile.get("material_class"),
+            MATERIAL_CLASSES,
+        )
+    ]
+    if not profile.get("material_class"):
+        problems.append(
+            f"unit {unit_id!r}: material_profile.material_class is required"
+        )
+    return problems
+
+
+def _time_profile_problems(unit_id: str, profile: JsonObject) -> list[str]:
+    problems: list[str] = []
+    for key in ("source_stated_minutes", "estimate_minutes"):
+        value = profile.get(key)
+        if value is None:
+            continue
+        if not _is_number(value) or value < 0:
+            problems.append(
+                f"unit {unit_id!r}: invalid time_profile.{key}"
+            )
+    band = profile.get("time_band")
+    if band is not None and band not in TIME_BANDS:
+        problems.append(f"unit {unit_id!r}: invalid time_band {band!r}")
+    return problems
+
+
+def _safety_profile_problems(
+    unit_id: str, profile: JsonObject
+) -> list[str]:
+    problems: list[str] = []
+    supervision = profile.get("supervision")
+    if supervision is not None and supervision not in SUPERVISION_LEVELS:
+        problems.append(
+            f"unit {unit_id!r}: invalid supervision {supervision!r}"
+        )
+    review_state = profile.get("review_state")
+    if review_state is not None and review_state not in REVIEW_STATES:
+        problems.append(
+            f"unit {unit_id!r}: invalid safety review_state {review_state!r}"
+        )
+    return problems
+
+
+def _game_profile_problems(unit_id: str, profile: JsonObject) -> list[str]:
+    problems: list[str] = []
+    for key, allowed in (
+        ("structure", GAME_STRUCTURES),
+        ("mechanic", GAME_MECHANICS),
+        ("scoring_policy", SCORING_POLICIES),
+        ("players", PLAYER_PATTERNS),
+        ("end_condition", END_CONDITIONS),
+    ):
+        value = profile.get(key)
+        if value is not None and value not in allowed:
+            problems.append(
+                f"unit {unit_id!r}: invalid game_profile.{key} {value!r}"
+            )
+    return problems
+
+
+def _adaptation_profile_problems(
+    unit_id: str, profile: JsonObject
+) -> list[str]:
+    return [
+        f"unit {unit_id!r}: {problem}"
+        for problem in _enum_list_problems(
+            "adaptation tag",
+            profile.get("tags"),
+            frozenset(
+                {
+                    "visual",
+                    "auditory",
+                    "motor",
+                    "sensory",
+                    "language",
+                    "cognitive",
+                    "attention",
+                    "social",
+                }
+            ),
+        )
+    ]
+
+
 def _load_units(value: Any) -> tuple[ContentUnit, ...]:
     units: list[ContentUnit] = []
     for item in _as_list(value):
@@ -450,6 +703,24 @@ def _load_units(value: Any) -> tuple[ContentUnit, ...]:
                 visual_message=str(raw["visual_message"]) if raw.get("visual_message") else None,
                 bounds=_as_dict(bounds) if isinstance(bounds, dict) else None,
                 audience=_audience_value(raw.get("audience")),
+                approval_state=str(raw.get("approval_state", "candidate")),
+                snapshot_id=(
+                    str(raw["snapshot_id"])
+                    if raw.get("snapshot_id") is not None
+                    else None
+                ),
+                material_profile=_optional_dict(raw.get("material_profile")),
+                time_profile=_optional_dict(raw.get("time_profile")),
+                age_profile=_optional_dict(raw.get("age_profile")),
+                safety_profile=_optional_dict(raw.get("safety_profile")),
+                adaptation_profile=_optional_dict(raw.get("adaptation_profile")),
+                game_profile=_optional_dict(raw.get("game_profile")),
+                source_use=tuple(
+                    str(item) for item in _as_list(raw.get("source_use"))
+                ),
+                delivery_lane=tuple(
+                    str(item) for item in _as_list(raw.get("delivery_lane"))
+                ),
             )
         )
     return tuple(units)
@@ -512,6 +783,30 @@ def load_content_ontology(path: Path) -> ContentOntology:
             rights_status=str(item.get("rights_status", "")),
             approval_state=str(item.get("approval_state", "")),
             audience=_audience_value(item.get("audience")),
+            source_type=str(item.get("source_type", "local_file")),
+            snapshot_id=(
+                str(item["snapshot_id"])
+                if item.get("snapshot_id") is not None
+                else None
+            ),
+            rights_basis=str(item.get("rights_basis", "unknown")),
+            license_id=(
+                str(item["license_id"])
+                if item.get("license_id") is not None
+                else None
+            ),
+            attribution=(
+                str(item["attribution"])
+                if item.get("attribution") is not None
+                else None
+            ),
+            redistribution=str(item.get("redistribution", "unknown")),
+            adaptation=str(item.get("adaptation", "unknown")),
+            storage=(
+                str(item["storage"])
+                if item.get("storage") is not None
+                else None
+            ),
         )
         for item in _as_list(raw.get("sources"))
         if isinstance(item, dict)
@@ -603,6 +898,31 @@ def load_content_ontology(path: Path) -> ContentOntology:
             problems.append(
                 f"source {source.source_id!r}: caregiver audience requires "
                 "ontology 1.2"
+            )
+        if source.source_type not in SOURCE_TYPES:
+            problems.append(
+                f"source {source.source_id!r}: invalid source_type "
+                f"{source.source_type!r}"
+            )
+        if source.rights_basis not in RIGHTS_BASES:
+            problems.append(
+                f"source {source.source_id!r}: invalid rights_basis "
+                f"{source.rights_basis!r}"
+            )
+        if source.redistribution not in REDISTRIBUTION_STATES:
+            problems.append(
+                f"source {source.source_id!r}: invalid redistribution "
+                f"{source.redistribution!r}"
+            )
+        if source.adaptation not in ADAPTATION_STATES:
+            problems.append(
+                f"source {source.source_id!r}: invalid adaptation "
+                f"{source.adaptation!r}"
+            )
+        if source.storage is not None and source.storage not in STORAGE_MODES:
+            problems.append(
+                f"source {source.source_id!r}: invalid storage "
+                f"{source.storage!r}"
             )
 
     for unit in units:
@@ -744,6 +1064,47 @@ def load_content_ontology(path: Path) -> ContentOntology:
         if unit.review_state is not None and unit.review_state not in REVIEW_STATES:
             problems.append(
                 f"unit {unit.unit_id!r}: invalid review_state {unit.review_state!r}"
+            )
+        if unit.approval_state not in APPROVAL_STATES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid approval_state "
+                f"{unit.approval_state!r}"
+            )
+        problems.extend(
+            f"unit {unit.unit_id!r}: {problem}"
+            for problem in _enum_list_problems(
+                "source_use", list(unit.source_use), SOURCE_USES
+            )
+        )
+        problems.extend(
+            f"unit {unit.unit_id!r}: {problem}"
+            for problem in _enum_list_problems(
+                "delivery_lane", list(unit.delivery_lane), DELIVERY_LANES
+            )
+        )
+        if unit.material_profile is not None:
+            problems.extend(
+                _material_profile_problems(
+                    unit.unit_id, unit.material_profile
+                )
+            )
+        if unit.time_profile is not None:
+            problems.extend(
+                _time_profile_problems(unit.unit_id, unit.time_profile)
+            )
+        if unit.safety_profile is not None:
+            problems.extend(
+                _safety_profile_problems(unit.unit_id, unit.safety_profile)
+            )
+        if unit.game_profile is not None:
+            problems.extend(
+                _game_profile_problems(unit.unit_id, unit.game_profile)
+            )
+        if unit.adaptation_profile is not None:
+            problems.extend(
+                _adaptation_profile_problems(
+                    unit.unit_id, unit.adaptation_profile
+                )
             )
         if unit.unit_type in REGION_UNIT_TYPES and unit.parent_id is None:
             problems.append(f"unit {unit.unit_id!r}: {unit.unit_type} without parent")

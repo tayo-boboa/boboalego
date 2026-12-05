@@ -1,7 +1,7 @@
 # T-073 — Content ontology 1.3 additive fields and compatibility
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#77](https://github.com/tayo-boboa/boboalego/issues/77)
 - **Parent:** T-070 / [#76](https://github.com/tayo-boboa/boboalego/issues/76)
 - **Depends on:** T-071, T-072
@@ -29,17 +29,31 @@ documents loadable and unchanged.
 
 ## Acceptance criteria
 
-- [ ] Content ontology 1.3 loads with the new fields and controlled values.
-- [ ] Content ontology 1.0, 1.1, and 1.2 documents load unchanged without
+- [x] Content ontology 1.3 loads with the new fields and controlled values.
+- [x] Content ontology 1.0, 1.1, and 1.2 documents load unchanged without
   guessed fields.
-- [ ] Unknown/invalid unit types, material classes, source uses, lanes, and
+- [x] Unknown/invalid unit types, material classes, source uses, lanes, and
   reason codes are rejected.
-- [ ] `family_engagement` is recognized as a consumer use.
-- [ ] Existing Session 5, Book 1, Book 2, and session batches are not rewritten.
-- [ ] T-013 ranking/filters and T-041 constraints are unchanged.
-- [ ] Schema documentation and loader validation agree.
+- [x] `family_engagement` is recognized as a consumer use.
+- [x] Existing Session 5, Book 1, Book 2, and session batches are not rewritten.
+- [x] T-013 ranking/filters and T-041 constraints are unchanged.
+- [x] Schema documentation and loader validation agree.
+
+## Closeout evidence
+
+- `src/bioglow/content_ontology.py` adds the 1.3 source and unit fields,
+  controlled material/time/safety/adaptation/game profiles, new unit types,
+  `family_engagement` consumer, and exclusion-reason validation.
+- `src/bioglow/assets/content_ontology.schema.json` is updated to 1.3 with the
+  new source/unit properties and profile definitions.
+- `tests/test_content_ontology_1_3.py` adds 6 tests covering valid 1.3 records,
+  1.0 defaults, invalid source/unit fields, the family consumer, and exclusion
+  reasons.
+- Existing content ontology, content batch, and batch pilot tests pass; Session
+  5, Book 1, Book 2, and session batch files are unchanged.
+- Full suite passes; Ruff passes; mypy passes for `content_ontology.py`. No
+  source, manifest, T-013, or T-041 artifact was modified.
 
 ## Blocked by
 
-- T-071 source/snapshot contract.
-- T-072 semantic-unit contract.
+- None for the contract. T-075 owns the release seam behavior.
