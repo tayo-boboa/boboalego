@@ -7,6 +7,7 @@ from .lift_slice import (
     trace_lift_chain,
     write_lift_slice,
 )
+from .projection import project_selection_rationales
 from .registry import (
     AffordanceRule,
     CapabilityClaim,
@@ -51,6 +52,7 @@ __all__ = [
     "explain_part_selection",
     "load_lift_slice",
     "load_vocabulary",
+    "project_selection_rationales",
     "resolve_element",
     "review_queue",
     "trace_lift_chain",

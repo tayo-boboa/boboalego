@@ -101,7 +101,7 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-051](T-051-session-5-visual-regions-and-schematic.md) | [#56](https://github.com/tayo-boboa/boboalego/issues/56) | Add Session 5 visual regions and ontology schematic (child of T-047) | M3 | T-049 | 0014; CIO-06, CIO-07, CIO-13 | TBD | Done |
 | [T-052](T-052-part-selection-rationale-and-session-linked-build-use.md) | [#57](https://github.com/tayo-boboa/boboalego/issues/57) | Part-selection rationale and session-linked build use (parent) | M3 | T-040, T-044, T-045 | 0013 v0.2; SPO-17..SPO-27 | TBD | In Progress |
 | [T-053](T-053-versioned-part-selection-rationale-contract.md) | [#58](https://github.com/tayo-boboa/boboalego/issues/58) | Add the versioned part-selection rationale contract (child of T-052) | M3 | - | 0013; SPO-17..SPO-24 | TBD | Done |
-| [T-054](T-054-bag7-rationale-pilot-and-retrieval-projection.md) | [#59](https://github.com/tayo-boboa/boboalego/issues/59) | Populate Bag 7 rationales and project them for retrieval (child of T-052) | M3 | T-053 | 0013; SPO-18, SPO-20..SPO-27 | TBD | Todo |
+| [T-054](T-054-bag7-rationale-pilot-and-retrieval-projection.md) | [#59](https://github.com/tayo-boboa/boboalego/issues/59) | Populate Bag 7 rationales and project them for retrieval (child of T-052) | M3 | T-053 | 0013; SPO-18, SPO-20..SPO-27 | TBD | Done |
 
 ## Gate
 
