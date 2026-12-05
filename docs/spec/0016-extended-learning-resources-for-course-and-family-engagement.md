@@ -299,6 +299,7 @@ review states.
 | [T-065 / #71](https://github.com/tayo-boboa/boboalego/issues/71) | Coach/mentor semantic units and archived FIRST comparative material | Blocked by #70, #69 |
 | [T-066 / #73](https://github.com/tayo-boboa/boboalego/issues/73) | Optional learner activity/Six Bricks semantic units and fit review | Blocked by #70, #69 |
 | [T-067 / #72](https://github.com/tayo-boboa/boboalego/issues/72) | Family-engagement semantic units and optional-family design | Blocked by #70, #69 |
+| [T-068 / #74](https://github.com/tayo-boboa/boboalego/issues/74) | OCR text and image-layer extraction for approved extended sources | T-063 / #70, T-064 / #69, and owner rights/source approval |
 
 Use the existing Session Plan Generator #15 / T-015 as the course-authoring
 integration point. Its approved amendment is recorded in

@@ -48,7 +48,8 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 
 **Approved 0016 waves:** T-062 (#68) is the parent under #60. T-063 (#70) and
 T-064 (#69) can run in parallel; T-065 (#71), T-066 (#73), and T-067 (#72)
-follow once both are complete. Course-plan integration is amended into
+follow once both are complete. T-068 (#74) covers OCR/image-layer processing
+only after owner rights/source approval. Course-plan integration is amended into
 #15/T-015, not a duplicate ticket. T-041/#41 remains unchanged.
 
 **Wave 6:** T-012, T-014, T-026, T-029, T-044
@@ -126,6 +127,7 @@ follow once both are complete. Course-plan integration is amended into
 | [T-065](T-065-extended-resource-coach-and-archive-semantic-units.md) | [#71](https://github.com/tayo-boboa/boboalego/issues/71) | Annotate coach practices and archived FIRST comparisons | M3 | T-063, T-064 | 0016; ELR-03..ELR-07 | TBD | Done |
 | [T-066](T-066-extended-resource-optional-learner-activities.md) | [#73](https://github.com/tayo-boboa/boboalego/issues/73) | Annotate optional learner activities and resource variants | M3 | T-063, T-064 | 0016; ELR-03..ELR-05, ELR-08, ELR-11 | TBD | Done |
 | [T-067](T-067-extended-resource-family-engagement.md) | [#72](https://github.com/tayo-boboa/boboalego/issues/72) | Model optional family-engagement resources | M3 | T-063, T-064 | 0016; ELR-03..ELR-05, ELR-09..ELR-10 | TBD | Todo |
+| [T-068](T-068-extended-resource-ocr-and-image-layers.md) | [#74](https://github.com/tayo-boboa/boboalego/issues/74) | Extract OCR text and image layers for approved extended resources | M3 | T-063, T-064, owner source approval | 0016; ELR-01..ELR-03, ELR-08, ELR-15 | TBD | Todo |
 
 ## Gate
 

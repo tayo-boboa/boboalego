@@ -22,8 +22,14 @@ REGISTER_ID = "extended-learning-resources"
 SOURCE_ROOT = "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources"
 AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 CONFIDENCES = frozenset({"low", "medium", "high", "unknown"})
-EXTRACTION_STATUSES = frozenset(
-    {"complete", "partial", "unknown", "not_applicable"}
+TEXT_EXTRACTION_STATUSES = frozenset(
+    {"complete", "partial", "not_extracted", "unknown"}
+)
+OCR_STATUSES = frozenset(
+    {"not_run", "complete", "partial", "failed", "not_applicable"}
+)
+IMAGE_LAYER_STATUSES = frozenset(
+    {"not_extracted", "extracted", "partial", "failed", "not_applicable"}
 )
 SOURCE_FORMATS = frozenset({"pdf", "pptx", "xlsx"})
 HASH_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -87,7 +93,9 @@ class RegisteredSource:
     approval_state: str
     provenance_state: str
     extraction_method: str
-    extraction_status: str
+    text_extraction_status: str
+    ocr_status: str
+    image_layer_status: str
     visual_review_status: str
     meaningful_unit_count: int
     grouped_variant_count: int
@@ -177,10 +185,22 @@ def _source(raw: dict[str, Any], problems: list[str]) -> RegisteredSource:
     if duplicate_of is not None:
         duplicate_of = str(duplicate_of)
     related_to = tuple(str(item) for item in _as_list(raw.get("related_to")))
-    extraction_status = str(raw.get("extraction_status", ""))
-    if extraction_status not in EXTRACTION_STATUSES:
+    text_extraction_status = str(raw.get("text_extraction_status", ""))
+    if text_extraction_status not in TEXT_EXTRACTION_STATUSES:
         problems.append(
-            f"source {source_id!r}: invalid extraction status {extraction_status!r}"
+            f"source {source_id!r}: invalid text extraction status "
+            f"{text_extraction_status!r}"
+        )
+    ocr_status = str(raw.get("ocr_status", ""))
+    if ocr_status not in OCR_STATUSES:
+        problems.append(
+            f"source {source_id!r}: invalid OCR status {ocr_status!r}"
+        )
+    image_layer_status = str(raw.get("image_layer_status", ""))
+    if image_layer_status not in IMAGE_LAYER_STATUSES:
+        problems.append(
+            f"source {source_id!r}: invalid image-layer status "
+            f"{image_layer_status!r}"
         )
     meaningful = raw.get("meaningful_unit_count")
     grouped = raw.get("grouped_variant_count")
@@ -214,7 +234,9 @@ def _source(raw: dict[str, Any], problems: list[str]) -> RegisteredSource:
         approval_state=approval_state,
         provenance_state=str(raw.get("provenance_state", "")),
         extraction_method=str(raw.get("extraction_method", "")),
-        extraction_status=extraction_status,
+        text_extraction_status=text_extraction_status,
+        ocr_status=ocr_status,
+        image_layer_status=image_layer_status,
         visual_review_status=str(raw.get("visual_review_status", "")),
         meaningful_unit_count=meaningful if isinstance(meaningful, int) else 0,
         grouped_variant_count=grouped if isinstance(grouped, int) else 0,
@@ -246,6 +268,14 @@ def _summary(sources: tuple[RegisteredSource, ...]) -> dict[str, Any]:
             for source in sources
             if "not_visually_reviewed" in source.visual_review_status
             or source.visual_review_status in {"unreviewed", "unknown"}
+        ),
+        "ocr_not_run_sources": sum(
+            1 for source in sources if source.ocr_status == "not_run"
+        ),
+        "image_layers_not_extracted_sources": sum(
+            1
+            for source in sources
+            if source.image_layer_status == "not_extracted"
         ),
         "meaningful_unit_count": sum(
             source.meaningful_unit_count for source in sources
@@ -448,11 +478,13 @@ def build_source_register(
                 ),
                 provenance_state="unknown_requires_owner_review",
                 extraction_method=str(item.get("extraction_method", "unknown")),
-                extraction_status=(
+                text_extraction_status=(
                     "complete"
                     if coverage.get("meaningful_unit_count")
                     else "unknown"
                 ),
+                ocr_status="not_run",
+                image_layer_status="not_extracted",
                 visual_review_status=str(
                     visual.get("status", "not_visually_reviewed")
                 ),

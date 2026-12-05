@@ -21,6 +21,7 @@ engagement without changing BIOGLOW curriculum authority or T-041 constraints.
 - T-065 / [#71](https://github.com/tayo-boboa/boboalego/issues/71) — Coach practices and archived FIRST comparative semantic units.
 - T-066 / [#73](https://github.com/tayo-boboa/boboalego/issues/73) — Optional learner activity, Six Bricks, puzzle, and template units.
 - T-067 / [#72](https://github.com/tayo-boboa/boboalego/issues/72) — Family-engagement semantic units and optional-family design.
+- T-068 / [#74](https://github.com/tayo-boboa/boboalego/issues/74) — OCR text and image-layer extraction for approved sources after rights review.
 
 ## Existing issue merge targets
 

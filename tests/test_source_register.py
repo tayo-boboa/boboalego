@@ -54,7 +54,9 @@ def source_record() -> dict:
         "approval_state": "not_approved_for_bioglow_use",
         "provenance_state": "unknown_requires_owner_review",
         "extraction_method": "native_pdf_text",
-        "extraction_status": "complete",
+        "text_extraction_status": "complete",
+        "ocr_status": "not_run",
+        "image_layer_status": "not_extracted",
         "visual_review_status": "not_visually_reviewed",
         "meaningful_unit_count": 1,
         "grouped_variant_count": 0,
@@ -214,6 +216,34 @@ class ExtendedSourceRegisterCorpusTests(unittest.TestCase):
             self.assertEqual(by_id[source_id].path, item["relative_path"])
             self.assertEqual(by_id[source_id].sha256, item["sha256"])
         self.assertEqual(len({source.sha256 for source in self.register.sources}), 57)
+
+    def test_extraction_ocr_and_image_layer_status_are_explicit(self) -> None:
+        for source in self.register.sources:
+            self.assertIn(
+                source.text_extraction_status,
+                {"complete", "partial", "not_extracted", "unknown"},
+                source.source_id,
+            )
+            self.assertEqual(source.ocr_status, "not_run", source.source_id)
+            self.assertEqual(
+                source.image_layer_status, "not_extracted", source.source_id
+            )
+        self.assertEqual(self.register.summary["ocr_not_run_sources"], 57)
+        self.assertEqual(
+            self.register.summary["image_layers_not_extracted_sources"], 57
+        )
+
+    def test_visual_review_does_not_imply_extracted_image_layers(self) -> None:
+        reviewed = [
+            source
+            for source in self.register.sources
+            if "visually_reviewed" in source.visual_review_status
+            and "not_visually_reviewed" not in source.visual_review_status
+        ]
+        self.assertTrue(reviewed)
+        for source in reviewed:
+            self.assertEqual(source.image_layer_status, "not_extracted")
+            self.assertEqual(source.ocr_status, "not_run")
 
     def test_family_remains_unknown_and_no_source_is_approved(self) -> None:
         by_id = {source.source_id: source for source in self.register.sources}
