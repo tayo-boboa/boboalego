@@ -519,9 +519,9 @@ class DockerOcrRunner:
             "run",
             "--rm",
             "-v",
-            f"{input_dir}:/input:ro",
+            f"{Path(input_dir).resolve()}:/input:ro",
             "-v",
-            f"{output_dir}:/output",
+            f"{Path(output_dir).resolve()}:/output",
             # Persist the Paddle model weights across runs so they are not
             # re-downloaded for every document.
             "-v",
