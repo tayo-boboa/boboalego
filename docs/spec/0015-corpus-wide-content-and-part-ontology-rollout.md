@@ -1,37 +1,132 @@
 # 0015 — Corpus-Wide Content and Part Ontology Rollout
 
-- **Status:** Draft; owner approval required before ticket activation
-- **Version:** 0.2
+- **Status:** Approved for ticketing; implementation is tracked by #60 and its child issues
+- **Version:** 0.3
 - **Date:** 2026-12-05
+- **GitHub issue:** [#60](https://github.com/tayo-boboa/boboalego/issues/60)
 - **Depends on:** 0002, 0003, 0004, 0010, 0011, 0013, 0014; T-010, T-040, T-044, T-048, T-053
 - **Related:** T-052 / #57, T-054 / #59; T-041 / #41
 - **Umbrella requirements:** FR-09, FR-10, FR-14, FR-20
 
-## 1. Purpose
+## Problem Statement
 
-Specs 0013 and 0014 define the part-semantic and curriculum-content contracts.
-Their populated data is currently a thin slice: Session 5 content and the Book 2
-Bag 7 Lift Research Device. This rollout extends those contracts across the
-declared BIOGLOW curriculum, build-instruction, visual, team-support, and
-supplemental-link corpus.
+From a course designer’s perspective, the ontology currently describes a
+validated slice—Session 5 and Book 2 Bag 7—not the broader curriculum and build
+corpus they need for course creation and game suggestions. Important material
+is distributed across slides, team guides, notebooks, transcripts, text and
+visual build instructions, and linked sources. Its authority, intended
+audience, review state, and relationships are not yet consistently available
+to downstream consumers.
 
-The rollout makes reviewed, source-located records usable by downstream course
-creation and game-suggestion work. It does not widen T-013's retrieval/ranking
-scope or change T-041's existing game/co-creation constraints.
+As a result, a downstream skill may miss useful source context, treat
+supplemental material as curriculum, infer why a part was selected, mistake
+text-derived context for visual observation, or surface content that has not
+been approved for its audience.
 
-T-052 remains bounded by its approved contract/query work and Bag 7 pilot.
-T-041 consumes that pilot under its existing constraints. Corpus-wide
-annotation is separate follow-on work, divided into curriculum-content,
-build/part, and external-link tracks.
+## Solution
 
-## 2. Normative language
+Extend the existing content and part ontology contracts through a staged,
+source-grounded rollout. Build an explicit source and unit inventory, preserve
+authority and audience, connect content/build/visual units only with
+reviewable evidence, and keep unsupported mappings or reasons explicitly
+unknown.
+
+Provide one public batch eligibility/release boundary for downstream course
+creation and child-facing game suggestions. It returns eligible,
+source-located records for the requested consumer and visible exclusions or
+gaps. It does not replace existing loaders, retrieval ranking, or T-041 rules.
+
+Keep T-052 bounded to its contract/query work and Bag 7 pilot. T-041 consumes
+that pilot first; corpus-wide population proceeds as separate curriculum,
+build/part, and link workstreams.
+
+## User Stories
+
+1. As a course designer, I want all in-scope sessions represented, so that I
+   can create courses from the complete curriculum rather than one pilot.
+2. As a course designer, I want each slide’s pedagogical intent and supported
+   Guide outcome recorded, so that lesson plans reflect the curriculum.
+3. As a coach, I want team guides and Team Resources included with their
+   intended audience, so that planning guidance is available without being
+   mistaken for learner-facing curriculum.
+4. As a downstream skill, I want explicit source and unit audience labels, so
+   that I do not infer child eligibility from a document title or source type.
+5. As a learner, I want child-facing suggestions to use only approved,
+   audience-eligible claims, so that unreviewed content is not presented as
+   fact.
+6. As a course designer, I want duplicate source files represented once with
+   their aliases preserved, so that duplicated material does not appear to be
+   independent evidence.
+7. As a course designer, I want linked sources available as supplemental
+   material after approval, so that useful extended content can inform course
+   creation.
+8. As a reviewer, I want each linked page divided into traceable sections, so
+   that I can approve relevant content without approving an entire page by
+   implication.
+9. As a maintainer, I want changed linked pages stored as new snapshots, so
+   that existing citations continue to identify the content originally
+   reviewed.
+10. As a course designer, I want approved supplemental material usable even
+    when it has no session link, so that useful content is not discarded or
+    falsely labelled curriculum-aligned.
+11. As a part educator, I want a reusable part catalog kept distinct from
+    contextual part occurrences, so that a part’s general properties are not
+    confused with its role in one build step.
+12. As a child, I want to learn what a part does in the actual build, so that I
+    can understand the source-supported function of this occurrence.
+13. As a coach, I want actual part use and installation facts attached to their
+    source steps, so that build guidance can be checked against instructions.
+14. As a child, I want to know why a particular part was selected only when
+    the source or a reviewed explanation supports the reason, so that the
+    assistant does not invent a purpose.
+15. As a coach, I want reviewed explanations to cite the exact supporting
+    steps and spans, so that multi-step reasoning can be audited.
+16. As a learner, I want unresolved part identity kept separate from valid
+    occurrence evidence, so that an unknown catalogue match does not erase
+    what the instructions say.
+17. As a coach, I want repeated parts grouped only when the source supports
+    their shared count and action, so that quantities are not fabricated.
+18. As a course designer, I want build steps linked to all evidenced sessions
+    and outcomes, so that relevant curriculum connections can be found without
+    forced alignment.
+19. As a learner, I want a missing outcome or session link to remain explicit,
+    so that mechanical steps are not assigned an unrelated lesson goal.
+20. As a visual-content designer, I want visual units connected to matching
+    build steps when both locators support the link, so that visual retrieval
+    has precise instructional context.
+21. As a learner, I want instruction-derived visual context distinguished
+    from what was actually observed in an image, so that captions do not claim
+    more than the visual evidence shows.
+22. As a reviewer, I want conflicts between visual and textual sources kept
+    visible, so that uncertain mappings are reviewed instead of silently
+    reconciled.
+23. As a course-authoring skill, I want approved primary and supplemental
+    records with their authority visible, so that I can draft traceable course
+    suggestions.
+24. As a child-facing game-suggestion skill, I want approved claims filtered
+    by audience and existing T-041 constraints, so that suggestions remain
+    safe, inventory-bounded, age-appropriate, and non-evaluative.
+25. As a downstream skill, I want each eligible record to retain its claim ID
+    and source locator, so that generated suggestions can be traced to evidence.
+26. As an operator, I want approved source batches releasable incrementally,
+    so that completed sessions can be used without implying all sources are
+    complete.
+27. As a coach, I want coverage reports to distinguish covered, not applicable,
+    unavailable, and needs-review content, so that gaps remain visible without
+    forcing claims.
+28. As a maintainer, I want unchanged source snapshots to produce deterministic
+    records, so that rebuilding does not alter source evidence.
+
+## Implementation Decisions
+
+### Normative language
 
 **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are requirements for ingestion,
 annotation, projection, and downstream agent/skill consumers.
 
-## 3. Source boundary and authority
+### Source boundary and authority
 
-Start from `data/manifest.json` and the canonical link inventory. Maintain an
+Start from the tracked source manifest and canonical link inventory. Maintain an
 explicit source registry that records source identity, content hash, source
 kind, rights state, approval state, authority role, and canonical aliases.
 Identical files are one source with multiple aliases, not separate evidence.
@@ -61,7 +156,7 @@ The known link-corpus baseline is 99 canonical links, 0 approved, and 8 fetch
 failures. Re-inventory current state at implementation time; this baseline is
 not a substitute for a fresh report.
 
-## 4. Data boundaries
+### Data boundaries
 
 ### 4.1 Curriculum content
 
@@ -157,7 +252,7 @@ not a substitute for a fresh report.
 - A changed source creates a new snapshot. Re-review affected claims and links;
   keep old evidence attached to its original hash.
 
-## 5. Downstream agent/skill consumption contract
+### Downstream agent/skill consumption contract
 
 Downstream skills and generators MUST:
 
@@ -186,7 +281,31 @@ its own output. Coaches/content owners approve curriculum interpretations and
 crosswalks; external links additionally require provenance, rights, relevance,
 and source approval.
 
-## 6. Coverage, release, and sequencing
+### Batch eligibility and release seam
+
+The public consumer boundary accepts a normalized source batch, the loaded
+content ontology and part vocabulary, and a consumer audience/use
+(`course_authoring` or `child_game_suggestion`). It returns:
+
+- eligible source-located records for that consumer;
+- excluded records with stable reason codes, including unapproved source,
+  disallowed/unknown audience, unsupported claim state, unresolved evidence,
+  or missing crosswalk where one is required;
+- explicit source/unit coverage states and provenance needed for review.
+
+The boundary MUST enforce the decisions in this spec consistently across
+content, build, visual-context, and linked-source records. Existing loaders
+remain responsible for contract validation; the new seam composes their
+validated records and applies consumer eligibility. The implementation may
+choose its module/API name, but the externally observable behavior is stable.
+
+Course-authoring may receive approved coach-facing and supplemental material
+with its role labelled. Child game suggestions may receive only learner/mixed
+audience records with approved source and claim states; coach-only and unknown
+audience content is excluded. Both outputs preserve locators and explain
+suppression.
+
+### Coverage, release, and sequencing
 
 - Maintain explicit inventories of sources, extracted units, build steps,
   occurrences, visual links, and crosswalks.
@@ -204,7 +323,7 @@ and source approval.
 - The pilot remains a validation fixture, not a coverage proxy for other
   sessions or books.
 
-## 7. Requirements and acceptance
+### Requirements and acceptance
 
 | ID | Requirement / acceptance |
 |---|---|
@@ -233,33 +352,70 @@ and source approval.
 | CORP-23 | Content ontology 1.1 adds explicit source/unit audience metadata (`coach`, `learner`, `mixed`) with source-default/unit-override semantics; 1.0 remains loadable with audience unknown unless reviewed, and unknown audience is ineligible for child-facing use. |
 | CORP-24 | Typed visual-context links connect visual units to source build steps with both locators, context kind, review state, and exact evidence; the visual projection preserves original source fields and retrieval behavior. |
 
-## 8. Proposed ticket decomposition
+### Ticket decomposition
 
-These are draft local tickets only; create GitHub issues after owner approval.
+The approved work is tracked as child issues of #60. Existing work is reused:
 
-T-055 owns the additive audience/schema seam; T-056 owns populated
-visual-to-build-step context links and their deterministic visual projection.
+- #53 / T-048 owns the additive ontology 1.1 contract and batch
+  eligibility/release seam.
+- #55 / T-050 Session 5 data and #59 / T-054 Bag 7 data are validation inputs,
+  not duplicate work.
+- #10 provides the existing link snapshot/approval process.
+- #41 / T-041 consumes eligible records in the existing game flow.
+- #52 / T-047 and #57 / T-052 remain unchanged as parent issues.
 
-| Draft | Workstream | Depends on |
+| Ticket | Workstream | Blocked by |
 |---|---|---|
-| T-055 | Extend the content contract to 1.1 and expand first-party curriculum ontology coverage, audience labels, and session/outcome crosswalks | T-048, T-049, T-050, T-051 |
-| T-056 | Expand build-part catalog/occurrence coverage and typed text-to-visual build context | T-040, T-044, T-053, T-055 |
-| T-057 | Recover, snapshot, section, review, and govern the canonical link corpus | T-010, T-048; link-to-session alignment uses T-055 outcomes |
+| T-055 / #62 | Intro and Sessions 1–3 content batches | #53 |
+| T-056 / #65 | Book 1 build occurrences and visual context | #53 |
+| T-057 / #61 | Canonical link candidate recovery and sectioning | None |
+| T-058 / #63 | Sessions 4 and 6–7 content batches | #53 |
+| T-059 / #64 | Sessions 8–10 content batches | #53 |
+| T-060 / #66 | Book 2 build occurrences outside the Bag 7 pilot | #53 |
+| T-061 / #67 | Approved link sections in course suggestions | #53, #61 |
 
-T-041 consumes the Bag 7 pilot as already planned. It is not a dependency that
-blocks source inventory or candidate preparation. No draft ticket expands
-T-013's retrieval scope.
+T-041 / #41 also receives the batch-seam integration as an addition to its
+existing acceptance criteria. No ticket changes T-013 ranking or expands
+T-041's game rules.
 
-## 9. Open items before implementation
+### Open items before implementation
 
 | Item | Owner/action |
 |---|---|
-| Approve this rollout spec and the proposed ticket decomposition | Owner |
 | Confirm/assign reviewers for each first-party team/coach source | Owner/content owner |
 | Review link rights, relevance, and source approval before eligibility | Owner/content owner |
 | Produce a fresh canonical-link and source inventory at implementation start | Implementing ticket |
 
-## 10. Out of scope
+## Testing Decisions
+
+- Test observable behavior at the single public batch eligibility/release
+  boundary. Supply representative combinations of source authority, approval,
+  audience, claim/review state, crosswalk, and visual context; assert eligible
+  outputs and explicit suppression reasons.
+- Keep contract compatibility tests at the public content-ontology and
+  vocabulary loaders. Existing 1.0 content ontology records and 0.2 vocabulary
+  seeds remain loadable without guessed audience, rationale, or session data.
+- Test that an approved coach-facing batch is usable for course-authoring but
+  not child game suggestions; that an unapproved link is excluded; and that an
+  approved unlinked supplemental section is usable only with supplemental
+  labeling.
+- Test part occurrence/rationale behavior through public explanation and
+  projection seams: actual-use boundaries, unresolved identity, exact
+  evidence, unsupported-reason suppression, deterministic projection, and
+  unchanged retrieval ranking/filtering.
+- Test visual-context links through the batch boundary: both locators resolve,
+  instruction-derived context is not emitted as visual observation, and
+  conflicts remain `needs_review`.
+- Test snapshot changes preserve old citations and prevent a changed snapshot
+  from inheriting old approval without review.
+- Good tests assert consumer-visible records, citations, release eligibility,
+  and suppression reasons, not private parser helpers or internal class layout.
+- Prior art includes the public content-ontology loader and Session 5
+  cross-source tests; the part-vocabulary loader, `explain_part_selection`,
+  Bag 7 pilot tests, and deterministic rationale projection tests; typed
+  build-step record tests; and link snapshot/approval-queue tests.
+
+## Out of Scope
 
 - Replacing or silently migrating the 0013/0014 schemas.
 - Inferring unsupported intent, selection rationale, outcome alignment, or
@@ -272,3 +428,22 @@ T-013's retrieval scope.
   co-creation constraints.
 - Rewriting source documents, build instructions, images, slides, or videos.
 - Requiring RDF/OWL, a new runtime reasoner, or a new system of record.
+
+## Further Notes
+
+- This spec extends, but does not silently replace, approved contracts 0013 and
+  0014. Content ontology 1.1 remains additive and content ontology 1.0 remains
+  loadable.
+- The source inventory currently includes 11 slide decks (intro plus Sessions
+  1–10), text and scanned visual build guides, team/coach material, notebooks,
+  and facilitator videos. Re-inventory at implementation time.
+- The known link baseline is 99 canonical links, 0 approved, and 8 fetch
+  failures; these counts require a fresh inventory before execution.
+- A known duplicate supporting-material index and multimedia-connections PDF
+  should resolve to one canonical evidence source with aliases preserved.
+- T-055–T-061 are published under #60. Their blocker edges control when work
+  can start.
+- T-041 consumes the Bag 7 pilot under existing constraints; this rollout does
+  not change its game rules or T-013 ranking/filtering.
+- This spec does not bypass ticket blockers or source approval. No unapproved
+  source or claim is eligible for downstream use.

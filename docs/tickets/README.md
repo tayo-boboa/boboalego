@@ -3,7 +3,7 @@
 - **Status:** Active
 - **Source:** `docs/spec/`
 - **Rule:** one ticket, one reviewable change; do not start a ticket whose dependencies are open.
-- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Other ticket drafts await approval.
+- **Approval:** Issues are created only after the owner approves their tickets. T-001–T-003 are represented as open GitHub issues with the `status:in-progress` label. T-047 (#52) is the approved parent for content-ontology work; T-048–T-051 (#53–#56) are its child tickets. T-052 (#57) is the approved part-selection rationale parent; T-053/T-054 (#58/#59) are its child tickets, with T-054 blocking T-013. Spec 0015 is tracked by #60; T-055–T-061 are its rollout tickets.
 
 ## Status legend
 
@@ -39,6 +39,12 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 **Wave 5.4:** T-054
 
 **Wave 5.5:** T-013 (starts after T-048, T-050, T-051, and T-054; ontology work does not expand T-013's retrieval scope)
+
+**Wave 5.6:** T-057 (canonical link candidate recovery; no blockers)
+
+**Wave 5.7:** T-055, T-056, T-058, T-059, T-060 (after the T-048 / #53 contract extension)
+
+**Wave 5.8:** T-061 (after T-057 and T-048)
 
 **Wave 6:** T-012, T-014, T-026, T-029, T-044
 
@@ -89,37 +95,32 @@ Tickets in the same wave can run in parallel. Complete a wave before starting th
 | [T-031](T-031-lan-mode-qr-access-and-ngrok-tunnel.md) | [#31](https://github.com/tayo-boboa/boboalego/issues/31) | LAN mode, QR access, and ngrok tunnel | M6 | T-019 | 0009 §4-§5; FR-23; SAF-09 | 0.75 day | Todo |
 | [T-032](T-032-backup-cost-cap-and-release-checklist.md) | [#32](https://github.com/tayo-boboa/boboalego/issues/32) | Backup, cost cap, and release checklist | M6 | T-030, T-031 | 0009 §7-§12; OPS-01..OPS-12 | 1 day | Todo |
 | T-040 | [#40](https://github.com/tayo-boboa/boboalego/issues/40) | Schema-first build-step records (child of T-009) | M2 | T-005, T-008 | 0011; BKS-01..BKS-08, BKS-10; ADR-0010 | TBD | Done |
-| T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040 | 0011; BKS-05..BKS-09; 0013 SPO-23, SPO-27 | TBD | Todo |
+| T-041 | [#41](https://github.com/tayo-boboa/boboalego/issues/41) | Use build-step facts in game co-creation (child of T-024) | M5 | T-022, T-013, T-040, T-048 | 0011; BKS-05..BKS-09; 0013 SPO-23, SPO-27; 0015 CORP-18, CORP-21 | TBD | Todo |
 | [T-043](T-043-part-image-assets-and-display-variants.md) | [#43](https://github.com/tayo-boboa/boboalego/issues/43) | Part image assets and display variants (child of T-009) | M2 | T-009 | 0012; PIA-01..PIA-14 | 1 day | Done |
 | [T-044](T-044-part-vocabulary-registry-and-semantic-profiles.md) | [#44](https://github.com/tayo-boboa/boboalego/issues/44) | Part vocabulary registry and semantic profiles (child of T-040) | M2 | T-040, T-043 | 0013; SPO-01..SPO-05, SPO-14 | 1.5 days | Done |
 | [T-045](T-045-lift-mechanism-semantic-reasoning-slice.md) | [#45](https://github.com/tayo-boboa/boboalego/issues/45) | Lift mechanism semantic reasoning slice (child of T-040) | M3 | T-040, T-044, T-043 | 0013; SPO-06..SPO-13, SPO-15 | 1.5 days | In Progress |
 | [T-046](T-046-match-inventory-part-images-to-text-build-concepts.md) | [#46](https://github.com/tayo-boboa/boboalego/issues/46) | Match inventory part images to text-build concepts (child of T-044) | M2 | T-040, T-043, T-044 | 0013; MATCH-01..MATCH-10 | 1.5 days | In Progress |
 | [T-047](T-047-curriculum-content-intent-ontology-and-session-5-pilot.md) | [#52](https://github.com/tayo-boboa/boboalego/issues/52) | Curriculum content intent ontology and Session 5 pilot | M3 | T-005, T-010, T-011, T-040 | 0014; CIO-01..CIO-14 | TBD | Todo |
-| [T-048](T-048-content-ontology-json-schema-and-loader.md) | [#53](https://github.com/tayo-boboa/boboalego/issues/53) | Define and validate the content ontology contract (child of T-047) | M3 | - | 0014; CIO-01, CIO-09, CIO-10, CIO-15 | TBD | In Progress |
+| [T-048](T-048-content-ontology-json-schema-and-loader.md) | [#53](https://github.com/tayo-boboa/boboalego/issues/53) | Define and validate the content ontology contract (child of T-047; includes 0015 v1.1 seam) | M3 | - | 0014; CIO-01, CIO-09, CIO-10, CIO-15; 0015 CORP-23..CORP-24 | TBD | In Progress |
 | [T-049](T-049-session-5-slide-intent-and-guide-outcomes.md) | [#54](https://github.com/tayo-boboa/boboalego/issues/54) | Map Session 5 slides to Guide outcomes and teaching intent (child of T-047) | M3 | T-048 | 0014; CIO-02..CIO-05, CIO-08, CIO-15 | TBD | Done |
 | [T-050](T-050-session-5-cross-source-pilot.md) | [#55](https://github.com/tayo-boboa/boboalego/issues/55) | Complete Session 5 cross-source pilot records (child of T-047) | M3 | T-049 | 0014; CIO-02, CIO-11, CIO-12, CIO-16 | TBD | Done |
 | [T-051](T-051-session-5-visual-regions-and-schematic.md) | [#56](https://github.com/tayo-boboa/boboalego/issues/56) | Add Session 5 visual regions and ontology schematic (child of T-047) | M3 | T-049 | 0014; CIO-06, CIO-07, CIO-13 | TBD | Done |
 | [T-052](T-052-part-selection-rationale-and-session-linked-build-use.md) | [#57](https://github.com/tayo-boboa/boboalego/issues/57) | Part-selection rationale and session-linked build use (parent) | M3 | T-040, T-044, T-045 | 0013 v0.2; SPO-17..SPO-27 | TBD | In Progress |
 | [T-053](T-053-versioned-part-selection-rationale-contract.md) | [#58](https://github.com/tayo-boboa/boboalego/issues/58) | Add the versioned part-selection rationale contract (child of T-052) | M3 | - | 0013; SPO-17..SPO-24 | TBD | Done |
 | [T-054](T-054-bag7-rationale-pilot-and-retrieval-projection.md) | [#59](https://github.com/tayo-boboa/boboalego/issues/59) | Populate Bag 7 rationales and project them for retrieval (child of T-052) | M3 | T-053 | 0013; SPO-18, SPO-20..SPO-27 | TBD | Done |
-
-## Proposed rollout tickets (draft; owner approval required)
-
-These local drafts have no GitHub issues and are not implementation authorization.
-They operationalize draft spec 0015; approve the spec and ticket scope before
-creating issues or starting work.
-
-| Draft | Ticket | Workstream | Depends on | Spec | Status |
-|---|---|---|---|---|---|
-| T-055 | [First-party curriculum ontology corpus coverage](T-055-curriculum-ontology-corpus-coverage.md) | Content ontology 1.1 audience seam, all first-party sessions, team/coach sources, and evidence-backed outcome crosswalks | T-048..T-051 | 0015; CORP-01..CORP-06, CORP-12, CORP-19..CORP-20, CORP-23 | Draft |
-| T-056 | [Build-part occurrence and visual context rollout](T-056-build-part-occurrence-and-visual-context-rollout.md) | Book 1/2 build occurrences, part catalog, rationales, and typed text-to-visual context | T-040, T-044, T-053, T-055 | 0015; CORP-07..CORP-14, CORP-19..CORP-24 | Draft |
-| T-057 | [Canonical link corpus recovery and ontology](T-057-canonical-link-corpus-recovery-and-ontology.md) | Link recovery, snapshots, section units, approval, and supplemental use | T-010, T-048 | 0015; CORP-01..CORP-02, CORP-05..CORP-06, CORP-15..CORP-20, CORP-22 | Draft |
+| [T-055](T-055-curriculum-batch-intro-sessions-1-3.md) | [#62](https://github.com/tayo-boboa/boboalego/issues/62) | Release intro and Sessions 1–3 content batches (child of #60) | T-048 | 0015; CORP-01..CORP-06, CORP-12, CORP-18..CORP-20, CORP-23 | Todo |
+| [T-056](T-056-build-book-1-occurrences-and-visual-context.md) | [#65](https://github.com/tayo-boboa/boboalego/issues/65) | Release Book 1 build occurrences and visual context (child of #60) | T-048 | 0015; CORP-07..CORP-14, CORP-19..CORP-24 | Todo |
+| [T-057](T-057-canonical-link-candidates.md) | [#61](https://github.com/tayo-boboa/boboalego/issues/61) | Recover and section canonical link candidates (child of #60) | - | 0015; CORP-01..CORP-02, CORP-15..CORP-16, CORP-19, CORP-22 | Todo |
+| [T-058](T-058-curriculum-batch-sessions-4-6-7.md) | [#63](https://github.com/tayo-boboa/boboalego/issues/63) | Release Sessions 4 and 6–7 content batches (child of #60) | T-048 | 0015; CORP-01..CORP-06, CORP-12, CORP-18..CORP-20, CORP-23 | Todo |
+| [T-059](T-059-curriculum-batch-sessions-8-10.md) | [#64](https://github.com/tayo-boboa/boboalego/issues/64) | Release Sessions 8–10 content batches (child of #60) | T-048 | 0015; CORP-01..CORP-06, CORP-12, CORP-18..CORP-20, CORP-23 | Todo |
+| [T-060](T-060-build-book-2-occurrences-outside-bag-7-pilot.md) | [#66](https://github.com/tayo-boboa/boboalego/issues/66) | Release Book 2 build occurrences outside the Bag 7 pilot (child of #60) | T-048 | 0015; CORP-07..CORP-14, CORP-19..CORP-24 | Todo |
+| [T-061](T-061-approved-links-in-course-suggestions.md) | [#67](https://github.com/tayo-boboa/boboalego/issues/67) | Use approved link sections in course suggestions (child of #60) | T-048, T-057 | 0015; CORP-05..CORP-06, CORP-15..CORP-20, CORP-23 | Todo |
 
 ## Gate
 
 T-002 (Python 3.12 environment) blocks all implementation tickets except documentation and ticket maintenance.
 
-GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Remaining ticket drafts have no issue number until approved.
+GitHub Issues have open/closed states only in this repository (no Project board exists). The `status:in-progress` label records active work. Spec 0015 tickets T-055–T-061 are approved and published under #60; other ticket drafts have no issue number until approved.
 
 ## Traceability
 
