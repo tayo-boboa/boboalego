@@ -31,6 +31,18 @@ OCR_STATUSES = frozenset(
 IMAGE_LAYER_STATUSES = frozenset(
     {"not_extracted", "extracted", "partial", "failed", "not_applicable"}
 )
+SAFETY_STATES = frozenset(
+    {"owner_confirmed_child_safe", "needs_review", "not_reviewed"}
+)
+OWNER_APPROVAL = {
+    "reviewer": "owner",
+    "date": "2026-12-05",
+    "scope": "all 57 Extended-Learning-Resources sources",
+    "statement": (
+        "Owner confirms permitted use and that the sources meet the child "
+        "safety standard. Content, audience, and semantic review remain pending."
+    ),
+}
 SOURCE_FORMATS = frozenset({"pdf", "pptx", "xlsx"})
 HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -92,6 +104,8 @@ class RegisteredSource:
     rights_state: str
     approval_state: str
     provenance_state: str
+    safety_state: str
+    approval_evidence: dict[str, Any]
     extraction_method: str
     text_extraction_status: str
     ocr_status: str
@@ -212,9 +226,24 @@ def _source(raw: dict[str, Any], problems: list[str]) -> RegisteredSource:
             problems.append(f"source {source_id!r}: invalid {label}")
     approval_state = str(raw.get("approval_state", ""))
     review_state = str(raw.get("review_state", ""))
+    rights_state = str(raw.get("rights_state", ""))
+    safety_state = str(raw.get("safety_state", ""))
+    approval_evidence = _as_dict(raw.get("approval_evidence"))
+    if safety_state not in SAFETY_STATES:
+        problems.append(
+            f"source {source_id!r}: invalid safety_state {safety_state!r}"
+        )
     if approval_state == "approved" and review_state != "reviewed":
         problems.append(
             f"source {source_id!r}: approved source must have reviewed state"
+        )
+    if rights_state == "approved" and not approval_evidence:
+        problems.append(
+            f"source {source_id!r}: rights approval requires evidence"
+        )
+    if approval_state == "approved_for_processing" and rights_state != "approved":
+        problems.append(
+            f"source {source_id!r}: processing approval requires rights approval"
         )
     return RegisteredSource(
         source_id=source_id,
@@ -233,6 +262,8 @@ def _source(raw: dict[str, Any], problems: list[str]) -> RegisteredSource:
         rights_state=str(raw.get("rights_state", "")),
         approval_state=approval_state,
         provenance_state=str(raw.get("provenance_state", "")),
+        safety_state=safety_state,
+        approval_evidence=approval_evidence,
         extraction_method=str(raw.get("extraction_method", "")),
         text_extraction_status=text_extraction_status,
         ocr_status=ocr_status,
@@ -262,6 +293,19 @@ def _summary(sources: tuple[RegisteredSource, ...]) -> dict[str, Any]:
             1
             for source in sources
             if source.rights_state != "approved"
+        ),
+        "rights_approved_sources": sum(
+            1 for source in sources if source.rights_state == "approved"
+        ),
+        "processing_approved_sources": sum(
+            1
+            for source in sources
+            if source.approval_state == "approved_for_processing"
+        ),
+        "safety_confirmed_sources": sum(
+            1
+            for source in sources
+            if source.safety_state == "owner_confirmed_child_safe"
         ),
         "visual_review_incomplete_sources": sum(
             1
@@ -364,9 +408,14 @@ def load_source_register(path: Path) -> SourceRegister:
                     f"source {source.source_id!r}: duplicate_of set on a "
                     "first-seen hash"
                 )
-        if source.approval_state != "approved" and source.rights_state == "approved":
+        if (
+            source.rights_state == "approved"
+            and source.approval_state
+            not in {"approved", "approved_for_processing"}
+        ):
             problems.append(
-                f"source {source.source_id!r}: rights approved before source"
+                f"source {source.source_id!r}: rights approved without a "
+                "matching source/processing approval"
             )
     if problems:
         raise SourceRegisterError("; ".join(problems))
@@ -466,17 +515,11 @@ def build_source_register(
                 source_role=str(
                     _as_dict(item.get("authority_source_role")).get("source_role", "")
                 ),
-                rights_state=str(
-                    _as_dict(item.get("rights_and_approval")).get(
-                        "rights_state", "unknown_requires_owner_review"
-                    )
-                ),
-                approval_state=str(
-                    _as_dict(item.get("rights_and_approval")).get(
-                        "approval_state", "not_approved_for_bioglow_use"
-                    )
-                ),
-                provenance_state="unknown_requires_owner_review",
+                rights_state="approved",
+                approval_state="approved_for_processing",
+                provenance_state="owner_approved",
+                safety_state="owner_confirmed_child_safe",
+                approval_evidence=dict(OWNER_APPROVAL),
                 extraction_method=str(item.get("extraction_method", "unknown")),
                 text_extraction_status=(
                     "complete"

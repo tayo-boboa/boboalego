@@ -50,9 +50,16 @@ def source_record() -> dict:
         },
         "authority": "supplemental_or_archived_not_bioglow_authority",
         "source_role": "Supplemental visual/template/reference",
-        "rights_state": "unknown_requires_owner_review",
-        "approval_state": "not_approved_for_bioglow_use",
-        "provenance_state": "unknown_requires_owner_review",
+        "rights_state": "approved",
+        "approval_state": "approved_for_processing",
+        "provenance_state": "owner_approved",
+        "safety_state": "owner_confirmed_child_safe",
+        "approval_evidence": {
+            "reviewer": "owner",
+            "date": "2026-12-05",
+            "scope": "test fixture",
+            "statement": "Owner confirms permitted use and child safety."
+        },
         "extraction_method": "native_pdf_text",
         "text_extraction_status": "complete",
         "ocr_status": "not_run",
@@ -199,6 +206,16 @@ class SourceRegisterLoaderTests(unittest.TestCase):
             with self.assertRaises(SourceRegisterError):
                 load_source_register(path)
 
+    def test_accepts_processing_approval_with_pending_content_review(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", minimal_register())
+            source = load_source_register(path).sources[0]
+
+        self.assertEqual(source.rights_state, "approved")
+        self.assertEqual(source.approval_state, "approved_for_processing")
+        self.assertEqual(source.safety_state, "owner_confirmed_child_safe")
+        self.assertEqual(source.review_state, "needs_review")
+
 
 class ExtendedSourceRegisterCorpusTests(unittest.TestCase):
     @classmethod
@@ -245,7 +262,7 @@ class ExtendedSourceRegisterCorpusTests(unittest.TestCase):
             self.assertEqual(source.image_layer_status, "not_extracted")
             self.assertEqual(source.ocr_status, "not_run")
 
-    def test_family_remains_unknown_and_no_source_is_approved(self) -> None:
+    def test_family_remains_unknown_and_content_review_remains_pending(self) -> None:
         by_id = {source.source_id: source for source in self.register.sources}
         family = by_id["ELR-002"]
 
@@ -253,13 +270,19 @@ class ExtendedSourceRegisterCorpusTests(unittest.TestCase):
         self.assertEqual(family.audience.confidence, "high")
         self.assertEqual(family.visual_review_status, "not_visually_reviewed_text_extraction_only")
         for source in self.register.sources:
-            self.assertNotEqual(source.approval_state, "approved", source.source_id)
+            self.assertEqual(source.rights_state, "approved", source.source_id)
             self.assertEqual(
-                source.rights_state,
-                "unknown_requires_owner_review",
+                source.approval_state,
+                "approved_for_processing",
+                source.source_id,
+            )
+            self.assertEqual(
+                source.safety_state,
+                "owner_confirmed_child_safe",
                 source.source_id,
             )
             self.assertEqual(source.review_state, "needs_review", source.source_id)
+            self.assertTrue(source.approval_evidence, source.source_id)
 
     def test_related_formats_remain_distinct(self) -> None:
         by_id = {source.source_id: source for source in self.register.sources}

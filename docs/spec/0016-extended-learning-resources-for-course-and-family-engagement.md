@@ -327,7 +327,7 @@ changes are in scope.
 
 | Item | Proposed default | Owner/reviewer |
 |---|---|---|
-| Rights/provenance and attribution for each selected source | No ingestion or reuse until verified | Owner |
+| Rights/provenance and child-safety approval | Owner approved all 57 sources on 2026-12-05 for permitted use and child safety; content/audience review remains separate | Owner |
 | Caregiver audience value | Approved in ontology 1.2 (T-064 / #69); family sources remain undisclosed until reviewed | Owner/content-ontology reviewer |
 | Supplemental source kind | Approved in ontology 1.2 (T-064 / #69); use it rather than relabeling sources as Guide/slides | Owner/content-ontology reviewer |
 | Ticket decomposition and #15 merge | Approved 2026-12-05; published as #68–#73 and amended into #15 | Owner |

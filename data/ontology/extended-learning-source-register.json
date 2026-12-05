@@ -9,7 +9,13 @@
   "sources": [
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -32,11 +38,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Bar graph 5 x 7 template - transport theme.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "956948fc1cd9a47798e21542dcfa5acffc063d219a2a90dca8702ce696e1ec67",
       "size": 347887,
       "source_id": "ELR-001",
@@ -46,7 +53,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": null,
@@ -69,13 +82,14 @@
       "meaningful_unit_count": 16,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/family-engagement-acitivities-slides.pptx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-018"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "219d61442823ff61ccd5ff76dfac6790447997cc72afb4e580d417936617ca5e",
       "size": 10054087,
       "source_id": "ELR-002",
@@ -85,7 +99,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "learner",
@@ -108,7 +128,7 @@
       "meaningful_unit_count": 13,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-challenge-unearthed-guidebooks/fll-challenge-unearthed-guidebooks/fll-challenge-unearthed-en.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-004",
         "ELR-005"
@@ -120,7 +140,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "84b144f2aecf0fc576b27d759f76019776b820b118a72a72ad7af971333b85e3",
       "size": 26248121,
       "source_id": "ELR-003",
@@ -130,7 +151,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -153,7 +180,7 @@
       "meaningful_unit_count": 16,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-challenge-unearthed-guidebooks/fll-challenge-unearthed-guidebooks/fll-challenge-unearthed-rgr.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-003",
         "ELR-005"
@@ -165,7 +192,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "3cb3d6dc0e746d93e07edf1231e2e40ba08e21da2cde6b48b25a71cc0d7f194e",
       "size": 16227824,
       "source_id": "ELR-004",
@@ -175,7 +203,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -198,7 +232,7 @@
       "meaningful_unit_count": 22,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-challenge-unearthed-guidebooks/fll-challenge-unearthed-guidebooks/fll-challenge-unearthed-tmg.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-003",
         "ELR-004"
@@ -211,7 +245,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "58bdc5b7c40b464b9dcea53f680aa522d58184b377c5e4b7e9302702a92b3022",
       "size": 32305939,
       "source_id": "ELR-005",
@@ -221,7 +256,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "learner",
@@ -244,13 +285,14 @@
       "meaningful_unit_count": 6,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-discover-submerged-discover-guidebooks/submerged-discover-guidebooks/fll-discover-submerged-en-eng.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-007"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "6544243a4fe133019c8968b7ce8acd414ffbe335bed0d806c8a80162df5e741b",
       "size": 1196110,
       "source_id": "ELR-006",
@@ -260,7 +302,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -283,7 +331,7 @@
       "meaningful_unit_count": 18,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-discover-submerged-discover-guidebooks/submerged-discover-guidebooks/fll-discover-submerged-tmg-eng.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-006"
       ],
@@ -295,7 +343,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "10760245d2306a5242e33597b35db0258cf466098a5707da1444095372ebbecb",
       "size": 18514672,
       "source_id": "ELR-007",
@@ -305,7 +354,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "learner",
@@ -328,13 +383,14 @@
       "meaningful_unit_count": 11,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-discover-unearthed-guidebooks/fll-discover-unearthed-guidebooks/fll-discover-unearthed-en.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-009"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "88368e0683fb65af139ee38afffecfb485c0d6bd51cbc7ab82d42e08ce7d38cc",
       "size": 9536936,
       "source_id": "ELR-008",
@@ -344,7 +400,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -367,7 +429,7 @@
       "meaningful_unit_count": 17,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-discover-unearthed-guidebooks/fll-discover-unearthed-guidebooks/fll-discover-unearthed-tmg.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-008"
       ],
@@ -379,7 +441,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "bf7b2b55cb1cd4c955520ac288315c4bb6f37d27c82aa30fbb91a0ce1e034067",
       "size": 16947047,
       "source_id": "ELR-009",
@@ -389,7 +452,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "learner",
@@ -412,13 +481,14 @@
       "meaningful_unit_count": 13,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-explore-submerged-explore-guidebooks/submerged-explore-guidebooks/fll-explore-submerged-en-eng.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-011"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "344494fddff7be31539538edce9ef723e3cb69d747d604eb1b89621e26b805a5",
       "size": 31926237,
       "source_id": "ELR-010",
@@ -428,7 +498,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -451,7 +527,7 @@
       "meaningful_unit_count": 23,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-explore-submerged-explore-guidebooks/submerged-explore-guidebooks/fll-explore-submerged-tmg-eng.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-010"
       ],
@@ -463,7 +539,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "d0b4f91faddf1fedcc01db9d0885a19b270da8b978564a3c9336405760b93493",
       "size": 50695991,
       "source_id": "ELR-011",
@@ -473,7 +550,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "learner",
@@ -496,13 +579,14 @@
       "meaningful_unit_count": 11,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-explore-unearthed-guidebooks/fll-explore-unearthed-guidebooks/fll-explore-unearthed-en.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-013"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "96822ac12868da962ea4d2e53879c3690f6e890639029f9b455fa59a0398b577",
       "size": 24745256,
       "source_id": "ELR-012",
@@ -512,7 +596,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -535,7 +625,7 @@
       "meaningful_unit_count": 18,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-explore-unearthed-guidebooks/fll-explore-unearthed-guidebooks/fll-explore-unearthed-tmg.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-012"
       ],
@@ -547,7 +637,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "2fcf247e1d831abd2d55857ae11a7b9bf8d8d29915a7ce408bff91deed0a3a19",
       "size": 44544298,
       "source_id": "ELR-013",
@@ -557,7 +648,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "learner",
@@ -580,14 +677,15 @@
       "meaningful_unit_count": 13,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-submerged-challenge-guidebooks/submerged-challenge-guidebooks/FLL_Challenge EN_SUBMERGED Digital.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-015",
         "ELR-016"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "81ddcd140c000b31b3fad3fdff6163d58af9cd5df51e028c50fc97ff6f16d93d",
       "size": 25653600,
       "source_id": "ELR-014",
@@ -597,7 +695,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -620,7 +724,7 @@
       "meaningful_unit_count": 16,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-submerged-challenge-guidebooks/submerged-challenge-guidebooks/FLL_Challenge RGR_SUBMERGED Digital.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-014",
         "ELR-016"
@@ -632,7 +736,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "ddcd17063baec827804a4aefe61dc7bd456636766bf30f9149075bb4d1e980ac",
       "size": 13696024,
       "source_id": "ELR-015",
@@ -642,7 +747,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -665,7 +776,7 @@
       "meaningful_unit_count": 23,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/first-Inspire-archive-submerged-challenge-guidebooks/submerged-challenge-guidebooks/FLL_Challenge TMG_SUBMERGED Digital.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-014",
         "ELR-015"
@@ -678,7 +789,8 @@
         ]
       },
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "3e8d0023218db2f6d9408173d23d66e53974db00bc1b32f99dc6f684f92ebb60",
       "size": 16201547,
       "source_id": "ELR-016",
@@ -688,7 +800,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -711,11 +829,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/FIRST-Team-Volunteer-Roles-All.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "2d7e696215b91b94f940ae6013d8fe1ee4a4baf8e223a853fbe10a1b818337f3",
       "size": 575775,
       "source_id": "ELR-017",
@@ -725,7 +844,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": null,
@@ -748,13 +873,14 @@
       "meaningful_unit_count": 12,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/firstlnspire-discover-more-game-v2.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-002"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "2c2dacac0e529cf7cafd46b49daaeea67652ef502ccd187aa17c28a4908e087f",
       "size": 572271,
       "source_id": "ELR-018",
@@ -764,7 +890,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -852,7 +984,7 @@
       "meaningful_unit_count": 4,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Grids-5Easy.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-020",
         "ELR-021",
@@ -866,7 +998,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "4cd78b99bb6f14d2794a1375a9eaef317a465f7e46d89312da4504b32553c3da",
       "size": 245863,
       "source_id": "ELR-019",
@@ -876,7 +1009,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -962,7 +1101,7 @@
       "meaningful_unit_count": 2,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Grids-Easy.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-021",
@@ -976,7 +1115,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "852e6d40c027363c86bc007ee4e35c8293a74c08cd92e08bee6a85a2e953f9bd",
       "size": 164111,
       "source_id": "ELR-020",
@@ -986,7 +1126,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -1009,7 +1155,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Layouts -5Difficult.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1023,7 +1169,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "319a9c4074d94baf8abafa6472827797c1886920235f42534d6b362037723579",
       "size": 124771,
       "source_id": "ELR-021",
@@ -1033,7 +1180,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -1059,7 +1212,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Layouts-5Difficult.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1073,7 +1226,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "f0fee732b87d81a62b29fa318508df1ead5b8feea32a31e2a07e443ceb2ba639",
       "size": 30489,
       "source_id": "ELR-022",
@@ -1083,7 +1237,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -1109,7 +1269,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Layouts-5Easy.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1123,7 +1283,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "656b57d97a50258897f8b37e09012e0de2c42de78c32181c87cbbce73717795d",
       "size": 30629,
       "source_id": "ELR-023",
@@ -1133,7 +1294,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -1156,7 +1323,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Mats-Easy.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1170,7 +1337,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "f39b7ada1813ea4625d27a667acf3a0b07d70f571ab335e7ad71f2598f2a776a",
       "size": 129480,
       "source_id": "ELR-024",
@@ -1180,7 +1348,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -1266,7 +1440,7 @@
       "meaningful_unit_count": 2,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Soduko Grids-Dificult.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1280,7 +1454,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "4b1137c44e72d3afa20de24ab54e4da3611f3c0b80496ffe692572b61f0c1a19",
       "size": 170142,
       "source_id": "ELR-025",
@@ -1290,7 +1465,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -1313,7 +1494,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Solutions-5Difficult.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1327,7 +1508,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "50b004f20e3aa45742756585147e54da2cf82cd592e531ed634b44808c15d3cb",
       "size": 110892,
       "source_id": "ELR-026",
@@ -1337,7 +1519,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -1360,7 +1548,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Solutions-5Easy.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1374,7 +1562,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "2171e4d3bc4a9210f52a9e6d2bb50d5c168b37333a7a986da3bfb57c4caa125e",
       "size": 110891,
       "source_id": "ELR-027",
@@ -1384,7 +1573,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": null,
@@ -1410,7 +1605,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/game_Soduko-Template4-A4.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-019",
         "ELR-020",
@@ -1424,7 +1619,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "adfe031db84c484a018c7920c457fac9166005a1b84b91774bf832fe443ad962",
       "size": 17169,
       "source_id": "ELR-028",
@@ -1434,7 +1630,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1457,7 +1659,7 @@
       "meaningful_unit_count": 26,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick--Literacy-Skills.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-036",
         "ELR-037",
@@ -1473,7 +1675,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "da86c5cd5261cfc24a46df456c51177dd9e57d2bc103bfd83cba08dee070ca13",
       "size": 6459701,
       "source_id": "ELR-029",
@@ -1483,7 +1686,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "learner",
@@ -1506,11 +1715,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-6B-Board-Game.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "36c5a6f7ad1769efc16dd54b392da2a041ad52d4ee2253c3b0f3af41181204e4",
       "size": 616287,
       "source_id": "ELR-030",
@@ -1520,7 +1730,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1543,7 +1759,7 @@
       "meaningful_unit_count": 10,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-6B-Crossing-the-BLine.pptx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-050",
         "ELR-051",
@@ -1552,7 +1768,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "252397410e3dfef10d312aba551a7c2b3bbaa24c24a697daaf4ec321d3a7dee4",
       "size": 1131059,
       "source_id": "ELR-031",
@@ -1562,7 +1779,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "learner",
@@ -1585,11 +1808,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-6B-Seega-Game.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "cbeddc7ca2cca8ce4c1bd2c4c8d5c078b7af0c0982a7ee96d7e2656178e89782",
       "size": 559191,
       "source_id": "ELR-032",
@@ -1599,7 +1823,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "learner",
@@ -1622,11 +1852,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-6B-Uthini-Game.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "9862d5a5af654696d13d9aeb7f215753e343207f8f60ef23610b4e883e9dabcb",
       "size": 279813,
       "source_id": "ELR-033",
@@ -1636,7 +1867,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1659,13 +1896,14 @@
       "meaningful_unit_count": 7,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-activity-cards.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-056"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "c4a27f7e73d2565299d97c93b0fbc7ba5a075fffa00bd8fc0482a6d04c493514",
       "size": 6316135,
       "source_id": "ELR-034",
@@ -1675,7 +1913,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1698,11 +1942,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-All-templates-for-3D-build.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "5c67d9407f0ced83532ace03a247b7dc8e7d8441b0b423e3fe4ac0b411d53926",
       "size": 243626,
       "source_id": "ELR-035",
@@ -1712,7 +1957,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1735,7 +1986,7 @@
       "meaningful_unit_count": 2,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Basic-Mathematics-HV.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-037",
@@ -1751,7 +2002,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "edc471c5cd4ca99e71148cd0c9ab568ffa78d7dcb7990773591d9a88ed639d30",
       "size": 834930,
       "source_id": "ELR-036",
@@ -1761,7 +2013,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1784,7 +2042,7 @@
       "meaningful_unit_count": 2,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Basic-Movements-HV.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -1800,7 +2058,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "51db2a95e2bdac6209fb98a4abba204de29eeeb43655ce70636d993f5241aca1",
       "size": 1051091,
       "source_id": "ELR-037",
@@ -1810,7 +2069,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1833,7 +2098,7 @@
       "meaningful_unit_count": 2,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Basic-Movements-Partners-Opposite-Sides-of-Mat-HV.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -1849,7 +2114,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "97dc126751042181a8b875e433259f0ac14efd3936f55ab53b3d1579bf2854d7",
       "size": 727989,
       "source_id": "ELR-038",
@@ -1859,7 +2125,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1882,11 +2154,12 @@
       "meaningful_unit_count": 31,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-booklet.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "2b06cbfe2e152e1293cb82ed2863600788fd7ef5c2dae85b27a57fb2ad2494ba",
       "size": 7086160,
       "source_id": "ELR-039",
@@ -1896,7 +2169,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1919,11 +2198,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Cartesian-Plane.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "b771440c446af0cb58a11dd58ae0b2a0613784f08f577b59fc17fd9afed725f7",
       "size": 38720,
       "source_id": "ELR-040",
@@ -1933,7 +2213,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1956,11 +2242,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Field-of-Vision-Poster.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "6b45fff5c536267f9e00cfba0bb236a6d4bbc5fc999c8515029cbf0c35a793e8",
       "size": 804427,
       "source_id": "ELR-041",
@@ -1970,7 +2257,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -1993,11 +2286,12 @@
       "meaningful_unit_count": 18,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Groups-Games.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "de8f805c5eaeceb75429950a5feb632ff234cbb269564e667a9932c66d785984",
       "size": 5077236,
       "source_id": "ELR-042",
@@ -2007,7 +2301,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -2030,7 +2330,7 @@
       "meaningful_unit_count": 15,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Index.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2046,7 +2346,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "31384fcbd58a48b022ef57f51215959cdf93a77f4bee8b31495ecbdd7d0688ea",
       "size": 7537059,
       "source_id": "ELR-043",
@@ -2056,7 +2357,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2079,7 +2386,7 @@
       "meaningful_unit_count": 13,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Move-Learn-Colours-Shapes-Numbers.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2095,7 +2402,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "bc66f8b81574eb10adb9a85934d5e223d797f28cf9f567be3aebbeed2c2a235c",
       "size": 433552,
       "source_id": "ELR-044",
@@ -2105,7 +2413,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2128,7 +2442,7 @@
       "meaningful_unit_count": 33,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Numeracy-Skills.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2144,7 +2458,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "a731f17b741c0ec72b0b444786c7ade950a56039703f05cfbd606f30a5115866",
       "size": 10996378,
       "source_id": "ELR-045",
@@ -2154,7 +2469,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2177,7 +2498,7 @@
       "meaningful_unit_count": 38,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Perceptual-Skills.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2193,7 +2514,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "03901ee2a99262a769e8b1f81178fedb1b129adc101383d4431d06a46d5aba1f",
       "size": 7564460,
       "source_id": "ELR-046",
@@ -2203,7 +2525,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2226,7 +2554,7 @@
       "meaningful_unit_count": 14,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Physical-Skills.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2242,7 +2570,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "d21b82b3ac509173eb4b20edde2b1b43893b08e9a225e2c6f7aa84b1536a9a0a",
       "size": 4221626,
       "source_id": "ELR-047",
@@ -2252,7 +2581,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "low",
         "declared": "coach",
@@ -2275,7 +2610,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Quick-Info.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2291,7 +2626,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "cc4a0e279e6a567dcb2a9f4006032dc00dd0f8f8d58aee1ccafc9cf25620617e",
       "size": 298031,
       "source_id": "ELR-048",
@@ -2301,7 +2637,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2324,7 +2666,7 @@
       "meaningful_unit_count": 12,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Social-Emotional-Skills.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-036",
@@ -2340,7 +2682,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "397eb30d3f747a6c4cf57e90c924b3b024fc55a6056b09e362bc84e4f4fbf89e",
       "size": 4295595,
       "source_id": "ELR-049",
@@ -2350,7 +2693,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2373,7 +2722,7 @@
       "meaningful_unit_count": 9,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Spatial-Working-Mem-HV.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-031",
         "ELR-051",
@@ -2382,7 +2731,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "a8877707accb24f14ecba0728a0483fe666bc76294dceef545c927da398cdf0a",
       "size": 639375,
       "source_id": "ELR-050",
@@ -2392,7 +2742,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2435,7 +2791,7 @@
       "meaningful_unit_count": 5,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Spatial-Working-Mem-HV.xlsx",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-031",
         "ELR-050",
@@ -2444,7 +2800,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "2c74987799e3a9a1cafd3f432ce83fdb92095d961fbe69ce6d6be756a55b6598",
       "size": 715926,
       "source_id": "ELR-051",
@@ -2454,7 +2811,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2477,11 +2840,12 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-Template-for-communication-activities.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "baf076ca06478eb1b1b9a3ac8adc9a42221931f88019376f66ffad850d0a1abf",
       "size": 2828,
       "source_id": "ELR-052",
@@ -2491,7 +2855,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -2514,11 +2884,12 @@
       "meaningful_unit_count": 9,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-What-about.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "1c5d6bb5285e8a53b706b6e58692b595e800b473d71a317f7ba75640ef9f0726",
       "size": 309038,
       "source_id": "ELR-053",
@@ -2528,7 +2899,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "coach",
@@ -2551,7 +2928,7 @@
       "meaningful_unit_count": 6,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-XB-line-Index.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-029",
         "ELR-031",
@@ -2571,7 +2948,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "d5cf7635a43965646fb8d6f7d3a960722c5a410631f12af5e8a9c0f3a3584805",
       "size": 289714,
       "source_id": "ELR-054",
@@ -2581,7 +2959,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "coach",
@@ -2604,7 +2988,7 @@
       "meaningful_unit_count": 1,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Brick-XBL-Daily-Record.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-031",
         "ELR-050",
@@ -2613,7 +2997,8 @@
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "c91f82bbd24d0f79005f4cde82875c041abea8b70c6f85c15459e1b439980fd4",
       "size": 252235,
       "source_id": "ELR-055",
@@ -2623,7 +3008,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "medium",
         "declared": "mixed",
@@ -2646,13 +3037,14 @@
       "meaningful_unit_count": 6,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/Six-Bricks-Workshop-Cards_final.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [
         "ELR-034"
       ],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "efab8a9978be6f89a372bf487cc7cef17daeb9aa1967486b2f7998e23d162ab0",
       "size": 1044134,
       "source_id": "ELR-056",
@@ -2662,7 +3054,13 @@
     },
     {
       "aliases": [],
-      "approval_state": "not_approved_for_bioglow_use",
+      "approval_evidence": {
+        "date": "2026-12-05",
+        "reviewer": "owner",
+        "scope": "all 57 Extended-Learning-Resources sources",
+        "statement": "Owner confirms permitted use and that the sources meet the child safety standard. Content, audience, and semantic review remain pending."
+      },
+      "approval_state": "approved_for_processing",
       "audience": {
         "confidence": "high",
         "declared": "coach",
@@ -2685,11 +3083,12 @@
       "meaningful_unit_count": 16,
       "ocr_status": "not_run",
       "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/tips-for-interacting-with-teams-v2.pdf",
-      "provenance_state": "unknown_requires_owner_review",
+      "provenance_state": "owner_approved",
       "related_to": [],
       "residual_scope": {},
       "review_state": "needs_review",
-      "rights_state": "unknown_requires_owner_review",
+      "rights_state": "approved",
+      "safety_state": "owner_confirmed_child_safe",
       "sha256": "f2fd77d627c5a4b1de24460f48965d3c096cbd7a76ba60384e66570110fa7927",
       "size": 206183,
       "source_id": "ELR-057",
@@ -2709,9 +3108,12 @@
     "image_layers_not_extracted_sources": 57,
     "meaningful_unit_count": 548,
     "ocr_not_run_sources": 57,
+    "processing_approved_sources": 57,
     "related_groups": 11,
     "residual_source_gaps": 9,
-    "rights_pending_sources": 57,
+    "rights_approved_sources": 57,
+    "rights_pending_sources": 0,
+    "safety_confirmed_sources": 57,
     "total_sources": 57,
     "visual_review_incomplete_sources": 51
   }

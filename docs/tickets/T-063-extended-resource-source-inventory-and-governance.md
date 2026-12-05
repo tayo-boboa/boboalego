@@ -39,8 +39,8 @@ approved manifest or downstream use.
   non-identical related formats remain distinct.
 - [x] Audience confidence distinguishes declared metadata from inferred
   audience; family remains `unknown` pending the caregiver schema decision.
-- [x] Rights, provenance, and source approval remain unknown/pending until
-  reviewed by the owner.
+- [x] Rights approval is explicit and auditable; content, audience, and
+  semantic review remain pending.
 - [x] Visual inspection and extraction methods are stated per source; text
   extraction is not represented as visual review.
 - [x] OCR and image-layer availability are recorded separately from native text
@@ -51,7 +51,7 @@ approved manifest or downstream use.
 ## Closeout evidence
 
 - `src/bioglow/source_register.py` — public `build_source_register(root, research)`, `load_source_register(path)`, and deterministic `write_source_register(...)` seams. The loader validates duplicate IDs/hashes, path safety, aliases, related-source symmetry, audience confidence, separate text/OCR/image-layer states, rights/approval, and the no-manifest-mutation policy.
-- `data/ontology/extended-learning-source-register.json` — 57 governed sources: 48 PDF, 7 XLSX, 2 PPTX. All 57 remain `not_approved_for_bioglow_use` with rights pending. Text extraction is recorded as complete, but OCR is `not_run` and image layers are `not_extracted` for all 57. 548 meaningful units and 448 grouped variants are linked to source scope. Nine sources carry explicit residual-scope gaps; 51 have incomplete visual review. The family sources remain audience `unknown`.
+- `data/ontology/extended-learning-source-register.json` — 57 governed sources: 48 PDF, 7 XLSX, 2 PPTX. The owner approved rights and child-safety use for all 57 on 2026-12-05; `approval_state` is `approved_for_processing`, while content/audience review remains `needs_review`. Text extraction is recorded as complete, but OCR is `not_run` and image layers are `not_extracted` for all 57. 548 meaningful units and 448 grouped variants are linked to source scope. Nine sources carry explicit residual-scope gaps; 51 have incomplete visual review. The family sources remain audience `unknown`.
 - `scripts/build_extended_source_register.py` — hashes current bytes, checks them against research metadata, and rebuilds deterministically without timestamps.
 - `tests/test_source_register.py` — 19 tests covering valid/invalid loading, exact corpus coverage, duplicate/hash behavior, related-format symmetry, family audience, approval/rights gates, explicit text/OCR/image-layer states, residual/visual gaps, deterministic rebuild, deterministic writes, and unchanged `data/manifest.json`.
 - Full suite, Ruff, and strict mypy pass. No source file, manifest entry, source approval, or downstream eligibility was changed.
@@ -59,6 +59,8 @@ approved manifest or downstream use.
 ## Correction note
 
 The first closeout used a single `extraction_status=complete` for all sources, which was too coarse. The register now separates native text extraction, OCR status, visual-review status, and image-layer availability. For this corpus, OCR is `not_run` and image layers are `not_extracted`; visual review does not imply extracted image layers. OCR/image-layer production is tracked separately in T-068 / #74.
+
+The owner approved source rights and child-safety use for all 57 sources on 2026-12-05. The register records this with reviewer/date/scope evidence. It does not approve content interpretations, audience assignments, or BIOGLOW alignment, and it does not authorize child-facing release.
 
 ## Blocked by
 

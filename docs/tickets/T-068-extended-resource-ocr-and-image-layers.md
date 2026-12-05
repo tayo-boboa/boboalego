@@ -4,7 +4,8 @@
 - **Status:** Todo
 - **GitHub issue:** [#74](https://github.com/tayo-boboa/boboalego/issues/74)
 - **Parent:** T-062 / #68
-- **Depends on:** T-063 / #70 corrected source register; T-064 / #69 ontology contract; owner source/rights approval
+- **Depends on:** T-063 / #70 corrected source register; T-064 / #69 ontology contract; owner rights/safety approval
+- **Rights/safety:** Approved by owner on 2026-12-05 for all 57 sources; content and audience review remain separate
 - **Spec:** 0016; ELR-01..ELR-03, ELR-08, ELR-15
 - **Related:** T-008 OCR worker; T-043 part image assets; T-051 visual regions; T-056 visual context
 
@@ -44,6 +45,6 @@ ticket; T-063 remains the governance registry and T-066 remains semantic-only.
 
 ## Blocked by
 
-- Owner/source-rights approval for each selected resource.
-- T-063 source-register correction and T-064 contract completion (both closed).
+- T-063 and T-064 are complete.
+- Owner rights/safety approval was received on 2026-12-05; content and audience review remain separate.
 - Any manifest ingestion or downstream release requires separate owner approval.
