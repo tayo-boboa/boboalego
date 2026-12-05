@@ -11,6 +11,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from bioglow.vocabulary.registry import (  # noqa: E402
     PartConcept,
+    explain_part_selection,
     load_vocabulary,
     write_registry,
 )
@@ -153,6 +154,29 @@ def seed_with_unresolved_concept_rationale() -> dict:
             },
         }
     ]
+    return seed
+
+
+def seed_with_rationale_claim(claim_type: str, review_state: str) -> dict:
+    seed = seed_with_session_link()
+    seed["selection_rationales"][0]["claim_type"] = claim_type
+    seed["selection_rationales"][0]["review_state"] = review_state
+    return seed
+
+
+def seed_with_session_only() -> dict:
+    seed = seed_with_session_link()
+    seed["selection_rationales"] = []
+    seed["function_claims"] = []
+    return seed
+
+
+def seed_with_two_rationales() -> dict:
+    seed = seed_with_session_link()
+    second = dict(seed["selection_rationales"][0])
+    second["rationale_id"] = "rat:bag7:motor:second"
+    second["rationale_text"] = "The motor's shaft fits the hub."
+    seed["selection_rationales"].append(second)
     return seed
 
 
@@ -493,6 +517,185 @@ class WriteRegistryTests(unittest.TestCase):
             self.assertEqual(payload["counts"]["function_claims"], 1)
             self.assertEqual(payload["counts"]["selection_rationales"], 1)
             self.assertEqual(payload["counts"]["step_sessions"], 1)
+
+
+class ExplainPartSelectionTests(unittest.TestCase):
+    def load(self, seed: dict):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            return load_vocabulary(write_seed(Path(temp_dir), seed))
+
+    def test_returns_source_stated_rationale_with_evidence_and_inherited_session(
+        self,
+    ) -> None:
+        registry = self.load(seed_with_session_link())
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "supported")
+        self.assertEqual(explanation.occurrence_id, "occ:bag7:motor")
+        self.assertEqual(explanation.step_id, "book2:bag7:step:12")
+        self.assertEqual(explanation.concept_id, "part:motor:grey:unknown")
+        self.assertEqual(explanation.session_ids, ("session-5",))
+        self.assertEqual(explanation.suppressed, ())
+        self.assertEqual(len(explanation.rationales), 1)
+        rationale = explanation.rationales[0]
+        self.assertEqual(rationale.rationale_id, "rat:bag7:motor")
+        self.assertEqual(rationale.goal, "power the lift")
+        self.assertEqual(
+            rationale.rationale_text,
+            "The motor is chosen because it drives the gear train.",
+        )
+        self.assertEqual(
+            rationale.basis_claim_ids,
+            ("concept:part:motor:grey:unknown:capability:drive",),
+        )
+        self.assertEqual(rationale.evidence["source_id"], "build-text-2")
+        self.assertEqual(rationale.evidence["page"], 12)
+        self.assertEqual(rationale.evidence["span"], "Place the motor on the hub.")
+
+    def test_returns_reviewed_rationale(self) -> None:
+        registry = self.load(seed_with_rationale_claim("reviewed", "reviewed"))
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "supported")
+        self.assertEqual(len(explanation.rationales), 1)
+        self.assertEqual(explanation.rationales[0].review_state, "reviewed")
+
+    def test_suppresses_derived_rationale_that_is_not_reviewed(self) -> None:
+        registry = self.load(seed_with_rationale_claim("derived", "needs_review"))
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "needs_review")
+        self.assertEqual(explanation.rationales, ())
+        self.assertEqual(len(explanation.suppressed), 1)
+        self.assertEqual(explanation.suppressed[0].kind, "rationale")
+        self.assertEqual(explanation.suppressed[0].claim_id, "rat:bag7:motor")
+        self.assertIn("derived", explanation.suppressed[0].reason)
+
+    def test_suppresses_needs_review_rationale(self) -> None:
+        registry = self.load(seed_with_rationale_claim("source_stated", "needs_review"))
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "needs_review")
+        self.assertEqual(explanation.rationales, ())
+        self.assertEqual(explanation.suppressed[0].review_state, "needs_review")
+
+    def test_suppresses_unknown_review_state_rationale(self) -> None:
+        registry = self.load(seed_with_rationale_claim("source_stated", "unknown"))
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "needs_review")
+        self.assertEqual(explanation.rationales, ())
+        self.assertEqual(explanation.suppressed[0].review_state, "unknown")
+
+    def test_suppresses_unverified_rationale(self) -> None:
+        registry = self.load(seed_with_rationale_claim("unverified", "source_stated"))
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.rationales, ())
+        self.assertEqual(explanation.suppressed[0].claim_type, "unverified")
+
+    def test_returns_unknown_without_inventing_a_reason_from_capability(self) -> None:
+        registry = self.load(base_seed("0.3"))
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "unknown")
+        self.assertEqual(explanation.rationales, ())
+        self.assertEqual(explanation.suppressed, ())
+
+    def test_inherits_session_even_when_no_rationale_is_recorded(self) -> None:
+        registry = self.load(seed_with_session_only())
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "unknown")
+        self.assertEqual(explanation.rationales, ())
+        self.assertEqual(explanation.session_ids, ("session-5",))
+
+    def test_keeps_rationale_when_global_concept_is_unresolved(self) -> None:
+        registry = self.load(seed_with_unresolved_concept_rationale())
+
+        explanation = explain_part_selection(registry, "occ:bag7:unknown-arm")
+
+        self.assertEqual(explanation.state, "supported")
+        self.assertIsNone(explanation.concept_id)
+        self.assertEqual(len(explanation.rationales), 1)
+        self.assertEqual(
+            explanation.rationales[0].rationale_text,
+            "The lift arm reaches the platform.",
+        )
+
+    def test_returns_multiple_rationales_separately(self) -> None:
+        registry = self.load(seed_with_two_rationales())
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(
+            [rationale.rationale_id for rationale in explanation.rationales],
+            ["rat:bag7:motor", "rat:bag7:motor:second"],
+        )
+
+    def test_preserves_explicit_no_direct_outcome_state(self) -> None:
+        registry = self.load(seed_with_session_link())
+
+        rationale = explain_part_selection(registry, "occ:bag7:motor").rationales[0]
+
+        self.assertTrue(rationale.no_direct_outcome)
+        self.assertEqual(rationale.outcome_ids, ())
+        self.assertEqual(
+            rationale.no_direct_outcome_rationale,
+            "No Guide outcome names this mechanical step.",
+        )
+
+    def test_returns_approved_function_claim_distinct_from_rationale(self) -> None:
+        registry = self.load(seed_with_session_link())
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(len(explanation.function_claims), 1)
+        self.assertEqual(explanation.function_claims[0].claim_id, "fn:bag7:motor")
+        self.assertEqual(explanation.function_claims[0].role, "actuator")
+        self.assertNotEqual(
+            explanation.function_claims[0].role,
+            explanation.rationales[0].rationale_text,
+        )
+
+    def test_suppresses_unreviewed_function_claim(self) -> None:
+        seed = seed_with_session_link()
+        seed["function_claims"][0]["review_state"] = "needs_review"
+        registry = self.load(seed)
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.state, "supported")
+        self.assertEqual(explanation.function_claims, ())
+        self.assertTrue(
+            any(item.kind == "function_claim" for item in explanation.suppressed)
+        )
+
+    def test_suppresses_unapproved_session_link(self) -> None:
+        seed = seed_with_session_link()
+        seed["step_sessions"][0]["review_state"] = "needs_review"
+        registry = self.load(seed)
+
+        explanation = explain_part_selection(registry, "occ:bag7:motor")
+
+        self.assertEqual(explanation.session_ids, ())
+        self.assertTrue(
+            any(item.kind == "step_session" for item in explanation.suppressed)
+        )
+
+    def test_raises_for_unknown_occurrence(self) -> None:
+        registry = self.load(seed_with_session_link())
+
+        with self.assertRaisesRegex(KeyError, "Unknown occurrence_id"):
+            explain_part_selection(registry, "occ:missing")
 
 
 if __name__ == "__main__":

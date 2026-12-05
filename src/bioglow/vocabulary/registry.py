@@ -144,6 +144,31 @@ class ReviewItem:
 
 
 @dataclass(frozen=True)
+class SuppressedClaim:
+    """A claim withheld from child-facing use, with the reason it was withheld."""
+
+    kind: str
+    claim_id: str
+    claim_type: str
+    review_state: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class PartSelectionExplanation:
+    """Approved selection reasons for one occurrence plus inherited session use."""
+
+    occurrence_id: str
+    step_id: str | None
+    concept_id: str | None
+    state: str
+    rationales: tuple[PartSelectionRationale, ...]
+    function_claims: tuple[FunctionClaimRecord, ...]
+    session_ids: tuple[str, ...]
+    suppressed: tuple[SuppressedClaim, ...]
+
+
+@dataclass(frozen=True)
 class ElementProfile:
     element: PartElement
     concept: PartConcept | None
@@ -264,6 +289,24 @@ _REVIEW_STATES = {
 }
 _EVIDENCE_SOURCE_KEYS = ("source_id", "doc_id", "source_hash")
 _EVIDENCE_LOCATOR_KEYS = ("page", "step", "chunk_id", "span", "locator", "bbox")
+_CHILD_FACING_CLAIM_TYPES = {"source_stated", "reviewed"}
+_CHILD_FACING_REVIEW_STATES = {"source_stated", "reviewed"}
+
+
+def _child_facing_suppression_reason(
+    claim_type: str,
+    review_state: str,
+) -> str | None:
+    """Return None when a claim may be surfaced, else a short reason it may not."""
+    if claim_type == "derived":
+        if review_state == "reviewed":
+            return None
+        return "derived claim requires reviewed inputs"
+    if claim_type not in _CHILD_FACING_CLAIM_TYPES:
+        return f"claim_type {claim_type!r} is not child-facing"
+    if review_state not in _CHILD_FACING_REVIEW_STATES:
+        return f"review_state {review_state!r} is not child-facing"
+    return None
 
 
 def _optional_str(value: Any) -> str | None:
@@ -1085,6 +1128,117 @@ def derive_capabilities(
             evidence=dict(evidence),
         )
         for capability in rule.affords
+    )
+
+
+def explain_part_selection(
+    registry: VocabularyRegistry,
+    occurrence_id: str,
+) -> PartSelectionExplanation:
+    """Explain why one occurrence was selected, using only child-facing claims.
+
+    Approved rationale, referenced function claims, and inherited session links
+    keep their source evidence. Unknown, unresolved, needs-review, unverified,
+    and derived-unreviewed claims are withheld and reported in ``suppressed``.
+    """
+    occurrence = registry.occurrence_by_id.get(occurrence_id)
+    if occurrence is None:
+        raise KeyError(f"Unknown occurrence_id {occurrence_id!r}.")
+
+    suppressed: list[SuppressedClaim] = []
+    rationales: list[PartSelectionRationale] = []
+    function_claims: list[FunctionClaimRecord] = []
+    seen_function_claims: set[str] = set()
+    seen_suppressed_function_claims: set[str] = set()
+    has_recorded_rationale = False
+
+    for rationale in registry.selection_rationales:
+        if rationale.occurrence_id != occurrence_id:
+            continue
+        has_recorded_rationale = True
+        reason = _child_facing_suppression_reason(
+            rationale.claim_type, rationale.review_state
+        )
+        if reason is not None:
+            suppressed.append(
+                SuppressedClaim(
+                    kind="rationale",
+                    claim_id=rationale.rationale_id,
+                    claim_type=rationale.claim_type,
+                    review_state=rationale.review_state,
+                    reason=reason,
+                )
+            )
+            continue
+        rationales.append(rationale)
+
+        if rationale.function_claim_id is None:
+            continue
+        function_claim = registry.function_claim_by_id.get(
+            rationale.function_claim_id
+        )
+        if function_claim is None:
+            continue
+        function_reason = _child_facing_suppression_reason(
+            function_claim.claim_type, function_claim.review_state
+        )
+        if function_reason is not None:
+            if function_claim.claim_id in seen_suppressed_function_claims:
+                continue
+            seen_suppressed_function_claims.add(function_claim.claim_id)
+            suppressed.append(
+                SuppressedClaim(
+                    kind="function_claim",
+                    claim_id=function_claim.claim_id,
+                    claim_type=function_claim.claim_type,
+                    review_state=function_claim.review_state,
+                    reason=function_reason,
+                )
+            )
+            continue
+        if function_claim.claim_id in seen_function_claims:
+            continue
+        seen_function_claims.add(function_claim.claim_id)
+        function_claims.append(function_claim)
+
+    session_ids: list[str] = []
+    if occurrence.step is not None:
+        for link in registry.step_sessions:
+            if link.step_id != occurrence.step:
+                continue
+            link_reason = _child_facing_suppression_reason(
+                link.claim_type, link.review_state
+            )
+            if link_reason is not None:
+                suppressed.append(
+                    SuppressedClaim(
+                        kind="step_session",
+                        claim_id=f"{link.step_id}->{link.session_id}",
+                        claim_type=link.claim_type,
+                        review_state=link.review_state,
+                        reason=link_reason,
+                    )
+                )
+                continue
+            if link.session_id not in session_ids:
+                session_ids.append(link.session_id)
+
+    if rationales:
+        state = "supported"
+    elif has_recorded_rationale:
+        state = "needs_review"
+    else:
+        state = "unknown"
+
+    return PartSelectionExplanation(
+        occurrence_id=occurrence.occurrence_id,
+        step_id=occurrence.step,
+        concept_id=occurrence.concept_id,
+        state=state,
+        rationales=tuple(rationales),
+        function_claims=tuple(function_claims),
+        session_ids=tuple(session_ids),
+        suppressed=tuple(suppressed),
     )
 
 
