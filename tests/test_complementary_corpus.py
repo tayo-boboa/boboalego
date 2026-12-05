@@ -15,6 +15,10 @@ from bioglow.coach_archive_annotations import (  # noqa: E402
 from bioglow.complementary_corpus import (  # noqa: E402
     build_complementary_corpus,
 )
+from bioglow.complementary_review import (  # noqa: E402
+    apply_review_evidence,
+    load_review_evidence,
+)
 from bioglow.source_register import load_source_register  # noqa: E402
 
 REGISTER_PATH = (
@@ -22,6 +26,9 @@ REGISTER_PATH = (
 )
 UNITS_PATH = (
     REPO_ROOT / "data" / "ontology" / "complementary-semantic-units.json"
+)
+EVIDENCE_PATH = (
+    REPO_ROOT / "data" / "ontology" / "complementary-review-evidence.json"
 )
 MANIFEST_PATH = REPO_ROOT / "data" / "manifest.json"
 
@@ -31,6 +38,9 @@ class ComplementaryCorpusTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.register = load_source_register(REGISTER_PATH)
         cls.units = load_semantic_units(UNITS_PATH, cls.register)
+        cls.evidence = load_review_evidence(
+            EVIDENCE_PATH, cls.register, cls.units
+        )
 
     def test_six_source_families(self) -> None:
         self.assertEqual(
@@ -38,12 +48,13 @@ class ComplementaryCorpusTests(unittest.TestCase):
             ["XLR-001", "XLR-002", "XLR-003", "XLR-004", "XLR-005", "XLR-006"],
         )
         for family in self.register.source_families:
-            self.assertEqual(family.approval_state, "candidate")
-            self.assertEqual(family.review_state, "needs_review")
+            self.assertEqual(family.approval_state, "approved")
+            self.assertEqual(family.review_state, "reviewed")
+            self.assertEqual(family.rights_state, "pending")
             self.assertTrue(family.snapshot_ids)
         self.assertGreaterEqual(len(self.register.snapshots), 6)
 
-    def test_63_candidate_units(self) -> None:
+    def test_63_approved_units(self) -> None:
         counts = {
             "XLR-001": 6,
             "XLR-002": 17,
@@ -59,8 +70,9 @@ class ComplementaryCorpusTests(unittest.TestCase):
             )
             self.assertEqual(actual, expected, source_id)
         for unit in self.units.units:
-            self.assertEqual(unit.approval_state, "candidate")
-            self.assertEqual(unit.review_state, "needs_review")
+            self.assertEqual(unit.approval_state, "approved")
+            self.assertEqual(unit.review_state, "reviewed")
+            self.assertEqual(unit.reviewer, "Coach Tayo")
             self.assertEqual(unit.visual_review_status, "not_visually_reviewed")
 
     def test_every_unit_resolves_to_family_and_snapshot(self) -> None:
@@ -105,13 +117,19 @@ class ComplementaryCorpusTests(unittest.TestCase):
         second = build_complementary_corpus()
         self.assertEqual(first.register, second.register)
         self.assertEqual(first.units, second.units)
+        applied_register, applied_units = apply_review_evidence(
+            first.register, first.units, self.evidence
+        )
+        stored_register = load_source_register(REGISTER_PATH)
         self.assertEqual(
-            first.register,
-            load_source_register(REGISTER_PATH),
+            applied_register.source_families, stored_register.source_families
         )
         self.assertEqual(
-            first.units,
-            load_semantic_units(UNITS_PATH, first.register),
+            applied_register.snapshots, stored_register.snapshots
+        )
+        self.assertEqual(
+            applied_units.units,
+            load_semantic_units(UNITS_PATH, stored_register).units,
         )
         self.assertEqual(MANIFEST_PATH.read_bytes(), manifest_before)
 

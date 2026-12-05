@@ -149,7 +149,7 @@ remain unchanged. T-062/#68 is closed and must not be reopened.
 | [T-078](T-078-complementary-page-text-image-and-visual-annotations.md) | [#85](https://github.com/tayo-boboa/boboalego/issues/85) | Complementary page, text-layer, image, and visual annotations | M3 | T-071, T-076 | 0017A; 0017 CMP-08, CMP-14, CMP-17 | TBD | Done |
 | [T-079](T-079-rework-session-5-pilot-with-complementary-records.md) | [#86](https://github.com/tayo-boboa/boboalego/issues/86) | Rework Session 5 pilot with complementary registry and annotations | M3 | T-047, T-071, T-076, T-078 | 0014A; 0014 CIO-02..CIO-13 | TBD | Done |
 | [T-080](T-080-supplemental-registry-references-in-curriculum-batches.md) | [#88](https://github.com/tayo-boboa/boboalego/issues/88) | Shared supplemental registry references in curriculum batches | M3 | T-048, T-055, T-058, T-059, T-071, T-072, T-076, T-077, T-078, T-079 | 0015A; CORP-14, CORP-18, CORP-23, CORP-24 | TBD | Done |
-| [T-081](T-081-index-approved-supplemental-units.md) | [#90](https://github.com/tayo-boboa/boboalego/issues/90) | Index approved supplemental units with review evidence | M3 | T-071, T-072, T-076, T-013 | 0017B; CMP-19..CMP-32 | TBD | Todo |
+| [T-081](T-081-index-approved-supplemental-units.md) | [#90](https://github.com/tayo-boboa/boboalego/issues/90) | Index approved supplemental units with review evidence | M3 | T-071, T-072, T-076, T-013 | 0017B; CMP-19..CMP-32 | TBD | Done |
 
 ## Gate
 

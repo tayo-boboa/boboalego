@@ -44,6 +44,7 @@ METADATA_FIELDS = (
     "bbox",
     "crop_path",
     "age_band",
+    "source_age",
     "visibility",
     "rights_status",
     "approved",
@@ -444,6 +445,7 @@ class RegisterEligibility:
         *,
         allowed_source_uses: frozenset[str] = SOURCE_USES,
         allowed_delivery_lanes: frozenset[str] = DELIVERY_LANES,
+        retrieval_allowed_unit_ids: frozenset[str] = frozenset(),
     ) -> None:
         self._families = {
             family.source_id: family for family in register.source_families
@@ -454,6 +456,7 @@ class RegisterEligibility:
         self._units = {unit.unit_id: unit for unit in units}
         self._allowed_source_uses = allowed_source_uses
         self._allowed_delivery_lanes = allowed_delivery_lanes
+        self._retrieval_allowed = retrieval_allowed_unit_ids
 
     def __call__(self, metadata: dict[str, Any]) -> bool:
         if not _is_supplemental(metadata):
@@ -470,9 +473,12 @@ class RegisterEligibility:
             return False
         if family.approval_state != "approved" or family.review_state != "reviewed":
             return False
-        if family.rights_state != "approved":
+        rights_pending_allowed = unit.unit_id in self._retrieval_allowed
+        if family.rights_state != "approved" and not rights_pending_allowed:
             return False
-        if family.redistribution == "not_allowed":
+        if family.redistribution == "not_allowed" and not rights_pending_allowed:
+            return False
+        if snapshot.rights_state != "approved" and not rights_pending_allowed:
             return False
         if snapshot.source_id != source_id:
             return False

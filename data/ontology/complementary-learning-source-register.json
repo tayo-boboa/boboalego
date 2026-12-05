@@ -14,7 +14,7 @@
   "scope": "six reviewed complementary source families",
   "snapshots": [
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "63edfed79ad507a8d22fb0cd4b78336e0d4c0a9d8cd9623444269d8c6ca4d0eb",
       "http_status": 200,
       "locator": {
@@ -22,7 +22,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-001-S001",
       "source_id": "XLR-001",
@@ -30,7 +30,7 @@
       "url": "https://www.rainforest-alliance.org/environmental-curriculum"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "98374e2107825a36ba43729782d342279d83a32ff3dc36b124aeb2c42387a855",
       "http_status": 200,
       "locator": {
@@ -38,7 +38,7 @@
       },
       "media_type": "application/pdf",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-002-S001",
       "source_id": "XLR-002",
@@ -46,7 +46,7 @@
       "url": "https://c402277.ssl.cf1.rackcdn.com/educators_toolkit_files/96/toolkit_files/original/Educators_ToolKit_BIODIVERSITY_LPR2020.pdf"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "1555f5a371ccc83028b3111fdb4a8337b82a6d262182cbcea3f1e95e4a87ec13",
       "http_status": 200,
       "locator": {
@@ -54,7 +54,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-003-S001",
       "source_id": "XLR-003",
@@ -62,7 +62,7 @@
       "url": "https://pbskids.org/designsquad/"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "e45ec0bcb5570e908e45c1c28780e99ce47d49e751271c0ee20a1e51b123930e",
       "http_status": 200,
       "locator": {
@@ -70,7 +70,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-004-S001",
       "source_id": "XLR-004",
@@ -78,7 +78,7 @@
       "url": "https://www.exploratorium.edu/tinkering/projects"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "c1a47ecafbf13d09c9babe851e3d6f1f78226365c013e9f92a5c9c9f7ef22495",
       "http_status": 200,
       "locator": {
@@ -86,7 +86,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-004-S002",
       "source_id": "XLR-004",
@@ -94,7 +94,7 @@
       "url": "https://www.exploratorium.edu/snacks"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "5eba07fccdd30bdbd37661f30ffd420a034bc820c71b0fdad6b627657655096c",
       "http_status": 200,
       "locator": {
@@ -102,7 +102,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-005-S001",
       "source_id": "XLR-005",
@@ -110,7 +110,7 @@
       "url": "https://www.lego.com/en-us/sustainability/children/build-the-change"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "b05b01da1714a8c115e745eaf44156ba09cac6465751a3169dc8312bd092e75a",
       "http_status": 200,
       "locator": {
@@ -118,7 +118,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-005-S002",
       "source_id": "XLR-005",
@@ -126,7 +126,7 @@
       "url": "https://www.lego.com/sustainability/buildthechange/courses"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "701f972b56e589eb5bdbec0f0eb222880372d16067b8a6ec8fabbda987e42e58",
       "http_status": 200,
       "locator": {
@@ -134,7 +134,7 @@
       },
       "media_type": "text/html",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-006-S001",
       "source_id": "XLR-006",
@@ -142,7 +142,7 @@
       "url": "https://clalliance.org/institute-of-play/"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "content_hash": "0bba8b5760bed92e930c55d1af4d6e9797336982dd271b0cec6c625185f2fc33",
       "http_status": 200,
       "locator": {
@@ -150,7 +150,7 @@
       },
       "media_type": "application/pdf",
       "retrieved_at": "2026-12-05T00:00:00Z",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_state": "pending",
       "snapshot_id": "XLR-006-S002",
       "source_id": "XLR-006",
@@ -161,7 +161,7 @@
   "source_families": [
     {
       "adaptation": "permission_required",
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "attribution": "Rainforest Alliance Environmental Curriculum",
       "audience": {
         "confidence": "medium",
@@ -175,7 +175,7 @@
       "publisher": "Rainforest Alliance",
       "redistribution": "not_allowed",
       "related_sources": [],
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_basis": "free_access",
       "rights_state": "pending",
       "scope": [
@@ -192,7 +192,7 @@
     },
     {
       "adaptation": "permission_required",
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "attribution": "WWF Wild Classroom",
       "audience": {
         "confidence": "medium",
@@ -206,7 +206,7 @@
       "publisher": "WWF",
       "redistribution": "not_allowed",
       "related_sources": [],
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_basis": "free_access",
       "rights_state": "pending",
       "scope": [
@@ -225,7 +225,7 @@
     },
     {
       "adaptation": "permission_required",
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "attribution": "PBS Kids Design Squad",
       "audience": {
         "confidence": "medium",
@@ -239,7 +239,7 @@
       "publisher": "PBS/WGBH",
       "redistribution": "not_allowed",
       "related_sources": [],
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_basis": "free_access",
       "rights_state": "pending",
       "scope": [
@@ -255,7 +255,7 @@
     },
     {
       "adaptation": "permission_required",
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "attribution": "Exploratorium",
       "audience": {
         "confidence": "medium",
@@ -269,7 +269,7 @@
       "publisher": "Exploratorium",
       "redistribution": "not_allowed",
       "related_sources": [],
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_basis": "free_access",
       "rights_state": "pending",
       "scope": [
@@ -286,7 +286,7 @@
     },
     {
       "adaptation": "permission_required",
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "attribution": "LEGO Build the Change",
       "audience": {
         "confidence": "medium",
@@ -300,7 +300,7 @@
       "publisher": "LEGO Group",
       "redistribution": "not_allowed",
       "related_sources": [],
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_basis": "free_access",
       "rights_state": "pending",
       "scope": [
@@ -317,7 +317,7 @@
     },
     {
       "adaptation": "permission_required",
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "attribution": "Institute of Play",
       "audience": {
         "confidence": "medium",
@@ -331,7 +331,7 @@
       "publisher": "Institute of Play / Connected Learning Alliance",
       "redistribution": "not_allowed",
       "related_sources": [],
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_basis": "open_license",
       "rights_state": "pending",
       "scope": [
