@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://bioglow.local/schema/content-ontology/1.1",
+  "$id": "https://bioglow.local/schema/content-ontology/1.2",
   "title": "BIOGLOW Curriculum Content Intent Ontology",
-  "description": "Cross-source curriculum content ontology contract (specs 0014 and 0015). The Python loader is the authoritative validator; this schema documents the JSON data format.",
+  "description": "Cross-source curriculum content ontology contract (specs 0014, 0015, and 0016). The Python loader is the authoritative validator; this schema documents the JSON data format.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -55,7 +55,7 @@
       "properties": {
         "source_id": { "type": "string" },
         "kind": {
-          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision"]
+          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision", "supplemental"]
         },
         "authority_role": {
           "enum": [
@@ -313,7 +313,7 @@
       "required": ["source_kind", "status", "reason"],
       "properties": {
         "source_kind": {
-          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision"]
+          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision", "supplemental"]
         },
         "status": { "$ref": "#/$defs/coverage_status" },
         "reason": { "type": "string" },
@@ -348,7 +348,7 @@
       }
     },
     "audience": {
-      "enum": ["coach", "learner", "mixed"]
+      "enum": ["coach", "learner", "mixed", "caregiver"]
     },
     "pedagogical_intent": {
       "enum": [

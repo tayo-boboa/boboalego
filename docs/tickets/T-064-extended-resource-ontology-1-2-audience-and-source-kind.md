@@ -1,7 +1,7 @@
 # T-064 — Extend ontology contract for supplemental and caregiver resources
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#69](https://github.com/tayo-boboa/boboalego/issues/69)
 - **Parent:** T-062 / #68
 - **Blocked by:** Owner decisions on `caregiver` and `supplemental`
@@ -34,20 +34,29 @@ existing kind without an explicit decision.
 
 ## Acceptance criteria
 
-- [ ] The additive proposal is approved before schema/code changes begin.
-- [ ] Versions 1.0 and 1.1 remain loadable without guessed audience or source
+- [x] The additive proposal is approved before schema/code changes begin.
+- [x] Versions 1.0 and 1.1 remain loadable without guessed audience or source
   kind.
-- [ ] Version 1.2 validates source/unit audience and supplemental-source
+- [x] Version 1.2 validates source/unit audience and supplemental-source
   classification, including reviewed unit overrides.
-- [ ] Unknown and coach-only audiences remain child-ineligible; caregiver
+- [x] Unknown and coach-only audiences remain child-ineligible; caregiver
   audience is not child-game eligible by default.
-- [ ] Course-authoring records retain audience/source labels and supplemental
+- [x] Course-authoring records retain audience/source labels and supplemental
   status.
-- [ ] A family/caregiver release consumer is not added unless separately
+- [x] A family/caregiver release consumer is not added unless separately
   approved.
-- [ ] Loader and public batch-boundary tests cover legacy compatibility,
+- [x] Loader and public batch-boundary tests cover legacy compatibility,
   audience fallback/override, source kind, approval, and suppression reasons.
-- [ ] Existing T-013 ranking and T-041 constraints remain unchanged.
+- [x] Existing T-013 ranking and T-041 constraints remain unchanged.
+
+## Closeout evidence
+
+- Content ontology 1.2 adds `caregiver` audience and `supplemental` source kind. The loader gates both new values to 1.2+, so 1.0/1.1 records retain their previous contract and reject the new values.
+- `EligibleRecord` now retains `source_kind` and a `supplemental` flag. Course-authoring keeps caregiver/supplemental labels; child-game suggestions exclude caregiver and coach audiences, while a reviewed learner unit override remains releaseable.
+- The JSON Schema is updated to `$id` …/1.2 with caregiver audience and supplemental source/coverage kinds. All existing 1.0/1.1 ontology data still validates.
+- The T-063 source register loader now accepts a declared caregiver audience without relabeling existing family sources (which still have no declared value).
+- Tests: 57 content-ontology tests, 21 content-batch tests, and 17 source-register tests pass. Full suite, Ruff, and strict mypy pass.
+- No family/caregiver consumer, source approval, manifest ingestion, T-013 ranking change, or T-041 constraint change was added.
 
 ## Blocked by
 

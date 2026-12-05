@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -57,7 +58,7 @@ REVIEW_STATES = frozenset(
         "uncategorized",
     }
 )
-AUDIENCES = frozenset({"coach", "learner", "mixed"})
+AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 UNKNOWN_AUDIENCE = "unknown"
 CONSUMER_USES = frozenset({"course_authoring", "child_game_suggestion"})
 APPROVED_SOURCE_STATES = frozenset({"approved"})
@@ -104,7 +105,16 @@ UNIT_TYPES = frozenset(
     }
 )
 SOURCE_KINDS = frozenset(
-    {"guide", "slides", "notebook", "transcript", "build", "link", "vision"}
+    {
+        "guide",
+        "slides",
+        "notebook",
+        "transcript",
+        "build",
+        "link",
+        "vision",
+        "supplemental",
+    }
 )
 AUTHORITY_ROLES = frozenset(
     {
@@ -232,6 +242,8 @@ class EligibleRecord:
     context_kind: str | None
     session_ids: tuple[str, ...]
     provenance: JsonObject
+    source_kind: str = ""
+    supplemental: bool = False
 
 
 @dataclass(frozen=True)
@@ -289,6 +301,17 @@ def _audience_value(value: Any) -> str:
     if value is None or (isinstance(value, str) and not value.strip()):
         return UNKNOWN_AUDIENCE
     return str(value)
+
+
+def _version_tuple(value: str) -> tuple[int, int]:
+    match = re.match(r"^(\d+)\.(\d+)", value.strip())
+    if match is None:
+        return (0, 0)
+    return (int(match.group(1)), int(match.group(2)))
+
+
+def _supports_1_2(schema_version: str) -> bool:
+    return _version_tuple(schema_version) >= (1, 2)
 
 
 def _append_duplicate_problems(problems: list[str], label: str, values: list[str]) -> None:
@@ -474,8 +497,10 @@ def load_content_ontology(path: Path) -> ContentOntology:
         raise ContentOntologyError("Content ontology must contain a JSON object.")
 
     problems: list[str] = []
-    if not str(raw.get("schema_version", "")).strip():
+    schema_version = str(raw.get("schema_version", ""))
+    if not schema_version.strip():
         problems.append("missing schema_version")
+    supports_1_2 = _supports_1_2(schema_version)
 
     sources = tuple(
         Source(
@@ -560,6 +585,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
             )
         if source.kind not in SOURCE_KINDS:
             problems.append(f"source {source.source_id!r}: invalid kind {source.kind!r}")
+        if source.kind == "supplemental" and not supports_1_2:
+            problems.append(
+                f"source {source.source_id!r}: supplemental kind requires "
+                "ontology 1.2"
+            )
         if source.authority_role not in AUTHORITY_ROLES:
             problems.append(
                 f"source {source.source_id!r}: invalid authority_role "
@@ -568,6 +598,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
         if source.audience != UNKNOWN_AUDIENCE and source.audience not in AUDIENCES:
             problems.append(
                 f"source {source.source_id!r}: invalid audience {source.audience!r}"
+            )
+        if source.audience == "caregiver" and not supports_1_2:
+            problems.append(
+                f"source {source.source_id!r}: caregiver audience requires "
+                "ontology 1.2"
             )
 
     for unit in units:
@@ -578,6 +613,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
         if unit.audience != UNKNOWN_AUDIENCE and unit.audience not in AUDIENCES:
             problems.append(
                 f"unit {unit.unit_id!r}: invalid audience {unit.audience!r}"
+            )
+        if unit.audience == "caregiver" and not supports_1_2:
+            problems.append(
+                f"unit {unit.unit_id!r}: caregiver audience requires "
+                "ontology 1.2"
             )
         problems.extend(
             _locator_problems(unit.unit_id, unit.unit_type, unit.locator)
@@ -834,6 +874,13 @@ def load_content_ontology(path: Path) -> ContentOntology:
     )
 
 
+def _is_supplemental(source: Source | None) -> bool:
+    return bool(
+        source is not None
+        and (source.kind == "supplemental" or source.authority_role == "supplemental")
+    )
+
+
 def _record_eligibility(
     *,
     consumer: str,
@@ -952,6 +999,8 @@ def release_content_batch(
                     "source_id": unit.source_id,
                     "locator": dict(unit.locator),
                 },
+                source_kind=source.kind if source is not None else "",
+                supplemental=_is_supplemental(source),
             )
         )
 
@@ -1029,6 +1078,10 @@ def release_content_batch(
                     "build_locator": dict(link.build_locator),
                     "evidence": dict(link.evidence),
                 },
+                source_kind=(
+                    visual_source.kind if visual_source is not None else ""
+                ),
+                supplemental=_is_supplemental(visual_source),
             )
         )
 
@@ -1078,6 +1131,8 @@ def release_content_batch(
                     context_kind=None,
                     session_ids=session_ids,
                     provenance=provenance,
+                    source_kind=source.kind if source is not None else "",
+                    supplemental=_is_supplemental(source),
                 )
             )
             eligible_occurrence_ids.add(occurrence.occurrence_id)
@@ -1143,6 +1198,8 @@ def release_content_batch(
                         "step": claim.step,
                         "evidence": evidence,
                     },
+                    source_kind=source.kind if source is not None else "",
+                    supplemental=_is_supplemental(source),
                 )
             )
 
@@ -1201,6 +1258,8 @@ def release_content_batch(
                         "step_id": rationale.step_id,
                         "evidence": evidence,
                     },
+                    source_kind=source.kind if source is not None else "",
+                    supplemental=_is_supplemental(source),
                 )
             )
 

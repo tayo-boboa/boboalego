@@ -155,6 +155,49 @@ class ContentAudienceTests(unittest.TestCase):
             load_content_ontology(write_ontology(raw))
 
 
+class Version12ContractTests(unittest.TestCase):
+    def test_1_2_accepts_caregiver_audience_and_supplemental_kind(self) -> None:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["schema_version"] = "1.2"
+        raw["sources"].append(
+            {
+                "source_id": "family-notes",
+                "kind": "supplemental",
+                "authority_role": "supplemental",
+                "label": "Family engagement notes",
+                "source_hash": "family789",
+                "rights_status": "provided",
+                "approval_state": "approved",
+                "audience": "caregiver",
+            }
+        )
+
+        ontology = load_content_ontology(write_ontology(raw))
+
+        source = next(
+            item for item in ontology.sources if item.source_id == "family-notes"
+        )
+        self.assertEqual(source.kind, "supplemental")
+        self.assertEqual(source.audience, "caregiver")
+
+    def test_legacy_versions_reject_1_2_audience_values(self) -> None:
+        for version in ("1.0", "1.1"):
+            with self.subTest(version=version):
+                raw = copy.deepcopy(minimal_ontology())
+                raw["schema_version"] = version
+                raw["sources"][0]["audience"] = "caregiver"
+
+                with self.assertRaises(ContentOntologyError):
+                    load_content_ontology(write_ontology(raw))
+
+    def test_legacy_versions_reject_supplemental_source_kind(self) -> None:
+        raw = copy.deepcopy(minimal_ontology())
+        raw["schema_version"] = "1.1"
+        raw["sources"][0]["kind"] = "supplemental"
+
+        with self.assertRaises(ContentOntologyError):
+            load_content_ontology(write_ontology(raw))
+
 def visual_ontology() -> dict:
     raw = minimal_ontology()
     raw["schema_version"] = "1.1"

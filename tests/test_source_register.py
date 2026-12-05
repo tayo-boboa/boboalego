@@ -127,15 +127,21 @@ class SourceRegisterLoaderTests(unittest.TestCase):
             with self.assertRaises(SourceRegisterError):
                 load_source_register(path)
 
-    def test_rejects_unknown_or_caregiver_audience_before_contract_approval(self) -> None:
-        for audience in ("child", "caregiver"):
-            with self.subTest(audience=audience):
-                raw = minimal_register()
-                raw["sources"][0]["audience"]["declared"] = audience
-                with tempfile.TemporaryDirectory() as temp_dir:
-                    path = write_json(Path(temp_dir) / "register.json", raw)
-                    with self.assertRaises(SourceRegisterError):
-                        load_source_register(path)
+    def test_rejects_unknown_audience_value(self) -> None:
+        raw = minimal_register()
+        raw["sources"][0]["audience"]["declared"] = "child"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_accepts_caregiver_audience_after_contract_1_2(self) -> None:
+        raw = minimal_register()
+        raw["sources"][0]["audience"]["declared"] = "caregiver"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            register = load_source_register(path)
+            self.assertEqual(register.sources[0].audience.declared, "caregiver")
 
     def test_rejects_duplicate_hash_without_canonical(self) -> None:
         raw = minimal_register()

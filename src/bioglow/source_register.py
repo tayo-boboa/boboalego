@@ -20,7 +20,7 @@ from bioglow.manifest import classify, sha256_file
 SCHEMA_VERSION = "1.0"
 REGISTER_ID = "extended-learning-resources"
 SOURCE_ROOT = "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources"
-AUDIENCES = frozenset({"coach", "learner", "mixed"})
+AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 CONFIDENCES = frozenset({"low", "medium", "high", "unknown"})
 EXTRACTION_STATUSES = frozenset(
     {"complete", "partial", "unknown", "not_applicable"}

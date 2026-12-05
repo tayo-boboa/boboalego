@@ -1,7 +1,7 @@
 # 0016 — Extended Learning Resources for Course and Family Engagement
 
-- **Status:** Approved for ticketing; implementation is gated by #68–#73 and source approval
-- **Version:** 0.2
+- **Status:** Approved for ticketing; ontology 1.2 contract implemented via T-064
+- **Version:** 0.3
 - **Date:** 2026-12-05
 - **Research basis:** [`docs/research/2026-12-05-extended-learning-resources-spec-input.md`](../research/2026-12-05-extended-learning-resources-spec-input.md) and [`docs/research/2026-12-05-extended-learning-resources-evidence-register.json`](../research/2026-12-05-extended-learning-resources-evidence-register.json)
 - **Depends on:** 0010 Curriculum Content; 0014 Curriculum Content Intent Ontology; 0015 Corpus-Wide Content and Part Ontology Rollout
@@ -136,28 +136,18 @@ not an approved production ontology or a claim that every visual detail has
 been interpreted. The research identifies 24 residual non-instructional pages
 and incomplete visual review for 52 resources; these gaps remain visible.
 
-### 4.3 Audience and source-kind contract gaps
+### 4.3 Audience and source-kind contract
 
-Content ontology 1.1 supports `coach`, `learner`, and `mixed`. It does not have
-a `caregiver` audience. Family-intended resources therefore remain
-`unknown` for eligibility until the owner decides how to model caregiver
-audience. They MUST NOT be relabeled `mixed` merely to make them eligible.
-Family participation MUST remain optional.
+Content ontology 1.2 adds the approved `caregiver` audience value and
+`supplemental` source kind. Source/unit audience retains source-default and
+reviewed unit-override semantics; legacy 1.0/1.1 records remain loadable and do
+not gain a guessed audience or source kind. Family-intended resources remain
+`unknown` in data until separately reviewed; they are not relabeled `mixed`.
 
-The 1.1 source-kind taxonomy also lacks a clear value for the cross-format
-extended-learning collection. This spec proposes an additive 1.2 contract
-review that considers:
-
-- audience value `caregiver` (or an owner-approved equivalent);
-- a supplemental source kind for materials not accurately described as Guide,
-  slides, notebook, transcript, build, link, or vision;
-- source-default and reviewed unit-override semantics, retaining `unknown` for
-  legacy or unreviewed records.
-
-This is a proposal, not an approved schema migration. No caregiver-directed
-content may be released until audience modeling and any consumer boundary are
-approved. If the owner declines the additive value, family resources remain
-unknown-audience and ineligible for audience-gated release.
+The 1.2 contract is implemented by T-064 / #69. No caregiver/family release
+consumer is added. Caregiver-audience content is excluded from child game
+suggestions by default; course-authoring records retain the caregiver and
+supplemental labels.
 
 ### 4.4 Coach/facilitator practices
 
@@ -337,8 +327,8 @@ changes are in scope.
 | Item | Proposed default | Owner/reviewer |
 |---|---|---|
 | Rights/provenance and attribution for each selected source | No ingestion or reuse until verified | Owner |
-| Caregiver audience value | Add `caregiver` additively; otherwise keep family units unknown | Owner/content-ontology reviewer |
-| Supplemental source kind | Add an additive source kind rather than relabeling these materials as Guide or slides | Owner/content-ontology reviewer |
+| Caregiver audience value | Approved in ontology 1.2 (T-064 / #69); family sources remain undisclosed until reviewed | Owner/content-ontology reviewer |
+| Supplemental source kind | Approved in ontology 1.2 (T-064 / #69); use it rather than relabeling sources as Guide/slides | Owner/content-ontology reviewer |
 | Ticket decomposition and #15 merge | Approved 2026-12-05; published as #68–#73 and amended into #15 | Owner |
 | Exact resource subset for pilot | Start with mentor tips, selected Workshop Cards, and voluntary family resources | Coach/content owner |
 | Session 1/10 pilot | Treat both as candidates; approve only after explicit crosswalk and safety/accessibility review | Owner/coach |

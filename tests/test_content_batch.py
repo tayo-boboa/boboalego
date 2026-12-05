@@ -571,6 +571,50 @@ class ReleaseContentBatchVocabularyTests(unittest.TestCase):
         self.assertEqual(excluded["fn:1"].reason_code, "occurrence_not_eligible")
 
 
+def v12_ontology() -> dict:
+    raw = batch_ontology()
+    raw["schema_version"] = "1.2"
+    raw["sources"].append(
+        _source(
+            "family-notes",
+            audience="caregiver",
+            kind="supplemental",
+            authority_role="supplemental",
+        )
+    )
+    raw["units"].append(_slide("family-6", "family-notes"))
+    return raw
+
+
+class ReleaseContentBatchVersion12Tests(unittest.TestCase):
+    def test_course_authoring_keeps_caregiver_and_supplemental_labels(self) -> None:
+        batch = release(v12_ontology(), "course_authoring")
+        record = next(item for item in batch.eligible if item.record_id == "family-6")
+
+        self.assertEqual(record.audience, "caregiver")
+        self.assertEqual(record.source_kind, "supplemental")
+        self.assertTrue(record.supplemental)
+
+    def test_caregiver_audience_is_not_child_facing(self) -> None:
+        batch = release(v12_ontology(), "child_game_suggestion")
+        excluded = {item.record_id: item for item in batch.excluded}
+
+        self.assertEqual(excluded["family-6"].reason_code, "audience_disallowed")
+
+    def test_reviewed_learner_override_can_release_a_supplemental_unit(self) -> None:
+        raw = v12_ontology()
+        unit = next(item for item in raw["units"] if item["unit_id"] == "family-6")
+        unit["audience"] = "learner"
+        unit["review_state"] = "reviewed"
+
+        batch = release(raw, "child_game_suggestion")
+        record = next(item for item in batch.eligible if item.record_id == "family-6")
+
+        self.assertEqual(record.audience, "learner")
+        self.assertEqual(record.source_kind, "supplemental")
+        self.assertTrue(record.supplemental)
+
+
 class ReleaseContentBatchScopeTests(unittest.TestCase):
     def test_unknown_consumer_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
