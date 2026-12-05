@@ -1,0 +1,223 @@
+{
+  "description_id": "extended-learning-visual-descriptions",
+  "descriptions": [
+    {
+      "blank": false,
+      "elements": [
+        "5x7 grid",
+        "numbers 7 to 1",
+        "blue car",
+        "child holding a ball with backpack",
+        "pink bus",
+        "yellow van"
+      ],
+      "image_path": "data/media/extended-learning/ELR-001/page-1.png",
+      "image_sha256": "4eb6c87da3af044772fe4ca5975913a02778bf0aedd6495a333289f86be4cb25",
+      "layer_id": "ELR-001#p001",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          595.3200073242188,
+          841.9199829101562
+        ],
+        "layer": "page",
+        "page": 1
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Five-column by seven-row grid with rows numbered 7 down to 1 on the left. The bottom row contains a blue car, a child holding a ball and wearing a backpack, a pink bus, and a yellow van.",
+      "source_id": "ELR-001"
+    },
+    {
+      "blank": false,
+      "elements": [
+        "5x5 grid",
+        "Care for Education logo",
+        "pale yellow top-center cell",
+        "pale yellow bottom-center cell",
+        "pale blue middle-left cell",
+        "pale blue middle-right cell"
+      ],
+      "image_path": "data/media/extended-learning/ELR-032/page-1.png",
+      "image_sha256": "912ec77bd0eb7f339127113abeaaf6e1ff4698d3e1f5155d8787b579752875ce",
+      "layer_id": "ELR-032#p001",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          595.3200073242188,
+          841.9199829101562
+        ],
+        "layer": "page",
+        "page": 1
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Five-by-five grid with a centered Care for Education logo. The top-center and bottom-center cells are pale yellow; the middle-left and middle-right cells are pale blue.",
+      "source_id": "ELR-032"
+    },
+    {
+      "blank": false,
+      "elements": [
+        "six building bricks",
+        "blue brick",
+        "yellow brick",
+        "orange brick",
+        "red brick",
+        "green brick"
+      ],
+      "image_path": "data/media/extended-learning/ELR-035/page-3.png",
+      "image_sha256": "5dce04d352bb2beabbf5fa22545ab40f4e9b95a87b5d410b684c57e1847efbb0",
+      "layer_id": "ELR-035#p003",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          841.9199829101562,
+          595.3200073242188
+        ],
+        "layer": "page",
+        "page": 3
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Six large colored building bricks in an overlapping vertical arrangement: blue on the left, yellow above, orange to the right, red below, green at the base, with another blue brick visible.",
+      "source_id": "ELR-035"
+    },
+    {
+      "blank": false,
+      "elements": [
+        "six building bricks",
+        "orange brick",
+        "red brick",
+        "light blue brick",
+        "blue brick",
+        "yellow brick",
+        "green brick"
+      ],
+      "image_path": "data/media/extended-learning/ELR-035/page-5.png",
+      "image_sha256": "b96506cd17a2117c6cfe4bd8cc03aa177e647fe612ac4eaf8cfcd09a8325e010",
+      "layer_id": "ELR-035#p005",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          841.9199829101562,
+          595.3200073242188
+        ],
+        "layer": "page",
+        "page": 5
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Six large colored building bricks in an overlapping horizontal arrangement: orange, red, light blue, blue, yellow, and green.",
+      "source_id": "ELR-035"
+    },
+    {
+      "blank": false,
+      "elements": [
+        "six building bricks",
+        "orange brick",
+        "red brick",
+        "light blue brick",
+        "blue brick",
+        "yellow brick",
+        "green brick"
+      ],
+      "image_path": "data/media/extended-learning/ELR-035/page-6.png",
+      "image_sha256": "25e9554b93efb4f32a380a3a472210c8d179737a4c22931a8aac0321e7e954cc",
+      "layer_id": "ELR-035#p006",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          841.9199829101562,
+          595.3200073242188
+        ],
+        "layer": "page",
+        "page": 6
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Six large colored building bricks in a different overlapping horizontal arrangement: orange and red on the left, light blue in the center, blue on the right, with yellow and green lower down.",
+      "source_id": "ELR-035"
+    },
+    {
+      "blank": false,
+      "elements": [
+        "12x8 grid",
+        "green top-left cell",
+        "red bottom-right cell"
+      ],
+      "image_path": "data/media/extended-learning/ELR-052/page-1.png",
+      "image_sha256": "7bb824f858636e737ab38398fcc87101171a0b0b95b520176e30388d07bd0f75",
+      "layer_id": "ELR-052#p001",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1190.52001953125,
+          841.9199829101562
+        ],
+        "layer": "page",
+        "page": 1
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Twelve-column by eight-row grid. The top-left cell is green and the bottom-right cell is red; all other cells are white.",
+      "source_id": "ELR-052"
+    },
+    {
+      "blank": true,
+      "elements": [],
+      "image_path": "data/media/extended-learning/ELR-053/page-3.png",
+      "image_sha256": "0e2638f3d207b5ae73c3d7b12fbca8561afd43602167822eaec57a58bd37b68a",
+      "layer_id": "ELR-053#p003",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          595.3200073242188,
+          841.9199829101562
+        ],
+        "layer": "page",
+        "page": 3
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Blank white page with no visible content.",
+      "source_id": "ELR-053"
+    },
+    {
+      "blank": true,
+      "elements": [],
+      "image_path": "data/media/extended-learning/ELR-053/page-4.png",
+      "image_sha256": "0e2638f3d207b5ae73c3d7b12fbca8561afd43602167822eaec57a58bd37b68a",
+      "layer_id": "ELR-053#p004",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          595.3200073242188,
+          841.9199829101562
+        ],
+        "layer": "page",
+        "page": 4
+      },
+      "method": "visual_review",
+      "review_state": "needs_review",
+      "short_description": "Blank white page with no visible content.",
+      "source_id": "ELR-053"
+    }
+  ],
+  "extraction_id": "extended-learning-extraction",
+  "schema_version": "1.0",
+  "source_register_id": "extended-learning-resources",
+  "summary": {
+    "blank_layers": 2,
+    "described_layer_count": 8,
+    "described_visual_layers": 6,
+    "reviewed_layers": 0
+  }
+}

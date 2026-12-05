@@ -128,6 +128,7 @@ only after owner rights/source approval. Course-plan integration is amended into
 | [T-066](T-066-extended-resource-optional-learner-activities.md) | [#73](https://github.com/tayo-boboa/boboalego/issues/73) | Annotate optional learner activities and resource variants | M3 | T-063, T-064 | 0016; ELR-03..ELR-05, ELR-08, ELR-11 | TBD | Done |
 | [T-067](T-067-extended-resource-family-engagement.md) | [#72](https://github.com/tayo-boboa/boboalego/issues/72) | Model optional family-engagement resources | M3 | T-063, T-064 | 0016; ELR-03..ELR-05, ELR-09..ELR-10 | TBD | Todo |
 | [T-068](T-068-extended-resource-ocr-and-image-layers.md) | [#74](https://github.com/tayo-boboa/boboalego/issues/74) | Extract OCR text and image layers for approved extended resources | M3 | T-063, T-064, owner source approval | 0016; ELR-01..ELR-03, ELR-08, ELR-15 | TBD | Done |
+| [T-069](T-069-extended-resource-visual-descriptions.md) | [#75](https://github.com/tayo-boboa/boboalego/issues/75) | Add reviewed visual descriptions for extracted page layers | M3 | T-068 | 0016; ELR-03..ELR-05, ELR-08 | TBD | Done |
 
 ## Gate
 
