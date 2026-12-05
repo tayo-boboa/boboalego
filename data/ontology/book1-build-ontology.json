@@ -1,0 +1,6841 @@
+{
+  "coverage": [
+    {
+      "reason": "All 63 Book 1 steps and 109 typed step records are represented with page/step/chunk locators.",
+      "source_kind": "build",
+      "status": "covered",
+      "unit_ids": [
+        "build-text-1#p002-step01.1",
+        "build-text-1#p002-step01.2",
+        "build-text-1#p002-step02",
+        "build-text-1#p002-step03.1",
+        "build-text-1#p002-step03.2",
+        "build-text-1#p002-step04.1",
+        "build-text-1#p002-step04.2",
+        "build-text-1#p002-step05.1",
+        "build-text-1#p002-step05.2",
+        "build-text-1#p002-step05.3",
+        "build-text-1#p002-step06.1",
+        "build-text-1#p002-step06.2",
+        "build-text-1#p003-step06.3",
+        "build-text-1#p003-step06.4",
+        "build-text-1#p003-step07.1",
+        "build-text-1#p003-step07.2",
+        "build-text-1#p003-step08.1",
+        "build-text-1#p003-step08.2",
+        "build-text-1#p003-step09.1",
+        "build-text-1#p003-step09.2",
+        "build-text-1#p003-step09.3",
+        "build-text-1#p003-step10.1",
+        "build-text-1#p003-step10.2",
+        "build-text-1#p003-step10.3",
+        "build-text-1#p003-step10.4",
+        "build-text-1#p003-step10.5",
+        "build-text-1#p003-step11.1",
+        "build-text-1#p004-step11.2",
+        "build-text-1#p004-step12",
+        "build-text-1#p004-step13",
+        "build-text-1#p004-step14",
+        "build-text-1#p004-step15",
+        "build-text-1#p004-step16",
+        "build-text-1#p004-step17.1",
+        "build-text-1#p004-step17.2",
+        "build-text-1#p004-step18",
+        "build-text-1#p004-step19",
+        "build-text-1#p004-step20.1",
+        "build-text-1#p004-step20.2",
+        "build-text-1#p004-step21.1",
+        "build-text-1#p004-step21.2",
+        "build-text-1#p005-step21.3",
+        "build-text-1#p005-step21.4",
+        "build-text-1#p005-step22.1",
+        "build-text-1#p005-step22.2",
+        "build-text-1#p005-step22.3",
+        "build-text-1#p005-step22.4",
+        "build-text-1#p005-step23",
+        "build-text-1#p005-step24",
+        "build-text-1#p005-step25",
+        "build-text-1#p005-step26.1",
+        "build-text-1#p005-step26.2",
+        "build-text-1#p005-step26.3",
+        "build-text-1#p005-step26.4",
+        "build-text-1#p005-step27",
+        "build-text-1#p005-step28",
+        "build-text-1#p006-step29",
+        "build-text-1#p006-step30.1",
+        "build-text-1#p006-step30.2",
+        "build-text-1#p006-step31.1",
+        "build-text-1#p006-step31.2",
+        "build-text-1#p006-step32",
+        "build-text-1#p006-step33",
+        "build-text-1#p006-step34.1",
+        "build-text-1#p006-step34.2",
+        "build-text-1#p006-step35.1",
+        "build-text-1#p006-step35.2",
+        "build-text-1#p006-step36",
+        "build-text-1#p006-step37",
+        "build-text-1#p006-step38.1",
+        "build-text-1#p006-step38.2",
+        "build-text-1#p006-step39",
+        "build-text-1#p006-step40",
+        "build-text-1#p007-step41.1",
+        "build-text-1#p007-step41.2",
+        "build-text-1#p007-step42",
+        "build-text-1#p007-step43",
+        "build-text-1#p007-step44",
+        "build-text-1#p007-step45",
+        "build-text-1#p007-step46.1",
+        "build-text-1#p007-step46.2",
+        "build-text-1#p007-step47.1",
+        "build-text-1#p007-step47.2",
+        "build-text-1#p007-step48.1",
+        "build-text-1#p007-step48.2",
+        "build-text-1#p007-step49",
+        "build-text-1#p007-step50.1",
+        "build-text-1#p007-step50.2",
+        "build-text-1#p007-step50.3",
+        "build-text-1#p007-step51",
+        "build-text-1#p008-step52.1",
+        "build-text-1#p008-step52.2",
+        "build-text-1#p008-step53",
+        "build-text-1#p008-step54",
+        "build-text-1#p008-step55.1",
+        "build-text-1#p008-step55.2",
+        "build-text-1#p008-step56",
+        "build-text-1#p008-step57",
+        "build-text-1#p008-step58",
+        "build-text-1#p008-step59",
+        "build-text-1#p008-step60.1",
+        "build-text-1#p008-step60.2",
+        "build-text-1#p008-step60.3",
+        "build-text-1#p008-step60.4",
+        "build-text-1#p009-step61",
+        "build-text-1#p009-step62.1",
+        "build-text-1#p009-step62.2",
+        "build-text-1#p009-step62.3",
+        "build-text-1#p009-step63"
+      ]
+    },
+    {
+      "reason": "69 scanned visual chunks are linked by step number; OCR-flagged pages 33, 38, 40, and 63 remain needs_review.",
+      "source_kind": "vision",
+      "status": "covered",
+      "unit_ids": [
+        "build-visual-1#p001-step01",
+        "build-visual-1#p002",
+        "build-visual-1#p003-step01",
+        "build-visual-1#p004-step02",
+        "build-visual-1#p005-step03",
+        "build-visual-1#p006-step04",
+        "build-visual-1#p007-step05",
+        "build-visual-1#p008-step06",
+        "build-visual-1#p009-step07",
+        "build-visual-1#p010-step08",
+        "build-visual-1#p011-step09",
+        "build-visual-1#p012-step10",
+        "build-visual-1#p013-step11",
+        "build-visual-1#p014-step12",
+        "build-visual-1#p015-step13",
+        "build-visual-1#p016-step14",
+        "build-visual-1#p017-step15",
+        "build-visual-1#p018-step16",
+        "build-visual-1#p019-step17",
+        "build-visual-1#p020-step18",
+        "build-visual-1#p021-step19",
+        "build-visual-1#p022-step20",
+        "build-visual-1#p023-step21",
+        "build-visual-1#p024-step22",
+        "build-visual-1#p025-step02",
+        "build-visual-1#p026-step23",
+        "build-visual-1#p027-step24",
+        "build-visual-1#p028-step25",
+        "build-visual-1#p029-step26",
+        "build-visual-1#p030-step27",
+        "build-visual-1#p031-step28",
+        "build-visual-1#p032-step29",
+        "build-visual-1#p033-step30",
+        "build-visual-1#p034-step31",
+        "build-visual-1#p035-step32",
+        "build-visual-1#p036-step33",
+        "build-visual-1#p037-step34",
+        "build-visual-1#p038-step35",
+        "build-visual-1#p038-step36",
+        "build-visual-1#p038-step37",
+        "build-visual-1#p039-step38",
+        "build-visual-1#p039-step39",
+        "build-visual-1#p039-step40",
+        "build-visual-1#p040-step41",
+        "build-visual-1#p040-step42",
+        "build-visual-1#p041-step43",
+        "build-visual-1#p042-step44",
+        "build-visual-1#p043-step45",
+        "build-visual-1#p044-step46",
+        "build-visual-1#p045-step47",
+        "build-visual-1#p046-step48",
+        "build-visual-1#p047-step49",
+        "build-visual-1#p048-step50",
+        "build-visual-1#p049-step51",
+        "build-visual-1#p050-step52",
+        "build-visual-1#p051-step53",
+        "build-visual-1#p052-step54",
+        "build-visual-1#p053-step03",
+        "build-visual-1#p054-step55",
+        "build-visual-1#p055-step56",
+        "build-visual-1#p056-step57",
+        "build-visual-1#p057-step58",
+        "build-visual-1#p058-step59",
+        "build-visual-1#p059-step60",
+        "build-visual-1#p060-step61",
+        "build-visual-1#p061-step62",
+        "build-visual-1#p062-step63",
+        "build-visual-1#p063",
+        "build-visual-1#p064"
+      ]
+    }
+  ],
+  "governance": [],
+  "outcomes": [],
+  "program_purpose": "To transform our culture by creating a world where science and technology are celebrated and young people dream of becoming science and technology leaders.",
+  "schema_version": "1.1",
+  "sessions": [],
+  "sources": [
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "build_authority",
+      "kind": "build",
+      "label": "biglow-buidling-instrction-Text-1.pdf",
+      "rights_status": "provided",
+      "source_hash": "9cd3da7d74bbf98622721a158a883d64e914d98002c8f34f5e9dfaf3efd6552a",
+      "source_id": "build-text-1"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "build_authority",
+      "kind": "vision",
+      "label": "biglow-buidling-instrction-visual-1.pdf",
+      "rights_status": "provided",
+      "source_hash": "71bfcdc41e134adf1a8bca656298a2925a470d7e568d0f31572251141fcb975f",
+      "source_id": "build-visual-1"
+    }
+  ],
+  "units": [
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step01.1",
+        "page": 2,
+        "step": 1,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step01.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step01.2",
+        "page": 2,
+        "step": 1,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step01.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step02",
+        "page": 2,
+        "step": 2,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step02",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step03.1",
+        "page": 2,
+        "step": 3,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step03.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step03.2",
+        "page": 2,
+        "step": 3,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step03.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step04.1",
+        "page": 2,
+        "step": 4,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step04.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step04.2",
+        "page": 2,
+        "step": 4,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step04.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step05.1",
+        "page": 2,
+        "step": 5,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step05.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step05.2",
+        "page": 2,
+        "step": 5,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step05.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step05.3",
+        "page": 2,
+        "step": 5,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step05.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step06.1",
+        "page": 2,
+        "step": 6,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step06.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p002-step06.2",
+        "page": 2,
+        "step": 6,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p002-step06.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step06.3",
+        "page": 3,
+        "step": 6,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step06.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step06.4",
+        "page": 3,
+        "step": 6,
+        "substep": "4"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step06.4",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step07.1",
+        "page": 3,
+        "step": 7,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step07.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step07.2",
+        "page": 3,
+        "step": 7,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step07.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step08.1",
+        "page": 3,
+        "step": 8,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step08.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step08.2",
+        "page": 3,
+        "step": 8,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step08.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step09.1",
+        "page": 3,
+        "step": 9,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step09.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step09.2",
+        "page": 3,
+        "step": 9,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step09.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step09.3",
+        "page": 3,
+        "step": 9,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step09.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step10.1",
+        "page": 3,
+        "step": 10,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step10.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step10.2",
+        "page": 3,
+        "step": 10,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step10.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step10.3",
+        "page": 3,
+        "step": 10,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step10.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step10.4",
+        "page": 3,
+        "step": 10,
+        "substep": "4"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step10.4",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step10.5",
+        "page": 3,
+        "step": 10,
+        "substep": "5"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step10.5",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p003-step11.1",
+        "page": 3,
+        "step": 11,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p003-step11.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step11.2",
+        "page": 4,
+        "step": 11,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step11.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step12",
+        "page": 4,
+        "step": 12,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step12",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step13",
+        "page": 4,
+        "step": 13,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step13",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step14",
+        "page": 4,
+        "step": 14,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step14",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step15",
+        "page": 4,
+        "step": 15,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step15",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step16",
+        "page": 4,
+        "step": 16,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step16",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step17.1",
+        "page": 4,
+        "step": 17,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step17.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step17.2",
+        "page": 4,
+        "step": 17,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step17.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step18",
+        "page": 4,
+        "step": 18,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step18",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step19",
+        "page": 4,
+        "step": 19,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step19",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step20.1",
+        "page": 4,
+        "step": 20,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step20.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step20.2",
+        "page": 4,
+        "step": 20,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step20.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step21.1",
+        "page": 4,
+        "step": 21,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step21.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p004-step21.2",
+        "page": 4,
+        "step": 21,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p004-step21.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p005-step21.3",
+        "page": 5,
+        "step": 21,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step21.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p005-step21.4",
+        "page": 5,
+        "step": 21,
+        "substep": "4"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step21.4",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p005-step22.1",
+        "page": 5,
+        "step": 22,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step22.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p005-step22.2",
+        "page": 5,
+        "step": 22,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step22.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p005-step22.3",
+        "page": 5,
+        "step": 22,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step22.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 1,
+        "chunk_id": "build-text-1#p005-step22.4",
+        "page": 5,
+        "step": 22,
+        "substep": "4"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step22.4",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step23",
+        "page": 5,
+        "step": 23,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step23",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step24",
+        "page": 5,
+        "step": 24,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step24",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step25",
+        "page": 5,
+        "step": 25,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step25",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step26.1",
+        "page": 5,
+        "step": 26,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step26.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step26.2",
+        "page": 5,
+        "step": 26,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step26.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step26.3",
+        "page": 5,
+        "step": 26,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step26.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step26.4",
+        "page": 5,
+        "step": 26,
+        "substep": "4"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step26.4",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step27",
+        "page": 5,
+        "step": 27,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step27",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p005-step28",
+        "page": 5,
+        "step": 28,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p005-step28",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step29",
+        "page": 6,
+        "step": 29,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step29",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step30.1",
+        "page": 6,
+        "step": 30,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step30.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step30.2",
+        "page": 6,
+        "step": 30,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step30.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step31.1",
+        "page": 6,
+        "step": 31,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step31.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step31.2",
+        "page": 6,
+        "step": 31,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step31.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step32",
+        "page": 6,
+        "step": 32,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step32",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step33",
+        "page": 6,
+        "step": 33,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step33",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step34.1",
+        "page": 6,
+        "step": 34,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step34.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step34.2",
+        "page": 6,
+        "step": 34,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step34.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step35.1",
+        "page": 6,
+        "step": 35,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step35.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step35.2",
+        "page": 6,
+        "step": 35,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step35.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step36",
+        "page": 6,
+        "step": 36,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step36",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step37",
+        "page": 6,
+        "step": 37,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step37",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step38.1",
+        "page": 6,
+        "step": 38,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step38.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step38.2",
+        "page": 6,
+        "step": 38,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step38.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step39",
+        "page": 6,
+        "step": 39,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step39",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p006-step40",
+        "page": 6,
+        "step": 40,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p006-step40",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step41.1",
+        "page": 7,
+        "step": 41,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step41.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step41.2",
+        "page": 7,
+        "step": 41,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step41.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step42",
+        "page": 7,
+        "step": 42,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step42",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step43",
+        "page": 7,
+        "step": 43,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step43",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step44",
+        "page": 7,
+        "step": 44,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step44",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step45",
+        "page": 7,
+        "step": 45,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step45",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step46.1",
+        "page": 7,
+        "step": 46,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step46.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step46.2",
+        "page": 7,
+        "step": 46,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step46.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step47.1",
+        "page": 7,
+        "step": 47,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step47.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step47.2",
+        "page": 7,
+        "step": 47,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step47.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step48.1",
+        "page": 7,
+        "step": 48,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step48.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step48.2",
+        "page": 7,
+        "step": 48,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step48.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step49",
+        "page": 7,
+        "step": 49,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step49",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step50.1",
+        "page": 7,
+        "step": 50,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step50.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step50.2",
+        "page": 7,
+        "step": 50,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step50.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step50.3",
+        "page": 7,
+        "step": 50,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step50.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p007-step51",
+        "page": 7,
+        "step": 51,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p007-step51",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p008-step52.1",
+        "page": 8,
+        "step": 52,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step52.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p008-step52.2",
+        "page": 8,
+        "step": 52,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step52.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p008-step53",
+        "page": 8,
+        "step": 53,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step53",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 2,
+        "chunk_id": "build-text-1#p008-step54",
+        "page": 8,
+        "step": 54,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step54",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step55.1",
+        "page": 8,
+        "step": 55,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step55.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step55.2",
+        "page": 8,
+        "step": 55,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step55.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step56",
+        "page": 8,
+        "step": 56,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step56",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step57",
+        "page": 8,
+        "step": 57,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step57",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step58",
+        "page": 8,
+        "step": 58,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step58",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step59",
+        "page": 8,
+        "step": 59,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step59",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step60.1",
+        "page": 8,
+        "step": 60,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step60.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step60.2",
+        "page": 8,
+        "step": 60,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step60.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step60.3",
+        "page": 8,
+        "step": 60,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step60.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p008-step60.4",
+        "page": 8,
+        "step": 60,
+        "substep": "4"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p008-step60.4",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p009-step61",
+        "page": 9,
+        "step": 61,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p009-step61",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p009-step62.1",
+        "page": 9,
+        "step": 62,
+        "substep": "1"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p009-step62.1",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p009-step62.2",
+        "page": 9,
+        "step": 62,
+        "substep": "2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p009-step62.2",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p009-step62.3",
+        "page": 9,
+        "step": 62,
+        "substep": "3"
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p009-step62.3",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "bag": 3,
+        "chunk_id": "build-text-1#p009-step63",
+        "page": 9,
+        "step": 63,
+        "substep": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-text-1",
+      "timing": {},
+      "unit_id": "build-text-1#p009-step63",
+      "unit_type": "build_step",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p001-step01",
+        "page": 1,
+        "step": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p001-step01",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p002",
+        "page": 2,
+        "step": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p002",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p003-step01",
+        "page": 3,
+        "step": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p003-step01",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p004-step02",
+        "page": 4,
+        "step": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p004-step02",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p005-step03",
+        "page": 5,
+        "step": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p005-step03",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p006-step04",
+        "page": 6,
+        "step": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p006-step04",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p007-step05",
+        "page": 7,
+        "step": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p007-step05",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p008-step06",
+        "page": 8,
+        "step": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p008-step06",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p009-step07",
+        "page": 9,
+        "step": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p009-step07",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p010-step08",
+        "page": 10,
+        "step": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p010-step08",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p011-step09",
+        "page": 11,
+        "step": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p011-step09",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p012-step10",
+        "page": 12,
+        "step": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p012-step10",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p013-step11",
+        "page": 13,
+        "step": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p013-step11",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p014-step12",
+        "page": 14,
+        "step": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p014-step12",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p015-step13",
+        "page": 15,
+        "step": 13
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p015-step13",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p016-step14",
+        "page": 16,
+        "step": 14
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p016-step14",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p017-step15",
+        "page": 17,
+        "step": 15
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p017-step15",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p018-step16",
+        "page": 18,
+        "step": 16
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p018-step16",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p019-step17",
+        "page": 19,
+        "step": 17
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p019-step17",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p020-step18",
+        "page": 20,
+        "step": 18
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p020-step18",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p021-step19",
+        "page": 21,
+        "step": 19
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p021-step19",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p022-step20",
+        "page": 22,
+        "step": 20
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p022-step20",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p023-step21",
+        "page": 23,
+        "step": 21
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p023-step21",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p024-step22",
+        "page": 24,
+        "step": 22
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p024-step22",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p025-step02",
+        "page": 25,
+        "step": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p025-step02",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p026-step23",
+        "page": 26,
+        "step": 23
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p026-step23",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p027-step24",
+        "page": 27,
+        "step": 24
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p027-step24",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p028-step25",
+        "page": 28,
+        "step": 25
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p028-step25",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p029-step26",
+        "page": 29,
+        "step": 26
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p029-step26",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p030-step27",
+        "page": 30,
+        "step": 27
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p030-step27",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p031-step28",
+        "page": 31,
+        "step": 28
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p031-step28",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p032-step29",
+        "page": 32,
+        "step": 29
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p032-step29",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p033-step30",
+        "page": 33,
+        "step": 30
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p033-step30",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p034-step31",
+        "page": 34,
+        "step": 31
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p034-step31",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p035-step32",
+        "page": 35,
+        "step": 32
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p035-step32",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p036-step33",
+        "page": 36,
+        "step": 33
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p036-step33",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p037-step34",
+        "page": 37,
+        "step": 34
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p037-step34",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p038-step35",
+        "page": 38,
+        "step": 35
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p038-step35",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p038-step36",
+        "page": 38,
+        "step": 36
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p038-step36",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p038-step37",
+        "page": 38,
+        "step": 37
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p038-step37",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p039-step38",
+        "page": 39,
+        "step": 38
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p039-step38",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p039-step39",
+        "page": 39,
+        "step": 39
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p039-step39",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p039-step40",
+        "page": 39,
+        "step": 40
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p039-step40",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p040-step41",
+        "page": 40,
+        "step": 41
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p040-step41",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p040-step42",
+        "page": 40,
+        "step": 42
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p040-step42",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p041-step43",
+        "page": 41,
+        "step": 43
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p041-step43",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p042-step44",
+        "page": 42,
+        "step": 44
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p042-step44",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p043-step45",
+        "page": 43,
+        "step": 45
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p043-step45",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p044-step46",
+        "page": 44,
+        "step": 46
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p044-step46",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p045-step47",
+        "page": 45,
+        "step": 47
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p045-step47",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p046-step48",
+        "page": 46,
+        "step": 48
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p046-step48",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p047-step49",
+        "page": 47,
+        "step": 49
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p047-step49",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p048-step50",
+        "page": 48,
+        "step": 50
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p048-step50",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p049-step51",
+        "page": 49,
+        "step": 51
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p049-step51",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p050-step52",
+        "page": 50,
+        "step": 52
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p050-step52",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p051-step53",
+        "page": 51,
+        "step": 53
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p051-step53",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p052-step54",
+        "page": 52,
+        "step": 54
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p052-step54",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p053-step03",
+        "page": 53,
+        "step": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p053-step03",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p054-step55",
+        "page": 54,
+        "step": 55
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p054-step55",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p055-step56",
+        "page": 55,
+        "step": 56
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p055-step56",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p056-step57",
+        "page": 56,
+        "step": 57
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p056-step57",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p057-step58",
+        "page": 57,
+        "step": 58
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p057-step58",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p058-step59",
+        "page": 58,
+        "step": 59
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p058-step59",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p059-step60",
+        "page": 59,
+        "step": 60
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p059-step60",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p060-step61",
+        "page": 60,
+        "step": 61
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p060-step61",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p061-step62",
+        "page": 61,
+        "step": 62
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p061-step62",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p062-step63",
+        "page": 62,
+        "step": 63
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p062-step63",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p063",
+        "page": 63,
+        "step": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "needs_review",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p063",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [],
+      "bounds": null,
+      "locator": {
+        "chunk_id": "build-visual-1#p064",
+        "page": 64,
+        "step": null
+      },
+      "parent_id": null,
+      "pedagogical_intent": null,
+      "review_state": "source_stated",
+      "source_id": "build-visual-1",
+      "timing": {},
+      "unit_id": "build-visual-1#p064",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    }
+  ],
+  "visual_context_links": [
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step01.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step01.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step01.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "visual_chunk_id": "build-visual-1#p001-step01",
+        "visual_page": 1,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p001-step01",
+        "page": 1,
+        "source_id": "build-visual-1",
+        "step": 1
+      },
+      "visual_unit_id": "build-visual-1#p001-step01"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step01.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step01.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step01.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "visual_chunk_id": "build-visual-1#p003-step01",
+        "visual_page": 3,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p003-step01",
+        "page": 3,
+        "source_id": "build-visual-1",
+        "step": 1
+      },
+      "visual_unit_id": "build-visual-1#p003-step01"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step01.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step01.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step01.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "visual_chunk_id": "build-visual-1#p001-step01",
+        "visual_page": 1,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p001-step01",
+        "page": 1,
+        "source_id": "build-visual-1",
+        "step": 1
+      },
+      "visual_unit_id": "build-visual-1#p001-step01"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step01.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step01.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step01.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 1,
+        "visual_chunk_id": "build-visual-1#p003-step01",
+        "visual_page": 3,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p003-step01",
+        "page": 3,
+        "source_id": "build-visual-1",
+        "step": 1
+      },
+      "visual_unit_id": "build-visual-1#p003-step01"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step02",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 2,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p002-step02",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step02",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 2,
+        "visual_chunk_id": "build-visual-1#p004-step02",
+        "visual_page": 4,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p004-step02",
+        "page": 4,
+        "source_id": "build-visual-1",
+        "step": 2
+      },
+      "visual_unit_id": "build-visual-1#p004-step02"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step02",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 2,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p002-step02",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step02",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 2,
+        "visual_chunk_id": "build-visual-1#p025-step02",
+        "visual_page": 25,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p025-step02",
+        "page": 25,
+        "source_id": "build-visual-1",
+        "step": 2
+      },
+      "visual_unit_id": "build-visual-1#p025-step02"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step03.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step03.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step03.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "visual_chunk_id": "build-visual-1#p005-step03",
+        "visual_page": 5,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p005-step03",
+        "page": 5,
+        "source_id": "build-visual-1",
+        "step": 3
+      },
+      "visual_unit_id": "build-visual-1#p005-step03"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step03.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step03.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step03.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "visual_chunk_id": "build-visual-1#p053-step03",
+        "visual_page": 53,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p053-step03",
+        "page": 53,
+        "source_id": "build-visual-1",
+        "step": 3
+      },
+      "visual_unit_id": "build-visual-1#p053-step03"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step03.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step03.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step03.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "visual_chunk_id": "build-visual-1#p005-step03",
+        "visual_page": 5,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p005-step03",
+        "page": 5,
+        "source_id": "build-visual-1",
+        "step": 3
+      },
+      "visual_unit_id": "build-visual-1#p005-step03"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step03.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step03.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step03.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 3,
+        "visual_chunk_id": "build-visual-1#p053-step03",
+        "visual_page": 53,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p053-step03",
+        "page": 53,
+        "source_id": "build-visual-1",
+        "step": 3
+      },
+      "visual_unit_id": "build-visual-1#p053-step03"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step04.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 4,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step04.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step04.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 4,
+        "visual_chunk_id": "build-visual-1#p006-step04",
+        "visual_page": 6,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p006-step04",
+        "page": 6,
+        "source_id": "build-visual-1",
+        "step": 4
+      },
+      "visual_unit_id": "build-visual-1#p006-step04"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step04.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 4,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step04.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step04.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 4,
+        "visual_chunk_id": "build-visual-1#p006-step04",
+        "visual_page": 6,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p006-step04",
+        "page": 6,
+        "source_id": "build-visual-1",
+        "step": 4
+      },
+      "visual_unit_id": "build-visual-1#p006-step04"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step05.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 5,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step05.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step05.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 5,
+        "visual_chunk_id": "build-visual-1#p007-step05",
+        "visual_page": 7,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p007-step05",
+        "page": 7,
+        "source_id": "build-visual-1",
+        "step": 5
+      },
+      "visual_unit_id": "build-visual-1#p007-step05"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step05.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 5,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step05.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step05.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 5,
+        "visual_chunk_id": "build-visual-1#p007-step05",
+        "visual_page": 7,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p007-step05",
+        "page": 7,
+        "source_id": "build-visual-1",
+        "step": 5
+      },
+      "visual_unit_id": "build-visual-1#p007-step05"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step05.3",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 5,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p002-step05.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step05.3",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 5,
+        "visual_chunk_id": "build-visual-1#p007-step05",
+        "visual_page": 7,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p007-step05",
+        "page": 7,
+        "source_id": "build-visual-1",
+        "step": 5
+      },
+      "visual_unit_id": "build-visual-1#p007-step05"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step06.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 6,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p002-step06.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step06.1",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 6,
+        "visual_chunk_id": "build-visual-1#p008-step06",
+        "visual_page": 8,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p008-step06",
+        "page": 8,
+        "source_id": "build-visual-1",
+        "step": 6
+      },
+      "visual_unit_id": "build-visual-1#p008-step06"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p002-step06.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 6,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p002-step06.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p002-step06.2",
+        "page": 2,
+        "source_id": "build-text-1",
+        "step": 6,
+        "visual_chunk_id": "build-visual-1#p008-step06",
+        "visual_page": 8,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p008-step06",
+        "page": 8,
+        "source_id": "build-visual-1",
+        "step": 6
+      },
+      "visual_unit_id": "build-visual-1#p008-step06"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step06.3",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 6,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p003-step06.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step06.3",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 6,
+        "visual_chunk_id": "build-visual-1#p008-step06",
+        "visual_page": 8,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p008-step06",
+        "page": 8,
+        "source_id": "build-visual-1",
+        "step": 6
+      },
+      "visual_unit_id": "build-visual-1#p008-step06"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step06.4",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 6,
+        "substep": "4"
+      },
+      "build_step_id": "build-text-1#p003-step06.4",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step06.4",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 6,
+        "visual_chunk_id": "build-visual-1#p008-step06",
+        "visual_page": 8,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p008-step06",
+        "page": 8,
+        "source_id": "build-visual-1",
+        "step": 6
+      },
+      "visual_unit_id": "build-visual-1#p008-step06"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step07.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 7,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p003-step07.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step07.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 7,
+        "visual_chunk_id": "build-visual-1#p009-step07",
+        "visual_page": 9,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p009-step07",
+        "page": 9,
+        "source_id": "build-visual-1",
+        "step": 7
+      },
+      "visual_unit_id": "build-visual-1#p009-step07"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step07.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 7,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p003-step07.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step07.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 7,
+        "visual_chunk_id": "build-visual-1#p009-step07",
+        "visual_page": 9,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p009-step07",
+        "page": 9,
+        "source_id": "build-visual-1",
+        "step": 7
+      },
+      "visual_unit_id": "build-visual-1#p009-step07"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step08.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 8,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p003-step08.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step08.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 8,
+        "visual_chunk_id": "build-visual-1#p010-step08",
+        "visual_page": 10,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p010-step08",
+        "page": 10,
+        "source_id": "build-visual-1",
+        "step": 8
+      },
+      "visual_unit_id": "build-visual-1#p010-step08"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step08.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 8,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p003-step08.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step08.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 8,
+        "visual_chunk_id": "build-visual-1#p010-step08",
+        "visual_page": 10,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p010-step08",
+        "page": 10,
+        "source_id": "build-visual-1",
+        "step": 8
+      },
+      "visual_unit_id": "build-visual-1#p010-step08"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step09.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 9,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p003-step09.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step09.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 9,
+        "visual_chunk_id": "build-visual-1#p011-step09",
+        "visual_page": 11,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p011-step09",
+        "page": 11,
+        "source_id": "build-visual-1",
+        "step": 9
+      },
+      "visual_unit_id": "build-visual-1#p011-step09"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step09.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 9,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p003-step09.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step09.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 9,
+        "visual_chunk_id": "build-visual-1#p011-step09",
+        "visual_page": 11,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p011-step09",
+        "page": 11,
+        "source_id": "build-visual-1",
+        "step": 9
+      },
+      "visual_unit_id": "build-visual-1#p011-step09"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step09.3",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 9,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p003-step09.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step09.3",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 9,
+        "visual_chunk_id": "build-visual-1#p011-step09",
+        "visual_page": 11,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p011-step09",
+        "page": 11,
+        "source_id": "build-visual-1",
+        "step": 9
+      },
+      "visual_unit_id": "build-visual-1#p011-step09"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step10.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p003-step10.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step10.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "visual_chunk_id": "build-visual-1#p012-step10",
+        "visual_page": 12,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p012-step10",
+        "page": 12,
+        "source_id": "build-visual-1",
+        "step": 10
+      },
+      "visual_unit_id": "build-visual-1#p012-step10"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step10.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p003-step10.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step10.2",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "visual_chunk_id": "build-visual-1#p012-step10",
+        "visual_page": 12,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p012-step10",
+        "page": 12,
+        "source_id": "build-visual-1",
+        "step": 10
+      },
+      "visual_unit_id": "build-visual-1#p012-step10"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step10.3",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p003-step10.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step10.3",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "visual_chunk_id": "build-visual-1#p012-step10",
+        "visual_page": 12,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p012-step10",
+        "page": 12,
+        "source_id": "build-visual-1",
+        "step": 10
+      },
+      "visual_unit_id": "build-visual-1#p012-step10"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step10.4",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "substep": "4"
+      },
+      "build_step_id": "build-text-1#p003-step10.4",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step10.4",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "visual_chunk_id": "build-visual-1#p012-step10",
+        "visual_page": 12,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p012-step10",
+        "page": 12,
+        "source_id": "build-visual-1",
+        "step": 10
+      },
+      "visual_unit_id": "build-visual-1#p012-step10"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step10.5",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "substep": "5"
+      },
+      "build_step_id": "build-text-1#p003-step10.5",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step10.5",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 10,
+        "visual_chunk_id": "build-visual-1#p012-step10",
+        "visual_page": 12,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p012-step10",
+        "page": 12,
+        "source_id": "build-visual-1",
+        "step": 10
+      },
+      "visual_unit_id": "build-visual-1#p012-step10"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p003-step11.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 11,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p003-step11.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p003-step11.1",
+        "page": 3,
+        "source_id": "build-text-1",
+        "step": 11,
+        "visual_chunk_id": "build-visual-1#p013-step11",
+        "visual_page": 13,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p013-step11",
+        "page": 13,
+        "source_id": "build-visual-1",
+        "step": 11
+      },
+      "visual_unit_id": "build-visual-1#p013-step11"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step11.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 11,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p004-step11.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step11.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 11,
+        "visual_chunk_id": "build-visual-1#p013-step11",
+        "visual_page": 13,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p013-step11",
+        "page": 13,
+        "source_id": "build-visual-1",
+        "step": 11
+      },
+      "visual_unit_id": "build-visual-1#p013-step11"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step12",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 12,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step12",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step12",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 12,
+        "visual_chunk_id": "build-visual-1#p014-step12",
+        "visual_page": 14,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p014-step12",
+        "page": 14,
+        "source_id": "build-visual-1",
+        "step": 12
+      },
+      "visual_unit_id": "build-visual-1#p014-step12"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step13",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 13,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step13",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step13",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 13,
+        "visual_chunk_id": "build-visual-1#p015-step13",
+        "visual_page": 15,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p015-step13",
+        "page": 15,
+        "source_id": "build-visual-1",
+        "step": 13
+      },
+      "visual_unit_id": "build-visual-1#p015-step13"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step14",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 14,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step14",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step14",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 14,
+        "visual_chunk_id": "build-visual-1#p016-step14",
+        "visual_page": 16,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p016-step14",
+        "page": 16,
+        "source_id": "build-visual-1",
+        "step": 14
+      },
+      "visual_unit_id": "build-visual-1#p016-step14"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step15",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 15,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step15",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step15",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 15,
+        "visual_chunk_id": "build-visual-1#p017-step15",
+        "visual_page": 17,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p017-step15",
+        "page": 17,
+        "source_id": "build-visual-1",
+        "step": 15
+      },
+      "visual_unit_id": "build-visual-1#p017-step15"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step16",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 16,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step16",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step16",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 16,
+        "visual_chunk_id": "build-visual-1#p018-step16",
+        "visual_page": 18,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p018-step16",
+        "page": 18,
+        "source_id": "build-visual-1",
+        "step": 16
+      },
+      "visual_unit_id": "build-visual-1#p018-step16"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step17.1",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 17,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p004-step17.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step17.1",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 17,
+        "visual_chunk_id": "build-visual-1#p019-step17",
+        "visual_page": 19,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p019-step17",
+        "page": 19,
+        "source_id": "build-visual-1",
+        "step": 17
+      },
+      "visual_unit_id": "build-visual-1#p019-step17"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step17.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 17,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p004-step17.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step17.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 17,
+        "visual_chunk_id": "build-visual-1#p019-step17",
+        "visual_page": 19,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p019-step17",
+        "page": 19,
+        "source_id": "build-visual-1",
+        "step": 17
+      },
+      "visual_unit_id": "build-visual-1#p019-step17"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step18",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 18,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step18",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step18",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 18,
+        "visual_chunk_id": "build-visual-1#p020-step18",
+        "visual_page": 20,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p020-step18",
+        "page": 20,
+        "source_id": "build-visual-1",
+        "step": 18
+      },
+      "visual_unit_id": "build-visual-1#p020-step18"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step19",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 19,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p004-step19",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step19",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 19,
+        "visual_chunk_id": "build-visual-1#p021-step19",
+        "visual_page": 21,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p021-step19",
+        "page": 21,
+        "source_id": "build-visual-1",
+        "step": 19
+      },
+      "visual_unit_id": "build-visual-1#p021-step19"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step20.1",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 20,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p004-step20.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step20.1",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 20,
+        "visual_chunk_id": "build-visual-1#p022-step20",
+        "visual_page": 22,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p022-step20",
+        "page": 22,
+        "source_id": "build-visual-1",
+        "step": 20
+      },
+      "visual_unit_id": "build-visual-1#p022-step20"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step20.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 20,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p004-step20.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step20.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 20,
+        "visual_chunk_id": "build-visual-1#p022-step20",
+        "visual_page": 22,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p022-step20",
+        "page": 22,
+        "source_id": "build-visual-1",
+        "step": 20
+      },
+      "visual_unit_id": "build-visual-1#p022-step20"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step21.1",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 21,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p004-step21.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step21.1",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 21,
+        "visual_chunk_id": "build-visual-1#p023-step21",
+        "visual_page": 23,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p023-step21",
+        "page": 23,
+        "source_id": "build-visual-1",
+        "step": 21
+      },
+      "visual_unit_id": "build-visual-1#p023-step21"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p004-step21.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 21,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p004-step21.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p004-step21.2",
+        "page": 4,
+        "source_id": "build-text-1",
+        "step": 21,
+        "visual_chunk_id": "build-visual-1#p023-step21",
+        "visual_page": 23,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p023-step21",
+        "page": 23,
+        "source_id": "build-visual-1",
+        "step": 21
+      },
+      "visual_unit_id": "build-visual-1#p023-step21"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step21.3",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 21,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p005-step21.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step21.3",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 21,
+        "visual_chunk_id": "build-visual-1#p023-step21",
+        "visual_page": 23,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p023-step21",
+        "page": 23,
+        "source_id": "build-visual-1",
+        "step": 21
+      },
+      "visual_unit_id": "build-visual-1#p023-step21"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step21.4",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 21,
+        "substep": "4"
+      },
+      "build_step_id": "build-text-1#p005-step21.4",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step21.4",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 21,
+        "visual_chunk_id": "build-visual-1#p023-step21",
+        "visual_page": 23,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p023-step21",
+        "page": 23,
+        "source_id": "build-visual-1",
+        "step": 21
+      },
+      "visual_unit_id": "build-visual-1#p023-step21"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step22.1",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p005-step22.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step22.1",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "visual_chunk_id": "build-visual-1#p024-step22",
+        "visual_page": 24,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p024-step22",
+        "page": 24,
+        "source_id": "build-visual-1",
+        "step": 22
+      },
+      "visual_unit_id": "build-visual-1#p024-step22"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step22.2",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p005-step22.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step22.2",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "visual_chunk_id": "build-visual-1#p024-step22",
+        "visual_page": 24,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p024-step22",
+        "page": 24,
+        "source_id": "build-visual-1",
+        "step": 22
+      },
+      "visual_unit_id": "build-visual-1#p024-step22"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step22.3",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p005-step22.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step22.3",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "visual_chunk_id": "build-visual-1#p024-step22",
+        "visual_page": 24,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p024-step22",
+        "page": 24,
+        "source_id": "build-visual-1",
+        "step": 22
+      },
+      "visual_unit_id": "build-visual-1#p024-step22"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step22.4",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "substep": "4"
+      },
+      "build_step_id": "build-text-1#p005-step22.4",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step22.4",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 22,
+        "visual_chunk_id": "build-visual-1#p024-step22",
+        "visual_page": 24,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p024-step22",
+        "page": 24,
+        "source_id": "build-visual-1",
+        "step": 22
+      },
+      "visual_unit_id": "build-visual-1#p024-step22"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step23",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 23,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p005-step23",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step23",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 23,
+        "visual_chunk_id": "build-visual-1#p026-step23",
+        "visual_page": 26,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p026-step23",
+        "page": 26,
+        "source_id": "build-visual-1",
+        "step": 23
+      },
+      "visual_unit_id": "build-visual-1#p026-step23"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step24",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 24,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p005-step24",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step24",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 24,
+        "visual_chunk_id": "build-visual-1#p027-step24",
+        "visual_page": 27,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p027-step24",
+        "page": 27,
+        "source_id": "build-visual-1",
+        "step": 24
+      },
+      "visual_unit_id": "build-visual-1#p027-step24"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step25",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 25,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p005-step25",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step25",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 25,
+        "visual_chunk_id": "build-visual-1#p028-step25",
+        "visual_page": 28,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p028-step25",
+        "page": 28,
+        "source_id": "build-visual-1",
+        "step": 25
+      },
+      "visual_unit_id": "build-visual-1#p028-step25"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step26.1",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p005-step26.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step26.1",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "visual_chunk_id": "build-visual-1#p029-step26",
+        "visual_page": 29,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p029-step26",
+        "page": 29,
+        "source_id": "build-visual-1",
+        "step": 26
+      },
+      "visual_unit_id": "build-visual-1#p029-step26"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step26.2",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p005-step26.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step26.2",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "visual_chunk_id": "build-visual-1#p029-step26",
+        "visual_page": 29,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p029-step26",
+        "page": 29,
+        "source_id": "build-visual-1",
+        "step": 26
+      },
+      "visual_unit_id": "build-visual-1#p029-step26"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step26.3",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p005-step26.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step26.3",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "visual_chunk_id": "build-visual-1#p029-step26",
+        "visual_page": 29,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p029-step26",
+        "page": 29,
+        "source_id": "build-visual-1",
+        "step": 26
+      },
+      "visual_unit_id": "build-visual-1#p029-step26"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step26.4",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "substep": "4"
+      },
+      "build_step_id": "build-text-1#p005-step26.4",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step26.4",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 26,
+        "visual_chunk_id": "build-visual-1#p029-step26",
+        "visual_page": 29,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p029-step26",
+        "page": 29,
+        "source_id": "build-visual-1",
+        "step": 26
+      },
+      "visual_unit_id": "build-visual-1#p029-step26"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step27",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 27,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p005-step27",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step27",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 27,
+        "visual_chunk_id": "build-visual-1#p030-step27",
+        "visual_page": 30,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p030-step27",
+        "page": 30,
+        "source_id": "build-visual-1",
+        "step": 27
+      },
+      "visual_unit_id": "build-visual-1#p030-step27"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p005-step28",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 28,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p005-step28",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p005-step28",
+        "page": 5,
+        "source_id": "build-text-1",
+        "step": 28,
+        "visual_chunk_id": "build-visual-1#p031-step28",
+        "visual_page": 31,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p031-step28",
+        "page": 31,
+        "source_id": "build-visual-1",
+        "step": 28
+      },
+      "visual_unit_id": "build-visual-1#p031-step28"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step29",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 29,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step29",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step29",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 29,
+        "visual_chunk_id": "build-visual-1#p032-step29",
+        "visual_page": 32,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p032-step29",
+        "page": 32,
+        "source_id": "build-visual-1",
+        "step": 29
+      },
+      "visual_unit_id": "build-visual-1#p032-step29"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step30.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 30,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p006-step30.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step30.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 30,
+        "visual_chunk_id": "build-visual-1#p033-step30",
+        "visual_page": 33,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p033-step30",
+        "page": 33,
+        "source_id": "build-visual-1",
+        "step": 30
+      },
+      "visual_unit_id": "build-visual-1#p033-step30"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step30.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 30,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p006-step30.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step30.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 30,
+        "visual_chunk_id": "build-visual-1#p033-step30",
+        "visual_page": 33,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p033-step30",
+        "page": 33,
+        "source_id": "build-visual-1",
+        "step": 30
+      },
+      "visual_unit_id": "build-visual-1#p033-step30"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step31.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 31,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p006-step31.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step31.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 31,
+        "visual_chunk_id": "build-visual-1#p034-step31",
+        "visual_page": 34,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p034-step31",
+        "page": 34,
+        "source_id": "build-visual-1",
+        "step": 31
+      },
+      "visual_unit_id": "build-visual-1#p034-step31"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step31.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 31,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p006-step31.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step31.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 31,
+        "visual_chunk_id": "build-visual-1#p034-step31",
+        "visual_page": 34,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p034-step31",
+        "page": 34,
+        "source_id": "build-visual-1",
+        "step": 31
+      },
+      "visual_unit_id": "build-visual-1#p034-step31"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step32",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 32,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step32",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step32",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 32,
+        "visual_chunk_id": "build-visual-1#p035-step32",
+        "visual_page": 35,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p035-step32",
+        "page": 35,
+        "source_id": "build-visual-1",
+        "step": 32
+      },
+      "visual_unit_id": "build-visual-1#p035-step32"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step33",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 33,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step33",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step33",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 33,
+        "visual_chunk_id": "build-visual-1#p036-step33",
+        "visual_page": 36,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p036-step33",
+        "page": 36,
+        "source_id": "build-visual-1",
+        "step": 33
+      },
+      "visual_unit_id": "build-visual-1#p036-step33"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step34.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 34,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p006-step34.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step34.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 34,
+        "visual_chunk_id": "build-visual-1#p037-step34",
+        "visual_page": 37,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p037-step34",
+        "page": 37,
+        "source_id": "build-visual-1",
+        "step": 34
+      },
+      "visual_unit_id": "build-visual-1#p037-step34"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step34.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 34,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p006-step34.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step34.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 34,
+        "visual_chunk_id": "build-visual-1#p037-step34",
+        "visual_page": 37,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p037-step34",
+        "page": 37,
+        "source_id": "build-visual-1",
+        "step": 34
+      },
+      "visual_unit_id": "build-visual-1#p037-step34"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step35.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 35,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p006-step35.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step35.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 35,
+        "visual_chunk_id": "build-visual-1#p038-step35",
+        "visual_page": 38,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p038-step35",
+        "page": 38,
+        "source_id": "build-visual-1",
+        "step": 35
+      },
+      "visual_unit_id": "build-visual-1#p038-step35"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step35.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 35,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p006-step35.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step35.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 35,
+        "visual_chunk_id": "build-visual-1#p038-step35",
+        "visual_page": 38,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p038-step35",
+        "page": 38,
+        "source_id": "build-visual-1",
+        "step": 35
+      },
+      "visual_unit_id": "build-visual-1#p038-step35"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step36",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 36,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step36",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step36",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 36,
+        "visual_chunk_id": "build-visual-1#p038-step36",
+        "visual_page": 38,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p038-step36",
+        "page": 38,
+        "source_id": "build-visual-1",
+        "step": 36
+      },
+      "visual_unit_id": "build-visual-1#p038-step36"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step37",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 37,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step37",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step37",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 37,
+        "visual_chunk_id": "build-visual-1#p038-step37",
+        "visual_page": 38,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p038-step37",
+        "page": 38,
+        "source_id": "build-visual-1",
+        "step": 37
+      },
+      "visual_unit_id": "build-visual-1#p038-step37"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step38.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 38,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p006-step38.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step38.1",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 38,
+        "visual_chunk_id": "build-visual-1#p039-step38",
+        "visual_page": 39,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p039-step38",
+        "page": 39,
+        "source_id": "build-visual-1",
+        "step": 38
+      },
+      "visual_unit_id": "build-visual-1#p039-step38"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step38.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 38,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p006-step38.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step38.2",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 38,
+        "visual_chunk_id": "build-visual-1#p039-step38",
+        "visual_page": 39,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p039-step38",
+        "page": 39,
+        "source_id": "build-visual-1",
+        "step": 38
+      },
+      "visual_unit_id": "build-visual-1#p039-step38"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step39",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 39,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step39",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step39",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 39,
+        "visual_chunk_id": "build-visual-1#p039-step39",
+        "visual_page": 39,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p039-step39",
+        "page": 39,
+        "source_id": "build-visual-1",
+        "step": 39
+      },
+      "visual_unit_id": "build-visual-1#p039-step39"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p006-step40",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 40,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p006-step40",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p006-step40",
+        "page": 6,
+        "source_id": "build-text-1",
+        "step": 40,
+        "visual_chunk_id": "build-visual-1#p039-step40",
+        "visual_page": 39,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p039-step40",
+        "page": 39,
+        "source_id": "build-visual-1",
+        "step": 40
+      },
+      "visual_unit_id": "build-visual-1#p039-step40"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step41.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 41,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p007-step41.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step41.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 41,
+        "visual_chunk_id": "build-visual-1#p040-step41",
+        "visual_page": 40,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p040-step41",
+        "page": 40,
+        "source_id": "build-visual-1",
+        "step": 41
+      },
+      "visual_unit_id": "build-visual-1#p040-step41"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step41.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 41,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p007-step41.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step41.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 41,
+        "visual_chunk_id": "build-visual-1#p040-step41",
+        "visual_page": 40,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p040-step41",
+        "page": 40,
+        "source_id": "build-visual-1",
+        "step": 41
+      },
+      "visual_unit_id": "build-visual-1#p040-step41"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step42",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 42,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p007-step42",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step42",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 42,
+        "visual_chunk_id": "build-visual-1#p040-step42",
+        "visual_page": 40,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p040-step42",
+        "page": 40,
+        "source_id": "build-visual-1",
+        "step": 42
+      },
+      "visual_unit_id": "build-visual-1#p040-step42"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step43",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 43,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p007-step43",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step43",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 43,
+        "visual_chunk_id": "build-visual-1#p041-step43",
+        "visual_page": 41,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p041-step43",
+        "page": 41,
+        "source_id": "build-visual-1",
+        "step": 43
+      },
+      "visual_unit_id": "build-visual-1#p041-step43"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step44",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 44,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p007-step44",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step44",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 44,
+        "visual_chunk_id": "build-visual-1#p042-step44",
+        "visual_page": 42,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p042-step44",
+        "page": 42,
+        "source_id": "build-visual-1",
+        "step": 44
+      },
+      "visual_unit_id": "build-visual-1#p042-step44"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step45",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 45,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p007-step45",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step45",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 45,
+        "visual_chunk_id": "build-visual-1#p043-step45",
+        "visual_page": 43,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p043-step45",
+        "page": 43,
+        "source_id": "build-visual-1",
+        "step": 45
+      },
+      "visual_unit_id": "build-visual-1#p043-step45"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step46.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 46,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p007-step46.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step46.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 46,
+        "visual_chunk_id": "build-visual-1#p044-step46",
+        "visual_page": 44,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p044-step46",
+        "page": 44,
+        "source_id": "build-visual-1",
+        "step": 46
+      },
+      "visual_unit_id": "build-visual-1#p044-step46"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step46.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 46,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p007-step46.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step46.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 46,
+        "visual_chunk_id": "build-visual-1#p044-step46",
+        "visual_page": 44,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p044-step46",
+        "page": 44,
+        "source_id": "build-visual-1",
+        "step": 46
+      },
+      "visual_unit_id": "build-visual-1#p044-step46"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step47.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 47,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p007-step47.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step47.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 47,
+        "visual_chunk_id": "build-visual-1#p045-step47",
+        "visual_page": 45,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p045-step47",
+        "page": 45,
+        "source_id": "build-visual-1",
+        "step": 47
+      },
+      "visual_unit_id": "build-visual-1#p045-step47"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step47.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 47,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p007-step47.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step47.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 47,
+        "visual_chunk_id": "build-visual-1#p045-step47",
+        "visual_page": 45,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p045-step47",
+        "page": 45,
+        "source_id": "build-visual-1",
+        "step": 47
+      },
+      "visual_unit_id": "build-visual-1#p045-step47"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step48.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 48,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p007-step48.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step48.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 48,
+        "visual_chunk_id": "build-visual-1#p046-step48",
+        "visual_page": 46,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p046-step48",
+        "page": 46,
+        "source_id": "build-visual-1",
+        "step": 48
+      },
+      "visual_unit_id": "build-visual-1#p046-step48"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step48.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 48,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p007-step48.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step48.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 48,
+        "visual_chunk_id": "build-visual-1#p046-step48",
+        "visual_page": 46,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p046-step48",
+        "page": 46,
+        "source_id": "build-visual-1",
+        "step": 48
+      },
+      "visual_unit_id": "build-visual-1#p046-step48"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step49",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 49,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p007-step49",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step49",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 49,
+        "visual_chunk_id": "build-visual-1#p047-step49",
+        "visual_page": 47,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p047-step49",
+        "page": 47,
+        "source_id": "build-visual-1",
+        "step": 49
+      },
+      "visual_unit_id": "build-visual-1#p047-step49"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step50.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 50,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p007-step50.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step50.1",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 50,
+        "visual_chunk_id": "build-visual-1#p048-step50",
+        "visual_page": 48,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p048-step50",
+        "page": 48,
+        "source_id": "build-visual-1",
+        "step": 50
+      },
+      "visual_unit_id": "build-visual-1#p048-step50"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step50.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 50,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p007-step50.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step50.2",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 50,
+        "visual_chunk_id": "build-visual-1#p048-step50",
+        "visual_page": 48,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p048-step50",
+        "page": 48,
+        "source_id": "build-visual-1",
+        "step": 50
+      },
+      "visual_unit_id": "build-visual-1#p048-step50"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step50.3",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 50,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p007-step50.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step50.3",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 50,
+        "visual_chunk_id": "build-visual-1#p048-step50",
+        "visual_page": 48,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p048-step50",
+        "page": 48,
+        "source_id": "build-visual-1",
+        "step": 50
+      },
+      "visual_unit_id": "build-visual-1#p048-step50"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p007-step51",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 51,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p007-step51",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p007-step51",
+        "page": 7,
+        "source_id": "build-text-1",
+        "step": 51,
+        "visual_chunk_id": "build-visual-1#p049-step51",
+        "visual_page": 49,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p049-step51",
+        "page": 49,
+        "source_id": "build-visual-1",
+        "step": 51
+      },
+      "visual_unit_id": "build-visual-1#p049-step51"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step52.1",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 52,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p008-step52.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step52.1",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 52,
+        "visual_chunk_id": "build-visual-1#p050-step52",
+        "visual_page": 50,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p050-step52",
+        "page": 50,
+        "source_id": "build-visual-1",
+        "step": 52
+      },
+      "visual_unit_id": "build-visual-1#p050-step52"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step52.2",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 52,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p008-step52.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step52.2",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 52,
+        "visual_chunk_id": "build-visual-1#p050-step52",
+        "visual_page": 50,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p050-step52",
+        "page": 50,
+        "source_id": "build-visual-1",
+        "step": 52
+      },
+      "visual_unit_id": "build-visual-1#p050-step52"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step53",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 53,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p008-step53",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step53",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 53,
+        "visual_chunk_id": "build-visual-1#p051-step53",
+        "visual_page": 51,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p051-step53",
+        "page": 51,
+        "source_id": "build-visual-1",
+        "step": 53
+      },
+      "visual_unit_id": "build-visual-1#p051-step53"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step54",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 54,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p008-step54",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step54",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 54,
+        "visual_chunk_id": "build-visual-1#p052-step54",
+        "visual_page": 52,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p052-step54",
+        "page": 52,
+        "source_id": "build-visual-1",
+        "step": 54
+      },
+      "visual_unit_id": "build-visual-1#p052-step54"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step55.1",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 55,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p008-step55.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step55.1",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 55,
+        "visual_chunk_id": "build-visual-1#p054-step55",
+        "visual_page": 54,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p054-step55",
+        "page": 54,
+        "source_id": "build-visual-1",
+        "step": 55
+      },
+      "visual_unit_id": "build-visual-1#p054-step55"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step55.2",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 55,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p008-step55.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step55.2",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 55,
+        "visual_chunk_id": "build-visual-1#p054-step55",
+        "visual_page": 54,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p054-step55",
+        "page": 54,
+        "source_id": "build-visual-1",
+        "step": 55
+      },
+      "visual_unit_id": "build-visual-1#p054-step55"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step56",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 56,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p008-step56",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step56",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 56,
+        "visual_chunk_id": "build-visual-1#p055-step56",
+        "visual_page": 55,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p055-step56",
+        "page": 55,
+        "source_id": "build-visual-1",
+        "step": 56
+      },
+      "visual_unit_id": "build-visual-1#p055-step56"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step57",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 57,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p008-step57",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step57",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 57,
+        "visual_chunk_id": "build-visual-1#p056-step57",
+        "visual_page": 56,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p056-step57",
+        "page": 56,
+        "source_id": "build-visual-1",
+        "step": 57
+      },
+      "visual_unit_id": "build-visual-1#p056-step57"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step58",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 58,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p008-step58",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step58",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 58,
+        "visual_chunk_id": "build-visual-1#p057-step58",
+        "visual_page": 57,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p057-step58",
+        "page": 57,
+        "source_id": "build-visual-1",
+        "step": 58
+      },
+      "visual_unit_id": "build-visual-1#p057-step58"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step59",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 59,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p008-step59",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step59",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 59,
+        "visual_chunk_id": "build-visual-1#p058-step59",
+        "visual_page": 58,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p058-step59",
+        "page": 58,
+        "source_id": "build-visual-1",
+        "step": 59
+      },
+      "visual_unit_id": "build-visual-1#p058-step59"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step60.1",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p008-step60.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step60.1",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "visual_chunk_id": "build-visual-1#p059-step60",
+        "visual_page": 59,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p059-step60",
+        "page": 59,
+        "source_id": "build-visual-1",
+        "step": 60
+      },
+      "visual_unit_id": "build-visual-1#p059-step60"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step60.2",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p008-step60.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step60.2",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "visual_chunk_id": "build-visual-1#p059-step60",
+        "visual_page": 59,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p059-step60",
+        "page": 59,
+        "source_id": "build-visual-1",
+        "step": 60
+      },
+      "visual_unit_id": "build-visual-1#p059-step60"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step60.3",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p008-step60.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step60.3",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "visual_chunk_id": "build-visual-1#p059-step60",
+        "visual_page": 59,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p059-step60",
+        "page": 59,
+        "source_id": "build-visual-1",
+        "step": 60
+      },
+      "visual_unit_id": "build-visual-1#p059-step60"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p008-step60.4",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "substep": "4"
+      },
+      "build_step_id": "build-text-1#p008-step60.4",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p008-step60.4",
+        "page": 8,
+        "source_id": "build-text-1",
+        "step": 60,
+        "visual_chunk_id": "build-visual-1#p059-step60",
+        "visual_page": 59,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p059-step60",
+        "page": 59,
+        "source_id": "build-visual-1",
+        "step": 60
+      },
+      "visual_unit_id": "build-visual-1#p059-step60"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p009-step61",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 61,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p009-step61",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p009-step61",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 61,
+        "visual_chunk_id": "build-visual-1#p060-step61",
+        "visual_page": 60,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p060-step61",
+        "page": 60,
+        "source_id": "build-visual-1",
+        "step": 61
+      },
+      "visual_unit_id": "build-visual-1#p060-step61"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p009-step62.1",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 62,
+        "substep": "1"
+      },
+      "build_step_id": "build-text-1#p009-step62.1",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p009-step62.1",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 62,
+        "visual_chunk_id": "build-visual-1#p061-step62",
+        "visual_page": 61,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p061-step62",
+        "page": 61,
+        "source_id": "build-visual-1",
+        "step": 62
+      },
+      "visual_unit_id": "build-visual-1#p061-step62"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p009-step62.2",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 62,
+        "substep": "2"
+      },
+      "build_step_id": "build-text-1#p009-step62.2",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p009-step62.2",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 62,
+        "visual_chunk_id": "build-visual-1#p061-step62",
+        "visual_page": 61,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p061-step62",
+        "page": 61,
+        "source_id": "build-visual-1",
+        "step": 62
+      },
+      "visual_unit_id": "build-visual-1#p061-step62"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p009-step62.3",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 62,
+        "substep": "3"
+      },
+      "build_step_id": "build-text-1#p009-step62.3",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p009-step62.3",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 62,
+        "visual_chunk_id": "build-visual-1#p061-step62",
+        "visual_page": 61,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p061-step62",
+        "page": 61,
+        "source_id": "build-visual-1",
+        "step": 62
+      },
+      "visual_unit_id": "build-visual-1#p061-step62"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-text-1#p009-step63",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 63,
+        "substep": null
+      },
+      "build_step_id": "build-text-1#p009-step63",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "chunk_id": "build-text-1#p009-step63",
+        "page": 9,
+        "source_id": "build-text-1",
+        "step": 63,
+        "visual_chunk_id": "build-visual-1#p062-step63",
+        "visual_page": 62,
+        "visual_source_id": "build-visual-1"
+      },
+      "review_state": "reviewed",
+      "visual_locator": {
+        "chunk_id": "build-visual-1#p062-step63",
+        "page": 62,
+        "source_id": "build-visual-1",
+        "step": 63
+      },
+      "visual_unit_id": "build-visual-1#p062-step63"
+    }
+  ]
+}

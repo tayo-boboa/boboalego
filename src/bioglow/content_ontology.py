@@ -1,0 +1,1284 @@
+"""Versioned curriculum content ontology contract and JSON loader."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, TypeGuard
+
+if TYPE_CHECKING:
+    from bioglow.vocabulary.registry import VocabularyRegistry
+
+JsonObject = dict[str, Any]
+
+PEDAGOGICAL_INTENTS = frozenset(
+    {
+        "orient_recall",
+        "define_explain",
+        "prompt_discussion",
+        "demonstrate",
+        "build_code",
+        "practice_apply",
+        "design_create",
+        "reflect_share",
+        "logistics_safety_cleanup",
+    }
+)
+ASSISTANT_INTENTS = frozenset(
+    {
+        "explain",
+        "locate",
+        "guide_procedure",
+        "summarize",
+        "prompt_reflection",
+        "brainstorm",
+        "compare",
+    }
+)
+GOVERNANCE_PRINCIPLES = frozenset(
+    {
+        "autonomy",
+        "beneficence",
+        "transparency/explainability",
+        "accountability",
+        "privacy/data protection",
+    }
+)
+REVIEW_STATES = frozenset(
+    {
+        "source_stated",
+        "extracted",
+        "reviewed",
+        "needs_review",
+        "unresolved",
+        "unknown",
+        "uncategorized",
+    }
+)
+AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
+UNKNOWN_AUDIENCE = "unknown"
+CONSUMER_USES = frozenset({"course_authoring", "child_game_suggestion"})
+APPROVED_SOURCE_STATES = frozenset({"approved"})
+APPROVED_REVIEW_STATES = frozenset({"source_stated", "reviewed"})
+CHILD_FACING_AUDIENCES = frozenset({"learner", "mixed"})
+CHILD_FACING_CLAIM_TYPES = frozenset({"source_stated", "reviewed"})
+VISUAL_CONTEXT_KINDS = frozenset({"instruction_derived", "visual_reviewed"})
+VISUAL_UNIT_TYPES = frozenset({"region", "diagram", "page"})
+EVIDENCE_SOURCE_KEYS = ("source_id", "doc_id", "source_hash")
+EVIDENCE_LOCATOR_KEYS = ("page", "step", "chunk_id", "span", "locator", "bbox")
+VISUAL_ROLES = frozenset(
+    {"process", "example", "map", "callout", "finished_result", "decorative"}
+)
+REGION_UNIT_TYPES = frozenset({"region", "diagram"})
+FACILITATION_STANCES = frozenset({"facilitator"})
+FACILITATION_MOVES = frozenset(
+    {
+        "ask_open_ended_question",
+        "guide_not_tell",
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration",
+        "model_core_values",
+        "celebrate_progress",
+        "keep_team_focused",
+        "step_in_when_needed",
+        "prompt_reflection",
+        "encourage_sharing",
+    }
+)
+FACILITATION_AVOID = frozenset({"give_answer", "take_over", "solve_for_child"})
+COVERAGE_STATUSES = frozenset(
+    {"covered", "not_applicable", "unavailable", "needs_review"}
+)
+UNIT_TYPES = frozenset(
+    {
+        "slide",
+        "page",
+        "build_step",
+        "transcript_window",
+        "link_section",
+        "region",
+        "diagram",
+    }
+)
+SOURCE_KINDS = frozenset(
+    {
+        "guide",
+        "slides",
+        "notebook",
+        "transcript",
+        "build",
+        "link",
+        "vision",
+        "supplemental",
+    }
+)
+AUTHORITY_ROLES = frozenset(
+    {
+        "curriculum_authority",
+        "instructional_delivery",
+        "student_task_source",
+        "build_authority",
+        "supplemental",
+        "program_purpose",
+    }
+)
+
+
+class ContentOntologyError(ValueError):
+    """Raised when a content ontology JSON document fails validation."""
+
+
+@dataclass(frozen=True)
+class Source:
+    source_id: str
+    kind: str
+    authority_role: str
+    label: str
+    source_hash: str
+    rights_status: str
+    approval_state: str
+    audience: str = UNKNOWN_AUDIENCE
+
+
+@dataclass(frozen=True)
+class Session:
+    session_id: str
+    number: int
+    title: str
+    outcome_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Outcome:
+    outcome_id: str
+    text: str
+    source_id: str
+    review_state: str
+    locator: JsonObject
+
+
+@dataclass(frozen=True)
+class PedagogicalIntent:
+    primary: str
+    secondary: tuple[str, ...]
+    what: str
+    how: str
+    sequence_role: str
+    learner_action: str
+    outcome_ids: tuple[str, ...]
+    no_direct_outcome: bool
+    no_direct_outcome_rationale: str | None
+
+
+@dataclass(frozen=True)
+class ContentUnit:
+    unit_id: str
+    unit_type: str
+    source_id: str
+    parent_id: str | None
+    locator: JsonObject
+    pedagogical_intent: PedagogicalIntent | None
+    assistant_intents: tuple[str, ...]
+    facilitation_moves: tuple[str, ...]
+    timing: JsonObject
+    review_state: str | None
+    visual_role: str | None
+    visual_message: str | None
+    bounds: JsonObject | None
+    audience: str = UNKNOWN_AUDIENCE
+
+
+@dataclass(frozen=True)
+class FacilitationPolicy:
+    stance: str
+    moves: tuple[str, ...]
+    avoid: tuple[str, ...]
+    evidence: JsonObject
+    review_state: str
+
+
+@dataclass(frozen=True)
+class GovernanceMapping:
+    principle: str
+    concern: str
+    safeguard: str
+    owner: str
+    review_state: str
+
+
+@dataclass(frozen=True)
+class CoverageEntry:
+    source_kind: str
+    status: str
+    reason: str
+    unit_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class VisualContextLink:
+    visual_unit_id: str
+    build_step_id: str
+    visual_locator: JsonObject
+    build_locator: JsonObject
+    context_kind: str
+    review_state: str
+    evidence: JsonObject
+
+
+@dataclass(frozen=True)
+class EligibleRecord:
+    record_id: str
+    record_type: str
+    source_id: str
+    authority_role: str
+    locator: JsonObject
+    audience: str
+    review_state: str
+    claim_type: str | None
+    context_kind: str | None
+    session_ids: tuple[str, ...]
+    provenance: JsonObject
+    source_kind: str = ""
+    supplemental: bool = False
+
+
+@dataclass(frozen=True)
+class ExcludedRecord:
+    record_id: str
+    record_type: str
+    reason_code: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class ContentBatch:
+    consumer: str
+    source_ids: tuple[str, ...]
+    eligible: tuple[EligibleRecord, ...]
+    excluded: tuple[ExcludedRecord, ...]
+    coverage: tuple[CoverageEntry, ...]
+
+
+@dataclass(frozen=True)
+class ContentOntology:
+    schema_version: str
+    program_purpose: str
+    sources: tuple[Source, ...]
+    sessions: tuple[Session, ...]
+    outcomes: tuple[Outcome, ...]
+    units: tuple[ContentUnit, ...]
+    governance: tuple[GovernanceMapping, ...]
+    facilitation: FacilitationPolicy | None
+    coverage: tuple[CoverageEntry, ...]
+    visual_context_links: tuple[VisualContextLink, ...] = ()
+
+    def audience_for_source(self, source_id: str) -> str:
+        """Return a source's declared default audience, or unknown."""
+        for source in self.sources:
+            if source.source_id == source_id:
+                return source.audience
+        return UNKNOWN_AUDIENCE
+
+    def effective_audience(self, unit_id: str) -> str:
+        """Resolve a unit override, then its source default, then unknown."""
+        for unit in self.units:
+            if unit.unit_id == unit_id:
+                if unit.audience != UNKNOWN_AUDIENCE:
+                    return unit.audience
+                return self.audience_for_source(unit.source_id)
+        raise KeyError(unit_id)
+
+
+def _as_list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _audience_value(value: Any) -> str:
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return UNKNOWN_AUDIENCE
+    return str(value)
+
+
+def _version_tuple(value: str) -> tuple[int, int]:
+    match = re.match(r"^(\d+)\.(\d+)", value.strip())
+    if match is None:
+        return (0, 0)
+    return (int(match.group(1)), int(match.group(2)))
+
+
+def _supports_1_2(schema_version: str) -> bool:
+    return _version_tuple(schema_version) >= (1, 2)
+
+
+def _append_duplicate_problems(problems: list[str], label: str, values: list[str]) -> None:
+    seen: set[str] = set()
+    for value in values:
+        if value in seen:
+            problems.append(f"duplicate {label} {value!r}")
+        seen.add(value)
+
+
+def _bounds_problems(unit_id: str, bounds: JsonObject) -> list[str]:
+    """Validate normalized slide-relative bounds in the inclusive range 0..1."""
+    problems: list[str] = []
+    for key in ("x", "y", "width", "height"):
+        value = bounds.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            problems.append(f"unit {unit_id!r}: bounds missing numeric {key}")
+    if problems:
+        return problems
+    x = float(bounds["x"])
+    y = float(bounds["y"])
+    width = float(bounds["width"])
+    height = float(bounds["height"])
+    for key, value in (("x", x), ("y", y), ("width", width), ("height", height)):
+        if not 0 <= value <= 1:
+            problems.append(f"unit {unit_id!r}: bounds {key} out of range")
+    if width <= 0:
+        problems.append(f"unit {unit_id!r}: bounds width must be positive")
+    if height <= 0:
+        problems.append(f"unit {unit_id!r}: bounds height must be positive")
+    if x + width > 1 + 1e-9:
+        problems.append(f"unit {unit_id!r}: bounds exceed slide horizontally")
+    if y + height > 1 + 1e-9:
+        problems.append(f"unit {unit_id!r}: bounds exceed slide vertically")
+    return problems
+
+
+def _as_dict(value: Any) -> JsonObject:
+    return value if isinstance(value, dict) else {}
+
+
+def _is_number(value: Any) -> TypeGuard[int | float]:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _locator_problems(
+    unit_id: str, unit_type: str, locator: JsonObject
+) -> list[str]:
+    """Validate the source locator keys required by a unit type."""
+    problems: list[str] = []
+    if unit_type in {"slide", "region", "diagram"} and not _is_number(
+        locator.get("slide")
+    ):
+        problems.append(f"unit {unit_id!r}: locator missing numeric slide")
+    if unit_type in {"page", "build_step"} and not _is_number(locator.get("page")):
+        problems.append(f"unit {unit_id!r}: locator missing numeric page")
+    if unit_type == "build_step":
+        step = locator.get("step")
+        if step is None or (isinstance(step, str) and not step.strip()):
+            problems.append(f"unit {unit_id!r}: locator missing step")
+    if unit_type == "transcript_window":
+        start = locator.get("start")
+        end = locator.get("end")
+        if not _is_number(start):
+            problems.append(f"unit {unit_id!r}: locator missing numeric start")
+        if not _is_number(end):
+            problems.append(f"unit {unit_id!r}: locator missing numeric end")
+        if _is_number(start) and _is_number(end):
+            if float(start) < 0:
+                problems.append(f"unit {unit_id!r}: locator start must be non-negative")
+            if float(start) >= float(end):
+                problems.append(
+                    f"unit {unit_id!r}: locator start must precede end"
+                )
+    return problems
+
+
+def _load_intent(value: Any) -> PedagogicalIntent | None:
+    raw = _as_dict(value)
+    if not raw:
+        return None
+    secondary = raw.get("secondary")
+    outcome_ids = raw.get("outcome_ids")
+    return PedagogicalIntent(
+        primary=str(raw.get("primary", "")),
+        secondary=tuple(str(item) for item in _as_list(secondary)),
+        what=str(raw.get("what", "")),
+        how=str(raw.get("how", "")),
+        sequence_role=str(raw.get("sequence_role", "")),
+        learner_action=str(raw.get("learner_action", "")),
+        outcome_ids=tuple(str(item) for item in _as_list(outcome_ids)),
+        no_direct_outcome=bool(raw.get("no_direct_outcome", False)),
+        no_direct_outcome_rationale=(
+            str(raw["no_direct_outcome_rationale"])
+            if raw.get("no_direct_outcome_rationale") is not None
+            else None
+        ),
+    )
+
+
+def _load_facilitation(value: Any) -> FacilitationPolicy | None:
+    raw = _as_dict(value)
+    if not raw:
+        return None
+    return FacilitationPolicy(
+        stance=str(raw.get("stance", "")),
+        moves=tuple(str(item) for item in _as_list(raw.get("moves"))),
+        avoid=tuple(str(item) for item in _as_list(raw.get("avoid"))),
+        evidence=_as_dict(raw.get("evidence")),
+        review_state=str(raw.get("review_state", "")),
+    )
+
+
+def _load_units(value: Any) -> tuple[ContentUnit, ...]:
+    units: list[ContentUnit] = []
+    for item in _as_list(value):
+        raw = _as_dict(item)
+        assistant_intents = raw.get("assistant_intents")
+        facilitation_moves = raw.get("facilitation_moves")
+        bounds = raw.get("bounds")
+        units.append(
+            ContentUnit(
+                unit_id=str(raw.get("unit_id", "")),
+                unit_type=str(raw.get("unit_type", "")),
+                source_id=str(raw.get("source_id", "")),
+                parent_id=str(raw["parent_id"]) if raw.get("parent_id") is not None else None,
+                locator=_as_dict(raw.get("locator")),
+                pedagogical_intent=_load_intent(raw.get("pedagogical_intent")),
+                assistant_intents=tuple(str(i) for i in _as_list(assistant_intents)),
+                facilitation_moves=tuple(str(i) for i in _as_list(facilitation_moves)),
+                timing=_as_dict(raw.get("timing")),
+                review_state=(
+                    str(raw["review_state"]) if raw.get("review_state") is not None else None
+                ),
+                visual_role=str(raw["visual_role"]) if raw.get("visual_role") else None,
+                visual_message=str(raw["visual_message"]) if raw.get("visual_message") else None,
+                bounds=_as_dict(bounds) if isinstance(bounds, dict) else None,
+                audience=_audience_value(raw.get("audience")),
+            )
+        )
+    return tuple(units)
+
+
+def _load_visual_context_links(value: Any) -> tuple[VisualContextLink, ...]:
+    links: list[VisualContextLink] = []
+    for item in _as_list(value):
+        raw = _as_dict(item)
+        links.append(
+            VisualContextLink(
+                visual_unit_id=str(raw.get("visual_unit_id", "")),
+                build_step_id=str(raw.get("build_step_id", "")),
+                visual_locator=_as_dict(raw.get("visual_locator")),
+                build_locator=_as_dict(raw.get("build_locator")),
+                context_kind=str(raw.get("context_kind", "")),
+                review_state=str(raw.get("review_state", "")),
+                evidence=_as_dict(raw.get("evidence")),
+            )
+        )
+    return tuple(links)
+
+
+def _evidence_problems(label: str, evidence: JsonObject) -> list[str]:
+    problems: list[str] = []
+    if not evidence:
+        return [f"{label}: missing evidence"]
+    if not any(evidence.get(key) for key in EVIDENCE_SOURCE_KEYS):
+        problems.append(
+            f"{label}: evidence must identify a source via one of "
+            f"{list(EVIDENCE_SOURCE_KEYS)}"
+        )
+    if not any(evidence.get(key) for key in EVIDENCE_LOCATOR_KEYS):
+        problems.append(
+            f"{label}: evidence must include a locator via one of "
+            f"{list(EVIDENCE_LOCATOR_KEYS)}"
+        )
+    return problems
+
+
+def load_content_ontology(path: Path) -> ContentOntology:
+    """Parse and validate a content ontology JSON document into a graph."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ContentOntologyError("Content ontology must contain a JSON object.")
+
+    problems: list[str] = []
+    schema_version = str(raw.get("schema_version", ""))
+    if not schema_version.strip():
+        problems.append("missing schema_version")
+    supports_1_2 = _supports_1_2(schema_version)
+
+    sources = tuple(
+        Source(
+            source_id=str(item.get("source_id", "")),
+            kind=str(item.get("kind", "")),
+            authority_role=str(item.get("authority_role", "")),
+            label=str(item.get("label", "")),
+            source_hash=str(item.get("source_hash", "")),
+            rights_status=str(item.get("rights_status", "")),
+            approval_state=str(item.get("approval_state", "")),
+            audience=_audience_value(item.get("audience")),
+        )
+        for item in _as_list(raw.get("sources"))
+        if isinstance(item, dict)
+    )
+    sessions = tuple(
+        Session(
+            session_id=str(item.get("session_id", "")),
+            number=int(item.get("number", 0)),
+            title=str(item.get("title", "")),
+            outcome_ids=tuple(str(o) for o in _as_list(item.get("outcome_ids"))),
+        )
+        for item in _as_list(raw.get("sessions"))
+        if isinstance(item, dict)
+    )
+    outcomes = tuple(
+        Outcome(
+            outcome_id=str(item.get("outcome_id", "")),
+            text=str(item.get("text", "")),
+            source_id=str(item.get("source_id", "")),
+            review_state=str(item.get("review_state", "")),
+            locator=_as_dict(item.get("locator")),
+        )
+        for item in _as_list(raw.get("outcomes"))
+        if isinstance(item, dict)
+    )
+    governance = tuple(
+        GovernanceMapping(
+            principle=str(item.get("principle", "")),
+            concern=str(item.get("concern", "")),
+            safeguard=str(item.get("safeguard", "")),
+            owner=str(item.get("owner", "")),
+            review_state=str(item.get("review_state", "")),
+        )
+        for item in _as_list(raw.get("governance"))
+        if isinstance(item, dict)
+    )
+    units = _load_units(raw.get("units"))
+    facilitation = _load_facilitation(raw.get("facilitation"))
+    visual_context_links = _load_visual_context_links(raw.get("visual_context_links"))
+    coverage = tuple(
+        CoverageEntry(
+            source_kind=str(item.get("source_kind", "")),
+            status=str(item.get("status", "")),
+            reason=str(item.get("reason", "")),
+            unit_ids=tuple(str(u) for u in _as_list(item.get("unit_ids"))),
+        )
+        for item in _as_list(raw.get("coverage"))
+        if isinstance(item, dict)
+    )
+
+    source_ids = [source.source_id for source in sources]
+    outcome_ids = {outcome.outcome_id for outcome in outcomes}
+    unit_ids = [unit.unit_id for unit in units]
+    units_by_id = {unit.unit_id: unit for unit in units}
+
+    _append_duplicate_problems(problems, "source_id", source_ids)
+    _append_duplicate_problems(problems, "unit_id", unit_ids)
+    _append_duplicate_problems(problems, "outcome_id", [o.outcome_id for o in outcomes])
+    _append_duplicate_problems(problems, "session_id", [s.session_id for s in sessions])
+    for unit_id in unit_ids:
+        if not unit_id:
+            problems.append("unit: missing or empty unit_id")
+    source_id_set = set(source_ids)
+
+    for source in sources:
+        if not source.source_id.strip():
+            problems.append("source: missing or empty source_id")
+        if not source.source_hash.strip():
+            problems.append(
+                f"source {source.source_id!r}: missing content hash"
+            )
+        if source.kind not in SOURCE_KINDS:
+            problems.append(f"source {source.source_id!r}: invalid kind {source.kind!r}")
+        if source.kind == "supplemental" and not supports_1_2:
+            problems.append(
+                f"source {source.source_id!r}: supplemental kind requires "
+                "ontology 1.2"
+            )
+        if source.authority_role not in AUTHORITY_ROLES:
+            problems.append(
+                f"source {source.source_id!r}: invalid authority_role "
+                f"{source.authority_role!r}"
+            )
+        if source.audience != UNKNOWN_AUDIENCE and source.audience not in AUDIENCES:
+            problems.append(
+                f"source {source.source_id!r}: invalid audience {source.audience!r}"
+            )
+        if source.audience == "caregiver" and not supports_1_2:
+            problems.append(
+                f"source {source.source_id!r}: caregiver audience requires "
+                "ontology 1.2"
+            )
+
+    for unit in units:
+        if unit.unit_type not in UNIT_TYPES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid unit_type {unit.unit_type!r}"
+            )
+        if unit.audience != UNKNOWN_AUDIENCE and unit.audience not in AUDIENCES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid audience {unit.audience!r}"
+            )
+        if unit.audience == "caregiver" and not supports_1_2:
+            problems.append(
+                f"unit {unit.unit_id!r}: caregiver audience requires "
+                "ontology 1.2"
+            )
+        problems.extend(
+            _locator_problems(unit.unit_id, unit.unit_type, unit.locator)
+        )
+        if unit.source_id and unit.source_id not in source_id_set:
+            problems.append(
+                f"unit {unit.unit_id!r}: dangling source reference {unit.source_id!r}"
+            )
+        if unit.parent_id is not None and unit.parent_id not in set(unit_ids):
+            problems.append(
+                f"unit {unit.unit_id!r}: dangling parent reference {unit.parent_id!r}"
+            )
+        parent = units_by_id.get(unit.parent_id) if unit.parent_id is not None else None
+        if unit.unit_type == "region" and parent is not None:
+            if parent.unit_type != "slide":
+                problems.append(
+                    f"unit {unit.unit_id!r}: region parent must be a slide"
+                )
+            if unit.locator.get("slide") != parent.locator.get("slide"):
+                problems.append(
+                    f"unit {unit.unit_id!r}: region locator must match parent slide"
+                )
+        if unit.unit_type == "diagram" and parent is not None:
+            if parent.unit_type != "region":
+                problems.append(
+                    f"unit {unit.unit_id!r}: diagram parent must be a region"
+                )
+            if unit.locator.get("slide") != parent.locator.get("slide"):
+                problems.append(
+                    f"unit {unit.unit_id!r}: diagram locator must match parent slide"
+                )
+        intent = unit.pedagogical_intent
+        if unit.unit_type == "slide" and (intent is None or not intent.primary):
+            problems.append(f"unit {unit.unit_id!r}: slide missing primary intent")
+        if intent is not None:
+            for outcome_id in intent.outcome_ids:
+                if outcome_id not in outcome_ids:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: dangling outcome reference "
+                        f"{outcome_id!r}"
+                    )
+    for session in sessions:
+        for outcome_id in session.outcome_ids:
+            if outcome_id not in outcome_ids:
+                problems.append(
+                    f"session {session.session_id!r}: dangling outcome reference "
+                    f"{outcome_id!r}"
+                )
+
+    _append_duplicate_problems(
+        problems,
+        "visual context link",
+        [
+            f"{link.visual_unit_id}->{link.build_step_id}"
+            for link in visual_context_links
+        ],
+    )
+    for link in visual_context_links:
+        label = f"visual context link {link.visual_unit_id!r}->{link.build_step_id!r}"
+        visual_unit = units_by_id.get(link.visual_unit_id)
+        if visual_unit is None:
+            problems.append(
+                f"{label}: dangling visual_unit_id {link.visual_unit_id!r}"
+            )
+        elif visual_unit.unit_type not in VISUAL_UNIT_TYPES:
+            problems.append(
+                f"{label}: visual unit must be one of {sorted(VISUAL_UNIT_TYPES)}"
+            )
+        build_step = units_by_id.get(link.build_step_id)
+        if build_step is None:
+            problems.append(
+                f"{label}: dangling build_step_id {link.build_step_id!r}"
+            )
+        elif build_step.unit_type != "build_step":
+            problems.append(f"{label}: build step unit must have unit_type 'build_step'")
+        if not link.visual_locator:
+            problems.append(f"{label}: missing visual locator")
+        if not link.build_locator:
+            problems.append(f"{label}: missing build locator")
+        if link.context_kind not in VISUAL_CONTEXT_KINDS:
+            problems.append(f"{label}: invalid context_kind {link.context_kind!r}")
+        if link.review_state not in REVIEW_STATES:
+            problems.append(
+                f"{label}: invalid review_state {link.review_state!r}"
+            )
+        problems.extend(_evidence_problems(label, link.evidence))
+
+    for outcome in outcomes:
+        if outcome.source_id not in source_id_set:
+            problems.append(
+                f"outcome {outcome.outcome_id!r}: dangling source reference "
+                f"{outcome.source_id!r}"
+            )
+        if outcome.review_state not in REVIEW_STATES:
+            problems.append(
+                f"outcome {outcome.outcome_id!r}: invalid review_state "
+                f"{outcome.review_state!r}"
+            )
+    for unit in units:
+        intent = unit.pedagogical_intent
+        if intent is not None:
+            if intent.primary not in PEDAGOGICAL_INTENTS:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid primary pedagogical intent "
+                    f"{intent.primary!r}"
+                )
+            for secondary in intent.secondary:
+                if secondary not in PEDAGOGICAL_INTENTS:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: invalid secondary pedagogical intent "
+                        f"{secondary!r}"
+                    )
+        for assistant_intent in unit.assistant_intents:
+            if assistant_intent not in ASSISTANT_INTENTS:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid assistant intent "
+                    f"{assistant_intent!r}"
+                )
+        for move in unit.facilitation_moves:
+            if move not in FACILITATION_MOVES:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid facilitation move {move!r}"
+                )
+        if unit.review_state is not None and unit.review_state not in REVIEW_STATES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid review_state {unit.review_state!r}"
+            )
+        if unit.unit_type in REGION_UNIT_TYPES and unit.parent_id is None:
+            problems.append(f"unit {unit.unit_id!r}: {unit.unit_type} without parent")
+        if unit.unit_type in REGION_UNIT_TYPES:
+            if unit.visual_role is None:
+                problems.append(
+                    f"unit {unit.unit_id!r}: {unit.unit_type} missing visual_role"
+                )
+            if unit.bounds is None:
+                problems.append(f"unit {unit.unit_id!r}: visual region missing bounds")
+            for locator_field in ("slide", "shape_name", "chunk_id", "bbox"):
+                if locator_field not in unit.locator:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: visual locator missing {locator_field}"
+                    )
+            source_bbox = unit.locator.get("bbox")
+            if isinstance(source_bbox, dict):
+                problems.extend(_bounds_problems(unit.unit_id, source_bbox))
+        if unit.visual_role is not None and unit.visual_role not in VISUAL_ROLES:
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid visual_role {unit.visual_role!r}"
+            )
+        if unit.unit_type in REGION_UNIT_TYPES:
+            if unit.visual_role == "decorative":
+                if unit.visual_message is not None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: decorative region must not carry a message"
+                    )
+                if unit.pedagogical_intent is not None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: decorative region must not carry an intent"
+                    )
+            elif unit.visual_role is not None:
+                if not unit.visual_message or not unit.visual_message.strip():
+                    problems.append(
+                        f"unit {unit.unit_id!r}: meaningful visual missing message"
+                    )
+                if unit.pedagogical_intent is None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: meaningful visual missing outcome links"
+                    )
+                elif unit.pedagogical_intent.no_direct_outcome:
+                    if unit.pedagogical_intent.outcome_ids:
+                        problems.append(
+                            f"unit {unit.unit_id!r}: no-direct-outcome visual "
+                            "must not list outcome links"
+                        )
+                    if not (
+                        unit.pedagogical_intent.no_direct_outcome_rationale or ""
+                    ).strip():
+                        problems.append(
+                            f"unit {unit.unit_id!r}: no-direct-outcome visual "
+                            "requires rationale"
+                        )
+                elif not unit.pedagogical_intent.outcome_ids:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: meaningful visual needs an outcome link"
+                    )
+        if unit.bounds is not None:
+            problems.extend(_bounds_problems(unit.unit_id, unit.bounds))
+        for field in ("source_stated_seconds", "estimate_seconds"):
+            value = unit.timing.get(field)
+            if value is None:
+                continue
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+                problems.append(f"unit {unit.unit_id!r}: invalid timing {field}")
+    for mapping in governance:
+        if mapping.principle not in GOVERNANCE_PRINCIPLES:
+            problems.append(f"governance: unselected principle {mapping.principle!r}")
+        for field in ("concern", "safeguard", "owner"):
+            if not getattr(mapping, field).strip():
+                problems.append(f"governance {mapping.principle!r}: missing {field}")
+        if mapping.review_state not in REVIEW_STATES:
+            problems.append(
+                f"governance {mapping.principle!r}: invalid review_state "
+                f"{mapping.review_state!r}"
+            )
+
+    if facilitation is not None:
+        if facilitation.stance not in FACILITATION_STANCES:
+            problems.append(f"facilitation: invalid stance {facilitation.stance!r}")
+        for move in facilitation.moves:
+            if move not in FACILITATION_MOVES:
+                problems.append(f"facilitation: invalid move {move!r}")
+        for behavior in facilitation.avoid:
+            if behavior not in FACILITATION_AVOID:
+                problems.append(f"facilitation: invalid avoid behavior {behavior!r}")
+        if not facilitation.evidence:
+            problems.append("facilitation: missing evidence")
+        if facilitation.review_state not in REVIEW_STATES:
+            problems.append(
+                f"facilitation: invalid review_state {facilitation.review_state!r}"
+            )
+
+    _append_duplicate_problems(
+        problems, "coverage source_kind", [entry.source_kind for entry in coverage]
+    )
+    for entry in coverage:
+        if entry.source_kind not in SOURCE_KINDS:
+            problems.append(f"coverage: invalid source_kind {entry.source_kind!r}")
+        if entry.status not in COVERAGE_STATUSES:
+            problems.append(
+                f"coverage {entry.source_kind!r}: invalid status {entry.status!r}"
+            )
+        if not entry.reason.strip():
+            problems.append(f"coverage {entry.source_kind!r}: missing reason")
+        for reference in entry.unit_ids:
+            if reference not in set(unit_ids):
+                problems.append(
+                    f"coverage {entry.source_kind!r}: dangling unit reference "
+                    f"{reference!r}"
+                )
+
+    if problems:
+        raise ContentOntologyError("; ".join(problems))
+
+    return ContentOntology(
+        schema_version=str(raw.get("schema_version", "")),
+        program_purpose=str(raw.get("program_purpose", "")),
+        sources=sources,
+        sessions=sessions,
+        outcomes=outcomes,
+        units=units,
+        governance=governance,
+        facilitation=facilitation,
+        coverage=coverage,
+        visual_context_links=visual_context_links,
+    )
+
+
+def _is_supplemental(source: Source | None) -> bool:
+    return bool(
+        source is not None
+        and (source.kind == "supplemental" or source.authority_role == "supplemental")
+    )
+
+
+def _record_eligibility(
+    *,
+    consumer: str,
+    source: Source | None,
+    audience: str,
+    review_state: str,
+    claim_type: str | None,
+) -> tuple[str, str] | None:
+    """Return ``(reason_code, reason)`` when a record is ineligible."""
+    if source is None:
+        return ("source_not_approved", "source record is missing")
+    if source.approval_state not in APPROVED_SOURCE_STATES:
+        return (
+            "source_not_approved",
+            f"source {source.source_id!r} approval_state is "
+            f"{source.approval_state!r}",
+        )
+    if consumer == "child_game_suggestion":
+        if audience == UNKNOWN_AUDIENCE:
+            return (
+                "audience_unknown",
+                "unknown audience is not eligible for child-facing use",
+            )
+        if audience not in CHILD_FACING_AUDIENCES:
+            return (
+                "audience_disallowed",
+                f"audience {audience!r} is not eligible for child-facing use",
+            )
+    if review_state not in APPROVED_REVIEW_STATES:
+        return (
+            "claim_not_approved",
+            f"review_state {review_state!r} is not approved",
+        )
+    if claim_type is not None:
+        if claim_type == "derived":
+            if review_state != "reviewed":
+                return (
+                    "claim_not_approved",
+                    "derived claim requires reviewed inputs",
+                )
+        elif claim_type not in CHILD_FACING_CLAIM_TYPES:
+            return (
+                "claim_not_approved",
+                f"claim_type {claim_type!r} is not approved",
+            )
+    return None
+
+
+def _evidence_source_id(value: JsonObject) -> str:
+    for key in EVIDENCE_SOURCE_KEYS:
+        if value.get(key):
+            return str(value[key])
+    return ""
+
+
+def release_content_batch(
+    ontology: ContentOntology,
+    *,
+    consumer: str,
+    source_ids: Sequence[str] | None = None,
+    vocabulary: VocabularyRegistry | None = None,
+) -> ContentBatch:
+    """Release the eligible records of a source batch for one consumer use."""
+    if consumer not in CONSUMER_USES:
+        raise ValueError(
+            f"Unsupported consumer {consumer!r}; expected one of "
+            f"{sorted(CONSUMER_USES)}."
+        )
+    sources_by_id = {source.source_id: source for source in ontology.sources}
+    requested = (
+        tuple(dict.fromkeys(str(source_id) for source_id in source_ids))
+        if source_ids is not None
+        else tuple(sources_by_id)
+    )
+    batch_sources = set(requested)
+
+    eligible: list[EligibleRecord] = []
+    excluded: list[ExcludedRecord] = []
+
+    for unit in ontology.units:
+        if source_ids is not None and unit.source_id not in batch_sources:
+            continue
+        source = sources_by_id.get(unit.source_id)
+        audience = ontology.effective_audience(unit.unit_id)
+        review_state = unit.review_state or "unknown"
+        suppression = _record_eligibility(
+            consumer=consumer,
+            source=source,
+            audience=audience,
+            review_state=review_state,
+            claim_type=None,
+        )
+        if suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=unit.unit_id,
+                    record_type="content_unit",
+                    reason_code=suppression[0],
+                    reason=suppression[1],
+                )
+            )
+            continue
+        eligible.append(
+            EligibleRecord(
+                record_id=unit.unit_id,
+                record_type="content_unit",
+                source_id=unit.source_id,
+                authority_role=source.authority_role if source is not None else "",
+                locator=dict(unit.locator),
+                audience=audience,
+                review_state=review_state,
+                claim_type=None,
+                context_kind=None,
+                session_ids=(),
+                provenance={
+                    "source_id": unit.source_id,
+                    "locator": dict(unit.locator),
+                },
+                source_kind=source.kind if source is not None else "",
+                supplemental=_is_supplemental(source),
+            )
+        )
+
+    units_by_id = {unit.unit_id: unit for unit in ontology.units}
+    for link in ontology.visual_context_links:
+        visual_unit = units_by_id[link.visual_unit_id]
+        build_unit = units_by_id[link.build_step_id]
+        if (
+            source_ids is not None
+            and (
+                visual_unit.source_id not in batch_sources
+                or build_unit.source_id not in batch_sources
+            )
+        ):
+            continue
+        record_id = f"{link.visual_unit_id}->{link.build_step_id}"
+        endpoint_suppression: tuple[str, str] | None = None
+        for endpoint in (visual_unit, build_unit):
+            endpoint_suppression = _record_eligibility(
+                consumer=consumer,
+                source=sources_by_id.get(endpoint.source_id),
+                audience=ontology.effective_audience(endpoint.unit_id),
+                review_state=endpoint.review_state or "unknown",
+                claim_type=None,
+            )
+            if endpoint_suppression is not None:
+                break
+        if endpoint_suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=record_id,
+                    record_type="visual_context_link",
+                    reason_code="endpoint_not_eligible",
+                    reason=endpoint_suppression[1],
+                )
+            )
+            continue
+        visual_source = sources_by_id.get(visual_unit.source_id)
+        visual_audience = ontology.effective_audience(visual_unit.unit_id)
+        link_suppression = _record_eligibility(
+            consumer=consumer,
+            source=visual_source,
+            audience=visual_audience,
+            review_state=link.review_state,
+            claim_type=None,
+        )
+        if link_suppression is not None:
+            excluded.append(
+                ExcludedRecord(
+                    record_id=record_id,
+                    record_type="visual_context_link",
+                    reason_code=link_suppression[0],
+                    reason=link_suppression[1],
+                )
+            )
+            continue
+        eligible.append(
+            EligibleRecord(
+                record_id=record_id,
+                record_type="visual_context_link",
+                source_id=visual_unit.source_id,
+                authority_role=(
+                    visual_source.authority_role if visual_source is not None else ""
+                ),
+                locator=dict(link.visual_locator),
+                audience=visual_audience,
+                review_state=link.review_state,
+                claim_type=None,
+                context_kind=link.context_kind,
+                session_ids=(),
+                provenance={
+                    "visual_unit_id": link.visual_unit_id,
+                    "build_step_id": link.build_step_id,
+                    "visual_locator": dict(link.visual_locator),
+                    "build_locator": dict(link.build_locator),
+                    "evidence": dict(link.evidence),
+                },
+                source_kind=(
+                    visual_source.kind if visual_source is not None else ""
+                ),
+                supplemental=_is_supplemental(visual_source),
+            )
+        )
+
+    if vocabulary is not None:
+        eligible_occurrence_ids: set[str] = set()
+        for occurrence in vocabulary.occurrences:
+            provenance = dict(occurrence.provenance)
+            source_id = _evidence_source_id(provenance)
+            if source_id not in batch_sources:
+                continue
+            source = sources_by_id.get(source_id)
+            audience = ontology.audience_for_source(source_id)
+            suppression = _record_eligibility(
+                consumer=consumer,
+                source=source,
+                audience=audience,
+                review_state=occurrence.review_state,
+                claim_type=None,
+            )
+            if suppression is not None:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=occurrence.occurrence_id,
+                        record_type="part_occurrence",
+                        reason_code=suppression[0],
+                        reason=suppression[1],
+                    )
+                )
+                continue
+            session_ids = (
+                vocabulary.session_ids_for_step(occurrence.step)
+                if occurrence.step is not None
+                else ()
+            )
+            eligible.append(
+                EligibleRecord(
+                    record_id=occurrence.occurrence_id,
+                    record_type="part_occurrence",
+                    source_id=source_id,
+                    authority_role=(
+                        source.authority_role if source is not None else ""
+                    ),
+                    locator=provenance,
+                    audience=audience,
+                    review_state=occurrence.review_state,
+                    claim_type=None,
+                    context_kind=None,
+                    session_ids=session_ids,
+                    provenance=provenance,
+                    source_kind=source.kind if source is not None else "",
+                    supplemental=_is_supplemental(source),
+                )
+            )
+            eligible_occurrence_ids.add(occurrence.occurrence_id)
+
+        for claim in vocabulary.function_claims:
+            evidence = dict(claim.evidence)
+            source_id = _evidence_source_id(evidence)
+            if source_id not in batch_sources:
+                continue
+            source = sources_by_id.get(source_id)
+            audience = ontology.audience_for_source(source_id)
+            suppression = _record_eligibility(
+                consumer=consumer,
+                source=source,
+                audience=audience,
+                review_state=claim.review_state,
+                claim_type=claim.claim_type,
+            )
+            if suppression is not None:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=claim.claim_id,
+                        record_type="function_claim",
+                        reason_code=suppression[0],
+                        reason=suppression[1],
+                    )
+                )
+                continue
+            if claim.occurrence_id not in eligible_occurrence_ids:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=claim.claim_id,
+                        record_type="function_claim",
+                        reason_code="occurrence_not_eligible",
+                        reason=(
+                            f"occurrence {claim.occurrence_id!r} is not "
+                            "eligible for this consumer"
+                        ),
+                    )
+                )
+                continue
+            session_ids = (
+                vocabulary.session_ids_for_step(claim.step)
+                if claim.step is not None
+                else ()
+            )
+            eligible.append(
+                EligibleRecord(
+                    record_id=claim.claim_id,
+                    record_type="function_claim",
+                    source_id=source_id,
+                    authority_role=(
+                        source.authority_role if source is not None else ""
+                    ),
+                    locator=evidence,
+                    audience=audience,
+                    review_state=claim.review_state,
+                    claim_type=claim.claim_type,
+                    context_kind=None,
+                    session_ids=session_ids,
+                    provenance={
+                        "occurrence_id": claim.occurrence_id,
+                        "step": claim.step,
+                        "evidence": evidence,
+                    },
+                    source_kind=source.kind if source is not None else "",
+                    supplemental=_is_supplemental(source),
+                )
+            )
+
+        for rationale in vocabulary.selection_rationales:
+            evidence = dict(rationale.evidence)
+            source_id = _evidence_source_id(evidence)
+            if source_id not in batch_sources:
+                continue
+            source = sources_by_id.get(source_id)
+            audience = ontology.audience_for_source(source_id)
+            suppression = _record_eligibility(
+                consumer=consumer,
+                source=source,
+                audience=audience,
+                review_state=rationale.review_state,
+                claim_type=rationale.claim_type,
+            )
+            if suppression is not None:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=rationale.rationale_id,
+                        record_type="selection_rationale",
+                        reason_code=suppression[0],
+                        reason=suppression[1],
+                    )
+                )
+                continue
+            if rationale.occurrence_id not in eligible_occurrence_ids:
+                excluded.append(
+                    ExcludedRecord(
+                        record_id=rationale.rationale_id,
+                        record_type="selection_rationale",
+                        reason_code="occurrence_not_eligible",
+                        reason=(
+                            f"occurrence {rationale.occurrence_id!r} is not "
+                            "eligible for this consumer"
+                        ),
+                    )
+                )
+                continue
+            eligible.append(
+                EligibleRecord(
+                    record_id=rationale.rationale_id,
+                    record_type="selection_rationale",
+                    source_id=source_id,
+                    authority_role=(
+                        source.authority_role if source is not None else ""
+                    ),
+                    locator=evidence,
+                    audience=audience,
+                    review_state=rationale.review_state,
+                    claim_type=rationale.claim_type,
+                    context_kind=None,
+                    session_ids=vocabulary.session_ids_for_step(rationale.step_id),
+                    provenance={
+                        "step_id": rationale.step_id,
+                        "evidence": evidence,
+                    },
+                    source_kind=source.kind if source is not None else "",
+                    supplemental=_is_supplemental(source),
+                )
+            )
+
+    if source_ids is None:
+        coverage = ontology.coverage
+    else:
+        batch_kinds = {
+            sources_by_id[source_id].kind
+            for source_id in requested
+            if source_id in sources_by_id
+        }
+        coverage = tuple(
+            entry for entry in ontology.coverage if entry.source_kind in batch_kinds
+        )
+
+    return ContentBatch(
+        consumer=consumer,
+        source_ids=requested,
+        eligible=tuple(eligible),
+        excluded=tuple(excluded),
+        coverage=coverage,
+    )

@@ -1,7 +1,7 @@
 # Specification Index
 
-- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45
-- **Date:** 2026-12-04
+- **Status:** 0011 approved and tracked by #40/#41; 0012 approved and tracked by #43; 0013 approved and tracked by #44/#45/#57; 0014 approved and tracked by #52; 0015 approved for ticketing under #60; 0016 approved for ticketing under #68
+- **Date:** 2026-12-05
 
 ## Purpose
 
@@ -23,7 +23,10 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | 0010 | [Curriculum content](0010-curriculum-content-spec.md) | Session map, plan contract, extensions | Complete |
 | 0011 | [Build-step knowledge schema](0011-build-step-knowledge-schema.md) | Source-located part/step relations, targeted vision, vision-free runtime reuse | Approved; issues [#40](https://github.com/tayo-boboa/boboalego/issues/40), [#41](https://github.com/tayo-boboa/boboalego/issues/41) |
 | 0012 | [Part image assets and display enrichment](0012-part-image-assets-and-enrichment.md) | Native part crops, variant caps, Q2b large display, provenance, issue merge map | Approved; issue [#43](https://github.com/tayo-boboa/boboalego/issues/43) |
-| 0013 | [Part vocabulary and semantic ontology](0013-part-vocabulary-and-semantic-ontology.md) | Intrinsic descriptions, capabilities, function-in-build, idea uses, claim provenance | Approved; issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45) |
+| 0013 | [Part vocabulary and semantic ontology](0013-part-vocabulary-and-semantic-ontology.md) | Intrinsic descriptions, capabilities, function-in-build, part-selection rationales, session-linked build use, idea uses | Approved; issues [#44](https://github.com/tayo-boboa/boboalego/issues/44), [#45](https://github.com/tayo-boboa/boboalego/issues/45), [#57](https://github.com/tayo-boboa/boboalego/issues/57), [#58](https://github.com/tayo-boboa/boboalego/issues/58), [#59](https://github.com/tayo-boboa/boboalego/issues/59) |
+| 0014 | [Curriculum content intent ontology](0014-curriculum-content-intent-ontology.md) | Cross-source curriculum ontology, pedagogical intent, outcomes, visual regions, Session 5 pilot | Approved; issue [#52](https://github.com/tayo-boboa/boboalego/issues/52) |
+| 0015 | [Corpus-wide content and part ontology rollout](0015-corpus-wide-content-and-part-ontology-rollout.md) | Full curriculum/build/link source coverage, visual context, downstream consumption policy | Approved for ticketing; parent issue [#60](https://github.com/tayo-boboa/boboalego/issues/60), rollout issues #61–#67 |
+| 0016 | [Extended learning resources for course and family engagement](0016-extended-learning-resources-for-course-and-family-engagement.md) | Source-grounded facilitator practices, optional learner activities, family engagement, and supplemental resource governance | Approved for ticketing; ontology 1.2 contract via [#69](https://github.com/tayo-boboa/boboalego/issues/69); parent [#68](https://github.com/tayo-boboa/boboalego/issues/68) |
 
 ## Reading order
 
@@ -31,7 +34,9 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 2. `docs/adr/0001`–`0010` — irreversible choices.
 3. `GLOSSARY.md` — vocabulary.
 4. `0001` — system contract.
-5. `0002`–`0013` — subsystem contracts.
+5. `0002`–`0014` — approved subsystem contracts and pilots.
+6. `0015` — approved corpus-wide rollout; follow its child-ticket blockers and source-approval rules.
+7. `0016` — approved extended-resource rollout; follow its child-ticket blockers, source-approval rules, and #15 amendment.
 
 ## Requirement ID conventions
 
@@ -50,6 +55,9 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 | `BKS-*` | Build-step knowledge schema and reuse |
 | `PIA-*` | Part image assets and display enrichment |
 | `SPO-*` | Semantic part ontology and understanding |
+| `CIO-*` | Curriculum content intent ontology |
+| `CORP-*` | Corpus-wide content and part ontology rollout |
+| `ELR-*` | Extended learning resource integration |
 
 ## Traceability
 
@@ -57,13 +65,13 @@ This directory is the build contract for BIOGLOW Companion v1. Each spec is narr
 |---|---|
 | FR-01–FR-03 | 0005, 0006 |
 | FR-04–FR-08 | 0003, 0005 |
-| FR-09–FR-10 | 0003, 0005, 0010, 0013; 0011 enables reuse without expanding game scope |
+| FR-09–FR-10 | 0003, 0005, 0010, 0013; 0011 enables reuse without expanding game scope; 0016 governs reviewed supplemental course resources |
 | FR-11–FR-13 | 0007 |
-| FR-14 | 0005, 0006, 0010 |
+| FR-14 | 0005, 0006, 0010; 0016 keeps family participation optional |
 | FR-15 | 0006, 0009 |
 | FR-16–FR-17 | 0002 |
 | FR-18–FR-19 | 0003, 0009 |
-| FR-20 | 0002, 0005, 0011, 0012, 0013 |
+| FR-20 | 0002, 0005, 0011, 0012, 0013; 0016 governs reviewed supplemental resources |
 | FR-21 | 0004 |
 | FR-22 | 0003, 0009 |
 | FR-23 | 0009 |

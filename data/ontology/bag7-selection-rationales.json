@@ -1,0 +1,820 @@
+{
+  "schema_version": "0.3",
+  "sources": {
+    "build-text-2": {
+      "source_id": "build-text-2",
+      "kind": "build",
+      "authority_role": "build_authority",
+      "label": "bioglow-building-instrction-Text-2.pdf",
+      "source_hash": "12a69aaac6c0b01d98a83fd9bdc34119619d8735bf53f61c278260ed6ad87278",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    "session-guide": {
+      "source_id": "session-guide",
+      "kind": "guide",
+      "authority_role": "curriculum_authority",
+      "label": "bioglow-Team-Session-Guide.pdf",
+      "source_hash": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    "slides-5": {
+      "source_id": "slides-5",
+      "kind": "slides",
+      "authority_role": "instructional_delivery",
+      "label": "fll-explore-bioglow-session-slides-5.pptx",
+      "source_hash": "95ea0ac4151b6e1c97c4b4485c8cf14f74c7996f7d29867d6362e718b3a389bf",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    "student-engineering-book": {
+      "source_id": "student-engineering-book",
+      "kind": "notebook",
+      "authority_role": "student_task_source",
+      "label": "bioglow-student-engineering-book.pdf",
+      "source_hash": "5435cc0e815c947fbb4ed9d25dfc5d14fcfb30d7beb4e4e090994f46d9a1083b",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    },
+    "video-5": {
+      "source_id": "video-5",
+      "kind": "transcript",
+      "authority_role": "instructional_delivery",
+      "label": "Facilator Videos-silde-5.mp4",
+      "source_hash": "2a2dbbbc29e28359326e89df952429b7cc0119c75ac22ef13c93fbe3cf03d01a",
+      "rights_status": "provided",
+      "approval_state": "approved"
+    }
+  },
+  "counts": {
+    "occurrences": 12,
+    "function_claims": 10,
+    "selection_rationales": 10,
+    "step_sessions": 12
+  },
+  "occurrences": [
+    {
+      "occurrence_id": "occ:bag7:step01.1-tan-2x8-plate",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p012-step01.1-lift-research-device",
+      "substep": "1.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "tan 2x8 plate",
+        "part_label": "tan 2x8 plate"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 12,
+        "step": "1.1",
+        "chunk_id": "build-text-2#p012-step01.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step05.1.2-attachment-plate",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p013-step05.1.2-lift-research-device",
+      "substep": "5.1.2",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "dark gray 1x2 plate with a hole",
+        "part_label": "dark gray 1x2 plate with a hole"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 13,
+        "step": "5.1.2",
+        "chunk_id": "build-text-2#p013-step05.1.2-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step06.1-white-1x2-tile",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p013-step06.1-lift-research-device",
+      "substep": "6.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "white 1x2 tile",
+        "part_label": "white 1x2 tile"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 13,
+        "step": "6.1",
+        "chunk_id": "build-text-2#p013-step06.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step10.2-rack-gear",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p013-step10.2-lift-research-device",
+      "substep": "10.2",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "white 1x4 rack gear",
+        "part_label": "white 1x4 rack gear"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 13,
+        "step": "10.2",
+        "chunk_id": "build-text-2#p013-step10.2-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step11.1-black-12-tooth-gear",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p014-step11.1-lift-research-device",
+      "substep": "11.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "black 12 tooth gear",
+        "part_label": "black 12 tooth gear"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 14,
+        "step": "11.1",
+        "chunk_id": "build-text-2#p014-step11.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step12.1-electric-motor",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p014-step12.1-lift-research-device",
+      "substep": "12.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "light blue 3x4x5 electric motor",
+        "part_label": "light blue 3x4x5 electric motor"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 14,
+        "step": "12.1",
+        "chunk_id": "build-text-2#p014-step12.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step13.1.1-tan-20-tooth-gear",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p014-step13.1.1-lift-research-device",
+      "substep": "13.1.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "tan 20 tooth gear",
+        "part_label": "tan 20 tooth gear"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 14,
+        "step": "13.1.1",
+        "chunk_id": "build-text-2#p014-step13.1.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step14-green-1l-pin",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p014-step14-lift-research-device",
+      "substep": "14",
+      "concept_id": null,
+      "quantity": 4,
+      "attributes": {
+        "source_label": "green 1L pin with an anti-stud",
+        "part_label": "green 1L pin with an anti-stud"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 14,
+        "step": "14",
+        "chunk_id": "build-text-2#p014-step14-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step18.1-yellow-9l-liftarm",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p015-step18.1-lift-research-device",
+      "substep": "18.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "yellow 9L thick liftarm",
+        "part_label": "yellow 9L thick liftarm"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 15,
+        "step": "18.1",
+        "chunk_id": "build-text-2#p015-step18.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step23.1-tan-2x4-platform-plate",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p015-step23.1-lift-research-device",
+      "substep": "23.1",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "tan 2x4 plate",
+        "part_label": "tan 2x4 plate"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 15,
+        "step": "23.1",
+        "chunk_id": "build-text-2#p015-step23.1-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step30-pin",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p016-step30-lift-research-device",
+      "substep": "30",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "pin",
+        "part_label": "pin"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 16,
+        "step": "30",
+        "chunk_id": "build-text-2#p016-step30-lift-research-device"
+      }
+    },
+    {
+      "occurrence_id": "occ:bag7:step31-yellow-hub",
+      "project_id": "bioglow-book-2",
+      "sub_build_id": "bag7-lift-research-device",
+      "step": "build-text-2#p016-step31-lift-research-device",
+      "substep": "31",
+      "concept_id": null,
+      "quantity": 1,
+      "attributes": {
+        "source_label": "yellow 5x7x4 small electric hub",
+        "part_label": "yellow 5x7x4 small electric hub"
+      },
+      "review_state": "source_stated",
+      "provenance": {
+        "source_id": "build-text-2",
+        "doc_id": "build-text-2",
+        "page": 16,
+        "step": "31",
+        "chunk_id": "build-text-2#p016-step31-lift-research-device"
+      }
+    }
+  ],
+  "function_claims": [
+    {
+      "claim_id": "fn:bag7:step05.1.2-attachment-plate",
+      "occurrence_id": "occ:bag7:step05.1.2-attachment-plate",
+      "role": "attachment_point",
+      "goal": "add the attachment point for the scissor portion of the lift",
+      "step": "build-text-2#p013-step05.1.2-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 13,
+        "step": "5.1.2",
+        "span": "Now, we'll add the attachment point for the scissor portion of the lift!"
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step06.1-white-1x2-tile",
+      "occurrence_id": "occ:bag7:step06.1-white-1x2-tile",
+      "role": "track",
+      "goal": "make a smooth track for the rack gear",
+      "step": "build-text-2#p013-step06.1-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 13,
+        "step": "6.1",
+        "span": "We need to make a smooth track for this gear."
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step10.2-rack-gear",
+      "occurrence_id": "occ:bag7:step10.2-rack-gear",
+      "role": "rack",
+      "goal": "move the scissor up and down",
+      "step": "build-text-2#p013-step10.2-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 13,
+        "step": "6.1",
+        "span": "The lift research device will use a rack gear to move the scissor up and down."
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step11.1-black-12-tooth-gear",
+      "occurrence_id": "occ:bag7:step11.1-black-12-tooth-gear",
+      "role": "gear",
+      "goal": "build the motor assembly that powers the lift research device",
+      "step": "build-text-2#p014-step11.1-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "11.1",
+        "span": "Next we'll add a motor to power the lift research device."
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step12.1-electric-motor",
+      "occurrence_id": "occ:bag7:step12.1-electric-motor",
+      "role": "actuator",
+      "goal": "power the lift research device",
+      "step": "build-text-2#p014-step12.1-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "11.1",
+        "span": "Next we'll add a motor to power the lift research device."
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step13.1.1-tan-20-tooth-gear",
+      "occurrence_id": "occ:bag7:step13.1.1-tan-20-tooth-gear",
+      "role": "transmission_gear",
+      "goal": "transfer the rotation from the motor to the rack gear",
+      "step": "build-text-2#p014-step13.1.1-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "13.1.1",
+        "span": "Next, we'll add some more gears to transfer the rotation from the motor to the rack gear!"
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step14-green-1l-pin",
+      "occurrence_id": "occ:bag7:step14-green-1l-pin",
+      "role": "connector",
+      "goal": "attach the motor to studs",
+      "step": "build-text-2#p014-step14-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "14",
+        "span": "so the motor can be attached to studs."
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step18.1-yellow-9l-liftarm",
+      "occurrence_id": "occ:bag7:step18.1-yellow-9l-liftarm",
+      "role": "scissor_arm",
+      "goal": "build the scissor for the lift",
+      "step": "build-text-2#p015-step18.1-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 15,
+        "step": "18.1",
+        "span": "Now, we'll build the scissor for the lift!"
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step23.1-tan-2x4-platform-plate",
+      "occurrence_id": "occ:bag7:step23.1-tan-2x4-platform-plate",
+      "role": "platform",
+      "goal": "make a platform for the lift to raise up and down",
+      "step": "build-text-2#p015-step23.1-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 15,
+        "step": "23.1",
+        "span": "We'll make a platform for it to raise up and down."
+      }
+    },
+    {
+      "claim_id": "fn:bag7:step31-yellow-hub",
+      "occurrence_id": "occ:bag7:step31-yellow-hub",
+      "role": "controller",
+      "goal": "control the motor",
+      "step": "build-text-2#p016-step31-lift-research-device",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 16,
+        "step": "31",
+        "span": "Next, we'll attach a hub to control the motor."
+      }
+    }
+  ],
+  "selection_rationales": [
+    {
+      "rationale_id": "rat:bag7:step05.1.2-attachment-plate",
+      "occurrence_id": "occ:bag7:step05.1.2-attachment-plate",
+      "step_id": "build-text-2#p013-step05.1.2-lift-research-device",
+      "goal": "add the attachment point for the scissor portion of the lift",
+      "rationale_text": "The dark gray 1x2 plate with a hole provides the attachment point where the scissor portion connects to the lift.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step05.1.2-attachment-plate:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step05.1.2-attachment-plate",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 13,
+        "step": "5.1.2",
+        "span": "Now, we'll add the attachment point for the scissor portion of the lift!"
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step06.1-white-1x2-tile",
+      "occurrence_id": "occ:bag7:step06.1-white-1x2-tile",
+      "step_id": "build-text-2#p013-step06.1-lift-research-device",
+      "goal": "make a smooth track for the rack gear",
+      "rationale_text": "The white 1x2 tile makes a smooth track for the rack gear that moves the scissor up and down.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step06.1-white-1x2-tile:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step06.1-white-1x2-tile",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 13,
+        "step": "6.1",
+        "span": "We need to make a smooth track for this gear."
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step10.2-rack-gear",
+      "occurrence_id": "occ:bag7:step10.2-rack-gear",
+      "step_id": "build-text-2#p013-step10.2-lift-research-device",
+      "goal": "move the scissor up and down",
+      "rationale_text": "The white 1x4 rack gear is the long straight gear that moves the scissor up and down.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step10.2-rack-gear:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step10.2-rack-gear",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 13,
+        "step": "6.1",
+        "span": "The lift research device will use a rack gear to move the scissor up and down."
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step11.1-black-12-tooth-gear",
+      "occurrence_id": "occ:bag7:step11.1-black-12-tooth-gear",
+      "step_id": "build-text-2#p014-step11.1-lift-research-device",
+      "goal": "build the motor assembly that powers the lift research device",
+      "rationale_text": "The black 12 tooth gear is part of the motor assembly added to power the lift research device.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step11.1-black-12-tooth-gear:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step11.1-black-12-tooth-gear",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "11.1",
+        "span": "Next we'll add a motor to power the lift research device."
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step12.1-electric-motor",
+      "occurrence_id": "occ:bag7:step12.1-electric-motor",
+      "step_id": "build-text-2#p014-step12.1-lift-research-device",
+      "goal": "power the lift research device",
+      "rationale_text": "The light blue 3x4x5 electric motor powers the lift research device.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step12.1-electric-motor:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step12.1-electric-motor",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "11.1",
+        "span": "Next we'll add a motor to power the lift research device."
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step13.1.1-tan-20-tooth-gear",
+      "occurrence_id": "occ:bag7:step13.1.1-tan-20-tooth-gear",
+      "step_id": "build-text-2#p014-step13.1.1-lift-research-device",
+      "goal": "transfer the rotation from the motor to the rack gear",
+      "rationale_text": "The tan 20 tooth gear transfers the rotation from the motor to the rack gear.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step13.1.1-tan-20-tooth-gear:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step13.1.1-tan-20-tooth-gear",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "13.1.1",
+        "span": "Next, we'll add some more gears to transfer the rotation from the motor to the rack gear!"
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step14-green-1l-pin",
+      "occurrence_id": "occ:bag7:step14-green-1l-pin",
+      "step_id": "build-text-2#p014-step14-lift-research-device",
+      "goal": "attach the motor to studs",
+      "rationale_text": "The green 1L pin with an anti-stud lets the motor be attached to studs.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step14-green-1l-pin:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step14-green-1l-pin",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 14,
+        "step": "14",
+        "span": "so the motor can be attached to studs."
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step18.1-yellow-9l-liftarm",
+      "occurrence_id": "occ:bag7:step18.1-yellow-9l-liftarm",
+      "step_id": "build-text-2#p015-step18.1-lift-research-device",
+      "goal": "build the scissor for the lift",
+      "rationale_text": "The yellow 9L thick liftarm is the first arm of the scissor for the lift.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step18.1-yellow-9l-liftarm:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step18.1-yellow-9l-liftarm",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 15,
+        "step": "18.1",
+        "span": "Now, we'll build the scissor for the lift!"
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step23.1-tan-2x4-platform-plate",
+      "occurrence_id": "occ:bag7:step23.1-tan-2x4-platform-plate",
+      "step_id": "build-text-2#p015-step23.1-lift-research-device",
+      "goal": "make a platform for the lift to raise up and down",
+      "rationale_text": "The tan 2x4 plate starts the platform that the scissor lift raises up and down.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step23.1-tan-2x4-platform-plate:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step23.1-tan-2x4-platform-plate",
+      "outcome_ids": [
+        "outcome-5-1"
+      ],
+      "no_direct_outcome": false,
+      "no_direct_outcome_rationale": null,
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 15,
+        "step": "23.1",
+        "span": "We'll make a platform for it to raise up and down."
+      }
+    },
+    {
+      "rationale_id": "rat:bag7:step31-yellow-hub",
+      "occurrence_id": "occ:bag7:step31-yellow-hub",
+      "step_id": "build-text-2#p016-step31-lift-research-device",
+      "goal": "control the motor",
+      "rationale_text": "The yellow 5x7x4 small electric hub controls the motor for the lift research device.",
+      "basis_claim_ids": [
+        "occurrence:occ:bag7:step31-yellow-hub:attribute:source_label"
+      ],
+      "function_claim_id": "fn:bag7:step31-yellow-hub",
+      "outcome_ids": [],
+      "no_direct_outcome": true,
+      "no_direct_outcome_rationale": "The Session 5 outcome names the lift platform build, not this individual part choice.",
+      "claim_type": "source_stated",
+      "review_state": "source_stated",
+      "evidence": {
+        "source_id": "build-text-2",
+        "page": 16,
+        "step": "31",
+        "span": "Next, we'll attach a hub to control the motor."
+      }
+    }
+  ],
+  "step_sessions": [
+    {
+      "step_id": "build-text-2#p012-step01.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p013-step05.1.2-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p013-step06.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p013-step10.2-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p014-step11.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p014-step12.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p014-step13.1.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p014-step14-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p015-step18.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p015-step23.1-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p016-step30-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    },
+    {
+      "step_id": "build-text-2#p016-step31-lift-research-device",
+      "session_id": "session-5",
+      "claim_type": "source_stated",
+      "review_state": "reviewed",
+      "evidence": {
+        "source_id": "session-guide",
+        "page": 18,
+        "span": "The team will build the lift platform model and use the provided code."
+      }
+    }
+  ]
+}

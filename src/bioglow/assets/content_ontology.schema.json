@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bioglow.local/schema/content-ontology/1.2",
+  "title": "BIOGLOW Curriculum Content Intent Ontology",
+  "description": "Cross-source curriculum content ontology contract (specs 0014, 0015, and 0016). The Python loader is the authoritative validator; this schema documents the JSON data format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "program_purpose",
+    "sources",
+    "sessions",
+    "outcomes",
+    "units",
+    "governance"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "program_purpose": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "sessions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/session" }
+    },
+    "outcomes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/outcome" }
+    },
+    "units": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unit" }
+    },
+    "governance": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/governance" }
+    },
+    "facilitation": { "$ref": "#/$defs/facilitation" },
+    "coverage": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/coverage" }
+    },
+    "visual_context_links": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/visual_context_link" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "kind", "authority_role", "source_hash"],
+      "properties": {
+        "source_id": { "type": "string" },
+        "kind": {
+          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision", "supplemental"]
+        },
+        "authority_role": {
+          "enum": [
+            "curriculum_authority",
+            "instructional_delivery",
+            "student_task_source",
+            "build_authority",
+            "supplemental",
+            "program_purpose"
+          ]
+        },
+        "label": { "type": "string" },
+        "source_hash": { "type": "string" },
+        "rights_status": { "type": "string" },
+        "approval_state": { "type": "string" },
+        "audience": { "$ref": "#/$defs/audience" }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "number", "title", "outcome_ids"],
+      "properties": {
+        "session_id": { "type": "string" },
+        "number": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "title": { "type": "string" },
+        "outcome_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome_id", "text", "source_id", "review_state"],
+      "properties": {
+        "outcome_id": { "type": "string" },
+        "text": { "type": "string" },
+        "source_id": { "type": "string" },
+        "review_state": { "$ref": "#/$defs/review_state" },
+        "locator": { "type": "object" }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "unit_type", "source_id", "locator"],
+      "properties": {
+        "unit_id": { "type": "string" },
+        "unit_type": {
+          "enum": [
+            "slide",
+            "page",
+            "build_step",
+            "transcript_window",
+            "link_section",
+            "region",
+            "diagram"
+          ]
+        },
+        "source_id": { "type": "string" },
+        "parent_id": { "type": ["string", "null"] },
+        "locator": { "type": "object" },
+        "pedagogical_intent": {
+          "anyOf": [
+            { "$ref": "#/$defs/intent" },
+            { "type": "null" }
+          ]
+        },
+        "assistant_intents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/assistant_intent" }
+        },
+        "facilitation_moves": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/facilitation_move" }
+        },
+        "timing": { "$ref": "#/$defs/timing" },
+        "review_state": { "$ref": "#/$defs/review_state" },
+        "visual_role": {
+          "anyOf": [
+            { "$ref": "#/$defs/visual_role" },
+            { "type": "null" }
+          ]
+        },
+        "visual_message": { "type": ["string", "null"] },
+        "bounds": {
+          "anyOf": [
+            { "$ref": "#/$defs/bounds" },
+            { "type": "null" }
+          ]
+        },
+        "audience": { "$ref": "#/$defs/audience" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "unit_type": { "enum": ["region", "diagram"] }
+            },
+            "required": ["unit_type"]
+          },
+          "then": {
+            "required": ["parent_id", "visual_role", "bounds"],
+            "properties": {
+              "locator": {
+                "type": "object",
+                "required": ["slide", "shape_name", "chunk_id", "bbox"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unit_type": { "enum": ["region", "diagram"] },
+              "visual_role": { "const": "decorative" }
+            },
+            "required": ["unit_type", "visual_role"]
+          },
+          "then": {
+            "properties": {
+              "visual_message": { "type": "null" }
+            },
+            "anyOf": [
+              { "not": { "required": ["pedagogical_intent"] } },
+              {
+                "properties": {
+                  "pedagogical_intent": { "type": "null" }
+                },
+                "required": ["pedagogical_intent"]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unit_type": { "enum": ["region", "diagram"] },
+              "visual_role": { "not": { "const": "decorative" } }
+            },
+            "required": ["unit_type", "visual_role"]
+          },
+          "then": {
+            "required": ["visual_message", "pedagogical_intent"],
+            "properties": {
+              "visual_message": { "type": "string", "minLength": 1 },
+              "pedagogical_intent": {
+                "oneOf": [
+                  {
+                    "properties": {
+                      "outcome_ids": { "type": "array", "minItems": 1 },
+                      "no_direct_outcome": { "const": false }
+                    },
+                    "required": ["outcome_ids", "no_direct_outcome"]
+                  },
+                  {
+                    "properties": {
+                      "outcome_ids": { "type": "array", "maxItems": 0 },
+                      "no_direct_outcome": { "const": true },
+                      "no_direct_outcome_rationale": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "outcome_ids",
+                      "no_direct_outcome",
+                      "no_direct_outcome_rationale"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/pedagogical_intent" },
+        "secondary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pedagogical_intent" }
+        },
+        "what": { "type": "string" },
+        "how": { "type": "string" },
+        "sequence_role": { "type": "string" },
+        "learner_action": { "type": "string" },
+        "outcome_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "no_direct_outcome": { "type": "boolean" },
+        "no_direct_outcome_rationale": { "type": ["string", "null"] }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "source_stated_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "estimate_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "estimate_reviewer": { "type": ["string", "null"] }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principle", "concern", "safeguard", "owner", "review_state"],
+      "properties": {
+        "principle": { "$ref": "#/$defs/governance_principle" },
+        "concern": { "type": "string" },
+        "safeguard": { "type": "string" },
+        "owner": { "type": "string" },
+        "review_state": { "$ref": "#/$defs/review_state" }
+      }
+    },
+    "facilitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stance", "moves", "avoid", "evidence", "review_state"],
+      "properties": {
+        "stance": { "$ref": "#/$defs/facilitation_stance" },
+        "moves": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/facilitation_move" }
+        },
+        "avoid": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/facilitation_avoid" }
+        },
+        "evidence": { "type": "object" },
+        "review_state": { "$ref": "#/$defs/review_state" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_kind", "status", "reason"],
+      "properties": {
+        "source_kind": {
+          "enum": ["guide", "slides", "notebook", "transcript", "build", "link", "vision", "supplemental"]
+        },
+        "status": { "$ref": "#/$defs/coverage_status" },
+        "reason": { "type": "string" },
+        "unit_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "visual_context_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_unit_id",
+        "build_step_id",
+        "visual_locator",
+        "build_locator",
+        "context_kind",
+        "review_state",
+        "evidence"
+      ],
+      "properties": {
+        "visual_unit_id": { "type": "string" },
+        "build_step_id": { "type": "string" },
+        "visual_locator": { "type": "object" },
+        "build_locator": { "type": "object" },
+        "context_kind": {
+          "enum": ["instruction_derived", "visual_reviewed"]
+        },
+        "review_state": { "$ref": "#/$defs/review_state" },
+        "evidence": { "type": "object" }
+      }
+    },
+    "audience": {
+      "enum": ["coach", "learner", "mixed", "caregiver"]
+    },
+    "pedagogical_intent": {
+      "enum": [
+        "orient_recall",
+        "define_explain",
+        "prompt_discussion",
+        "demonstrate",
+        "build_code",
+        "practice_apply",
+        "design_create",
+        "reflect_share",
+        "logistics_safety_cleanup"
+      ]
+    },
+    "assistant_intent": {
+      "enum": [
+        "explain",
+        "locate",
+        "guide_procedure",
+        "summarize",
+        "prompt_reflection",
+        "brainstorm",
+        "compare"
+      ]
+    },
+    "governance_principle": {
+      "enum": [
+        "autonomy",
+        "beneficence",
+        "transparency/explainability",
+        "accountability",
+        "privacy/data protection"
+      ]
+    },
+    "review_state": {
+      "enum": [
+        "source_stated",
+        "extracted",
+        "reviewed",
+        "needs_review",
+        "unresolved",
+        "unknown",
+        "uncategorized"
+      ]
+    },
+    "visual_role": {
+      "enum": ["process", "example", "map", "callout", "finished_result", "decorative"]
+    },
+    "facilitation_stance": {
+      "enum": ["facilitator"]
+    },
+    "facilitation_move": {
+      "enum": [
+        "ask_open_ended_question",
+        "guide_not_tell",
+        "let_team_lead",
+        "provide_resources_when_needed",
+        "encourage_collaboration",
+        "model_core_values",
+        "celebrate_progress",
+        "keep_team_focused",
+        "step_in_when_needed",
+        "prompt_reflection",
+        "encourage_sharing"
+      ]
+    },
+    "facilitation_avoid": {
+      "enum": ["give_answer", "take_over", "solve_for_child"]
+    },
+    "coverage_status": {
+      "enum": ["covered", "not_applicable", "unavailable", "needs_review"]
+    }
+  }
+}

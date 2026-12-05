@@ -50,6 +50,12 @@ METADATA_FIELDS = (
     "sha256",
     "embedding_model",
     "chunker_version",
+    "selection_rationale_ids",
+    "selection_function_claim_ids",
+    "selection_outcome_ids",
+    "selection_session_ids",
+    "selection_review_states",
+    "selection_evidence_locators",
 )
 
 
