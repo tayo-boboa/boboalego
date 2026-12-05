@@ -1,7 +1,7 @@
 # 0016 — Extended Learning Resources for Course and Family Engagement
 
-- **Status:** Draft; owner review required before implementation or source approval
-- **Version:** 0.1
+- **Status:** Approved for ticketing; implementation is gated by #68–#73 and source approval
+- **Version:** 0.2
 - **Date:** 2026-12-05
 - **Research basis:** [`docs/research/2026-12-05-extended-learning-resources-spec-input.md`](../research/2026-12-05-extended-learning-resources-spec-input.md) and [`docs/research/2026-12-05-extended-learning-resources-evidence-register.json`](../research/2026-12-05-extended-learning-resources-evidence-register.json)
 - **Depends on:** 0010 Curriculum Content; 0014 Curriculum Content Intent Ontology; 0015 Corpus-Wide Content and Part Ontology Rollout
@@ -31,9 +31,10 @@ the Team Session Guide as curriculum authority and the current T-041 game
 contract.
 
 This spec does **not** authorize source ingestion, rights changes, child-facing
-release, edits to the Guide/slides/Notebook, changes to T-041, or implementation
-tickets. All resource uses remain candidates until the owner/content owner
-approves the source, audience, interpretation, rights, and intended use.
+release, edits to the Guide/slides/Notebook, changes to T-041, or
+implementation. Ticket publication is not source approval. All resource uses
+remain candidates until the owner/content owner approves the source, audience,
+interpretation, rights, and intended use.
 
 ## 3. User stories
 
@@ -233,7 +234,7 @@ appropriateness review, and only if it preserves:
   supplemental material.
 
 No new game mechanic, UI, assessment, scoring, family requirement, or runtime
-resource lookup is authorized by this draft.
+resource lookup is authorized by this spec.
 
 ### 4.8 Pilot candidates and evaluation
 
@@ -293,20 +294,43 @@ audience, rights, accessibility, and any proposed Guide crosswalk.
   unchanged.
 - Test deterministic inventory/annotation rebuilds without source mutation.
 
-## 7. Proposed workstreams after approval
+## 7. Approved ticket and issue mapping
 
-No implementation issues are created by this draft. After owner approval,
-ticket decomposition should separate:
+Spec 0016 and this ticket breakdown were approved by the owner on 2026-12-05.
+The rollout tickets are published as children of #68 / T-062, which is a child
+of #60. Implementation is still gated by source approval, rights, audience, and
+review states.
 
-1. curated source onboarding, provenance, rights, and manifest policy;
-2. additive ontology audience/source-kind contract review;
-3. meaningful-unit semantic annotation and coach-practice review;
-4. optional learner activity and family-engagement pilot design;
-5. consumer eligibility and T-041 compatibility checks, if needed.
+| Ticket | Workstream | Dependency / merge target |
+|---|---|---|
+| [T-062 / #68](https://github.com/tayo-boboa/boboalego/issues/68) | Extended-resource rollout parent and scope coordination | Child of #60 |
+| [T-063 / #70](https://github.com/tayo-boboa/boboalego/issues/70) | Source inventory, provenance, rights, and approval states for the 57 files | Parent #68; owner gate for source approval |
+| [T-064 / #69](https://github.com/tayo-boboa/boboalego/issues/69) | Additive content-ontology 1.2 audience/source-kind contract review | Parent #68; owner decisions on `caregiver` and `supplemental` |
+| [T-065 / #71](https://github.com/tayo-boboa/boboalego/issues/71) | Coach/mentor semantic units and archived FIRST comparative material | Blocked by #70, #69 |
+| [T-066 / #73](https://github.com/tayo-boboa/boboalego/issues/73) | Optional learner activity/Six Bricks semantic units and fit review | Blocked by #70, #69 |
+| [T-067 / #72](https://github.com/tayo-boboa/boboalego/issues/72) | Family-engagement semantic units and optional-family design | Blocked by #70, #69 |
 
-Do not duplicate the completed 0014/0015 loader and batch seams; extend them
-only through an approved ticket. Keep any T-041 work in #41 or an explicitly
-approved child, preserving its current scope.
+Use the existing Session Plan Generator #15 / T-015 as the course-authoring
+integration point. Its approved amendment is recorded in
+`docs/tickets/T-015-session-plan-generator.md`; #15 now depends on #70, #69, and
+the applicable units from #71, #73, and #72. Do not create a duplicate
+course-plan consumer issue.
+
+Do not reopen or duplicate completed ontology, curriculum, or link issues:
+
+- #53 / T-048 is the completed 1.1 contract baseline; T-064 / #69 is a new
+  additive extension rather than a reopening.
+- #61 / T-057 and #67 / T-061 cover canonical linked sources, not this local
+  extended-resource folder.
+- #62–#66 are completed first-party curriculum/build batches and remain
+  unchanged.
+- #41 / T-041 remains the existing build-fact game consumer. It is not expanded
+  by this spec; any later candidate resource requires a separate approved scope
+  change that preserves all current constraints.
+
+Do not duplicate the completed 0014/0015 loader or release seams. T-064 may
+extend them only through the approved schema ticket. No T-013 ranking or filter
+changes are in scope.
 
 ## 8. Open items before implementation
 
@@ -315,6 +339,7 @@ approved child, preserving its current scope.
 | Rights/provenance and attribution for each selected source | No ingestion or reuse until verified | Owner |
 | Caregiver audience value | Add `caregiver` additively; otherwise keep family units unknown | Owner/content-ontology reviewer |
 | Supplemental source kind | Add an additive source kind rather than relabeling these materials as Guide or slides | Owner/content-ontology reviewer |
+| Ticket decomposition and #15 merge | Approved 2026-12-05; published as #68–#73 and amended into #15 | Owner |
 | Exact resource subset for pilot | Start with mentor tips, selected Workshop Cards, and voluntary family resources | Coach/content owner |
 | Session 1/10 pilot | Treat both as candidates; approve only after explicit crosswalk and safety/accessibility review | Owner/coach |
 | Visual review for family and B-Line decks | No visual claims until a renderer/reviewer is available | Owner/content owner |
@@ -337,9 +362,9 @@ approved child, preserving its current scope.
 
 ## 10. Further notes
 
-- This draft is grounded in the source register and dossier, not an approval
-  record. Audience and semantic-intent annotations remain candidate until
-  reviewed.
+- This spec is grounded in the source register and dossier. Ticket publication
+  does not approve any source, audience, semantic intent, rights state, or
+  Guide alignment; those remain subject to the listed review gates.
 - The research baseline found 57 files, 548 meaningful unit/series records,
   57 per-file grouping records, 24 residual non-instructional pages, and
   incomplete visual review for 52 resources. Counts should be revalidated at

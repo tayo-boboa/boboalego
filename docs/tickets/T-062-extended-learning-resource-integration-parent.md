@@ -1,0 +1,64 @@
+# T-062 — Extended learning resources integration (parent)
+
+- **Milestone:** M3
+- **Status:** Todo
+- **GitHub issue:** [#68](https://github.com/tayo-boboa/boboalego/issues/68)
+- **Parent:** Spec 0015 / #60
+- **Spec:** [0016 — Extended Learning Resources for Course and Family Engagement](../spec/0016-extended-learning-resources-for-course-and-family-engagement.md)
+- **Research:** [Spec-input dossier](../research/2026-12-05-extended-learning-resources-spec-input.md); [evidence register](../research/2026-12-05-extended-learning-resources-evidence-register.json)
+
+## Goal
+
+Coordinate source-governed use of the 57 Extended-Learning-Resources files for
+coach-facing course design, optional learner activities, and voluntary family
+engagement without changing BIOGLOW curriculum authority or T-041 constraints.
+
+## Child tickets
+
+- T-063 / [#70](https://github.com/tayo-boboa/boboalego/issues/70) — Inventory, provenance, rights, and approval states for the resource
+  corpus.
+- T-064 / [#69](https://github.com/tayo-boboa/boboalego/issues/69) — Additive content ontology 1.2 audience/source-kind contract review.
+- T-065 / [#71](https://github.com/tayo-boboa/boboalego/issues/71) — Coach practices and archived FIRST comparative semantic units.
+- T-066 / [#73](https://github.com/tayo-boboa/boboalego/issues/73) — Optional learner activity, Six Bricks, puzzle, and template units.
+- T-067 / [#72](https://github.com/tayo-boboa/boboalego/issues/72) — Family-engagement semantic units and optional-family design.
+
+## Existing issue merge targets
+
+- **#15 / T-015 Session Plan Generator:** approved narrow amendment for
+  source-located coach notes and optional supplemental activities in course
+  plans. Do not create a duplicate course-authoring consumer ticket.
+- **#41 / T-041:** leave unchanged. It remains limited to its current
+  build-fact co-creation scope; any future extended-resource use needs a
+  separately approved change and must retain every existing constraint.
+- **#53 / T-048:** closed 1.1 contract is the baseline. T-064 is additive; do
+  not reopen or duplicate T-048.
+- **#61 / T-057 and #67 / T-061:** completed canonical-link work is not the
+  local extended-resource corpus; do not extend or reopen those issues.
+- **#62–#66:** completed first-party curriculum/build batches remain unchanged.
+
+## Acceptance
+
+- [ ] Each child ticket has one reviewable deliverable and source-located
+  acceptance tests.
+- [ ] Rights, provenance, audience, and review gates are explicit; no source is
+  auto-approved.
+- [ ] Archived FIRST material remains comparative-only.
+- [ ] Family participation remains optional and caregiver content remains
+  ineligible until audience modeling is approved.
+- [ ] No changes are made to T-013 ranking, T-041 game mechanics, or source
+  documents.
+- [x] GitHub issues were created only after the owner approved this
+  decomposition and spec 0016; the hierarchy is published as #68–#73.
+
+## Execution waves
+
+T-063 and T-064 may proceed in parallel. T-065, T-066, and T-067 depend on the
+source inventory and approved contract. Then merge approved course-authoring
+consumption into #15. This ordering does not itself authorize implementation of
+any ticket.
+
+## Blocked by
+
+- None at the parent level; owner approval was received 2026-12-05.
+- Owner decisions on caregiver audience, supplemental source kind, and rights
+  review policy remain gates before applicable sources are ingested or released.
