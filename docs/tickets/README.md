@@ -141,7 +141,7 @@ must not be reopened.
 | [T-073](T-073-content-ontology-1-3.md) | [#77](https://github.com/tayo-boboa/boboalego/issues/77) | Content ontology 1.3 additive fields and compatibility | M3 | T-071, T-072 | 0017; CMP-05, CMP-07, CMP-13, CMP-16 | TBD | Done |
 | [T-074](T-074-crosswalk-register.md) | [#80](https://github.com/tayo-boboa/boboalego/issues/80) | Separate crosswalk register | M3 | T-072 | 0017; CMP-09 | TBD | Done |
 | [T-075](T-075-release-seam-course-family-child-game.md) | [#83](https://github.com/tayo-boboa/boboalego/issues/83) | Release seam for course, family, and child-game consumers | M3 | T-073, T-074 | 0017; CMP-10..CMP-13, CMP-16 | TBD | Todo |
-| [T-076](T-076-populate-six-source-families-and-units.md) | [#82](https://github.com/tayo-boboa/boboalego/issues/82) | Populate six source families and 63 candidate units | M3 | T-071..T-074 | 0017; CMP-01, CMP-04, CMP-15, CMP-17 | TBD | Todo |
+| [T-076](T-076-populate-six-source-families-and-units.md) | [#82](https://github.com/tayo-boboa/boboalego/issues/82) | Populate six source families and 63 candidate units | M3 | T-071..T-074 | 0017; CMP-01, CMP-04, CMP-15, CMP-17 | TBD | Done |
 | [T-077](T-077-coverage-determinism-and-tests.md) | [#81](https://github.com/tayo-boboa/boboalego/issues/81) | Coverage, deterministic rebuild, and full tests | M3 | T-075, T-076 | 0017; CMP-14, CMP-15, CMP-18 | TBD | Todo |
 
 ## Gate
