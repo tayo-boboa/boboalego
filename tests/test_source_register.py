@@ -15,6 +15,7 @@ from bioglow.source_register import (  # noqa: E402
     SourceRegisterError,
     build_source_register,
     load_source_register,
+    register_to_dict,
     write_source_register,
 )
 
@@ -85,6 +86,68 @@ def minimal_register() -> dict:
             "source_approval": "not_granted",
         },
         "sources": [source_record()],
+    }
+
+
+def complementary_register() -> dict:
+    return {
+        "schema_version": "1.1",
+        "register_id": "complementary-learning-resources",
+        "scope": "six reviewed external sources",
+        "manifest_policy": {
+            "mutates_manifest": False,
+            "source_approval": "not_granted",
+        },
+        "source_families": [
+            {
+                "source_id": "XLR-001",
+                "title": "Rainforest Alliance Environmental Curriculum",
+                "publisher": "Rainforest Alliance",
+                "canonical_url": (
+                    "https://www.rainforest-alliance.org/"
+                    "environmental-curriculum"
+                ),
+                "source_type": "web",
+                "source_kind": "supplemental",
+                "authority_role": "supplemental",
+                "rights_state": "pending",
+                "rights_basis": "free_access",
+                "license_id": "RA-curriculum-terms",
+                "attribution": "Rainforest Alliance",
+                "redistribution": "not_allowed",
+                "adaptation": "permission_required",
+                "approval_state": "candidate",
+                "review_state": "needs_review",
+                "audience": {
+                    "declared": None,
+                    "inferred": "mixed",
+                    "confidence": "medium",
+                    "review_state": "inferred_needs_owner_review",
+                },
+                "scope": ["ages 5-8"],
+                "snapshot_ids": ["XLR-001-S001"],
+                "related_sources": [],
+            }
+        ],
+        "snapshots": [
+            {
+                "snapshot_id": "XLR-001-S001",
+                "source_id": "XLR-001",
+                "url": (
+                    "https://www.rainforest-alliance.org/resource-item/"
+                    "what-animals-live-in-the-rainforest-lesson/"
+                ),
+                "retrieved_at": "2026-12-05T00:00:00Z",
+                "http_status": 200,
+                "media_type": "text/html",
+                "content_hash": "a" * 64,
+                "storage": "metadata_only",
+                "rights_state": "pending",
+                "approval_state": "candidate",
+                "review_state": "needs_review",
+                "locator": {"section": "lesson page"},
+            }
+        ],
     }
 
 
@@ -332,6 +395,264 @@ class ExtendedSourceRegisterCorpusTests(unittest.TestCase):
             write_source_register(self.register, path)
 
             self.assertEqual(first, path.read_bytes())
+
+
+class SourceFamilyRegisterTests(unittest.TestCase):
+    def test_loads_source_family_and_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(
+                Path(temp_dir) / "register.json", complementary_register()
+            )
+
+            register = load_source_register(path)
+
+        self.assertEqual(register.register_id, "complementary-learning-resources")
+        self.assertEqual(len(register.source_families), 1)
+        family = register.source_families[0]
+        self.assertEqual(family.source_id, "XLR-001")
+        self.assertEqual(family.publisher, "Rainforest Alliance")
+        self.assertEqual(
+            family.canonical_url,
+            "https://www.rainforest-alliance.org/environmental-curriculum",
+        )
+        self.assertEqual(family.source_type, "web")
+        self.assertEqual(family.rights_basis, "free_access")
+        self.assertEqual(family.audience.inferred, "mixed")
+        self.assertEqual(family.snapshot_ids, ("XLR-001-S001",))
+        snapshot = register.snapshots[0]
+        self.assertEqual(snapshot.snapshot_id, "XLR-001-S001")
+        self.assertEqual(snapshot.source_id, "XLR-001")
+        self.assertEqual(snapshot.storage, "metadata_only")
+        self.assertEqual(register.summary["total_source_families"], 1)
+        self.assertEqual(register.summary["total_snapshots"], 1)
+
+    def test_1_0_register_remains_loadable_without_family_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", minimal_register())
+            register = load_source_register(path)
+
+        self.assertEqual(register.source_families, ())
+        self.assertEqual(register.snapshots, ())
+        self.assertNotIn("source_families", register_to_dict(register))
+        self.assertNotIn("snapshots", register_to_dict(register))
+
+    def test_rejects_unsafe_canonical_urls(self) -> None:
+        for bad_url in (
+            "http://www.rainforest-alliance.org/environmental-curriculum",
+            "https://user:pass@www.rainforest-alliance.org/curriculum",
+            "https://www.rainforest-alliance.org/a/../curriculum",
+            "https://www.rainforest-alliance.org/curriculum?source=test",
+            "https://www.rainforest-alliance.org/curriculum#lessons",
+        ):
+            with self.subTest(url=bad_url):
+                raw = complementary_register()
+                raw["source_families"][0]["canonical_url"] = bad_url
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    path = write_json(Path(temp_dir) / "register.json", raw)
+                    with self.assertRaises(SourceRegisterError):
+                        load_source_register(path)
+
+    def test_rejects_unsafe_snapshot_urls(self) -> None:
+        for bad_url in (
+            "http://www.rainforest-alliance.org/lesson",
+            "https://user:pass@www.rainforest-alliance.org/lesson",
+            "https://www.rainforest-alliance.org/a/../lesson",
+            "https://www.rainforest-alliance.org/lesson#section",
+        ):
+            with self.subTest(url=bad_url):
+                raw = complementary_register()
+                raw["snapshots"][0]["url"] = bad_url
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    path = write_json(Path(temp_dir) / "register.json", raw)
+                    with self.assertRaises(SourceRegisterError):
+                        load_source_register(path)
+
+    def test_accepts_snapshot_query_string(self) -> None:
+        raw = complementary_register()
+        raw["snapshots"][0]["url"] = (
+            "https://www.rainforest-alliance.org/lesson?lang=en"
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            register = load_source_register(path)
+        self.assertEqual(
+            register.snapshots[0].url,
+            "https://www.rainforest-alliance.org/lesson?lang=en",
+        )
+
+    def test_rejects_invalid_source_family_fields(self) -> None:
+        cases = (
+            ("source_type", "scraper"),
+            ("source_kind", "primary"),
+            ("authority_role", "curriculum_authority"),
+            ("rights_state", "maybe"),
+            ("rights_basis", "free"),
+            ("redistribution", "maybe"),
+            ("adaptation", "maybe"),
+            ("approval_state", "done"),
+            ("review_state", "done"),
+            ("title", ""),
+            ("publisher", ""),
+        )
+        for field, value in cases:
+            with self.subTest(field=field):
+                raw = complementary_register()
+                raw["source_families"][0][field] = value
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    path = write_json(Path(temp_dir) / "register.json", raw)
+                    with self.assertRaises(SourceRegisterError):
+                        load_source_register(path)
+
+    def test_rejects_invalid_snapshot_fields(self) -> None:
+        cases = (
+            ("http_status", 0),
+            ("http_status", 700),
+            ("media_type", ""),
+            ("content_hash", "not-a-hash"),
+            ("retrieved_at", "not-a-date"),
+            ("storage", "copy"),
+            ("rights_state", "maybe"),
+            ("approval_state", "done"),
+            ("review_state", "done"),
+        )
+        for field, value in cases:
+            with self.subTest(field=field, value=value):
+                raw = complementary_register()
+                raw["snapshots"][0][field] = value
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    path = write_json(Path(temp_dir) / "register.json", raw)
+                    with self.assertRaises(SourceRegisterError):
+                        load_source_register(path)
+
+    def test_rejects_snapshot_with_unknown_family(self) -> None:
+        raw = complementary_register()
+        raw["snapshots"][0]["source_id"] = "XLR-999"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_family_snapshot_id_mismatch(self) -> None:
+        raw = complementary_register()
+        raw["source_families"][0]["snapshot_ids"] = ["XLR-001-S999"]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_unlisted_snapshot(self) -> None:
+        raw = complementary_register()
+        extra = copy.deepcopy(raw["snapshots"][0])
+        extra["snapshot_id"] = "XLR-001-S002"
+        raw["snapshots"].append(extra)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_duplicate_family_and_snapshot_ids(self) -> None:
+        raw = complementary_register()
+        raw["source_families"].append(copy.deepcopy(raw["source_families"][0]))
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+        raw = complementary_register()
+        raw["snapshots"].append(copy.deepcopy(raw["snapshots"][0]))
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_dangling_related_source(self) -> None:
+        raw = complementary_register()
+        raw["source_families"][0]["related_sources"] = ["XLR-999"]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_families_in_a_1_0_register(self) -> None:
+        raw = complementary_register()
+        raw["schema_version"] = "1.0"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_1_1_register_without_sources_or_families(self) -> None:
+        raw = complementary_register()
+        raw["source_families"] = []
+        raw["snapshots"] = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_web_family_with_local_path(self) -> None:
+        raw = complementary_register()
+        raw["source_families"][0]["path"] = "sources/example.html"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_rejects_local_source_with_snapshot_ids(self) -> None:
+        raw = minimal_register()
+        raw["sources"][0]["snapshot_ids"] = ["XLR-001-S001"]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_tracked_storage_requires_open_license(self) -> None:
+        raw = complementary_register()
+        raw["snapshots"][0]["storage"] = "tracked"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            with self.assertRaises(SourceRegisterError):
+                load_source_register(path)
+
+    def test_tracked_storage_allows_open_license(self) -> None:
+        raw = complementary_register()
+        raw["source_families"][0]["rights_basis"] = "open_license"
+        raw["source_families"][0]["redistribution"] = "allowed_with_conditions"
+        raw["snapshots"][0]["storage"] = "tracked"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            register = load_source_register(path)
+        self.assertEqual(register.snapshots[0].storage, "tracked")
+
+    def test_private_cache_allows_free_access(self) -> None:
+        raw = complementary_register()
+        raw["snapshots"][0]["storage"] = "private_cache"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = write_json(Path(temp_dir) / "register.json", raw)
+            register = load_source_register(path)
+        self.assertEqual(register.snapshots[0].storage, "private_cache")
+
+    def test_write_and_load_round_trip_is_deterministic(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source_path = write_json(
+                Path(temp_dir) / "source.json", complementary_register()
+            )
+            register = load_source_register(source_path)
+            output = Path(temp_dir) / "written.json"
+
+            write_source_register(register, output)
+            first = output.read_bytes()
+            write_source_register(register, output)
+            second = output.read_bytes()
+
+            reloaded = load_source_register(output)
+
+        self.assertEqual(first, second)
+        self.assertEqual(reloaded.source_families, register.source_families)
+        self.assertEqual(reloaded.snapshots, register.snapshots)
+        self.assertEqual(reloaded.summary, register.summary)
+        self.assertIn("source_families", json.loads(first))
+        self.assertIn("snapshots", json.loads(first))
 
 
 if __name__ == "__main__":

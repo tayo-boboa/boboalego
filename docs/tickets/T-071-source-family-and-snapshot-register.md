@@ -1,7 +1,7 @@
 # T-071 — Source-family and snapshot register 1.1
 
 - **Milestone:** M3
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#79](https://github.com/tayo-boboa/boboalego/issues/79)
 - **Parent:** T-070 / [#76](https://github.com/tayo-boboa/boboalego/issues/76)
 - **Depends on:** None for the schema; spec 0017 approval
@@ -31,22 +31,38 @@ while existing 1.0 local-file registers remain loadable.
 
 ## Acceptance criteria
 
-- [ ] A 1.1 source family validates and loads with stable `XLR-*` identity.
-- [ ] A snapshot validates and resolves to exactly one family.
-- [ ] Existing 1.0 registers load unchanged; local-file fields are not required
+- [x] A 1.1 source family validates and loads with stable `XLR-*` identity.
+- [x] A snapshot validates and resolves to exactly one family.
+- [x] Existing 1.0 registers load unchanged; local-file fields are not required
   on web sources.
-- [ ] Non-`https`, local-path, credential, `..`, and non-canonical query URLs
+- [x] Non-`https`, local-path, credential, `..`, and non-canonical query URLs
   are rejected.
-- [ ] A web source cannot use a local `path`; a local file cannot require a
+- [x] A web source cannot use a local `path`; a local file cannot require a
   snapshot.
-- [ ] Storage modes (`metadata_only`, `private_cache`, `tracked`) are validated
+- [x] Storage modes (`metadata_only`, `private_cache`, `tracked`) are validated
   against the rights basis.
-- [ ] Rebuilds are deterministic; retrieval timestamps do not affect canonical
+- [x] Rebuilds are deterministic; retrieval timestamps do not affect canonical
   output.
-- [ ] No source file or `data/manifest.json` is modified; no network call is
+- [x] No source file or `data/manifest.json` is modified; no network call is
   made at load time.
+
+## Closeout evidence
+
+- `src/bioglow/source_register.py` adds `SourceFamily` and `Snapshot` records,
+  additive 1.1 register fields, URL/path validation, schema 1.0/1.1
+  compatibility, family/snapshot cross-reference checks, rights-aware storage
+  checks, and deterministic 1.1 write support. Existing 1.0 build/write output
+  omits the new collections.
+- `tests/test_source_register.py` adds 20 source-family/snapshot tests covering
+  valid load, 1.0 compatibility, URL/path safety, field enums, snapshot fields,
+  family/snapshot links, duplicates, storage/rights, and deterministic
+  write/load round trips.
+- Full suite passes; Ruff passes. Mypy passes for `source_register.py`; the
+  repository-wide mypy run retains pre-existing unrelated errors in
+  `ingest/pdf.py` and `ingest/xlsx.py`.
+- No source file, `data/manifest.json`, T-013 ranking, T-041 constraint, or
+  existing register was modified.
 
 ## Blocked by
 
-- T-070 parent coordination.
-- Owner approval of the spec/ticket decomposition.
+- None for the schema/loader. T-076 owns population of the six families.

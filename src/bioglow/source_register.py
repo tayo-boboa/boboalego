@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import asdict, dataclass, replace
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -44,6 +45,34 @@ OWNER_APPROVAL = {
     ),
 }
 SOURCE_FORMATS = frozenset({"pdf", "pptx", "xlsx"})
+SOURCE_SCHEMA_VERSIONS = frozenset({"1.0", "1.1"})
+SOURCE_FAMILY_TYPES = frozenset({"web", "api"})
+SOURCE_FAMILY_KINDS = frozenset({"link", "supplemental"})
+SOURCE_AUTHORITY_ROLES = frozenset({"supplemental"})
+RIGHTS_STATES = frozenset({"approved", "pending", "not_permitted", "unknown"})
+RIGHTS_BASES = frozenset(
+    {
+        "open_license",
+        "free_access",
+        "official_program",
+        "api_terms",
+        "permission",
+        "unknown",
+    }
+)
+REDISTRIBUTION_STATES = frozenset(
+    {"allowed", "allowed_with_conditions", "not_allowed", "unknown"}
+)
+ADAPTATION_STATES = frozenset(
+    {"allowed", "allowed_with_conditions", "permission_required", "unknown"}
+)
+APPROVAL_STATES = frozenset(
+    {"candidate", "approved_for_processing", "approved", "retired"}
+)
+SOURCE_REVIEW_STATES = frozenset({"needs_review", "reviewed", "unknown"})
+SNAPSHOT_STORAGE_MODES = frozenset(
+    {"metadata_only", "private_cache", "tracked"}
+)
 HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 
 # T-063 records pre-processing governance state. T-068 (extraction) and T-069
@@ -139,6 +168,45 @@ class RegisteredSource:
 
 
 @dataclass(frozen=True)
+class SourceFamily:
+    source_id: str
+    title: str
+    publisher: str
+    canonical_url: str
+    source_type: str
+    source_kind: str
+    authority_role: str
+    rights_state: str
+    rights_basis: str
+    license_id: str | None
+    attribution: str | None
+    redistribution: str
+    adaptation: str
+    approval_state: str
+    review_state: str
+    audience: RegisterAudience
+    scope: tuple[str, ...]
+    snapshot_ids: tuple[str, ...]
+    related_sources: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    snapshot_id: str
+    source_id: str
+    url: str
+    retrieved_at: str
+    http_status: int
+    media_type: str
+    content_hash: str
+    storage: str
+    rights_state: str
+    approval_state: str
+    review_state: str
+    locator: dict[str, Any]
+
+
+@dataclass(frozen=True)
 class SourceRegister:
     schema_version: str
     register_id: str
@@ -147,6 +215,8 @@ class SourceRegister:
     sources: tuple[RegisteredSource, ...]
     summary: dict[str, Any]
     processing_outcomes: dict[str, Any]
+    source_families: tuple[SourceFamily, ...] = ()
+    snapshots: tuple[Snapshot, ...] = ()
 
 
 def _as_dict(value: Any) -> dict[str, Any]:
@@ -198,6 +268,14 @@ def _source(raw: dict[str, Any], problems: list[str]) -> RegisteredSource:
     source_id = str(raw.get("source_id", ""))
     if not source_id:
         problems.append("source: missing source_id")
+    if raw.get("snapshot_ids"):
+        problems.append(
+            f"source {source_id!r}: local source must not declare snapshot_ids"
+        )
+    if raw.get("canonical_url"):
+        problems.append(
+            f"source {source_id!r}: local source must not declare canonical_url"
+        )
     path = str(raw.get("path", ""))
     if not _safe_relative_path(path):
         problems.append(f"source {source_id!r}: unsafe path {path!r}")
@@ -298,11 +376,179 @@ def _source(raw: dict[str, Any], problems: list[str]) -> RegisteredSource:
     )
 
 
-def _summary(sources: tuple[RegisteredSource, ...]) -> dict[str, Any]:
+def _safe_https_url(url: str, *, canonical: bool) -> bool:
+    if not url:
+        return False
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc or not parsed.hostname:
+        return False
+    if parsed.username is not None or parsed.password is not None:
+        return False
+    if parsed.fragment:
+        return False
+    if canonical and parsed.query:
+        return False
+    return ".." not in Path(parsed.path).parts
+
+
+def _source_family(
+    raw: dict[str, Any], problems: list[str]
+) -> SourceFamily:
+    source_id = str(raw.get("source_id", ""))
+    title = str(raw.get("title", ""))
+    publisher = str(raw.get("publisher", ""))
+    canonical_url = str(raw.get("canonical_url", ""))
+    source_type = str(raw.get("source_type", ""))
+    source_kind = str(raw.get("source_kind", ""))
+    authority_role = str(raw.get("authority_role", ""))
+    rights_state = str(raw.get("rights_state", ""))
+    rights_basis = str(raw.get("rights_basis", ""))
+    redistribution = str(raw.get("redistribution", ""))
+    adaptation = str(raw.get("adaptation", ""))
+    approval_state = str(raw.get("approval_state", ""))
+    review_state = str(raw.get("review_state", ""))
+    if not source_id:
+        problems.append("source family: missing source_id")
+    if not title:
+        problems.append(f"source family {source_id!r}: missing title")
+    if not publisher:
+        problems.append(f"source family {source_id!r}: missing publisher")
+    if raw.get("path"):
+        problems.append(
+            f"source family {source_id!r}: web source must not declare a path"
+        )
+    if not _safe_https_url(canonical_url, canonical=True):
+        problems.append(
+            f"source family {source_id!r}: unsafe canonical_url "
+            f"{canonical_url!r}"
+        )
+    for label, value, allowed in (
+        ("source_type", source_type, SOURCE_FAMILY_TYPES),
+        ("source_kind", source_kind, SOURCE_FAMILY_KINDS),
+        ("authority_role", authority_role, SOURCE_AUTHORITY_ROLES),
+        ("rights_state", rights_state, RIGHTS_STATES),
+        ("rights_basis", rights_basis, RIGHTS_BASES),
+        ("redistribution", redistribution, REDISTRIBUTION_STATES),
+        ("adaptation", adaptation, ADAPTATION_STATES),
+        ("approval_state", approval_state, APPROVAL_STATES),
+        ("review_state", review_state, SOURCE_REVIEW_STATES),
+    ):
+        if value not in allowed:
+            problems.append(
+                f"source family {source_id!r}: invalid {label} {value!r}"
+            )
+    return SourceFamily(
+        source_id=source_id,
+        title=str(raw.get("title", "")),
+        publisher=str(raw.get("publisher", "")),
+        canonical_url=canonical_url,
+        source_type=str(raw.get("source_type", "")),
+        source_kind=str(raw.get("source_kind", "")),
+        authority_role=str(raw.get("authority_role", "")),
+        rights_state=str(raw.get("rights_state", "")),
+        rights_basis=str(raw.get("rights_basis", "")),
+        license_id=(
+            str(raw["license_id"]) if raw.get("license_id") is not None else None
+        ),
+        attribution=(
+            str(raw["attribution"]) if raw.get("attribution") is not None else None
+        ),
+        redistribution=str(raw.get("redistribution", "")),
+        adaptation=str(raw.get("adaptation", "")),
+        approval_state=str(raw.get("approval_state", "")),
+        review_state=str(raw.get("review_state", "")),
+        audience=_audience(raw.get("audience"), source_id, problems),
+        scope=tuple(str(item) for item in _as_list(raw.get("scope"))),
+        snapshot_ids=tuple(
+            str(item) for item in _as_list(raw.get("snapshot_ids"))
+        ),
+        related_sources=tuple(
+            str(item) for item in _as_list(raw.get("related_sources"))
+        ),
+    )
+
+
+def _safe_utc_timestamp(value: str) -> bool:
+    if not value:
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.utcoffset() == timedelta(0)
+
+
+def _snapshot(raw: dict[str, Any], problems: list[str]) -> Snapshot:
+    snapshot_id = str(raw.get("snapshot_id", ""))
+    source_id = str(raw.get("source_id", ""))
+    url = str(raw.get("url", ""))
+    retrieved_at = str(raw.get("retrieved_at", ""))
+    media_type = str(raw.get("media_type", ""))
+    content_hash = str(raw.get("content_hash", ""))
+    storage = str(raw.get("storage", ""))
+    rights_state = str(raw.get("rights_state", ""))
+    approval_state = str(raw.get("approval_state", ""))
+    review_state = str(raw.get("review_state", ""))
+    http_status_raw = raw.get("http_status")
+    http_status = (
+        http_status_raw
+        if isinstance(http_status_raw, int)
+        and not isinstance(http_status_raw, bool)
+        else 0
+    )
+    if not snapshot_id:
+        problems.append("snapshot: missing snapshot_id")
+    if not source_id:
+        problems.append(f"snapshot {snapshot_id!r}: missing source_id")
+    if not _safe_https_url(url, canonical=False):
+        problems.append(f"snapshot {snapshot_id!r}: unsafe url {url!r}")
+    if not _safe_utc_timestamp(retrieved_at):
+        problems.append(
+            f"snapshot {snapshot_id!r}: invalid retrieved_at {retrieved_at!r}"
+        )
+    if not 100 <= http_status <= 599:
+        problems.append(
+            f"snapshot {snapshot_id!r}: invalid http_status {http_status!r}"
+        )
+    if not media_type:
+        problems.append(f"snapshot {snapshot_id!r}: missing media_type")
+    if not HASH_RE.match(content_hash):
+        problems.append(f"snapshot {snapshot_id!r}: invalid content_hash")
+    for label, value, allowed in (
+        ("storage", storage, SNAPSHOT_STORAGE_MODES),
+        ("rights_state", rights_state, RIGHTS_STATES),
+        ("approval_state", approval_state, APPROVAL_STATES),
+        ("review_state", review_state, SOURCE_REVIEW_STATES),
+    ):
+        if value not in allowed:
+            problems.append(
+                f"snapshot {snapshot_id!r}: invalid {label} {value!r}"
+            )
+    return Snapshot(
+        snapshot_id=snapshot_id,
+        source_id=source_id,
+        url=url,
+        retrieved_at=retrieved_at,
+        http_status=http_status,
+        media_type=media_type,
+        content_hash=content_hash,
+        storage=storage,
+        rights_state=rights_state,
+        approval_state=approval_state,
+        review_state=review_state,
+        locator=_as_dict(raw.get("locator")),
+    )
+
+
+def _summary(
+    sources: tuple[RegisteredSource, ...],
+    source_families: tuple[SourceFamily, ...] = (),
+    snapshots: tuple[Snapshot, ...] = (),
+) -> dict[str, Any]:
     by_format: dict[str, int] = {}
     for source in sources:
         by_format[source.format] = by_format.get(source.format, 0) + 1
-    return {
+    summary: dict[str, Any] = {
         "total_sources": len(sources),
         "formats": dict(sorted(by_format.items())),
         "approved_sources": sum(
@@ -351,6 +597,28 @@ def _summary(sources: tuple[RegisteredSource, ...]) -> dict[str, Any]:
             1 for source in sources if source.residual_scope
         ),
     }
+    if source_families or snapshots:
+        summary.update(
+            {
+                "total_source_families": len(source_families),
+                "total_snapshots": len(snapshots),
+                "snapshots_by_storage": dict(
+                    sorted(
+                        {
+                            storage: sum(
+                                1
+                                for snapshot in snapshots
+                                if snapshot.storage == storage
+                            )
+                            for storage in {
+                                snapshot.storage for snapshot in snapshots
+                            }
+                        }.items()
+                    )
+                ),
+            }
+        )
+    return summary
 
 
 def load_source_register(path: Path) -> SourceRegister:
@@ -375,11 +643,93 @@ def load_source_register(path: Path) -> SourceRegister:
         problems.append("manifest_policy.source_approval must not grant approval")
 
     source_dicts = _as_list(raw.get("sources"))
-    if not source_dicts:
-        problems.append("missing sources")
+    family_dicts = _as_list(raw.get("source_families"))
+    snapshot_dicts = _as_list(raw.get("snapshots"))
+    if not source_dicts and not family_dicts:
+        problems.append("missing sources or source_families")
     sources = tuple(
         _source(_as_dict(item), problems) for item in source_dicts
     )
+    source_families = tuple(
+        _source_family(_as_dict(item), problems) for item in family_dicts
+    )
+    snapshots = tuple(
+        _snapshot(_as_dict(item), problems) for item in snapshot_dicts
+    )
+    if schema_version not in SOURCE_SCHEMA_VERSIONS:
+        problems.append(f"unsupported schema_version {schema_version!r}")
+    if schema_version == "1.0" and (source_families or snapshots):
+        problems.append(
+            "source_families and snapshots require schema_version 1.1"
+        )
+    family_ids = [family.source_id for family in source_families]
+    snapshot_ids = [snapshot.snapshot_id for snapshot in snapshots]
+    for label, values in (
+        ("source family source_id", family_ids),
+        ("snapshot_id", snapshot_ids),
+    ):
+        seen: set[str] = set()
+        for value in values:
+            if value in seen:
+                problems.append(f"duplicate {label} {value!r}")
+            seen.add(value)
+    families_by_id = {
+        family.source_id: family for family in source_families
+    }
+    snapshots_by_id = {
+        snapshot.snapshot_id: snapshot for snapshot in snapshots
+    }
+    for family in source_families:
+        for snapshot_id in family.snapshot_ids:
+            snapshot = snapshots_by_id.get(snapshot_id)
+            if snapshot is None:
+                problems.append(
+                    f"source family {family.source_id!r}: dangling "
+                    f"snapshot_id {snapshot_id!r}"
+                )
+            elif snapshot.source_id != family.source_id:
+                problems.append(
+                    f"source family {family.source_id!r}: snapshot "
+                    f"{snapshot_id!r} belongs to {snapshot.source_id!r}"
+                )
+        for related in family.related_sources:
+            if related not in families_by_id:
+                problems.append(
+                    f"source family {family.source_id!r}: dangling "
+                    f"related_source {related!r}"
+                )
+        actual_snapshots = {
+            snapshot.snapshot_id
+            for snapshot in snapshots
+            if snapshot.source_id == family.source_id
+        }
+        if actual_snapshots != set(family.snapshot_ids):
+            problems.append(
+                f"source family {family.source_id!r}: snapshot_ids do not "
+                "match its snapshots"
+            )
+    for snapshot in snapshots:
+        snapshot_family = families_by_id.get(snapshot.source_id)
+        if snapshot_family is None:
+            problems.append(
+                f"snapshot {snapshot.snapshot_id!r}: unknown source_id "
+                f"{snapshot.source_id!r}"
+            )
+            continue
+        if snapshot.storage == "tracked":
+            if snapshot_family.rights_basis != "open_license":
+                problems.append(
+                    f"snapshot {snapshot.snapshot_id!r}: tracked storage "
+                    "requires an open-licence source"
+                )
+            if snapshot_family.redistribution not in {
+                "allowed",
+                "allowed_with_conditions",
+            }:
+                problems.append(
+                    f"snapshot {snapshot.snapshot_id!r}: tracked storage "
+                    "requires redistribution permission"
+                )
     ids = [source.source_id for source in sources]
     seen_ids: set[str] = set()
     for source_id in ids:
@@ -447,8 +797,16 @@ def load_source_register(path: Path) -> SourceRegister:
         scope=scope,
         manifest_policy=policy,
         sources=tuple(sorted(sources, key=lambda item: item.source_id)),
-        summary=_summary(sources),
+        summary=_summary(
+            sources,
+            tuple(sorted(source_families, key=lambda item: item.source_id)),
+            tuple(sorted(snapshots, key=lambda item: item.snapshot_id)),
+        ),
         processing_outcomes=processing_outcomes,
+        source_families=tuple(
+            sorted(source_families, key=lambda item: item.source_id)
+        ),
+        snapshots=tuple(sorted(snapshots, key=lambda item: item.snapshot_id)),
     )
 
 
@@ -603,7 +961,7 @@ def build_source_register(
 
 
 def register_to_dict(register: SourceRegister) -> dict[str, Any]:
-    return {
+    data: dict[str, Any] = {
         "schema_version": register.schema_version,
         "register_id": register.register_id,
         "scope": register.scope,
@@ -612,6 +970,16 @@ def register_to_dict(register: SourceRegister) -> dict[str, Any]:
         "summary": register.summary,
         "processing_outcomes": register.processing_outcomes,
     }
+    if (
+        register.source_families
+        or register.snapshots
+        or register.schema_version not in {"1.0", ""}
+    ):
+        data["source_families"] = [
+            asdict(family) for family in register.source_families
+        ]
+        data["snapshots"] = [asdict(snapshot) for snapshot in register.snapshots]
+    return data
 
 
 def write_source_register(register: SourceRegister, path: Path) -> None:
