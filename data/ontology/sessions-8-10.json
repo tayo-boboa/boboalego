@@ -1,0 +1,1886 @@
+{
+  "coverage": [
+    {
+      "reason": "Guide pages 24, 26, and 28 supply Session 8-10 outcomes; team planning pages are coach-only.",
+      "source_kind": "guide",
+      "status": "covered",
+      "unit_ids": [
+        "team-reviewing-flowchart#p001",
+        "team-scope-sequence#p001"
+      ]
+    },
+    {
+      "reason": "Sessions 8-10 only; the intro and Sessions 1-7 are outside this batch.",
+      "source_kind": "slides",
+      "status": "covered",
+      "unit_ids": [
+        "slides-8#s01",
+        "slides-8#s02",
+        "slides-8#s03",
+        "slides-8#s04",
+        "slides-8#s05",
+        "slides-8#s06",
+        "slides-8#s07",
+        "slides-8#s08",
+        "slides-8#s09",
+        "slides-8#s10",
+        "slides-8#s11",
+        "slides-8#s12",
+        "slides-9#s01",
+        "slides-9#s02",
+        "slides-9#s03",
+        "slides-9#s04",
+        "slides-9#s05",
+        "slides-9#s06",
+        "slides-9#s07",
+        "slides-9#s08",
+        "slides-9#s09",
+        "slides-9#s10",
+        "slides-9#s11",
+        "slides-10#s01",
+        "slides-10#s02",
+        "slides-10#s03",
+        "slides-10#s04",
+        "slides-10#s05",
+        "slides-10#s06",
+        "slides-10#s07",
+        "slides-10#s08",
+        "slides-10#s09",
+        "slides-10#s10",
+        "slides-10#s11"
+      ]
+    },
+    {
+      "reason": "Relevant Session 8-10 notebook pages are included; page 23 is absent from the current extraction.",
+      "source_kind": "notebook",
+      "status": "covered",
+      "unit_ids": [
+        "student-engineering-book#p022",
+        "student-engineering-book#p025",
+        "student-engineering-book#p026",
+        "student-engineering-book#p027"
+      ]
+    },
+    {
+      "reason": "No transcript extraction is available for the Session 8-10 facilitator videos.",
+      "source_kind": "transcript",
+      "status": "unavailable",
+      "unit_ids": []
+    },
+    {
+      "reason": "Sessions 8-10 reuse the team model and prior builds; no new build instructions are typed in this batch.",
+      "source_kind": "build",
+      "status": "not_applicable",
+      "unit_ids": []
+    },
+    {
+      "reason": "No approved canonical link sections are available.",
+      "source_kind": "link",
+      "status": "needs_review",
+      "unit_ids": []
+    },
+    {
+      "reason": "Visual regions for these decks are not typed yet.",
+      "source_kind": "vision",
+      "status": "needs_review",
+      "unit_ids": []
+    }
+  ],
+  "governance": [],
+  "outcomes": [
+    {
+      "locator": {
+        "chunk_id": "session-guide#p024#c02",
+        "page": 24
+      },
+      "outcome_id": "outcome-8-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will draw their team model and label the different parts."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p024#c02",
+        "page": 24
+      },
+      "outcome_id": "outcome-8-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will create a team model to share what they learned about biodiversity throughout the sessions."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p026#c02",
+        "page": 26
+      },
+      "outcome_id": "outcome-9-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will create a plan for what they will include on their team poster."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p026#c02",
+        "page": 26
+      },
+      "outcome_id": "outcome-9-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will design and create their team poster."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p026#c02",
+        "page": 26
+      },
+      "outcome_id": "outcome-9-3",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will practice presenting their poster."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p028#c02",
+        "page": 28
+      },
+      "outcome_id": "outcome-10-1",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will reflect on their BIOGLOW experience."
+    },
+    {
+      "locator": {
+        "chunk_id": "session-guide#p028#c02",
+        "page": 28
+      },
+      "outcome_id": "outcome-10-2",
+      "review_state": "reviewed",
+      "source_id": "session-guide",
+      "text": "The team will create a plan and practice what they will share at the festival."
+    }
+  ],
+  "program_purpose": "To transform our culture by creating a world where science and technology are celebrated and young people dream of becoming science and technology leaders.",
+  "schema_version": "1.1",
+  "sessions": [
+    {
+      "number": 8,
+      "outcome_ids": [
+        "outcome-8-1",
+        "outcome-8-2"
+      ],
+      "session_id": "session-8",
+      "title": "Team Model"
+    },
+    {
+      "number": 9,
+      "outcome_ids": [
+        "outcome-9-1",
+        "outcome-9-2",
+        "outcome-9-3"
+      ],
+      "session_id": "session-9",
+      "title": "Team Poster"
+    },
+    {
+      "number": 10,
+      "outcome_ids": [
+        "outcome-10-1",
+        "outcome-10-2"
+      ],
+      "session_id": "session-10",
+      "title": "Prepare for Your Event"
+    }
+  ],
+  "sources": [
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "curriculum_authority",
+      "kind": "guide",
+      "label": "bioglow-Team-Session-Guide.pdf",
+      "rights_status": "provided",
+      "source_hash": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
+      "source_id": "session-guide"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-8.pptx",
+      "rights_status": "provided",
+      "source_hash": "a262002c556ba53c021da95b48723b4ae6da86d4b917327f882c5b2f2fa6112c",
+      "source_id": "slides-8"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-9.pptx",
+      "rights_status": "provided",
+      "source_hash": "ebd0373d1e3a5aff60dc7dff03f45ad09b23f7ef535f11599c57fe979f1ebd98",
+      "source_id": "slides-9"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "slides",
+      "label": "fll-explore-bioglow-session-slides-10.pptx",
+      "rights_status": "provided",
+      "source_hash": "8893add4366e187ae6800600a59e9827e258980be603be4d724a219757880d18",
+      "source_id": "slides-10"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "student_task_source",
+      "kind": "notebook",
+      "label": "bioglow-student-engineering-book.pdf",
+      "rights_status": "provided",
+      "source_hash": "5435cc0e815c947fbb4ed9d25dfc5d14fcfb30d7beb4e4e090994f46d9a1083b",
+      "source_id": "student-engineering-book"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "supplemental",
+      "kind": "guide",
+      "label": "fll-explore-bioglow-reviewing-flowchart.pdf",
+      "rights_status": "provided",
+      "source_hash": "1d44224ceededcc01d5f2135d35b8a28643f0a97433ba7ab9578e978253ef98b",
+      "source_id": "team-reviewing-flowchart"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "coach",
+      "authority_role": "supplemental",
+      "kind": "guide",
+      "label": "scope-sequence-fle-30-hour-option.pdf",
+      "rights_status": "provided",
+      "source_hash": "158d6ac96ad7d833ff883f6bb24ce5052b1ca8c2358d01b75edd6f7612975e54",
+      "source_id": "team-scope-sequence"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-8.mp4",
+      "rights_status": "provided",
+      "source_hash": "316ad0349758564f91d4dc92d5248b1a85baea607ee89f7d0dfaed15a83946ef",
+      "source_id": "video-8"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-9.mp4",
+      "rights_status": "provided",
+      "source_hash": "e6912addd97741e12b9f3512592eed5515fbb7e8bb2e8bd63be1002187ab7305",
+      "source_id": "video-9"
+    },
+    {
+      "approval_state": "approved",
+      "audience": "learner",
+      "authority_role": "instructional_delivery",
+      "kind": "transcript",
+      "label": "Facilatator Videos-silde-10.mp4",
+      "rights_status": "provided",
+      "source_hash": "5a447193db7da1d83712361b4c83c120297754b51a9d1df4c4748a13f795e4cc",
+      "source_id": "video-10"
+    }
+  ],
+  "units": [
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 8 | Team Model I can work with my team to draw our team model and label different parts. I can work with my team to create a team model to share what we learned about biodiversity. Students will work together to"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the jobs and tools of people who work in a rainforest they learned about last session."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Model: construction used to help represent something Design: to think up and plan out in the mind Label: to name or describe with Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "How has your team used fun and teamwork throughout the sessions? We are stronger when we work together. We enjoy and celebrate what we do. Introduction – Model Teamwork & Fun (5-10 minutes) • Introduce the FIRST® Core Va"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "How will you plan your design for your team model? What do you think is the most important part for your team model and why? Each session has Guiding Questions that can be shared to frame the session. Talk through each o"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "model requirements",
+        "what": "Review the requirements for the team model. Include: A plant or animal that your team designed A job related to the rainforest A tool or piece of technology used to study biodiversity All parts of the Explore Set and mat"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "model design",
+        "what": "Design your team model. Make sure to label the different parts. Draw your ideas for your team model on page 22 and 23 of your Engineering Notebook. Activity 1 Tasks Talk to your team about what you have learned about bio"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "design review",
+        "what": "What are the strengths of your design? What part of the model will you motorize and code? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these questions with the students"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "team model build",
+        "what": "Work together to build your team model. Make sure to include everyone’s ideas! Do you have all the required parts? Activity 2 Tasks Create your team model together on the Explore mat. Talk about the different parts of yo"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you learned. Demonstrate the moving part of your model. Can you point to each part of the team model and explain it? Share Have the team share with the whole room: - Review the list of required parts and ident"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "festival share",
+        "what": "What part of your team model are you most proud of? What will you share with the reviewers at the festival? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these questions"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-8#s12#c01",
+        "slide": 12
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers - The team model should stay assembled for the festival. - Organize unused pieces of the SPIKE™ Essential set and Explore Set and return them to storage. You may wish to play a video or song dur"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-8",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-8#s12",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1",
+          "outcome-9-2",
+          "outcome-9-3"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 9 | Team Poster I can work with my team to create a plan for what they will include on their team poster. I can work with my team to design and create their team poster. I can work with my team to practice presen"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1",
+          "outcome-9-2",
+          "outcome-9-3"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the models they built in the last few sessions."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Define the term and connect it to the rainforest example.",
+        "learner_action": "Listen, define the term, and give an example.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1",
+          "outcome-9-2",
+          "outcome-9-3"
+        ],
+        "primary": "define_explain",
+        "secondary": [],
+        "sequence_role": "vocabulary",
+        "what": "Draft: to put into written form Team Journey: experience through FIRST LEGO League Explore Session specific vocab"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "How has your team used innovation and inclusion throughout the sessions? We use creativity and persistence to solve problems. We respect each other and embrace our differences. Introduction – Model Innovation & Inclusion"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1",
+          "outcome-9-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "What topics do you want to include on the team poster? What pictures could you draw or add to your poster? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these questions"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "poster plan",
+        "what": "What did you learn that you want to share? Think about your team’s journey. Write or draw your ideas on page 25 of your Engineering Notebook. Talk with your team about what to include on your poster. You Need… Activity 1"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "poster creation",
+        "what": "Create your team poster. Look through your Engineering Notebook and team model for ideas. Make sure everyone on your team helps! You Need… Activity 2 Tasks Decide how your team will create the poster and determine what s"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-3"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "presentation plan",
+        "what": "How will each person talk about the poster? What do you want the reviewers to know about your poster? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these questions with"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-3"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "share",
+        "what": "Share what you made. Show off your team poster design. How will you share what is on your poster? Share Have the team share with the whole room: Share their team poster design and contents. Demonstrate how they will shar"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-3"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "festival share",
+        "what": "What part of your team poster are you most proud of? What will you share with the reviewers at the festival? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these question"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-9#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers Find a safe place to store the poster. You may need extra time at the end of each session to clean up the art supplies. You may wish to play a video or song during clean up time Link on GoNoodle"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-9",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-9#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s01#c01",
+        "slide": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "session opener",
+        "what": "SESSION 10 | Prepare for Your Event I can work with my team to reflect on our BIOGLOWTM experience. I can work with my team to create a plan and practice what we will share at the festival. Students will work together to"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s01",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s02#c01",
+        "slide": 2
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "review",
+        "what": "What did we do last session? Discuss with students the poster they made in the last session."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s02",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "explain"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s03#c01",
+        "slide": 3
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Orient the team and connect the slide to what they already know.",
+        "learner_action": "Listen, recall, and connect to the team's prior experience.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "orient_recall",
+        "secondary": [],
+        "sequence_role": "Core Values discussion",
+        "what": "How has your team used impact throughout the sessions? We apply what we learn to improve our world. Introduction – Model Impact (5-10 minutes) • Introduce the FIRST® Core Values. • Read the definition for impact to the t"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s03",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s04#c01",
+        "slide": 4
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "guiding questions",
+        "what": "How has the team demonstrated Core Values? How will you present your poster and model at the festival? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these questions with"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s04",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s05#c01",
+        "slide": 5
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "presentation roles",
+        "what": "Get your completed team model and team poster. Decide who on the team will share about certain parts of the model and post. I’m going to share what we explored. I will describe the team model. I will explain the program"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s05",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s06#c01",
+        "slide": 6
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "notebook reflection",
+        "what": "Fill in page 27 of your Engineering Notebook. Can you describe your team model? Explain how your team used innovation and creativity to explore archaeology. What did you learn about the season challenge? How did you use"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s06",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s07#c01",
+        "slide": 7
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "notebook reflection",
+        "what": "Fill in page 27 of your Engineering Notebook. What part of your team model is motorized? How did you code your motorized part? What did you include in your team poster? How does the poster show your team journey? Session"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s07",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s08#c01",
+        "slide": 8
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "event preparation",
+        "what": "What else does your team need before the event? How does the team model relate to the season theme? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these questions with th"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s08",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s09#c01",
+        "slide": 9
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "program explanation",
+        "what": "Can you explain the program you coded for the motorized model? How will your team show your team spirit at events? Each session has Guiding Questions that can be shared to frame the session. Talk through each of these qu"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s09",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s10#c01",
+        "slide": 10
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "presentation practice",
+        "what": "Practice in front of everyone. Showing off the team poster & team model. Share Have the team share with the whole room: Practice their team poster presentation. Practice their team model presentation."
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s10",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "slides-10#s11#c01",
+        "slide": 11
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Cleanup and logistics are not a Guide learning outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "cleanup",
+        "what": "Clean Up Cleanup Pointers Make sure the team model and team poster are stored and ready to be transported to the festival. Check that you have the device, charging cord, and fully charged battery for the event. You may w"
+      },
+      "review_state": "reviewed",
+      "source_id": "slides-10",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "slides-10#s11",
+      "unit_type": "slide",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p022#c01",
+        "page": 22,
+        "section": "Session 8 Team Model"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "Session 8 Team Model",
+        "what": "Session8 Tip It’s time to build your team model! Your team model will be presented to reviewers at the festival. Requirements Use only LEGO® elements. Include all parts of the Explore Set and mat. Use SPIKE Essential to"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p022",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p025#c01",
+        "page": 25,
+        "section": "Session 9 Team Poster plan"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "Session 9 Team Poster plan",
+        "what": "Session9 In the next session, you will prepare for the Explore Festival. You should have your team model and team poster completed. Include these items on your team poster: How you worked together as a team What you lear"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p025",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p026#c01",
+        "page": 26,
+        "section": "Session 9 festival roles"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-2",
+          "outcome-9-3"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "Session 9 festival roles",
+        "what": "Team Poster Activity Tasks Gather your completed team model and team poster. Talk about how your team will share what you learned with the reviewers. Complete the next page. We will show how the poster captures our team"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p026",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "summarize",
+        "prompt_reflection"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p027#c01",
+        "page": 27,
+        "section": "Session 10 festival reflection"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team share what they built or learned.",
+        "learner_action": "Share the team's work and explain the story.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "Session 10 festival reflection",
+        "what": "Session10 Let’s celebrate how well your team worked together! It is much more fun when everyone on the team is included. What I Will Share with Reviewers • Can you describe your team model? • Explain how your team used i"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p027",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "reviewing-flowchart#p001#c01",
+        "page": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Coach planning material, not a learner Session 8-10 outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "Coach planning reference",
+        "what": "reviewing-flowchart :) :) Reviewing Session Flowchart During the reviewing session, teams will share how they used discovery, inclusion, innovation, impact, and fun as they explored the season theme and created their tea"
+      },
+      "review_state": "reviewed",
+      "source_id": "team-reviewing-flowchart",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "team-reviewing-flowchart#p001",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "locate"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "scope-sequence#p001#c01",
+        "page": 1
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Give the logistics instruction and confirm materials are stored.",
+        "learner_action": "Store materials and prepare for the next session.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Coach planning material, not a learner Session 8-10 outcome.",
+        "outcome_ids": [],
+        "primary": "logistics_safety_cleanup",
+        "secondary": [],
+        "sequence_role": "Coach planning reference",
+        "what": "scope-sequence Units Hours Getting Started Tutorial Activities (located within either SPIKE Essential or WeDo 2.0 App) 2 Pulling Speed Robust Structures Frog’s Metamorphosis Plants and Pollinators Prevent Flooding Drop a"
+      },
+      "review_state": "reviewed",
+      "source_id": "team-scope-sequence",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "team-scope-sequence#p001",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    }
+  ]
+}
