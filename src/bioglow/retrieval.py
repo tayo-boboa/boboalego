@@ -148,6 +148,7 @@ class IndexHit:
     chunk_id: str
     score: float
     metadata: dict[str, Any]
+    text: str = ""
 
 
 @dataclass(frozen=True)
@@ -159,6 +160,7 @@ class RetrievalHit:
     lexical_rank: int | None = None
     supplemental: bool = False
     label: str | None = None
+    text: str = ""
 
 
 @dataclass(frozen=True)
@@ -334,13 +336,15 @@ class Index:
             query_embeddings=[self.embedder.embed_query(query)],
             n_results=limit,
             where=_chroma_where(filters or IndexFilters()),
-            include=["metadatas", "distances"],
+            include=["metadatas", "distances", "documents"],
         )
         hits: list[IndexHit] = []
-        for chunk_id, distance, metadata in zip(
+        documents = result.get("documents") or [[]]
+        for chunk_id, distance, metadata, document in zip(
             result["ids"][0],
             result["distances"][0],
             result["metadatas"][0],
+            documents[0],
             strict=True,
         ):
             hits.append(
@@ -348,6 +352,7 @@ class Index:
                     chunk_id=str(chunk_id),
                     score=1.0 - float(distance),
                     metadata=_decode_chroma_metadata(metadata),
+                    text=str(document or ""),
                 )
             )
         return hits
@@ -381,19 +386,21 @@ class Index:
             clauses.append("age_band IN (?, ?)")
             parameters.extend((filters.age_band, "all"))
         parameters.append(limit)
-        selected = ", ".join(FTS_SCALAR_FIELDS)
+        selected = ", ".join(FTS_SCALAR_FIELDS) + ", text"
         sql = (
             f"SELECT {selected}, bm25({FTS_TABLE}) AS rank FROM {FTS_TABLE} "
             f"WHERE {' AND '.join(clauses)} ORDER BY rank LIMIT ?"
         )
         with self._db() as connection:
             rows = connection.execute(sql, parameters).fetchall()
-        rank_index = len(FTS_SCALAR_FIELDS)
+        text_index = len(FTS_SCALAR_FIELDS)
+        rank_index = text_index + 1
         return [
             IndexHit(
                 chunk_id=str(row[0]),
                 score=-float(row[rank_index]),
                 metadata=_fts_metadata(row),
+                text=str(row[text_index]),
             )
             for row in rows
         ]
@@ -619,24 +626,30 @@ def _fuse_rrf(
             {
                 "score": 0.0,
                 "metadata": dict(candidate.metadata),
+                "text": candidate.text,
                 "vector_rank": None,
                 "lexical_rank": None,
             },
         )
         fused[candidate.chunk_id]["score"] += 1.0 / (k + rank)
         fused[candidate.chunk_id]["vector_rank"] = rank
+        if candidate.text:
+            fused[candidate.chunk_id]["text"] = candidate.text
     for rank, candidate in enumerate(lexical_hits, start=1):
         fused.setdefault(
             candidate.chunk_id,
             {
                 "score": 0.0,
                 "metadata": dict(candidate.metadata),
+                "text": candidate.text,
                 "vector_rank": None,
                 "lexical_rank": None,
             },
         )
         fused[candidate.chunk_id]["score"] += 1.0 / (k + rank)
         fused[candidate.chunk_id]["lexical_rank"] = rank
+        if candidate.text:
+            fused[candidate.chunk_id]["text"] = candidate.text
     ranked = sorted(
         fused.items(),
         key=lambda item: (-float(item[1]["score"]), item[0]),
@@ -663,6 +676,7 @@ def _fuse_rrf(
                 label="supplemental"
                 if _is_supplemental(metadata)
                 else None,
+                text=str(data.get("text") or ""),
             )
         )
         if len(results) >= final_limit:
