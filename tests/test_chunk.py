@@ -104,6 +104,8 @@ class PdfChunkTests(unittest.TestCase):
             "doc_type",
             "title",
             "session",
+            "session_id",
+            "sessionless_reason",
             "page",
             "slide",
             "step",

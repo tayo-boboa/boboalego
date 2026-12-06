@@ -192,6 +192,61 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(hit.metadata["visibility"], "kid")
                 self.assertEqual(hit.metadata["age_band"], "all")
 
+    def test_session_id_filter_and_projected_visual_metadata(self) -> None:
+        visual = chunk(
+            "guide#p004#c01",
+            "Session 2 canopy visual lift platform team",
+            session=None,
+            session_id="session-2",
+            unit_id="slides-2#s04",
+            unit_type="slide",
+            visual_role="example",
+            what_it_shows="A lift platform under a rainforest canopy.",
+            visual_units=[
+                {
+                    "unit_id": "slides-2#s04#r1",
+                    "unit_type": "region",
+                    "what_it_shows": "A lift platform under a rainforest canopy.",
+                }
+            ],
+        )
+        with open_index() as index:
+            index.build([visual])
+            filters = IndexFilters(session_id="session-2", visibility="kid")
+
+            for hits in (
+                index.vector_search("rainforest canopy", filters=filters),
+                index.fts_search("rainforest canopy", filters=filters),
+            ):
+                self.assertEqual([hit.chunk_id for hit in hits], ["guide#p004#c01"])
+                metadata = hits[0].metadata
+                self.assertEqual(metadata["session_id"], "session-2")
+                self.assertEqual(metadata["unit_id"], "slides-2#s04")
+                self.assertEqual(metadata["what_it_shows"], visual["what_it_shows"])
+                self.assertEqual(metadata["visual_units"], visual["visual_units"])
+
+            self.assertEqual(
+                index.fts_search("rainforest", filters=IndexFilters(session=2)),
+                [],
+            )
+
+    def test_non_numeric_build_session_survives_both_indexes(self) -> None:
+        record = chunk(
+            "build#a",
+            "Frame build step for the research device",
+            session="session-6",
+            session_id="session-6",
+            doc_id="build-text-2",
+        )
+        with open_index() as index:
+            index.build([record])
+            vector_hits = index.vector_search("research device")
+            lexical_hits = index.fts_search("research device")
+
+        for hits in (vector_hits, lexical_hits):
+            self.assertEqual(hits[0].metadata["session"], "session-6")
+            self.assertEqual(hits[0].metadata["session_id"], "session-6")
+
     def test_rebuild_with_no_chunks_clears_both_indexes(self) -> None:
         with open_index() as index:
             index.build(CHUNKS)

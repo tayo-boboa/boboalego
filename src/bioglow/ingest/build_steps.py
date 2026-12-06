@@ -900,6 +900,7 @@ def build_step_chunks(
                 doc_type="pdf_scanned",
                 title=_title(region, page_number),
                 session=lookup.get(chunk_id),
+                session_id=lookup.get(chunk_id),
                 page=page_number,
                 bbox=region.bbox,
                 step=region.step,
@@ -931,13 +932,15 @@ def build_record_chunks(
         if record.bag is not None:
             title += f" · Bag {record.bag}"
         record_text = str(record.to_dict()["text"]).strip() or title
+        mapped_session = lookup.get(record.record_id)
         chunk = _chunk(
             chunk_id=record.record_id,
             doc_id=record.doc_id,
             source_path=record.source_path,
             doc_type=doc_type,
             title=title,
-            session=lookup.get(record.record_id),
+            session=mapped_session,
+            session_id=mapped_session,
             page=record.page,
             bbox=record.bbox,
             step=record.step,

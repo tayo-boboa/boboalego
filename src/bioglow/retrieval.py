@@ -28,6 +28,44 @@ FTS_TABLE = "chunk_fts"
 # Spec 0002 §6 fields stored as Chroma metadata. ``text`` lives in the Chroma
 # document and FTS text column, not in metadata. ``bbox`` is JSON text because
 # Chroma only accepts scalar metadata values.
+SUPPLEMENTAL_FIELDS = (
+    "source_id",
+    "snapshot_id",
+    "unit_id",
+    "source_kind",
+    "authority_role",
+    "approval_state",
+    "review_state",
+    "source_use",
+    "delivery_lane",
+)
+
+PROJECTION_FIELDS = (
+    "session_id",
+    "sessionless_reason",
+    "unit_type",
+    "unit_ids",
+    "visual_units",
+    "activity_ids",
+    "session_arc_role",
+    "topic_alignment",
+    "visual_role",
+    "visual_message",
+    "what_it_shows",
+    "diagram_type",
+    "part_ids",
+    "part_labels",
+    "parts_unknown_reason",
+    "bounds",
+    "source_page",
+    "learning_goal_id",
+    "activity_kind",
+    "activity_role",
+    "required_build_steps",
+    "related_build_steps",
+    "required_visual_ids",
+)
+
 METADATA_FIELDS = (
     "chunk_id",
     "doc_id",
@@ -58,33 +96,43 @@ METADATA_FIELDS = (
     "selection_session_ids",
     "selection_review_states",
     "selection_evidence_locators",
-    "source_id",
-    "snapshot_id",
-    "unit_id",
-    "source_kind",
-    "authority_role",
-    "approval_state",
-    "review_state",
-    "source_use",
-    "delivery_lane",
+    *SUPPLEMENTAL_FIELDS,
+    *PROJECTION_FIELDS,
 )
 
-SUPPLEMENTAL_FIELDS = (
-    "source_id",
-    "snapshot_id",
-    "unit_id",
-    "source_kind",
-    "authority_role",
-    "approval_state",
-    "review_state",
-    "source_use",
-    "delivery_lane",
+FTS_SCALAR_FIELDS = (
+    "chunk_id",
+    "doc_id",
+    "session",
+    "visibility",
+    "approved",
+    "age_band",
+    *SUPPLEMENTAL_FIELDS,
+    *PROJECTION_FIELDS,
+)
+
+JSON_FTS_FIELDS = frozenset(
+    {
+        "source_use",
+        "delivery_lane",
+        "unit_ids",
+        "visual_units",
+        "activity_ids",
+        "topic_alignment",
+        "part_ids",
+        "part_labels",
+        "required_build_steps",
+        "related_build_steps",
+        "required_visual_ids",
+        "bounds",
+    }
 )
 
 
 @dataclass(frozen=True)
 class IndexFilters:
     session: int | None = None
+    session_id: str | None = None
     visibility: str | None = None
     approved: bool | None = None
     age_band: str | None = None
@@ -178,12 +226,8 @@ class Index:
                 f"DELETE FROM {FTS_TABLE} WHERE chunk_id = ?",
                 [(str(record["chunk_id"]),) for record in records],
             )
-            columns = (
-                "chunk_id, doc_id, session, visibility, approved, age_band, "
-                + ", ".join(SUPPLEMENTAL_FIELDS)
-                + ", text"
-            )
-            placeholders = ", ".join("?" for _ in range(16))
+            columns = ", ".join((*FTS_SCALAR_FIELDS, "text"))
+            placeholders = ", ".join("?" for _ in range(len(FTS_SCALAR_FIELDS) + 1))
             connection.executemany(
                 f"INSERT INTO {FTS_TABLE} ({columns}) VALUES ({placeholders})",
                 [_fts_row(record) for record in records],
@@ -222,6 +266,55 @@ class Index:
             )
         return sorted(lexical)
 
+    def collection_count(self) -> int:
+        return int(self._collection().count())
+
+    def metadata_by_id(self, ids: Sequence[str]) -> dict[str, dict[str, Any]]:
+        if not ids:
+            return {}
+        result = self._collection().get(
+            ids=[str(item) for item in ids],
+            include=["metadatas"],
+        )
+        return {
+            str(chunk_id): dict(metadata or {})
+            for chunk_id, metadata in zip(
+                result["ids"], result["metadatas"], strict=True
+            )
+        }
+
+    def embeddings_by_id(self, ids: Sequence[str]) -> dict[str, list[float]]:
+        """Read already-stored vectors so a metadata-only rebuild is cheap."""
+        if not ids:
+            return {}
+        result = self._collection().get(
+            ids=[str(item) for item in ids],
+            include=["embeddings"],
+        )
+        embeddings = result.get("embeddings")
+        if embeddings is None:
+            return {}
+        return {
+            str(chunk_id): [float(value) for value in vector]
+            for chunk_id, vector in zip(result["ids"], embeddings, strict=True)
+        }
+
+    def stats(self) -> IndexStats:
+        """Return counts derived from the live Chroma + FTS pair."""
+        ids = self.chunk_ids()
+        embeddings = self.embeddings_by_id(ids)
+        metadata = self.metadata_by_id(ids[:1])
+        model = str(next(iter(metadata.values()), {}).get("embedding_model", ""))
+        if not model:
+            model = self.embedder.model_name
+        return IndexStats(
+            chunks=len(ids),
+            vector_count=self.collection_count(),
+            fts_count=self._fts_count(),
+            duplicate_vectors=_duplicate_vectors(list(embeddings.values())),
+            embedding_model=model,
+        )
+
     def vector_search(
         self,
         query: str,
@@ -249,7 +342,7 @@ class Index:
                 IndexHit(
                     chunk_id=str(chunk_id),
                     score=1.0 - float(distance),
-                    metadata=dict(metadata or {}),
+                    metadata=_decode_chroma_metadata(metadata),
                 )
             )
         return hits
@@ -270,6 +363,9 @@ class Index:
         if filters.session is not None:
             clauses.append("session = ?")
             parameters.append(str(filters.session))
+        if filters.session_id is not None:
+            clauses.append("session_id = ?")
+            parameters.append(filters.session_id)
         if filters.visibility is not None:
             clauses.append("visibility = ?")
             parameters.append(filters.visibility)
@@ -280,18 +376,18 @@ class Index:
             clauses.append("age_band IN (?, ?)")
             parameters.extend((filters.age_band, "all"))
         parameters.append(limit)
-        selected = ", ".join(("chunk_id", "doc_id", "session", "visibility",
-                             "approved", "age_band", *SUPPLEMENTAL_FIELDS))
+        selected = ", ".join(FTS_SCALAR_FIELDS)
         sql = (
             f"SELECT {selected}, bm25({FTS_TABLE}) AS rank FROM {FTS_TABLE} "
             f"WHERE {' AND '.join(clauses)} ORDER BY rank LIMIT ?"
         )
         with self._db() as connection:
             rows = connection.execute(sql, parameters).fetchall()
+        rank_index = len(FTS_SCALAR_FIELDS)
         return [
             IndexHit(
                 chunk_id=str(row[0]),
-                score=-float(row[15]),
+                score=-float(row[rank_index]),
                 metadata=_fts_metadata(row),
             )
             for row in rows
@@ -349,39 +445,37 @@ class Index:
 
     def _ensure_fts(self) -> None:
         column_defs = ", ".join(
-            f"{field} UNINDEXED" for field in SUPPLEMENTAL_FIELDS
+            f"{field} UNINDEXED" for field in FTS_SCALAR_FIELDS
         )
         create_sql = (
             f"CREATE VIRTUAL TABLE {FTS_TABLE} USING fts5("
-            "chunk_id UNINDEXED, doc_id UNINDEXED, session UNINDEXED, "
-            "visibility UNINDEXED, approved UNINDEXED, age_band UNINDEXED, "
             f"{column_defs}, text)"
         )
-        base_columns = (
-            "chunk_id, doc_id, session, visibility, approved, age_band, text"
-        )
         with self._db() as connection:
-            connection.execute(
-                f"CREATE VIRTUAL TABLE IF NOT EXISTS {FTS_TABLE} USING fts5("
-                "chunk_id UNINDEXED, doc_id UNINDEXED, session UNINDEXED, "
-                "visibility UNINDEXED, approved UNINDEXED, age_band UNINDEXED, "
-                f"{column_defs}, text)"
-            )
             existing = {
                 str(row[1])
                 for row in connection.execute(
                     f"PRAGMA table_info({FTS_TABLE})"
                 )
             }
-            if set(SUPPLEMENTAL_FIELDS) <= existing:
+            if not existing:
+                connection.execute(create_sql)
+                return
+            if set(FTS_SCALAR_FIELDS) | {"text"} <= existing:
                 return
             legacy = f"{FTS_TABLE}_legacy"
             connection.execute(f"DROP TABLE IF EXISTS {legacy}")
             connection.execute(f"ALTER TABLE {FTS_TABLE} RENAME TO {legacy}")
             connection.execute(create_sql)
+            common = [
+                field
+                for field in (*FTS_SCALAR_FIELDS, "text")
+                if field in existing
+            ]
+            selected = ", ".join(common)
             connection.execute(
-                f"INSERT INTO {FTS_TABLE} ({base_columns}) "
-                f"SELECT {base_columns} FROM {legacy}"
+                f"INSERT INTO {FTS_TABLE} ({selected}) "
+                f"SELECT {selected} FROM {legacy}"
             )
             connection.execute(f"DROP TABLE {legacy}")
 
@@ -588,17 +682,33 @@ def _chroma_metadata(record: dict[str, Any]) -> dict[str, Any]:
     return metadata
 
 
+def _decode_chroma_metadata(value: Any) -> dict[str, Any]:
+    """Decode JSON metadata fields so Chroma and FTS hits agree."""
+    metadata = dict(value or {})
+    for field in JSON_FTS_FIELDS:
+        stored = metadata.get(field)
+        if isinstance(stored, str):
+            with contextlib.suppress(json.JSONDecodeError):
+                metadata[field] = json.loads(stored)
+    return metadata
+
+
 def _fts_row(record: dict[str, Any]) -> tuple[str, ...]:
-    return (
-        str(record["chunk_id"]),
-        str(record["doc_id"]),
-        "" if record.get("session") is None else str(record["session"]),
-        str(record.get("visibility") or "coach"),
-        "1" if record.get("approved") else "0",
-        str(record.get("age_band") or "all"),
-        *(_fts_value(record.get(field)) for field in SUPPLEMENTAL_FIELDS),
-        str(record["text"]),
-    )
+    values: list[str] = []
+    for field in FTS_SCALAR_FIELDS:
+        if field == "approved":
+            values.append("1" if record.get(field) else "0")
+        elif field == "session":
+            value = record.get(field)
+            values.append("" if value is None else str(value))
+        elif field == "visibility":
+            values.append(str(record.get(field) or "coach"))
+        elif field == "age_band":
+            values.append(str(record.get(field) or "all"))
+        else:
+            values.append(_fts_value(record.get(field)))
+    values.append(str(record["text"]))
+    return tuple(values)
 
 
 def _fts_value(value: Any) -> str:
@@ -613,6 +723,8 @@ def _chroma_where(filters: IndexFilters) -> dict[str, Any] | None:
     clauses: list[dict[str, Any]] = []
     if filters.session is not None:
         clauses.append({"session": filters.session})
+    if filters.session_id is not None:
+        clauses.append({"session_id": filters.session_id})
     if filters.visibility is not None:
         clauses.append({"visibility": filters.visibility})
     if filters.approved is not None:
@@ -628,18 +740,18 @@ def _chroma_where(filters: IndexFilters) -> dict[str, Any] | None:
 
 def _fts_metadata(row: tuple[Any, ...]) -> dict[str, Any]:
     """Restore the scalar types FTS5 stores as text."""
-    session = row[2]
-    metadata = {
-        "chunk_id": str(row[0]),
-        "doc_id": str(row[1]),
-        "session": int(session) if session not in (None, "") else None,
-        "visibility": str(row[3]),
-        "approved": str(row[4]) == "1",
-        "age_band": str(row[5]),
-    }
-    for index, field in enumerate(SUPPLEMENTAL_FIELDS, start=6):
+    metadata: dict[str, Any] = {}
+    for index, field in enumerate(FTS_SCALAR_FIELDS):
         value = row[index]
-        if field in {"source_use", "delivery_lane"} and value not in (None, ""):
+        if field == "session":
+            if value in (None, ""):
+                metadata[field] = None
+            else:
+                text = str(value)
+                metadata[field] = int(text) if text.isdigit() else text
+        elif field == "approved":
+            metadata[field] = str(value) == "1"
+        elif field in JSON_FTS_FIELDS and value not in (None, ""):
             metadata[field] = json.loads(str(value))
         elif value not in (None, ""):
             metadata[field] = str(value)
