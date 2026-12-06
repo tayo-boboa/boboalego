@@ -1,7 +1,7 @@
 {
   "coverage": [
     {
-      "reason": "213 non-Bag-7 Book 2 step records; 12 Bag 7 pilot records are referenced from the existing pilot and not duplicated.",
+      "reason": "213 total Book 2 build steps, including 41 Bag 7 units; 12 Bag 7 pilot step-session links are referenced from the existing pilot and not duplicated.",
       "source_kind": "build",
       "status": "covered",
       "unit_ids": [

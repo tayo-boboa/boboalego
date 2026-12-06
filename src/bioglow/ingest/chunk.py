@@ -112,7 +112,7 @@ def _chunk(
     source_path: str,
     doc_type: str,
     title: str,
-    session: int | None,
+    session: int | str | None,
     text: str,
     sha256: str,
     page: int | None = None,
