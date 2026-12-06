@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 58, `reviewed` × 14; per-record review only
+**Review:** `needs_review` × 63, `reviewed` × 14; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -55,7 +55,7 @@
 
 **Required build:** [Animal Alarm](#animal-alarm) — 28 step(s)
 
-**Visuals:** 28 build-step visuals; first: `build-s3-animal-alarm#p001-step01#diagram`, `build-s3-animal-alarm#p002-step02#diagram`, `build-s3-animal-alarm#p003-step03#diagram`; see the build map.
+**Visuals:** 29 build-step visuals; first: `build-s3-animal-alarm#p001-step01#diagram`, `build-s3-animal-alarm#p002-step02#diagram`, `build-s3-animal-alarm#p003-step03#diagram`; see the build map.
 
 **Parts:** not recorded for these steps
 
@@ -81,7 +81,7 @@
 > **Related build — not required**
 > [Animal Alarm](#animal-alarm) — 28 step(s).
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-3#media-image25`, `slides-3#media-image29`, `slides-3#media-image30`, `slides-3#media-image31`
 
 **Parts:** not recorded for these steps
 
@@ -142,7 +142,6 @@ Present these only after the core activities are complete. They are supplemental
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet; no visual claims are released.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
 - All page-order diagrams are derived from the image and remain `needs_review`; no step is source-stated.
-- Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - `activity-3-2`: No matching notebook page unit; verify the source page.
 - Session record: `session-3`.
 

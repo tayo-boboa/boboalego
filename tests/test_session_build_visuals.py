@@ -55,9 +55,12 @@ class SessionBuildVisualTests(unittest.TestCase):
             )
 
     def test_every_diagram_is_derived_and_reviewed(self) -> None:
-        for key in ("S3", "S4"):
+        for key, source in (
+            ("S3", "build-s3-animal-alarm"),
+            ("S4", "build-s4-treehouse-camp"),
+        ):
             for unit in self.ontologies[key].units:
-                if unit.unit_type != "diagram":
+                if unit.unit_type != "diagram" or unit.source_id != source:
                     continue
                 self.assertEqual(unit.review_state, "needs_review", unit.unit_id)
                 self.assertEqual(unit.approval_state, "candidate", unit.unit_id)
@@ -84,10 +87,13 @@ class SessionBuildVisualTests(unittest.TestCase):
                 self.assertTrue(inference["limitations"], unit.unit_id)
 
     def test_diagram_parents_are_build_steps(self) -> None:
-        for key in ("S3", "S4"):
+        for key, source in (
+            ("S3", "build-s3-animal-alarm"),
+            ("S4", "build-s4-treehouse-camp"),
+        ):
             units = self.units[key]
             for unit in self.ontologies[key].units:
-                if unit.unit_type != "diagram":
+                if unit.unit_type != "diagram" or unit.source_id != source:
                     continue
                 parent = units[unit.parent_id]
                 self.assertEqual(parent.unit_type, "build_step", unit.unit_id)

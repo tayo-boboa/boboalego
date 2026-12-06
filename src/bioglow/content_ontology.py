@@ -1635,12 +1635,12 @@ def load_content_ontology(path: Path) -> ContentOntology:
                     f"unit {unit.unit_id!r}: region locator must match parent page"
                 )
         if unit.unit_type == "diagram" and parent is not None:
-            if parent.unit_type not in {"region", "build_step"}:
+            if parent.unit_type not in {"region", "build_step", "slide"}:
                 problems.append(
-                    f"unit {unit.unit_id!r}: diagram parent must be a region or "
-                    "build step"
+                    f"unit {unit.unit_id!r}: diagram parent must be a region, "
+                    "build step, or slide"
                 )
-            if parent.unit_type == "region":
+            if parent.unit_type in {"region", "slide"}:
                 for key in ("slide", "page"):
                     if (
                         parent.locator.get(key) is not None
@@ -1811,7 +1811,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
             build_visual = (
                 unit.unit_type == "diagram"
                 and parent is not None
-                and parent.unit_type == "build_step"
+                and parent.unit_type in {"build_step", "slide"}
             )
             locator_fields = ("chunk_id", "bbox")
             if not build_visual:

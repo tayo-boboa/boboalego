@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 2, `reviewed` × 12; per-record review only
+**Review:** `needs_review` × 4, `reviewed` × 12; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -60,7 +60,7 @@
 
 **Required build:** none
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-10#media-image21`
 
 **Parts:** not recorded for these steps
 
@@ -82,7 +82,7 @@
 
 **Required build:** none
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-10#media-image19`
 
 **Parts:** not recorded for these steps
 

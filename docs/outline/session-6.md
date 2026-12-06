@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 3, `reviewed` × 15; per-record review only
+**Review:** `needs_review` × 6, `reviewed` × 15; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -60,7 +60,7 @@
 
 **Required build:** none
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-6#media-image23`
 
 **Parts:** not recorded for these steps
 
@@ -88,7 +88,7 @@
 > **Related build — not required**
 > [Bag 7 — Lift Research Device](session-5.md#bag-7-lift-research-device) — 41 step(s).
 
-**Visuals:** `build-visual-2#p055-step01`, `build-visual-2#p055-step02`, `build-visual-2#p055-step03`, `build-visual-2#p056-step04`, `build-visual-2#p057-step05`, `build-visual-2#p058-step06`, `build-visual-2#p059-step07`
+**Visuals:** `build-visual-2#p055-step01`, `build-visual-2#p055-step02`, `build-visual-2#p055-step03`, `build-visual-2#p056-step04`, `build-visual-2#p057-step05`, `build-visual-2#p058-step06`, `build-visual-2#p059-step07`, `slides-6#media-image25`
 
 **Parts:** 1× electric color sensor, 1× light gray 1x6 brick, 2× 1x6 brick
 
@@ -148,7 +148,6 @@ No supplement is explicitly mapped to this session (session record: `session-6`)
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
 - Bag count discrepancy: Guide `9-12` vs slide `9-13` — `flagged_not_resolved`.
-- Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - `activity-6-1`: No matching notebook page unit; verify the source page.
 - Session record: `session-6`.
 

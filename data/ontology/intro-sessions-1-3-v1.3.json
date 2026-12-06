@@ -429,7 +429,11 @@
       },
       "related_build_steps": [],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-1#media-image21",
+        "slides-1#media-image22",
+        "slides-1#media-image23"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 1,
@@ -622,7 +626,10 @@
         "build-text-1#p009-step62.3",
         "build-text-1#p009-step63"
       ],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-1#media-image26",
+        "slides-1#media-image27"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 2,
@@ -849,7 +856,11 @@
         "build-text-2#p012-step20.4-amphibious-creature",
         "build-text-2#p012-step20.5-amphibious-creature"
       ],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-2#media-image23",
+        "slides-2#media-image24",
+        "slides-2#media-image25"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 1,
@@ -1103,7 +1114,9 @@
         "build-text-2#p012-step20.5-amphibious-creature"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-2#media-image27"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 2,
@@ -1200,7 +1213,9 @@
         "build-s3-animal-alarm#p027-step27",
         "build-s3-animal-alarm#p028-step28"
       ],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-3#media-image23"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 1,
@@ -1307,7 +1322,12 @@
         "build-s3-animal-alarm#p028-step28"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-3#media-image25",
+        "slides-3#media-image29",
+        "slides-3#media-image30",
+        "slides-3#media-image31"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 2,
@@ -5717,6 +5737,501 @@
       "what_it_shows": "Animal Alarm building instruction page 28, step 28."
     },
     {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-1__image21.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-1-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-1#s05#c01",
+        "media_name": "ppt/media/image21.png",
+        "output_name": "slides-1__image21.png",
+        "output_sha256": "56526d2380727b687a9cb103771088a77965d722c432f7dd9ccff37b4f720771",
+        "slide": 5
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+      "parent_id": "slides-1#s05",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 5.",
+        "what": "Visual support for Activity 1: Look at the Explore Story on page 4.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-1",
+      "source_id": "slides-1",
+      "source_page": 5,
+      "timing": {},
+      "unit_id": "slides-1#media-image21",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-1#s05#c01",
+            "slide": 5
+          },
+          "source_id": "slides-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s05#c01",
+              "slide": 5
+            },
+            "source_id": "slides-1",
+            "span": "Slide 5 of slides-1. Slide text: Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at "
+          },
+          "surrounding_description": "Slide 5 of slides-1. Slide text: Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+          "use_id": "slides-1#media-image21-slide-05"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-1#s05#c01",
+            "slide": 5
+          },
+          "source_id": "activity-1-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s05#c01",
+              "slide": 5
+            },
+            "source_id": "activity-1-1",
+            "span": "Activity 1: Look at the Explore Story on page 4."
+          },
+          "surrounding_description": "Activity 1: Look at the Explore Story on page 4.",
+          "use_id": "slides-1#media-image21-activity-1-1"
+        }
+      ],
+      "visual_message": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+      "visual_role": "example",
+      "what_it_shows": "Slide 5 image for Activity 1: Look at the Explore Story on page 4."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-1__image22.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-1-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-1#s05#c01",
+        "media_name": "ppt/media/image22.png",
+        "output_name": "slides-1__image22.png",
+        "output_sha256": "a3809f56780f0337592a9cbbb9dfa442ef207656c827c0f64316a5d67cf15138",
+        "slide": 5
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+      "parent_id": "slides-1#s05",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 5.",
+        "what": "Visual support for Activity 1: Look at the Explore Story on page 4.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-1",
+      "source_id": "slides-1",
+      "source_page": 5,
+      "timing": {},
+      "unit_id": "slides-1#media-image22",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-1#s05#c01",
+            "slide": 5
+          },
+          "source_id": "slides-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s05#c01",
+              "slide": 5
+            },
+            "source_id": "slides-1",
+            "span": "Slide 5 of slides-1. Slide text: Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at "
+          },
+          "surrounding_description": "Slide 5 of slides-1. Slide text: Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+          "use_id": "slides-1#media-image22-slide-05"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-1#s05#c01",
+            "slide": 5
+          },
+          "source_id": "activity-1-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s05#c01",
+              "slide": 5
+            },
+            "source_id": "activity-1-1",
+            "span": "Activity 1: Look at the Explore Story on page 4."
+          },
+          "surrounding_description": "Activity 1: Look at the Explore Story on page 4.",
+          "use_id": "slides-1#media-image22-activity-1-1"
+        }
+      ],
+      "visual_message": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+      "visual_role": "example",
+      "what_it_shows": "Slide 5 image for Activity 1: Look at the Explore Story on page 4."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-1__image23.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-1-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-1#s05#c01",
+        "media_name": "ppt/media/image23.png",
+        "output_name": "slides-1__image23.png",
+        "output_sha256": "91c079e14e3b213f4466b132acb162cce11ad38b7e4631b031a64e2fe03269d4",
+        "slide": 5
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+      "parent_id": "slides-1#s05",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 5.",
+        "what": "Visual support for Activity 1: Look at the Explore Story on page 4.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-1",
+      "source_id": "slides-1",
+      "source_page": 5,
+      "timing": {},
+      "unit_id": "slides-1#media-image23",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-1#s05#c01",
+            "slide": 5
+          },
+          "source_id": "slides-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s05#c01",
+              "slide": 5
+            },
+            "source_id": "slides-1",
+            "span": "Slide 5 of slides-1. Slide text: Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at "
+          },
+          "surrounding_description": "Slide 5 of slides-1. Slide text: Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+          "use_id": "slides-1#media-image23-slide-05"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-1#s05#c01",
+            "slide": 5
+          },
+          "source_id": "activity-1-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s05#c01",
+              "slide": 5
+            },
+            "source_id": "activity-1-1",
+            "span": "Activity 1: Look at the Explore Story on page 4."
+          },
+          "surrounding_description": "Activity 1: Look at the Explore Story on page 4.",
+          "use_id": "slides-1#media-image23-activity-1-1"
+        }
+      ],
+      "visual_message": "Look at the Explore Story on page 4. What do you see? What are the characters and animals doing? Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/anim",
+      "visual_role": "example",
+      "what_it_shows": "Slide 5 image for Activity 1: Look at the Explore Story on page 4."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-1__image26.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-1-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-1#s08#c01",
+        "media_name": "ppt/media/image26.png",
+        "output_name": "slides-1__image26.png",
+        "output_sha256": "6d45c7fa916f3f3581e6f559641257d62d3812b2068ba73f334be217de77bffe",
+        "slide": 8
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y",
+      "parent_id": "slides-1#s08",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 8.",
+        "what": "Visual support for Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-1",
+      "source_id": "slides-1",
+      "source_page": 8,
+      "timing": {},
+      "unit_id": "slides-1#media-image26",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-1#s08#c01",
+            "slide": 8
+          },
+          "source_id": "slides-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s08#c01",
+              "slide": 8
+            },
+            "source_id": "slides-1",
+            "span": "Slide 8 of slides-1. Slide text: Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk "
+          },
+          "surrounding_description": "Slide 8 of slides-1. Slide text: Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y",
+          "use_id": "slides-1#media-image26-slide-08"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-1#s08#c01",
+            "slide": 8
+          },
+          "source_id": "activity-1-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s08#c01",
+              "slide": 8
+            },
+            "source_id": "activity-1-2",
+            "span": "Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model."
+          },
+          "surrounding_description": "Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model.",
+          "use_id": "slides-1#media-image26-activity-1-2"
+        }
+      ],
+      "visual_message": "Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y",
+      "visual_role": "example",
+      "what_it_shows": "Slide 8 image for Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-1__image27.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-1-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-1#s08#c01",
+        "media_name": "ppt/media/image27.png",
+        "output_name": "slides-1__image27.png",
+        "output_sha256": "88ff2e0e64c2e0f46e515949466faceaed8f58847f5c8596ee41e237b3393b1d",
+        "slide": 8
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y",
+      "parent_id": "slides-1#s08",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 8.",
+        "what": "Visual support for Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-1",
+      "source_id": "slides-1",
+      "source_page": 8,
+      "timing": {},
+      "unit_id": "slides-1#media-image27",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-1#s08#c01",
+            "slide": 8
+          },
+          "source_id": "slides-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s08#c01",
+              "slide": 8
+            },
+            "source_id": "slides-1",
+            "span": "Slide 8 of slides-1. Slide text: Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk "
+          },
+          "surrounding_description": "Slide 8 of slides-1. Slide text: Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y",
+          "use_id": "slides-1#media-image27-slide-08"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-1#s08#c01",
+            "slide": 8
+          },
+          "source_id": "activity-1-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-1#s08#c01",
+              "slide": 8
+            },
+            "source_id": "activity-1-2",
+            "span": "Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model."
+          },
+          "surrounding_description": "Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model.",
+          "use_id": "slides-1#media-image27-activity-1-2"
+        }
+      ],
+      "visual_message": "Using Book 1 and Bags 1-2, work together to build the tree model. You Need… Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree y",
+      "visual_role": "example",
+      "what_it_shows": "Slide 8 image for Activity 2: Using Book 1 and Bags 1-2, work together to build the tree model."
+    },
+    {
       "assistant_intents": [
         "explain"
       ],
@@ -6226,6 +6741,402 @@
       "visual_role": null
     },
     {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-2__image23.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-2-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-2#s06#c01",
+        "media_name": "ppt/media/image23.png",
+        "output_name": "slides-2__image23.png",
+        "output_sha256": "e0e64dd713093e5e844b2f259742ea9f038522e3029948ef9c4e4a5be8810fb2",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+      "parent_id": "slides-2#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-2",
+      "source_id": "slides-2",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-2#media-image23",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-2#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-2",
+            "span": "Slide 6 of slides-2. Slide text: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to y"
+          },
+          "surrounding_description": "Slide 6 of slides-2. Slide text: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+          "use_id": "slides-2#media-image23-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-2#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-2-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-2-1",
+            "span": "Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals."
+          },
+          "surrounding_description": "Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals.",
+          "use_id": "slides-2#media-image23-activity-2-1"
+        }
+      ],
+      "visual_message": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-2__image24.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-2-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-2#s06#c01",
+        "media_name": "ppt/media/image24.png",
+        "output_name": "slides-2__image24.png",
+        "output_sha256": "5def01bc0e0a9d4cb3f371bea5e5e1e7e1f46b1e44203b619a1c9a73afe949b7",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+      "parent_id": "slides-2#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-2",
+      "source_id": "slides-2",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-2#media-image24",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-2#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-2",
+            "span": "Slide 6 of slides-2. Slide text: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to y"
+          },
+          "surrounding_description": "Slide 6 of slides-2. Slide text: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+          "use_id": "slides-2#media-image24-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-2#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-2-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-2-1",
+            "span": "Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals."
+          },
+          "surrounding_description": "Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals.",
+          "use_id": "slides-2#media-image24-activity-2-1"
+        }
+      ],
+      "visual_message": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-2__image25.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-2-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-2#s06#c01",
+        "media_name": "ppt/media/image25.png",
+        "output_name": "slides-2__image25.png",
+        "output_sha256": "e0901c3f3b331f46e91328d0ed2668136ac3ed349523b08a3e162fe19f4c96c7",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+      "parent_id": "slides-2#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-2",
+      "source_id": "slides-2",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-2#media-image25",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-2#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-2",
+            "span": "Slide 6 of slides-2. Slide text: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to y"
+          },
+          "surrounding_description": "Slide 6 of slides-2. Slide text: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+          "use_id": "slides-2#media-image25-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-2#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-2-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-2-1",
+            "span": "Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals."
+          },
+          "surrounding_description": "Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals.",
+          "use_id": "slides-2#media-image25-activity-2-1"
+        }
+      ],
+      "visual_message": "Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals. Activity 1 Tasks Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describ",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-2__image27.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-2-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-2#s10#c01",
+        "media_name": "ppt/media/image27.png",
+        "output_name": "slides-2__image27.png",
+        "output_sha256": "96cd4a75f9e902463ba48ecd67acf4787eeed65e2984a52a6e7ff560e414cb22",
+        "slide": 10
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Look at the Explore mat. Talk about the different areas on the mat. You Need… Where would each animal live? Activity 2 Tasks Place the Explore mat on a flat surface. Look at the mat and decide with your team where each o",
+      "parent_id": "slides-2#s10",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-2-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 10.",
+        "what": "Visual support for Activity 2: Look at the Explore mat. Talk about the different areas on the mat.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-2",
+      "source_id": "slides-2",
+      "source_page": 10,
+      "timing": {},
+      "unit_id": "slides-2#media-image27",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-2#s10#c01",
+            "slide": 10
+          },
+          "source_id": "slides-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s10#c01",
+              "slide": 10
+            },
+            "source_id": "slides-2",
+            "span": "Slide 10 of slides-2. Slide text: Look at the Explore mat. Talk about the different areas on the mat. You Need… Where would each animal live? Activity 2 Tasks Place the Explore mat on a flat surface. "
+          },
+          "surrounding_description": "Slide 10 of slides-2. Slide text: Look at the Explore mat. Talk about the different areas on the mat. You Need… Where would each animal live? Activity 2 Tasks Place the Explore mat on a flat surface. Look at the mat and decide with your team where each o",
+          "use_id": "slides-2#media-image27-slide-10"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-2#s10#c01",
+            "slide": 10
+          },
+          "source_id": "activity-2-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-2#s10#c01",
+              "slide": 10
+            },
+            "source_id": "activity-2-2",
+            "span": "Activity 2: Look at the Explore mat. Talk about the different areas on the mat."
+          },
+          "surrounding_description": "Activity 2: Look at the Explore mat. Talk about the different areas on the mat.",
+          "use_id": "slides-2#media-image27-activity-2-2"
+        }
+      ],
+      "visual_message": "Look at the Explore mat. Talk about the different areas on the mat. You Need… Where would each animal live? Activity 2 Tasks Place the Explore mat on a flat surface. Look at the mat and decide with your team where each o",
+      "visual_role": "example",
+      "what_it_shows": "Slide 10 image for Activity 2: Look at the Explore mat. Talk about the different areas on the mat."
+    },
+    {
       "assistant_intents": [
         "explain"
       ],
@@ -6732,6 +7643,501 @@
       "unit_type": "slide",
       "visual_message": null,
       "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-3__image23.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-3-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-3#s06#c01",
+        "media_name": "ppt/media/image23.png",
+        "output_name": "slides-3__image23.png",
+        "output_sha256": "00e136f6b2ff0d73606a2dbe2d1d46ec2cc71a774cd85c7bc8b1253c0662c133",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "In the SPIKE App, complete the Animal Alarm lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE App on your team’s device. Complete Coding Lesson 1 in the FIRST®LEGO®",
+      "parent_id": "slides-3#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: In the SPIKE App, complete the Animal Alarm lesson.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-3",
+      "source_id": "slides-3",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-3#media-image23",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-3#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-3",
+            "span": "Slide 6 of slides-3. Slide text: In the SPIKE App, complete the Animal Alarm lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE App on your team’"
+          },
+          "surrounding_description": "Slide 6 of slides-3. Slide text: In the SPIKE App, complete the Animal Alarm lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE App on your team’s device. Complete Coding Lesson 1 in the FIRST®LEGO®",
+          "use_id": "slides-3#media-image23-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-3#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-3-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-3-1",
+            "span": "Activity 1: In the SPIKE App, complete the Animal Alarm lesson."
+          },
+          "surrounding_description": "Activity 1: In the SPIKE App, complete the Animal Alarm lesson.",
+          "use_id": "slides-3#media-image23-activity-3-1"
+        }
+      ],
+      "visual_message": "In the SPIKE App, complete the Animal Alarm lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE App on your team’s device. Complete Coding Lesson 1 in the FIRST®LEGO®",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: In the SPIKE App, complete the Animal Alarm lesson."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-3__image25.jpeg",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-3-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-3#s09#c01",
+        "media_name": "ppt/media/image25.jpeg",
+        "output_name": "slides-3__image25.jpeg",
+        "output_sha256": "446b13af454d4b75e4ba5d70141fba272296cee18b73df66a39a8c893f820a8c",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "parent_id": "slides-3#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-3",
+      "source_id": "slides-3",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-3#media-image25",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-3",
+            "span": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activi"
+          },
+          "surrounding_description": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+          "use_id": "slides-3#media-image25-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-3-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-3-2",
+            "span": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+          },
+          "surrounding_description": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ",
+          "use_id": "slides-3#media-image25-activity-3-2"
+        }
+      ],
+      "visual_message": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-3__image29.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-3-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-3#s09#c01",
+        "media_name": "ppt/media/image29.svg",
+        "output_name": "slides-3__image29.png",
+        "output_sha256": "3b4b631c0b2b15d3643a772892fe31d688e9dfe1e1b26182a2680314e2a9205f",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "parent_id": "slides-3#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-3",
+      "source_id": "slides-3",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-3#media-image29",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-3",
+            "span": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activi"
+          },
+          "surrounding_description": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+          "use_id": "slides-3#media-image29-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-3-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-3-2",
+            "span": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+          },
+          "surrounding_description": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ",
+          "use_id": "slides-3#media-image29-activity-3-2"
+        }
+      ],
+      "visual_message": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-3__image30.jpeg",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-3-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-3#s09#c01",
+        "media_name": "ppt/media/image30.jpeg",
+        "output_name": "slides-3__image30.jpeg",
+        "output_sha256": "57eb92efda899f9f1b0f520a324ca601b45e583097617e29e2b1a39419e8fa0d",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "parent_id": "slides-3#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-3",
+      "source_id": "slides-3",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-3#media-image30",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-3",
+            "span": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activi"
+          },
+          "surrounding_description": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+          "use_id": "slides-3#media-image30-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-3-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-3-2",
+            "span": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+          },
+          "surrounding_description": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ",
+          "use_id": "slides-3#media-image30-activity-3-2"
+        }
+      ],
+      "visual_message": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-3__image31.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-3-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-3#s09#c01",
+        "media_name": "ppt/media/image31.png",
+        "output_name": "slides-3__image31.png",
+        "output_sha256": "08452b1e0436765a2132cbcfe8f4cc6ee9e55af1a0c39d1ebaf48909bd4a2857",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "parent_id": "slides-3#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-3-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-3",
+      "source_id": "slides-3",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-3#media-image31",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-3",
+            "span": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activi"
+          },
+          "surrounding_description": "Slide 9 of slides-3. Slide text: Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+          "use_id": "slides-3#media-image31-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-3#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-3-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-3#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-3-2",
+            "span": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
+          },
+          "surrounding_description": "Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the ",
+          "use_id": "slides-3#media-image31-activity-3-2"
+        }
+      ],
+      "visual_message": "Record a new animal sound and change the program so it plays when the animal moves by the sensor. You Need… What animal sounds could you hear in the rainforest? Activity 2 Tasks Try the other sound blocks for the Animal",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Record a new animal sound and change the program so it plays when the animal moves by the "
     },
     {
       "assistant_intents": [

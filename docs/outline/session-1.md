@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 2, `reviewed` × 15; per-record review only
+**Review:** `needs_review` × 7, `reviewed` × 15; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -56,7 +56,7 @@
 
 **Required build:** none
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-1#media-image21`, `slides-1#media-image22`, `slides-1#media-image23`
 
 **Parts:** not recorded for these steps
 
@@ -78,7 +78,7 @@
 
 **Required build:** [Bag 1](#bag-1), [Bag 2](#bag-2), [Bag 3](#bag-3) — 109 step(s)
 
-**Visuals:** 66 build-step visuals; first: `build-visual-1#p001-step01`, `build-visual-1#p003-step01`, `build-visual-1#p004-step02`; see the build map.
+**Visuals:** 68 build-step visuals; first: `build-visual-1#p001-step01`, `build-visual-1#p003-step01`, `build-visual-1#p004-step02`; see the build map.
 
 **Parts:** 109 steps; part labels are recorded per step in the build text.
 
@@ -231,7 +231,6 @@ No supplement is explicitly mapped to this session (session record: `session-1`)
 - `link` coverage: `needs_review` — T-057 link candidates remain unapproved; no link sections are released.
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet; no visual claims are released.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
-- Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - Session record: `session-1`.
 
 ## Rights and review

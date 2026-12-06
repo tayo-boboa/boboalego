@@ -1,0 +1,322 @@
+{
+  "activities": [
+    {
+      "activity_id": "activity-1-1",
+      "deck_id": "slides-1",
+      "required_visual_ids": [
+        "slides-1#media-image21",
+        "slides-1#media-image22",
+        "slides-1#media-image23"
+      ],
+      "selection": "media",
+      "session_id": "session-1",
+      "slide": 5
+    },
+    {
+      "activity_id": "activity-1-2",
+      "deck_id": "slides-1",
+      "required_visual_ids": [
+        "slides-1#media-image26",
+        "slides-1#media-image27"
+      ],
+      "selection": "media",
+      "session_id": "session-1",
+      "slide": 8
+    },
+    {
+      "activity_id": "activity-10-1",
+      "deck_id": "slides-10",
+      "required_visual_ids": [
+        "slides-10#media-image21"
+      ],
+      "selection": "media",
+      "session_id": "session-10",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-10-2",
+      "deck_id": "slides-10",
+      "required_visual_ids": [
+        "slides-10#media-image19"
+      ],
+      "selection": "media",
+      "session_id": "session-10",
+      "slide": 10
+    },
+    {
+      "activity_id": "activity-2-1",
+      "deck_id": "slides-2",
+      "required_visual_ids": [
+        "slides-2#media-image23",
+        "slides-2#media-image24",
+        "slides-2#media-image25"
+      ],
+      "selection": "media",
+      "session_id": "session-2",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-2-2",
+      "deck_id": "slides-2",
+      "required_visual_ids": [
+        "slides-2#media-image27"
+      ],
+      "selection": "media",
+      "session_id": "session-2",
+      "slide": 10
+    },
+    {
+      "activity_id": "activity-3-1",
+      "deck_id": "slides-3",
+      "required_visual_ids": [
+        "slides-3#media-image23"
+      ],
+      "selection": "media",
+      "session_id": "session-3",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-3-2",
+      "deck_id": "slides-3",
+      "required_visual_ids": [
+        "slides-3#media-image25",
+        "slides-3#media-image29",
+        "slides-3#media-image30",
+        "slides-3#media-image31"
+      ],
+      "selection": "media",
+      "session_id": "session-3",
+      "slide": 9
+    },
+    {
+      "activity_id": "activity-4-1",
+      "deck_id": "slides-4",
+      "required_visual_ids": [
+        "slides-4#media-image24",
+        "slides-4#media-image25"
+      ],
+      "selection": "media",
+      "session_id": "session-4",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-4-2",
+      "deck_id": "slides-4",
+      "required_visual_ids": [
+        "slides-4#media-image28",
+        "slides-4#media-image29"
+      ],
+      "selection": "media",
+      "session_id": "session-4",
+      "slide": 9
+    },
+    {
+      "activity_id": "activity-5-1",
+      "deck_id": "slides-5",
+      "required_visual_ids": [
+        "slides-5#s06#r-lift-model"
+      ],
+      "selection": "existing_region",
+      "session_id": "session-5",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-5-2",
+      "deck_id": "slides-5",
+      "required_visual_ids": [
+        "slides-5#s09#r-scientists",
+        "slides-5#s09#r-tree-model"
+      ],
+      "selection": "existing_region",
+      "session_id": "session-5",
+      "slide": 9
+    },
+    {
+      "activity_id": "activity-6-1",
+      "deck_id": "slides-6",
+      "required_visual_ids": [
+        "slides-6#media-image23"
+      ],
+      "selection": "media",
+      "session_id": "session-6",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-6-2",
+      "deck_id": "slides-6",
+      "required_visual_ids": [
+        "slides-6#media-image25"
+      ],
+      "selection": "media",
+      "session_id": "session-6",
+      "slide": 9
+    },
+    {
+      "activity_id": "activity-6-3",
+      "deck_id": "slides-6",
+      "required_visual_ids": [
+        "slides-6#media-image26"
+      ],
+      "selection": "media",
+      "session_id": "session-6",
+      "slide": 10
+    },
+    {
+      "activity_id": "activity-7-1",
+      "deck_id": "slides-7",
+      "required_visual_ids": [
+        "slides-7#media-image20"
+      ],
+      "selection": "media",
+      "session_id": "session-7",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-7-2",
+      "deck_id": "slides-7",
+      "required_visual_ids": [
+        "slides-7#media-image19"
+      ],
+      "selection": "media",
+      "session_id": "session-7",
+      "slide": 14
+    },
+    {
+      "activity_id": "activity-7-3",
+      "deck_id": "slides-7",
+      "required_visual_ids": [
+        "slides-7#media-image28"
+      ],
+      "selection": "media",
+      "session_id": "session-7",
+      "slide": 15
+    },
+    {
+      "activity_id": "activity-8-1",
+      "deck_id": "slides-8",
+      "required_visual_ids": [
+        "slides-8#media-image23"
+      ],
+      "selection": "media",
+      "session_id": "session-8",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-8-2",
+      "deck_id": "slides-8",
+      "required_visual_ids": [
+        "slides-8#media-image24"
+      ],
+      "selection": "media",
+      "session_id": "session-8",
+      "slide": 9
+    },
+    {
+      "activity_id": "activity-9-1",
+      "deck_id": "slides-9",
+      "required_visual_ids": [
+        "slides-9#media-image23"
+      ],
+      "selection": "media",
+      "session_id": "session-9",
+      "slide": 6
+    },
+    {
+      "activity_id": "activity-9-2",
+      "deck_id": "slides-9",
+      "required_visual_ids": [
+        "slides-9#media-image23",
+        "slides-9#media-image27"
+      ],
+      "selection": "media",
+      "session_id": "session-9",
+      "slide": 7
+    }
+  ],
+  "artifact_id": "deck-visual-records",
+  "boundaries": {
+    "release": "No release or image redistribution is authorized.",
+    "review": "Every new visual is needs_review; no visual is source-described.",
+    "rights": "Deck rights remain provided; supplements remain pending."
+  },
+  "decks": [
+    {
+      "activities": 2,
+      "deck_id": "slides-1",
+      "gaps": 0,
+      "visuals": 5
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-10",
+      "gaps": 0,
+      "visuals": 2
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-2",
+      "gaps": 0,
+      "visuals": 4
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-3",
+      "gaps": 0,
+      "visuals": 5
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-4",
+      "gaps": 0,
+      "visuals": 4
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-5",
+      "gaps": 0,
+      "visuals": 3
+    },
+    {
+      "activities": 3,
+      "deck_id": "slides-6",
+      "gaps": 0,
+      "visuals": 3
+    },
+    {
+      "activities": 3,
+      "deck_id": "slides-7",
+      "gaps": 0,
+      "visuals": 3
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-8",
+      "gaps": 0,
+      "visuals": 2
+    },
+    {
+      "activities": 2,
+      "deck_id": "slides-9",
+      "gaps": 0,
+      "visuals": 3
+    }
+  ],
+  "gaps": [],
+  "schema_version": "1.0",
+  "selection_rule": {
+    "duplicates": "Deduplicate by output SHA-256; one unit per media file.",
+    "existing": "Existing slide region/diagram units are reused before new media units.",
+    "review": "Every new unit is needs_review; image contents still need visual review.",
+    "role": "Only media with role=content is eligible; layout_branding is excluded.",
+    "size": "Select content media at or above max(10 KB, 30% of the largest content image on the slide). If none clears the threshold, fall back to the largest content image and mark it needs_review."
+  },
+  "summary": {
+    "activities": 22,
+    "created_units": 30,
+    "gaps": 0,
+    "reused_units": 3,
+    "rights_approved": 0,
+    "visual_units": 33,
+    "with_visuals": 22
+  }
+}

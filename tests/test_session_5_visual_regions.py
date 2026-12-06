@@ -196,7 +196,7 @@ class Session5VisualRegionTests(unittest.TestCase):
         with self.assertRaises(ContentOntologyError):
             load_modified_ontology(raw)
 
-    def test_diagram_parent_must_be_a_region(self) -> None:
+    def test_diagram_parent_can_be_a_slide(self) -> None:
         raw = read_ontology_json()
         diagram = region_unit(
             unit_id="slides-5#s06#d-lift-photo",
@@ -205,8 +205,11 @@ class Session5VisualRegionTests(unittest.TestCase):
         )
         raw["units"].append(diagram)
 
-        with self.assertRaises(ContentOntologyError):
-            load_modified_ontology(raw)
+        ontology = load_modified_ontology(raw)
+        self.assertIn(
+            "slides-5#s06#d-lift-photo",
+            {unit.unit_id for unit in ontology.units},
+        )
 
     def test_child_region_locator_must_match_parent_slide(self) -> None:
         raw = read_ontology_json()

@@ -137,9 +137,12 @@ class ProjectionTests(unittest.TestCase):
 
     def test_activity_units_are_projected(self) -> None:
         chunk = self.by_id["slides-1#s05#c01"]
-        self.assertIn("activity-1-1", chunk["activity_ids"])
+        self.assertIn("activity-1-1", chunk["unit_ids"])
+        self.assertIn("slides-1#s05", chunk["unit_ids"])
+        self.assertTrue(
+            any(unit_id.startswith("slides-1#media-") for unit_id in chunk["unit_ids"])
+        )
         self.assertEqual(chunk["activity_kind"], "curriculum_task")
-        self.assertEqual(chunk["unit_ids"], ["activity-1-1", "slides-1#s05"])
 
     def test_projection_is_deterministic(self) -> None:
         again = project_chunks(

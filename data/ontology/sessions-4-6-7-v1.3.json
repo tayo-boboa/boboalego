@@ -409,7 +409,10 @@
         "build-s4-treehouse-camp#p020-step20",
         "build-s4-treehouse-camp#p021-step21"
       ],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-4#media-image24",
+        "slides-4#media-image25"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 1,
@@ -517,7 +520,10 @@
         "build-s4-treehouse-camp#p021-step21"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-4#media-image28",
+        "slides-4#media-image29"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 2,
@@ -587,7 +593,9 @@
       },
       "related_build_steps": [],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-6#media-image23"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 1,
@@ -749,7 +757,9 @@
         "build-text-2#p017-step07.1-hub-and-sensor-frame",
         "build-text-2#p017-step07.2-hub-and-sensor-frame"
       ],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-6#media-image25"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 2,
@@ -848,7 +858,9 @@
         "build-text-2#p017-step07.2-hub-and-sensor-frame"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-6#media-image26"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 3,
@@ -940,7 +952,9 @@
         "build-s4-treehouse-camp#p021-step21"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-7#media-image20"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 1,
@@ -1056,7 +1070,9 @@
         "build-s4-treehouse-camp#p021-step21"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-7#media-image19"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 2,
@@ -1147,7 +1163,9 @@
         "build-s4-treehouse-camp#p021-step21"
       ],
       "required_build_steps": [],
-      "required_visual_ids": [],
+      "required_visual_ids": [
+        "slides-7#media-image28"
+      ],
       "review_state": "needs_review",
       "rights_status": "provided",
       "sequence": 3,
@@ -4469,6 +4487,402 @@
       "what_it_shows": "Treehouse Camp building instruction page 21, step 21."
     },
     {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-4__image24.jpeg",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-4#s06#c01",
+        "media_name": "ppt/media/image24.jpeg",
+        "output_name": "slides-4__image24.jpeg",
+        "output_sha256": "446b13af454d4b75e4ba5d70141fba272296cee18b73df66a39a8c893f820a8c",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG",
+      "parent_id": "slides-4#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-4#media-image24",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-4",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-4",
+            "span": "Slide 6 of slides-4. Slide text: In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your tea"
+          },
+          "surrounding_description": "Slide 6 of slides-4. Slide text: In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG",
+          "use_id": "slides-4#media-image24-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-4-1",
+            "span": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson."
+          },
+          "surrounding_description": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.",
+          "use_id": "slides-4#media-image24-activity-4-1"
+        }
+      ],
+      "visual_message": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: In the SPIKE App, complete the Treehouse Camp lesson."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-4__image25.jpeg",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-4#s06#c01",
+        "media_name": "ppt/media/image25.jpeg",
+        "output_name": "slides-4__image25.jpeg",
+        "output_sha256": "2f3e529ba4fb50f64297b7438d1b0e05f7153c3f9ca0dcb68e01248eb4c3a6ae",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG",
+      "parent_id": "slides-4#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-4#media-image25",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-4",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-4",
+            "span": "Slide 6 of slides-4. Slide text: In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your tea"
+          },
+          "surrounding_description": "Slide 6 of slides-4. Slide text: In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG",
+          "use_id": "slides-4#media-image25-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-4-1",
+            "span": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson."
+          },
+          "surrounding_description": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.",
+          "use_id": "slides-4#media-image25-activity-4-1"
+        }
+      ],
+      "visual_message": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: In the SPIKE App, complete the Treehouse Camp lesson."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-4__image28.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-4-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-4#s09#c01",
+        "media_name": "ppt/media/image28.svg",
+        "output_name": "slides-4__image28.png",
+        "output_sha256": "3b4b631c0b2b15d3643a772892fe31d688e9dfe1e1b26182a2680314e2a9205f",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho",
+      "parent_id": "slides-4#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-4#media-image28",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-4",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-4",
+            "span": "Slide 9 of slides-4. Slide text: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 T"
+          },
+          "surrounding_description": "Slide 9 of slides-4. Slide text: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho",
+          "use_id": "slides-4#media-image28-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-4-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-4-2",
+            "span": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores"
+          },
+          "surrounding_description": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores",
+          "use_id": "slides-4#media-image28-activity-4-2"
+        }
+      ],
+      "visual_message": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores"
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-4__image29.jpeg",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-4-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-4#s09#c01",
+        "media_name": "ppt/media/image29.jpeg",
+        "output_name": "slides-4__image29.jpeg",
+        "output_sha256": "de359826a88a222166c76baf3b26082fd4e5daddf3c579aa3b3824e68415b689",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho",
+      "parent_id": "slides-4#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-4#media-image29",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-4",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-4",
+            "span": "Slide 9 of slides-4. Slide text: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 T"
+          },
+          "surrounding_description": "Slide 9 of slides-4. Slide text: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho",
+          "use_id": "slides-4#media-image29-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-4-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-4#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-4-2",
+            "span": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores"
+          },
+          "surrounding_description": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores",
+          "use_id": "slides-4#media-image29-activity-4-2"
+        }
+      ],
+      "visual_message": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores"
+    },
+    {
       "assistant_intents": [
         "explain"
       ],
@@ -4905,6 +5319,303 @@
       "unit_type": "slide",
       "visual_message": null,
       "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-6__image23.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-6#s06#c01",
+        "media_name": "ppt/media/image23.png",
+        "output_name": "slides-6__image23.png",
+        "output_sha256": "3beb13f57f424deceefef4854fa66496f52ee89cf01bb066ea4ac1035ded5f89",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study",
+      "parent_id": "slides-6#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: Talk with your team about tools used to study the rainforest.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-6#media-image23",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-6#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-6",
+            "span": "Slide 6 of slides-6. Slide text: Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity"
+          },
+          "surrounding_description": "Slide 6 of slides-6. Slide text: Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study",
+          "use_id": "slides-6#media-image23-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-6-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-6#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-6-1",
+            "span": "Activity 1: Talk with your team about tools used to study the rainforest."
+          },
+          "surrounding_description": "Activity 1: Talk with your team about tools used to study the rainforest.",
+          "use_id": "slides-6#media-image23-activity-6-1"
+        }
+      ],
+      "visual_message": "Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: Talk with your team about tools used to study the rainforest."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-6__image25.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-6#s09#c01",
+        "media_name": "ppt/media/image25.png",
+        "output_name": "slides-6__image25.png",
+        "output_sha256": "eb1675fa653c4065a85238b0ed4ea9bfc7aaf6f050f4fd3665a154962f27ac06",
+        "slide": 9
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI",
+      "parent_id": "slides-6#s09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 9.",
+        "what": "Visual support for Activity 2: Use Book 2 and Bag 8 to build the research device.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "slides-6#media-image25",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-6#s09#c01",
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Slide 9 of slides-6. Slide text: Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2"
+          },
+          "surrounding_description": "Slide 9 of slides-6. Slide text: Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI",
+          "use_id": "slides-6#media-image25-slide-09"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "source_id": "activity-6-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-6#s09#c01",
+              "slide": 9
+            },
+            "source_id": "activity-6-2",
+            "span": "Activity 2: Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Activity 2: Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "slides-6#media-image25-activity-6-2"
+        }
+      ],
+      "visual_message": "Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI",
+      "visual_role": "example",
+      "what_it_shows": "Slide 9 image for Activity 2: Use Book 2 and Bag 8 to build the research device."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-6__image26.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-6#s10#c01",
+        "media_name": "ppt/media/image26.png",
+        "output_name": "slides-6__image26.png",
+        "output_sha256": "d18ed6e5398f8d6bb1305afd652ec6a3bcb5042de090ed8342864a42a7dbfedc",
+        "slide": 10
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog",
+      "parent_id": "slides-6#s10",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 10.",
+        "what": "Visual support for Challenge: Change the program so the research device is activated by a different color.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_page": 10,
+      "timing": {},
+      "unit_id": "slides-6#media-image26",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-6#s10#c01",
+              "slide": 10
+            },
+            "source_id": "slides-6",
+            "span": "Slide 10 of slides-6. Slide text: Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your"
+          },
+          "surrounding_description": "Slide 10 of slides-6. Slide text: Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog",
+          "use_id": "slides-6#media-image26-slide-10"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "source_id": "activity-6-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-6#s10#c01",
+              "slide": 10
+            },
+            "source_id": "activity-6-3",
+            "span": "Challenge: Change the program so the research device is activated by a different color."
+          },
+          "surrounding_description": "Challenge: Change the program so the research device is activated by a different color.",
+          "use_id": "slides-6#media-image26-activity-6-3"
+        }
+      ],
+      "visual_message": "Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog",
+      "visual_role": "example",
+      "what_it_shows": "Slide 10 image for Challenge: Change the program so the research device is activated by a different color."
     },
     {
       "assistant_intents": [
@@ -5457,6 +6168,303 @@
       "unit_type": "slide",
       "visual_message": null,
       "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-7__image19.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-7-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-7#s14#c01",
+        "media_name": "ppt/media/image19.svg",
+        "output_name": "slides-7__image19.png",
+        "output_sha256": "4940ebd02101609a907c578b86d41f5b9a2b6a55ca867aee5a6cd20d2894a364",
+        "slide": 14
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro",
+      "parent_id": "slides-7#s14",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 14.",
+        "what": "Visual support for Activity 2: Build a tool or technology that scientists could use in the treehouse.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_page": 14,
+      "timing": {},
+      "unit_id": "slides-7#media-image19",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "source_id": "slides-7",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-7#s14#c01",
+              "slide": 14
+            },
+            "source_id": "slides-7",
+            "span": "Slide 14 of slides-7. Slide text: Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used "
+          },
+          "surrounding_description": "Slide 14 of slides-7. Slide text: Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro",
+          "use_id": "slides-7#media-image19-slide-14"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "source_id": "activity-7-2",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-7#s14#c01",
+              "slide": 14
+            },
+            "source_id": "activity-7-2",
+            "span": "Activity 2: Build a tool or technology that scientists could use in the treehouse."
+          },
+          "surrounding_description": "Activity 2: Build a tool or technology that scientists could use in the treehouse.",
+          "use_id": "slides-7#media-image19-activity-7-2"
+        }
+      ],
+      "visual_message": "Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro",
+      "visual_role": "example",
+      "what_it_shows": "Slide 14 image for Activity 2: Build a tool or technology that scientists could use in the treehouse."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-7__image20.jpg",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-7-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-7#s06#c01",
+        "media_name": "ppt/media/image20.jpg",
+        "output_name": "slides-7__image20.jpg",
+        "output_sha256": "f9cdc9be865a4eb51b917422bd2341343008e5f337a5233894228058fd353ae8",
+        "slide": 6
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a",
+      "parent_id": "slides-7#s06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 6.",
+        "what": "Visual support for Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "slides-7#media-image20",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "source_id": "slides-7",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-7#s06#c01",
+              "slide": 6
+            },
+            "source_id": "slides-7",
+            "span": "Slide 6 of slides-7. Slide text: Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wil"
+          },
+          "surrounding_description": "Slide 6 of slides-7. Slide text: Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a",
+          "use_id": "slides-7#media-image20-slide-06"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "source_id": "activity-7-1",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-7#s06#c01",
+              "slide": 6
+            },
+            "source_id": "activity-7-1",
+            "span": "Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29."
+          },
+          "surrounding_description": "Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29.",
+          "use_id": "slides-7#media-image20-activity-7-1"
+        }
+      ],
+      "visual_message": "Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a",
+      "visual_role": "example",
+      "what_it_shows": "Slide 6 image for Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/decks/slides-7__image28.png",
+      "diagram_type": "activity_visual",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-7-2",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "chunk_id": "slides-7#s15#c01",
+        "media_name": "ppt/media/image28.svg",
+        "output_name": "slides-7__image28.png",
+        "output_sha256": "3b4b631c0b2b15d3643a772892fe31d688e9dfe1e1b26182a2680314e2a9205f",
+        "slide": 15
+      },
+      "ocr_quality": "clean",
+      "ocr_text": "Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants.",
+      "parent_id": "slides-7#s15",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "image_parts_not_reviewed",
+      "pedagogical_intent": {
+        "how": "Show the image with the activity slide.",
+        "learner_action": "Observe and discuss the visual with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "demonstrate",
+        "secondary": [],
+        "sequence_role": "Activity visual on slide 15.",
+        "what": "Visual support for Challenge: Add a botanist to the treehouse.."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_page": 15,
+      "timing": {},
+      "unit_id": "slides-7#media-image28",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Selected content-role image for the activity slide. The image contents still need visual review; this record binds the extracted media to the activity and slide.",
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "source_id": "slides-7",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-7#s15#c01",
+              "slide": 15
+            },
+            "source_id": "slides-7",
+            "span": "Slide 15 of slides-7. Slide text: Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Chan"
+          },
+          "surrounding_description": "Slide 15 of slides-7. Slide text: Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants.",
+          "use_id": "slides-7#media-image28-slide-15"
+        },
+        {
+          "explanation": "Required visual for this activity.",
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "source_id": "activity-7-3",
+          "source_ref": {
+            "locator": {
+              "chunk_id": "slides-7#s15#c01",
+              "slide": 15
+            },
+            "source_id": "activity-7-3",
+            "span": "Challenge: Add a botanist to the treehouse."
+          },
+          "surrounding_description": "Challenge: Add a botanist to the treehouse.",
+          "use_id": "slides-7#media-image28-activity-7-3"
+        }
+      ],
+      "visual_message": "Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants.",
+      "visual_role": "example",
+      "what_it_shows": "Slide 15 image for Challenge: Add a botanist to the treehouse."
     },
     {
       "assistant_intents": [

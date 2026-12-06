@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 2, `reviewed` × 14; per-record review only
+**Review:** `needs_review` × 6, `reviewed` × 14; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -58,7 +58,7 @@
 
 **Required build:** [Bag 4 — Black and White Flying Creature](#bag-4-black-and-white-flying-creature), [Bag 5 — Colorful Flying Creature](#bag-5-colorful-flying-creature), [Bag 6 — Amphibious Creature](#bag-6-amphibious-creature) — 159 step(s)
 
-**Visuals:** 83 build-step visuals; first: `build-visual-2#p001-step01`, `build-visual-2#p001-step07`, `build-visual-2#p002-step04`; see the build map.
+**Visuals:** 86 build-step visuals; first: `build-visual-2#p001-step01`, `build-visual-2#p001-step07`, `build-visual-2#p002-step04`; see the build map.
 
 **Parts:** 159 steps; part labels are recorded per step in the build text.
 
@@ -84,7 +84,7 @@
 > **Related build — not required**
 > [Bag 4 — Black and White Flying Creature](#bag-4-black-and-white-flying-creature), [Bag 5 — Colorful Flying Creature](#bag-5-colorful-flying-creature), [Bag 6 — Amphibious Creature](#bag-6-amphibious-creature) — 159 step(s).
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-2#media-image27`
 
 **Parts:** not recorded for these steps
 
@@ -288,7 +288,6 @@ No supplement is explicitly mapped to this session (session record: `session-2`)
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet; no visual claims are released.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
 - 3 build step(s) in this session have no visual record yet.
-- Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - `activity-2-1`: No matching notebook page unit; verify the source page.
 - `activity-2-2`: No matching notebook page unit; verify the source page.
 - Session record: `session-2`.

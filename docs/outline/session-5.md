@@ -189,7 +189,6 @@ Present these only after the core activities are complete. They are supplemental
 - `link` coverage: `unavailable` — No approved Session 5 link snapshots; all 99 captured links are pending/unapproved.
 - `supplemental` coverage: `needs_review` — Complementary page and visual units are source-only; no Session 5 crosswalks are approved.
 - 5 build step(s) in this session have no visual record yet.
-- Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - 12 Bag 7 pilot step IDs are stale against the current 41-step Book 2 ontology.
 - 8 activity-required build step ID(s) do not resolve to the current build map: `build-text-2#p012-step01.1-lift-research-device`, `build-text-2#p013-step05.1.2-lift-research-device`, `build-text-2#p014-step11.1-lift-research-device`, `build-text-2#p014-step13.1.1-lift-research-device`, `build-text-2#p015-step18.1-lift-research-device`, `build-text-2#p015-step23.1-lift-research-device`, `build-text-2#p016-step30-lift-research-device`, `build-text-2#p016-step31-lift-research-device`
 - Session record: `session-5`.

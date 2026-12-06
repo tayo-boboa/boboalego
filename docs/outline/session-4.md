@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 44, `reviewed` × 13; per-record review only
+**Review:** `needs_review` × 48, `reviewed` × 13; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -55,7 +55,7 @@
 
 **Required build:** [Treehouse Camp](#treehouse-camp) — 21 step(s)
 
-**Visuals:** 21 build-step visuals; first: `build-s4-treehouse-camp#p001-step01#diagram`, `build-s4-treehouse-camp#p002-step02#diagram`, `build-s4-treehouse-camp#p003-step03#diagram`; see the build map.
+**Visuals:** 23 build-step visuals; first: `build-s4-treehouse-camp#p001-step01#diagram`, `build-s4-treehouse-camp#p002-step02#diagram`, `build-s4-treehouse-camp#p003-step03#diagram`; see the build map.
 
 **Parts:** not recorded for these steps
 
@@ -80,7 +80,7 @@
 > **Related build — not required**
 > [Treehouse Camp](#treehouse-camp) — 21 step(s).
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-4#media-image28`, `slides-4#media-image29`
 
 **Parts:** not recorded for these steps
 
@@ -135,7 +135,6 @@ Present these only after the core activities are complete. They are supplemental
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
 - All page-order diagrams are derived from the image and remain `needs_review`; no step is source-stated.
-- Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - `activity-4-2`: No matching notebook page unit; verify the source page.
 - Session record: `session-4`.
 

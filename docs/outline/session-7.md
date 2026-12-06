@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 3, `reviewed` × 18; per-record review only
+**Review:** `needs_review` × 6, `reviewed` × 18; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -63,7 +63,7 @@
 > **Related build — not required**
 > [Treehouse Camp](session-4.md#treehouse-camp) — 21 step(s).
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-7#media-image20`
 
 **Parts:** not recorded for these steps
 
@@ -89,7 +89,7 @@
 > **Related build — not required**
 > [Treehouse Camp](session-4.md#treehouse-camp) — 21 step(s).
 
-**Visuals:** No full visual record yet.
+**Visuals:** `slides-7#media-image19`
 
 **Parts:** not recorded for these steps
 
