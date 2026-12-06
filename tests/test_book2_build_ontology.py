@@ -104,11 +104,18 @@ class Book2BuildOntologyTests(unittest.TestCase):
         batch = release_content_batch(
             self.ontology, consumer="child_game_suggestion"
         )
-        self.assertTrue(
+        self.assertFalse(
             any(
                 record.record_type == "visual_context_link"
                 and record.review_state == "reviewed"
                 for record in batch.eligible
+            )
+        )
+        self.assertTrue(
+            any(
+                record.record_type == "visual_context_link"
+                and record.reason_code == "endpoint_not_eligible"
+                for record in batch.excluded
             )
         )
         self.assertTrue(
