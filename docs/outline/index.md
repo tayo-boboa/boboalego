@@ -6,6 +6,8 @@ Generated from the canonical ontology. Each session file cites unit IDs; supplem
 
 **Rights:** core `provided`; supplements `pending`; release blocked.
 
+**Release:** internal only; this is not a release artifact.
+
 | Session | Title | Outcomes | Activities | Build steps | Supplements |
 |---:|---|---|---:|---:|---|
 | 1 | [Canopy Connections](session-1.md) | `outcome-1-1`, `outcome-1-2`, `outcome-1-3` | 2 | 109 | none |

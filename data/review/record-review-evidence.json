@@ -1,0 +1,2972 @@
+{
+  "content_reviews": [
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-001-S001",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-001-s001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U001",
+      "record_kind": "unit",
+      "review_id": "content-xlr-001-u001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U002",
+      "record_kind": "unit",
+      "review_id": "content-xlr-001-u002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U003",
+      "record_kind": "unit",
+      "review_id": "content-xlr-001-u003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U004",
+      "record_kind": "unit",
+      "review_id": "content-xlr-001-u004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U005",
+      "record_kind": "unit",
+      "review_id": "content-xlr-001-u005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U006",
+      "record_kind": "unit",
+      "review_id": "content-xlr-001-u006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "source"
+      },
+      "record_id": "XLR-001",
+      "record_kind": "source",
+      "review_id": "content-xlr-001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-002-S001",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-002-s001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U001",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U002",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U003",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U004",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U005",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U006",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U007",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u007-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U008",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u008-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U009",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u009-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U010",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u010-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U011",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u011-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U012",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u012-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U013",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u013-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U014",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u014-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U015",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u015-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U016",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u016-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U017",
+      "record_kind": "unit",
+      "review_id": "content-xlr-002-u017-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "source"
+      },
+      "record_id": "XLR-002",
+      "record_kind": "source",
+      "review_id": "content-xlr-002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-003-S001",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-003-s001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U001",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U002",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U003",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U004",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U005",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U006",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U007",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u007-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U008",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u008-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U009",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u009-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U010",
+      "record_kind": "unit",
+      "review_id": "content-xlr-003-u010-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "source"
+      },
+      "record_id": "XLR-003",
+      "record_kind": "source",
+      "review_id": "content-xlr-003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-004-S001",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-004-s001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-004-S002",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-004-s002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U001",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U002",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U003",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U004",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U005",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U006",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U007",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u007-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U008",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u008-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U009",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u009-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U010",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u010-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U011",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u011-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U012",
+      "record_kind": "unit",
+      "review_id": "content-xlr-004-u012-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "source"
+      },
+      "record_id": "XLR-004",
+      "record_kind": "source",
+      "review_id": "content-xlr-004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-005-S001",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-005-s001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-005-S002",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-005-s002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U001",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U002",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U003",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U004",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U005",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U006",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U007",
+      "record_kind": "unit",
+      "review_id": "content-xlr-005-u007-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "source"
+      },
+      "record_id": "XLR-005",
+      "record_kind": "source",
+      "review_id": "content-xlr-005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-006-S001",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-006-s001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-006-S002",
+      "record_kind": "snapshot",
+      "review_id": "content-xlr-006-s002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U001",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u001-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U002",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u002-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U003",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u003-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U004",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u004-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U005",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u005-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U006",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U007",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u007-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U008",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u008-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U009",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u009-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U010",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u010-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U011",
+      "record_kind": "unit",
+      "review_id": "content-xlr-006-u011-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    },
+    {
+      "approval_state": "approved",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "scope": "source"
+      },
+      "record_id": "XLR-006",
+      "record_kind": "source",
+      "review_id": "content-xlr-006-v1",
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "content",
+      "statement": "Coach Tayo (certified coach; content and rights authority) reviewed all 63 complementary semantic units, 6 source families, and 9 snapshots on 2026-12-05 for content and retrieval use. Rights remain pending and redistribution is not allowed. No child-facing release is authorized.",
+      "version": 1
+    }
+  ],
+  "evidence_id": "record-review-evidence",
+  "rights_clearances": [
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-001-S001",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-s001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U001",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-u001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U002",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-u002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U003",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-u003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U004",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-u004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U005",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-u005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-001-U006",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-u006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "source"
+      },
+      "record_id": "XLR-001",
+      "record_kind": "source",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-002-S001",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-s001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U001",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U002",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U003",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U004",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U005",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U006",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U007",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u007-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U008",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u008-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U009",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u009-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U010",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u010-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U011",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u011-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U012",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u012-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U013",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u013-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U014",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u014-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U015",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u015-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U016",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u016-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-002-U017",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-u017-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "source"
+      },
+      "record_id": "XLR-002",
+      "record_kind": "source",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-003-S001",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-s001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U001",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U002",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U003",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U004",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U005",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U006",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U007",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u007-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U008",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u008-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U009",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u009-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-003-U010",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-u010-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "source"
+      },
+      "record_id": "XLR-003",
+      "record_kind": "source",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-004-S001",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-s001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-004-S002",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-s002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U001",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U002",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U003",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U004",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U005",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U006",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U007",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u007-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U008",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u008-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U009",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u009-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U010",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u010-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U011",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u011-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-004-U012",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-u012-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "source"
+      },
+      "record_id": "XLR-004",
+      "record_kind": "source",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-005-S001",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-s001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-005-S002",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-s002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U001",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U002",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U003",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U004",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U005",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U006",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-005-U007",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-u007-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "source"
+      },
+      "record_id": "XLR-005",
+      "record_kind": "source",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-006-S001",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-s001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "snapshot"
+      },
+      "record_id": "XLR-006-S002",
+      "record_kind": "snapshot",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-s002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U001",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u001-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U002",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u002-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U003",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u003-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U004",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u004-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U005",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u005-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U006",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U007",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u007-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U008",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u008-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U009",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u009-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U010",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u010-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "unit"
+      },
+      "record_id": "XLR-006-U011",
+      "record_kind": "unit",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-u011-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    },
+    {
+      "date": "2026-12-05",
+      "decision": "pending",
+      "evidence": {
+        "legacy_review_id": "complementary-review-evidence",
+        "rights_policy": {
+          "redistribution": "not_allowed",
+          "rights_state": "pending"
+        },
+        "scope": "source"
+      },
+      "record_id": "XLR-006",
+      "record_kind": "source",
+      "redistribution": "not_allowed",
+      "review_id": "rights-xlr-006-v1",
+      "reviewer": "Coach Tayo",
+      "reviewer_role": "rights",
+      "rights_status": "pending",
+      "statement": "Rights reviewed; clearance remains pending and redistribution is not allowed.",
+      "version": 1
+    }
+  ],
+  "schema_version": "1.0"
+}

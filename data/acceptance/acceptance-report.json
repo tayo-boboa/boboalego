@@ -1,4 +1,5 @@
 {
+  "acceptance_blocked": false,
   "core_counts": {
     "session-1": {
       "negatives": 1,
@@ -1695,12 +1696,27 @@
     "core_negatives_present": true,
     "exact_ids_and_refusals": true,
     "outline_citations": true,
+    "outline_internal_only": true,
+    "review_evidence_per_record": true,
     "xlr_count_5_to_8": true,
-    "xlr_negative_present": true
+    "xlr_negative_present": true,
+    "xlr_rights_pending": true
   },
   "outline_problems": [],
-  "release_blocked": false,
+  "release_allowed": false,
+  "release_blocked": true,
+  "release_blocked_reasons": [
+    "XLR rights remain pending",
+    "ELR rights remain pending",
+    "Grades 2-5 corpus rights remain pending",
+    "The generated outline is internal-only"
+  ],
   "report_id": "ten-session-acceptance",
+  "review_evidence": {
+    "content_records": 78,
+    "records": 78,
+    "rights_records": 78
+  },
   "schema_version": "1.0",
   "xlr": {
     "negatives": 1,

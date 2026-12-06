@@ -30,10 +30,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"gates: {report['gates']}")
     print(f"report: {args.report}")
-    if report["release_blocked"]:
-        print("RELEASE BLOCKED", file=sys.stderr)
+    print(
+        f"release: blocked (allowed={report['release_allowed']}); "
+        f"{'; '.join(report['release_blocked_reasons'])}"
+    )
+    if report["acceptance_blocked"]:
+        print("ACCEPTANCE BLOCKED", file=sys.stderr)
         return 1
-    print("release gate: pass")
+    print("acceptance gate: pass")
     return 0
 
 

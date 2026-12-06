@@ -543,6 +543,8 @@ def build_session_outline(bundle: OutlineBundle, session_id: str) -> str:
     lines.append("")
     lines.append(f"**Review:** {_review_summary(units)}")
     lines.append("")
+    lines.append("**Release:** internal only; release blocked.")
+    lines.append("")
 
     # At a glance.
     required_steps_all = {
@@ -855,6 +857,8 @@ def build_index(bundle: OutlineBundle) -> str:
         "supplements appear only after the core activities.",
         "",
         "**Rights:** core `provided`; supplements `pending`; release blocked.",
+        "",
+        "**Release:** internal only; this is not a release artifact.",
         "",
         "| Session | Title | Outcomes | Activities | Build steps | Supplements |",
         "|---:|---|---|---:|---:|---|",

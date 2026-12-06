@@ -65,7 +65,10 @@ class AcceptanceHarnessTests(unittest.TestCase):
     def test_all_gates_pass(self) -> None:
         self.assertEqual(self.report["failures"], [])
         self.assertTrue(all(self.report["gates"].values()))
-        self.assertFalse(self.report["release_blocked"])
+        self.assertFalse(self.report["acceptance_blocked"])
+        self.assertTrue(self.report["release_blocked"])
+        self.assertFalse(self.report["release_allowed"])
+        self.assertTrue(self.report["release_blocked_reasons"])
 
     def test_negative_entries_refuse(self) -> None:
         refused = [

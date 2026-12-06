@@ -10,6 +10,8 @@
 
 **Review:** `needs_review` × 3, `reviewed` × 15; per-record review only
 
+**Release:** internal only; release blocked.
+
 ## At a glance
 
 | | |
