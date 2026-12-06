@@ -1635,19 +1635,21 @@ def load_content_ontology(path: Path) -> ContentOntology:
                     f"unit {unit.unit_id!r}: region locator must match parent page"
                 )
         if unit.unit_type == "diagram" and parent is not None:
-            if parent.unit_type != "region":
+            if parent.unit_type not in {"region", "build_step"}:
                 problems.append(
-                    f"unit {unit.unit_id!r}: diagram parent must be a region"
+                    f"unit {unit.unit_id!r}: diagram parent must be a region or "
+                    "build step"
                 )
-            for key in ("slide", "page"):
-                if (
-                    parent.locator.get(key) is not None
-                    and unit.locator.get(key) != parent.locator.get(key)
-                ):
-                    problems.append(
-                        f"unit {unit.unit_id!r}: diagram locator must match "
-                        f"parent {key}"
-                    )
+            if parent.unit_type == "region":
+                for key in ("slide", "page"):
+                    if (
+                        parent.locator.get(key) is not None
+                        and unit.locator.get(key) != parent.locator.get(key)
+                    ):
+                        problems.append(
+                            f"unit {unit.unit_id!r}: diagram locator must match "
+                            f"parent {key}"
+                        )
         intent = unit.pedagogical_intent
         if unit.unit_type == "slide" and (intent is None or not intent.primary):
             problems.append(f"unit {unit.unit_id!r}: slide missing primary intent")
@@ -1801,7 +1803,20 @@ def load_content_ontology(path: Path) -> ContentOntology:
                 problems.append(
                     f"unit {unit.unit_id!r}: visual locator missing slide or page"
                 )
-            for locator_field in ("shape_name", "chunk_id", "bbox"):
+            parent = (
+                units_by_id.get(unit.parent_id)
+                if unit.parent_id is not None
+                else None
+            )
+            build_visual = (
+                unit.unit_type == "diagram"
+                and parent is not None
+                and parent.unit_type == "build_step"
+            )
+            locator_fields = ("chunk_id", "bbox")
+            if not build_visual:
+                locator_fields = ("shape_name", *locator_fields)
+            for locator_field in locator_fields:
                 if locator_field not in unit.locator:
                     problems.append(
                         f"unit {unit.unit_id!r}: visual locator missing {locator_field}"

@@ -221,7 +221,7 @@
       ]
     },
     {
-      "reason": "136 scanned visual chunks are grouped by sub-build; OCR-flagged pages 4, 14, 46, 47, 48, 49, 55, 57, and 58 remain needs_review.",
+      "reason": "136 scanned visual chunks are grouped by sub-build; OCR-flagged pages 4, 14, 46, 47, 48, 49, 55, 57, and 58 remain needs_review. Bag 8 page 54 is the parts page, not a Bag 7 step; the wrong Bag 7 step 8 link is removed.",
       "source_kind": "vision",
       "status": "covered",
       "unit_ids": [
@@ -7184,99 +7184,503 @@
       "visual_role": null
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 0.585,
+        "width": 0.715,
+        "x": 0.107,
+        "y": 0.234
+      },
+      "crop_path": "data/media/build/build-visual-2/page-54-step-08.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "part_callout",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          66.7,
+          132.67,
+          512.26,
+          464.45
+        ],
         "chunk_id": "build-visual-2#p054-step08",
         "page": 54,
-        "step": 8,
-        "sub_build": "Lift Research Device"
+        "step": null,
+        "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
-      "review_state": "source_stated",
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 8\nSource: 15\n1x\n-\n日\n`\n1X\n1x\n888",
+      "parent_id": "build-text-2#p016-step01.1-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "hub",
+        "colour sensor",
+        "red 1x15 beam"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 54,
       "timing": {},
       "unit_id": "build-visual-2#p054-step08",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "These are the Bag 8 parts for the hub and sensor frame.",
+          "locator": {
+            "page": 16,
+            "step": 1,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": "1"
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 16,
+              "step": 1,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": "1"
+            },
+            "source_id": "build-text-2",
+            "span": "Next, we’ll build a frame that holds a hub and a sensor"
+          },
+          "surrounding_description": "Next, we’ll build a frame that holds a hub and a sensor. Find a light gray 5x7 hollow frame. This looks like two 7L liftarms connected by two 3L liftarms on the ends, forming an open rectangle. Place this vertically in front of you.",
+          "use_id": "build-visual-2#p054-step08-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p054-step08-session-6"
+        }
+      ],
+      "visual_message": "These are the Bag 8 parts for the hub and sensor frame.",
+      "visual_role": "example",
+      "what_it_shows": "The Bag 8 parts page: a yellow hub, a colour sensor, and a red 1x15 beam."
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 0.334,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/build/build-visual-2/page-55-step-01.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          207.96126121899968,
+          566.4110107421875
+        ],
         "chunk_id": "build-visual-2#p055-step01",
         "page": 55,
         "step": 1,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 1\nSource: Go00O\nF)5\n1×\n4X\n1\n中",
+      "parent_id": "build-text-2#p016-step01.1-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "light gray 5x7 frame",
+        "black pin"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
       "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 55,
       "timing": {},
       "unit_id": "build-visual-2#p055-step01",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 1 prepares the frame.",
+          "locator": {
+            "page": 16,
+            "step": 1,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": "1"
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 16,
+              "step": 1,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": "1"
+            },
+            "source_id": "build-text-2",
+            "span": "Next, we’ll build a frame that holds a hub and a sensor"
+          },
+          "surrounding_description": "Next, we’ll build a frame that holds a hub and a sensor. Find a light gray 5x7 hollow frame. This looks like two 7L liftarms connected by two 3L liftarms on the ends, forming an open rectangle. Place this vertically in front of you.",
+          "use_id": "build-visual-2#p055-step01-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p055-step01-session-6"
+        }
+      ],
+      "visual_message": "Step 1 prepares the frame.",
+      "visual_role": "process",
+      "what_it_shows": "A light gray 5x7 hollow frame with eight black pins around the edge."
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 0.437,
+        "width": 0.666,
+        "x": 0.334,
+        "y": 0.0
+      },
+      "crop_path": "data/media/build/build-visual-2/page-55-step-02.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          207.96126121899968,
+          0.0,
+          623.10400390625,
+          247.45995662031612
+        ],
         "chunk_id": "build-visual-2#p055-step02",
         "page": 55,
         "step": 2,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 2\nSource: 2×\n2\no00\nooe",
+      "parent_id": "build-text-2#p016-step02-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "light gray plate"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
       "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 55,
       "timing": {},
       "unit_id": "build-visual-2#p055-step02",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 2 adds the plates.",
+          "locator": {
+            "page": 16,
+            "step": 2,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": null
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 16,
+              "step": 2,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": null
+            },
+            "source_id": "build-text-2",
+            "span": "Push the front and back holes of a light gray 1x6 brick with five holes, vertically, onto the left two pieces from the previous step"
+          },
+          "surrounding_description": "Push the front and back holes of a light gray 1x6 brick with five holes, vertically, onto the left two pieces from the previous step. Repeat symmetrically on the right side.",
+          "use_id": "build-visual-2#p055-step02-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p055-step02-session-6"
+        }
+      ],
+      "visual_message": "Step 2 adds the plates.",
+      "visual_role": "process",
+      "what_it_shows": "Two light gray 1x6 plates above the frame."
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 0.563,
+        "width": 0.666,
+        "x": 0.334,
+        "y": 0.437
+      },
+      "crop_path": "data/media/build/build-visual-2/page-55-step-03.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          207.96126121899968,
+          247.45995662031612,
+          623.10400390625,
+          566.4110107421875
+        ],
         "chunk_id": "build-visual-2#p055-step03",
         "page": 55,
         "step": 3,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 3\nSource: Fガ\n2ー\n2×\n3\nOOO\neee\n55",
+      "parent_id": "build-text-2#p016-step03-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "blue pin"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
       "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 55,
       "timing": {},
       "unit_id": "build-visual-2#p055-step03",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 3 adds the pins.",
+          "locator": {
+            "page": 16,
+            "step": 3,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": null
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 16,
+              "step": 3,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": null
+            },
+            "source_id": "build-text-2",
+            "span": "Push a blue 3L pin from group B, vertically with the stop ring near the back, from the front into the left and right holes on the front side of the frame"
+          },
+          "surrounding_description": "Push a blue 3L pin from group B, vertically with the stop ring near the back, from the front into the left and right holes on the front side of the frame. These will extend 2L to the front and there will be one free hole between them.",
+          "use_id": "build-visual-2#p055-step03-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p055-step03-session-6"
+        }
+      ],
+      "visual_message": "Step 3 adds the pins.",
+      "visual_role": "process",
+      "what_it_shows": "Two blue pins inserted into the front of the frame."
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 0.395,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/build/build-visual-2/page-56-step-04.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          245.93053677470397,
+          566.4110107421875
+        ],
         "chunk_id": "build-visual-2#p056-step04",
         "page": 56,
         "step": 4,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
-      "review_state": "source_stated",
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 4\nSource: 15\n000\n1×\n0oe",
+      "parent_id": "build-text-2#p017-step04-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "red 1x15 beam",
+        "blue pin"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 56,
       "timing": {},
       "unit_id": "build-visual-2#p056-step04",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 4 attaches the beam.",
+          "locator": {
+            "page": 17,
+            "step": 4,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": null
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 17,
+              "step": 4,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": null
+            },
+            "source_id": "build-text-2",
+            "span": "Push a red 15 L thick liftarm, horizontally with the holes facing the front and back, centered horizontally onto the previous two pieces"
+          },
+          "surrounding_description": "Push a red 15 L thick liftarm, horizontally with the holes facing the front and back, centered horizontally onto the previous two pieces. Push it as far back as it will go so the pins extend 1L in front of it. There will be six free holes in this piece to the left of the left pin.",
+          "use_id": "build-visual-2#p056-step04-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p056-step04-session-6"
+        }
+      ],
+      "visual_message": "Step 4 attaches the beam.",
+      "visual_role": "process",
+      "what_it_shows": "The red 1x15 beam attached across the frame with two blue pins."
     },
     {
       "assistant_intents": [],
@@ -7298,61 +7702,303 @@
       "visual_role": null
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/build/build-visual-2/page-57-step-05.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          623.10400390625,
+          566.4110107421875
+        ],
         "chunk_id": "build-visual-2#p057-step05",
         "page": 57,
         "step": 5,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 5\nSource: 1\n000\na\nF)G\n8×\n2X\n2×\nFt式\n5\n2\n3\n天\n2X\nlO",
+      "parent_id": "build-text-2#p017-step05.1-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "red 1x2 plate",
+        "black pin"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
       "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 57,
       "timing": {},
       "unit_id": "build-visual-2#p057-step05",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 5 adds the red plates.",
+          "locator": {
+            "page": 17,
+            "step": 5,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": "1"
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 17,
+              "step": 5,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": "1"
+            },
+            "source_id": "build-text-2",
+            "span": "Push a black 2L pin, from the back, into the leftmost and third from the left holes on the previous piece so they extend 1L to the back"
+          },
+          "surrounding_description": "Push a black 2L pin, from the back, into the leftmost and third from the left holes on the previous piece so they extend 1L to the back. There will be one free hole between these pieces. Repeat symmetrically on the right side.",
+          "use_id": "build-visual-2#p057-step05-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p057-step05-session-6"
+        }
+      ],
+      "visual_message": "Step 5 adds the red plates.",
+      "visual_role": "process",
+      "what_it_shows": "Two red 1x2 plates and black pins attached to the red beam; an inset shows the pin orientation."
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/build/build-visual-2/page-58-step-06.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          623.10400390625,
+          566.4110107421875
+        ],
         "chunk_id": "build-visual-2#p058-step06",
         "page": 58,
         "step": 6,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 6\nSource: 0\n4×\n1X\ngOO\n6\n®\nOOOY\nDoe\n00e",
+      "parent_id": "build-text-2#p017-step06.1-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "yellow hub",
+        "green pin"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
       "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 58,
       "timing": {},
       "unit_id": "build-visual-2#p058-step06",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 6 attaches the hub.",
+          "locator": {
+            "page": 17,
+            "step": 6,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": "1"
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 17,
+              "step": 6,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": "1"
+            },
+            "source_id": "build-text-2",
+            "span": "Next, we’ll get the hub ready to attach to the frame"
+          },
+          "surrounding_description": "Next, we’ll get the hub ready to attach to the frame. Find a yellow 5x7x4 small electric hub. This looks like a box with a variety of holes. Find the side that has two pin holes and two thin rectangular holes. Rotate the hub so it’s horizontal with this side at the bottom with the rectangular holes near the back. The front side should have six pin holes, including one on each corner. Push the pin ",
+          "use_id": "build-visual-2#p058-step06-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p058-step06-session-6"
+        }
+      ],
+      "visual_message": "Step 6 attaches the hub.",
+      "visual_role": "process",
+      "what_it_shows": "The yellow hub attached to the frame with four green pins."
     },
     {
-      "assistant_intents": [],
-      "bounds": null,
+      "approval_state": "approved",
+      "assistant_intents": [
+        "explain"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/build/build-visual-2/page-59-step-07.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "learning_goal_id": "outcome-6-2",
       "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          623.10400390625,
+          566.4110107421875
+        ],
         "chunk_id": "build-visual-2#p059-step07",
         "page": 59,
         "step": 7,
         "sub_build": "Hub and Sensor Frame"
       },
-      "parent_id": null,
-      "pedagogical_intent": null,
-      "review_state": "source_stated",
+      "ocr_quality": "flagged",
+      "ocr_text": "Step 7\nSource: 1x\n/\nTOl",
+      "parent_id": "build-text-2#p017-step07.1-hub-and-sensor-frame",
+      "part_ids": [],
+      "part_labels": [
+        "colour sensor"
+      ],
+      "parts_unknown_reason": "unreviewed",
+      "pedagogical_intent": {
+        "how": "Show the step and build it.",
+        "learner_action": "Build the step.",
+        "no_direct_outcome": true,
+        "no_direct_outcome_rationale": "Build visual supports the Session 6 research device build; the build ontology has no outcomes.",
+        "outcome_ids": [],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "build step",
+        "what": "Bag 8 Hub and Sensor Frame build step."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
       "source_id": "build-visual-2",
+      "source_page": 59,
       "timing": {},
       "unit_id": "build-visual-2#p059-step07",
-      "unit_type": "page",
-      "visual_message": null,
-      "visual_role": null
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "explanation": "Step 7 attaches the sensor.",
+          "locator": {
+            "page": 17,
+            "step": 7,
+            "sub_build": "Hub and Sensor Frame",
+            "substep": "1"
+          },
+          "source_id": "build-text-2",
+          "source_ref": {
+            "locator": {
+              "page": 17,
+              "step": 7,
+              "sub_build": "Hub and Sensor Frame",
+              "substep": "1"
+            },
+            "source_id": "build-text-2",
+            "span": "Next, we’ll add a sensor"
+          },
+          "surrounding_description": "Next, we’ll add a sensor. Find an electric color sensor. This looks like a black and white 3x3x3 cube with a cable on one side and a window on the opposite side. Attach the cable to the right rectangular hole on the side of the box.",
+          "use_id": "build-visual-2#p059-step07-build"
+        },
+        {
+          "explanation": "The visual supports the Session 6 research device build.",
+          "locator": {
+            "slide": 9
+          },
+          "source_id": "slides-6",
+          "source_ref": {
+            "locator": {
+              "slide": 9
+            },
+            "source_id": "slides-6",
+            "span": "Use Book 2 and Bag 8 to build the research device."
+          },
+          "surrounding_description": "Use Book 2 and Bag 8 to build the research device.",
+          "use_id": "build-visual-2#p059-step07-session-6"
+        }
+      ],
+      "visual_message": "Step 7 attaches the sensor.",
+      "visual_role": "process",
+      "what_it_shows": "The colour sensor attached to the frame; the sensor cable runs to the hub."
     },
     {
       "assistant_intents": [],
@@ -13805,37 +14451,6 @@
         "sub_build": "Lift Research Device"
       },
       "visual_unit_id": "build-visual-2#p041-step08"
-    },
-    {
-      "build_locator": {
-        "chunk_id": "build-text-2#p013-step08-lift-research-device",
-        "page": 13,
-        "source_id": "build-text-2",
-        "step": 8,
-        "sub_build": "Lift Research Device",
-        "substep": null
-      },
-      "build_step_id": "build-text-2#p013-step08-lift-research-device",
-      "context_kind": "instruction_derived",
-      "evidence": {
-        "chunk_id": "build-text-2#p013-step08-lift-research-device",
-        "page": 13,
-        "source_id": "build-text-2",
-        "step": 8,
-        "sub_build": "Lift Research Device",
-        "visual_chunk_id": "build-visual-2#p054-step08",
-        "visual_page": 54,
-        "visual_source_id": "build-visual-2"
-      },
-      "review_state": "needs_review",
-      "visual_locator": {
-        "chunk_id": "build-visual-2#p054-step08",
-        "page": 54,
-        "source_id": "build-visual-2",
-        "step": 8,
-        "sub_build": "Lift Research Device"
-      },
-      "visual_unit_id": "build-visual-2#p054-step08"
     },
     {
       "build_locator": {
