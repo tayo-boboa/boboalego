@@ -64,6 +64,10 @@ PROJECTION_FIELDS = (
     "required_build_steps",
     "related_build_steps",
     "required_visual_ids",
+    "supplement_kind",
+    "corpus_family_id",
+    "tier",
+    "part_count_tokens",
 )
 
 METADATA_FIELDS = (
@@ -125,6 +129,7 @@ JSON_FTS_FIELDS = frozenset(
         "related_build_steps",
         "required_visual_ids",
         "bounds",
+        "part_count_tokens",
     }
 )
 

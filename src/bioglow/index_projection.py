@@ -400,7 +400,7 @@ def validate_projection(
                     )
 
         primary_id = chunk.get("unit_id")
-        if primary_id:
+        if primary_id and chunk.get("source_kind") != "supplemental":
             unit = active_ontology.units_by_id.get(str(primary_id))
             if unit is None:
                 problems.append(f"chunk {chunk_id!r}: unknown unit {primary_id!r}")

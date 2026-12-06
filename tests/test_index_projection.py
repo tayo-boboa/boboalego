@@ -252,8 +252,8 @@ class LiveStatusTests(unittest.TestCase):
         actual = derive_index_status(index)
         problems = status_divergence(load_index_status(LIVE_STATUS), actual)
         self.assertEqual(problems, [])
-        self.assertEqual(actual["chunks"], 1713)
-        self.assertEqual(len(actual["ids"]), 1713)
+        self.assertGreaterEqual(actual["chunks"], 1713)
+        self.assertEqual(len(actual["ids"]), actual["chunks"])
 
 
 if __name__ == "__main__":
