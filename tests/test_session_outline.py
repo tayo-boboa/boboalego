@@ -80,7 +80,8 @@ class OutlineTests(unittest.TestCase):
         self.assertIn("[Animal Alarm](#animal-alarm) — 28 step(s)", three)
         self.assertIn("[Treehouse Camp](#treehouse-camp) — 21 step(s)", four)
         self.assertIn("planned_pending_extraction", build_index(self.bundle))
-        self.assertIn("no visual record", three)
+        self.assertIn("#diagram", three)
+        self.assertNotIn("no visual record", three)
 
     def test_session_five_flags_stale_pilot_steps(self) -> None:
         text = self.outlines[5]

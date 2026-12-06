@@ -361,6 +361,4114 @@
   ],
   "units": [
     {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-4#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-4#s06",
+        "slides-4#s07",
+        "student-engineering-book#p014"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t01",
+          "text": "Open the SPIKE app on your team’s device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t02",
+          "text": "Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t03",
+          "text": "Change the program so the treehouse roof can open slowly."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t04",
+          "text": "Talk with your team about how this model could help a scientist in the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t05",
+          "text": "Write your ideas below."
+        }
+      ],
+      "title": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.",
+      "transcript_status": "needs_transcript",
+      "unit_id": "activity-4-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-4#s09#c01",
+        "slide": 9
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho"
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-4#s09"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-4-2#t01",
+          "text": "Use the SPIKE Essential set to change the Treehouse Camp model so that it can blend into the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-4-2#t02",
+          "text": "Place the model on the Explore Mat."
+        }
+      ],
+      "title": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-4-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [
+        {
+          "range": "9-13",
+          "source_id": "slides-6"
+        },
+        {
+          "note": "Guide p31 says 9-12; the slide says 9-13.",
+          "range": "9-12",
+          "source_id": "session-guide"
+        }
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-6#s06",
+        "slides-6#s07"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t01",
+          "text": "Talk to your team about tools used to study the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t02",
+          "text": "What tools are needed for animal observation?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t03",
+          "text": "What tools are used to document or study plants?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t04",
+          "text": "Write your ideas below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t05",
+          "text": "Select a tool to build with your team."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t06",
+          "text": "Use the prototyping pieces in Bag 9-13 to create a tool used in the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t07",
+          "text": "Put the tool on the mat."
+        }
+      ],
+      "title": "Activity 1: Talk with your team about tools used to study the rainforest.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-6-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [
+        {
+          "range": "8",
+          "source_id": "slides-6"
+        }
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s09#c01",
+        "slide": 9
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI"
+      },
+      "related_build_steps": [
+        "build-text-2#p013-step01.2-lift-research-device",
+        "build-text-2#p013-step02-lift-research-device",
+        "build-text-2#p013-step03-lift-research-device",
+        "build-text-2#p013-step04-lift-research-device",
+        "build-text-2#p013-step05.1.1-lift-research-device",
+        "build-text-2#p013-step05.2-lift-research-device",
+        "build-text-2#p013-step06.2-lift-research-device",
+        "build-text-2#p013-step07-lift-research-device",
+        "build-text-2#p013-step08-lift-research-device",
+        "build-text-2#p013-step09.1-lift-research-device",
+        "build-text-2#p013-step09.2-lift-research-device",
+        "build-text-2#p013-step10.1.1-lift-research-device",
+        "build-text-2#p013-step10.1.2-lift-research-device",
+        "build-text-2#p013-step10.3-lift-research-device",
+        "build-text-2#p014-step10.4-lift-research-device",
+        "build-text-2#p014-step11.2-lift-research-device",
+        "build-text-2#p014-step12.2-lift-research-device",
+        "build-text-2#p014-step13.1.2-lift-research-device",
+        "build-text-2#p014-step13.2-lift-research-device",
+        "build-text-2#p014-step13.3-lift-research-device",
+        "build-text-2#p014-step13.4-lift-research-device",
+        "build-text-2#p014-step15-lift-research-device",
+        "build-text-2#p014-step16.1-lift-research-device",
+        "build-text-2#p014-step16.2-lift-research-device",
+        "build-text-2#p015-step17.1-lift-research-device",
+        "build-text-2#p015-step17.2-lift-research-device",
+        "build-text-2#p015-step18.2-lift-research-device",
+        "build-text-2#p015-step19-lift-research-device",
+        "build-text-2#p015-step20.1-lift-research-device",
+        "build-text-2#p015-step20.2-lift-research-device",
+        "build-text-2#p015-step20.3-lift-research-device",
+        "build-text-2#p015-step21.1-lift-research-device",
+        "build-text-2#p015-step21.2-lift-research-device",
+        "build-text-2#p015-step22-lift-research-device",
+        "build-text-2#p015-step23.2-lift-research-device",
+        "build-text-2#p016-step24-lift-research-device",
+        "build-text-2#p016-step25-lift-research-device",
+        "build-text-2#p016-step26-lift-research-device",
+        "build-text-2#p016-step27-lift-research-device",
+        "build-text-2#p016-step28-lift-research-device",
+        "build-text-2#p016-step29-lift-research-device"
+      ],
+      "required_build_steps": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-6#s09",
+        "student-engineering-book#p019"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t01",
+          "text": "Use the building instructions in Book 2 and Bag 8 to build the research device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t02",
+          "text": "Open the SPIKE app on your team’s device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t03",
+          "text": "Try the program provided in the box below to activate the research device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t04",
+          "text": "Take turns moving the research device to different places on the mat."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t05",
+          "text": "What does it do?"
+        }
+      ],
+      "title": "Activity 2: Use Book 2 and Bag 8 to build the research device.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-6-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "challenge",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-6#s10#c01",
+        "slide": 10
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog"
+      },
+      "related_build_steps": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 3,
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-6#s10",
+        "student-engineering-book#p019"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-6-3#t01",
+          "text": "Change the program for the research device so it is activated by a different color."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-6-3#t02",
+          "text": "What does it do when used on the animals you built?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-6-3#t03",
+          "text": "Write your ideas below."
+        }
+      ],
+      "title": "Challenge: Change the program so the research device is activated by a different color.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-6-3",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-7#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a"
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-7#s06",
+        "slides-7#s13",
+        "student-engineering-book#p020"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t01",
+          "text": "Read about the jobs on page 5, 28 and 29."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t02",
+          "text": "Design a treehouse where a wildlife biologist can safely watch animals."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t03",
+          "text": "Choose an animal to study."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t04",
+          "text": "What tools does the scientist need?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t05",
+          "text": "Write or draw your ideas below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t06",
+          "text": "Use the prototyping pieces to build the treehouse your team designed."
+        }
+      ],
+      "title": "Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-7-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-7#s14#c01",
+        "slide": 14
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro"
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-7#s14",
+        "student-engineering-book#p020"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "task_id": "activity-7-2#t01",
+          "text": "Talk about the tools you learned used to study animals."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "task_id": "activity-7-2#t02",
+          "text": "Record your ideas below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "task_id": "activity-7-2#t03",
+          "text": "Use the prototyping pieces to build a tool or technology for the treehouse."
+        }
+      ],
+      "title": "Activity 2: Build a tool or technology that scientists could use in the treehouse.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-7-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "challenge",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-7#s15#c01",
+        "slide": 15
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants."
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 3,
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-7#s15"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "task_id": "activity-7-3#t01",
+          "text": "Add a plant scientist or botanist to the treehouse."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "task_id": "activity-7-3#t02",
+          "text": "Change the treehouse so that it has tools to study plants."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "task_id": "activity-7-3#t03",
+          "text": "Share what you built with your team."
+        }
+      ],
+      "title": "Challenge: Add a botanist to the treehouse.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-7-3",
+      "unit_type": "activity"
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p001-step01",
+        "page": 1,
+        "step": "1"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1 1x 4x",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 1.",
+        "what": "Build the Treehouse Camp page 1 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 1,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p001-step01",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-1.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "3025529080fb570ac351b9b270ec829a7cbd3a9e552f5d46aff58993d9931b34",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p001-step01#diagram",
+        "page": 1,
+        "step": "1"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1 1x 4x",
+      "parent_id": "build-s4-treehouse-camp#p001-step01",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 1.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 1,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p001-step01#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x",
+              "4x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 1
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 1
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 1 of the Treehouse Camp building instructions. Printed page text: 1 1x 4x"
+          },
+          "surrounding_description": "Page 1 of the Treehouse Camp building instructions. Printed page text: 1 1x 4x",
+          "use_id": "build-s4-treehouse-camp#p001"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 1
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 1
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 1"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 1, step 1."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p002-step02",
+        "page": 2,
+        "step": "2"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 2",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 2.",
+        "what": "Build the Treehouse Camp page 2 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 2,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p002-step02",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-2.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "6586f1c83276ae811801e6b419ffdfe4677ed5ec9a206054a52821027bb6d695",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p002-step02#diagram",
+        "page": 2,
+        "step": "2"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 2",
+      "parent_id": "build-s4-treehouse-camp#p002-step02",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 2.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 2,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p002-step02#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 2
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 2
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 2 of the Treehouse Camp building instructions. Printed page text: 1x 2"
+          },
+          "surrounding_description": "Page 2 of the Treehouse Camp building instructions. Printed page text: 1x 2",
+          "use_id": "build-s4-treehouse-camp#p002"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 2
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 2
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 2"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 2, step 2."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p003-step03",
+        "page": 3,
+        "step": "3"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "3 1x",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 3.",
+        "what": "Build the Treehouse Camp page 3 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 3,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p003-step03",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-3.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "eb2be9926e82e7f7918ca651fd39093aff5afd9964ff0c23982ba9153b263fec",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p003-step03#diagram",
+        "page": 3,
+        "step": "3"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "3 1x",
+      "parent_id": "build-s4-treehouse-camp#p003-step03",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 3.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 3,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p003-step03#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 3
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 3
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 3 of the Treehouse Camp building instructions. Printed page text: 3 1x"
+          },
+          "surrounding_description": "Page 3 of the Treehouse Camp building instructions. Printed page text: 3 1x",
+          "use_id": "build-s4-treehouse-camp#p003"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 3
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 3
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 3"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 3, step 3."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p004-step04",
+        "page": 4,
+        "step": "4"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "4x 4",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 4.",
+        "what": "Build the Treehouse Camp page 4 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 4,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p004-step04",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-4.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "9ca7ac6524f71e5aaab9e0986420b0945a2e3902cd16c95777b8e6ef783556c5",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p004-step04#diagram",
+        "page": 4,
+        "step": "4"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "4x 4",
+      "parent_id": "build-s4-treehouse-camp#p004-step04",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 4.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 4,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p004-step04#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "4x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 4
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 4
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 4 of the Treehouse Camp building instructions. Printed page text: 4x 4"
+          },
+          "surrounding_description": "Page 4 of the Treehouse Camp building instructions. Printed page text: 4x 4",
+          "use_id": "build-s4-treehouse-camp#p004"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 4
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 4
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 4"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 4, step 4."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p005-step05",
+        "page": 5,
+        "step": "5"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 5",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 5.",
+        "what": "Build the Treehouse Camp page 5 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 5,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p005-step05",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-5.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "485d12c3ec3b9d7ad063c16da64d3c3e0cc33356688c6bc24701597e91a3e75e",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p005-step05#diagram",
+        "page": 5,
+        "step": "5"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 5",
+      "parent_id": "build-s4-treehouse-camp#p005-step05",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 5.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 5,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p005-step05#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 5
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 5
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 5 of the Treehouse Camp building instructions. Printed page text: 1x 5"
+          },
+          "surrounding_description": "Page 5 of the Treehouse Camp building instructions. Printed page text: 1x 5",
+          "use_id": "build-s4-treehouse-camp#p005"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 5
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 5
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 5"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 5, step 5."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p006-step06",
+        "page": 6,
+        "step": "6"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 1x 6",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 6.",
+        "what": "Build the Treehouse Camp page 6 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p006-step06",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-6.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "0fe865f4174fbd26293f9a4851fcb833f758f1d99a8043fa7586c10053126cda",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p006-step06#diagram",
+        "page": 6,
+        "step": "6"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 1x 6",
+      "parent_id": "build-s4-treehouse-camp#p006-step06",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 6.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 6,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p006-step06#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x",
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 6
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 6
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 6 of the Treehouse Camp building instructions. Printed page text: 2x 1x 6"
+          },
+          "surrounding_description": "Page 6 of the Treehouse Camp building instructions. Printed page text: 2x 1x 6",
+          "use_id": "build-s4-treehouse-camp#p006"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 6
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 6
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 6"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 6, step 6."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p007-step07",
+        "page": 7,
+        "step": "7"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 2x 7",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 7.",
+        "what": "Build the Treehouse Camp page 7 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 7,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p007-step07",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-7.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "11dd0f44311b27b5133e9a701eda0401b20633102a6a57cb52a9b33a5109153a",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p007-step07#diagram",
+        "page": 7,
+        "step": "7"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 2x 7",
+      "parent_id": "build-s4-treehouse-camp#p007-step07",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 7.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 7,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p007-step07#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x",
+              "2x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 7
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 7
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 7 of the Treehouse Camp building instructions. Printed page text: 2x 2x 7"
+          },
+          "surrounding_description": "Page 7 of the Treehouse Camp building instructions. Printed page text: 2x 2x 7",
+          "use_id": "build-s4-treehouse-camp#p007"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 7
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 7
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 7"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 7, step 7."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p008-step08",
+        "page": 8,
+        "step": "8"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 8",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 8.",
+        "what": "Build the Treehouse Camp page 8 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 8,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p008-step08",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-8.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "6def24e0ef44ee27826eed0c264d4564a1947958bddef2b012d8f11a0ce6aecf",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p008-step08#diagram",
+        "page": 8,
+        "step": "8"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 8",
+      "parent_id": "build-s4-treehouse-camp#p008-step08",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 8.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 8,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p008-step08#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 8
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 8
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 8 of the Treehouse Camp building instructions. Printed page text: 2x 8"
+          },
+          "surrounding_description": "Page 8 of the Treehouse Camp building instructions. Printed page text: 2x 8",
+          "use_id": "build-s4-treehouse-camp#p008"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 8
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 8
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 8"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 8, step 8."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p009-step09",
+        "page": 9,
+        "step": "9"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 9",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 9.",
+        "what": "Build the Treehouse Camp page 9 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p009-step09",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-9.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "80a814e49b05f54fdf4a36b2f4ea59fb0e8eabe54a0a51e3dc93e3026ad42c32",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p009-step09#diagram",
+        "page": 9,
+        "step": "9"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 9",
+      "parent_id": "build-s4-treehouse-camp#p009-step09",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 9.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 9,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p009-step09#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 9
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 9
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 9 of the Treehouse Camp building instructions. Printed page text: 1x 9"
+          },
+          "surrounding_description": "Page 9 of the Treehouse Camp building instructions. Printed page text: 1x 9",
+          "use_id": "build-s4-treehouse-camp#p009"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 9
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 9
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 9"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 9, step 9."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p010-step10",
+        "page": 10,
+        "step": "10"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "3 1x 3 1x 1x 10",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 10.",
+        "what": "Build the Treehouse Camp page 10 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 10,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p010-step10",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-10.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "067c637cebcae9753db3c7a43af61ff1a5433bae741e495b203b82d39c79bdb2",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p010-step10#diagram",
+        "page": 10,
+        "step": "10"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "3 1x 3 1x 1x 10",
+      "parent_id": "build-s4-treehouse-camp#p010-step10",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 10.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 10,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p010-step10#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x",
+              "1x",
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 10
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 10
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 10 of the Treehouse Camp building instructions. Printed page text: 3 1x 3 1x 1x 10"
+          },
+          "surrounding_description": "Page 10 of the Treehouse Camp building instructions. Printed page text: 3 1x 3 1x 1x 10",
+          "use_id": "build-s4-treehouse-camp#p010"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 10
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 10
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 10"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 10, step 10."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p011-step11",
+        "page": 11,
+        "step": "11"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 11",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 11.",
+        "what": "Build the Treehouse Camp page 11 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 11,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p011-step11",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-11.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "f394c401f8d2bb25684f504e0d74ae94e73d8ebfb5a7c873562edbcdece336a3",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p011-step11#diagram",
+        "page": 11,
+        "step": "11"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 11",
+      "parent_id": "build-s4-treehouse-camp#p011-step11",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 11.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 11,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p011-step11#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 11
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 11
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 11 of the Treehouse Camp building instructions. Printed page text: 2x 11"
+          },
+          "surrounding_description": "Page 11 of the Treehouse Camp building instructions. Printed page text: 2x 11",
+          "use_id": "build-s4-treehouse-camp#p011"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 11
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 11
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 11"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 11, step 11."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p012-step12",
+        "page": 12,
+        "step": "12"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "12",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 12.",
+        "what": "Build the Treehouse Camp page 12 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 12,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p012-step12",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-12.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "3346c18f3f2462b6ee5522e2c32b002d65b5c47d6c53fa26bb0860054bc98fd5",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p012-step12#diagram",
+        "page": 12,
+        "step": "12"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "12",
+      "parent_id": "build-s4-treehouse-camp#p012-step12",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 12.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 12,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p012-step12#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 12
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 12
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 12 of the Treehouse Camp building instructions. Printed page text: 12"
+          },
+          "surrounding_description": "Page 12 of the Treehouse Camp building instructions. Printed page text: 12",
+          "use_id": "build-s4-treehouse-camp#p012"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 12
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 12
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 12"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 12, step 12."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p013-step13",
+        "page": 13,
+        "step": "13"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 13",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 13.",
+        "what": "Build the Treehouse Camp page 13 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 13,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p013-step13",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-13.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "e9ca79b77072c5058c5a77793dbcc9dc2ab5da4582f7a64a2cdb2a22ad759a9e",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p013-step13#diagram",
+        "page": 13,
+        "step": "13"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 13",
+      "parent_id": "build-s4-treehouse-camp#p013-step13",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 13.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 13,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p013-step13#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 13
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 13
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 13 of the Treehouse Camp building instructions. Printed page text: 1x 13"
+          },
+          "surrounding_description": "Page 13 of the Treehouse Camp building instructions. Printed page text: 1x 13",
+          "use_id": "build-s4-treehouse-camp#p013"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 13
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 13
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 13"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 13, step 13."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p014-step14",
+        "page": 14,
+        "step": "14"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 1x 14",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 14.",
+        "what": "Build the Treehouse Camp page 14 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 14,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p014-step14",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-14.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "cc3fdd2587725ba6cd6c06b0de5ec29a447865cc5aa7d97344eb6b1b5be95a8d",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p014-step14#diagram",
+        "page": 14,
+        "step": "14"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 1x 14",
+      "parent_id": "build-s4-treehouse-camp#p014-step14",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 14.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 14,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p014-step14#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x",
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 14
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 14
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 14 of the Treehouse Camp building instructions. Printed page text: 2x 1x 14"
+          },
+          "surrounding_description": "Page 14 of the Treehouse Camp building instructions. Printed page text: 2x 1x 14",
+          "use_id": "build-s4-treehouse-camp#p014"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 14
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 14
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 14"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 14, step 14."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p015-step15",
+        "page": 15,
+        "step": "15"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 15",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 15.",
+        "what": "Build the Treehouse Camp page 15 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 15,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p015-step15",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-15.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "889a02666b85f09bba638e24659add2cccdadd332ac59176fea2340d63b2f70f",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p015-step15#diagram",
+        "page": 15,
+        "step": "15"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 15",
+      "parent_id": "build-s4-treehouse-camp#p015-step15",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 15.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 15,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p015-step15#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 15
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 15
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 15 of the Treehouse Camp building instructions. Printed page text: 2x 15"
+          },
+          "surrounding_description": "Page 15 of the Treehouse Camp building instructions. Printed page text: 2x 15",
+          "use_id": "build-s4-treehouse-camp#p015"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 15
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 15
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 15"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 15, step 15."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p016-step16",
+        "page": 16,
+        "step": "16"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 1x 16",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 16.",
+        "what": "Build the Treehouse Camp page 16 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 16,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p016-step16",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-16.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "28fe69a6a00943d2d7926a96165d4a08f05ab72a2d36fb5458c501f1fb036271",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p016-step16#diagram",
+        "page": 16,
+        "step": "16"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 1x 16",
+      "parent_id": "build-s4-treehouse-camp#p016-step16",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 16.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 16,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p016-step16#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x",
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 16
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 16
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 16 of the Treehouse Camp building instructions. Printed page text: 1x 1x 16"
+          },
+          "surrounding_description": "Page 16 of the Treehouse Camp building instructions. Printed page text: 1x 1x 16",
+          "use_id": "build-s4-treehouse-camp#p016"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 16
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 16
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 16"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 16, step 16."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p017-step17",
+        "page": 17,
+        "step": "17"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 17",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 17.",
+        "what": "Build the Treehouse Camp page 17 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 17,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p017-step17",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-17.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "84aab3be99b2f3b8e5894d23cd536a52f535add6ab60e3833960a159d5a40e15",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p017-step17#diagram",
+        "page": 17,
+        "step": "17"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "2x 17",
+      "parent_id": "build-s4-treehouse-camp#p017-step17",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 17.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 17,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p017-step17#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "2x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 17
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 17
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 17 of the Treehouse Camp building instructions. Printed page text: 2x 17"
+          },
+          "surrounding_description": "Page 17 of the Treehouse Camp building instructions. Printed page text: 2x 17",
+          "use_id": "build-s4-treehouse-camp#p017"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 17
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 17
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 17"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 17, step 17."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p018-step18",
+        "page": 18,
+        "step": "18"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "18",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 18.",
+        "what": "Build the Treehouse Camp page 18 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 18,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p018-step18",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-18.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "2fbbb0922c7567ad8020120afed5ddd8350d9a63099e6a6e11809b801c50b2a5",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p018-step18#diagram",
+        "page": 18,
+        "step": "18"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "18",
+      "parent_id": "build-s4-treehouse-camp#p018-step18",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 18.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 18,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p018-step18#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 18
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 18
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 18 of the Treehouse Camp building instructions. Printed page text: 18"
+          },
+          "surrounding_description": "Page 18 of the Treehouse Camp building instructions. Printed page text: 18",
+          "use_id": "build-s4-treehouse-camp#p018"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 18
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 18
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 18"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 18, step 18."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p019-step19",
+        "page": 19,
+        "step": "19"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 19",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 19.",
+        "what": "Build the Treehouse Camp page 19 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 19,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p019-step19",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-19.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "2fec0f28dc6be0d4044fba4246f23d9a398dcc05b9fd196ebc6fcdfe4246bedf",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p019-step19#diagram",
+        "page": 19,
+        "step": "19"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 19",
+      "parent_id": "build-s4-treehouse-camp#p019-step19",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 19.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 19,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p019-step19#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 19
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 19
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 19 of the Treehouse Camp building instructions. Printed page text: 1x 19"
+          },
+          "surrounding_description": "Page 19 of the Treehouse Camp building instructions. Printed page text: 1x 19",
+          "use_id": "build-s4-treehouse-camp#p019"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 19
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 19
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 19"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 19, step 19."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p020-step20",
+        "page": 20,
+        "step": "20"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 1x 1x 1x 20",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 20.",
+        "what": "Build the Treehouse Camp page 20 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 20,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p020-step20",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-20.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "edc60451ab7ad46d564661479ebc1df371d4b3009e8cbb40445fea0d1e8431e4",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p020-step20#diagram",
+        "page": 20,
+        "step": "20"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "1x 1x 1x 1x 20",
+      "parent_id": "build-s4-treehouse-camp#p020-step20",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 20.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 20,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p020-step20#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [
+              "1x",
+              "1x",
+              "1x",
+              "1x"
+            ],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 20
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 20
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 20 of the Treehouse Camp building instructions. Printed page text: 1x 1x 1x 1x 20"
+          },
+          "surrounding_description": "Page 20 of the Treehouse Camp building instructions. Printed page text: 1x 1x 1x 1x 20",
+          "use_id": "build-s4-treehouse-camp#p020"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 20
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 20
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 20"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 20, step 20."
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "guide_procedure",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": null,
+      "description_method": "vision_assisted",
+      "facilitation_moves": [],
+      "locator": {
+        "chunk_id": "build-s4-treehouse-camp#p021-step21",
+        "page": 21,
+        "step": "21"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "21",
+      "parent_id": null,
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Show the page and assemble the parts in the order shown.",
+        "learner_action": "Follow the page with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 21.",
+        "what": "Build the Treehouse Camp page 21 assembly."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 21,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p021-step21",
+      "unit_type": "build_step",
+      "uses": [],
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "approval_state": "candidate",
+      "assistant_intents": [
+        "explain",
+        "locate"
+      ],
+      "audience": "learner",
+      "bounds": {
+        "height": 1.0,
+        "width": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "crop_path": "data/media/session-builds/build-s4-treehouse-camp/page-21.png",
+      "description_method": "vision_assisted",
+      "diagram_type": "build_step",
+      "facilitation_moves": [],
+      "image_sha256": "84683931130983f0cf56f65dbd95aee1b645a2e0f1204bcb3f0b6ea9a5b5b5d9",
+      "learning_goal_id": "outcome-4-1",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          559.0,
+          419.0
+        ],
+        "chunk_id": "build-s4-treehouse-camp#p021-step21#diagram",
+        "page": 21,
+        "step": "21"
+      },
+      "ocr_quality": "flagged",
+      "ocr_text": "21",
+      "parent_id": "build-s4-treehouse-camp#p021-step21",
+      "part_ids": [],
+      "part_labels": [],
+      "parts_unknown_reason": "part_identity_not_source_stated",
+      "pedagogical_intent": {
+        "how": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+        "learner_action": "Advance the Treehouse Camp build shown in the instruction sequence.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "Treehouse Camp build page 21.",
+        "what": "Use the orientation shown on the page; the exact placement is derived."
+      },
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "session_id": "session-4",
+      "source_id": "build-s4-treehouse-camp",
+      "source_page": 21,
+      "timing": {},
+      "unit_id": "build-s4-treehouse-camp#p021-step21#diagram",
+      "unit_type": "diagram",
+      "uses": [
+        {
+          "derived_inference": {
+            "action": "Assemble the parts shown on this page in the order shown; the exact action is derived.",
+            "claim_type": "derived",
+            "confidence": 0.3,
+            "intended_outcome": "Advance the Treehouse Camp build shown in the instruction sequence.",
+            "limitations": [
+              "Page-level record; step segmentation is not source-stated.",
+              "Part identity and candidate IDs are not source-stated.",
+              "Placement, action, and outcome are derived and need review."
+            ],
+            "part_count_tokens": [],
+            "placement": "Use the orientation shown on the page; the exact placement is derived."
+          },
+          "explanation": "Shows the parts and assembly state for this page. Placement, action, and outcome are derived from the page order and image, not source-stated.",
+          "locator": {
+            "page": 21
+          },
+          "source_id": "build-s4-treehouse-camp",
+          "source_ref": {
+            "locator": {
+              "page": 21
+            },
+            "source_id": "build-s4-treehouse-camp",
+            "span": "Page 21 of the Treehouse Camp building instructions. Printed page text: 21"
+          },
+          "surrounding_description": "Page 21 of the Treehouse Camp building instructions. Printed page text: 21",
+          "use_id": "build-s4-treehouse-camp#p021"
+        },
+        {
+          "explanation": "Supports the session build activity.",
+          "locator": {
+            "page": 21
+          },
+          "source_id": "activity-4-1",
+          "source_ref": {
+            "locator": {
+              "page": 21
+            },
+            "source_id": "activity-4-1",
+            "span": "Treehouse Camp build page 21"
+          },
+          "surrounding_description": "Activity activity-4-1 uses the Treehouse Camp building instructions.",
+          "use_id": "session-4#activity-4-1"
+        }
+      ],
+      "visual_message": "Advance the Treehouse Camp build shown in the instruction sequence.",
+      "visual_role": "process",
+      "what_it_shows": "Treehouse Camp building instruction page 21, step 21."
+    },
+    {
       "assistant_intents": [
         "explain"
       ],
@@ -2258,834 +6366,449 @@
       "unit_type": "page",
       "visual_message": null,
       "visual_role": null
+    }
+  ],
+  "visual_context_links": [
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p001-step01",
+        "page": 1,
+        "step": "1"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p001-step01",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 1,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 1"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p001-step01#diagram",
+        "page": 1,
+        "step": "1"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p001-step01#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "activity",
-      "approval_state": "candidate",
-      "bag_references": [],
-      "locator": {
-        "chunk_id": "slides-4#s06#c01",
-        "slide": 6
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p002-step02",
+        "page": 2,
+        "step": "2"
       },
-      "notebook_locator_note": null,
-      "notebook_locator_status": "present",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Guide the team to build and test the source model or program.",
-        "learner_action": "Build and test the source model or program.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-4-1"
-        ],
-        "primary": "build_code",
-        "secondary": [],
-        "sequence_role": "activity",
-        "what": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG"
+      "build_step_id": "build-s4-treehouse-camp#p002-step02",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 2,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 2"
       },
-      "related_build_steps": [],
-      "required_build_steps": [
-        "build-s4-treehouse-camp#p001-step01",
-        "build-s4-treehouse-camp#p002-step02",
-        "build-s4-treehouse-camp#p003-step03",
-        "build-s4-treehouse-camp#p004-step04",
-        "build-s4-treehouse-camp#p005-step05",
-        "build-s4-treehouse-camp#p006-step06",
-        "build-s4-treehouse-camp#p007-step07",
-        "build-s4-treehouse-camp#p008-step08",
-        "build-s4-treehouse-camp#p009-step09",
-        "build-s4-treehouse-camp#p010-step10",
-        "build-s4-treehouse-camp#p011-step11",
-        "build-s4-treehouse-camp#p012-step12",
-        "build-s4-treehouse-camp#p013-step13",
-        "build-s4-treehouse-camp#p014-step14",
-        "build-s4-treehouse-camp#p015-step15",
-        "build-s4-treehouse-camp#p016-step16",
-        "build-s4-treehouse-camp#p017-step17",
-        "build-s4-treehouse-camp#p018-step18",
-        "build-s4-treehouse-camp#p019-step19",
-        "build-s4-treehouse-camp#p020-step20",
-        "build-s4-treehouse-camp#p021-step21"
-      ],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 1,
-      "session_id": "session-4",
-      "source_id": "slides-4",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-4#s06",
-        "slides-4#s07",
-        "student-engineering-book#p014"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-4#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-4-1#t01",
-          "text": "Open the SPIKE app on your team’s device."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-4#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-4-1#t02",
-          "text": "Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp"
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-4#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-4-1#t03",
-          "text": "Change the program so the treehouse roof can open slowly."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-4#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-4-1#t04",
-          "text": "Talk with your team about how this model could help a scientist in the rainforest."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-4#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-4-1#t05",
-          "text": "Write your ideas below."
-        }
-      ],
-      "title": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.",
-      "transcript_status": "needs_transcript",
-      "unit_id": "activity-4-1",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p002-step02#diagram",
+        "page": 2,
+        "step": "2"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p002-step02#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "activity",
-      "approval_state": "candidate",
-      "bag_references": [],
-      "locator": {
-        "chunk_id": "slides-4#s09#c01",
-        "slide": 9
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p003-step03",
+        "page": 3,
+        "step": "3"
       },
-      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
-      "notebook_locator_status": "not_extracted",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Invite the team to adapt or create with the available pieces.",
-        "learner_action": "Create or adapt a model and explain the choice.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-4-2"
-        ],
-        "primary": "design_create",
-        "secondary": [],
-        "sequence_role": "activity",
-        "what": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho"
+      "build_step_id": "build-s4-treehouse-camp#p003-step03",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 3,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 3"
       },
-      "related_build_steps": [
-        "build-s4-treehouse-camp#p001-step01",
-        "build-s4-treehouse-camp#p002-step02",
-        "build-s4-treehouse-camp#p003-step03",
-        "build-s4-treehouse-camp#p004-step04",
-        "build-s4-treehouse-camp#p005-step05",
-        "build-s4-treehouse-camp#p006-step06",
-        "build-s4-treehouse-camp#p007-step07",
-        "build-s4-treehouse-camp#p008-step08",
-        "build-s4-treehouse-camp#p009-step09",
-        "build-s4-treehouse-camp#p010-step10",
-        "build-s4-treehouse-camp#p011-step11",
-        "build-s4-treehouse-camp#p012-step12",
-        "build-s4-treehouse-camp#p013-step13",
-        "build-s4-treehouse-camp#p014-step14",
-        "build-s4-treehouse-camp#p015-step15",
-        "build-s4-treehouse-camp#p016-step16",
-        "build-s4-treehouse-camp#p017-step17",
-        "build-s4-treehouse-camp#p018-step18",
-        "build-s4-treehouse-camp#p019-step19",
-        "build-s4-treehouse-camp#p020-step20",
-        "build-s4-treehouse-camp#p021-step21"
-      ],
-      "required_build_steps": [],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 2,
-      "session_id": "session-4",
-      "source_id": "slides-4",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-4#s09"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-4#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-4-2#t01",
-          "text": "Use the SPIKE Essential set to change the Treehouse Camp model so that it can blend into the rainforest."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-4#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-4-2#t02",
-          "text": "Place the model on the Explore Mat."
-        }
-      ],
-      "title": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-4-2",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p003-step03#diagram",
+        "page": 3,
+        "step": "3"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p003-step03#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "activity",
-      "approval_state": "candidate",
-      "bag_references": [
-        {
-          "range": "9-13",
-          "source_id": "slides-6"
-        },
-        {
-          "note": "Guide p31 says 9-12; the slide says 9-13.",
-          "range": "9-12",
-          "source_id": "session-guide"
-        }
-      ],
-      "locator": {
-        "chunk_id": "slides-6#s06#c01",
-        "slide": 6
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p004-step04",
+        "page": 4,
+        "step": "4"
       },
-      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
-      "notebook_locator_status": "not_extracted",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Ask the guiding questions and let the team discuss.",
-        "learner_action": "Discuss the guiding questions with the team.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-6-1"
-        ],
-        "primary": "prompt_discussion",
-        "secondary": [],
-        "sequence_role": "activity",
-        "what": "Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study"
+      "build_step_id": "build-s4-treehouse-camp#p004-step04",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 4,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 4"
       },
-      "related_build_steps": [],
-      "required_build_steps": [],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 1,
-      "session_id": "session-6",
-      "source_id": "slides-6",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-6#s06",
-        "slides-6#s07"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t01",
-          "text": "Talk to your team about tools used to study the rainforest."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t02",
-          "text": "What tools are needed for animal observation?"
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t03",
-          "text": "What tools are used to document or study plants?"
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t04",
-          "text": "Write your ideas below."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t05",
-          "text": "Select a tool to build with your team."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t06",
-          "text": "Use the prototyping pieces in Bag 9-13 to create a tool used in the rainforest."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-6-1#t07",
-          "text": "Put the tool on the mat."
-        }
-      ],
-      "title": "Activity 1: Talk with your team about tools used to study the rainforest.",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-6-1",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p004-step04#diagram",
+        "page": 4,
+        "step": "4"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p004-step04#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "activity",
-      "approval_state": "candidate",
-      "bag_references": [
-        {
-          "range": "8",
-          "source_id": "slides-6"
-        }
-      ],
-      "locator": {
-        "chunk_id": "slides-6#s09#c01",
-        "slide": 9
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p005-step05",
+        "page": 5,
+        "step": "5"
       },
-      "notebook_locator_note": null,
-      "notebook_locator_status": "present",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Guide the team to build and test the source model or program.",
-        "learner_action": "Build and test the source model or program.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-6-2"
-        ],
-        "primary": "build_code",
-        "secondary": [],
-        "sequence_role": "activity",
-        "what": "Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI"
+      "build_step_id": "build-s4-treehouse-camp#p005-step05",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 5,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 5"
       },
-      "related_build_steps": [
-        "build-text-2#p013-step01.2-lift-research-device",
-        "build-text-2#p013-step02-lift-research-device",
-        "build-text-2#p013-step03-lift-research-device",
-        "build-text-2#p013-step04-lift-research-device",
-        "build-text-2#p013-step05.1.1-lift-research-device",
-        "build-text-2#p013-step05.2-lift-research-device",
-        "build-text-2#p013-step06.2-lift-research-device",
-        "build-text-2#p013-step07-lift-research-device",
-        "build-text-2#p013-step08-lift-research-device",
-        "build-text-2#p013-step09.1-lift-research-device",
-        "build-text-2#p013-step09.2-lift-research-device",
-        "build-text-2#p013-step10.1.1-lift-research-device",
-        "build-text-2#p013-step10.1.2-lift-research-device",
-        "build-text-2#p013-step10.3-lift-research-device",
-        "build-text-2#p014-step10.4-lift-research-device",
-        "build-text-2#p014-step11.2-lift-research-device",
-        "build-text-2#p014-step12.2-lift-research-device",
-        "build-text-2#p014-step13.1.2-lift-research-device",
-        "build-text-2#p014-step13.2-lift-research-device",
-        "build-text-2#p014-step13.3-lift-research-device",
-        "build-text-2#p014-step13.4-lift-research-device",
-        "build-text-2#p014-step15-lift-research-device",
-        "build-text-2#p014-step16.1-lift-research-device",
-        "build-text-2#p014-step16.2-lift-research-device",
-        "build-text-2#p015-step17.1-lift-research-device",
-        "build-text-2#p015-step17.2-lift-research-device",
-        "build-text-2#p015-step18.2-lift-research-device",
-        "build-text-2#p015-step19-lift-research-device",
-        "build-text-2#p015-step20.1-lift-research-device",
-        "build-text-2#p015-step20.2-lift-research-device",
-        "build-text-2#p015-step20.3-lift-research-device",
-        "build-text-2#p015-step21.1-lift-research-device",
-        "build-text-2#p015-step21.2-lift-research-device",
-        "build-text-2#p015-step22-lift-research-device",
-        "build-text-2#p015-step23.2-lift-research-device",
-        "build-text-2#p016-step24-lift-research-device",
-        "build-text-2#p016-step25-lift-research-device",
-        "build-text-2#p016-step26-lift-research-device",
-        "build-text-2#p016-step27-lift-research-device",
-        "build-text-2#p016-step28-lift-research-device",
-        "build-text-2#p016-step29-lift-research-device"
-      ],
-      "required_build_steps": [
-        "build-text-2#p016-step01.1-hub-and-sensor-frame",
-        "build-text-2#p016-step01.2-hub-and-sensor-frame",
-        "build-text-2#p016-step02-hub-and-sensor-frame",
-        "build-text-2#p016-step03-hub-and-sensor-frame",
-        "build-text-2#p017-step04-hub-and-sensor-frame",
-        "build-text-2#p017-step05.1-hub-and-sensor-frame",
-        "build-text-2#p017-step05.2-hub-and-sensor-frame",
-        "build-text-2#p017-step05.3-hub-and-sensor-frame",
-        "build-text-2#p017-step05.4-hub-and-sensor-frame",
-        "build-text-2#p017-step06.1-hub-and-sensor-frame",
-        "build-text-2#p017-step06.2-hub-and-sensor-frame",
-        "build-text-2#p017-step07.1-hub-and-sensor-frame",
-        "build-text-2#p017-step07.2-hub-and-sensor-frame"
-      ],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 2,
-      "session_id": "session-6",
-      "source_id": "slides-6",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-6#s09",
-        "student-engineering-book#p019"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-6#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-6-2#t01",
-          "text": "Use the building instructions in Book 2 and Bag 8 to build the research device."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-6-2#t02",
-          "text": "Open the SPIKE app on your team’s device."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-6-2#t03",
-          "text": "Try the program provided in the box below to activate the research device."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-6-2#t04",
-          "text": "Take turns moving the research device to different places on the mat."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s09#c01",
-            "slide": 9
-          },
-          "task_id": "activity-6-2#t05",
-          "text": "What does it do?"
-        }
-      ],
-      "title": "Activity 2: Use Book 2 and Bag 8 to build the research device.",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-6-2",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p005-step05#diagram",
+        "page": 5,
+        "step": "5"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p005-step05#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "challenge",
-      "approval_state": "candidate",
-      "bag_references": [],
-      "locator": {
-        "chunk_id": "slides-6#s10#c01",
-        "slide": 10
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p006-step06",
+        "page": 6,
+        "step": "6"
       },
-      "notebook_locator_note": null,
-      "notebook_locator_status": "present",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Have the team apply the skill using the source materials.",
-        "learner_action": "Practice the skill with the team.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-6-2"
-        ],
-        "primary": "practice_apply",
-        "secondary": [],
-        "sequence_role": "challenge",
-        "what": "Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog"
+      "build_step_id": "build-s4-treehouse-camp#p006-step06",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 6,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 6"
       },
-      "related_build_steps": [
-        "build-text-2#p016-step01.1-hub-and-sensor-frame",
-        "build-text-2#p016-step01.2-hub-and-sensor-frame",
-        "build-text-2#p016-step02-hub-and-sensor-frame",
-        "build-text-2#p016-step03-hub-and-sensor-frame",
-        "build-text-2#p017-step04-hub-and-sensor-frame",
-        "build-text-2#p017-step05.1-hub-and-sensor-frame",
-        "build-text-2#p017-step05.2-hub-and-sensor-frame",
-        "build-text-2#p017-step05.3-hub-and-sensor-frame",
-        "build-text-2#p017-step05.4-hub-and-sensor-frame",
-        "build-text-2#p017-step06.1-hub-and-sensor-frame",
-        "build-text-2#p017-step06.2-hub-and-sensor-frame",
-        "build-text-2#p017-step07.1-hub-and-sensor-frame",
-        "build-text-2#p017-step07.2-hub-and-sensor-frame"
-      ],
-      "required_build_steps": [],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 3,
-      "session_id": "session-6",
-      "source_id": "slides-6",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-6#s10",
-        "student-engineering-book#p019"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-6#s10#c01",
-            "slide": 10
-          },
-          "task_id": "activity-6-3#t01",
-          "text": "Change the program for the research device so it is activated by a different color."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s10#c01",
-            "slide": 10
-          },
-          "task_id": "activity-6-3#t02",
-          "text": "What does it do when used on the animals you built?"
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-6#s10#c01",
-            "slide": 10
-          },
-          "task_id": "activity-6-3#t03",
-          "text": "Write your ideas below."
-        }
-      ],
-      "title": "Challenge: Change the program so the research device is activated by a different color.",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-6-3",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p006-step06#diagram",
+        "page": 6,
+        "step": "6"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p006-step06#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "activity",
-      "approval_state": "candidate",
-      "bag_references": [],
-      "locator": {
-        "chunk_id": "slides-7#s06#c01",
-        "slide": 6
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p007-step07",
+        "page": 7,
+        "step": "7"
       },
-      "notebook_locator_note": null,
-      "notebook_locator_status": "present",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Ask the guiding questions and let the team discuss.",
-        "learner_action": "Discuss the guiding questions with the team.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-7-1",
-          "outcome-7-2"
-        ],
-        "primary": "prompt_discussion",
-        "secondary": [],
-        "sequence_role": "activity",
-        "what": "Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a"
+      "build_step_id": "build-s4-treehouse-camp#p007-step07",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 7,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 7"
       },
-      "related_build_steps": [
-        "build-s4-treehouse-camp#p001-step01",
-        "build-s4-treehouse-camp#p002-step02",
-        "build-s4-treehouse-camp#p003-step03",
-        "build-s4-treehouse-camp#p004-step04",
-        "build-s4-treehouse-camp#p005-step05",
-        "build-s4-treehouse-camp#p006-step06",
-        "build-s4-treehouse-camp#p007-step07",
-        "build-s4-treehouse-camp#p008-step08",
-        "build-s4-treehouse-camp#p009-step09",
-        "build-s4-treehouse-camp#p010-step10",
-        "build-s4-treehouse-camp#p011-step11",
-        "build-s4-treehouse-camp#p012-step12",
-        "build-s4-treehouse-camp#p013-step13",
-        "build-s4-treehouse-camp#p014-step14",
-        "build-s4-treehouse-camp#p015-step15",
-        "build-s4-treehouse-camp#p016-step16",
-        "build-s4-treehouse-camp#p017-step17",
-        "build-s4-treehouse-camp#p018-step18",
-        "build-s4-treehouse-camp#p019-step19",
-        "build-s4-treehouse-camp#p020-step20",
-        "build-s4-treehouse-camp#p021-step21"
-      ],
-      "required_build_steps": [],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 1,
-      "session_id": "session-7",
-      "source_id": "slides-7",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-7#s06",
-        "slides-7#s13",
-        "student-engineering-book#p020"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-7#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-7-1#t01",
-          "text": "Read about the jobs on page 5, 28 and 29."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-7-1#t02",
-          "text": "Design a treehouse where a wildlife biologist can safely watch animals."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-7-1#t03",
-          "text": "Choose an animal to study."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-7-1#t04",
-          "text": "What tools does the scientist need?"
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-7-1#t05",
-          "text": "Write or draw your ideas below."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s06#c01",
-            "slide": 6
-          },
-          "task_id": "activity-7-1#t06",
-          "text": "Use the prototyping pieces to build the treehouse your team designed."
-        }
-      ],
-      "title": "Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29.",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-7-1",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p007-step07#diagram",
+        "page": 7,
+        "step": "7"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p007-step07#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "activity",
-      "approval_state": "candidate",
-      "bag_references": [],
-      "locator": {
-        "chunk_id": "slides-7#s14#c01",
-        "slide": 14
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p008-step08",
+        "page": 8,
+        "step": "8"
       },
-      "notebook_locator_note": null,
-      "notebook_locator_status": "present",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Invite the team to adapt or create with the available pieces.",
-        "learner_action": "Create or adapt a model and explain the choice.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-7-2"
-        ],
-        "primary": "design_create",
-        "secondary": [],
-        "sequence_role": "activity",
-        "what": "Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro"
+      "build_step_id": "build-s4-treehouse-camp#p008-step08",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 8,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 8"
       },
-      "related_build_steps": [
-        "build-s4-treehouse-camp#p001-step01",
-        "build-s4-treehouse-camp#p002-step02",
-        "build-s4-treehouse-camp#p003-step03",
-        "build-s4-treehouse-camp#p004-step04",
-        "build-s4-treehouse-camp#p005-step05",
-        "build-s4-treehouse-camp#p006-step06",
-        "build-s4-treehouse-camp#p007-step07",
-        "build-s4-treehouse-camp#p008-step08",
-        "build-s4-treehouse-camp#p009-step09",
-        "build-s4-treehouse-camp#p010-step10",
-        "build-s4-treehouse-camp#p011-step11",
-        "build-s4-treehouse-camp#p012-step12",
-        "build-s4-treehouse-camp#p013-step13",
-        "build-s4-treehouse-camp#p014-step14",
-        "build-s4-treehouse-camp#p015-step15",
-        "build-s4-treehouse-camp#p016-step16",
-        "build-s4-treehouse-camp#p017-step17",
-        "build-s4-treehouse-camp#p018-step18",
-        "build-s4-treehouse-camp#p019-step19",
-        "build-s4-treehouse-camp#p020-step20",
-        "build-s4-treehouse-camp#p021-step21"
-      ],
-      "required_build_steps": [],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 2,
-      "session_id": "session-7",
-      "source_id": "slides-7",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-7#s14",
-        "student-engineering-book#p020"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-7#s14#c01",
-            "slide": 14
-          },
-          "task_id": "activity-7-2#t01",
-          "text": "Talk about the tools you learned used to study animals."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s14#c01",
-            "slide": 14
-          },
-          "task_id": "activity-7-2#t02",
-          "text": "Record your ideas below."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s14#c01",
-            "slide": 14
-          },
-          "task_id": "activity-7-2#t03",
-          "text": "Use the prototyping pieces to build a tool or technology for the treehouse."
-        }
-      ],
-      "title": "Activity 2: Build a tool or technology that scientists could use in the treehouse.",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-7-2",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p008-step08#diagram",
+        "page": 8,
+        "step": "8"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p008-step08#diagram"
     },
     {
-      "activity_kind": "curriculum_task",
-      "activity_role": "challenge",
-      "approval_state": "candidate",
-      "bag_references": [],
-      "locator": {
-        "chunk_id": "slides-7#s15#c01",
-        "slide": 15
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p009-step09",
+        "page": 9,
+        "step": "9"
       },
-      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
-      "notebook_locator_status": "not_extracted",
-      "parent_id": null,
-      "pedagogical_intent": {
-        "how": "Invite the team to adapt or create with the available pieces.",
-        "learner_action": "Create or adapt a model and explain the choice.",
-        "no_direct_outcome": false,
-        "no_direct_outcome_rationale": null,
-        "outcome_ids": [
-          "outcome-7-2"
-        ],
-        "primary": "design_create",
-        "secondary": [],
-        "sequence_role": "challenge",
-        "what": "Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants."
+      "build_step_id": "build-s4-treehouse-camp#p009-step09",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 9,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 9"
       },
-      "related_build_steps": [
-        "build-s4-treehouse-camp#p001-step01",
-        "build-s4-treehouse-camp#p002-step02",
-        "build-s4-treehouse-camp#p003-step03",
-        "build-s4-treehouse-camp#p004-step04",
-        "build-s4-treehouse-camp#p005-step05",
-        "build-s4-treehouse-camp#p006-step06",
-        "build-s4-treehouse-camp#p007-step07",
-        "build-s4-treehouse-camp#p008-step08",
-        "build-s4-treehouse-camp#p009-step09",
-        "build-s4-treehouse-camp#p010-step10",
-        "build-s4-treehouse-camp#p011-step11",
-        "build-s4-treehouse-camp#p012-step12",
-        "build-s4-treehouse-camp#p013-step13",
-        "build-s4-treehouse-camp#p014-step14",
-        "build-s4-treehouse-camp#p015-step15",
-        "build-s4-treehouse-camp#p016-step16",
-        "build-s4-treehouse-camp#p017-step17",
-        "build-s4-treehouse-camp#p018-step18",
-        "build-s4-treehouse-camp#p019-step19",
-        "build-s4-treehouse-camp#p020-step20",
-        "build-s4-treehouse-camp#p021-step21"
-      ],
-      "required_build_steps": [],
-      "required_visual_ids": [],
       "review_state": "needs_review",
-      "rights_status": "provided",
-      "sequence": 3,
-      "session_id": "session-7",
-      "source_id": "slides-7",
-      "source_status": "explicit_tasks",
-      "source_unit_ids": [
-        "slides-7#s15"
-      ],
-      "tasks": [
-        {
-          "locator": {
-            "chunk_id": "slides-7#s15#c01",
-            "slide": 15
-          },
-          "task_id": "activity-7-3#t01",
-          "text": "Add a plant scientist or botanist to the treehouse."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s15#c01",
-            "slide": 15
-          },
-          "task_id": "activity-7-3#t02",
-          "text": "Change the treehouse so that it has tools to study plants."
-        },
-        {
-          "locator": {
-            "chunk_id": "slides-7#s15#c01",
-            "slide": 15
-          },
-          "task_id": "activity-7-3#t03",
-          "text": "Share what you built with your team."
-        }
-      ],
-      "title": "Challenge: Add a botanist to the treehouse.",
-      "transcript_status": "not_needed",
-      "unit_id": "activity-7-3",
-      "unit_type": "activity"
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p009-step09#diagram",
+        "page": 9,
+        "step": "9"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p009-step09#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p010-step10",
+        "page": 10,
+        "step": "10"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p010-step10",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 10,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 10"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p010-step10#diagram",
+        "page": 10,
+        "step": "10"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p010-step10#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p011-step11",
+        "page": 11,
+        "step": "11"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p011-step11",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 11,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 11"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p011-step11#diagram",
+        "page": 11,
+        "step": "11"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p011-step11#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p012-step12",
+        "page": 12,
+        "step": "12"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p012-step12",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 12,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 12"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p012-step12#diagram",
+        "page": 12,
+        "step": "12"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p012-step12#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p013-step13",
+        "page": 13,
+        "step": "13"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p013-step13",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 13,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 13"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p013-step13#diagram",
+        "page": 13,
+        "step": "13"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p013-step13#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p014-step14",
+        "page": 14,
+        "step": "14"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p014-step14",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 14,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 14"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p014-step14#diagram",
+        "page": 14,
+        "step": "14"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p014-step14#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p015-step15",
+        "page": 15,
+        "step": "15"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p015-step15",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 15,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 15"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p015-step15#diagram",
+        "page": 15,
+        "step": "15"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p015-step15#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p016-step16",
+        "page": 16,
+        "step": "16"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p016-step16",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 16,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 16"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p016-step16#diagram",
+        "page": 16,
+        "step": "16"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p016-step16#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p017-step17",
+        "page": 17,
+        "step": "17"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p017-step17",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 17,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 17"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p017-step17#diagram",
+        "page": 17,
+        "step": "17"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p017-step17#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p018-step18",
+        "page": 18,
+        "step": "18"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p018-step18",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 18,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 18"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p018-step18#diagram",
+        "page": 18,
+        "step": "18"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p018-step18#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p019-step19",
+        "page": 19,
+        "step": "19"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p019-step19",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 19,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 19"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p019-step19#diagram",
+        "page": 19,
+        "step": "19"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p019-step19#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p020-step20",
+        "page": 20,
+        "step": "20"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p020-step20",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 20,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 20"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p020-step20#diagram",
+        "page": 20,
+        "step": "20"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p020-step20#diagram"
+    },
+    {
+      "build_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p021-step21",
+        "page": 21,
+        "step": "21"
+      },
+      "build_step_id": "build-s4-treehouse-camp#p021-step21",
+      "context_kind": "instruction_derived",
+      "evidence": {
+        "page": 21,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Treehouse Camp image-only instruction page 21"
+      },
+      "review_state": "needs_review",
+      "visual_locator": {
+        "chunk_id": "build-s4-treehouse-camp#p021-step21#diagram",
+        "page": 21,
+        "step": "21"
+      },
+      "visual_unit_id": "build-s4-treehouse-camp#p021-step21#diagram"
     }
   ]
 }

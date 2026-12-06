@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 2, `reviewed` × 13; per-record review only
+**Review:** `needs_review` × 44, `reviewed` × 13; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -55,7 +55,7 @@
 
 **Required build:** [Treehouse Camp](#treehouse-camp) — 21 step(s)
 
-**Visuals:** No full visual record yet.
+**Visuals:** 21 build-step visuals; first: `build-s4-treehouse-camp#p001-step01#diagram`, `build-s4-treehouse-camp#p002-step02#diagram`, `build-s4-treehouse-camp#p003-step03#diagram`; see the build map.
 
 **Parts:** not recorded for these steps
 
@@ -97,27 +97,27 @@
 
 | Step | Unit | Visual |
 |---|---|---|
-| build-s4-treehouse-camp#p001-step01 | `build-s4-treehouse-camp#p001-step01` | — (no visual record) |
-| build-s4-treehouse-camp#p002-step02 | `build-s4-treehouse-camp#p002-step02` | — (no visual record) |
-| build-s4-treehouse-camp#p003-step03 | `build-s4-treehouse-camp#p003-step03` | — (no visual record) |
-| build-s4-treehouse-camp#p004-step04 | `build-s4-treehouse-camp#p004-step04` | — (no visual record) |
-| build-s4-treehouse-camp#p005-step05 | `build-s4-treehouse-camp#p005-step05` | — (no visual record) |
-| build-s4-treehouse-camp#p006-step06 | `build-s4-treehouse-camp#p006-step06` | — (no visual record) |
-| build-s4-treehouse-camp#p007-step07 | `build-s4-treehouse-camp#p007-step07` | — (no visual record) |
-| build-s4-treehouse-camp#p008-step08 | `build-s4-treehouse-camp#p008-step08` | — (no visual record) |
-| build-s4-treehouse-camp#p009-step09 | `build-s4-treehouse-camp#p009-step09` | — (no visual record) |
-| build-s4-treehouse-camp#p010-step10 | `build-s4-treehouse-camp#p010-step10` | — (no visual record) |
-| build-s4-treehouse-camp#p011-step11 | `build-s4-treehouse-camp#p011-step11` | — (no visual record) |
-| build-s4-treehouse-camp#p012-step12 | `build-s4-treehouse-camp#p012-step12` | — (no visual record) |
-| build-s4-treehouse-camp#p013-step13 | `build-s4-treehouse-camp#p013-step13` | — (no visual record) |
-| build-s4-treehouse-camp#p014-step14 | `build-s4-treehouse-camp#p014-step14` | — (no visual record) |
-| build-s4-treehouse-camp#p015-step15 | `build-s4-treehouse-camp#p015-step15` | — (no visual record) |
-| build-s4-treehouse-camp#p016-step16 | `build-s4-treehouse-camp#p016-step16` | — (no visual record) |
-| build-s4-treehouse-camp#p017-step17 | `build-s4-treehouse-camp#p017-step17` | — (no visual record) |
-| build-s4-treehouse-camp#p018-step18 | `build-s4-treehouse-camp#p018-step18` | — (no visual record) |
-| build-s4-treehouse-camp#p019-step19 | `build-s4-treehouse-camp#p019-step19` | — (no visual record) |
-| build-s4-treehouse-camp#p020-step20 | `build-s4-treehouse-camp#p020-step20` | — (no visual record) |
-| build-s4-treehouse-camp#p021-step21 | `build-s4-treehouse-camp#p021-step21` | — (no visual record) |
+| build-s4-treehouse-camp#p001-step01 | `build-s4-treehouse-camp#p001-step01` | `build-s4-treehouse-camp#p001-step01#diagram` |
+| build-s4-treehouse-camp#p002-step02 | `build-s4-treehouse-camp#p002-step02` | `build-s4-treehouse-camp#p002-step02#diagram` |
+| build-s4-treehouse-camp#p003-step03 | `build-s4-treehouse-camp#p003-step03` | `build-s4-treehouse-camp#p003-step03#diagram` |
+| build-s4-treehouse-camp#p004-step04 | `build-s4-treehouse-camp#p004-step04` | `build-s4-treehouse-camp#p004-step04#diagram` |
+| build-s4-treehouse-camp#p005-step05 | `build-s4-treehouse-camp#p005-step05` | `build-s4-treehouse-camp#p005-step05#diagram` |
+| build-s4-treehouse-camp#p006-step06 | `build-s4-treehouse-camp#p006-step06` | `build-s4-treehouse-camp#p006-step06#diagram` |
+| build-s4-treehouse-camp#p007-step07 | `build-s4-treehouse-camp#p007-step07` | `build-s4-treehouse-camp#p007-step07#diagram` |
+| build-s4-treehouse-camp#p008-step08 | `build-s4-treehouse-camp#p008-step08` | `build-s4-treehouse-camp#p008-step08#diagram` |
+| build-s4-treehouse-camp#p009-step09 | `build-s4-treehouse-camp#p009-step09` | `build-s4-treehouse-camp#p009-step09#diagram` |
+| build-s4-treehouse-camp#p010-step10 | `build-s4-treehouse-camp#p010-step10` | `build-s4-treehouse-camp#p010-step10#diagram` |
+| build-s4-treehouse-camp#p011-step11 | `build-s4-treehouse-camp#p011-step11` | `build-s4-treehouse-camp#p011-step11#diagram` |
+| build-s4-treehouse-camp#p012-step12 | `build-s4-treehouse-camp#p012-step12` | `build-s4-treehouse-camp#p012-step12#diagram` |
+| build-s4-treehouse-camp#p013-step13 | `build-s4-treehouse-camp#p013-step13` | `build-s4-treehouse-camp#p013-step13#diagram` |
+| build-s4-treehouse-camp#p014-step14 | `build-s4-treehouse-camp#p014-step14` | `build-s4-treehouse-camp#p014-step14#diagram` |
+| build-s4-treehouse-camp#p015-step15 | `build-s4-treehouse-camp#p015-step15` | `build-s4-treehouse-camp#p015-step15#diagram` |
+| build-s4-treehouse-camp#p016-step16 | `build-s4-treehouse-camp#p016-step16` | `build-s4-treehouse-camp#p016-step16#diagram` |
+| build-s4-treehouse-camp#p017-step17 | `build-s4-treehouse-camp#p017-step17` | `build-s4-treehouse-camp#p017-step17#diagram` |
+| build-s4-treehouse-camp#p018-step18 | `build-s4-treehouse-camp#p018-step18` | `build-s4-treehouse-camp#p018-step18#diagram` |
+| build-s4-treehouse-camp#p019-step19 | `build-s4-treehouse-camp#p019-step19` | `build-s4-treehouse-camp#p019-step19#diagram` |
+| build-s4-treehouse-camp#p020-step20 | `build-s4-treehouse-camp#p020-step20` | `build-s4-treehouse-camp#p020-step20#diagram` |
+| build-s4-treehouse-camp#p021-step21 | `build-s4-treehouse-camp#p021-step21` | `build-s4-treehouse-camp#p021-step21#diagram` |
 
 ## Supplements (optional, core-first)
 
@@ -134,8 +134,7 @@ Present these only after the core activities are complete. They are supplemental
 - `link` coverage: `needs_review` — No approved canonical link sections are available.
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
-- 21 build step(s) in this session have no visual record yet.
-- Image-only building instructions: page-order steps are planned and remain `needs_review` until #138 records the diagrams.
+- All page-order diagrams are derived from the image and remain `needs_review`; no step is source-stated.
 - Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - `activity-4-2`: No matching notebook page unit; verify the source page.
 - Session record: `session-4`.

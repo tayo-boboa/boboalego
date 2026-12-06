@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 2, `reviewed` × 14; per-record review only
+**Review:** `needs_review` × 58, `reviewed` × 14; per-record review only
 
 **Release:** internal only; release blocked.
 
@@ -55,7 +55,7 @@
 
 **Required build:** [Animal Alarm](#animal-alarm) — 28 step(s)
 
-**Visuals:** No full visual record yet.
+**Visuals:** 28 build-step visuals; first: `build-s3-animal-alarm#p001-step01#diagram`, `build-s3-animal-alarm#p002-step02#diagram`, `build-s3-animal-alarm#p003-step03#diagram`; see the build map.
 
 **Parts:** not recorded for these steps
 
@@ -98,34 +98,34 @@
 
 | Step | Unit | Visual |
 |---|---|---|
-| build-s3-animal-alarm#p001-step01 | `build-s3-animal-alarm#p001-step01` | — (no visual record) |
-| build-s3-animal-alarm#p002-step02 | `build-s3-animal-alarm#p002-step02` | — (no visual record) |
-| build-s3-animal-alarm#p003-step03 | `build-s3-animal-alarm#p003-step03` | — (no visual record) |
-| build-s3-animal-alarm#p004-step04 | `build-s3-animal-alarm#p004-step04` | — (no visual record) |
-| build-s3-animal-alarm#p005-step05 | `build-s3-animal-alarm#p005-step05` | — (no visual record) |
-| build-s3-animal-alarm#p006-step06 | `build-s3-animal-alarm#p006-step06` | — (no visual record) |
-| build-s3-animal-alarm#p007-step07 | `build-s3-animal-alarm#p007-step07` | — (no visual record) |
-| build-s3-animal-alarm#p008-step08 | `build-s3-animal-alarm#p008-step08` | — (no visual record) |
-| build-s3-animal-alarm#p009-step09 | `build-s3-animal-alarm#p009-step09` | — (no visual record) |
-| build-s3-animal-alarm#p010-step10 | `build-s3-animal-alarm#p010-step10` | — (no visual record) |
-| build-s3-animal-alarm#p011-step11 | `build-s3-animal-alarm#p011-step11` | — (no visual record) |
-| build-s3-animal-alarm#p012-step12 | `build-s3-animal-alarm#p012-step12` | — (no visual record) |
-| build-s3-animal-alarm#p013-step13 | `build-s3-animal-alarm#p013-step13` | — (no visual record) |
-| build-s3-animal-alarm#p014-step14 | `build-s3-animal-alarm#p014-step14` | — (no visual record) |
-| build-s3-animal-alarm#p015-step15 | `build-s3-animal-alarm#p015-step15` | — (no visual record) |
-| build-s3-animal-alarm#p016-step16 | `build-s3-animal-alarm#p016-step16` | — (no visual record) |
-| build-s3-animal-alarm#p017-step17 | `build-s3-animal-alarm#p017-step17` | — (no visual record) |
-| build-s3-animal-alarm#p018-step18 | `build-s3-animal-alarm#p018-step18` | — (no visual record) |
-| build-s3-animal-alarm#p019-step19 | `build-s3-animal-alarm#p019-step19` | — (no visual record) |
-| build-s3-animal-alarm#p020-step20 | `build-s3-animal-alarm#p020-step20` | — (no visual record) |
-| build-s3-animal-alarm#p021-step21 | `build-s3-animal-alarm#p021-step21` | — (no visual record) |
-| build-s3-animal-alarm#p022-step22 | `build-s3-animal-alarm#p022-step22` | — (no visual record) |
-| build-s3-animal-alarm#p023-step23 | `build-s3-animal-alarm#p023-step23` | — (no visual record) |
-| build-s3-animal-alarm#p024-step24 | `build-s3-animal-alarm#p024-step24` | — (no visual record) |
-| build-s3-animal-alarm#p025-step25 | `build-s3-animal-alarm#p025-step25` | — (no visual record) |
-| build-s3-animal-alarm#p026-step26 | `build-s3-animal-alarm#p026-step26` | — (no visual record) |
-| build-s3-animal-alarm#p027-step27 | `build-s3-animal-alarm#p027-step27` | — (no visual record) |
-| build-s3-animal-alarm#p028-step28 | `build-s3-animal-alarm#p028-step28` | — (no visual record) |
+| build-s3-animal-alarm#p001-step01 | `build-s3-animal-alarm#p001-step01` | `build-s3-animal-alarm#p001-step01#diagram` |
+| build-s3-animal-alarm#p002-step02 | `build-s3-animal-alarm#p002-step02` | `build-s3-animal-alarm#p002-step02#diagram` |
+| build-s3-animal-alarm#p003-step03 | `build-s3-animal-alarm#p003-step03` | `build-s3-animal-alarm#p003-step03#diagram` |
+| build-s3-animal-alarm#p004-step04 | `build-s3-animal-alarm#p004-step04` | `build-s3-animal-alarm#p004-step04#diagram` |
+| build-s3-animal-alarm#p005-step05 | `build-s3-animal-alarm#p005-step05` | `build-s3-animal-alarm#p005-step05#diagram` |
+| build-s3-animal-alarm#p006-step06 | `build-s3-animal-alarm#p006-step06` | `build-s3-animal-alarm#p006-step06#diagram` |
+| build-s3-animal-alarm#p007-step07 | `build-s3-animal-alarm#p007-step07` | `build-s3-animal-alarm#p007-step07#diagram` |
+| build-s3-animal-alarm#p008-step08 | `build-s3-animal-alarm#p008-step08` | `build-s3-animal-alarm#p008-step08#diagram` |
+| build-s3-animal-alarm#p009-step09 | `build-s3-animal-alarm#p009-step09` | `build-s3-animal-alarm#p009-step09#diagram` |
+| build-s3-animal-alarm#p010-step10 | `build-s3-animal-alarm#p010-step10` | `build-s3-animal-alarm#p010-step10#diagram` |
+| build-s3-animal-alarm#p011-step11 | `build-s3-animal-alarm#p011-step11` | `build-s3-animal-alarm#p011-step11#diagram` |
+| build-s3-animal-alarm#p012-step12 | `build-s3-animal-alarm#p012-step12` | `build-s3-animal-alarm#p012-step12#diagram` |
+| build-s3-animal-alarm#p013-step13 | `build-s3-animal-alarm#p013-step13` | `build-s3-animal-alarm#p013-step13#diagram` |
+| build-s3-animal-alarm#p014-step14 | `build-s3-animal-alarm#p014-step14` | `build-s3-animal-alarm#p014-step14#diagram` |
+| build-s3-animal-alarm#p015-step15 | `build-s3-animal-alarm#p015-step15` | `build-s3-animal-alarm#p015-step15#diagram` |
+| build-s3-animal-alarm#p016-step16 | `build-s3-animal-alarm#p016-step16` | `build-s3-animal-alarm#p016-step16#diagram` |
+| build-s3-animal-alarm#p017-step17 | `build-s3-animal-alarm#p017-step17` | `build-s3-animal-alarm#p017-step17#diagram` |
+| build-s3-animal-alarm#p018-step18 | `build-s3-animal-alarm#p018-step18` | `build-s3-animal-alarm#p018-step18#diagram` |
+| build-s3-animal-alarm#p019-step19 | `build-s3-animal-alarm#p019-step19` | `build-s3-animal-alarm#p019-step19#diagram` |
+| build-s3-animal-alarm#p020-step20 | `build-s3-animal-alarm#p020-step20` | `build-s3-animal-alarm#p020-step20#diagram` |
+| build-s3-animal-alarm#p021-step21 | `build-s3-animal-alarm#p021-step21` | `build-s3-animal-alarm#p021-step21#diagram` |
+| build-s3-animal-alarm#p022-step22 | `build-s3-animal-alarm#p022-step22` | `build-s3-animal-alarm#p022-step22#diagram` |
+| build-s3-animal-alarm#p023-step23 | `build-s3-animal-alarm#p023-step23` | `build-s3-animal-alarm#p023-step23#diagram` |
+| build-s3-animal-alarm#p024-step24 | `build-s3-animal-alarm#p024-step24` | `build-s3-animal-alarm#p024-step24#diagram` |
+| build-s3-animal-alarm#p025-step25 | `build-s3-animal-alarm#p025-step25` | `build-s3-animal-alarm#p025-step25#diagram` |
+| build-s3-animal-alarm#p026-step26 | `build-s3-animal-alarm#p026-step26` | `build-s3-animal-alarm#p026-step26#diagram` |
+| build-s3-animal-alarm#p027-step27 | `build-s3-animal-alarm#p027-step27` | `build-s3-animal-alarm#p027-step27#diagram` |
+| build-s3-animal-alarm#p028-step28 | `build-s3-animal-alarm#p028-step28` | `build-s3-animal-alarm#p028-step28#diagram` |
 
 ## Supplements (optional, core-first)
 
@@ -141,8 +141,7 @@ Present these only after the core activities are complete. They are supplemental
 - `link` coverage: `needs_review` — T-057 link candidates remain unapproved; no link sections are released.
 - `vision` coverage: `needs_review` — Visual regions for these decks are not typed yet; no visual claims are released.
 - `supplemental` coverage: `needs_review` — Shared complementary registry is referenced for course/family discovery; no per-slide crosswalk is claimed.
-- 28 build step(s) in this session have no visual record yet.
-- Image-only building instructions: page-order steps are planned and remain `needs_review` until #138 records the diagrams.
+- All page-order diagrams are derived from the image and remain `needs_review`; no step is source-stated.
 - Activity `required_visual_ids` are empty; build-step visuals are linked in the build map, not on the activity.
 - `activity-3-2`: No matching notebook page unit; verify the source page.
 - Session record: `session-3`.

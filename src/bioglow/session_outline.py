@@ -155,6 +155,9 @@ def load_bundle() -> OutlineBundle:
     build_map = json.loads(BUILD_MAP_PATH.read_text(encoding="utf-8"))
     build_units: dict[str, ContentUnit] = {}
     visual_links: dict[str, list[str]] = defaultdict(list)
+    for ontology in ontologies:
+        for link in ontology.visual_context_links:
+            visual_links[link.build_step_id].append(link.visual_unit_id)
     for path in BUILD_ONTOLOGY_PATHS:
         ontology = load_content_ontology(path)
         for unit in ontology.units:
@@ -458,10 +461,16 @@ def _gaps(
             f"{missing_visuals} build step(s) in this session have no visual record yet."
         )
     if session_id in {"session-3", "session-4"}:
-        gaps.append(
-            "Image-only building instructions: page-order steps are planned and remain "
-            "`needs_review` until #138 records the diagrams."
-        )
+        if missing_visuals:
+            gaps.append(
+                "Image-only building instructions: some page-order steps still lack "
+                "a diagram and remain `needs_review`."
+            )
+        else:
+            gaps.append(
+                "All page-order diagrams are derived from the image and remain "
+                "`needs_review`; no step is source-stated."
+            )
     requires_build = [
         unit
         for unit in activities
