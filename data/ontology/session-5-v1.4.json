@@ -17404,6 +17404,188 @@
       "unit_type": "reference",
       "visual_message": null,
       "visual_role": null
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [
+        {
+          "range": "7",
+          "source_id": "slides-5"
+        }
+      ],
+      "locator": {
+        "chunk_id": "slides-5#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Follow Book 2 and Bag 7 instructions, open the SPIKE app, and try the provided program.",
+        "learner_action": "Build the lift platform, add a scientist, and run the provided code.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "primary": "build_code",
+        "secondary": [
+          "practice_apply"
+        ],
+        "sequence_role": "activity",
+        "what": "Building the lift platform with Bag 2 and Bag 7, adding a scientist, and running the provided SPIKE program."
+      },
+      "related_build_steps": [],
+      "required_build_steps": [
+        "build-text-2#p012-step01.1-lift-research-device",
+        "build-text-2#p013-step05.1.2-lift-research-device",
+        "build-text-2#p014-step11.1-lift-research-device",
+        "build-text-2#p014-step13.1.1-lift-research-device",
+        "build-text-2#p015-step18.1-lift-research-device",
+        "build-text-2#p015-step23.1-lift-research-device",
+        "build-text-2#p016-step30-lift-research-device",
+        "build-text-2#p016-step31-lift-research-device"
+      ],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-5",
+      "source_id": "slides-5",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-5#s06",
+        "slides-5#s07",
+        "notebook-5#p016#activity-1"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-5#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-5-1#t01",
+          "text": "Use the building instructions in Book 2 and Bag 7 to build the lifting platform."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-5#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-5-1#t02",
+          "text": "Add a scientist to the platform."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-5#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-5-1#t03",
+          "text": "Open the SPIKE app on your team’s device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-5#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-5-1#t04",
+          "text": "Try the program provided in the box below to activate the lift and raise the scientist."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-5#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-5-1#t05",
+          "text": "Talk with your team about how this model could help a scientist in the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-5#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-5-1#t06",
+          "text": "Write your ideas below."
+        }
+      ],
+      "title": "Activity 1: Using Bag 2 & 7, build the lifting platform and add a scientist on top.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-5-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-5#s09#c01",
+        "slide": 9
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Rebuild the tree if needed, modify the lift, and practice positioning it.",
+        "learner_action": "Change the lift model and practice reaching different parts of the tree.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-5-1"
+        ],
+        "primary": "design_create",
+        "secondary": [
+          "build_code"
+        ],
+        "sequence_role": "activity",
+        "what": "Adapting the lift model so it can be used with the Session 1 tree model and reach different areas."
+      },
+      "related_build_steps": [
+        "build-text-2#p012-step01.1-lift-research-device",
+        "build-text-2#p013-step05.1.2-lift-research-device",
+        "build-text-2#p014-step11.1-lift-research-device",
+        "build-text-2#p014-step13.1.1-lift-research-device",
+        "build-text-2#p015-step18.1-lift-research-device",
+        "build-text-2#p015-step23.1-lift-research-device",
+        "build-text-2#p016-step30-lift-research-device",
+        "build-text-2#p016-step31-lift-research-device"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-5",
+      "source_id": "slides-5",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-5#s09",
+        "notebook-5#p016#activity-2"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-5#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-5-2#t01",
+          "text": "Find or rebuild the tree model from Session 1."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-5#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-5-2#t02",
+          "text": "Change the lifting platform so that it can be used in the rainforest."
+        }
+      ],
+      "title": "Activity 2: Change the lift model so that it can be used with the tree model.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-5-2",
+      "unit_type": "activity"
     }
   ]
 }

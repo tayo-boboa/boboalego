@@ -77,6 +77,13 @@ PARTS_UNKNOWN_REASONS = frozenset(
 )
 OCR_QUALITIES = frozenset({"clean", "flagged"})
 DESCRIPTION_METHODS = frozenset({"human", "vision_assisted"})
+SOURCE_STATUSES = frozenset(
+    {"explicit_tasks", "video_reference", "lesson_reference", "inferred_candidate"}
+)
+TRANSCRIPT_STATUSES = frozenset({"not_needed", "needs_transcript", "available"})
+NOTEBOOK_LOCATOR_STATUSES = frozenset(
+    {"present", "absent_in_source", "not_extracted"}
+)
 AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 UNKNOWN_AUDIENCE = "unknown"
 CONSUMER_USES = frozenset(
@@ -379,6 +386,10 @@ class ContentUnit:
     description_method: str | None = None
     bag_references: tuple[JsonObject, ...] = ()
     uses: tuple[JsonObject, ...] = ()
+    source_status: str | None = None
+    transcript_status: str | None = None
+    notebook_locator_status: str | None = None
+    notebook_locator_note: str | None = None
 
 
 @dataclass(frozen=True)
@@ -924,6 +935,26 @@ def _load_units(value: Any) -> tuple[ContentUnit, ...]:
                     for item in _as_list(raw.get("uses"))
                     if isinstance(item, dict)
                 ),
+                source_status=(
+                    str(raw["source_status"])
+                    if raw.get("source_status") is not None
+                    else None
+                ),
+                transcript_status=(
+                    str(raw["transcript_status"])
+                    if raw.get("transcript_status") is not None
+                    else None
+                ),
+                notebook_locator_status=(
+                    str(raw["notebook_locator_status"])
+                    if raw.get("notebook_locator_status") is not None
+                    else None
+                ),
+                notebook_locator_note=(
+                    str(raw["notebook_locator_note"])
+                    if raw.get("notebook_locator_note") is not None
+                    else None
+                ),
             )
         )
     return tuple(units)
@@ -1059,6 +1090,31 @@ def _schema_1_4_problems(
                         f"unit {unit.unit_id!r}: session_id {unit.session_id!r} "
                         f"does not match its outcomes {sorted(expected)}"
                     )
+
+        if (
+            unit.source_status is not None
+            and unit.source_status not in SOURCE_STATUSES
+        ):
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid source_status "
+                f"{unit.source_status!r}"
+            )
+        if (
+            unit.transcript_status is not None
+            and unit.transcript_status not in TRANSCRIPT_STATUSES
+        ):
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid transcript_status "
+                f"{unit.transcript_status!r}"
+            )
+        if (
+            unit.notebook_locator_status is not None
+            and unit.notebook_locator_status not in NOTEBOOK_LOCATOR_STATUSES
+        ):
+            problems.append(
+                f"unit {unit.unit_id!r}: invalid notebook_locator_status "
+                f"{unit.notebook_locator_status!r}"
+            )
 
         if unit.unit_type == "activity":
             if unit.activity_kind not in ACTIVITY_KINDS:

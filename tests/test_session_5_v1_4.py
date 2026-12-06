@@ -18,13 +18,13 @@ class Session5V14Tests(unittest.TestCase):
         )
 
         self.assertEqual(ontology.schema_version, "1.4")
-        self.assertEqual(len(ontology.units), 343)
+        self.assertEqual(len(ontology.units), 345)
         self.assertEqual(len(ontology.sources), 11)
         self.assertEqual(len(ontology.sessions[0].session_arc), 35)
 
         core = [unit for unit in ontology.units if unit.session_id == "session-5"]
         supplemental = [unit for unit in ontology.units if unit.session_id is None]
-        self.assertEqual(len(core), 36)
+        self.assertEqual(len(core), 38)
         self.assertEqual(len(supplemental), 307)
         for unit in supplemental:
             self.assertEqual(unit.sessionless_reason, "supplemental")
@@ -38,9 +38,18 @@ class Session5V14Tests(unittest.TestCase):
         activities = [
             unit for unit in ontology.units if unit.unit_type == "activity"
         ]
-        self.assertEqual(len(activities), 24)
-        for unit in activities:
-            self.assertEqual(unit.activity_kind, "supplemental_activity")
+        supplemental_activities = [
+            unit
+            for unit in activities
+            if unit.activity_kind == "supplemental_activity"
+        ]
+        curriculum_activities = [
+            unit
+            for unit in activities
+            if unit.activity_kind == "curriculum_task"
+        ]
+        self.assertEqual(len(supplemental_activities), 24)
+        self.assertEqual(len(curriculum_activities), 2)
 
     def test_session_5_1_0_still_loads(self) -> None:
         ontology = load_content_ontology(

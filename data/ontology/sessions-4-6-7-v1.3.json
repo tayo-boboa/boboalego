@@ -296,35 +296,35 @@
       "source_id": "video-7"
     },
     {
-      "source_id": "build-s4-treehouse-camp",
-      "kind": "build",
-      "authority_role": "build_authority",
-      "label": "tree-camphouse-building-instruction-session4.pdf",
-      "source_hash": "046ab6fc0f4804b66eff277a4eb9817368544428955840191cb258ddb0ea2506",
-      "rights_status": "pending",
-      "approval_state": "candidate",
-      "source_type": "local_file",
-      "rights_basis": "unknown",
-      "license_id": "LEGO Education local reference only",
-      "attribution": "LEGO Education",
-      "redistribution": "not_allowed",
       "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "LEGO Education",
+      "authority_role": "build_authority",
+      "kind": "build",
+      "label": "tree-camphouse-building-instruction-session4.pdf",
+      "license_id": "LEGO Education local reference only",
+      "redistribution": "not_allowed",
+      "rights_basis": "unknown",
+      "rights_status": "pending",
+      "source_hash": "046ab6fc0f4804b66eff277a4eb9817368544428955840191cb258ddb0ea2506",
+      "source_id": "build-s4-treehouse-camp",
+      "source_type": "local_file",
       "storage": "tracked"
     },
     {
-      "source_id": "lesson-s4-treehouse-camp",
-      "kind": "guide",
-      "authority_role": "instructional_delivery",
-      "label": "treehouse-camphouse-lesson-session4.pdf",
-      "source_hash": "98efbe7497e4448202702c2ddf7fc3c894f4f0cb927affe6e02bd227b596a92c",
-      "rights_status": "pending",
-      "approval_state": "candidate",
-      "source_type": "local_file",
-      "rights_basis": "unknown",
-      "license_id": "LEGO Education local reference only",
-      "attribution": "LEGO Education",
-      "redistribution": "not_allowed",
       "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "attribution": "LEGO Education",
+      "authority_role": "instructional_delivery",
+      "kind": "guide",
+      "label": "treehouse-camphouse-lesson-session4.pdf",
+      "license_id": "LEGO Education local reference only",
+      "redistribution": "not_allowed",
+      "rights_basis": "unknown",
+      "rights_status": "pending",
+      "source_hash": "98efbe7497e4448202702c2ddf7fc3c894f4f0cb927affe6e02bd227b596a92c",
+      "source_id": "lesson-s4-treehouse-camp",
+      "source_type": "local_file",
       "storage": "tracked"
     }
   ],
@@ -2258,6 +2258,834 @@
       "unit_type": "page",
       "visual_message": null,
       "visual_role": null
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-4#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-1"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "In the SPIKE App, complete the Treehouse Camp lesson. You Need… This lesson is in the FIRST® LEGO® League Explore Unit. Activity 1 Tasks Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEG"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-4#s06",
+        "slides-4#s07",
+        "student-engineering-book#p014"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t01",
+          "text": "Open the SPIKE app on your team’s device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t02",
+          "text": "Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t03",
+          "text": "Change the program so the treehouse roof can open slowly."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t04",
+          "text": "Talk with your team about how this model could help a scientist in the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-4-1#t05",
+          "text": "Write your ideas below."
+        }
+      ],
+      "title": "Activity 1: In the SPIKE App, complete the Treehouse Camp lesson.",
+      "transcript_status": "needs_transcript",
+      "unit_id": "activity-4-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-4#s09#c01",
+        "slide": 9
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-4-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainforest. Describe how you camouflaged the model to blend in. You Need… Activity 2 Tasks Use the SPIKE Essential set to change the Treeho"
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-4",
+      "source_id": "slides-4",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-4#s09"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-4-2#t01",
+          "text": "Use the SPIKE Essential set to change the Treehouse Camp model so that it can blend into the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-4#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-4-2#t02",
+          "text": "Place the model on the Explore Mat."
+        }
+      ],
+      "title": "Activity 2: Use the SPIKE Essential set to change the Treehouse Camp model to blend into the rainfores",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-4-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [
+        {
+          "range": "9-13",
+          "source_id": "slides-6"
+        },
+        {
+          "note": "Guide p31 says 9-12; the slide says 9-13.",
+          "range": "9-12",
+          "source_id": "session-guide"
+        }
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-1"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Talk with your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or student plants? Activity 1 Tasks Talk to your team about tools used to study"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-6#s06",
+        "slides-6#s07"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t01",
+          "text": "Talk to your team about tools used to study the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t02",
+          "text": "What tools are needed for animal observation?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t03",
+          "text": "What tools are used to document or study plants?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t04",
+          "text": "Write your ideas below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t05",
+          "text": "Select a tool to build with your team."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t06",
+          "text": "Use the prototyping pieces in Bag 9-13 to create a tool used in the rainforest."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-6-1#t07",
+          "text": "Put the tool on the mat."
+        }
+      ],
+      "title": "Activity 1: Talk with your team about tools used to study the rainforest.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-6-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [
+        {
+          "range": "8",
+          "source_id": "slides-6"
+        }
+      ],
+      "locator": {
+        "chunk_id": "slides-6#s09#c01",
+        "slide": 9
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Use Book 2 and Bag 8 to build the research device. Try the provided program. What does the research device do? Activity 2 Tasks Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPI"
+      },
+      "related_build_steps": [
+        "build-text-2#p013-step01.2-lift-research-device",
+        "build-text-2#p013-step02-lift-research-device",
+        "build-text-2#p013-step03-lift-research-device",
+        "build-text-2#p013-step04-lift-research-device",
+        "build-text-2#p013-step05.1.1-lift-research-device",
+        "build-text-2#p013-step05.2-lift-research-device",
+        "build-text-2#p013-step06.2-lift-research-device",
+        "build-text-2#p013-step07-lift-research-device",
+        "build-text-2#p013-step08-lift-research-device",
+        "build-text-2#p013-step09.1-lift-research-device",
+        "build-text-2#p013-step09.2-lift-research-device",
+        "build-text-2#p013-step10.1.1-lift-research-device",
+        "build-text-2#p013-step10.1.2-lift-research-device",
+        "build-text-2#p013-step10.3-lift-research-device",
+        "build-text-2#p014-step10.4-lift-research-device",
+        "build-text-2#p014-step11.2-lift-research-device",
+        "build-text-2#p014-step12.2-lift-research-device",
+        "build-text-2#p014-step13.1.2-lift-research-device",
+        "build-text-2#p014-step13.2-lift-research-device",
+        "build-text-2#p014-step13.3-lift-research-device",
+        "build-text-2#p014-step13.4-lift-research-device",
+        "build-text-2#p014-step15-lift-research-device",
+        "build-text-2#p014-step16.1-lift-research-device",
+        "build-text-2#p014-step16.2-lift-research-device",
+        "build-text-2#p015-step17.1-lift-research-device",
+        "build-text-2#p015-step17.2-lift-research-device",
+        "build-text-2#p015-step18.2-lift-research-device",
+        "build-text-2#p015-step19-lift-research-device",
+        "build-text-2#p015-step20.1-lift-research-device",
+        "build-text-2#p015-step20.2-lift-research-device",
+        "build-text-2#p015-step20.3-lift-research-device",
+        "build-text-2#p015-step21.1-lift-research-device",
+        "build-text-2#p015-step21.2-lift-research-device",
+        "build-text-2#p015-step22-lift-research-device",
+        "build-text-2#p015-step23.2-lift-research-device",
+        "build-text-2#p016-step24-lift-research-device",
+        "build-text-2#p016-step25-lift-research-device",
+        "build-text-2#p016-step26-lift-research-device",
+        "build-text-2#p016-step27-lift-research-device",
+        "build-text-2#p016-step28-lift-research-device",
+        "build-text-2#p016-step29-lift-research-device"
+      ],
+      "required_build_steps": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-6#s09",
+        "student-engineering-book#p019"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t01",
+          "text": "Use the building instructions in Book 2 and Bag 8 to build the research device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t02",
+          "text": "Open the SPIKE app on your team’s device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t03",
+          "text": "Try the program provided in the box below to activate the research device."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t04",
+          "text": "Take turns moving the research device to different places on the mat."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-6-2#t05",
+          "text": "What does it do?"
+        }
+      ],
+      "title": "Activity 2: Use Book 2 and Bag 8 to build the research device.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-6-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "challenge",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-6#s10#c01",
+        "slide": 10
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-6-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Change the program so the research device is activated by a different color. What does it do when used with the animals you built? Write your ideas on page 19 of your Engineering Notebook. Challenge Tasks Change the prog"
+      },
+      "related_build_steps": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 3,
+      "session_id": "session-6",
+      "source_id": "slides-6",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-6#s10",
+        "student-engineering-book#p019"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-6-3#t01",
+          "text": "Change the program for the research device so it is activated by a different color."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-6-3#t02",
+          "text": "What does it do when used on the animals you built?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-6#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-6-3#t03",
+          "text": "Write your ideas below."
+        }
+      ],
+      "title": "Challenge: Change the program so the research device is activated by a different color.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-6-3",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-7#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-1",
+          "outcome-7-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Explore the biodiversity jobs on pages 5, 28, and 29. What jobs interest you? Activity 1 Tasks Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an a"
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-7#s06",
+        "slides-7#s13",
+        "student-engineering-book#p020"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t01",
+          "text": "Read about the jobs on page 5, 28 and 29."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t02",
+          "text": "Design a treehouse where a wildlife biologist can safely watch animals."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t03",
+          "text": "Choose an animal to study."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t04",
+          "text": "What tools does the scientist need?"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t05",
+          "text": "Write or draw your ideas below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-7-1#t06",
+          "text": "Use the prototyping pieces to build the treehouse your team designed."
+        }
+      ],
+      "title": "Activity 1: Explore the biodiversity jobs on pages 5, 28, and 29.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-7-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-7#s14#c01",
+        "slide": 14
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Build a tool or technology that scientists could use in the treehouse. Which tool or technology did you build? Activity 2 Tasks Talk about the tools you learned used to study animals. Record your ideas below. Use the pro"
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-7#s14",
+        "student-engineering-book#p020"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "task_id": "activity-7-2#t01",
+          "text": "Talk about the tools you learned used to study animals."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "task_id": "activity-7-2#t02",
+          "text": "Record your ideas below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s14#c01",
+            "slide": 14
+          },
+          "task_id": "activity-7-2#t03",
+          "text": "Use the prototyping pieces to build a tool or technology for the treehouse."
+        }
+      ],
+      "title": "Activity 2: Build a tool or technology that scientists could use in the treehouse.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-7-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "challenge",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-7#s15#c01",
+        "slide": 15
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-7-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "challenge",
+        "what": "Add a botanist to the treehouse. Which tool could you build for these people to study plants? Challenge Tasks Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants."
+      },
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 3,
+      "session_id": "session-7",
+      "source_id": "slides-7",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-7#s15"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "task_id": "activity-7-3#t01",
+          "text": "Add a plant scientist or botanist to the treehouse."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "task_id": "activity-7-3#t02",
+          "text": "Change the treehouse so that it has tools to study plants."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-7#s15#c01",
+            "slide": 15
+          },
+          "task_id": "activity-7-3#t03",
+          "text": "Share what you built with your team."
+        }
+      ],
+      "title": "Challenge: Add a botanist to the treehouse.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-7-3",
+      "unit_type": "activity"
     }
   ]
 }

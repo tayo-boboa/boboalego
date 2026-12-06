@@ -1918,6 +1918,459 @@
       "unit_type": "page",
       "visual_message": null,
       "visual_role": null
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-8#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Ask the guiding questions and let the team discuss.",
+        "learner_action": "Discuss the guiding questions with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-1",
+          "outcome-8-2"
+        ],
+        "primary": "prompt_discussion",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Review the requirements for the team model. Include: A plant or animal that your team designed A job related to the rainforest A tool or piece of technology used to study biodiversity All parts of the Explore Set and mat"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-8",
+      "source_id": "slides-8",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-8#s06",
+        "slides-8#s07"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-8#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-8-1#t01",
+          "text": "Talk to your team about what you have learned about biodiversity."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-8#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-8-1#t02",
+          "text": "Check the required parts of the team model on the next page."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-8#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-8-1#t03",
+          "text": "Draw your ideas for your team model below."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-8#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-8-1#t04",
+          "text": "Label the different parts."
+        }
+      ],
+      "title": "Activity 1: Review the requirements for the team model.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-8-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-8#s09#c01",
+        "slide": 9
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Guide the team to build and test the source model or program.",
+        "learner_action": "Build and test the source model or program.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-2"
+        ],
+        "primary": "build_code",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Work together to build your team model. Make sure to include everyone’s ideas! Do you have all the required parts? Activity 2 Tasks Create your team model together on the Explore mat. Talk about the different parts of yo"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-8",
+      "source_id": "slides-8",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-8#s09"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-8#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-8-2#t01",
+          "text": "Create your team model together on the Explore mat."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-8#s09#c01",
+            "slide": 9
+          },
+          "task_id": "activity-8-2#t02",
+          "text": "Talk about the different parts of your model."
+        }
+      ],
+      "title": "Activity 2: Work together to build your team model.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-8-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-9#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-1"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "What did you learn that you want to share? Think about your team’s journey. Write or draw your ideas on page 25 of your Engineering Notebook. Talk with your team about what to include on your poster. You Need… Activity 1"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-9",
+      "source_id": "slides-9",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-9#s06"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-9#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-9-1#t01",
+          "text": "Talk to your team about what you will include on your team poster."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-9#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-9-1#t02",
+          "text": "Use the next page to draft your ideas."
+        }
+      ],
+      "title": "Activity 1: What did you learn that you want to share?",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-9-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-9#s07#c01",
+        "slide": 7
+      },
+      "notebook_locator_note": "No matching notebook page unit; verify the source page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-9-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Create your team poster. Look through your Engineering Notebook and team model for ideas. Make sure everyone on your team helps! You Need… Activity 2 Tasks Decide how your team will create the poster and determine what s"
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-9",
+      "source_id": "slides-9",
+      "source_status": "explicit_tasks",
+      "source_unit_ids": [
+        "slides-9#s07"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-9#s07#c01",
+            "slide": 7
+          },
+          "task_id": "activity-9-2#t01",
+          "text": "Decide how your team will create the poster and determine what supplies you will need."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-9#s07#c01",
+            "slide": 7
+          },
+          "task_id": "activity-9-2#t02",
+          "text": "Gather your poster board and supplies."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-9#s07#c01",
+            "slide": 7
+          },
+          "task_id": "activity-9-2#t03",
+          "text": "Create your team poster. The whole team should help create it."
+        }
+      ],
+      "title": "Activity 2: Create your team poster.",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-9-2",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-10#s06#c01",
+        "slide": 6
+      },
+      "notebook_locator_note": null,
+      "notebook_locator_status": "present",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Facilitate the team tasks.",
+        "learner_action": "Finish the model and poster.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-1",
+          "outcome-10-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Finish the team model and poster and fill page 27."
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 1,
+      "session_id": "session-10",
+      "source_id": "slides-10",
+      "source_status": "inferred_candidate",
+      "source_unit_ids": [
+        "slides-10#s06",
+        "slides-10#s07",
+        "student-engineering-book#p027"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t01",
+          "text": "Gather your completed team model and team poster."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t02",
+          "text": "Talk about how your team will share what you learned with the reviewers."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t03",
+          "text": "Complete the next page."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t04",
+          "text": "Session Tips"
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t05",
+          "text": "Go over the reviewing sheet and explain the reviewing process with your team."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t06",
+          "text": "Ask the team the reviewing questions and practice the responses they would give."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t07",
+          "text": "A festival is a critical part of the FIRST® LEGO® League Explore experience. If you are unable to attend, plan a celebration of your own. Class Pack teachers can use the Class Pack Guide to plan their event."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t08",
+          "text": "The team doesn’t need to answer every question on this page. These are meant to help the team feel ready for the event."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t09",
+          "text": "You could have the team practice their presentation by presenting to others before their event."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s06#c01",
+            "slide": 6
+          },
+          "task_id": "activity-10-1#t10",
+          "text": "Your team could register for an Explore festival or you can run your own. Whichever you decide, be sure to celebrate what the children have learned and accomplished during their Explore experience."
+        }
+      ],
+      "title": "Prepare the team model and poster",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-10-1",
+      "unit_type": "activity"
+    },
+    {
+      "activity_kind": "curriculum_task",
+      "activity_role": "activity",
+      "approval_state": "candidate",
+      "bag_references": [],
+      "locator": {
+        "chunk_id": "slides-10#s10#c01",
+        "slide": 10
+      },
+      "notebook_locator_note": "Practice activity; no notebook page.",
+      "notebook_locator_status": "not_extracted",
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team practice in front of the room.",
+        "learner_action": "Practice sharing.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-10-2"
+        ],
+        "primary": "reflect_share",
+        "secondary": [],
+        "sequence_role": "activity",
+        "what": "Practice the team presentation."
+      },
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "required_visual_ids": [],
+      "review_state": "needs_review",
+      "rights_status": "provided",
+      "sequence": 2,
+      "session_id": "session-10",
+      "source_id": "slides-10",
+      "source_status": "inferred_candidate",
+      "source_unit_ids": [
+        "slides-10#s10"
+      ],
+      "tasks": [
+        {
+          "locator": {
+            "chunk_id": "slides-10#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-10-2#t01",
+          "text": "Practice the team poster presentation."
+        },
+        {
+          "locator": {
+            "chunk_id": "slides-10#s10#c01",
+            "slide": 10
+          },
+          "task_id": "activity-10-2#t02",
+          "text": "Practice the team model presentation."
+        }
+      ],
+      "title": "Practice sharing",
+      "transcript_status": "not_needed",
+      "unit_id": "activity-10-2",
+      "unit_type": "activity"
     }
   ]
 }

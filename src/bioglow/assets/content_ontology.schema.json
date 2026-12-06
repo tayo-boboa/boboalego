@@ -636,6 +636,42 @@
           "items": {
             "type": "object"
           }
+        },
+        "source_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source_status"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transcript_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/transcript_status"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notebook_locator_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/notebook_locator_status"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notebook_locator_note": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "allOf": [
@@ -1509,6 +1545,28 @@
           "$ref": "#/$defs/review_state"
         }
       }
+    },
+    "source_status": {
+      "enum": [
+        "explicit_tasks",
+        "video_reference",
+        "lesson_reference",
+        "inferred_candidate"
+      ]
+    },
+    "transcript_status": {
+      "enum": [
+        "not_needed",
+        "needs_transcript",
+        "available"
+      ]
+    },
+    "notebook_locator_status": {
+      "enum": [
+        "present",
+        "absent_in_source",
+        "not_extracted"
+      ]
     }
   }
 }
