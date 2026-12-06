@@ -5058,14 +5058,14 @@
         "Playful Cities Challenge description",
         "city-model thumbnail"
       ],
-      "image_sha256": "6e1061a450c109c84e340d0942c9b4ac7e3c4b7f74027d738bb68735fcf7ea38",
+      "image_sha256": "16e5b71a5e7f3597b4fdfdf5cf2140195e8daa4df9b2ef5ec18b5e075a34badd",
       "layer_id": "XLR-005-S002#p001",
       "locator": {
         "bbox": [
           0.0,
           0.0,
-          595.9199829101562,
-          842.8800048828125
+          612.0,
+          792.0
         ],
         "layer": "page",
         "page": 1
@@ -5083,14 +5083,14 @@
         "Designing Places for People thumbnail",
         "Playful Schools Challenge thumbnail"
       ],
-      "image_sha256": "68c1c908bc0c7f98cd2e7e7baca5afd093059fb02f82e3065fa1775c61fa24a2",
+      "image_sha256": "ffcf41fa47dd52dc1cf89f096980fef6e7f41ad01e5d399a1b27fe73263bff31",
       "layer_id": "XLR-005-S002#p002",
       "locator": {
         "bbox": [
           0.0,
           0.0,
-          595.9199829101562,
-          842.8800048828125
+          612.0,
+          792.0
         ],
         "layer": "page",
         "page": 2
@@ -56800,16 +56800,16 @@
       "width": 595.9199829101562
     },
     {
-      "height": 842.8800048828125,
+      "height": 792.0,
       "image_path": "data/cache/complementary/XLR-005-S002/pages/page-1.png",
-      "image_sha256": "6e1061a450c109c84e340d0942c9b4ac7e3c4b7f74027d738bb68735fcf7ea38",
+      "image_sha256": "16e5b71a5e7f3597b4fdfdf5cf2140195e8daa4df9b2ef5ec18b5e075a34badd",
       "layer_id": "XLR-005-S002#p001",
       "locator": {
         "bbox": [
           0.0,
           0.0,
-          595.9199829101562,
-          842.8800048828125
+          612.0,
+          792.0
         ],
         "layer": "page",
         "page": 1
@@ -56818,14 +56818,14 @@
       "review_state": "needs_review",
       "snapshot_id": "XLR-005-S002",
       "source_id": "XLR-005",
-      "text": "Free Learning through Play workshop materials designed to engage children in sustainability and the environment, with lesson\nplans, presentations, and printables. To get started, click on a\ntopic below.\nFree Build the Change Materials\nPlayful Cities Challenge\nCan children’s ideas inspire the playful cities of the future? Kids \"put cities in play mode\" by reimagining everyday things in a LEGO® Build the Change challenge workshop created in partnership with Arup. Everything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short stop-motion film inviting young learners to get hands-on creating new ways, times, and places to play in cities.\nNo LEGO® bricks required!\nDigital materials to support delivery of a 45 minute+ learning through play session to children 7-12+\nIncludes slide presentation, speakers' notes, printable challenge + description cards,\nplus a facilitator guide to help support you with background on the challenges to play in cities, tips and tricks for running workshops, and more..\nChildren can create their own playful cities from any materials available -- from pen and paper to cardboard and glue to LEGO bricks.\n\u0000\nSustainability \u0000\n(0)",
+      "text": "Sustainability\nChildren\nBuild the Change Build To Give Build Big Feelings Local Community Engagement LEGO® MRI Scanner Prescription for Play International Day of Play Raising digitally smart families Responsible Engagement with Children Play safe online Environment\nMaterials Packaging Keeping bricks in play LEGO® Replay Product safety Climate action Our operations Our suppliers Our commitments\nReporting Responsible Business Principles\nFree Build the Change Materials\nFree Learning through Play workshop materials designed to engage children in sustainability and the environment, with lesson plans, presentations, and printables. To get started, click on a topic below.\nPlayful Cities Challenge\nCan children’s ideas inspire the playful cities of the future? Kids \"put cities in play mode\" by reimagining everyday things in a LEGO® Build the Change challenge workshop created\nin partnership with Arup. Everything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short stop-motion film inviting young learners to get hands-on creating new ways, times, and places\nto play in cities.\nNo LEGO® bricks required!\nDigital materials to support delivery of a 45 minute+ learning through play session to children 7-12+\nIncludes slide presentation, speakers' notes, printable challenge + description cards, plus a facilitator guide to help support you with background on the challenges to play in cities, tips and tricks for\nrunning workshops, and more.. Children can create their own playful cities from any materials available -- from pen and paper to cardboard and\nglue to LEGO bricks.\nDownload this course\nSkip to main contentReport an accessibility issueGo to our accessibility page\n(0)",
       "text_blocks": [
         {
           "bbox": [
-            68.99,
-            268.38,
-            533.24,
-            302.13
+            33.4,
+            103.79,
+            95.51,
+            116.29
           ],
           "block_type": "text",
           "confidence": null,
@@ -56833,33 +56833,23 @@
           "spans": [
             {
               "bbox": [
-                92.39,
-                268.38,
-                509.84,
-                283.38
+                33.4,
+                103.79,
+                95.51,
+                116.29
               ],
               "confidence": null,
-              "text": "Free Learning through Play workshop materials designed to"
-            },
-            {
-              "bbox": [
-                68.99,
-                287.13,
-                533.24,
-                302.13
-              ],
-              "confidence": null,
-              "text": "engage children in sustainability and the environment, with lesson"
+              "text": "Sustainability"
             }
           ],
-          "text": "Free Learning through Play workshop materials designed to engage children in sustainability and the environment, with lesson"
+          "text": "Sustainability"
         },
         {
           "bbox": [
-            85.04,
-            305.88,
-            517.18,
-            320.88
+            61.62,
+            127.78,
+            101.15,
+            140.29
           ],
           "block_type": "text",
           "confidence": null,
@@ -56867,23 +56857,23 @@
           "spans": [
             {
               "bbox": [
-                85.04,
-                305.88,
-                517.18,
-                320.88
+                61.62,
+                127.78,
+                101.15,
+                140.29
               ],
               "confidence": null,
-              "text": "plans, presentations, and printables. To get started, click on a"
+              "text": "Children"
             }
           ],
-          "text": "plans, presentations, and printables. To get started, click on a"
+          "text": "Children"
         },
         {
           "bbox": [
-            257.4,
-            324.63,
-            344.82,
-            339.63
+            61.62,
+            140.48,
+            269.57,
+            280.02
           ],
           "block_type": "text",
           "confidence": null,
@@ -56891,23 +56881,123 @@
           "spans": [
             {
               "bbox": [
-                257.4,
-                324.63,
-                344.82,
-                339.63
+                89.85,
+                140.48,
+                168.9,
+                152.99
               ],
               "confidence": null,
-              "text": "topic below."
+              "text": "Build the Change"
+            },
+            {
+              "bbox": [
+                89.85,
+                153.19,
+                154.1,
+                165.69
+              ],
+              "confidence": null,
+              "text": "Build To Give"
+            },
+            {
+              "bbox": [
+                89.85,
+                165.89,
+                175.19,
+                178.4
+              ],
+              "confidence": null,
+              "text": "Build Big Feelings"
+            },
+            {
+              "bbox": [
+                89.85,
+                178.59,
+                231.62,
+                191.1
+              ],
+              "confidence": null,
+              "text": "Local Community Engagement"
+            },
+            {
+              "bbox": [
+                89.85,
+                191.3,
+                191.89,
+                203.8
+              ],
+              "confidence": null,
+              "text": "LEGO® MRI Scanner"
+            },
+            {
+              "bbox": [
+                89.85,
+                204.0,
+                183.32,
+                216.5
+              ],
+              "confidence": null,
+              "text": "Prescription for Play"
+            },
+            {
+              "bbox": [
+                89.85,
+                216.7,
+                204.32,
+                229.21
+              ],
+              "confidence": null,
+              "text": "International Day of Play"
+            },
+            {
+              "bbox": [
+                89.85,
+                229.41,
+                231.95,
+                241.91
+              ],
+              "confidence": null,
+              "text": "Raising digitally smart families"
+            },
+            {
+              "bbox": [
+                89.85,
+                242.11,
+                269.57,
+                254.61
+              ],
+              "confidence": null,
+              "text": "Responsible Engagement with Children"
+            },
+            {
+              "bbox": [
+                89.85,
+                254.81,
+                161.99,
+                267.32
+              ],
+              "confidence": null,
+              "text": "Play safe online"
+            },
+            {
+              "bbox": [
+                61.62,
+                267.52,
+                120.59,
+                280.02
+              ],
+              "confidence": null,
+              "text": "Environment"
             }
           ],
-          "text": "topic below."
+          "text": "Build the Change Build To Give Build Big Feelings Local Community Engagement LEGO® MRI Scanner Prescription for Play International Day of Play Raising digitally smart families Responsible Engagement with Children Play safe online Environment"
         },
         {
           "bbox": [
-            39.93,
-            180.62,
-            556.32,
-            215.12
+            61.62,
+            280.22,
+            192.4,
+            394.35
           ],
           "block_type": "text",
           "confidence": null,
@@ -56915,10 +57005,148 @@
           "spans": [
             {
               "bbox": [
-                39.93,
-                180.62,
-                556.32,
-                215.12
+                89.85,
+                280.22,
+                132.5,
+                292.72
+              ],
+              "confidence": null,
+              "text": "Materials"
+            },
+            {
+              "bbox": [
+                89.85,
+                292.92,
+                136.9,
+                305.43
+              ],
+              "confidence": null,
+              "text": "Packaging"
+            },
+            {
+              "bbox": [
+                89.85,
+                305.63,
+                192.4,
+                318.13
+              ],
+              "confidence": null,
+              "text": "Keeping bricks in play"
+            },
+            {
+              "bbox": [
+                89.85,
+                318.33,
+                163.35,
+                330.83
+              ],
+              "confidence": null,
+              "text": "LEGO® Replay"
+            },
+            {
+              "bbox": [
+                89.85,
+                331.03,
+                154.77,
+                343.54
+              ],
+              "confidence": null,
+              "text": "Product safety"
+            },
+            {
+              "bbox": [
+                89.85,
+                343.73,
+                156.03,
+                356.24
+              ],
+              "confidence": null,
+              "text": "Climate action"
+            },
+            {
+              "bbox": [
+                89.85,
+                356.44,
+                157.28,
+                368.94
+              ],
+              "confidence": null,
+              "text": "Our operations"
+            },
+            {
+              "bbox": [
+                89.85,
+                369.14,
+                151.01,
+                381.65
+              ],
+              "confidence": null,
+              "text": "Our suppliers"
+            },
+            {
+              "bbox": [
+                61.62,
+                381.84,
+                143.49,
+                394.35
+              ],
+              "confidence": null,
+              "text": "Our commitments"
+            }
+          ],
+          "text": "Materials Packaging Keeping bricks in play LEGO® Replay Product safety Climate action Our operations Our suppliers Our commitments"
+        },
+        {
+          "bbox": [
+            89.85,
+            394.55,
+            236.02,
+            419.75
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 4,
+          "spans": [
+            {
+              "bbox": [
+                89.85,
+                394.55,
+                135.02,
+                407.05
+              ],
+              "confidence": null,
+              "text": "Reporting"
+            },
+            {
+              "bbox": [
+                89.85,
+                407.25,
+                236.02,
+                419.75
+              ],
+              "confidence": null,
+              "text": "Responsible Business Principles"
+            }
+          ],
+          "text": "Reporting Responsible Business Principles"
+        },
+        {
+          "bbox": [
+            33.4,
+            436.0,
+            349.12,
+            461.01
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 5,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                436.0,
+                349.12,
+                461.01
               ],
               "confidence": null,
               "text": "Free Build the Change Materials"
@@ -56928,21 +57156,55 @@
         },
         {
           "bbox": [
-            168.56,
-            464.24,
-            386.14,
-            483.74
+            33.4,
+            476.41,
+            574.71,
+            501.62
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 5,
+          "order": 6,
           "spans": [
             {
               "bbox": [
-                168.56,
-                464.24,
-                386.14,
-                483.74
+                33.4,
+                476.41,
+                574.71,
+                488.92
+              ],
+              "confidence": null,
+              "text": "Free Learning through Play workshop materials designed to engage children in sustainability and the environment, with"
+            },
+            {
+              "bbox": [
+                33.4,
+                489.11,
+                396.99,
+                501.62
+              ],
+              "confidence": null,
+              "text": "lesson plans, presentations, and printables. To get started, click on a topic below."
+            }
+          ],
+          "text": "Free Learning through Play workshop materials designed to engage children in sustainability and the environment, with lesson plans, presentations, and printables. To get started, click on a topic below."
+        },
+        {
+          "bbox": [
+            257.51,
+            549.9,
+            382.31,
+            562.2
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 8,
+          "spans": [
+            {
+              "bbox": [
+                257.51,
+                549.9,
+                382.31,
+                562.2
               ],
               "confidence": null,
               "text": "Playful Cities Challenge"
@@ -56952,105 +57214,123 @@
         },
         {
           "bbox": [
-            168.56,
-            488.77,
-            551.61,
-            593.77
+            69.43,
+            573.23,
+            570.41,
+            594.33
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 6,
+          "order": 9,
           "spans": [
             {
               "bbox": [
-                168.56,
-                488.77,
-                450.49,
-                499.27
+                198.68,
+                573.23,
+                441.14,
+                583.74
               ],
               "confidence": null,
               "text": "Can children’s ideas inspire the playful cities of the future?"
             },
             {
               "bbox": [
-                168.56,
-                504.52,
-                551.61,
-                515.02
+                69.43,
+                583.82,
+                570.41,
+                594.33
               ],
               "confidence": null,
-              "text": "Kids \"put cities in play mode\" by reimagining everyday things in a LEGO® Build"
-            },
-            {
-              "bbox": [
-                168.56,
-                520.27,
-                488.84,
-                530.77
-              ],
-              "confidence": null,
-              "text": "the Change challenge workshop created in partnership with Arup."
-            },
-            {
-              "bbox": [
-                168.56,
-                536.02,
-                532.5,
-                546.52
-              ],
-              "confidence": null,
-              "text": "Everything you need to inspire children to take part is included in this FREE"
-            },
-            {
-              "bbox": [
-                168.56,
-                551.77,
-                550.92,
-                562.27
-              ],
-              "confidence": null,
-              "text": "learning through play lesson resource, featuring slides and a short stop-motion"
-            },
-            {
-              "bbox": [
-                168.56,
-                567.52,
-                530.6,
-                578.02
-              ],
-              "confidence": null,
-              "text": "film inviting young learners to get hands-on creating new ways, times, and"
-            },
-            {
-              "bbox": [
-                168.56,
-                583.27,
-                279.43,
-                593.77
-              ],
-              "confidence": null,
-              "text": "places to play in cities."
+              "text": "Kids \"put cities in play mode\" by reimagining everyday things in a LEGO® Build the Change challenge workshop created"
             }
           ],
-          "text": "Can children’s ideas inspire the playful cities of the future? Kids \"put cities in play mode\" by reimagining everyday things in a LEGO® Build the Change challenge workshop created in partnership with Arup. Everything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short stop-motion film inviting young learners to get hands-on creating new ways, times, and places to play in cities."
+          "text": "Can children’s ideas inspire the playful cities of the future? Kids \"put cities in play mode\" by reimagining everyday things in a LEGO® Build the Change challenge workshop created"
         },
         {
           "bbox": [
-            168.56,
-            611.02,
-            297.49,
-            621.52
+            67.35,
+            594.4,
+            572.48,
+            626.08
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 7,
+          "order": 10,
           "spans": [
             {
               "bbox": [
-                168.56,
-                611.02,
-                297.49,
-                621.52
+                269.45,
+                594.4,
+                370.37,
+                604.91
+              ],
+              "confidence": null,
+              "text": "in partnership with Arup."
+            },
+            {
+              "bbox": [
+                81.99,
+                604.99,
+                557.85,
+                615.5
+              ],
+              "confidence": null,
+              "text": "Everything you need to inspire children to take part is included in this FREE learning through play lesson resource,"
+            },
+            {
+              "bbox": [
+                67.35,
+                615.57,
+                572.48,
+                626.08
+              ],
+              "confidence": null,
+              "text": "featuring slides and a short stop-motion film inviting young learners to get hands-on creating new ways, times, and places"
+            }
+          ],
+          "text": "in partnership with Arup. Everything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short stop-motion film inviting young learners to get hands-on creating new ways, times, and places"
+        },
+        {
+          "bbox": [
+            287.76,
+            626.16,
+            352.07,
+            636.67
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 11,
+          "spans": [
+            {
+              "bbox": [
+                287.76,
+                626.16,
+                352.07,
+                636.67
+              ],
+              "confidence": null,
+              "text": "to play in cities."
+            }
+          ],
+          "text": "to play in cities."
+        },
+        {
+          "bbox": [
+            262.6,
+            646.63,
+            377.24,
+            657.14
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 12,
+          "spans": [
+            {
+              "bbox": [
+                262.6,
+                646.63,
+                377.24,
+                657.14
               ],
               "confidence": null,
               "text": "No LEGO® bricks required!"
@@ -57060,180 +57340,10 @@
         },
         {
           "bbox": [
-            192.56,
-            638.77,
-            551.0,
-            665.02
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 8,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                638.77,
-                551.0,
-                649.27
-              ],
-              "confidence": null,
-              "text": "Digital materials to support delivery of a 45 minute+ learning through play"
-            },
-            {
-              "bbox": [
-                192.56,
-                654.52,
-                311.65,
-                665.02
-              ],
-              "confidence": null,
-              "text": "session to children 7-12+"
-            }
-          ],
-          "text": "Digital materials to support delivery of a 45 minute+ learning through play session to children 7-12+"
-        },
-        {
-          "bbox": [
-            192.56,
-            676.27,
-            512.47,
-            702.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 9,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                676.27,
-                512.47,
-                686.77
-              ],
-              "confidence": null,
-              "text": "Includes slide presentation, speakers' notes, printable challenge +"
-            },
-            {
-              "bbox": [
-                192.56,
-                692.02,
-                280.01,
-                702.52
-              ],
-              "confidence": null,
-              "text": "description cards,"
-            }
-          ],
-          "text": "Includes slide presentation, speakers' notes, printable challenge + description cards,"
-        },
-        {
-          "bbox": [
-            192.56,
-            713.77,
-            530.67,
-            755.77
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 10,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                713.77,
-                519.07,
-                724.27
-              ],
-              "confidence": null,
-              "text": "plus a facilitator guide to help support you with background on the"
-            },
-            {
-              "bbox": [
-                192.56,
-                729.52,
-                530.67,
-                740.02
-              ],
-              "confidence": null,
-              "text": "challenges to play in cities, tips and tricks for running workshops, and"
-            },
-            {
-              "bbox": [
-                192.56,
-                745.27,
-                223.72,
-                755.77
-              ],
-              "confidence": null,
-              "text": "more.."
-            }
-          ],
-          "text": "plus a facilitator guide to help support you with background on the challenges to play in cities, tips and tricks for running workshops, and more.."
-        },
-        {
-          "bbox": [
-            192.56,
-            767.02,
-            546.7,
-            793.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 11,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                767.02,
-                546.7,
-                777.52
-              ],
-              "confidence": null,
-              "text": "Children can create their own playful cities from any materials available --"
-            },
-            {
-              "bbox": [
-                192.56,
-                782.77,
-                479.14,
-                793.27
-              ],
-              "confidence": null,
-              "text": "from pen and paper to cardboard and glue to LEGO bricks."
-            }
-          ],
-          "text": "Children can create their own playful cities from any materials available -- from pen and paper to cardboard and glue to LEGO bricks."
-        },
-        {
-          "bbox": [
-            575.62,
-            625.74,
-            583.5,
-            637.48
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 12,
-          "spans": [
-            {
-              "bbox": [
-                575.62,
-                625.74,
-                583.5,
-                637.48
-              ],
-              "confidence": null,
-              "text": "\u0000"
-            }
-          ],
-          "text": "\u0000"
-        },
-        {
-          "bbox": [
-            243.22,
-            99.31,
-            578.25,
-            116.56
+            128.0,
+            666.39,
+            540.06,
+            676.9
           ],
           "block_type": "text",
           "confidence": null,
@@ -57241,33 +57351,23 @@
           "spans": [
             {
               "bbox": [
-                243.22,
-                99.31,
-                353.02,
-                116.56
+                128.0,
+                666.39,
+                540.06,
+                676.9
               ],
               "confidence": null,
-              "text": "Sustainability"
-            },
-            {
-              "bbox": [
-                567.0,
-                99.67,
-                578.25,
-                116.43
-              ],
-              "confidence": null,
-              "text": "\u0000"
+              "text": "Digital materials to support delivery of a 45 minute+ learning through play session to children 7-12+"
             }
           ],
-          "text": "Sustainability \u0000"
+          "text": "Digital materials to support delivery of a 45 minute+ learning through play session to children 7-12+"
         },
         {
           "bbox": [
-            578.65,
-            62.48,
-            590.15,
-            71.48
+            103.15,
+            676.97,
+            564.9,
+            698.07
           ],
           "block_type": "text",
           "confidence": null,
@@ -57275,10 +57375,150 @@
           "spans": [
             {
               "bbox": [
-                578.65,
-                62.48,
-                590.15,
-                71.48
+                158.6,
+                676.97,
+                509.46,
+                687.48
+              ],
+              "confidence": null,
+              "text": "Includes slide presentation, speakers' notes, printable challenge + description cards,"
+            },
+            {
+              "bbox": [
+                103.15,
+                687.56,
+                564.9,
+                698.07
+              ],
+              "confidence": null,
+              "text": "plus a facilitator guide to help support you with background on the challenges to play in cities, tips and tricks for"
+            }
+          ],
+          "text": "Includes slide presentation, speakers' notes, printable challenge + description cards, plus a facilitator guide to help support you with background on the challenges to play in cities, tips and tricks for"
+        },
+        {
+          "bbox": [
+            102.39,
+            698.14,
+            565.68,
+            719.24
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 15,
+          "spans": [
+            {
+              "bbox": [
+                269.45,
+                698.14,
+                398.61,
+                708.65
+              ],
+              "confidence": null,
+              "text": "running workshops, and more.."
+            },
+            {
+              "bbox": [
+                102.39,
+                708.73,
+                565.68,
+                719.24
+              ],
+              "confidence": null,
+              "text": "Children can create their own playful cities from any materials available -- from pen and paper to cardboard and"
+            }
+          ],
+          "text": "running workshops, and more.. Children can create their own playful cities from any materials available -- from pen and paper to cardboard and"
+        },
+        {
+          "bbox": [
+            290.63,
+            719.32,
+            377.43,
+            729.83
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 16,
+          "spans": [
+            {
+              "bbox": [
+                290.63,
+                719.32,
+                377.43,
+                729.83
+              ],
+              "confidence": null,
+              "text": "glue to LEGO bricks."
+            }
+          ],
+          "text": "glue to LEGO bricks."
+        },
+        {
+          "bbox": [
+            67.27,
+            734.14,
+            157.21,
+            744.65
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 17,
+          "spans": [
+            {
+              "bbox": [
+                67.27,
+                734.14,
+                157.21,
+                744.65
+              ],
+              "confidence": null,
+              "text": "Download this course"
+            }
+          ],
+          "text": "Download this course"
+        },
+        {
+          "bbox": [
+            33.4,
+            33.21,
+            381.5,
+            45.72
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 18,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                33.21,
+                381.5,
+                45.72
+              ],
+              "confidence": null,
+              "text": "Skip to main contentReport an accessibility issueGo to our accessibility page"
+            }
+          ],
+          "text": "Skip to main contentReport an accessibility issueGo to our accessibility page"
+        },
+        {
+          "bbox": [
+            565.05,
+            83.32,
+            578.22,
+            95.83
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 19,
+          "spans": [
+            {
+              "bbox": [
+                565.05,
+                83.32,
+                578.22,
+                95.83
               ],
               "confidence": null,
               "text": "(0)"
@@ -57288,19 +57528,19 @@
         }
       ],
       "text_method": "native",
-      "width": 595.9199829101562
+      "width": 612.0
     },
     {
-      "height": 842.8800048828125,
+      "height": 792.0,
       "image_path": "data/cache/complementary/XLR-005-S002/pages/page-2.png",
-      "image_sha256": "68c1c908bc0c7f98cd2e7e7baca5afd093059fb02f82e3065fa1775c61fa24a2",
+      "image_sha256": "ffcf41fa47dd52dc1cf89f096980fef6e7f41ad01e5d399a1b27fe73263bff31",
       "layer_id": "XLR-005-S002#p002",
       "locator": {
         "bbox": [
           0.0,
           0.0,
-          595.9199829101562,
-          842.8800048828125
+          612.0,
+          792.0
         ],
         "layer": "page",
         "page": 2
@@ -57309,14 +57549,14 @@
       "review_state": "needs_review",
       "snapshot_id": "XLR-005-S002",
       "source_id": "XLR-005",
-      "text": "Designing Places for People\nA FREE learning through play lesson resource introducing young learners to the importance of empathy in design. They will learn how built spaces like buildings and parks are designed with people in mind, and apply that learning to designing their own \"places for people.\"\nAnimation from the introductory session, explaining the topic.\nTarget age: 7-12\nTopics include user-centric design, architecture, built spaces, and accessibility.\nIncludes classroom presentations, speakers' notes, and videos to support five 45 minute+ learning through play sessions.\nEach session is centered on hands-on activities where children create their own places from any materials available -- from pen and paper to cardboard and glue to LEGO® bricks.\nIncludes printable cards for four kinds of built spaces - schools, parks, museums and train stations -- and 18 different Minifigure characters, each with their own wants and needs.\nSkills and knowledge: social studies, problem-solving, empathy, accessibility, STEAM/design and technology, creativity, collaboration, speaking and listening.\n\u0000\nPlayful Schools Challenge\nCan children’s ideas inspire the playful schools of the future? Singer, songwriter, producer and philanthropist Pharrell Williams thinks so! He is calling for kids to unleash their creativity for a new LEGO® Build the Change challenge in partnership with his non-profit YELLOW.\nEverything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short film with Pharrell inviting young learners to get hands-on as they create ideas for their own personal perfect places to learn, dream, and play.\nNo LEGO bricks required!\nTarget group: 7-12+ year olds.\nSlide presentation, speakers' notes, and educator guide to support delivery of a 45 minute+ learning through play session.\nChildren can create their own playful schools from any materials available -- from pen and paper to cardboard and glue to LEGO bricks.\nSkills and knowledge: learning styles, social studies, problem-solving, empathy, accessibility, creativity, collaboration, speaking and listening.\n\u0000",
+      "text": "Designing Places for People\nA FREE learning through play lesson resource introducing young learners to the importance of empathy in design. They will learn how built spaces like buildings and parks are designed with people in mind, and apply that learning to designing\ntheir own \"places for people.\"\nAnimation from the introductory session, explaining the topic.\nTarget age: 7-12\nTopics include user-centric design, architecture, built spaces, and accessibility.\nIncludes classroom presentations, speakers' notes, and videos to support five 45 minute+ learning through play\nsessions.\nEach session is centered on hands-on activities where children create their own places from any materials\navailable -- from pen and paper to cardboard and glue to LEGO® bricks.\nIncludes printable cards for four kinds of built spaces - schools, parks, museums and train stations -- and 18\ndifferent Minifigure characters, each with their own wants and needs.\nSkills and knowledge: social studies, problem-solving, empathy, accessibility, STEAM/design and technology,\ncreativity, collaboration, speaking and listening.\nDownload this course\nPlayful Schools Challenge\nCan children’s ideas inspire the playful schools of the future? Singer, songwriter, producer and philanthropist Pharrell\nWilliams thinks so! He is calling for kids to unleash their creativity for a new LEGO® Build the Change challenge in\npartnership with his non-profit YELLOW.\nEverything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short film with Pharrell inviting young learners to get hands-on as they create ideas for their own\npersonal perfect places to learn, dream, and play.\nNo LEGO bricks required!\nTarget group: 7-12+ year olds. Slide presentation, speakers' notes, and educator guide to support delivery of a 45 minute+ learning through play\nsession. Children can create their own playful schools from any materials available -- from pen and paper to cardboard and\nglue to LEGO bricks. Skills and knowledge: learning styles, social studies, problem-solving, empathy, accessibility, creativity,\ncollaboration, speaking and listening.\nDownload this course\nThink Outside The Bus (mini-lesson)\nA FREE learning through play lesson resource introducing young learners to the circular economy of electric school\nbuses in the United States – created in partnership with WRI (World Resources Institute).\nTarget age: 7-12 Topics include circular economy, reuse, recycling, pollution and designs for a better future Children build their own solutions to a real-world challenge using any materials they have nearby\nOne 60-minute Learning through Play lesson plan Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and\ntechnology, creativity, collaboration, civic engagement, speaking and listening...\nDownload this course",
       "text_blocks": [
         {
           "bbox": [
-            168.56,
-            26.99,
-            423.27,
-            46.49
+            245.89,
+            64.36,
+            393.94,
+            76.66
           ],
           "block_type": "text",
           "confidence": null,
@@ -57324,10 +57564,10 @@
           "spans": [
             {
               "bbox": [
-                168.56,
-                26.99,
-                423.27,
-                46.49
+                245.89,
+                64.36,
+                393.94,
+                76.66
               ],
               "confidence": null,
               "text": "Designing Places for People"
@@ -57337,10 +57577,10 @@
         },
         {
           "bbox": [
-            168.56,
-            51.52,
-            555.97,
-            109.27
+            68.37,
+            87.69,
+            571.45,
+            108.79
           ],
           "block_type": "text",
           "confidence": null,
@@ -57348,53 +57588,33 @@
           "spans": [
             {
               "bbox": [
-                168.56,
-                51.52,
-                553.07,
-                62.02
+                71.35,
+                87.69,
+                568.48,
+                98.2
               ],
               "confidence": null,
-              "text": "A FREE learning through play lesson resource introducing young learners to the"
+              "text": "A FREE learning through play lesson resource introducing young learners to the importance of empathy in design. They"
             },
             {
               "bbox": [
-                168.56,
-                67.27,
-                555.97,
-                77.77
+                68.37,
+                98.28,
+                571.45,
+                108.79
               ],
               "confidence": null,
-              "text": "importance of empathy in design. They will learn how built spaces like buildings"
-            },
-            {
-              "bbox": [
-                168.56,
-                83.02,
-                513.76,
-                93.52
-              ],
-              "confidence": null,
-              "text": "and parks are designed with people in mind, and apply that learning to"
-            },
-            {
-              "bbox": [
-                168.56,
-                98.77,
-                364.94,
-                109.27
-              ],
-              "confidence": null,
-              "text": "designing their own \"places for people.\""
+              "text": "will learn how built spaces like buildings and parks are designed with people in mind, and apply that learning to designing"
             }
           ],
-          "text": "A FREE learning through play lesson resource introducing young learners to the importance of empathy in design. They will learn how built spaces like buildings and parks are designed with people in mind, and apply that learning to designing their own \"places for people.\""
+          "text": "A FREE learning through play lesson resource introducing young learners to the importance of empathy in design. They will learn how built spaces like buildings and parks are designed with people in mind, and apply that learning to designing"
         },
         {
           "bbox": [
-            192.56,
-            126.52,
-            493.34,
-            137.02
+            259.05,
+            108.86,
+            380.78,
+            119.37
           ],
           "block_type": "text",
           "confidence": null,
@@ -57402,20 +57622,44 @@
           "spans": [
             {
               "bbox": [
-                192.56,
-                126.52,
-                241.7,
-                137.02
+                259.05,
+                108.86,
+                380.78,
+                119.37
+              ],
+              "confidence": null,
+              "text": "their own \"places for people.\""
+            }
+          ],
+          "text": "their own \"places for people.\""
+        },
+        {
+          "bbox": [
+            207.23,
+            129.33,
+            460.84,
+            139.84
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 4,
+          "spans": [
+            {
+              "bbox": [
+                207.23,
+                129.33,
+                249.06,
+                139.84
               ],
               "confidence": null,
               "text": "Animation"
             },
             {
               "bbox": [
-                241.71,
-                126.52,
-                493.34,
-                137.02
+                249.06,
+                129.33,
+                460.84,
+                139.84
               ],
               "confidence": null,
               "text": "from the introductory session, explaining the topic."
@@ -57425,21 +57669,21 @@
         },
         {
           "bbox": [
-            192.56,
-            148.27,
-            270.65,
-            158.77
+            299.78,
+            149.09,
+            368.28,
+            159.6
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 4,
+          "order": 5,
           "spans": [
             {
               "bbox": [
-                192.56,
-                148.27,
-                270.65,
-                158.77
+                299.78,
+                149.09,
+                368.28,
+                159.6
               ],
               "confidence": null,
               "text": "Target age: 7-12"
@@ -57449,44 +57693,10 @@
         },
         {
           "bbox": [
-            192.56,
-            170.02,
-            511.33,
-            196.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 5,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                170.02,
-                511.33,
-                180.52
-              ],
-              "confidence": null,
-              "text": "Topics include user-centric design, architecture, built spaces, and"
-            },
-            {
-              "bbox": [
-                192.56,
-                185.77,
-                253.83,
-                196.27
-              ],
-              "confidence": null,
-              "text": "accessibility."
-            }
-          ],
-          "text": "Topics include user-centric design, architecture, built spaces, and accessibility."
-        },
-        {
-          "bbox": [
-            192.56,
-            207.52,
-            548.35,
-            233.77
+            170.98,
+            168.85,
+            497.08,
+            179.36
           ],
           "block_type": "text",
           "confidence": null,
@@ -57494,33 +57704,23 @@
           "spans": [
             {
               "bbox": [
-                192.56,
-                207.52,
-                548.35,
-                218.02
+                170.98,
+                168.85,
+                497.08,
+                179.36
               ],
               "confidence": null,
-              "text": "Includes classroom presentations, speakers' notes, and videos to support"
-            },
-            {
-              "bbox": [
-                192.56,
-                223.27,
-                419.5,
-                233.77
-              ],
-              "confidence": null,
-              "text": "five 45 minute+ learning through play sessions."
+              "text": "Topics include user-centric design, architecture, built spaces, and accessibility."
             }
           ],
-          "text": "Includes classroom presentations, speakers' notes, and videos to support five 45 minute+ learning through play sessions."
+          "text": "Topics include user-centric design, architecture, built spaces, and accessibility."
         },
         {
           "bbox": [
-            192.56,
-            245.02,
-            554.91,
-            287.02
+            102.65,
+            189.31,
+            565.41,
+            199.82
           ],
           "block_type": "text",
           "confidence": null,
@@ -57528,43 +57728,23 @@
           "spans": [
             {
               "bbox": [
-                192.56,
-                245.02,
-                554.91,
-                255.52
+                102.65,
+                189.31,
+                565.41,
+                199.82
               ],
               "confidence": null,
-              "text": "Each session is centered on hands-on activities where children create their"
-            },
-            {
-              "bbox": [
-                192.56,
-                260.77,
-                506.8,
-                271.27
-              ],
-              "confidence": null,
-              "text": "own places from any materials available -- from pen and paper to"
-            },
-            {
-              "bbox": [
-                192.56,
-                276.52,
-                372.35,
-                287.02
-              ],
-              "confidence": null,
-              "text": "cardboard and glue to LEGO® bricks."
+              "text": "Includes classroom presentations, speakers' notes, and videos to support five 45 minute+ learning through play"
             }
           ],
-          "text": "Each session is centered on hands-on activities where children create their own places from any materials available -- from pen and paper to cardboard and glue to LEGO® bricks."
+          "text": "Includes classroom presentations, speakers' notes, and videos to support five 45 minute+ learning through play"
         },
         {
           "bbox": [
-            192.56,
-            298.27,
-            544.86,
-            340.27
+            314.42,
+            199.9,
+            353.63,
+            210.41
           ],
           "block_type": "text",
           "confidence": null,
@@ -57572,43 +57752,23 @@
           "spans": [
             {
               "bbox": [
-                192.56,
-                298.27,
-                531.46,
-                308.77
+                314.42,
+                199.9,
+                353.63,
+                210.41
               ],
               "confidence": null,
-              "text": "Includes printable cards for four kinds of built spaces - schools, parks,"
-            },
-            {
-              "bbox": [
-                192.56,
-                314.02,
-                544.86,
-                324.52
-              ],
-              "confidence": null,
-              "text": "museums and train stations -- and 18 different Minifigure characters, each"
-            },
-            {
-              "bbox": [
-                192.56,
-                329.77,
-                351.19,
-                340.27
-              ],
-              "confidence": null,
-              "text": "with their own wants and needs."
+              "text": "sessions."
             }
           ],
-          "text": "Includes printable cards for four kinds of built spaces - schools, parks, museums and train stations -- and 18 different Minifigure characters, each with their own wants and needs."
+          "text": "sessions."
         },
         {
           "bbox": [
-            192.56,
-            351.52,
-            530.06,
-            393.52
+            113.37,
+            219.66,
+            554.69,
+            230.17
           ],
           "block_type": "text",
           "confidence": null,
@@ -57616,43 +57776,23 @@
           "spans": [
             {
               "bbox": [
-                192.56,
-                351.52,
-                501.97,
-                362.02
+                113.37,
+                219.66,
+                554.69,
+                230.17
               ],
               "confidence": null,
-              "text": "Skills and knowledge: social studies, problem-solving, empathy,"
-            },
-            {
-              "bbox": [
-                192.56,
-                367.27,
-                530.06,
-                377.77
-              ],
-              "confidence": null,
-              "text": "accessibility, STEAM/design and technology, creativity, collaboration,"
-            },
-            {
-              "bbox": [
-                192.56,
-                383.02,
-                303.96,
-                393.52
-              ],
-              "confidence": null,
-              "text": "speaking and listening."
+              "text": "Each session is centered on hands-on activities where children create their own places from any materials"
             }
           ],
-          "text": "Skills and knowledge: social studies, problem-solving, empathy, accessibility, STEAM/design and technology, creativity, collaboration, speaking and listening."
+          "text": "Each session is centered on hands-on activities where children create their own places from any materials"
         },
         {
           "bbox": [
-            575.62,
-            207.24,
-            583.5,
-            218.98
+            183.63,
+            230.25,
+            484.44,
+            240.76
           ],
           "block_type": "text",
           "confidence": null,
@@ -57660,23 +57800,47 @@
           "spans": [
             {
               "bbox": [
-                575.62,
-                207.24,
-                583.5,
-                218.98
+                183.63,
+                230.25,
+                484.44,
+                240.76
               ],
               "confidence": null,
-              "text": "\u0000"
+              "text": "available -- from pen and paper to cardboard and glue to LEGO® bricks."
             }
           ],
-          "text": "\u0000"
+          "text": "available -- from pen and paper to cardboard and glue to LEGO® bricks."
         },
         {
           "bbox": [
-            168.56,
-            453.74,
-            404.43,
-            473.24
+            109.98,
+            250.01,
+            558.09,
+            260.52
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 11,
+          "spans": [
+            {
+              "bbox": [
+                109.98,
+                250.01,
+                558.09,
+                260.52
+              ],
+              "confidence": null,
+              "text": "Includes printable cards for four kinds of built spaces - schools, parks, museums and train stations -- and 18"
+            }
+          ],
+          "text": "Includes printable cards for four kinds of built spaces - schools, parks, museums and train stations -- and 18"
+        },
+        {
+          "bbox": [
+            191.1,
+            260.59,
+            476.96,
+            271.1
           ],
           "block_type": "text",
           "confidence": null,
@@ -57684,10 +57848,106 @@
           "spans": [
             {
               "bbox": [
-                168.56,
-                453.74,
-                404.43,
-                473.24
+                191.1,
+                260.59,
+                476.96,
+                271.1
+              ],
+              "confidence": null,
+              "text": "different Minifigure characters, each with their own wants and needs."
+            }
+          ],
+          "text": "different Minifigure characters, each with their own wants and needs."
+        },
+        {
+          "bbox": [
+            107.62,
+            280.35,
+            560.44,
+            290.86
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 13,
+          "spans": [
+            {
+              "bbox": [
+                107.62,
+                280.35,
+                560.44,
+                290.86
+              ],
+              "confidence": null,
+              "text": "Skills and knowledge: social studies, problem-solving, empathy, accessibility, STEAM/design and technology,"
+            }
+          ],
+          "text": "Skills and knowledge: social studies, problem-solving, empathy, accessibility, STEAM/design and technology,"
+        },
+        {
+          "bbox": [
+            236.07,
+            290.94,
+            432.0,
+            301.45
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 14,
+          "spans": [
+            {
+              "bbox": [
+                236.07,
+                290.94,
+                432.0,
+                301.45
+              ],
+              "confidence": null,
+              "text": "creativity, collaboration, speaking and listening."
+            }
+          ],
+          "text": "creativity, collaboration, speaking and listening."
+        },
+        {
+          "bbox": [
+            67.27,
+            315.64,
+            157.21,
+            326.15
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 15,
+          "spans": [
+            {
+              "bbox": [
+                67.27,
+                315.64,
+                157.21,
+                326.15
+              ],
+              "confidence": null,
+              "text": "Download this course"
+            }
+          ],
+          "text": "Download this course"
+        },
+        {
+          "bbox": [
+            251.09,
+            364.3,
+            388.74,
+            376.6
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 17,
+          "spans": [
+            {
+              "bbox": [
+                251.09,
+                364.3,
+                388.74,
+                376.6
               ],
               "confidence": null,
               "text": "Playful Schools Challenge"
@@ -57697,129 +57957,151 @@
         },
         {
           "bbox": [
-            168.56,
-            477.52,
-            555.36,
-            535.27
+            77.63,
+            388.33,
+            562.21,
+            398.84
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 13,
+          "order": 18,
           "spans": [
             {
               "bbox": [
-                168.56,
-                477.52,
-                555.36,
-                488.02
+                77.63,
+                388.33,
+                562.21,
+                398.84
               ],
               "confidence": null,
-              "text": "Can children’s ideas inspire the playful schools of the future? Singer, songwriter,"
-            },
+              "text": "Can children’s ideas inspire the playful schools of the future? Singer, songwriter, producer and philanthropist Pharrell"
+            }
+          ],
+          "text": "Can children’s ideas inspire the playful schools of the future? Singer, songwriter, producer and philanthropist Pharrell"
+        },
+        {
+          "bbox": [
+            82.47,
+            398.92,
+            557.37,
+            409.43
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 19,
+          "spans": [
             {
               "bbox": [
-                168.56,
-                493.27,
-                548.96,
-                503.77
+                82.47,
+                398.92,
+                557.37,
+                409.43
               ],
               "confidence": null,
-              "text": "producer and philanthropist Pharrell Williams thinks so! He is calling for kids to"
-            },
+              "text": "Williams thinks so! He is calling for kids to unleash their creativity for a new LEGO® Build the Change challenge in"
+            }
+          ],
+          "text": "Williams thinks so! He is calling for kids to unleash their creativity for a new LEGO® Build the Change challenge in"
+        },
+        {
+          "bbox": [
+            236.34,
+            409.5,
+            403.49,
+            420.01
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 20,
+          "spans": [
             {
               "bbox": [
-                168.56,
-                509.02,
-                511.4,
-                519.52
-              ],
-              "confidence": null,
-              "text": "unleash their creativity for a new LEGO® Build the Change challenge in"
-            },
-            {
-              "bbox": [
-                168.56,
-                524.77,
-                362.6,
-                535.27
+                236.34,
+                409.5,
+                403.49,
+                420.01
               ],
               "confidence": null,
               "text": "partnership with his non-profit YELLOW."
             }
           ],
-          "text": "Can children’s ideas inspire the playful schools of the future? Singer, songwriter, producer and philanthropist Pharrell Williams thinks so! He is calling for kids to unleash their creativity for a new LEGO® Build the Change challenge in partnership with his non-profit YELLOW."
+          "text": "partnership with his non-profit YELLOW."
         },
         {
           "bbox": [
-            168.56,
-            552.52,
-            540.37,
-            610.27
+            74.67,
+            429.26,
+            565.16,
+            450.36
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 14,
+          "order": 21,
           "spans": [
             {
               "bbox": [
-                168.56,
-                552.52,
-                532.5,
-                563.02
+                81.99,
+                429.26,
+                557.85,
+                439.77
               ],
               "confidence": null,
-              "text": "Everything you need to inspire children to take part is included in this FREE"
+              "text": "Everything you need to inspire children to take part is included in this FREE learning through play lesson resource,"
             },
             {
               "bbox": [
-                168.56,
-                568.27,
-                532.84,
-                578.77
+                74.67,
+                439.85,
+                565.16,
+                450.36
               ],
               "confidence": null,
-              "text": "learning through play lesson resource, featuring slides and a short film with"
-            },
-            {
-              "bbox": [
-                168.56,
-                584.02,
-                540.37,
-                594.52
-              ],
-              "confidence": null,
-              "text": "Pharrell inviting young learners to get hands-on as they create ideas for their"
-            },
-            {
-              "bbox": [
-                168.56,
-                599.77,
-                433.28,
-                610.27
-              ],
-              "confidence": null,
-              "text": "own personal perfect places to learn, dream, and play."
+              "text": "featuring slides and a short film with Pharrell inviting young learners to get hands-on as they create ideas for their own"
             }
           ],
-          "text": "Everything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short film with Pharrell inviting young learners to get hands-on as they create ideas for their own personal perfect places to learn, dream, and play."
+          "text": "Everything you need to inspire children to take part is included in this FREE learning through play lesson resource, featuring slides and a short film with Pharrell inviting young learners to get hands-on as they create ideas for their own"
         },
         {
           "bbox": [
-            168.56,
-            627.52,
-            291.51,
-            638.02
+            216.98,
+            450.43,
+            422.85,
+            460.94
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 15,
+          "order": 22,
           "spans": [
             {
               "bbox": [
-                168.56,
-                627.52,
-                291.51,
-                638.02
+                216.98,
+                450.43,
+                422.85,
+                460.94
+              ],
+              "confidence": null,
+              "text": "personal perfect places to learn, dream, and play."
+            }
+          ],
+          "text": "personal perfect places to learn, dream, and play."
+        },
+        {
+          "bbox": [
+            266.07,
+            470.9,
+            373.77,
+            481.41
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 23,
+          "spans": [
+            {
+              "bbox": [
+                266.07,
+                470.9,
+                373.77,
+                481.41
               ],
               "confidence": null,
               "text": "No LEGO bricks required!"
@@ -57829,196 +58111,171 @@
         },
         {
           "bbox": [
-            192.56,
-            655.27,
-            337.61,
-            665.77
+            99.24,
+            490.66,
+            568.83,
+            511.76
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 16,
+          "order": 24,
           "spans": [
             {
               "bbox": [
-                192.56,
-                655.27,
-                337.61,
-                665.77
+                271.15,
+                490.66,
+                396.92,
+                501.17
               ],
               "confidence": null,
               "text": "Target group: 7-12+ year olds."
-            }
-          ],
-          "text": "Target group: 7-12+ year olds."
-        },
-        {
-          "bbox": [
-            192.56,
-            677.02,
-            559.5,
-            703.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 17,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                677.02,
-                559.5,
-                687.52
-              ],
-              "confidence": null,
-              "text": "Slide presentation, speakers' notes, and educator guide to support delivery"
             },
             {
               "bbox": [
-                192.56,
-                692.77,
-                415.12,
-                703.27
+                99.24,
+                501.25,
+                568.83,
+                511.76
               ],
               "confidence": null,
-              "text": "of a 45 minute+ learning through play session."
+              "text": "Slide presentation, speakers' notes, and educator guide to support delivery of a 45 minute+ learning through play"
             }
           ],
-          "text": "Slide presentation, speakers' notes, and educator guide to support delivery of a 45 minute+ learning through play session."
+          "text": "Target group: 7-12+ year olds. Slide presentation, speakers' notes, and educator guide to support delivery of a 45 minute+ learning through play"
         },
         {
           "bbox": [
-            192.56,
-            714.52,
-            557.64,
-            740.77
+            97.15,
+            511.83,
+            570.91,
+            532.93
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 18,
+          "order": 25,
           "spans": [
             {
               "bbox": [
-                192.56,
-                714.52,
-                557.64,
-                725.02
+                316.78,
+                511.83,
+                351.29,
+                522.34
               ],
               "confidence": null,
-              "text": "Children can create their own playful schools from any materials available --"
+              "text": "session."
             },
             {
               "bbox": [
-                192.56,
-                730.27,
-                479.14,
-                740.77
+                97.15,
+                522.42,
+                570.91,
+                532.93
               ],
               "confidence": null,
-              "text": "from pen and paper to cardboard and glue to LEGO bricks."
+              "text": "Children can create their own playful schools from any materials available -- from pen and paper to cardboard and"
             }
           ],
-          "text": "Children can create their own playful schools from any materials available -- from pen and paper to cardboard and glue to LEGO bricks."
+          "text": "session. Children can create their own playful schools from any materials available -- from pen and paper to cardboard and"
         },
         {
           "bbox": [
-            192.56,
-            752.02,
-            536.8,
-            778.27
+            120.96,
+            533.0,
+            547.09,
+            554.1
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 19,
+          "order": 26,
           "spans": [
             {
               "bbox": [
-                192.56,
-                752.02,
-                529.54,
-                762.52
+                290.63,
+                533.0,
+                377.43,
+                543.51
               ],
               "confidence": null,
-              "text": "Skills and knowledge: learning styles, social studies, problem-solving,"
+              "text": "glue to LEGO bricks."
             },
             {
               "bbox": [
-                192.56,
-                767.77,
-                536.8,
-                778.27
+                120.96,
+                543.59,
+                547.09,
+                554.1
               ],
               "confidence": null,
-              "text": "empathy, accessibility, creativity, collaboration, speaking and listening."
+              "text": "Skills and knowledge: learning styles, social studies, problem-solving, empathy, accessibility, creativity,"
             }
           ],
-          "text": "Skills and knowledge: learning styles, social studies, problem-solving, empathy, accessibility, creativity, collaboration, speaking and listening."
+          "text": "glue to LEGO bricks. Skills and knowledge: learning styles, social studies, problem-solving, empathy, accessibility, creativity,"
         },
         {
           "bbox": [
-            575.62,
-            612.99,
-            583.5,
-            624.73
+            256.89,
+            554.18,
+            411.17,
+            564.69
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 20,
+          "order": 27,
           "spans": [
             {
               "bbox": [
-                575.62,
-                612.99,
-                583.5,
-                624.73
+                256.89,
+                554.18,
+                411.17,
+                564.69
               ],
               "confidence": null,
-              "text": "\u0000"
+              "text": "collaboration, speaking and listening."
             }
           ],
-          "text": "\u0000"
-        }
-      ],
-      "text_method": "native",
-      "width": 595.9199829101562
-    },
-    {
-      "height": 842.8800048828125,
-      "image_path": "data/cache/complementary/XLR-005-S002/pages/page-3.png",
-      "image_sha256": "e534a28a0f1732550c786358fd5a8c84b4d20f070d01fc56566cf48f4b9f1418",
-      "layer_id": "XLR-005-S002#p003",
-      "locator": {
-        "bbox": [
-          0.0,
-          0.0,
-          595.9199829101562,
-          842.8800048828125
-        ],
-        "layer": "page",
-        "page": 3
-      },
-      "page": 3,
-      "review_state": "needs_review",
-      "snapshot_id": "XLR-005-S002",
-      "source_id": "XLR-005",
-      "text": "Think Outside The Bus (mini-lesson)\nA FREE learning through play lesson resource introducing young learners to the circular economy of electric school buses in the United States – created in partnership with WRI (World Resources Institute).\nTarget age: 7-12\nTopics include circular economy, reuse, recycling, pollution and designs for a better future\nChildren build their own solutions to a real-world challenge using any materials they have nearby\nOne 60-minute Learning through Play lesson plan\nSkills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and technology, creativity, collaboration, civic engagement, speaking and listening...\n\u0000\nBiodiversity and Climate Change\nA FREE learning through play resource introducing young learners to the effects of climate change on animals and their habitats, and enlisting them to imagine solutions to these challenges.\nTarget age: 7-12.\nHands-on creation activities let children create their own solutions to real- world challenge. No LEGO® bricks required!\nFour 45-minute Learning through Play lesson plans plus a template to create your own locally-relevant session and plans for a 90-minute \"Showcase Day\" event can be mixed and matched to create anything from a single session to a months-long Learning through Play course.\nSkills and knowledge: biology/life sciences, physical/climate science, problem-solving, design, creativity, collaboration, civic engagement, speaking and listening.\n\u0000",
-      "text_blocks": [
+          "text": "collaboration, speaking and listening."
+        },
         {
           "bbox": [
-            168.56,
-            26.99,
-            495.64,
-            46.49
+            67.27,
+            569.0,
+            157.21,
+            579.51
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 1,
+          "order": 28,
           "spans": [
             {
               "bbox": [
-                168.56,
-                26.99,
-                495.64,
-                46.49
+                67.27,
+                569.0,
+                157.21,
+                579.51
+              ],
+              "confidence": null,
+              "text": "Download this course"
+            }
+          ],
+          "text": "Download this course"
+        },
+        {
+          "bbox": [
+            224.19,
+            616.95,
+            415.64,
+            629.25
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 30,
+          "spans": [
+            {
+              "bbox": [
+                224.19,
+                616.95,
+                415.64,
+                629.25
               ],
               "confidence": null,
               "text": "Think Outside The Bus (mini-lesson)"
@@ -58028,249 +58285,220 @@
         },
         {
           "bbox": [
-            168.56,
-            51.52,
-            553.07,
-            93.52
+            80.43,
+            640.27,
+            559.4,
+            650.78
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 2,
+          "order": 31,
           "spans": [
             {
               "bbox": [
-                168.56,
-                51.52,
-                553.07,
-                62.02
+                80.43,
+                640.27,
+                559.4,
+                650.78
               ],
               "confidence": null,
-              "text": "A FREE learning through play lesson resource introducing young learners to the"
-            },
-            {
-              "bbox": [
-                168.56,
-                67.27,
-                528.6,
-                77.77
-              ],
-              "confidence": null,
-              "text": "circular economy of electric school buses in the United States – created in"
-            },
-            {
-              "bbox": [
-                168.56,
-                83.02,
-                409.08,
-                93.52
-              ],
-              "confidence": null,
-              "text": "partnership with WRI (World Resources Institute)."
+              "text": "A FREE learning through play lesson resource introducing young learners to the circular economy of electric school"
             }
           ],
-          "text": "A FREE learning through play lesson resource introducing young learners to the circular economy of electric school buses in the United States – created in partnership with WRI (World Resources Institute)."
+          "text": "A FREE learning through play lesson resource introducing young learners to the circular economy of electric school"
         },
         {
           "bbox": [
-            192.56,
-            110.77,
-            270.65,
-            121.27
+            134.65,
+            650.86,
+            505.19,
+            661.37
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 3,
+          "order": 32,
           "spans": [
             {
               "bbox": [
-                192.56,
-                110.77,
-                270.65,
-                121.27
+                134.65,
+                650.86,
+                505.19,
+                661.37
+              ],
+              "confidence": null,
+              "text": "buses in the United States – created in partnership with WRI (World Resources Institute)."
+            }
+          ],
+          "text": "buses in the United States – created in partnership with WRI (World Resources Institute)."
+        },
+        {
+          "bbox": [
+            133.23,
+            671.33,
+            534.84,
+            703.01
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 33,
+          "spans": [
+            {
+              "bbox": [
+                299.78,
+                671.33,
+                368.28,
+                681.84
               ],
               "confidence": null,
               "text": "Target age: 7-12"
-            }
-          ],
-          "text": "Target age: 7-12"
-        },
-        {
-          "bbox": [
-            192.56,
-            132.52,
-            557.68,
-            158.77
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 4,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                132.52,
-                557.68,
-                143.02
-              ],
-              "confidence": null,
-              "text": "Topics include circular economy, reuse, recycling, pollution and designs for"
             },
             {
               "bbox": [
-                192.56,
-                148.27,
-                262.63,
-                158.77
+                148.23,
+                681.91,
+                519.84,
+                692.42
               ],
               "confidence": null,
-              "text": "a better future"
-            }
-          ],
-          "text": "Topics include circular economy, reuse, recycling, pollution and designs for a better future"
-        },
-        {
-          "bbox": [
-            192.56,
-            170.02,
-            529.31,
-            196.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 5,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                170.02,
-                529.31,
-                180.52
-              ],
-              "confidence": null,
-              "text": "Children build their own solutions to a real-world challenge using any"
+              "text": "Topics include circular economy, reuse, recycling, pollution and designs for a better future"
             },
             {
               "bbox": [
-                192.56,
-                185.77,
-                322.99,
-                196.27
+                133.23,
+                692.5,
+                534.84,
+                703.01
               ],
               "confidence": null,
-              "text": "materials they have nearby"
+              "text": "Children build their own solutions to a real-world challenge using any materials they have nearby"
             }
           ],
-          "text": "Children build their own solutions to a real-world challenge using any materials they have nearby"
+          "text": "Target age: 7-12 Topics include circular economy, reuse, recycling, pollution and designs for a better future Children build their own solutions to a real-world challenge using any materials they have nearby"
         },
         {
           "bbox": [
-            192.56,
-            207.52,
-            431.0,
-            218.02
+            118.86,
+            703.08,
+            549.2,
+            724.18
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 6,
+          "order": 34,
           "spans": [
             {
               "bbox": [
-                192.56,
-                207.52,
-                431.0,
-                218.02
+                230.48,
+                703.08,
+                437.58,
+                713.59
               ],
               "confidence": null,
               "text": "One 60-minute Learning through Play lesson plan"
-            }
-          ],
-          "text": "One 60-minute Learning through Play lesson plan"
-        },
-        {
-          "bbox": [
-            192.56,
-            229.27,
-            551.13,
-            271.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 7,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                229.27,
-                514.19,
-                239.77
-              ],
-              "confidence": null,
-              "text": "Skills and knowledge: social studies, environmental/earth science,"
             },
             {
               "bbox": [
-                192.56,
-                245.02,
-                551.13,
-                255.52
+                118.86,
+                713.67,
+                549.2,
+                724.18
               ],
               "confidence": null,
-              "text": "problem-solving, STEAM/design and technology, creativity, collaboration,"
-            },
-            {
-              "bbox": [
-                192.56,
-                260.77,
-                403.02,
-                271.27
-              ],
-              "confidence": null,
-              "text": "civic engagement, speaking and listening..."
+              "text": "Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and"
             }
           ],
-          "text": "Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and technology, creativity, collaboration, civic engagement, speaking and listening..."
+          "text": "One 60-minute Learning through Play lesson plan Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and"
         },
         {
           "bbox": [
-            575.62,
-            145.74,
-            583.5,
-            157.48
+            169.22,
+            724.26,
+            498.84,
+            734.77
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 8,
+          "order": 35,
           "spans": [
             {
               "bbox": [
-                575.62,
-                145.74,
-                583.5,
-                157.48
+                169.22,
+                724.26,
+                498.84,
+                734.77
               ],
               "confidence": null,
-              "text": "\u0000"
+              "text": "technology, creativity, collaboration, civic engagement, speaking and listening..."
             }
           ],
-          "text": "\u0000"
+          "text": "technology, creativity, collaboration, civic engagement, speaking and listening..."
         },
         {
           "bbox": [
-            168.56,
-            331.49,
-            470.71,
-            350.99
+            67.27,
+            739.08,
+            157.21,
+            749.59
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 10,
+          "order": 36,
           "spans": [
             {
               "bbox": [
-                168.56,
-                331.49,
-                470.71,
-                350.99
+                67.27,
+                739.08,
+                157.21,
+                749.59
+              ],
+              "confidence": null,
+              "text": "Download this course"
+            }
+          ],
+          "text": "Download this course"
+        }
+      ],
+      "text_method": "native",
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "image_path": "data/cache/complementary/XLR-005-S002/pages/page-3.png",
+      "image_sha256": "b04a3e075955dd02fab967f802ee740e42c35c6539feca703e5ecd959f450fbb",
+      "layer_id": "XLR-005-S002#p003",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          612.0,
+          792.0
+        ],
+        "layer": "page",
+        "page": 3
+      },
+      "page": 3,
+      "review_state": "needs_review",
+      "snapshot_id": "XLR-005-S002",
+      "source_id": "XLR-005",
+      "text": "Biodiversity and Climate Change\nA FREE learning through play resource introducing young learners to the effects of climate change on animals and their\nhabitats, and enlisting them to imagine solutions to these challenges.\nTarget age: 7-12. Hands-on creation activities let children create their own solutions to real-world challenge. No LEGO® bricks\nrequired! Four 45-minute Learning through Play lesson plans plus a template to create your own locally-relevant session\nand plans for a 90-minute \"Showcase Day\" event can be mixed and matched to create anything from a single\nsession to a months-long Learning through Play course. Skills and knowledge: biology/life sciences, physical/climate science, problem-solving, design, creativity,\ncollaboration, civic engagement, speaking and listening.\nDownload this course\nHuman Impact: Saving Today's Dinosaurs\nA FREE learning through play resource introducing young learners to the concept of our human impact on nature,\nthrough the lens of \"today's dinosaurs,\" birds.\nTarget age: 7-12 Topics include endangerment, extinction, examples of positive and negative impact, and case studies of birds\nunder threat from human activity around the world. Children build their own solutions to real-world challenges using any creative materials available - no LEGO®\nbricks required! Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to\ncreate anything from a day-long to a months-long Learning through Play course. Skills and knowledge: biology/ecology, ecosystems/habitats, environmental/earth science, geography,\nSTEAM/design, problem-solving, creativity, collaboration, civic engagement, speaking and listening.\nDownload this course\nA Future Without Waste\nA FREE learning through play resource introducing young learners to a FUTURE WITHOUT WASTE – where people and\nplanet can thrive together.\nTarget age: 7-12 Topics include circular economy, reuse, recycling, pollution and designs for a better future. Children build their own solutions to real-world challenges using materials reclaimed from the trash - no LEGO®\nbricks required! Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to\ncreate anything from a day-long to a months-long Learning through Play course. Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and\ntechnology, creativity, collaboration, civic engagement, speaking and listening.\nDownload this course\nLEGO.com",
+      "text_blocks": [
+        {
+          "bbox": [
+            233.97,
+            64.36,
+            405.87,
+            76.66
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 1,
+          "spans": [
+            {
+              "bbox": [
+                233.97,
+                64.36,
+                405.87,
+                76.66
               ],
               "confidence": null,
               "text": "Biodiversity and Climate Change"
@@ -58280,307 +58508,34 @@
         },
         {
           "bbox": [
-            168.56,
-            355.27,
-            555.2,
-            397.27
+            71.6,
+            87.69,
+            568.22,
+            98.2
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 11,
+          "order": 2,
           "spans": [
             {
               "bbox": [
-                168.56,
-                355.27,
-                555.2,
-                365.77
+                71.6,
+                87.69,
+                568.22,
+                98.2
               ],
               "confidence": null,
-              "text": "A FREE learning through play resource introducing young learners to the effects"
-            },
-            {
-              "bbox": [
-                168.56,
-                371.02,
-                548.61,
-                381.52
-              ],
-              "confidence": null,
-              "text": "of climate change on animals and their habitats, and enlisting them to imagine"
-            },
-            {
-              "bbox": [
-                168.56,
-                386.77,
-                312.49,
-                397.27
-              ],
-              "confidence": null,
-              "text": "solutions to these challenges."
+              "text": "A FREE learning through play resource introducing young learners to the effects of climate change on animals and their"
             }
           ],
-          "text": "A FREE learning through play resource introducing young learners to the effects of climate change on animals and their habitats, and enlisting them to imagine solutions to these challenges."
+          "text": "A FREE learning through play resource introducing young learners to the effects of climate change on animals and their"
         },
         {
           "bbox": [
-            192.56,
-            414.52,
-            273.59,
-            425.02
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 12,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                414.52,
-                273.59,
-                425.02
-              ],
-              "confidence": null,
-              "text": "Target age: 7-12."
-            }
-          ],
-          "text": "Target age: 7-12."
-        },
-        {
-          "bbox": [
-            192.56,
-            436.27,
-            552.81,
-            462.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 13,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                436.27,
-                552.81,
-                446.77
-              ],
-              "confidence": null,
-              "text": "Hands-on creation activities let children create their own solutions to real-"
-            },
-            {
-              "bbox": [
-                192.56,
-                452.02,
-                405.52,
-                462.52
-              ],
-              "confidence": null,
-              "text": "world challenge. No LEGO® bricks required!"
-            }
-          ],
-          "text": "Hands-on creation activities let children create their own solutions to real- world challenge. No LEGO® bricks required!"
-        },
-        {
-          "bbox": [
-            192.56,
-            473.77,
-            555.48,
-            531.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 14,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                473.77,
-                527.43,
-                484.27
-              ],
-              "confidence": null,
-              "text": "Four 45-minute Learning through Play lesson plans plus a template to"
-            },
-            {
-              "bbox": [
-                192.56,
-                489.52,
-                513.32,
-                500.02
-              ],
-              "confidence": null,
-              "text": "create your own locally-relevant session and plans for a 90-minute"
-            },
-            {
-              "bbox": [
-                192.56,
-                505.27,
-                555.48,
-                515.77
-              ],
-              "confidence": null,
-              "text": "\"Showcase Day\" event can be mixed and matched to create anything from"
-            },
-            {
-              "bbox": [
-                192.56,
-                521.02,
-                501.29,
-                531.52
-              ],
-              "confidence": null,
-              "text": "a single session to a months-long Learning through Play course."
-            }
-          ],
-          "text": "Four 45-minute Learning through Play lesson plans plus a template to create your own locally-relevant session and plans for a 90-minute \"Showcase Day\" event can be mixed and matched to create anything from a single session to a months-long Learning through Play course."
-        },
-        {
-          "bbox": [
-            192.56,
-            542.77,
-            530.62,
-            584.77
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 15,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                542.77,
-                530.62,
-                553.27
-              ],
-              "confidence": null,
-              "text": "Skills and knowledge: biology/life sciences, physical/climate science,"
-            },
-            {
-              "bbox": [
-                192.56,
-                558.52,
-                527.11,
-                569.02
-              ],
-              "confidence": null,
-              "text": "problem-solving, design, creativity, collaboration, civic engagement,"
-            },
-            {
-              "bbox": [
-                192.56,
-                574.27,
-                303.96,
-                584.77
-              ],
-              "confidence": null,
-              "text": "speaking and listening."
-            }
-          ],
-          "text": "Skills and knowledge: biology/life sciences, physical/climate science, problem-solving, design, creativity, collaboration, civic engagement, speaking and listening."
-        },
-        {
-          "bbox": [
-            575.62,
-            454.74,
-            583.5,
-            466.48
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 16,
-          "spans": [
-            {
-              "bbox": [
-                575.62,
-                454.74,
-                583.5,
-                466.48
-              ],
-              "confidence": null,
-              "text": "\u0000"
-            }
-          ],
-          "text": "\u0000"
-        }
-      ],
-      "text_method": "native",
-      "width": 595.9199829101562
-    },
-    {
-      "height": 842.8800048828125,
-      "image_path": "data/cache/complementary/XLR-005-S002/pages/page-4.png",
-      "image_sha256": "8baf2f9ee9065af8b8047793bb30836b0e1bf95d09805c551e7124f1d1af4cba",
-      "layer_id": "XLR-005-S002#p004",
-      "locator": {
-        "bbox": [
-          0.0,
-          0.0,
-          595.9199829101562,
-          842.8800048828125
-        ],
-        "layer": "page",
-        "page": 4
-      },
-      "page": 4,
-      "review_state": "needs_review",
-      "snapshot_id": "XLR-005-S002",
-      "source_id": "XLR-005",
-      "text": "United States\nGift cards\nHuman Impact: Saving Today's Dinosaurs\nA FREE learning through play resource introducing young learners to the concept of our human impact on nature, through the lens of \"today's dinosaurs,\" birds.\nTarget age: 7-12\nTopics include endangerment, extinction, examples of positive and negative impact, and case studies of birds under threat from human activity around the world.\nChildren build their own solutions to real-world challenges using any creative materials available - no LEGO® bricks required!\nFive 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to create anything from a day-long to a months-long Learning through Play course.\nSkills and knowledge: biology/ecology, ecosystems/habitats, environmental/earth science, geography, STEAM/design, problem-solving, creativity, collaboration, civic engagement, speaking and listening.\n\u0000\nA Future Without Waste\nA FREE learning through play resource introducing young learners to a FUTURE WITHOUT WASTE – where people and planet can thrive together.\nTarget age: 7-12\nTopics include circular economy, reuse, recycling, pollution and designs for a better future.\nChildren build their own solutions to real-world challenges using materials reclaimed from the trash - no LEGO® bricks required!\nFive 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to create anything from a day-long to a months-long Learning through Play course.\nSkills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and technology, creativity, collaboration, civic engagement, speaking and listening.\n\u0000",
-      "text_blocks": [
-        {
-          "bbox": [
-            482.81,
-            755.59,
-            567.74,
-            769.09
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 0,
-          "spans": [
-            {
-              "bbox": [
-                482.81,
-                755.59,
-                567.74,
-                769.09
-              ],
-              "confidence": null,
-              "text": "United States"
-            }
-          ],
-          "text": "United States"
-        },
-        {
-          "bbox": [
-            12.0,
-            818.02,
-            60.37,
-            828.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 1,
-          "spans": [
-            {
-              "bbox": [
-                12.0,
-                818.02,
-                60.37,
-                828.52
-              ],
-              "confidence": null,
-              "text": "Gift cards"
-            }
-          ],
-          "text": "Gift cards"
-        },
-        {
-          "bbox": [
-            168.56,
-            26.99,
-            544.29,
-            46.49
+            176.63,
+            98.28,
+            463.21,
+            108.79
           ],
           "block_type": "text",
           "confidence": null,
@@ -58588,10 +58543,208 @@
           "spans": [
             {
               "bbox": [
-                168.56,
-                26.99,
-                544.29,
-                46.49
+                176.63,
+                98.28,
+                463.21,
+                108.79
+              ],
+              "confidence": null,
+              "text": "habitats, and enlisting them to imagine solutions to these challenges."
+            }
+          ],
+          "text": "habitats, and enlisting them to imagine solutions to these challenges."
+        },
+        {
+          "bbox": [
+            108.86,
+            118.74,
+            559.2,
+            139.84
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 4,
+          "spans": [
+            {
+              "bbox": [
+                298.46,
+                118.74,
+                369.59,
+                129.25
+              ],
+              "confidence": null,
+              "text": "Target age: 7-12."
+            },
+            {
+              "bbox": [
+                108.86,
+                129.33,
+                559.2,
+                139.84
+              ],
+              "confidence": null,
+              "text": "Hands-on creation activities let children create their own solutions to real-world challenge. No LEGO® bricks"
+            }
+          ],
+          "text": "Target age: 7-12. Hands-on creation activities let children create their own solutions to real-world challenge. No LEGO® bricks"
+        },
+        {
+          "bbox": [
+            104.21,
+            139.91,
+            563.85,
+            161.01
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 5,
+          "spans": [
+            {
+              "bbox": [
+                315.47,
+                139.91,
+                352.6,
+                150.42
+              ],
+              "confidence": null,
+              "text": "required!"
+            },
+            {
+              "bbox": [
+                104.21,
+                150.5,
+                563.85,
+                161.01
+              ],
+              "confidence": null,
+              "text": "Four 45-minute Learning through Play lesson plans plus a template to create your own locally-relevant session"
+            }
+          ],
+          "text": "required! Four 45-minute Learning through Play lesson plans plus a template to create your own locally-relevant session"
+        },
+        {
+          "bbox": [
+            107.13,
+            161.09,
+            560.92,
+            171.59
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 6,
+          "spans": [
+            {
+              "bbox": [
+                107.13,
+                161.09,
+                560.92,
+                171.59
+              ],
+              "confidence": null,
+              "text": "and plans for a 90-minute \"Showcase Day\" event can be mixed and matched to create anything from a single"
+            }
+          ],
+          "text": "and plans for a 90-minute \"Showcase Day\" event can be mixed and matched to create anything from a single"
+        },
+        {
+          "bbox": [
+            118.17,
+            171.67,
+            549.89,
+            192.77
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 7,
+          "spans": [
+            {
+              "bbox": [
+                217.68,
+                171.67,
+                450.39,
+                182.18
+              ],
+              "confidence": null,
+              "text": "session to a months-long Learning through Play course."
+            },
+            {
+              "bbox": [
+                118.17,
+                182.26,
+                549.89,
+                192.77
+              ],
+              "confidence": null,
+              "text": "Skills and knowledge: biology/life sciences, physical/climate science, problem-solving, design, creativity,"
+            }
+          ],
+          "text": "session to a months-long Learning through Play course. Skills and knowledge: biology/life sciences, physical/climate science, problem-solving, design, creativity,"
+        },
+        {
+          "bbox": [
+            217.67,
+            192.84,
+            450.39,
+            203.35
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 8,
+          "spans": [
+            {
+              "bbox": [
+                217.67,
+                192.84,
+                450.39,
+                203.35
+              ],
+              "confidence": null,
+              "text": "collaboration, civic engagement, speaking and listening."
+            }
+          ],
+          "text": "collaboration, civic engagement, speaking and listening."
+        },
+        {
+          "bbox": [
+            67.27,
+            207.66,
+            157.21,
+            218.17
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 9,
+          "spans": [
+            {
+              "bbox": [
+                67.27,
+                207.66,
+                157.21,
+                218.17
+              ],
+              "confidence": null,
+              "text": "Download this course"
+            }
+          ],
+          "text": "Download this course"
+        },
+        {
+          "bbox": [
+            210.42,
+            256.32,
+            429.4,
+            268.62
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 11,
+          "spans": [
+            {
+              "bbox": [
+                210.42,
+                256.32,
+                429.4,
+                268.62
               ],
               "confidence": null,
               "text": "Human Impact: Saving Today's Dinosaurs"
@@ -58601,268 +58754,10 @@
         },
         {
           "bbox": [
-            168.56,
-            51.52,
-            558.84,
-            93.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 4,
-          "spans": [
-            {
-              "bbox": [
-                168.56,
-                51.52,
-                519.67,
-                62.02
-              ],
-              "confidence": null,
-              "text": "A FREE learning through play resource introducing young learners to the"
-            },
-            {
-              "bbox": [
-                168.56,
-                67.27,
-                558.84,
-                77.77
-              ],
-              "confidence": null,
-              "text": "concept of our human impact on nature, through the lens of \"today's dinosaurs,\""
-            },
-            {
-              "bbox": [
-                168.56,
-                83.02,
-                195.82,
-                93.52
-              ],
-              "confidence": null,
-              "text": "birds."
-            }
-          ],
-          "text": "A FREE learning through play resource introducing young learners to the concept of our human impact on nature, through the lens of \"today's dinosaurs,\" birds."
-        },
-        {
-          "bbox": [
-            192.56,
-            110.77,
-            270.65,
-            121.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 5,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                110.77,
-                270.65,
-                121.27
-              ],
-              "confidence": null,
-              "text": "Target age: 7-12"
-            }
-          ],
-          "text": "Target age: 7-12"
-        },
-        {
-          "bbox": [
-            192.56,
-            132.52,
-            521.64,
-            174.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 6,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                132.52,
-                517.45,
-                143.02
-              ],
-              "confidence": null,
-              "text": "Topics include endangerment, extinction, examples of positive and"
-            },
-            {
-              "bbox": [
-                192.56,
-                148.27,
-                521.64,
-                158.77
-              ],
-              "confidence": null,
-              "text": "negative impact, and case studies of birds under threat from human"
-            },
-            {
-              "bbox": [
-                192.56,
-                164.02,
-                318.02,
-                174.52
-              ],
-              "confidence": null,
-              "text": "activity around the world."
-            }
-          ],
-          "text": "Topics include endangerment, extinction, examples of positive and negative impact, and case studies of birds under threat from human activity around the world."
-        },
-        {
-          "bbox": [
-            192.56,
-            185.77,
-            525.59,
-            212.02
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 7,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                185.77,
-                525.59,
-                196.27
-              ],
-              "confidence": null,
-              "text": "Children build their own solutions to real-world challenges using any"
-            },
-            {
-              "bbox": [
-                192.56,
-                201.52,
-                462.32,
-                212.02
-              ],
-              "confidence": null,
-              "text": "creative materials available - no LEGO® bricks required!"
-            }
-          ],
-          "text": "Children build their own solutions to real-world challenges using any creative materials available - no LEGO® bricks required!"
-        },
-        {
-          "bbox": [
-            192.56,
-            223.27,
-            555.15,
-            265.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 8,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                223.27,
-                546.49,
-                233.77
-              ],
-              "confidence": null,
-              "text": "Five 45-minute Learning through Play lesson plans plus plans a 90-minute"
-            },
-            {
-              "bbox": [
-                192.56,
-                239.02,
-                555.15,
-                249.52
-              ],
-              "confidence": null,
-              "text": "\"Showcase Day\" event can be timed to create anything from a day-long to"
-            },
-            {
-              "bbox": [
-                192.56,
-                254.77,
-                409.9,
-                265.27
-              ],
-              "confidence": null,
-              "text": "a months-long Learning through Play course."
-            }
-          ],
-          "text": "Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to create anything from a day-long to a months-long Learning through Play course."
-        },
-        {
-          "bbox": [
-            192.56,
-            276.52,
-            556.01,
-            318.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 9,
-          "spans": [
-            {
-              "bbox": [
-                192.56,
-                276.52,
-                491.88,
-                287.02
-              ],
-              "confidence": null,
-              "text": "Skills and knowledge: biology/ecology, ecosystems/habitats,"
-            },
-            {
-              "bbox": [
-                192.56,
-                292.27,
-                556.01,
-                302.77
-              ],
-              "confidence": null,
-              "text": "environmental/earth science, geography, STEAM/design, problem-solving,"
-            },
-            {
-              "bbox": [
-                192.56,
-                308.02,
-                517.68,
-                318.52
-              ],
-              "confidence": null,
-              "text": "creativity, collaboration, civic engagement, speaking and listening."
-            }
-          ],
-          "text": "Skills and knowledge: biology/ecology, ecosystems/habitats, environmental/earth science, geography, STEAM/design, problem-solving, creativity, collaboration, civic engagement, speaking and listening."
-        },
-        {
-          "bbox": [
-            575.62,
-            169.74,
-            583.5,
-            181.48
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 10,
-          "spans": [
-            {
-              "bbox": [
-                575.62,
-                169.74,
-                583.5,
-                181.48
-              ],
-              "confidence": null,
-              "text": "\u0000"
-            }
-          ],
-          "text": "\u0000"
-        },
-        {
-          "bbox": [
-            168.56,
-            378.74,
-            388.31,
-            398.24
+            84.08,
+            280.35,
+            555.77,
+            290.86
           ],
           "block_type": "text",
           "confidence": null,
@@ -58870,10 +58765,242 @@
           "spans": [
             {
               "bbox": [
-                168.56,
-                378.74,
-                388.31,
-                398.24
+                84.08,
+                280.35,
+                555.77,
+                290.86
+              ],
+              "confidence": null,
+              "text": "A FREE learning through play resource introducing young learners to the concept of our human impact on nature,"
+            }
+          ],
+          "text": "A FREE learning through play resource introducing young learners to the concept of our human impact on nature,"
+        },
+        {
+          "bbox": [
+            225.73,
+            290.94,
+            414.1,
+            301.45
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 13,
+          "spans": [
+            {
+              "bbox": [
+                225.73,
+                290.94,
+                414.1,
+                301.45
+              ],
+              "confidence": null,
+              "text": "through the lens of \"today's dinosaurs,\" birds."
+            }
+          ],
+          "text": "through the lens of \"today's dinosaurs,\" birds."
+        },
+        {
+          "bbox": [
+            107.08,
+            310.7,
+            560.98,
+            331.8
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 14,
+          "spans": [
+            {
+              "bbox": [
+                299.78,
+                310.7,
+                368.28,
+                321.21
+              ],
+              "confidence": null,
+              "text": "Target age: 7-12"
+            },
+            {
+              "bbox": [
+                107.08,
+                321.29,
+                560.98,
+                331.8
+              ],
+              "confidence": null,
+              "text": "Topics include endangerment, extinction, examples of positive and negative impact, and case studies of birds"
+            }
+          ],
+          "text": "Target age: 7-12 Topics include endangerment, extinction, examples of positive and negative impact, and case studies of birds"
+        },
+        {
+          "bbox": [
+            107.29,
+            331.87,
+            560.78,
+            352.97
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 15,
+          "spans": [
+            {
+              "bbox": [
+                228.93,
+                331.87,
+                439.13,
+                342.38
+              ],
+              "confidence": null,
+              "text": "under threat from human activity around the world."
+            },
+            {
+              "bbox": [
+                107.29,
+                342.46,
+                560.78,
+                352.97
+              ],
+              "confidence": null,
+              "text": "Children build their own solutions to real-world challenges using any creative materials available - no LEGO®"
+            }
+          ],
+          "text": "under threat from human activity around the world. Children build their own solutions to real-world challenges using any creative materials available - no LEGO®"
+        },
+        {
+          "bbox": [
+            97.2,
+            353.04,
+            570.85,
+            374.14
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 16,
+          "spans": [
+            {
+              "bbox": [
+                301.88,
+                353.04,
+                366.19,
+                363.55
+              ],
+              "confidence": null,
+              "text": "bricks required!"
+            },
+            {
+              "bbox": [
+                97.2,
+                363.63,
+                570.85,
+                374.14
+              ],
+              "confidence": null,
+              "text": "Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to"
+            }
+          ],
+          "text": "bricks required! Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to"
+        },
+        {
+          "bbox": [
+            122.95,
+            374.22,
+            545.12,
+            395.31
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 17,
+          "spans": [
+            {
+              "bbox": [
+                167.47,
+                374.22,
+                500.59,
+                384.72
+              ],
+              "confidence": null,
+              "text": "create anything from a day-long to a months-long Learning through Play course."
+            },
+            {
+              "bbox": [
+                122.95,
+                384.8,
+                545.12,
+                395.31
+              ],
+              "confidence": null,
+              "text": "Skills and knowledge: biology/ecology, ecosystems/habitats, environmental/earth science, geography,"
+            }
+          ],
+          "text": "create anything from a day-long to a months-long Learning through Play course. Skills and knowledge: biology/ecology, ecosystems/habitats, environmental/earth science, geography,"
+        },
+        {
+          "bbox": [
+            127.05,
+            395.39,
+            541.01,
+            405.9
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 18,
+          "spans": [
+            {
+              "bbox": [
+                127.05,
+                395.39,
+                541.01,
+                405.9
+              ],
+              "confidence": null,
+              "text": "STEAM/design, problem-solving, creativity, collaboration, civic engagement, speaking and listening."
+            }
+          ],
+          "text": "STEAM/design, problem-solving, creativity, collaboration, civic engagement, speaking and listening."
+        },
+        {
+          "bbox": [
+            67.27,
+            410.21,
+            157.21,
+            420.72
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 19,
+          "spans": [
+            {
+              "bbox": [
+                67.27,
+                410.21,
+                157.21,
+                420.72
+              ],
+              "confidence": null,
+              "text": "Download this course"
+            }
+          ],
+          "text": "Download this course"
+        },
+        {
+          "bbox": [
+            257.99,
+            459.57,
+            381.84,
+            471.87
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 21,
+          "spans": [
+            {
+              "bbox": [
+                257.99,
+                459.57,
+                381.84,
+                471.87
               ],
               "confidence": null,
               "text": "A Future Without Waste"
@@ -58883,273 +59010,267 @@
         },
         {
           "bbox": [
-            168.56,
-            402.52,
-            550.76,
-            428.77
+            68.42,
+            482.9,
+            571.42,
+            493.41
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 13,
+          "order": 22,
           "spans": [
             {
               "bbox": [
-                168.56,
-                402.52,
-                550.76,
-                413.02
+                68.42,
+                482.9,
+                571.42,
+                493.41
               ],
               "confidence": null,
-              "text": "A FREE learning through play resource introducing young learners to a FUTURE"
-            },
-            {
-              "bbox": [
-                168.56,
-                418.27,
-                486.71,
-                428.77
-              ],
-              "confidence": null,
-              "text": "WITHOUT WASTE – where people and planet can thrive together."
+              "text": "A FREE learning through play resource introducing young learners to a FUTURE WITHOUT WASTE – where people and"
             }
           ],
-          "text": "A FREE learning through play resource introducing young learners to a FUTURE WITHOUT WASTE – where people and planet can thrive together."
+          "text": "A FREE learning through play resource introducing young learners to a FUTURE WITHOUT WASTE – where people and"
         },
         {
           "bbox": [
-            192.56,
-            446.02,
-            270.65,
-            456.52
+            265.79,
+            493.48,
+            374.05,
+            503.99
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 14,
+          "order": 23,
           "spans": [
             {
               "bbox": [
-                192.56,
-                446.02,
-                270.65,
-                456.52
+                265.79,
+                493.48,
+                374.05,
+                503.99
+              ],
+              "confidence": null,
+              "text": "planet can thrive together."
+            }
+          ],
+          "text": "planet can thrive together."
+        },
+        {
+          "bbox": [
+            101.81,
+            513.95,
+            566.26,
+            545.63
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 24,
+          "spans": [
+            {
+              "bbox": [
+                299.78,
+                513.95,
+                368.28,
+                524.46
               ],
               "confidence": null,
               "text": "Target age: 7-12"
+            },
+            {
+              "bbox": [
+                146.92,
+                524.54,
+                521.14,
+                535.05
+              ],
+              "confidence": null,
+              "text": "Topics include circular economy, reuse, recycling, pollution and designs for a better future."
+            },
+            {
+              "bbox": [
+                101.81,
+                535.12,
+                566.26,
+                545.63
+              ],
+              "confidence": null,
+              "text": "Children build their own solutions to real-world challenges using materials reclaimed from the trash - no LEGO®"
             }
           ],
-          "text": "Target age: 7-12"
+          "text": "Target age: 7-12 Topics include circular economy, reuse, recycling, pollution and designs for a better future. Children build their own solutions to real-world challenges using materials reclaimed from the trash - no LEGO®"
         },
         {
           "bbox": [
-            192.56,
-            467.77,
-            557.68,
-            494.02
+            97.2,
+            545.71,
+            570.85,
+            566.8
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 15,
+          "order": 25,
           "spans": [
             {
               "bbox": [
-                192.56,
-                467.77,
-                557.68,
-                478.27
+                301.88,
+                545.71,
+                366.19,
+                556.22
               ],
               "confidence": null,
-              "text": "Topics include circular economy, reuse, recycling, pollution and designs for"
+              "text": "bricks required!"
             },
             {
               "bbox": [
-                192.56,
-                483.52,
-                265.57,
-                494.02
+                97.2,
+                556.29,
+                570.85,
+                566.8
               ],
               "confidence": null,
-              "text": "a better future."
+              "text": "Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to"
             }
           ],
-          "text": "Topics include circular economy, reuse, recycling, pollution and designs for a better future."
+          "text": "bricks required! Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to"
         },
         {
           "bbox": [
-            192.56,
-            505.27,
-            552.33,
-            531.52
+            118.86,
+            566.88,
+            549.2,
+            587.97
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 16,
+          "order": 26,
           "spans": [
             {
               "bbox": [
-                192.56,
-                505.27,
-                552.33,
-                515.77
+                167.47,
+                566.88,
+                500.59,
+                577.39
               ],
               "confidence": null,
-              "text": "Children build their own solutions to real-world challenges using materials"
+              "text": "create anything from a day-long to a months-long Learning through Play course."
             },
             {
               "bbox": [
-                192.56,
-                521.02,
-                450.41,
-                531.52
+                118.86,
+                577.46,
+                549.2,
+                587.97
               ],
               "confidence": null,
-              "text": "reclaimed from the trash - no LEGO® bricks required!"
+              "text": "Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and"
             }
           ],
-          "text": "Children build their own solutions to real-world challenges using materials reclaimed from the trash - no LEGO® bricks required!"
+          "text": "create anything from a day-long to a months-long Learning through Play course. Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and"
         },
         {
           "bbox": [
-            192.56,
-            542.77,
-            555.15,
-            584.77
+            171.83,
+            588.05,
+            496.22,
+            598.56
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 17,
+          "order": 27,
           "spans": [
             {
               "bbox": [
-                192.56,
-                542.77,
-                546.49,
-                553.27
+                171.83,
+                588.05,
+                496.22,
+                598.56
               ],
               "confidence": null,
-              "text": "Five 45-minute Learning through Play lesson plans plus plans a 90-minute"
-            },
-            {
-              "bbox": [
-                192.56,
-                558.52,
-                555.15,
-                569.02
-              ],
-              "confidence": null,
-              "text": "\"Showcase Day\" event can be timed to create anything from a day-long to"
-            },
-            {
-              "bbox": [
-                192.56,
-                574.27,
-                409.9,
-                584.77
-              ],
-              "confidence": null,
-              "text": "a months-long Learning through Play course."
+              "text": "technology, creativity, collaboration, civic engagement, speaking and listening."
             }
           ],
-          "text": "Five 45-minute Learning through Play lesson plans plus plans a 90-minute \"Showcase Day\" event can be timed to create anything from a day-long to a months-long Learning through Play course."
+          "text": "technology, creativity, collaboration, civic engagement, speaking and listening."
         },
         {
           "bbox": [
-            192.56,
-            596.02,
-            551.13,
-            638.02
+            67.27,
+            602.87,
+            157.21,
+            613.38
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 18,
+          "order": 28,
           "spans": [
             {
               "bbox": [
-                192.56,
-                596.02,
-                514.19,
-                606.52
+                67.27,
+                602.87,
+                157.21,
+                613.38
               ],
               "confidence": null,
-              "text": "Skills and knowledge: social studies, environmental/earth science,"
-            },
-            {
-              "bbox": [
-                192.56,
-                611.77,
-                551.13,
-                622.27
-              ],
-              "confidence": null,
-              "text": "problem-solving, STEAM/design and technology, creativity, collaboration,"
-            },
-            {
-              "bbox": [
-                192.56,
-                627.52,
-                397.14,
-                638.02
-              ],
-              "confidence": null,
-              "text": "civic engagement, speaking and listening."
+              "text": "Download this course"
             }
           ],
-          "text": "Skills and knowledge: social studies, environmental/earth science, problem-solving, STEAM/design and technology, creativity, collaboration, civic engagement, speaking and listening."
+          "text": "Download this course"
         },
         {
           "bbox": [
-            575.62,
-            504.99,
-            583.5,
-            516.73
+            33.4,
+            628.76,
+            116.68,
+            647.51
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 19,
+          "order": 29,
           "spans": [
             {
               "bbox": [
-                575.62,
-                504.99,
-                583.5,
-                516.73
+                33.4,
+                628.76,
+                116.68,
+                647.51
               ],
               "confidence": null,
-              "text": "\u0000"
+              "text": "LEGO.com"
             }
           ],
-          "text": "\u0000"
+          "text": "LEGO.com"
         }
       ],
       "text_method": "native",
-      "width": 595.9199829101562
+      "width": 612.0
     },
     {
-      "height": 842.8800048828125,
-      "image_path": "data/cache/complementary/XLR-005-S002/pages/page-5.png",
-      "image_sha256": "4b1f756ab5f06cf51f455faa59041401ef9f5012e1dbe5862786b83c61cd8906",
-      "layer_id": "XLR-005-S002#p005",
+      "height": 792.0,
+      "image_path": "data/cache/complementary/XLR-005-S002/pages/page-4.png",
+      "image_sha256": "3e20d59fd47756be6ae98f582ede81c49942fe74ef3a03dbfc17f5c8f20b86f3",
+      "layer_id": "XLR-005-S002#p004",
       "locator": {
         "bbox": [
           0.0,
           0.0,
-          595.9199829101562,
-          842.8800048828125
+          612.0,
+          792.0
         ],
         "layer": "page",
-        "page": 5
+        "page": 4
       },
-      "page": 5,
+      "page": 4,
       "review_state": "needs_review",
       "snapshot_id": "XLR-005-S002",
       "source_id": "XLR-005",
-      "text": "Sitemap\nFind inspiration\nLEGO catalogs\nFind a LEGO store\nSUBSCRIBE TO DIGITAL MARKETING EMAILS\nSubscribe\nAbout Us\nSupport\nAttractions\nMore From Us\nFOLLOW US\nPrivacy policy Cookies Legal notice Terms of use Digital wellbeing Accessibility\nCookie Settings Do not sell/share my personal information\nLEGO System A/S, DK-7190 Billund, Denmark. Must be 18 years or older to purchase online. LEGO, the LEGO logo, the Minifigure,\nDUPLO, the FRIENDS logo, the MINIFIGURES logo, DREAMZzz, NINJAGO, VIDIYO and MINDSTORMS are trademarks of the LEGO Group.\n©2026 The LEGO Group. All rights reserved. Use of this site signifies your agreement to the Terms of Use.\nYour email address",
+      "text": "Gift cards Sitemap Find inspiration LEGO catalogs Find a LEGO store SUBSCRIBE TO DIGITAL MARKETING EMAILS Subscribe to digital marketing emails Your email address Subscribe\nAbout Us\nAbout the LEGO Group LEGO® news Sustainability",
       "text_blocks": [
         {
           "bbox": [
-            12.0,
-            2.77,
-            52.78,
-            13.27
+            33.4,
+            572.39,
+            374.5,
+            661.82
           ],
           "block_type": "text",
           "confidence": null,
@@ -59157,23 +59278,103 @@
           "spans": [
             {
               "bbox": [
-                12.0,
-                2.77,
-                52.78,
-                13.27
+                33.4,
+                572.39,
+                78.24,
+                584.9
+              ],
+              "confidence": null,
+              "text": "Gift cards"
+            },
+            {
+              "bbox": [
+                33.4,
+                585.09,
+                70.41,
+                597.6
               ],
               "confidence": null,
               "text": "Sitemap"
+            },
+            {
+              "bbox": [
+                33.4,
+                597.8,
+                105.23,
+                610.3
+              ],
+              "confidence": null,
+              "text": "Find inspiration"
+            },
+            {
+              "bbox": [
+                33.4,
+                610.5,
+                103.33,
+                623.0
+              ],
+              "confidence": null,
+              "text": "LEGO catalogs"
+            },
+            {
+              "bbox": [
+                33.4,
+                623.2,
+                119.64,
+                635.71
+              ],
+              "confidence": null,
+              "text": "Find a LEGO store"
+            },
+            {
+              "bbox": [
+                33.4,
+                635.91,
+                275.05,
+                648.41
+              ],
+              "confidence": null,
+              "text": "SUBSCRIBE TO DIGITAL MARKETING EMAILS"
+            },
+            {
+              "bbox": [
+                33.4,
+                649.31,
+                202.14,
+                661.82
+              ],
+              "confidence": null,
+              "text": "Subscribe to digital marketing emails"
+            },
+            {
+              "bbox": [
+                202.14,
+                650.86,
+                285.11,
+                661.37
+              ],
+              "confidence": null,
+              "text": "Your email address"
+            },
+            {
+              "bbox": [
+                332.67,
+                650.86,
+                374.5,
+                661.37
+              ],
+              "confidence": null,
+              "text": "Subscribe"
             }
           ],
-          "text": "Sitemap"
+          "text": "Gift cards Sitemap Find inspiration LEGO catalogs Find a LEGO store SUBSCRIBE TO DIGITAL MARKETING EMAILS Subscribe to digital marketing emails Your email address Subscribe"
         },
         {
           "bbox": [
-            12.0,
-            27.52,
-            89.04,
-            38.02
+            33.4,
+            687.42,
+            76.99,
+            699.93
           ],
           "block_type": "text",
           "confidence": null,
@@ -59181,130 +59382,10 @@
           "spans": [
             {
               "bbox": [
-                12.0,
-                27.52,
-                89.04,
-                38.02
-              ],
-              "confidence": null,
-              "text": "Find inspiration"
-            }
-          ],
-          "text": "Find inspiration"
-        },
-        {
-          "bbox": [
-            12.0,
-            52.27,
-            85.21,
-            62.77
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 2,
-          "spans": [
-            {
-              "bbox": [
-                12.0,
-                52.27,
-                85.21,
-                62.77
-              ],
-              "confidence": null,
-              "text": "LEGO catalogs"
-            }
-          ],
-          "text": "LEGO catalogs"
-        },
-        {
-          "bbox": [
-            12.0,
-            77.02,
-            101.35,
-            87.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 3,
-          "spans": [
-            {
-              "bbox": [
-                12.0,
-                77.02,
-                101.35,
-                87.52
-              ],
-              "confidence": null,
-              "text": "Find a LEGO store"
-            }
-          ],
-          "text": "Find a LEGO store"
-        },
-        {
-          "bbox": [
-            12.0,
-            117.8,
-            257.12,
-            129.8
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 4,
-          "spans": [
-            {
-              "bbox": [
-                12.0,
-                117.8,
-                257.12,
-                129.8
-              ],
-              "confidence": null,
-              "text": "SUBSCRIBE TO DIGITAL MARKETING EMAILS"
-            }
-          ],
-          "text": "SUBSCRIBE TO DIGITAL MARKETING EMAILS"
-        },
-        {
-          "bbox": [
-            174.0,
-            155.77,
-            223.14,
-            166.27
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 5,
-          "spans": [
-            {
-              "bbox": [
-                174.0,
-                155.77,
-                223.14,
-                166.27
-              ],
-              "confidence": null,
-              "text": "Subscribe"
-            }
-          ],
-          "text": "Subscribe"
-        },
-        {
-          "bbox": [
-            24.0,
-            223.84,
-            82.37,
-            237.34
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 6,
-          "spans": [
-            {
-              "bbox": [
-                24.0,
-                223.84,
-                82.37,
-                237.34
+                33.4,
+                687.42,
+                76.99,
+                699.93
               ],
               "confidence": null,
               "text": "About Us"
@@ -59314,21 +59395,144 @@
         },
         {
           "bbox": [
-            24.0,
-            274.84,
-            75.42,
-            288.34
+            33.4,
+            722.71,
+            142.85,
+            760.62
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 7,
+          "order": 2,
           "spans": [
             {
               "bbox": [
-                24.0,
-                274.84,
-                75.42,
-                288.34
+                33.4,
+                722.71,
+                142.85,
+                735.22
+              ],
+              "confidence": null,
+              "text": "About the LEGO Group"
+            },
+            {
+              "bbox": [
+                33.4,
+                735.41,
+                98.11,
+                747.92
+              ],
+              "confidence": null,
+              "text": "LEGO® news"
+            },
+            {
+              "bbox": [
+                33.4,
+                748.12,
+                95.51,
+                760.62
+              ],
+              "confidence": null,
+              "text": "Sustainability"
+            }
+          ],
+          "text": "About the LEGO Group LEGO® news Sustainability"
+        }
+      ],
+      "text_method": "native",
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "image_path": "data/cache/complementary/XLR-005-S002/pages/page-5.png",
+      "image_sha256": "a72619d87d62227f9948c71e4180c3a855180f1619aefd253feb8795a2319d71",
+      "layer_id": "XLR-005-S002#p005",
+      "locator": {
+        "bbox": [
+          0.0,
+          0.0,
+          612.0,
+          792.0
+        ],
+        "layer": "page",
+        "page": 5
+      },
+      "page": 5,
+      "review_state": "needs_review",
+      "snapshot_id": "XLR-005-S002",
+      "source_id": "XLR-005",
+      "text": "Supply chain transparency statement LEGO product certification LEGO jobs LEGO Compliance Line\nSupport\nContact us Find building instructions Replacement parts LEGO® Delivery & Shipping LEGO® Returns Payment methods Terms & conditions Product recalls\nAttractions\nLEGO® Attractions LEGOLAND® Parks LEGOLAND Discovery Centers\nMore From Us\nLEGO® Magazine (FREE) LEGO Education LEGO Ideas LEGO Foundation Affiliate program Student & exclusive offers LEGO braille bricks\nFOLLOW US\nPrivacy policyCookiesLegal noticeTerms of useDigital wellbeingAccessibility Cookie Settings\nDo not sell/share my personal information LEGO System A/S, DK-7190 Billund, Denmark. Must be 18 years or older to purchase online. LEGO, the LEGO logo, the Minifigure, DUPLO, the FRIENDS logo, the MINIFIGURES logo, DREAMZzz, NINJAGO, VIDIYO and MINDSTORMS are trademarks of the LEGO Group. ©2026 The LEGO Group. All rights reserved. Use of this site signifies your agreement to the Terms of Use.",
+      "text_blocks": [
+        {
+          "bbox": [
+            33.4,
+            27.57,
+            199.29,
+            78.18
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 0,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                27.57,
+                199.29,
+                40.07
+              ],
+              "confidence": null,
+              "text": "Supply chain transparency statement"
+            },
+            {
+              "bbox": [
+                33.4,
+                40.27,
+                158.2,
+                52.78
+              ],
+              "confidence": null,
+              "text": "LEGO product certification"
+            },
+            {
+              "bbox": [
+                33.4,
+                52.97,
+                85.15,
+                65.48
+              ],
+              "confidence": null,
+              "text": "LEGO jobs"
+            },
+            {
+              "bbox": [
+                33.4,
+                65.68,
+                144.42,
+                78.18
+              ],
+              "confidence": null,
+              "text": "LEGO Compliance Line"
+            }
+          ],
+          "text": "Supply chain transparency statement LEGO product certification LEGO jobs LEGO Compliance Line"
+        },
+        {
+          "bbox": [
+            33.4,
+            113.67,
+            69.16,
+            126.17
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 1,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                113.67,
+                69.16,
+                126.17
               ],
               "confidence": null,
               "text": "Support"
@@ -59338,21 +59542,115 @@
         },
         {
           "bbox": [
-            24.0,
-            325.84,
-            94.71,
-            339.34
+            33.4,
+            148.95,
+            169.63,
+            250.38
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 8,
+          "order": 2,
           "spans": [
             {
               "bbox": [
-                24.0,
-                325.84,
-                94.71,
-                339.34
+                33.4,
+                148.95,
+                81.39,
+                161.46
+              ],
+              "confidence": null,
+              "text": "Contact us"
+            },
+            {
+              "bbox": [
+                33.4,
+                161.66,
+                150.1,
+                174.16
+              ],
+              "confidence": null,
+              "text": "Find building instructions"
+            },
+            {
+              "bbox": [
+                33.4,
+                174.36,
+                117.12,
+                186.86
+              ],
+              "confidence": null,
+              "text": "Replacement parts"
+            },
+            {
+              "bbox": [
+                33.4,
+                187.06,
+                169.63,
+                199.57
+              ],
+              "confidence": null,
+              "text": "LEGO® Delivery & Shipping"
+            },
+            {
+              "bbox": [
+                33.4,
+                199.77,
+                110.03,
+                212.27
+              ],
+              "confidence": null,
+              "text": "LEGO® Returns"
+            },
+            {
+              "bbox": [
+                33.4,
+                212.47,
+                114.01,
+                224.97
+              ],
+              "confidence": null,
+              "text": "Payment methods"
+            },
+            {
+              "bbox": [
+                33.4,
+                225.17,
+                122.94,
+                237.68
+              ],
+              "confidence": null,
+              "text": "Terms & conditions"
+            },
+            {
+              "bbox": [
+                33.4,
+                237.88,
+                100.82,
+                250.38
+              ],
+              "confidence": null,
+              "text": "Product recalls"
+            }
+          ],
+          "text": "Contact us Find building instructions Replacement parts LEGO® Delivery & Shipping LEGO® Returns Payment methods Terms & conditions Product recalls"
+        },
+        {
+          "bbox": [
+            33.4,
+            285.86,
+            83.58,
+            298.37
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 3,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                285.86,
+                83.58,
+                298.37
               ],
               "confidence": null,
               "text": "Attractions"
@@ -59362,21 +59660,65 @@
         },
         {
           "bbox": [
-            24.0,
-            376.84,
-            111.16,
-            390.34
+            33.4,
+            321.15,
+            181.41,
+            359.06
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 9,
+          "order": 4,
           "spans": [
             {
               "bbox": [
-                24.0,
-                376.84,
-                111.16,
-                390.34
+                33.4,
+                321.15,
+                124.46,
+                333.66
+              ],
+              "confidence": null,
+              "text": "LEGO® Attractions"
+            },
+            {
+              "bbox": [
+                33.4,
+                333.85,
+                131.35,
+                346.36
+              ],
+              "confidence": null,
+              "text": "LEGOLAND® Parks"
+            },
+            {
+              "bbox": [
+                33.4,
+                346.56,
+                181.41,
+                359.06
+              ],
+              "confidence": null,
+              "text": "LEGOLAND Discovery Centers"
+            }
+          ],
+          "text": "LEGO® Attractions LEGOLAND® Parks LEGOLAND Discovery Centers"
+        },
+        {
+          "bbox": [
+            33.4,
+            394.55,
+            100.51,
+            407.05
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 5,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                394.55,
+                100.51,
+                407.05
               ],
               "confidence": null,
               "text": "More From Us"
@@ -59386,21 +59728,105 @@
         },
         {
           "bbox": [
-            12.0,
-            435.8,
-            79.42,
-            447.8
+            33.4,
+            429.83,
+            157.38,
+            518.56
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 10,
+          "order": 6,
           "spans": [
             {
               "bbox": [
-                12.0,
-                435.8,
-                79.42,
-                447.8
+                33.4,
+                429.83,
+                157.38,
+                442.34
+              ],
+              "confidence": null,
+              "text": "LEGO® Magazine (FREE)"
+            },
+            {
+              "bbox": [
+                33.4,
+                442.54,
+                112.11,
+                455.04
+              ],
+              "confidence": null,
+              "text": "LEGO Education"
+            },
+            {
+              "bbox": [
+                33.4,
+                455.24,
+                90.15,
+                467.74
+              ],
+              "confidence": null,
+              "text": "LEGO Ideas"
+            },
+            {
+              "bbox": [
+                33.4,
+                467.94,
+                117.77,
+                480.45
+              ],
+              "confidence": null,
+              "text": "LEGO Foundation"
+            },
+            {
+              "bbox": [
+                33.4,
+                480.65,
+                112.53,
+                493.15
+              ],
+              "confidence": null,
+              "text": "Affiliate program"
+            },
+            {
+              "bbox": [
+                33.4,
+                493.35,
+                153.92,
+                505.85
+              ],
+              "confidence": null,
+              "text": "Student & exclusive offers"
+            },
+            {
+              "bbox": [
+                33.4,
+                506.05,
+                125.59,
+                518.56
+              ],
+              "confidence": null,
+              "text": "LEGO braille bricks"
+            }
+          ],
+          "text": "LEGO® Magazine (FREE) LEGO Education LEGO Ideas LEGO Foundation Affiliate program Student & exclusive offers LEGO braille bricks"
+        },
+        {
+          "bbox": [
+            33.4,
+            543.87,
+            112.76,
+            558.49
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 7,
+          "spans": [
+            {
+              "bbox": [
+                33.4,
+                543.87,
+                112.76,
+                558.49
               ],
               "confidence": null,
               "text": "FOLLOW US"
@@ -59410,211 +59836,105 @@
         },
         {
           "bbox": [
-            12.0,
-            506.77,
-            542.79,
-            517.27
+            33.4,
+            584.39,
+            459.45,
+            596.89
           ],
           "block_type": "text",
           "confidence": null,
-          "order": 11,
+          "order": 8,
           "spans": [
             {
               "bbox": [
-                12.0,
-                506.77,
-                81.77,
-                517.27
+                33.4,
+                584.39,
+                387.92,
+                596.89
               ],
               "confidence": null,
-              "text": "Privacy policy"
+              "text": "Privacy policyCookiesLegal noticeTerms of useDigital wellbeingAccessibility"
             },
             {
               "bbox": [
-                111.88,
-                506.77,
-                151.78,
-                517.27
-              ],
-              "confidence": null,
-              "text": "Cookies"
-            },
-            {
-              "bbox": [
-                181.89,
-                506.77,
-                243.3,
-                517.27
-              ],
-              "confidence": null,
-              "text": "Legal notice"
-            },
-            {
-              "bbox": [
-                273.41,
-                506.77,
-                335.97,
-                517.27
-              ],
-              "confidence": null,
-              "text": "Terms of use"
-            },
-            {
-              "bbox": [
-                366.08,
-                506.77,
-                450.35,
-                517.27
-              ],
-              "confidence": null,
-              "text": "Digital wellbeing"
-            },
-            {
-              "bbox": [
-                480.47,
-                506.77,
-                542.79,
-                517.27
-              ],
-              "confidence": null,
-              "text": "Accessibility"
-            }
-          ],
-          "text": "Privacy policy Cookies Legal notice Terms of use Digital wellbeing Accessibility"
-        },
-        {
-          "bbox": [
-            22.5,
-            542.02,
-            363.72,
-            552.52
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 12,
-          "spans": [
-            {
-              "bbox": [
-                22.5,
-                542.02,
-                101.47,
-                552.52
+                393.56,
+                585.23,
+                459.45,
+                595.74
               ],
               "confidence": null,
               "text": "Cookie Settings"
-            },
+            }
+          ],
+          "text": "Privacy policyCookiesLegal noticeTerms of useDigital wellbeingAccessibility Cookie Settings"
+        },
+        {
+          "bbox": [
+            33.4,
+            600.05,
+            572.83,
+            663.23
+          ],
+          "block_type": "text",
+          "confidence": null,
+          "order": 9,
+          "spans": [
             {
               "bbox": [
-                152.58,
-                542.02,
-                363.72,
-                552.52
+                39.04,
+                600.05,
+                212.64,
+                610.56
               ],
               "confidence": null,
               "text": "Do not sell/share my personal information"
-            }
-          ],
-          "text": "Cookie Settings Do not sell/share my personal information"
-        },
-        {
-          "bbox": [
-            12.0,
-            586.73,
-            554.73,
-            595.73
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 13,
-          "spans": [
+            },
             {
               "bbox": [
-                12.0,
-                586.73,
-                554.73,
-                595.73
+                33.4,
+                612.62,
+                572.83,
+                625.12
               ],
               "confidence": null,
-              "text": "LEGO System A/S, DK-7190 Billund, Denmark. Must be 18 years or older to purchase online. LEGO, the LEGO logo, the Minifigure,"
-            }
-          ],
-          "text": "LEGO System A/S, DK-7190 Billund, Denmark. Must be 18 years or older to purchase online. LEGO, the LEGO logo, the Minifigure,"
-        },
-        {
-          "bbox": [
-            12.0,
-            602.48,
-            576.39,
-            611.48
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 14,
-          "spans": [
+              "text": "LEGO System A/S, DK-7190 Billund, Denmark. Must be 18 years or older to purchase online. LEGO, the LEGO logo,"
+            },
             {
               "bbox": [
-                12.0,
-                602.48,
-                576.39,
-                611.48
+                33.4,
+                625.32,
+                534.99,
+                637.82
               ],
               "confidence": null,
-              "text": "DUPLO, the FRIENDS logo, the MINIFIGURES logo, DREAMZzz, NINJAGO, VIDIYO and MINDSTORMS are trademarks of the LEGO Group."
-            }
-          ],
-          "text": "DUPLO, the FRIENDS logo, the MINIFIGURES logo, DREAMZzz, NINJAGO, VIDIYO and MINDSTORMS are trademarks of the LEGO Group."
-        },
-        {
-          "bbox": [
-            12.0,
-            618.23,
-            456.97,
-            627.23
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 15,
-          "spans": [
+              "text": "the Minifigure, DUPLO, the FRIENDS logo, the MINIFIGURES logo, DREAMZzz, NINJAGO, VIDIYO and"
+            },
             {
               "bbox": [
-                12.0,
-                618.23,
-                456.97,
-                627.23
+                33.4,
+                638.02,
+                555.25,
+                650.53
               ],
               "confidence": null,
-              "text": "©2026 The LEGO Group. All rights reserved. Use of this site signifies your agreement to the Terms of Use."
-            }
-          ],
-          "text": "©2026 The LEGO Group. All rights reserved. Use of this site signifies your agreement to the Terms of Use."
-        },
-        {
-          "bbox": [
-            28.5,
-            155.3,
-            133.06,
-            167.3
-          ],
-          "block_type": "text",
-          "confidence": null,
-          "order": 16,
-          "spans": [
+              "text": "MINDSTORMS are trademarks of the LEGO Group. ©2026 The LEGO Group. All rights reserved. Use of this site"
+            },
             {
               "bbox": [
-                28.5,
-                155.3,
-                133.06,
-                167.3
+                33.4,
+                650.73,
+                239.36,
+                663.23
               ],
               "confidence": null,
-              "text": "Your email address"
+              "text": "signifies your agreement to the Terms of Use."
             }
           ],
-          "text": "Your email address"
+          "text": "Do not sell/share my personal information LEGO System A/S, DK-7190 Billund, Denmark. Must be 18 years or older to purchase online. LEGO, the LEGO logo, the Minifigure, DUPLO, the FRIENDS logo, the MINIFIGURES logo, DREAMZzz, NINJAGO, VIDIYO and MINDSTORMS are trademarks of the LEGO Group. ©2026 The LEGO Group. All rights reserved. Use of this site signifies your agreement to the Terms of Use."
         }
       ],
       "text_method": "native",
-      "width": 595.9199829101562
+      "width": 612.0
     },
     {
       "height": 842.8800048828125,
@@ -110854,13 +111174,13 @@
         653.0
       ],
       "bbox_normalized": [
-        0.057055,
-        0.694049,
-        0.211438,
-        0.774725
+        0.055556,
+        0.738636,
+        0.205882,
+        0.824495
       ],
       "description_id": "XLR-005-S002#p001#desc",
-      "image_sha256": "6e1061a450c109c84e340d0942c9b4ac7e3c4b7f74027d738bb68735fcf7ea38",
+      "image_sha256": "16e5b71a5e7f3597b4fdfdf5cf2140195e8daa4df9b2ef5ec18b5e075a34badd",
       "label": "Playful Cities Challenge thumbnail",
       "layer_id": "XLR-005-S002#p001",
       "locator": {
@@ -110890,13 +111210,13 @@
         268.0
       ],
       "bbox_normalized": [
-        0.058733,
-        0.187453,
-        0.243321,
-        0.317957
+        0.05719,
+        0.199495,
+        0.236928,
+        0.338384
       ],
       "description_id": "XLR-005-S002#p002#desc",
-      "image_sha256": "68c1c908bc0c7f98cd2e7e7baca5afd093059fb02f82e3065fa1775c61fa24a2",
+      "image_sha256": "ffcf41fa47dd52dc1cf89f096980fef6e7f41ad01e5d399a1b27fe73263bff31",
       "label": "Designing Places for People thumbnail",
       "layer_id": "XLR-005-S002#p002",
       "locator": {
@@ -110926,13 +111246,13 @@
         667.0
       ],
       "bbox_normalized": [
-        0.058733,
-        0.66083,
-        0.243321,
-        0.791334
+        0.05719,
+        0.703283,
+        0.236928,
+        0.842172
       ],
       "description_id": "XLR-005-S002#p002#desc",
-      "image_sha256": "68c1c908bc0c7f98cd2e7e7baca5afd093059fb02f82e3065fa1775c61fa24a2",
+      "image_sha256": "ffcf41fa47dd52dc1cf89f096980fef6e7f41ad01e5d399a1b27fe73263bff31",
       "label": "Playful Schools Challenge thumbnail",
       "layer_id": "XLR-005-S002#p002",
       "locator": {
@@ -111993,7 +112313,7 @@
       "media_type": "text/html",
       "page_count": 5,
       "prepared_pdf_path": "data/cache/complementary/XLR-005-S002/prepared.pdf",
-      "prepared_pdf_sha256": "44603ab7b3417b3a90a44fe18bcd6fd74511887f8d888c2cde935f426304c26b",
+      "prepared_pdf_sha256": "898cc629cc4324c46db1e273569440a0306be14a0bda106fca57a0011df65603",
       "snapshot_id": "XLR-005-S002",
       "source_id": "XLR-005",
       "storage": "metadata_only"
@@ -112050,9 +112370,9 @@
     "region_count": 103,
     "reviewed_descriptions": 0,
     "snapshot_count": 9,
-    "text_block_count": 2835,
+    "text_block_count": 2845,
     "text_missing_layers": 1,
-    "text_span_count": 5956,
+    "text_span_count": 5974,
     "unique_asset_hashes": 106
   }
 }
