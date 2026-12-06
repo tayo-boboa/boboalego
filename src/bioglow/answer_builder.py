@@ -794,6 +794,9 @@ def _generic_claims(
         hits = index.hybrid_search(query, filters=filters, final_limit=16, max_per_doc=3)
         for hit in hits:
             metadata = hit.metadata
+            hit_session = str(metadata.get("session_id") or "") or None
+            if session_id and hit_session and hit_session != session_id:
+                continue
             supplemental = bool(
                 metadata.get("supplemental")
                 or metadata.get("source_kind") == "supplemental"
@@ -858,7 +861,7 @@ def _generic_claims(
     scored.sort(key=lambda item: (item[5], -item[0], item[1]))
     claims: list[Claim] = []
     candidates: list[Candidate] = []
-    top = scored[0][0] if scored else 0.0
+    top = max((item[0] for item in scored), default=0.0)
     if top < CANDIDATE_THRESHOLD:
         return (), (), 0.0
     for (

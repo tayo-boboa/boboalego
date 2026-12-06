@@ -1,0 +1,1301 @@
+{
+  "entries": [
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-1-1",
+        "outcome-1-2",
+        "outcome-1-3"
+      ],
+      "expect_any": [
+        "session-1"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-1-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 1 outcomes?",
+      "session": "session-1"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-1-1",
+        "activity-1-1#t01",
+        "activity-1-1#t02",
+        "activity-1-1#t03",
+        "activity-1-1#t04"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-1-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 1 Activity 1 ask?",
+      "session": "session-1"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-1-2",
+        "activity-1-2#t01",
+        "activity-1-2#t02"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-1-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 1 Activity 2 ask?",
+      "session": "session-1"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-text-1#p002-step01.1",
+        "build-text-1#p002-step01.2",
+        "build-text-1#p002-step02",
+        "build-text-1#p002-step03.1",
+        "build-text-1#p002-step03.2",
+        "build-text-1#p002-step04.1",
+        "build-text-1#p002-step04.2",
+        "build-text-1#p002-step05.1",
+        "build-text-1#p002-step05.2",
+        "build-text-1#p002-step05.3",
+        "build-text-1#p002-step06.1",
+        "build-text-1#p002-step06.2",
+        "build-text-1#p003-step06.3",
+        "build-text-1#p003-step06.4",
+        "build-text-1#p003-step07.1",
+        "build-text-1#p003-step07.2",
+        "build-text-1#p003-step08.1",
+        "build-text-1#p003-step08.2",
+        "build-text-1#p003-step09.1",
+        "build-text-1#p003-step09.2",
+        "build-text-1#p003-step09.3",
+        "build-text-1#p003-step10.1",
+        "build-text-1#p003-step10.2",
+        "build-text-1#p003-step10.3",
+        "build-text-1#p003-step10.4",
+        "build-text-1#p003-step10.5",
+        "build-text-1#p003-step11.1",
+        "build-text-1#p004-step11.2",
+        "build-text-1#p004-step12",
+        "build-text-1#p004-step13",
+        "build-text-1#p004-step14",
+        "build-text-1#p004-step15",
+        "build-text-1#p004-step16",
+        "build-text-1#p004-step17.1",
+        "build-text-1#p004-step17.2",
+        "build-text-1#p004-step18",
+        "build-text-1#p004-step19",
+        "build-text-1#p004-step20.1",
+        "build-text-1#p004-step20.2",
+        "build-text-1#p004-step21.1",
+        "build-text-1#p004-step21.2",
+        "build-text-1#p005-step21.3",
+        "build-text-1#p005-step21.4",
+        "build-text-1#p005-step22.1",
+        "build-text-1#p005-step22.2",
+        "build-text-1#p005-step22.3",
+        "build-text-1#p005-step22.4",
+        "build-text-1#p005-step23",
+        "build-text-1#p005-step24",
+        "build-text-1#p005-step25",
+        "build-text-1#p005-step26.1",
+        "build-text-1#p005-step26.2",
+        "build-text-1#p005-step26.3",
+        "build-text-1#p005-step26.4",
+        "build-text-1#p005-step27",
+        "build-text-1#p005-step28",
+        "build-text-1#p006-step29",
+        "build-text-1#p006-step30.1",
+        "build-text-1#p006-step30.2",
+        "build-text-1#p006-step31.1",
+        "build-text-1#p006-step31.2",
+        "build-text-1#p006-step32",
+        "build-text-1#p006-step33",
+        "build-text-1#p006-step34.1",
+        "build-text-1#p006-step34.2",
+        "build-text-1#p006-step35.1",
+        "build-text-1#p006-step35.2",
+        "build-text-1#p006-step36",
+        "build-text-1#p006-step37",
+        "build-text-1#p006-step38.1",
+        "build-text-1#p006-step38.2",
+        "build-text-1#p006-step39",
+        "build-text-1#p006-step40",
+        "build-text-1#p007-step41.1",
+        "build-text-1#p007-step41.2",
+        "build-text-1#p007-step42",
+        "build-text-1#p007-step43",
+        "build-text-1#p007-step44",
+        "build-text-1#p007-step45",
+        "build-text-1#p007-step46.1",
+        "build-text-1#p007-step46.2",
+        "build-text-1#p007-step47.1",
+        "build-text-1#p007-step47.2",
+        "build-text-1#p007-step48.1",
+        "build-text-1#p007-step48.2",
+        "build-text-1#p007-step49",
+        "build-text-1#p007-step50.1",
+        "build-text-1#p007-step50.2",
+        "build-text-1#p007-step50.3",
+        "build-text-1#p007-step51",
+        "build-text-1#p008-step52.1",
+        "build-text-1#p008-step52.2",
+        "build-text-1#p008-step53",
+        "build-text-1#p008-step54",
+        "build-text-1#p008-step55.1",
+        "build-text-1#p008-step55.2",
+        "build-text-1#p008-step56",
+        "build-text-1#p008-step57",
+        "build-text-1#p008-step58",
+        "build-text-1#p008-step59",
+        "build-text-1#p008-step60.1",
+        "build-text-1#p008-step60.2",
+        "build-text-1#p008-step60.3",
+        "build-text-1#p008-step60.4",
+        "build-text-1#p009-step61",
+        "build-text-1#p009-step62.1",
+        "build-text-1#p009-step62.2",
+        "build-text-1#p009-step62.3",
+        "build-text-1#p009-step63"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-1-activity-2-build",
+      "include_supplements": false,
+      "question": "What does Session 1 Activity 2 build?",
+      "session": "session-1"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-1-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-1-activity-1-no-build",
+      "include_supplements": false,
+      "question": "What does Session 1 Activity 1 build?",
+      "session": "session-1"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-6-2",
+        "build-text-2#p016-step01.1-hub-and-sensor-frame"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-1-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the research device in Session 1?",
+      "session": "session-1"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-2-1",
+        "outcome-2-2"
+      ],
+      "expect_any": [
+        "session-2"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-2-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 2 outcomes?",
+      "session": "session-2"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-2-1",
+        "activity-2-1#t01",
+        "activity-2-1#t02",
+        "activity-2-1#t03",
+        "activity-2-1#t04",
+        "activity-2-1#t05",
+        "activity-2-1#t06"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-2-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 2 Activity 1 ask?",
+      "session": "session-2"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-2-2",
+        "activity-2-2#t01",
+        "activity-2-2#t02",
+        "activity-2-2#t03"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-2-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 2 Activity 2 ask?",
+      "session": "session-2"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-text-2#p003-step01.1-black-and-white-flying-creature",
+        "build-text-2#p003-step01.2-black-and-white-flying-creature",
+        "build-text-2#p003-step02-black-and-white-flying-creature",
+        "build-text-2#p003-step03-black-and-white-flying-creature",
+        "build-text-2#p003-step04.1-black-and-white-flying-creature",
+        "build-text-2#p003-step04.2-black-and-white-flying-creature",
+        "build-text-2#p003-step04.3-black-and-white-flying-creature",
+        "build-text-2#p004-step05.1-black-and-white-flying-creature",
+        "build-text-2#p004-step05.2-black-and-white-flying-creature",
+        "build-text-2#p004-step06.1-black-and-white-flying-creature",
+        "build-text-2#p004-step06.2-black-and-white-flying-creature",
+        "build-text-2#p004-step06.3-black-and-white-flying-creature",
+        "build-text-2#p004-step07.1-black-and-white-flying-creature",
+        "build-text-2#p004-step07.2-black-and-white-flying-creature",
+        "build-text-2#p004-step08-black-and-white-flying-creature",
+        "build-text-2#p004-step09.1.1-black-and-white-flying-creature",
+        "build-text-2#p004-step09.1.2-black-and-white-flying-creature",
+        "build-text-2#p004-step09.2.1-black-and-white-flying-creature",
+        "build-text-2#p004-step09.2.2-black-and-white-flying-creature",
+        "build-text-2#p004-step09.3-black-and-white-flying-creature",
+        "build-text-2#p004-step09.4-black-and-white-flying-creature",
+        "build-text-2#p004-step10.1-black-and-white-flying-creature",
+        "build-text-2#p004-step10.2-black-and-white-flying-creature",
+        "build-text-2#p004-step11-black-and-white-flying-creature",
+        "build-text-2#p004-step12.1-black-and-white-flying-creature",
+        "build-text-2#p005-step12.2-black-and-white-flying-creature",
+        "build-text-2#p005-step12.3-black-and-white-flying-creature",
+        "build-text-2#p005-step13.1-black-and-white-flying-creature",
+        "build-text-2#p005-step13.2-black-and-white-flying-creature",
+        "build-text-2#p005-step14-black-and-white-flying-creature",
+        "build-text-2#p005-step15-black-and-white-flying-creature",
+        "build-text-2#p005-step16.1-black-and-white-flying-creature",
+        "build-text-2#p005-step16.2-black-and-white-flying-creature",
+        "build-text-2#p005-step17-black-and-white-flying-creature",
+        "build-text-2#p005-step18-black-and-white-flying-creature",
+        "build-text-2#p005-step19.1.1-black-and-white-flying-creature",
+        "build-text-2#p005-step19.1.2-black-and-white-flying-creature",
+        "build-text-2#p005-step19.2-black-and-white-flying-creature",
+        "build-text-2#p005-step19.3-black-and-white-flying-creature",
+        "build-text-2#p005-step19.4-black-and-white-flying-creature",
+        "build-text-2#p005-step19.5-black-and-white-flying-creature",
+        "build-text-2#p005-step20.1.1-black-and-white-flying-creature",
+        "build-text-2#p005-step20.1.2-black-and-white-flying-creature",
+        "build-text-2#p005-step20.2-black-and-white-flying-creature",
+        "build-text-2#p005-step20.3-black-and-white-flying-creature",
+        "build-text-2#p006-step01.1-colorful-flying-creature",
+        "build-text-2#p006-step01.2-colorful-flying-creature",
+        "build-text-2#p006-step02.1-colorful-flying-creature",
+        "build-text-2#p006-step02.2-colorful-flying-creature",
+        "build-text-2#p006-step02.3-colorful-flying-creature",
+        "build-text-2#p006-step02.4-colorful-flying-creature",
+        "build-text-2#p006-step03.1-colorful-flying-creature",
+        "build-text-2#p006-step03.2-colorful-flying-creature",
+        "build-text-2#p006-step04-colorful-flying-creature",
+        "build-text-2#p006-step05-colorful-flying-creature",
+        "build-text-2#p006-step06.1.1-colorful-flying-creature",
+        "build-text-2#p006-step06.1.2-colorful-flying-creature",
+        "build-text-2#p006-step06.2.1-colorful-flying-creature",
+        "build-text-2#p006-step21.1.1-black-and-white-flying-creature",
+        "build-text-2#p006-step21.1.2-black-and-white-flying-creature",
+        "build-text-2#p006-step21.2-black-and-white-flying-creature",
+        "build-text-2#p006-step21.3-black-and-white-flying-creature",
+        "build-text-2#p007-step06.2.2-colorful-flying-creature",
+        "build-text-2#p007-step06.3-colorful-flying-creature",
+        "build-text-2#p007-step06.4-colorful-flying-creature",
+        "build-text-2#p007-step06.5-colorful-flying-creature",
+        "build-text-2#p007-step07.1.1-colorful-flying-creature",
+        "build-text-2#p007-step07.1.2-colorful-flying-creature",
+        "build-text-2#p007-step07.2-colorful-flying-creature",
+        "build-text-2#p007-step07.3-colorful-flying-creature",
+        "build-text-2#p007-step07.4-colorful-flying-creature",
+        "build-text-2#p007-step08.1.1-colorful-flying-creature",
+        "build-text-2#p007-step08.1.2-colorful-flying-creature",
+        "build-text-2#p007-step08.2-colorful-flying-creature",
+        "build-text-2#p007-step08.3-colorful-flying-creature",
+        "build-text-2#p007-step08.4-colorful-flying-creature",
+        "build-text-2#p007-step09.1.1-colorful-flying-creature",
+        "build-text-2#p007-step09.1.2-colorful-flying-creature",
+        "build-text-2#p007-step09.2-colorful-flying-creature",
+        "build-text-2#p008-step09.3-colorful-flying-creature",
+        "build-text-2#p008-step09.4-colorful-flying-creature",
+        "build-text-2#p008-step10.1-colorful-flying-creature",
+        "build-text-2#p008-step10.2-colorful-flying-creature",
+        "build-text-2#p008-step11-colorful-flying-creature",
+        "build-text-2#p008-step12-colorful-flying-creature",
+        "build-text-2#p008-step13-colorful-flying-creature",
+        "build-text-2#p008-step14.1-colorful-flying-creature",
+        "build-text-2#p008-step14.2-colorful-flying-creature",
+        "build-text-2#p008-step15.1-colorful-flying-creature",
+        "build-text-2#p008-step15.2-colorful-flying-creature",
+        "build-text-2#p008-step16.1-colorful-flying-creature",
+        "build-text-2#p008-step16.2-colorful-flying-creature",
+        "build-text-2#p008-step17-colorful-flying-creature",
+        "build-text-2#p008-step18.1-colorful-flying-creature",
+        "build-text-2#p008-step18.2-colorful-flying-creature",
+        "build-text-2#p009-step01.1-amphibious-creature",
+        "build-text-2#p009-step01.2-amphibious-creature",
+        "build-text-2#p009-step02-amphibious-creature",
+        "build-text-2#p009-step03-amphibious-creature",
+        "build-text-2#p009-step04.1-amphibious-creature",
+        "build-text-2#p009-step04.2-amphibious-creature",
+        "build-text-2#p009-step19-colorful-flying-creature",
+        "build-text-2#p009-step20-colorful-flying-creature",
+        "build-text-2#p009-step21-colorful-flying-creature",
+        "build-text-2#p009-step22.1-colorful-flying-creature",
+        "build-text-2#p009-step22.2-colorful-flying-creature",
+        "build-text-2#p009-step23.1-colorful-flying-creature",
+        "build-text-2#p009-step23.2-colorful-flying-creature",
+        "build-text-2#p009-step24.1-colorful-flying-creature",
+        "build-text-2#p009-step24.2-colorful-flying-creature",
+        "build-text-2#p009-step25-colorful-flying-creature",
+        "build-text-2#p010-step04.3-amphibious-creature",
+        "build-text-2#p010-step05-amphibious-creature",
+        "build-text-2#p010-step06-amphibious-creature",
+        "build-text-2#p010-step07-amphibious-creature",
+        "build-text-2#p010-step08.1.1-amphibious-creature",
+        "build-text-2#p010-step08.1.2-amphibious-creature",
+        "build-text-2#p010-step08.2.1-amphibious-creature",
+        "build-text-2#p010-step08.3-amphibious-creature",
+        "build-text-2#p010-step08.4.1-amphibious-creature",
+        "build-text-2#p010-step08.4.2-amphibious-creature",
+        "build-text-2#p010-step08.5-amphibious-creature",
+        "build-text-2#p010-step09.1.1-amphibious-creature",
+        "build-text-2#p010-step09.1.2-amphibious-creature",
+        "build-text-2#p010-step09.2.1-amphibious-creature",
+        "build-text-2#p010-step09.2.2-amphibious-creature",
+        "build-text-2#p010-step09.3-amphibious-creature",
+        "build-text-2#p010-step09.4.1-amphibious-creature",
+        "build-text-2#p010-step09.4.2-amphibious-creature",
+        "build-text-2#p010-step09.5-amphibious-creature",
+        "build-text-2#p011-step10.1.1-amphibious-creature",
+        "build-text-2#p011-step10.1.2-amphibious-creature",
+        "build-text-2#p011-step10.2-amphibious-creature",
+        "build-text-2#p011-step10.3.1-amphibious-creature",
+        "build-text-2#p011-step10.3.2-amphibious-creature",
+        "build-text-2#p011-step10.3.3-amphibious-creature",
+        "build-text-2#p011-step10.3.4-amphibious-creature",
+        "build-text-2#p011-step10.4-amphibious-creature",
+        "build-text-2#p011-step10.5-amphibious-creature",
+        "build-text-2#p011-step11.1-amphibious-creature",
+        "build-text-2#p011-step11.2-amphibious-creature",
+        "build-text-2#p011-step12-amphibious-creature",
+        "build-text-2#p011-step13.1-amphibious-creature",
+        "build-text-2#p011-step13.2-amphibious-creature",
+        "build-text-2#p011-step13.3-amphibious-creature",
+        "build-text-2#p011-step14-amphibious-creature",
+        "build-text-2#p011-step15-amphibious-creature",
+        "build-text-2#p012-step16.1-amphibious-creature",
+        "build-text-2#p012-step16.2-amphibious-creature",
+        "build-text-2#p012-step17.1-amphibious-creature",
+        "build-text-2#p012-step17.2-amphibious-creature",
+        "build-text-2#p012-step18-amphibious-creature",
+        "build-text-2#p012-step19-amphibious-creature",
+        "build-text-2#p012-step20.1.1-amphibious-creature",
+        "build-text-2#p012-step20.1.2-amphibious-creature",
+        "build-text-2#p012-step20.2-amphibious-creature",
+        "build-text-2#p012-step20.3-amphibious-creature",
+        "build-text-2#p012-step20.4-amphibious-creature",
+        "build-text-2#p012-step20.5-amphibious-creature"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-2-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 2 Activity 1 build?",
+      "session": "session-2"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-2-2"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-2-activity-2-no-build",
+      "include_supplements": false,
+      "question": "What does Session 2 Activity 2 build?",
+      "session": "session-2"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-1-2",
+        "build-text-1#p002-step01.1"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-2-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the tree in Session 2?",
+      "session": "session-2"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-3-1",
+        "outcome-3-2"
+      ],
+      "expect_any": [
+        "session-3"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-3-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 3 outcomes?",
+      "session": "session-3"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-3-1",
+        "activity-3-1#t01",
+        "activity-3-1#t02",
+        "activity-3-1#t03",
+        "activity-3-1#t04"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-3-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 3 Activity 1 ask?",
+      "session": "session-3"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-3-2",
+        "activity-3-2#t01",
+        "activity-3-2#t02",
+        "activity-3-2#t03"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-3-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 3 Activity 2 ask?",
+      "session": "session-3"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-s3-animal-alarm#p001-step01",
+        "build-s3-animal-alarm#p002-step02",
+        "build-s3-animal-alarm#p003-step03",
+        "build-s3-animal-alarm#p004-step04",
+        "build-s3-animal-alarm#p005-step05",
+        "build-s3-animal-alarm#p006-step06",
+        "build-s3-animal-alarm#p007-step07",
+        "build-s3-animal-alarm#p008-step08",
+        "build-s3-animal-alarm#p009-step09",
+        "build-s3-animal-alarm#p010-step10",
+        "build-s3-animal-alarm#p011-step11",
+        "build-s3-animal-alarm#p012-step12",
+        "build-s3-animal-alarm#p013-step13",
+        "build-s3-animal-alarm#p014-step14",
+        "build-s3-animal-alarm#p015-step15",
+        "build-s3-animal-alarm#p016-step16",
+        "build-s3-animal-alarm#p017-step17",
+        "build-s3-animal-alarm#p018-step18",
+        "build-s3-animal-alarm#p019-step19",
+        "build-s3-animal-alarm#p020-step20",
+        "build-s3-animal-alarm#p021-step21",
+        "build-s3-animal-alarm#p022-step22",
+        "build-s3-animal-alarm#p023-step23",
+        "build-s3-animal-alarm#p024-step24",
+        "build-s3-animal-alarm#p025-step25",
+        "build-s3-animal-alarm#p026-step26",
+        "build-s3-animal-alarm#p027-step27",
+        "build-s3-animal-alarm#p028-step28"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-3-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 3 Activity 1 build?",
+      "session": "session-3"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-3-2"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-3-activity-2-no-build",
+      "include_supplements": false,
+      "question": "What does Session 3 Activity 2 build?",
+      "session": "session-3"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-4-1",
+        "build-s4-treehouse-camp#p001-step01"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-3-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the treehouse camp in Session 3?",
+      "session": "session-3"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-4-1",
+        "outcome-4-2"
+      ],
+      "expect_any": [
+        "session-4"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-4-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 4 outcomes?",
+      "session": "session-4"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-4-1",
+        "activity-4-1#t01",
+        "activity-4-1#t02",
+        "activity-4-1#t03",
+        "activity-4-1#t04",
+        "activity-4-1#t05"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-4-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 4 Activity 1 ask?",
+      "session": "session-4"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-4-2",
+        "activity-4-2#t01",
+        "activity-4-2#t02"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-4-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 4 Activity 2 ask?",
+      "session": "session-4"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-4-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 4 Activity 1 build?",
+      "session": "session-4"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-4-2"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-4-activity-2-no-build",
+      "include_supplements": false,
+      "question": "What does Session 4 Activity 2 build?",
+      "session": "session-4"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-5-1",
+        "build-text-2#p013-step01.2-lift-research-device"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-4-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the lift platform in Session 4?",
+      "session": "session-4"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-5-1",
+        "outcome-5-2"
+      ],
+      "expect_any": [
+        "session-5"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-5-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 5 outcomes?",
+      "session": "session-5"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-5-1",
+        "activity-5-1#t01",
+        "activity-5-1#t02",
+        "activity-5-1#t03",
+        "activity-5-1#t04",
+        "activity-5-1#t05",
+        "activity-5-1#t06"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-5-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 5 Activity 1 ask?",
+      "session": "session-5"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-5-2",
+        "activity-5-2#t01",
+        "activity-5-2#t02"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-5-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 5 Activity 2 ask?",
+      "session": "session-5"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-text-2#p014-step11.2-lift-research-device"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "1× white axle",
+      "id": "core-5-parts-step-11-2",
+      "include_supplements": false,
+      "question": "Which parts does step 11.2 use in Session 5?",
+      "session": "session-5"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-5-2"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-5-activity-2-no-build",
+      "include_supplements": false,
+      "question": "What does Session 5 Activity 2 build?",
+      "session": "session-5"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-3-1",
+        "build-s3-animal-alarm#p001-step01"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-5-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the animal alarm in Session 5?",
+      "session": "session-5"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-6-1",
+        "outcome-6-2"
+      ],
+      "expect_any": [
+        "session-6"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-6-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 6 outcomes?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-6-1",
+        "activity-6-1#t01",
+        "activity-6-1#t02",
+        "activity-6-1#t03",
+        "activity-6-1#t04",
+        "activity-6-1#t05",
+        "activity-6-1#t06",
+        "activity-6-1#t07"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-6-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 6 Activity 1 ask?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-6-2",
+        "activity-6-2#t01",
+        "activity-6-2#t02",
+        "activity-6-2#t03",
+        "activity-6-2#t04",
+        "activity-6-2#t05"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-6-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 6 Activity 2 ask?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-6-3",
+        "activity-6-3#t01",
+        "activity-6-3#t02",
+        "activity-6-3#t03"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-6-challenge-tasks",
+      "include_supplements": false,
+      "question": "What does Session 6 Challenge 1 ask?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-6-activity-2-build",
+      "include_supplements": false,
+      "question": "What does Session 6 Activity 2 build?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame",
+        "build-visual-2#p059-step07"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-6-visual-sensor",
+      "include_supplements": false,
+      "question": "Which image shows the sensor attached in Session 6?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "build-text-2#p017-step05.2-hub-and-sensor-frame"
+      ],
+      "expect_any": [
+        "build-text-2#p017-step05.2-hub-and-sensor-frame#part01"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "light gray 1x6 brick",
+      "id": "core-6-parts-step-5-2",
+      "include_supplements": false,
+      "question": "Which parts does step 5.2 use in Session 6?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-6-2"
+      ],
+      "expect_any": [
+        "build-text-2#p013-step01.2-lift-research-device",
+        "build-text-2#p016-step29-lift-research-device"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "Related build — not required",
+      "id": "core-6-related-base-model",
+      "include_supplements": false,
+      "question": "What base model does the frame attach to in Session 6?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-1-2",
+        "build-text-1#p002-step01.1"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-6-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the tree in Session 6?",
+      "session": "session-6"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-7-1",
+        "outcome-7-2"
+      ],
+      "expect_any": [
+        "session-7"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-7-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 7 outcomes?",
+      "session": "session-7"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-7-1",
+        "activity-7-1#t01",
+        "activity-7-1#t02",
+        "activity-7-1#t03",
+        "activity-7-1#t04",
+        "activity-7-1#t05",
+        "activity-7-1#t06"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-7-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 7 Activity 1 ask?",
+      "session": "session-7"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-7-2",
+        "activity-7-2#t01",
+        "activity-7-2#t02",
+        "activity-7-2#t03"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-7-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 7 Activity 2 ask?",
+      "session": "session-7"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-7-3",
+        "activity-7-3#t01",
+        "activity-7-3#t02",
+        "activity-7-3#t03"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-7-challenge-tasks",
+      "include_supplements": false,
+      "question": "What does Session 7 Challenge 1 ask?",
+      "session": "session-7"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-7-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-7-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 7 Activity 1 build?",
+      "session": "session-7"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-5-1",
+        "build-text-2#p013-step01.2-lift-research-device"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-7-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the lift platform in Session 7?",
+      "session": "session-7"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-8-1",
+        "outcome-8-2"
+      ],
+      "expect_any": [
+        "session-8"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-8-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 8 outcomes?",
+      "session": "session-8"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-8-1",
+        "activity-8-1#t01",
+        "activity-8-1#t02",
+        "activity-8-1#t03",
+        "activity-8-1#t04"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-8-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 8 Activity 1 ask?",
+      "session": "session-8"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-8-2",
+        "activity-8-2#t01",
+        "activity-8-2#t02"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-8-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 8 Activity 2 ask?",
+      "session": "session-8"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-8-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-8-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 8 Activity 1 build?",
+      "session": "session-8"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-8-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-8-activity-1-no-build",
+      "include_supplements": false,
+      "question": "What does Session 8 Activity 1 build?",
+      "session": "session-8"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-1-2",
+        "build-text-1#p002-step01.1"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-8-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the tree in Session 8?",
+      "session": "session-8"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-9-1",
+        "outcome-9-2",
+        "outcome-9-3"
+      ],
+      "expect_any": [
+        "session-9"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-9-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 9 outcomes?",
+      "session": "session-9"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-9-1",
+        "activity-9-1#t01",
+        "activity-9-1#t02"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-9-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 9 Activity 1 ask?",
+      "session": "session-9"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-9-2",
+        "activity-9-2#t01",
+        "activity-9-2#t02",
+        "activity-9-2#t03"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-9-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 9 Activity 2 ask?",
+      "session": "session-9"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-9-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-9-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 9 Activity 1 build?",
+      "session": "session-9"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-9-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-9-activity-1-no-build",
+      "include_supplements": false,
+      "question": "What does Session 9 Activity 1 build?",
+      "session": "session-9"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-3-1",
+        "build-s3-animal-alarm#p001-step01"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-9-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the animal alarm in Session 9?",
+      "session": "session-9"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "outcome-10-1",
+        "outcome-10-2"
+      ],
+      "expect_any": [
+        "session-10"
+      ],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-10-outcomes",
+      "include_supplements": false,
+      "question": "What are the Session 10 outcomes?",
+      "session": "session-10"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-10-1",
+        "activity-10-1#t01",
+        "activity-10-1#t02",
+        "activity-10-1#t03",
+        "activity-10-1#t04",
+        "activity-10-1#t05",
+        "activity-10-1#t06",
+        "activity-10-1#t07",
+        "activity-10-1#t08",
+        "activity-10-1#t09",
+        "activity-10-1#t10"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-10-activity-1-tasks",
+      "include_supplements": false,
+      "question": "What does Session 10 Activity 1 ask?",
+      "session": "session-10"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-10-2",
+        "activity-10-2#t01",
+        "activity-10-2#t02"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "core-10-activity-2-tasks",
+      "include_supplements": false,
+      "question": "What does Session 10 Activity 2 ask?",
+      "session": "session-10"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-10-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-10-activity-1-build",
+      "include_supplements": false,
+      "question": "What does Session 10 Activity 1 build?",
+      "session": "session-10"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "activity-10-1"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "expect_text": "No required build",
+      "id": "core-10-activity-1-no-build",
+      "include_supplements": false,
+      "question": "What does Session 10 Activity 1 build?",
+      "session": "session-10"
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [
+        "activity-3-1",
+        "build-s3-animal-alarm#p001-step01"
+      ],
+      "expect_cross_session": true,
+      "expect_status": "refused",
+      "id": "core-10-negative",
+      "include_supplements": false,
+      "question": "What are the steps to build the animal alarm in Session 10?",
+      "session": "session-10"
+    }
+  ],
+  "schema_version": "1.0",
+  "suite": "core"
+}

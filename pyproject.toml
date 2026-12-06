@@ -50,6 +50,9 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+  "eval: end-to-end acceptance harness; run with pytest -m eval",
+]
 
 [tool.mypy]
 python_version = "3.12"
