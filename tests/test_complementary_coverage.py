@@ -328,7 +328,7 @@ class ComplementaryCoverageTests(unittest.TestCase):
     ) -> None:
         old_register = load_source_register(EXTENDED_REGISTER_PATH)
         self.assertEqual(old_register.schema_version, "1.0")
-        self.assertEqual(len(old_register.sources), 57)
+        self.assertEqual(len(old_register.sources), 74)
         self.assertEqual(old_register.source_families, ())
         self.assertEqual(old_register.snapshots, ())
 

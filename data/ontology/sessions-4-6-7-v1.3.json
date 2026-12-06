@@ -294,6 +294,38 @@
       "rights_status": "provided",
       "source_hash": "6fbb7e08e99e20cabe8c8dcbb3abe09b51a69b3d395bd9245a7e04994a041079",
       "source_id": "video-7"
+    },
+    {
+      "source_id": "build-s4-treehouse-camp",
+      "kind": "build",
+      "authority_role": "build_authority",
+      "label": "tree-camphouse-building-instruction-session4.pdf",
+      "source_hash": "046ab6fc0f4804b66eff277a4eb9817368544428955840191cb258ddb0ea2506",
+      "rights_status": "pending",
+      "approval_state": "candidate",
+      "source_type": "local_file",
+      "rights_basis": "unknown",
+      "license_id": "LEGO Education local reference only",
+      "attribution": "LEGO Education",
+      "redistribution": "not_allowed",
+      "adaptation": "permission_required",
+      "storage": "tracked"
+    },
+    {
+      "source_id": "lesson-s4-treehouse-camp",
+      "kind": "guide",
+      "authority_role": "instructional_delivery",
+      "label": "treehouse-camphouse-lesson-session4.pdf",
+      "source_hash": "98efbe7497e4448202702c2ddf7fc3c894f4f0cb927affe6e02bd227b596a92c",
+      "rights_status": "pending",
+      "approval_state": "candidate",
+      "source_type": "local_file",
+      "rights_basis": "unknown",
+      "license_id": "LEGO Education local reference only",
+      "attribution": "LEGO Education",
+      "redistribution": "not_allowed",
+      "adaptation": "permission_required",
+      "storage": "tracked"
     }
   ],
   "supplemental_registry_refs": [

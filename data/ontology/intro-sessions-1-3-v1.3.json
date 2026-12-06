@@ -336,6 +336,38 @@
       "rights_status": "provided",
       "source_hash": "636f1a9ebf1b156ad10cc4646a04852a18c192ec3cc827d28fa479e5ad30ef85",
       "source_id": "video-3"
+    },
+    {
+      "source_id": "build-s3-animal-alarm",
+      "kind": "build",
+      "authority_role": "build_authority",
+      "label": "animal-alarm-building-instruction-session3.pdf",
+      "source_hash": "d9aab1bf72e3b1f75389f83d382c8ddfa656a002cc145fb32ad2dfd01d9b7b53",
+      "rights_status": "pending",
+      "approval_state": "candidate",
+      "source_type": "local_file",
+      "rights_basis": "unknown",
+      "license_id": "LEGO Education local reference only",
+      "attribution": "LEGO Education",
+      "redistribution": "not_allowed",
+      "adaptation": "permission_required",
+      "storage": "tracked"
+    },
+    {
+      "source_id": "lesson-s3-animal-alarm",
+      "kind": "guide",
+      "authority_role": "instructional_delivery",
+      "label": "animal-alarm-lesson-session3.pdf",
+      "source_hash": "4166ccb8bc19faf2ae34ad704221860e58d50fc641168c05afe23a72d7047aff",
+      "rights_status": "pending",
+      "approval_state": "candidate",
+      "source_type": "local_file",
+      "rights_basis": "unknown",
+      "license_id": "LEGO Education local reference only",
+      "attribution": "LEGO Education",
+      "redistribution": "not_allowed",
+      "adaptation": "permission_required",
+      "storage": "tracked"
     }
   ],
   "supplemental_registry_refs": [

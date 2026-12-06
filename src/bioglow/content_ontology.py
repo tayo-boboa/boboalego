@@ -64,6 +64,19 @@ REVIEW_STATES = frozenset(
         "uncategorized",
     }
 )
+SESSIONLESS_REASONS = frozenset(
+    {"supplemental", "program_intro", "cross_session", "unassigned"}
+)
+ACTIVITY_KINDS = frozenset({"curriculum_task", "supplemental_activity"})
+ACTIVITY_ROLES = frozenset({"activity", "challenge"})
+DIAGRAM_TYPES = frozenset(
+    {"build_step", "part_callout", "activity_visual", "process", "reference"}
+)
+PARTS_UNKNOWN_REASONS = frozenset(
+    {"not_applicable", "not_extractable", "unreviewed"}
+)
+OCR_QUALITIES = frozenset({"clean", "flagged"})
+DESCRIPTION_METHODS = frozenset({"human", "vision_assisted"})
 AUDIENCES = frozenset({"coach", "learner", "mixed", "caregiver"})
 UNKNOWN_AUDIENCE = "unknown"
 CONSUMER_USES = frozenset(
@@ -289,6 +302,7 @@ class Session:
     number: int
     title: str
     outcome_ids: tuple[str, ...]
+    session_arc: tuple[JsonObject, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -339,6 +353,32 @@ class ContentUnit:
     game_profile: JsonObject | None = None
     source_use: tuple[str, ...] = ()
     delivery_lane: tuple[str, ...] = ()
+    session_id: str | None = None
+    sessionless_reason: str | None = None
+    sessionless_note: str | None = None
+    activity_kind: str | None = None
+    activity_role: str | None = None
+    title: str | None = None
+    sequence: int | None = None
+    source_unit_ids: tuple[str, ...] = ()
+    tasks: tuple[JsonObject, ...] = ()
+    required_build_steps: tuple[str, ...] = ()
+    related_build_steps: tuple[str, ...] = ()
+    required_visual_ids: tuple[str, ...] = ()
+    what_it_shows: str | None = None
+    diagram_type: str | None = None
+    part_ids: tuple[str, ...] = ()
+    part_labels: tuple[str, ...] = ()
+    source_page: str | int | None = None
+    crop_path: str | None = None
+    learning_goal_id: str | None = None
+    parts_unknown_reason: str | None = None
+    rights_status: str | None = None
+    ocr_text: str | None = None
+    ocr_quality: str | None = None
+    description_method: str | None = None
+    bag_references: tuple[JsonObject, ...] = ()
+    uses: tuple[JsonObject, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -435,6 +475,15 @@ class ContentBatch:
 
 
 @dataclass(frozen=True)
+class TopicAlignment:
+    activity_unit_id: str
+    build_step_unit_id: str
+    evidence: JsonObject
+    confidence: float
+    review_state: str
+
+
+@dataclass(frozen=True)
 class ContentOntology:
     schema_version: str
     program_purpose: str
@@ -447,6 +496,7 @@ class ContentOntology:
     coverage: tuple[CoverageEntry, ...]
     visual_context_links: tuple[VisualContextLink, ...] = ()
     supplemental_registry_refs: tuple[SupplementalRegistryReference, ...] = ()
+    topic_alignment: tuple[TopicAlignment, ...] = ()
 
     def audience_for_source(self, source_id: str) -> str:
         """Return a source's declared default audience, or unknown."""
@@ -488,6 +538,10 @@ def _supports_1_2(schema_version: str) -> bool:
 
 def _supports_1_3(schema_version: str) -> bool:
     return _version_tuple(schema_version) >= (1, 3)
+
+
+def _supports_1_4(schema_version: str) -> bool:
+    return _version_tuple(schema_version) >= (1, 4)
 
 
 def _append_duplicate_problems(problems: list[str], label: str, values: list[str]) -> None:
@@ -758,6 +812,118 @@ def _load_units(value: Any) -> tuple[ContentUnit, ...]:
                 delivery_lane=tuple(
                     str(item) for item in _as_list(raw.get("delivery_lane"))
                 ),
+                session_id=(
+                    str(raw["session_id"])
+                    if raw.get("session_id") is not None
+                    else None
+                ),
+                sessionless_reason=(
+                    str(raw["sessionless_reason"])
+                    if raw.get("sessionless_reason") is not None
+                    else None
+                ),
+                sessionless_note=(
+                    str(raw["sessionless_note"])
+                    if raw.get("sessionless_note") is not None
+                    else None
+                ),
+                activity_kind=(
+                    str(raw["activity_kind"])
+                    if raw.get("activity_kind") is not None
+                    else None
+                ),
+                activity_role=(
+                    str(raw["activity_role"])
+                    if raw.get("activity_role") is not None
+                    else None
+                ),
+                title=(
+                    str(raw["title"]) if raw.get("title") is not None else None
+                ),
+                sequence=(
+                    int(raw["sequence"])
+                    if raw.get("sequence") is not None
+                    else None
+                ),
+                source_unit_ids=tuple(
+                    str(item) for item in _as_list(raw.get("source_unit_ids"))
+                ),
+                tasks=tuple(
+                    _as_dict(item)
+                    for item in _as_list(raw.get("tasks"))
+                    if isinstance(item, dict)
+                ),
+                required_build_steps=tuple(
+                    str(item) for item in _as_list(raw.get("required_build_steps"))
+                ),
+                related_build_steps=tuple(
+                    str(item) for item in _as_list(raw.get("related_build_steps"))
+                ),
+                required_visual_ids=tuple(
+                    str(item) for item in _as_list(raw.get("required_visual_ids"))
+                ),
+                what_it_shows=(
+                    str(raw["what_it_shows"])
+                    if raw.get("what_it_shows") is not None
+                    else None
+                ),
+                diagram_type=(
+                    str(raw["diagram_type"])
+                    if raw.get("diagram_type") is not None
+                    else None
+                ),
+                part_ids=tuple(
+                    str(item) for item in _as_list(raw.get("part_ids"))
+                ),
+                part_labels=tuple(
+                    str(item) for item in _as_list(raw.get("part_labels"))
+                ),
+                source_page=raw.get("source_page"),
+                crop_path=(
+                    str(raw["crop_path"])
+                    if raw.get("crop_path") is not None
+                    else None
+                ),
+                learning_goal_id=(
+                    str(raw["learning_goal_id"])
+                    if raw.get("learning_goal_id") is not None
+                    else None
+                ),
+                parts_unknown_reason=(
+                    str(raw["parts_unknown_reason"])
+                    if raw.get("parts_unknown_reason") is not None
+                    else None
+                ),
+                rights_status=(
+                    str(raw["rights_status"])
+                    if raw.get("rights_status") is not None
+                    else None
+                ),
+                ocr_text=(
+                    str(raw["ocr_text"])
+                    if raw.get("ocr_text") is not None
+                    else None
+                ),
+                ocr_quality=(
+                    str(raw["ocr_quality"])
+                    if raw.get("ocr_quality") is not None
+                    else None
+                ),
+                description_method=(
+                    str(raw["description_method"])
+                    if raw.get("description_method") is not None
+                    else None
+                ),
+                bag_references=tuple(
+                    _as_dict(item)
+                    for item in _as_list(raw.get("bag_references"))
+                    if isinstance(item, dict)
+                ),
+                uses=tuple(
+                    _as_dict(item)
+                    for item in _as_list(raw.get("uses"))
+                    if isinstance(item, dict)
+                ),
             )
         )
     return tuple(units)
@@ -779,6 +945,26 @@ def _load_visual_context_links(value: Any) -> tuple[VisualContextLink, ...]:
             )
         )
     return tuple(links)
+
+
+def _load_topic_alignment(value: Any) -> tuple[TopicAlignment, ...]:
+    edges: list[TopicAlignment] = []
+    for item in _as_list(value):
+        raw = _as_dict(item)
+        try:
+            confidence = float(raw.get("confidence", 0.0))
+        except (TypeError, ValueError):
+            confidence = -1.0
+        edges.append(
+            TopicAlignment(
+                activity_unit_id=str(raw.get("activity_unit_id", "")),
+                build_step_unit_id=str(raw.get("build_step_unit_id", "")),
+                evidence=_as_dict(raw.get("evidence")),
+                confidence=confidence,
+                review_state=str(raw.get("review_state", "")),
+            )
+        )
+    return tuple(edges)
 
 
 def _load_supplemental_registry_refs(
@@ -835,6 +1021,245 @@ def _evidence_problems(label: str, evidence: JsonObject) -> list[str]:
     return problems
 
 
+def _schema_1_4_problems(
+    *,
+    units: Sequence[ContentUnit],
+    sessions: Sequence[Session],
+    outcomes: Sequence[Outcome],
+    topic_alignment: Sequence[TopicAlignment],
+) -> list[str]:
+    problems: list[str] = []
+    unit_by_id = {unit.unit_id: unit for unit in units}
+    outcome_ids = {outcome.outcome_id for outcome in outcomes}
+    session_ids = {session.session_id for session in sessions}
+    outcome_sessions: dict[str, set[str]] = {}
+    for session in sessions:
+        for outcome_id in session.outcome_ids:
+            outcome_sessions.setdefault(outcome_id, set()).add(session.session_id)
+    sequences: dict[str | None, set[int]] = {}
+
+    for unit in units:
+        if unit.session_id is None:
+            if unit.sessionless_reason not in SESSIONLESS_REASONS:
+                problems.append(
+                    f"unit {unit.unit_id!r}: null session_id requires a valid "
+                    f"sessionless_reason, got {unit.sessionless_reason!r}"
+                )
+        else:
+            if unit.session_id not in session_ids:
+                problems.append(
+                    f"unit {unit.unit_id!r}: dangling session_id {unit.session_id!r}"
+                )
+            if unit.pedagogical_intent is not None:
+                expected: set[str] = set()
+                for outcome_id in unit.pedagogical_intent.outcome_ids:
+                    expected.update(outcome_sessions.get(outcome_id, set()))
+                if expected and unit.session_id not in expected:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: session_id {unit.session_id!r} "
+                        f"does not match its outcomes {sorted(expected)}"
+                    )
+
+        if unit.unit_type == "activity":
+            if unit.activity_kind not in ACTIVITY_KINDS:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid or missing activity_kind "
+                    f"{unit.activity_kind!r}"
+                )
+            elif unit.activity_kind == "curriculum_task":
+                if unit.activity_role not in ACTIVITY_ROLES:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires "
+                        "activity_role activity or challenge"
+                    )
+                if unit.sequence is None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires sequence"
+                    )
+                else:
+                    seen = sequences.setdefault(unit.session_id, set())
+                    if unit.sequence in seen:
+                        problems.append(
+                            f"unit {unit.unit_id!r}: duplicate sequence "
+                            f"{unit.sequence} in session {unit.session_id!r}"
+                        )
+                    seen.add(unit.sequence)
+                if not (unit.title or "").strip():
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires title"
+                    )
+                if not unit.source_unit_ids:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires source_unit_ids"
+                    )
+                if not any(
+                    unit_by_id.get(source_id) is not None
+                    and unit_by_id[source_id].unit_type == "slide"
+                    for source_id in unit.source_unit_ids
+                ):
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires at least "
+                        "one slide source"
+                    )
+                if not unit.tasks:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires tasks"
+                    )
+                for task in unit.tasks:
+                    if not str(task.get("task_id", "")).strip():
+                        problems.append(
+                            f"unit {unit.unit_id!r}: task missing task_id"
+                        )
+                    if not str(task.get("text", "")).strip():
+                        problems.append(
+                            f"unit {unit.unit_id!r}: task missing text"
+                        )
+                if unit.pedagogical_intent is None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: curriculum_task requires "
+                        "pedagogical_intent"
+                    )
+            elif unit.activity_kind == "supplemental_activity":
+                for field_name, value in (
+                    ("activity_role", unit.activity_role),
+                    ("sequence", unit.sequence),
+                    ("tasks", unit.tasks),
+                    ("required_build_steps", unit.required_build_steps),
+                    ("related_build_steps", unit.related_build_steps),
+                    ("required_visual_ids", unit.required_visual_ids),
+                ):
+                    if value:
+                        problems.append(
+                            f"unit {unit.unit_id!r}: supplemental_activity must "
+                            f"not carry {field_name}"
+                        )
+
+        for field_name, references, expected_type in (
+            ("source_unit_ids", unit.source_unit_ids, None),
+            ("required_build_steps", unit.required_build_steps, "build_step"),
+            ("related_build_steps", unit.related_build_steps, "build_step"),
+            ("required_visual_ids", unit.required_visual_ids, None),
+        ):
+            for reference in references:
+                target = unit_by_id.get(reference)
+                if target is None:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: dangling {field_name} reference "
+                        f"{reference!r}"
+                    )
+                elif expected_type is not None and target.unit_type != expected_type:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: {field_name} must reference a "
+                        f"{expected_type} unit"
+                    )
+
+        if unit.unit_type in REGION_UNIT_TYPES:
+            if unit.diagram_type is not None and unit.diagram_type not in DIAGRAM_TYPES:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid diagram_type {unit.diagram_type!r}"
+                )
+            if unit.ocr_quality is not None and unit.ocr_quality not in OCR_QUALITIES:
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid ocr_quality {unit.ocr_quality!r}"
+                )
+            if (
+                unit.description_method is not None
+                and unit.description_method not in DESCRIPTION_METHODS
+            ):
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid description_method "
+                    f"{unit.description_method!r}"
+                )
+            if (
+                unit.parts_unknown_reason is not None
+                and unit.parts_unknown_reason not in PARTS_UNKNOWN_REASONS
+            ):
+                problems.append(
+                    f"unit {unit.unit_id!r}: invalid parts_unknown_reason "
+                    f"{unit.parts_unknown_reason!r}"
+                )
+            if (
+                unit.learning_goal_id is not None
+                and unit.learning_goal_id not in outcome_ids
+            ):
+                problems.append(
+                    f"unit {unit.unit_id!r}: dangling learning_goal_id "
+                    f"{unit.learning_goal_id!r}"
+                )
+            if unit.review_state == "reviewed" and unit.visual_role != "decorative":
+                if not (unit.what_it_shows or "").strip():
+                    problems.append(
+                        f"unit {unit.unit_id!r}: reviewed non-decorative visual "
+                        "requires what_it_shows"
+                    )
+                if not unit.part_ids and not unit.parts_unknown_reason:
+                    problems.append(
+                        f"unit {unit.unit_id!r}: reviewed visual requires part_ids "
+                        "or parts_unknown_reason"
+                    )
+            for use in unit.uses:
+                if not str(use.get("source_id", "")).strip():
+                    problems.append(
+                        f"unit {unit.unit_id!r}: use missing source_id"
+                    )
+                if not str(use.get("surrounding_description", "")).strip():
+                    problems.append(
+                        f"unit {unit.unit_id!r}: use missing surrounding_description"
+                    )
+
+    for session in sessions:
+        if not session.session_arc:
+            problems.append(
+                f"session {session.session_id!r}: schema 1.4 requires session_arc"
+            )
+            continue
+        for entry in session.session_arc:
+            unit_id = str(entry.get("unit_id", ""))
+            role = str(entry.get("sequence_role", ""))
+            unit = unit_by_id.get(unit_id)
+            if unit is None:
+                problems.append(
+                    f"session {session.session_id!r}: session_arc dangling unit "
+                    f"{unit_id!r}"
+                )
+                continue
+            if unit.session_id != session.session_id:
+                problems.append(
+                    f"session {session.session_id!r}: session_arc unit {unit_id!r} "
+                    "does not belong to the session"
+                )
+            intent = unit.pedagogical_intent
+            if intent is not None and role and intent.sequence_role != role:
+                problems.append(
+                    f"session {session.session_id!r}: session_arc role {role!r} "
+                    f"does not match unit role {intent.sequence_role!r}"
+                )
+
+    for edge in topic_alignment:
+        label = (
+            f"topic alignment {edge.activity_unit_id!r}"
+            f"->{edge.build_step_unit_id!r}"
+        )
+        activity = unit_by_id.get(edge.activity_unit_id)
+        build_step = unit_by_id.get(edge.build_step_unit_id)
+        if activity is None:
+            problems.append(f"{label}: dangling activity")
+        elif activity.unit_type != "activity":
+            problems.append(f"{label}: activity must have unit_type activity")
+        if build_step is None:
+            problems.append(f"{label}: dangling build step")
+        elif build_step.unit_type != "build_step":
+            problems.append(f"{label}: build step must have unit_type build_step")
+        if not edge.evidence:
+            problems.append(f"{label}: missing evidence")
+        if not 0.0 <= edge.confidence <= 1.0:
+            problems.append(f"{label}: confidence must be between 0 and 1")
+        if edge.review_state not in REVIEW_STATES:
+            problems.append(f"{label}: invalid review_state {edge.review_state!r}")
+
+    return problems
+
+
 def load_content_ontology(path: Path) -> ContentOntology:
     """Parse and validate a content ontology JSON document into a graph."""
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -846,6 +1271,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
     if not schema_version.strip():
         problems.append("missing schema_version")
     supports_1_2 = _supports_1_2(schema_version)
+    supports_1_4 = _supports_1_4(schema_version)
 
     sources = tuple(
         Source(
@@ -891,6 +1317,11 @@ def load_content_ontology(path: Path) -> ContentOntology:
             number=int(item.get("number", 0)),
             title=str(item.get("title", "")),
             outcome_ids=tuple(str(o) for o in _as_list(item.get("outcome_ids"))),
+            session_arc=tuple(
+                _as_dict(entry)
+                for entry in _as_list(item.get("session_arc"))
+                if isinstance(entry, dict)
+            ),
         )
         for item in _as_list(raw.get("sessions"))
         if isinstance(item, dict)
@@ -920,6 +1351,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
     units = _load_units(raw.get("units"))
     facilitation = _load_facilitation(raw.get("facilitation"))
     visual_context_links = _load_visual_context_links(raw.get("visual_context_links"))
+    topic_alignment = _load_topic_alignment(raw.get("topic_alignment"))
     supplemental_registry_refs = _load_supplemental_registry_refs(
         raw.get("supplemental_registry_refs")
     )
@@ -1416,6 +1848,16 @@ def load_content_ontology(path: Path) -> ContentOntology:
                     f"{unit_reference!r}"
                 )
 
+    if supports_1_4:
+        problems.extend(
+            _schema_1_4_problems(
+                units=units,
+                sessions=sessions,
+                outcomes=outcomes,
+                topic_alignment=topic_alignment,
+            )
+        )
+
     if problems:
         raise ContentOntologyError("; ".join(problems))
 
@@ -1431,6 +1873,7 @@ def load_content_ontology(path: Path) -> ContentOntology:
         coverage=coverage,
         visual_context_links=visual_context_links,
         supplemental_registry_refs=supplemental_registry_refs,
+        topic_alignment=topic_alignment,
     )
 
 

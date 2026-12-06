@@ -1,0 +1,2598 @@
+{
+  "aliases": [
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "build-s3-animal-alarm",
+        "lesson-s3-animal-alarm"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-062",
+      "grade": "All Grades",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-first-lego-league-explore/spikeessential-animal-alarm",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Animal Alarm"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "build-s4-treehouse-camp",
+        "lesson-s4-treehouse-camp"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-063",
+      "grade": "All Grades",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-first-lego-league-explore/spikeessential-treehouse-camp",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Treehouse Camp"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-067",
+        "ELR-068"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-064",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/weightlifter",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Weightlifter"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-059",
+        "ELR-060"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-065",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-high-tech-playground",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "High-Tech Playground"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-061",
+        "ELR-062"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-066",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-literary-randomizer",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Literary Randomizer"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-063",
+        "ELR-064"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-067",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-trash-monster-machine",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Trash Monster Machine"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-065",
+        "ELR-066"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-068",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-winning-goal",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Winning Goal"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-058"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-069",
+      "grade": "Grade 2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-Science-in-Nature-and-Our-Daily-Life/spikeessential-habitats",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Habitats"
+    },
+    {
+      "adaptation": "permission_required",
+      "alias_of": [
+        "ELR-069"
+      ],
+      "approval_state": "candidate",
+      "family_id": "CORPUS-070",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-your-school-creation",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Your School Creation"
+    }
+  ],
+  "families": [
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-001",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/dog-obstacle-course",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Dog Obstacle Course",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/dog-obstacle-course-lesson.md",
+          "sha256": "3bc6fea6fb30b3be1ccad1c7f77bb1cd791c5754fa81a3101301fad0162ae01b",
+          "size": 8708,
+          "storage": "tracked",
+          "variant_id": "CORPUS-001-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/dog-obstacle-course-lesson.pdf",
+          "sha256": "c96873b3adab9f1b1180b407be97dd334f948cc8b643a47022342d40c6e36264",
+          "size": 3077024,
+          "storage": "tracked",
+          "variant_id": "CORPUS-001-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions book \"A,\" pages 2-3",
+          "page_range_text": "Building instructions book \"A,\" pages 2-3",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-001-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-002",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/get-up-and-dance",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Get Up and Dance",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/get-up-and-dance-lesson.md",
+          "sha256": "d2740f043b279d464e76e1a1f8714aacdf04e84c323c6c27f06b782474025404",
+          "size": 9421,
+          "storage": "tracked",
+          "variant_id": "CORPUS-002-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/get-up-and-dance-lesson.pdf",
+          "sha256": "67422c9c84ddf5064a42854ec8756af3ccc5e8a0f749763923955bfbfe6e1e71",
+          "size": 2653737,
+          "storage": "tracked",
+          "variant_id": "CORPUS-002-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions book, \"A,\" pages 4 - 10",
+          "page_range_text": "Building instructions book, \"A,\" pages 4 - 10",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-002-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-003",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/hockey-practice",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Hockey Practice",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/hockey-practice-lesson.md",
+          "sha256": "289cc2feed176b3016ff9275602a42f8e3ecc167bc55d3e3eea88de0a7b6bd70",
+          "size": 9058,
+          "storage": "tracked",
+          "variant_id": "CORPUS-003-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/hockey-practice-lesson.pdf",
+          "sha256": "36bccfefe94a6641546b46cf3361b0c4bc6833fd68b3ffce6c2190336f9dc8c5",
+          "size": 2454622,
+          "storage": "tracked",
+          "variant_id": "CORPUS-003-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions book \"A,\" pages 12 - 26",
+          "page_range_text": "Building instructions book \"A,\" pages 12 - 26",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-003-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-004",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/push-car-derby",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Push Car Derby",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/push-car-derby-lesson.md",
+          "sha256": "84e596eb828b5960d28800c72824efd356146ab4283d83128959ff995c2a6e7c",
+          "size": 9845,
+          "storage": "tracked",
+          "variant_id": "CORPUS-004-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/push-car-derby-lesson.pdf",
+          "sha256": "8bc4b483166042ac5ffc34686ff72ceab7faccbb27ed714125457de45acd87b8",
+          "size": 2048102,
+          "storage": "tracked",
+          "variant_id": "CORPUS-004-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions book \"A,\" pages 28 - 46",
+          "page_range_text": "Building instructions book \"A,\" pages 28 - 46",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-004-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-005",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/relay-race",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Relay Race",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/relay-race-lesson.md",
+          "sha256": "b1208c84e60908caeefcba4d28dddf02f403045e6a456933fe03ab4d25812806",
+          "size": 8738,
+          "storage": "tracked",
+          "variant_id": "CORPUS-005-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/relay-race-lesson.pdf",
+          "sha256": "dfa800d22a46d8afc70bb241da0a8539d94cb673f335c7f32fea7b7e33bdd8df",
+          "size": 2372941,
+          "storage": "tracked",
+          "variant_id": "CORPUS-005-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions, book \"A\"",
+          "page_range_text": "Building instructions, book \"A\"",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-005-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-006",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/sail-car",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Sail Car",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/sail-car-lesson.md",
+          "sha256": "0b5ebb230e93b314c453b3d929dd57ea75280a06ca119dd1fcd36e52bac868d4",
+          "size": 9225,
+          "storage": "tracked",
+          "variant_id": "CORPUS-006-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/sail-car-lesson.pdf",
+          "sha256": "4cf078d4079705e2352561bceb2d99b2f574bcd42f7afaf60952ff92959c6060",
+          "size": 1771054,
+          "storage": "tracked",
+          "variant_id": "CORPUS-006-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions book \"A,\" pages 62 - 70",
+          "page_range_text": "Building instructions book \"A,\" pages 62 - 70",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-006-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-007",
+      "grade": "K-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-train-to-win/tightrope-walker",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Tightrope Walker",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/tightrope-walker-lesson.md",
+          "sha256": "8b03873284c6a0b01a76af21a5abfa85ada76712e8c62568503eae2c3a32a431",
+          "size": 8964,
+          "storage": "tracked",
+          "variant_id": "CORPUS-007-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/tightrope-walker-lesson.pdf",
+          "sha256": "d5a539122d0b5a2073af41837e391d47efc49553891a904956078ed2ca26f941",
+          "size": 2461752,
+          "storage": "tracked",
+          "variant_id": "CORPUS-007-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-A",
+          "kind": "build",
+          "page_range": "Building instructions book \"A,\" pages 48 - 60",
+          "page_range_text": "Building instructions book \"A,\" pages 48 - 60",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-007-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-008",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-amazing-amusement-park/spikeessential-classic-carousel",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Classic Carousel",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/classic-carousel-lesson.md",
+          "sha256": "3198717882c7bed8df0a5f805be930d550b3a4a8017c1e58a7b3c78a16d84e2a",
+          "size": 7893,
+          "storage": "tracked",
+          "variant_id": "CORPUS-008-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/classic-carousel-lesson.pdf",
+          "sha256": "937b8f6b2d2e0748cbb762fcb632e96dd84f0dc0a3bb8f462dc86ed18d7c226d",
+          "size": 1560479,
+          "storage": "tracked",
+          "variant_id": "CORPUS-008-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U2L2.pdf",
+          "sha256": "c18955e99a06658052927a16eef62e77de81a236ee0d37f6f4241e89f3b0c595",
+          "size": 1459819,
+          "storage": "tracked",
+          "variant_id": "CORPUS-008-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-009",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-amazing-amusement-park/spikeessential-snack-stand",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Snack Stand",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/snack-stand-lesson.md",
+          "sha256": "06c8fadbb42823c173c882d24df480cfe8fe4d5d0689bd2f606c7d812a350f9c",
+          "size": 8462,
+          "storage": "tracked",
+          "variant_id": "CORPUS-009-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/snack-stand-lesson.pdf",
+          "sha256": "2423bfa64f5816453a19e1dcc1af6193d6df97309d3c7aa19adbb260b9e86543",
+          "size": 1665609,
+          "storage": "tracked",
+          "variant_id": "CORPUS-009-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U2L4.pdf",
+          "sha256": "2805afcabe8fd11cdc221bddd55f835083d69e327609f94adfbbf9c90fc51488",
+          "size": 5349785,
+          "storage": "tracked",
+          "variant_id": "CORPUS-009-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-010",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-amazing-amusement-park/spikeessential-the-fast-lane",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "The Fast Lane",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/the-fast-lane-lesson.md",
+          "sha256": "0445a8d173b787eccf8c3431c6b644cb6db0bbbf619bd8a2302fd52e853f85e0",
+          "size": 8052,
+          "storage": "tracked",
+          "variant_id": "CORPUS-010-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/the-fast-lane-lesson.pdf",
+          "sha256": "d290eec73fe828d31684d5662a46ff82e18a1cb2092f3940f092f3d4d179c72c",
+          "size": 1600300,
+          "storage": "tracked",
+          "variant_id": "CORPUS-010-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U2L1.pdf",
+          "sha256": "15d16229478f1ddb6a08ef6d973cd3b8387db6b0b9e13232dc0886f04b11d8ec",
+          "size": 4019586,
+          "storage": "tracked",
+          "variant_id": "CORPUS-010-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-011",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-amazing-amusement-park/spikeessential-the-perfect-swing",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "The Perfect Swing",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/the-perfect-swing-lesson.md",
+          "sha256": "ce5c7977104d610d213aea97bd2b6a3cd69407d93bac72ff02addacd404fc419",
+          "size": 8488,
+          "storage": "tracked",
+          "variant_id": "CORPUS-011-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/the-perfect-swing-lesson.pdf",
+          "sha256": "641efbdf3474ea5fa6306ef2e90b3b1eb3b4d2a0d65201f340600a3edfa08aba",
+          "size": 1631252,
+          "storage": "tracked",
+          "variant_id": "CORPUS-011-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U2L3.pdf",
+          "sha256": "21daf09a1007644198943358784c74c7de4012d7726d5f4813a8bbf941ed7e72",
+          "size": 3540474,
+          "storage": "tracked",
+          "variant_id": "CORPUS-011-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-012",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-amazing-amusement-park/spikeessential-the-spinning-ferris-wheel",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "The Spinning Ferris Wheel",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/the-spinning-ferris-wheel-lesson.md",
+          "sha256": "5ba0395ba10b6cbd49e7915707da4ac8531593e1317c14538ba383dfe64dcefd",
+          "size": 8400,
+          "storage": "tracked",
+          "variant_id": "CORPUS-012-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/the-spinning-ferris-wheel-lesson.pdf",
+          "sha256": "db28067cae8b3e0ce71685bce4611a0765f94f941e1f40484b35c8dbb902d33f",
+          "size": 1598522,
+          "storage": "tracked",
+          "variant_id": "CORPUS-012-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U2L6.pdf",
+          "sha256": "1fa676919f9ed76ac1d7e867c50610e02bde49600af35be44dbc52c5ebd42e98",
+          "size": 4343494,
+          "storage": "tracked",
+          "variant_id": "CORPUS-012-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-013",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-amazing-amusement-park/spikeessential-twirling-teacups",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Twirling Teacups",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/twirling-teacups-lesson.md",
+          "sha256": "4820c625efad9e3edd975a193d23f3ef13869489493c65582a3fbbcd49aeca00",
+          "size": 8700,
+          "storage": "tracked",
+          "variant_id": "CORPUS-013-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/twirling-teacups-lesson.pdf",
+          "sha256": "dfc447a1ec9f4de8e62c6678bc79a3c25cdd2440423fc597bf2328a99f3f415a",
+          "size": 1611388,
+          "storage": "tracked",
+          "variant_id": "CORPUS-013-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U2L5.pdf",
+          "sha256": "197972be15b47db7a0d2ddf7f3dcb2895b0751903ee1a7d719732004abe56d6f",
+          "size": 2915209,
+          "storage": "tracked",
+          "variant_id": "CORPUS-013-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-014",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-great-adventures/spikeessential-arctic-ride",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Arctic Ride",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/arctic-ride-lesson.md",
+          "sha256": "ab6f7beb7c220a26dc83310cf306ba01425948e028bee3c212d56507c38cc3bc",
+          "size": 6912,
+          "storage": "tracked",
+          "variant_id": "CORPUS-014-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/arctic-ride-lesson.pdf",
+          "sha256": "f3a20b9bcc1fa9f94b68c4cedd51f0a0b261828e56d9677492cde19bec7ad719",
+          "size": 1580366,
+          "storage": "tracked",
+          "variant_id": "CORPUS-014-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U1L2.pdf",
+          "sha256": "0d3e0dfbabbba93921d846b6203bdd54514970486e3944cf74c8b0b63324ddf6",
+          "size": 1870432,
+          "storage": "tracked",
+          "variant_id": "CORPUS-014-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-015",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-great-adventures/spikeessential-boat-trip",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Boat Trip",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/boat-trip-lesson.md",
+          "sha256": "11e8cfb79649c33ab2f68361e1d28f3f1f9227f834fb3892ee85afed6c02a771",
+          "size": 7058,
+          "storage": "tracked",
+          "variant_id": "CORPUS-015-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/boat-trip-lesson.pdf",
+          "sha256": "9e3114c34ca7b40a890b62c9ad8d18ae42d9f104ff2a691be8aa2e144cfef8d0",
+          "size": 1448380,
+          "storage": "tracked",
+          "variant_id": "CORPUS-015-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U1L1.pdf",
+          "sha256": "ce22b9374ea8abe82d60e0d716838098516855a98121f0ef357f425d0d1951e7",
+          "size": 2825894,
+          "storage": "tracked",
+          "variant_id": "CORPUS-015-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-016",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-great-adventures/spikeessential-cave-car",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Cave Car",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/cave-car-lesson.md",
+          "sha256": "8f96f12e5685f692bcd7ef6a5ebd1d0d5bcc77351b56a8731d838b7c68b6932c",
+          "size": 7303,
+          "storage": "tracked",
+          "variant_id": "CORPUS-016-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/cave-car-lesson.pdf",
+          "sha256": "dfa276f92b916935c767db2b7df534fc103715c2b287ee9f772e20e8608d2497",
+          "size": 1415966,
+          "storage": "tracked",
+          "variant_id": "CORPUS-016-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U1L3.pdf",
+          "sha256": "718c92824e1c82bd7a9877d37f2198b872675a54883db3338c2b546946caa847",
+          "size": 1541142,
+          "storage": "tracked",
+          "variant_id": "CORPUS-016-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-017",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-great-adventures/spikeessential-underwater-quest",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Underwater Quest",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/underwater-quest-lesson.md",
+          "sha256": "4549a6335e6029da06f6405a9f50d993168e41f876f3d89ff61461c2c70e4dc5",
+          "size": 7470,
+          "storage": "tracked",
+          "variant_id": "CORPUS-017-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/underwater-quest-lesson.pdf",
+          "sha256": "90a34c17da24e3dac39d9303a6a7556ce44e8b0c370afadb93f12378538f97b5",
+          "size": 1672466,
+          "storage": "tracked",
+          "variant_id": "CORPUS-017-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U1L5.pdf",
+          "sha256": "c3e2d550c6c01bc347aa042ad58d9a44d78140f660e266ef34630f96d19010fd",
+          "size": 3054607,
+          "storage": "tracked",
+          "variant_id": "CORPUS-017-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-018",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/car-launcher",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Car Launcher",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/car-launcher-lesson.md",
+          "sha256": "893412ed5da417d88d49a149152be1ee80b796e0a9600d43f5fe151b9eda01e8",
+          "size": 8027,
+          "storage": "tracked",
+          "variant_id": "CORPUS-018-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/car-launcher-lesson.pdf",
+          "sha256": "a5de5b58fb0b5ec4b838daba6c6a8139831591eb48c1794e6b95857dec099ae3",
+          "size": 2284143,
+          "storage": "tracked",
+          "variant_id": "CORPUS-018-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/car-launcher-building-instructions.pdf",
+          "sha256": "c69443beb9cd83d296fd2a7afdb5ab7931479a15dfc5f1e5d669f1a85c8be847",
+          "size": 380663,
+          "storage": "tracked",
+          "variant_id": "CORPUS-018-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-019",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/ice-hockey-player",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Ice Hockey Player",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/ice-hockey-player-lesson.md",
+          "sha256": "6c0227f2d6a87559f949f8b75af4b320cfc2cbb554e998343344a92001aaf328",
+          "size": 8245,
+          "storage": "tracked",
+          "variant_id": "CORPUS-019-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/ice-hockey-player-lesson.pdf",
+          "sha256": "eaaff0dbc45b31c2d5b587b75bea14da1e0842e351c22a7f6caeae7f51f8ecb9",
+          "size": 3162325,
+          "storage": "tracked",
+          "variant_id": "CORPUS-019-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/ice-hockey-building-instructions.pdf",
+          "sha256": "dda3c61da93fd8cce8c598f5579bf54001fcaf299d2308eb794432267e64c501",
+          "size": 375744,
+          "storage": "tracked",
+          "variant_id": "CORPUS-019-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-020",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/measuring-car",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Measuring Car",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/measuring-car-lesson.md",
+          "sha256": "dc9c6f46e935b6c01006ea5b125fd354ade5313d5a85ecdfef229252cd9833f8",
+          "size": 9239,
+          "storage": "tracked",
+          "variant_id": "CORPUS-020-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/measuring-car-lesson.pdf",
+          "sha256": "0cff6eefef88b76fed416b34279dd816404161ddc215ba7ef6d0800d9da0d45e",
+          "size": 2973995,
+          "storage": "tracked",
+          "variant_id": "CORPUS-020-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/measuring-car-building-instructions.pdf",
+          "sha256": "c0a84696857fe780d77a12630c0faed6a37ff2cf0481577df9798072a3dbb097",
+          "size": 421408,
+          "storage": "tracked",
+          "variant_id": "CORPUS-020-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-021",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/pinwheel",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Pinwheel",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/pinwheel-lesson.md",
+          "sha256": "4568e5264cd0699bf68892c732527dd148a8a44691f5080dc29be180789b2b51",
+          "size": 7916,
+          "storage": "tracked",
+          "variant_id": "CORPUS-021-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/pinwheel-lesson.pdf",
+          "sha256": "feb447e935237fd2bef9ef72b89d22a9250fba9e42c2dcaed6cf1868fe2e9df4",
+          "size": 2138272,
+          "storage": "tracked",
+          "variant_id": "CORPUS-021-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/pinwheel-building-instructions.pdf",
+          "sha256": "5eaf149d5afa1086dbdd43c004b302e512a3c3510f5b39fbe29d0b3c50a97ebc",
+          "size": 299519,
+          "storage": "tracked",
+          "variant_id": "CORPUS-021-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-022",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/raft",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Raft",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/raft-lesson.md",
+          "sha256": "48395c920d4523bcd37fa723c67208dd3b3100112b9bbc1bb0841d508406a9d5",
+          "size": 7747,
+          "storage": "tracked",
+          "variant_id": "CORPUS-022-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/raft-lesson.pdf",
+          "sha256": "707ce82d758bcac49fd2f0fad7383c2815b365267d917782482cc7e14ebf349a",
+          "size": 2305575,
+          "storage": "tracked",
+          "variant_id": "CORPUS-022-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/raft-building-instructions.pdf",
+          "sha256": "e1c03a247b44049f12463f281e49e9f3d0ec86072a4ca5d39de91117fc410c0e",
+          "size": 371932,
+          "storage": "tracked",
+          "variant_id": "CORPUS-022-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-023",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/sams-new-dog",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Sam's New Dog",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/sam-s-new-dog-lesson.md",
+          "sha256": "77d4579a99b071b3c8bea2c644327ea8e519bf57d37702cac771d3fef76c5499",
+          "size": 8053,
+          "storage": "tracked",
+          "variant_id": "CORPUS-023-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/sam-s-new-dog-lesson.pdf",
+          "sha256": "d3b97c8b4bf8755b933438e696504606bc17eb28b5768c3ca9602532510fbc6c",
+          "size": 3339147,
+          "storage": "tracked",
+          "variant_id": "CORPUS-023-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/sams-new-dog-building-instructions.pdf",
+          "sha256": "3c14573e64932e9a273d229e99650844ed59bea5fdfe1b55531805c320d86192",
+          "size": 397988,
+          "storage": "tracked",
+          "variant_id": "CORPUS-023-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-024",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/seesaw",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Seesaw",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/seesaw-lesson.md",
+          "sha256": "d89d9cd177ac8bb5cff460a925c70a41846f2197cd6faec5c0f00e0cd135eca1",
+          "size": 7005,
+          "storage": "tracked",
+          "variant_id": "CORPUS-024-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/seesaw-lesson.pdf",
+          "sha256": "376b727a7671c0b2179c21122f13003a1d8b2594d5cff7f42dcb1406a60a7c4f",
+          "size": 2287916,
+          "storage": "tracked",
+          "variant_id": "CORPUS-024-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/seesaw-building-instructions.pdf",
+          "sha256": "1e9a6ab27492eb7dd0caf7cda75e17638182c1f761ca50980d268c976d0c5dc9",
+          "size": 333093,
+          "storage": "tracked",
+          "variant_id": "CORPUS-024-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-025",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/esm/spinning-tops",
+      "product": "Early Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Spinning Tops",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/spinning-tops-lesson.md",
+          "sha256": "6528d3aa4e9740a191cf771ccec2ed900961ebc8c12ee3ac0ad6d8e626de08e7",
+          "size": 8357,
+          "storage": "tracked",
+          "variant_id": "CORPUS-025-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/spinning-tops-lesson.pdf",
+          "sha256": "d3589929a12c8b438a2f141b796333762e51471875d3596bd55599e5064557bc",
+          "size": 2515499,
+          "storage": "tracked",
+          "variant_id": "CORPUS-025-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/spinning-tops-building-instructions.pdf",
+          "sha256": "ae6afe6b780f23cec599c107282a9c636bb9be1afff56baf23b3075b1e58b807",
+          "size": 308833,
+          "storage": "tracked",
+          "variant_id": "CORPUS-025-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-026",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-mini-lessons/cooling-fan",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Cooling Fan",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/cooling-fan-lesson.md",
+          "sha256": "11155cc79f2e2770661b41193cfc022cf8e5faebd733d8de4b55579ae01fcbde",
+          "size": 6195,
+          "storage": "tracked",
+          "variant_id": "CORPUS-026-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/cooling-fan-lesson.pdf",
+          "sha256": "4ff0985d332b4755214e92ad67cbce24e667c3a63f161e2803fbb7a84bcb7c3e",
+          "size": 2338494,
+          "storage": "tracked",
+          "variant_id": "CORPUS-026-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/cooling-fan-instructions.pdf",
+          "sha256": "0ffac058f32ada0d56e2f37f0a995f374175b007daddfd7acf2ce849f2d389cc",
+          "size": 2334297,
+          "storage": "tracked",
+          "variant_id": "CORPUS-026-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-027",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-mini-lessons/glowing-snail",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Glowing Snail",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/glowing-snail-lesson.md",
+          "sha256": "53f4a5e1fc92a29f7d11765f6a33dcfc14e7f1ea47fa6ffd3fce7eba120e4976",
+          "size": 6135,
+          "storage": "tracked",
+          "variant_id": "CORPUS-027-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/glowing-snail-lesson.pdf",
+          "sha256": "6d178768f86a071260cb07c56d548e75d0cc1e4c09e2e11b37f3d56e6bfae9bb",
+          "size": 2561411,
+          "storage": "tracked",
+          "variant_id": "CORPUS-027-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/flashing-snail-instructions.pdf",
+          "sha256": "83dab4c315623668bd77f718d63fd67ff5fa3f3220d68e8eb172ac4b6fc80836",
+          "size": 1744719,
+          "storage": "tracked",
+          "variant_id": "CORPUS-027-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-028",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-mini-lessons/moving-satellite",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Moving Satellite",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/moving-satellite-lesson.md",
+          "sha256": "8cf23b8ef67ec331bee9d55a53611fcfaf8ee3d4d2cbe65baa03877b8d4662c1",
+          "size": 6564,
+          "storage": "tracked",
+          "variant_id": "CORPUS-028-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/moving-satellite-lesson.pdf",
+          "sha256": "c22e0101641da762d73924552bc39ea0151f261503c67c9072e8a6d87dad4536",
+          "size": 2650012,
+          "storage": "tracked",
+          "variant_id": "CORPUS-028-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/moving-satellite-instructions.pdf",
+          "sha256": "a5b83d0f3df75fd82f3a2863818b51963c2d8129164854bfe7033ff04c2a894e",
+          "size": 13408146,
+          "storage": "tracked",
+          "variant_id": "CORPUS-028-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-029",
+      "grade": "Grades 1-2",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-mini-lessons/spy-robot",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Spy Robot",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/spy-robot-lesson.md",
+          "sha256": "3a7da781acb7814f1024825320187a4882dcbd0f7e46ffa6ef79729244d5ebe5",
+          "size": 6116,
+          "storage": "tracked",
+          "variant_id": "CORPUS-029-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/spy-robot-lesson.pdf",
+          "sha256": "e09a888432a399d7ad0d97c2a8b955b902a392a09cf5f47b86c66cb1afc41acd",
+          "size": 2998722,
+          "storage": "tracked",
+          "variant_id": "CORPUS-029-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/detecting-motion-instructions.pdf",
+          "sha256": "6efa827406223b5c19abb66f4973a38fe0e5b413acad4a361a77c3933ce84367",
+          "size": 7820787,
+          "storage": "tracked",
+          "variant_id": "CORPUS-029-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-030",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/bobsled",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Bobsled",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/bobsled-lesson.md",
+          "sha256": "ce5eea8d5c2eb0732b05a19c7c4e11d0df34eea948ba59f47d177809db9b1e1e",
+          "size": 10841,
+          "storage": "tracked",
+          "variant_id": "CORPUS-030-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/bobsled-lesson.pdf",
+          "sha256": "a69bf70107f3f1b473c459d0fd17f216b84bb41721dba05702a0fc79ce7c1c15",
+          "size": 2035351,
+          "storage": "tracked",
+          "variant_id": "CORPUS-030-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-B",
+          "kind": "build",
+          "page_range": "Building instructions book “B,” pages 40 - 66",
+          "page_range_text": "Building instructions book “B,” pages 40 - 66",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-030-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-031",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/cheering-crowd",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Cheering Crowd",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/cheering-crowd-lesson.md",
+          "sha256": "7af30818bfb1015e22a8abd8c9d327ef98fbc54c616eb79409fbf918020b8c28",
+          "size": 9680,
+          "storage": "tracked",
+          "variant_id": "CORPUS-031-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/cheering-crowd-lesson.pdf",
+          "sha256": "d7108ff13720067851ada314bf155df8328de5609261ff7073856de0fa2979a5",
+          "size": 2969250,
+          "storage": "tracked",
+          "variant_id": "CORPUS-031-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-B",
+          "kind": "build",
+          "page_range": "Building instructions book “B,” reference pages 2 - 3",
+          "page_range_text": "Building instructions book “B,” reference pages 2 - 3",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-031-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-032",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/free-throw",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Free Throw",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/free-throw-lesson.md",
+          "sha256": "35cd7d9d66086b7518ad72bbb7540bd992f8a85a5eee9d1e77aeb98bb7569199",
+          "size": 9890,
+          "storage": "tracked",
+          "variant_id": "CORPUS-032-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/free-throw-lesson.pdf",
+          "sha256": "f449e8e0a440f9a39c4fbfc7c95bc708c1b5142b9325b642363943dd1965df6a",
+          "size": 2418121,
+          "storage": "tracked",
+          "variant_id": "CORPUS-032-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-B",
+          "kind": "build",
+          "page_range": "Building instructions book “B,” pages 20 - 38",
+          "page_range_text": "Building instructions book “B,” pages 20 - 38",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-032-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-033",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/gravity-car-derby",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Gravity Car Derby",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/gravity-car-derby-lesson.md",
+          "sha256": "5cca018e9ab6cc653efc334a78dd58555f6e1133e60a5debeaff2130d87346cd",
+          "size": 9645,
+          "storage": "tracked",
+          "variant_id": "CORPUS-033-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/gravity-car-derby-lesson.pdf",
+          "sha256": "57686d84a7273c83ba154b5aedd34561e20b4dd810dc24ce8d843aa7d3f18fab",
+          "size": 2498075,
+          "storage": "tracked",
+          "variant_id": "CORPUS-033-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-B",
+          "kind": "build",
+          "page_range": "Building instructions book “B,” pages 88 - 102",
+          "page_range_text": "Building instructions book “B,” pages 88 - 102",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-033-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-034",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/race-car",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Race Car",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/race-car-lesson.md",
+          "sha256": "fd980446a316fb9f94eba1be5df6e0440deb6d046fd28cb13f65685e64316d4d",
+          "size": 9048,
+          "storage": "tracked",
+          "variant_id": "CORPUS-034-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/race-car-lesson.pdf",
+          "sha256": "7d098603c009110a4844c623722c07f2b2aca6b86701d738e6f0fb9d7da0e024",
+          "size": 2572572,
+          "storage": "tracked",
+          "variant_id": "CORPUS-034-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-B",
+          "kind": "build",
+          "page_range": "Building instructions book “B,” pages 4 - 18",
+          "page_range_text": "Building instructions book “B,” pages 4 - 18",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-034-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-035",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/bricq-motion-winning-with-science/track-and-field",
+      "product": "BricQ Motion Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Track and Field",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/track-and-field-lesson.md",
+          "sha256": "0a57883c60c2ff349915ddbda1b6d45f24e0b57bde6c335ea599ac8f23763681",
+          "size": 7926,
+          "storage": "tracked",
+          "variant_id": "CORPUS-035-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/track-and-field-lesson.pdf",
+          "sha256": "c1918133524f07d4beab0559d5e9cd3bd4b1b2c6e178699ec77a3533553c99ee",
+          "size": 2738592,
+          "storage": "tracked",
+          "variant_id": "CORPUS-035-TEACHER"
+        },
+        {
+          "build_source_id": "CORPUS-BOOK-B",
+          "kind": "build",
+          "page_range": "Building instructions book “B,” pages 2 – 3",
+          "page_range_text": "Building instructions book “B,” pages 2 – 3",
+          "storage": "private_cache",
+          "variant_id": "CORPUS-035-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-036",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-happy-traveler/spikeessential-big-bus",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Big Bus",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/big-bus-lesson.md",
+          "sha256": "eae0a4f2fdb2c9b4473d5f0186a13fd56e46c3413536ff97865f139ce30a6ad3",
+          "size": 7759,
+          "storage": "tracked",
+          "variant_id": "CORPUS-036-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/big-bus-lesson.pdf",
+          "sha256": "e0a9fd191fac85b92924dfa4088218778754fc7d0c20f248137f150d004cca90",
+          "size": 1550568,
+          "storage": "tracked",
+          "variant_id": "CORPUS-036-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U3L6.pdf",
+          "sha256": "01f86e3fbd16228167ae2e6670e091a40e0f34bb8b42e96a47f58d9e7a63093a",
+          "size": 5131470,
+          "storage": "tracked",
+          "variant_id": "CORPUS-036-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-037",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-happy-traveler/spikeessential-cable-car",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Cable Car",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/cable-car-lesson.md",
+          "sha256": "19f0e0cdc4637a692706e9edffe26b2966e713b8ffbf4c78560c9ca6d612d61d",
+          "size": 8055,
+          "storage": "tracked",
+          "variant_id": "CORPUS-037-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/cable-car-lesson.pdf",
+          "sha256": "b2551c4097e5ebb7899917a716e88b9fe42038596d719ac08feda3feda294971",
+          "size": 1813580,
+          "storage": "tracked",
+          "variant_id": "CORPUS-037-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U3L5.pdf",
+          "sha256": "78991b7d4faebafe563271746f3e7d7744cfdef3909e97b2ab288f6611311092",
+          "size": 4580335,
+          "storage": "tracked",
+          "variant_id": "CORPUS-037-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-038",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-happy-traveler/spikeessential-hovering-helicopter",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Hovering Helicopter",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/hovering-helicopter-lesson.md",
+          "sha256": "b2f42459b58231636c1c1d79ee26974942bd2195439ae65641cc9e8cae94877f",
+          "size": 8205,
+          "storage": "tracked",
+          "variant_id": "CORPUS-038-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/hovering-helicopter-lesson.pdf",
+          "sha256": "973364b73fd90ef15ab13d7c42f648b55a397f2135de0c0a2eab0eb20af9b069",
+          "size": 1592192,
+          "storage": "tracked",
+          "variant_id": "CORPUS-038-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U3L3.pdf",
+          "sha256": "8205f73811f6bf693e2c651a2ced201ce6c4ac251f521611d8ec19ea3c9bcdef",
+          "size": 2227130,
+          "storage": "tracked",
+          "variant_id": "CORPUS-038-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-039",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-happy-traveler/spikeessential-river-ferry",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "River Ferry",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/river-ferry-lesson.md",
+          "sha256": "8cadd06a66f70b04cf0ae6db5a87534a5668b167b8db8dd489e3c3c30eb04296",
+          "size": 8204,
+          "storage": "tracked",
+          "variant_id": "CORPUS-039-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/river-ferry-lesson.pdf",
+          "sha256": "bae8f0d20c1cddd07255e0b853566fee02f61367dbfd3d7292468a3e4bf19e5a",
+          "size": 1667735,
+          "storage": "tracked",
+          "variant_id": "CORPUS-039-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U3L1.pdf",
+          "sha256": "ad1c3ef6ae27f870dd2f59c58a89eab035daac83ddceb7562813ef53e0c14974",
+          "size": 2540892,
+          "storage": "tracked",
+          "variant_id": "CORPUS-039-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-040",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-happy-traveler/spikeessential-swamp-boat",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Swamp Boat",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/swamp-boat-lesson.md",
+          "sha256": "3ae2e9329ebbd8a0af1727614c138c60841669c087763d0bbc66ca7351bf44ff",
+          "size": 8233,
+          "storage": "tracked",
+          "variant_id": "CORPUS-040-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/swamp-boat-lesson.pdf",
+          "sha256": "a9cd2b31e17acf669cff56e3f3309a01227111ae1b93c25a74d77b45b8eee1fe",
+          "size": 1502491,
+          "storage": "tracked",
+          "variant_id": "CORPUS-040-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U3L4.pdf",
+          "sha256": "bfc97e2da28865fff6f1114524c4227bf0ebcac876a4ae91a1a4cdf8e89bbcee",
+          "size": 3104438,
+          "storage": "tracked",
+          "variant_id": "CORPUS-040-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-041",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-happy-traveler/spikeessential-taxi-taxi",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Taxi! Taxi!",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/taxi-taxi-lesson.md",
+          "sha256": "962c1e9efba790e36957580dbffefdeda461f9efc2069301e0662c8556c714e9",
+          "size": 7016,
+          "storage": "tracked",
+          "variant_id": "CORPUS-041-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/taxi-taxi-lesson.pdf",
+          "sha256": "88038c7c8802b38222e5560a616c0822ee8c4684c3d6f6472fbc6a194e19e5c9",
+          "size": 1709123,
+          "storage": "tracked",
+          "variant_id": "CORPUS-041-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U3L2.pdf",
+          "sha256": "f2b67ccdaed964b30f6b8485d1f855223dac4684a5867f1df6269dee0cee8d6a",
+          "size": 2975356,
+          "storage": "tracked",
+          "variant_id": "CORPUS-041-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-042",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-big-little-helper",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Big Little Helper",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/big-little-helper-lesson.md",
+          "sha256": "448d35cb7e7cdb7d980137f00224175719a46e07068a71079846e0053789a22e",
+          "size": 7895,
+          "storage": "tracked",
+          "variant_id": "CORPUS-042-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/big-little-helper-lesson.pdf",
+          "sha256": "d2e6c081d3a88259373b6a2c5c4b5bcaa98299b7811757dae28eb4b074af8c94",
+          "size": 1756445,
+          "storage": "tracked",
+          "variant_id": "CORPUS-042-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U5L2.pdf",
+          "sha256": "d0eee6f4bb8cd44c0ae465012a45d0beda9afac29abd4a1034d6c6d672a6089c",
+          "size": 3392976,
+          "storage": "tracked",
+          "variant_id": "CORPUS-042-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-043",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-quirky-creations/spikeessential-good-morning-machine",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Good Morning Machine",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/good-morning-machine-lesson.md",
+          "sha256": "c603e0a6c9143d3668f8df17e404c470fca2cca3f271c152ec461185ccbaf637",
+          "size": 8031,
+          "storage": "tracked",
+          "variant_id": "CORPUS-043-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/good-morning-machine-lesson.pdf",
+          "sha256": "ccc8b2cf8089c889b8ed539c4819ae4a85af809a5a795aabad25102449a51ecf",
+          "size": 1629931,
+          "storage": "tracked",
+          "variant_id": "CORPUS-043-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U5L1.pdf",
+          "sha256": "fc5149304b766262542100b10555040098418ad170e3a29f8880c48d32363d9e",
+          "size": 1332104,
+          "storage": "tracked",
+          "variant_id": "CORPUS-043-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-044",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-crazy-carnival-games/spikeessential-a-maze-ing",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "A-Maze-Ing",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/a-maze-ing-lesson.md",
+          "sha256": "f4068f40cb038e6f5455624891ba7731e524248ce4b3c0bd41034a7b8619b8f4",
+          "size": 8666,
+          "storage": "tracked",
+          "variant_id": "CORPUS-044-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/a-maze-ing-lesson.pdf",
+          "sha256": "ab71ff98daa053867c5b546d10621157cf775acb62528789aa366eefaa65f8d6",
+          "size": 1845252,
+          "storage": "tracked",
+          "variant_id": "CORPUS-044-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U4L4.pdf",
+          "sha256": "72789ca6ee5bd10b123d34c93be937e8d4ee880504db7d2d100ebaf60680296f",
+          "size": 5460238,
+          "storage": "tracked",
+          "variant_id": "CORPUS-044-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-045",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-crazy-carnival-games/spikeessential-avoid-the-edge",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Avoid the Edge",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/avoid-the-edge-lesson.md",
+          "sha256": "6a08a3ad6c774c288d2240f100b3da3d4bc6f686cc2847b127abe0c1b26fa1bd",
+          "size": 8330,
+          "storage": "tracked",
+          "variant_id": "CORPUS-045-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/avoid-the-edge-lesson.pdf",
+          "sha256": "f42250f3de69267d2edf46265cf872f248821fc6ea58a73a122639e13d062e15",
+          "size": 1706109,
+          "storage": "tracked",
+          "variant_id": "CORPUS-045-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U4L5.pdf",
+          "sha256": "30c2b0022237b4f2673e736f610cd0cac7f711ab367da12ec91567fcf839aabf",
+          "size": 4302209,
+          "storage": "tracked",
+          "variant_id": "CORPUS-045-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-046",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-crazy-carnival-games/spikeessential-bowling-fun",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Bowling Fun",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/bowling-fun-lesson.md",
+          "sha256": "b5d96e134ae9d267b12b8ecfb7add79fb80e73dff37dd381cf57624757f50aa6",
+          "size": 8267,
+          "storage": "tracked",
+          "variant_id": "CORPUS-046-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/bowling-fun-lesson.pdf",
+          "sha256": "73935a2f0e717b9f40d3723dc2807686e76402efbe23ec084499571b50be2a61",
+          "size": 1518374,
+          "storage": "tracked",
+          "variant_id": "CORPUS-046-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U4L2.pdf",
+          "sha256": "d94d51cf289f7fee4f54e2b08884c8d992220c76b835dd2fa62db05f4ec6927b",
+          "size": 3229875,
+          "storage": "tracked",
+          "variant_id": "CORPUS-046-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-047",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-crazy-carnival-games/spikeessential-high-stick-hockey",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "High Stick Hockey",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/high-stick-hockey-lesson.md",
+          "sha256": "dab94b0d2a1cf261bca904f907e6e9e8e614de7353b949e23597706e1b10db1b",
+          "size": 8325,
+          "storage": "tracked",
+          "variant_id": "CORPUS-047-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/high-stick-hockey-lesson.pdf",
+          "sha256": "60a1e3df7e5093b8440011051f9029a0f2d1f8e1f2ece9d4a6d2ff1a665c1475",
+          "size": 1741647,
+          "storage": "tracked",
+          "variant_id": "CORPUS-047-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U4L3.pdf",
+          "sha256": "0a40df9dd336710c621253542f809dda3e3e315cc454318dbf90718b3509468a",
+          "size": 3930672,
+          "storage": "tracked",
+          "variant_id": "CORPUS-047-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-048",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-crazy-carnival-games/spikessential-junior-pinball",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Junior Pinball",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/junior-pinball-lesson.md",
+          "sha256": "8a5028f2baf7e0c90ec30a5ee27bdb9129342ff10e0ad94052e7ccdf6ad5a011",
+          "size": 8389,
+          "storage": "tracked",
+          "variant_id": "CORPUS-048-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/junior-pinball-lesson.pdf",
+          "sha256": "c437b694f77d39da8ba303dfa2c03bad59a97147b614e829023e7e7ebc327ddd",
+          "size": 1768448,
+          "storage": "tracked",
+          "variant_id": "CORPUS-048-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U4L6.pdf",
+          "sha256": "5ebe6e39ef0038cbde16914f5000a3dca35a5812a9f884cddc6614bba0add176",
+          "size": 6678666,
+          "storage": "tracked",
+          "variant_id": "CORPUS-048-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-049",
+      "grade": "Grades 3-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/spikeessential-crazy-carnival-games/spikeessential-mini-mini-golf",
+      "product": "SPIKE™ Essential",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Mini Mini-Golf",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/mini-mini-golf-lesson.md",
+          "sha256": "4fbafa4a65a0d7cf9b126dd9793bec18a950ecdea3e4f4feee65576cf16337c9",
+          "size": 8579,
+          "storage": "tracked",
+          "variant_id": "CORPUS-049-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/mini-mini-golf-lesson.pdf",
+          "sha256": "1f6a3b2678e710bcb29f8b0e09cadf99433f5eec67c25d9e2b82fb0718e38769",
+          "size": 1591385,
+          "storage": "tracked",
+          "variant_id": "CORPUS-049-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/U4L1.pdf",
+          "sha256": "5bb73092dcdd216934081e2d65a1ce70c57e9b6b930a84a4d78d63a87d533f14",
+          "size": 3173629,
+          "storage": "tracked",
+          "variant_id": "CORPUS-049-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-050",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-computational-thinking/grabbing-objects",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Grabbing Objects",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/grabbing-objects-lesson.md",
+          "sha256": "5c5c3d58393faa65c2791a1795b534846ac9f1fc918c20cd0a8c2590bc7d3dfd",
+          "size": 6610,
+          "storage": "tracked",
+          "variant_id": "CORPUS-050-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/grabbing-objects-lesson.pdf",
+          "sha256": "0c42285f6c91bea9cd68d8063726647625105cb5ddd9e66c97c4ae57e6dccbbb",
+          "size": 3253027,
+          "storage": "tracked",
+          "variant_id": "CORPUS-050-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/grabber.pdf",
+          "sha256": "7447fa80cecc781f86181a74c79c2d9f93aa4719b429b14c1417a21e2548d231",
+          "size": 45963955,
+          "storage": "tracked",
+          "variant_id": "CORPUS-050-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-051",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-computational-thinking/moonbase",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Moonbase",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/moonbase-lesson.md",
+          "sha256": "618c85d91d3508c36baaf89d453a2d7ea6b4e812f781c9f0c585da4d515fd38e",
+          "size": 8328,
+          "storage": "tracked",
+          "variant_id": "CORPUS-051-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/moonbase-lesson.pdf",
+          "sha256": "7e32a5eb301ef165921406bb95a38159cebd93304b72a37a09663ddda7f2eb5e",
+          "size": 2638691,
+          "storage": "tracked",
+          "variant_id": "CORPUS-051-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/lunar-bi.pdf",
+          "sha256": "955e1d5240cb5aff3b4bc4732415600c0aba6040188277c3e6400319c300c80a",
+          "size": 24659347,
+          "storage": "tracked",
+          "variant_id": "CORPUS-051-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-052",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-computational-thinking/send-messages",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Send Messages",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/send-messages-lesson.md",
+          "sha256": "d83853ffd4921a2c800f83e4e57bf5be60eb43d6b3a6bb5b1573b70d8b0628ff",
+          "size": 6744,
+          "storage": "tracked",
+          "variant_id": "CORPUS-052-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/send-messages-lesson.pdf",
+          "sha256": "6775686a3bc0d99fdecdcfb3d17199db8d3bd6cb0efe74123291a6ab9ef355f1",
+          "size": 1715469,
+          "storage": "tracked",
+          "variant_id": "CORPUS-052-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/joystick.pdf",
+          "sha256": "b6e588d2efe425741594a678f4d92c578336fd31d4b6abc34d084b11ec87bf43",
+          "size": 8512969,
+          "storage": "tracked",
+          "variant_id": "CORPUS-052-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-053",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/wedo-2-computational-thinking/volcano-alert",
+      "product": "WeDo 2.0 Core Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Volcano Alert",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/volcano-alert-lesson.md",
+          "sha256": "26ceb4900a569325b07b05203bc5c76f96428f5e81f5cb07f2f6f8774cd29713",
+          "size": 6969,
+          "storage": "tracked",
+          "variant_id": "CORPUS-053-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/volcano-alert-lesson.pdf",
+          "sha256": "8c06fabb51105c6e9371a01d507d4c30728416c4be1eda6971036f4f8d555e97",
+          "size": 3225221,
+          "storage": "tracked",
+          "variant_id": "CORPUS-053-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/volcano-alarm.pdf",
+          "sha256": "04c14294135c67c0195fe646ef83b9689ced46ec96080e1ff731f06345a738ba",
+          "size": 39732396,
+          "storage": "tracked",
+          "variant_id": "CORPUS-053-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-054",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/catapult",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Catapult",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/catapult-lesson.md",
+          "sha256": "4cac99d3db67874ad41d6beb06c863fce778907a5c7f39f247211c911507662b",
+          "size": 9930,
+          "storage": "tracked",
+          "variant_id": "CORPUS-054-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/catapult-lesson.pdf",
+          "sha256": "a11c0e81c68a385499c8be123367281c564bcce83b61af97ed7feecc8e244e47",
+          "size": 2499983,
+          "storage": "tracked",
+          "variant_id": "CORPUS-054-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/catapult-building-instructions.pdf",
+          "sha256": "e1fc160298e2d78f00d89d85c8d72684c497c50f11fdd0642a5bd6b86802e870",
+          "size": 1691175,
+          "storage": "tracked",
+          "variant_id": "CORPUS-054-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-055",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/crazy-floors",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Crazy Floors",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/crazy-floors-lesson.md",
+          "sha256": "3931b947098055f500883387bc2ecf361e762cbcc3517081a28f515a80ab4e8e",
+          "size": 11359,
+          "storage": "tracked",
+          "variant_id": "CORPUS-055-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/crazy-floors-lesson.pdf",
+          "sha256": "d89e2cd583346077cb0a59265758c49cc9423300d08c1e3173a4a9514f7147ea",
+          "size": 2298743,
+          "storage": "tracked",
+          "variant_id": "CORPUS-055-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/crazy-floors-building-instructions.pdf",
+          "sha256": "dd29a570f42ff89d420dec8c263f03f5670ad5cf8fa724f1df78d8d71efc6caa",
+          "size": 10084178,
+          "storage": "tracked",
+          "variant_id": "CORPUS-055-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-056",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/go-cart",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Go-Cart",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/go-cart-lesson.md",
+          "sha256": "b5c2d9e00f3b47f1da7e28f4d6727bf42b951fc7e279bb233ba1a8c4598663b9",
+          "size": 10710,
+          "storage": "tracked",
+          "variant_id": "CORPUS-056-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/go-cart-lesson.pdf",
+          "sha256": "31d4867d39deeffe2cf2cc9701e3f052cbd8986e8d9620330b7c6e07d501ee13",
+          "size": 2466068,
+          "storage": "tracked",
+          "variant_id": "CORPUS-056-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/go-cart-building-instructions.pdf",
+          "sha256": "f44077f982c3dc369129ad75252b04541b792261276da9a0adb4261ff84576dc",
+          "size": 3627265,
+          "storage": "tracked",
+          "variant_id": "CORPUS-056-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-057",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/merry-go-round",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Merry-Go-Round",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/merry-go-round-lesson.md",
+          "sha256": "45ccd86b2e9b3e3f037ddf267ef54c1fa22c00993d44b4dc3aa1fcf3b9e1ad45",
+          "size": 10916,
+          "storage": "tracked",
+          "variant_id": "CORPUS-057-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/merry-go-round-lesson.pdf",
+          "sha256": "554f467504d6a5a653f7bc788d6d043a4b1b64de290ce3110052b432708fb07a",
+          "size": 2320824,
+          "storage": "tracked",
+          "variant_id": "CORPUS-057-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/merry-go-round-building-instructions.pdf",
+          "sha256": "33c79cf27c82164d7153acafe8d55c53555f29df53ce7849de6e977e0feb1b39",
+          "size": 2433539,
+          "storage": "tracked",
+          "variant_id": "CORPUS-057-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-058",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/gears",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Simple Machines – Principle Models: Gears",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/simple-machines-principle-models-gears-lesson.md",
+          "sha256": "000b546a657396e1bc87acc120b8d071f07051730c84af8ecda718566d0e30fb",
+          "size": 13661,
+          "storage": "tracked",
+          "variant_id": "CORPUS-058-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/simple-machines-principle-models-gears-lesson.pdf",
+          "sha256": "ee05cba4d5e9a618920cf658ed105e872c8156f39c9c6d6275bfbed38a09cf68",
+          "size": 5568725,
+          "storage": "tracked",
+          "variant_id": "CORPUS-058-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/gears-principle-bi.pdf",
+          "sha256": "79b2bda23bc11e82bb1c39e0f8f88f93c10fe36628af44b5ca23dd6a70eb5b53",
+          "size": 2598360,
+          "storage": "tracked",
+          "variant_id": "CORPUS-058-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-059",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/levers",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Simple Machines – Principle Models: Levers",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/simple-machines-principle-models-levers-lesson.md",
+          "sha256": "44e1f8b28ade4bd34d761169f7d26d2cbe15129c10dc687f04766cfc0bc9ae1d",
+          "size": 7429,
+          "storage": "tracked",
+          "variant_id": "CORPUS-059-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/simple-machines-principle-models-levers-lesson.pdf",
+          "sha256": "75388f061fb4ad2ae314b51f5b6516ff1d429d6914b65ad69cf5a334db93f435",
+          "size": 2697734,
+          "storage": "tracked",
+          "variant_id": "CORPUS-059-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/levers-principle-bi.pdf",
+          "sha256": "c0f15ba5d7eb3f3540c6f33d7a41bc3b2372e74b2d3b1f99e5011e3542d24637",
+          "size": 1084407,
+          "storage": "tracked",
+          "variant_id": "CORPUS-059-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-060",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/pulleys",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Simple Machines – Principle Models: Pulleys",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/simple-machines-principle-models-pulleys-lesson.md",
+          "sha256": "4e160c9be8524f18ce85c79ebc3caf45ecfedb126e43d00e73ebc1a16b389642",
+          "size": 12828,
+          "storage": "tracked",
+          "variant_id": "CORPUS-060-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/simple-machines-principle-models-pulleys-lesson.pdf",
+          "sha256": "ea74fbefe5f927e1c1072ffc25deb3274fc44586628c6ed7c3d0887d5de06e4a",
+          "size": 4650419,
+          "storage": "tracked",
+          "variant_id": "CORPUS-060-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/pulleys-principle-bi.pdf",
+          "sha256": "1bf9b3cef07e4ff29383ab6160e004e4160c5b23c5fed31adcbd0aea0885906e",
+          "size": 2374141,
+          "storage": "tracked",
+          "variant_id": "CORPUS-060-BUILD"
+        }
+      ]
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "family_id": "CORPUS-061",
+      "grade": "Grades 1-5",
+      "lesson_url": "https://education.lego.com/en-us/lessons/sm/wheels-and-axles",
+      "product": "Simple Machines Set",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "source_layer": "supplemental",
+      "title": "Simple Machines – Principle Models: Wheels and Axles",
+      "variants": [
+        {
+          "kind": "teacher_markdown",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons-md/simple-machines-principle-models-wheels-and-axles-lesson.md",
+          "sha256": "fede17dad9245470c0043548cf0c6d38853ede5f496e3d8edf40d861309b5c51",
+          "size": 12138,
+          "storage": "tracked",
+          "variant_id": "CORPUS-061-MD"
+        },
+        {
+          "kind": "teacher_pdf",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/teacher-lessons/simple-machines-principle-models-wheels-and-axles-lesson.pdf",
+          "sha256": "3fc3fb074a774ef20e157870c5d4ba4616304320782f8491625122a6c380454e",
+          "size": 3357703,
+          "storage": "tracked",
+          "variant_id": "CORPUS-061-TEACHER"
+        },
+        {
+          "kind": "build",
+          "path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/building-instructions/wheel-and-axles-principle-bi.pdf",
+          "sha256": "3d8602229b9f1679c04a4f529c8173a59c77f9af46dc2234fa76833f129b1afe",
+          "size": 1761288,
+          "storage": "tracked",
+          "variant_id": "CORPUS-061-BUILD"
+        }
+      ]
+    }
+  ],
+  "manifest_sources": [
+    "lego-education-grades-2-5/download-manifest.json",
+    "lego-education-grades-2-5/markdown-manifest.json"
+  ],
+  "register_id": "grades-2-5-corpus",
+  "schema_version": "1.0",
+  "scope": "lego-education-grades-2-5",
+  "shared_build_sources": [
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "authority_role": "build_authority",
+      "kind": "build",
+      "page_count": 72,
+      "path": "data/cache/corpus/45401_BI_BK1_V143_6324969.pdf",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "sha256": "b0f682fb68d4785d0fdfc3178bbf8a1fec17161bb65c9c826a9fae05a22d780b",
+      "size": 57666861,
+      "source_id": "CORPUS-BOOK-A",
+      "source_layer": "supplemental",
+      "storage": "private_cache",
+      "title": "45401_BI_BK1_V143_6324969.pdf"
+    },
+    {
+      "adaptation": "permission_required",
+      "approval_state": "candidate",
+      "authority_role": "build_authority",
+      "kind": "build",
+      "page_count": 104,
+      "path": "data/cache/corpus/45401_BI_BK2_V143_6324972.pdf",
+      "redistribution": "not_allowed",
+      "review_state": "needs_review",
+      "rights_state": "pending",
+      "sha256": "d51720fd92ed17860256409369edd5ea734a813141a0d3f2c4d01037d3c34b75",
+      "size": 98995021,
+      "source_id": "CORPUS-BOOK-B",
+      "source_layer": "supplemental",
+      "storage": "private_cache",
+      "title": "45401_BI_BK2_V143_6324972.pdf"
+    }
+  ],
+  "summary": {
+    "aliases": 9,
+    "families": 61,
+    "grades": {
+      "Grades 1-2": 22,
+      "Grades 1-5": 12,
+      "Grades 3-5": 20,
+      "K-2": 7
+    },
+    "products": {
+      "BricQ Motion Essential": 13,
+      "Early Simple Machines Set": 8,
+      "SPIKE™ Essential": 24,
+      "Simple Machines Set": 8,
+      "WeDo 2.0 Core Set": 8
+    },
+    "shared_build_sources": 2,
+    "total_lessons": 70
+  }
+}
