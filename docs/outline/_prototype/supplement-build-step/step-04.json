@@ -1,0 +1,91 @@
+{
+  "schema_version": "0.1-prototype",
+  "source_id": "TBD-car-launcher — assigned by #118",
+  "source_file": "car-launcher-building-instructions.pdf",
+  "source_page": 2,
+  "step": 4,
+  "crop_path": "step-04.png",
+  "bbox_px": [690, 420, 1300, 930],
+  "bbox_norm": [0.5215, 0.4229, 0.9826, 0.9366],
+  "placement": "The left axle passes through the red body. The yellow hub and the grey wheel sit on the outside of the body. The right wheels are already attached.",
+  "action": "Insert the axle through the body, then press the yellow hub and the grey wheel onto the axle.",
+  "intended_outcome": "The car launcher body now has four wheels and can roll. It is ready for the launcher mechanism.",
+  "uses": [
+    {
+      "use_id": "use-01",
+      "source_id": "teacher-lessons-md/car-launcher-lesson.md",
+      "locator": { "section": "Construct" },
+      "surrounding_description": "Build the car and launcher using building instructions no. 5. Make sure the wheels spin smoothly and do not rub on the sides of the car.",
+      "explanation": "The wheels must spin freely so the car can roll when the launcher pushes it.",
+      "source_ref": {
+        "source_id": "teacher-lessons-md/car-launcher-lesson.md",
+        "locator": { "section": "Construct" },
+        "span": "Build the car and launcher using building instructions no. 5. Make sure the wheels spin smoothly and do not rub on the sides of the car."
+      }
+    },
+    {
+      "use_id": "use-02",
+      "source_id": "car-launcher-building-instructions.pdf",
+      "locator": { "page": 2, "step": 4 },
+      "surrounding_description": "Step 4 shows the car body with the right wheels attached and the left wheel assembly exploded.",
+      "explanation": "The exploded view shows the assembly order: axle, hub, wheel.",
+      "source_ref": {
+        "source_id": "car-launcher-building-instructions.pdf",
+        "locator": { "page": 2, "step": 4 },
+        "span": "Step 4"
+      }
+    },
+    {
+      "use_id": "use-03",
+      "source_id": "car-launcher-lesson.pdf",
+      "locator": { "page": 1 },
+      "surrounding_description": "Exploring energy and friction, push and pull, and wheels.",
+      "explanation": "The lesson introduces the science behind the model.",
+      "source_ref": {
+        "source_id": "car-launcher-lesson.pdf",
+        "locator": { "page": 1 },
+        "span": "Exploring energy and friction, push and pull, and wheels."
+      }
+    }
+  ],
+  "parts": [
+    {
+      "label": "red car body",
+      "concept_id": null,
+      "confidence": 0.95
+    },
+    {
+      "label": "grey wheel",
+      "concept_id": null,
+      "confidence": 0.95
+    },
+    {
+      "label": "yellow wheel hub",
+      "concept_id": null,
+      "confidence": 0.9
+    },
+    {
+      "label": "grey axle",
+      "concept_id": null,
+      "confidence": 0.9
+    }
+  ],
+  "confidence": 0.82,
+  "inference_method": "vision_assisted",
+  "claim_type": "derived",
+  "review_state": "needs_review",
+  "reviewer": null,
+  "review_date": null,
+  "limitations": [
+    "Part labels are descriptive, not canonical part IDs.",
+    "The axle length and hub type are not measured.",
+    "The left side is shown exploded; the assembly order is inferred from the arrow.",
+    "A human must review placement, action, and outcome."
+  ],
+  "evidence": {
+    "source_file": "car-launcher-building-instructions.pdf",
+    "source_page": 2,
+    "step": 4,
+    "crop_path": "step-04.png"
+  }
+}
