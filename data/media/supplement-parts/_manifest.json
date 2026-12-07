@@ -1,0 +1,2766 @@
+{
+  "root": "C:/Users/temi_/Documents/project/Agent/boboalego/data/media/supplement-parts",
+  "candidate_rows": 1080,
+  "unique_images": 195,
+  "images": [
+    {
+      "set": "9656-1",
+      "design_id": "4196",
+      "colour": "Bright Green",
+      "element_id": "4281607",
+      "image_path": "data/media/supplement-parts/9656-1/4281607.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "3437",
+      "colour": "Red",
+      "element_id": "4583321",
+      "image_path": "data/media/supplement-parts/9656-1/4583321.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "3437",
+      "colour": "Yellow",
+      "element_id": "343724",
+      "image_path": "data/media/supplement-parts/9656-1/343724.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "3437",
+      "colour": "Green",
+      "element_id": "343728",
+      "image_path": "data/media/supplement-parts/9656-1/343728.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "3011",
+      "colour": "Red",
+      "element_id": "4583326",
+      "image_path": "data/media/supplement-parts/9656-1/4583326.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "3011",
+      "colour": "Yellow",
+      "element_id": "301124",
+      "image_path": "data/media/supplement-parts/9656-1/301124.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "3011",
+      "colour": "Green",
+      "element_id": "4290071",
+      "image_path": "data/media/supplement-parts/9656-1/4290071.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "6527",
+      "colour": "Yellow",
+      "element_id": "4271570",
+      "image_path": "data/media/supplement-parts/9656-1/4271570.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "6521",
+      "colour": "Green",
+      "element_id": "652128",
+      "image_path": "data/media/supplement-parts/9656-1/652128.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "6522",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211534",
+      "image_path": "data/media/supplement-parts/9656-1/4211534.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "6517",
+      "colour": "Red",
+      "element_id": "4621141",
+      "image_path": "data/media/supplement-parts/9656-1/4621141.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "4199",
+      "colour": "Red",
+      "element_id": "419921",
+      "image_path": "data/media/supplement-parts/9656-1/419921.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9656-1",
+      "design_id": "6292",
+      "colour": "Black",
+      "element_id": "4514411",
+      "image_path": "data/media/supplement-parts/9656-1/4514411.jpg",
+      "status": "saved",
+      "builds": [
+        "Car Launcher"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3702",
+      "colour": "Red",
+      "element_id": "370221",
+      "image_path": "data/media/supplement-parts/9689-1/370221.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Pulleys",
+        "Wheels and Axles",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3703",
+      "colour": "Red",
+      "element_id": "370321",
+      "image_path": "data/media/supplement-parts/9689-1/370321.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Pulleys",
+        "Wheels and Axles",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3700",
+      "colour": "Red",
+      "element_id": "370021",
+      "image_path": "data/media/supplement-parts/9689-1/370021.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3701",
+      "colour": "Red",
+      "element_id": "370121",
+      "image_path": "data/media/supplement-parts/9689-1/370121.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Pulleys",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3894",
+      "colour": "Red",
+      "element_id": "389421",
+      "image_path": "data/media/supplement-parts/9689-1/389421.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3020",
+      "colour": "Green",
+      "element_id": "302028",
+      "image_path": "data/media/supplement-parts/9689-1/302028.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3022",
+      "colour": "Green",
+      "element_id": "302228",
+      "image_path": "data/media/supplement-parts/9689-1/302228.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "2431",
+      "colour": "Yellow",
+      "element_id": "243124",
+      "image_path": "data/media/supplement-parts/9689-1/243124.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "2780",
+      "colour": "Black",
+      "element_id": "4121715",
+      "image_path": "data/media/supplement-parts/9689-1/4121715.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Pulleys",
+        "Wheels and Axles",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3673",
+      "colour": "Light Bluish Gray",
+      "element_id": "3673194",
+      "image_path": "data/media/supplement-parts/9689-1/3673194.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Wheels and Axles",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "4185",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211544",
+      "image_path": "data/media/supplement-parts/9689-1/4211544.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Pulleys",
+        "Wheels and Axles",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "2815",
+      "colour": "Black",
+      "element_id": "281526",
+      "image_path": "data/media/supplement-parts/9689-1/281526.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Pulleys",
+        "Wheels and Axles",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3707",
+      "colour": "Black",
+      "element_id": "370726",
+      "image_path": "data/media/supplement-parts/9689-1/370726.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Crazy Floors",
+        "Go-Cart",
+        "Gears"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3737",
+      "colour": "Black",
+      "element_id": "373726",
+      "image_path": "data/media/supplement-parts/9689-1/373726.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Merry-Go-Round"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3713",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211622",
+      "image_path": "data/media/supplement-parts/9689-1/4211622.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Pulleys",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "32123b",
+      "colour": "Yellow",
+      "element_id": "3212324",
+      "image_path": "data/media/supplement-parts/9689-1/3212324.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3001",
+      "colour": "Red",
+      "element_id": "300121",
+      "image_path": "data/media/supplement-parts/9689-1/300121.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Gears",
+        "Levers",
+        "Wheels and Axles",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3023",
+      "colour": "White",
+      "element_id": "6552100",
+      "image_path": "data/media/supplement-parts/9689-1/6552100.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Wheels and Axles",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3710",
+      "colour": "White",
+      "element_id": "6548266",
+      "image_path": "data/media/supplement-parts/9689-1/6548266.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "85546",
+      "colour": "Yellow",
+      "element_id": "70905",
+      "image_path": "data/media/supplement-parts/9689-1/70905.jpg",
+      "status": "saved",
+      "builds": [
+        "Catapult",
+        "Pulleys",
+        "Crazy Floors"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "19071",
+      "colour": "White",
+      "element_id": "6096146",
+      "image_path": "data/media/supplement-parts/45300-1/6096146.jpg",
+      "status": "saved",
+      "builds": [
+        "Cooling Fan",
+        "Detecting Motion",
+        "Flashing Snail",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3001",
+      "colour": "Medium Azure",
+      "element_id": "6603313",
+      "image_path": "data/media/supplement-parts/45300-1/6603313.jpg",
+      "status": "saved",
+      "builds": [
+        "Cooling Fan",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3001",
+      "colour": "Bright Light Orange",
+      "element_id": "4229356",
+      "image_path": "data/media/supplement-parts/45300-1/4229356.jpg",
+      "status": "saved",
+      "builds": [
+        "Cooling Fan",
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "21980",
+      "colour": "White",
+      "element_id": "6127110",
+      "image_path": "data/media/supplement-parts/45300-1/6127110.jpg",
+      "status": "saved",
+      "builds": [
+        "Cooling Fan",
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3738",
+      "colour": "Bright Green",
+      "element_id": "6138494",
+      "image_path": "data/media/supplement-parts/45300-1/6138494.jpg",
+      "status": "saved",
+      "builds": [
+        "Cooling Fan",
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3706",
+      "colour": "Black",
+      "element_id": "370626",
+      "image_path": "data/media/supplement-parts/45300-1/370626.jpg",
+      "status": "saved",
+      "builds": [
+        "Cooling Fan",
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "67351",
+      "colour": "Yellow",
+      "element_id": "6466707",
+      "image_path": "data/media/supplement-parts/45345-1/6466707.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "65826",
+      "colour": "Bright Green",
+      "element_id": "6301284",
+      "image_path": "data/media/supplement-parts/45345-1/6301284.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "91405",
+      "colour": "White",
+      "element_id": "4618526",
+      "image_path": "data/media/supplement-parts/45345-1/4618526.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "A-Maze-Ing",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "High Stick Hockey",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "4162",
+      "colour": "Green",
+      "element_id": "416228",
+      "image_path": "data/media/supplement-parts/45345-1/416228.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "42022",
+      "colour": "Red",
+      "element_id": "4160390",
+      "image_path": "data/media/supplement-parts/45345-1/4160390.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "The Fast Lane",
+        "The Perfect Swing",
+        "Junior Pinball"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3069b",
+      "colour": "Orange",
+      "element_id": "4188771",
+      "image_path": "data/media/supplement-parts/45345-1/4188771.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "Winning Goal",
+        "Big Little Helper"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "92438",
+      "colour": "White",
+      "element_id": "4598523",
+      "image_path": "data/media/supplement-parts/45345-1/4598523.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3701",
+      "colour": "Magenta",
+      "element_id": "6282101",
+      "image_path": "data/media/supplement-parts/45345-1/6282101.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3039",
+      "colour": "Magenta",
+      "element_id": "4550362",
+      "image_path": "data/media/supplement-parts/45345-1/4550362.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "2431",
+      "colour": "Dark Azure",
+      "element_id": "6205089",
+      "image_path": "data/media/supplement-parts/45345-1/6205089.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "Big Little Helper",
+        "Good Morning Machine",
+        "Mini Mini-Golf",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "49153",
+      "colour": "White",
+      "element_id": "6313138",
+      "image_path": "data/media/supplement-parts/45345-1/6313138.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "87087",
+      "colour": "Red",
+      "element_id": "4558886",
+      "image_path": "data/media/supplement-parts/45345-1/4558886.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "6124",
+      "colour": "Trans-Dark Pink",
+      "element_id": "4499710",
+      "image_path": "data/media/supplement-parts/45345-1/4499710.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "38648pat0001",
+      "colour": "Black",
+      "element_id": "6325525",
+      "image_path": "data/media/supplement-parts/45345-1/6325525.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "47592",
+      "colour": "Medium Azure",
+      "element_id": "6275773",
+      "image_path": "data/media/supplement-parts/45345-1/6275773.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "24312",
+      "colour": "Light Bluish Gray",
+      "element_id": "6154097",
+      "image_path": "data/media/supplement-parts/45345-1/6154097.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "Big Little Helper",
+        "The Spinning Ferris Wheel",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "65834pat0002",
+      "colour": "White",
+      "element_id": "6549422",
+      "image_path": "data/media/supplement-parts/45345-1/6549422.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "The Fast Lane",
+        "Avoid the Edge",
+        "Big Bus",
+        "Big Little Helper"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "2496",
+      "colour": "Black",
+      "element_id": "4569104",
+      "image_path": "data/media/supplement-parts/45345-1/4569104.jpg",
+      "status": "saved",
+      "builds": [
+        "Literary Randomizer",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "92438",
+      "colour": "White",
+      "element_id": "4598523",
+      "image_path": "data/media/supplement-parts/45401-1/4598523.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3010",
+      "colour": "Medium Azure",
+      "element_id": "6603319",
+      "image_path": "data/media/supplement-parts/45401-1/6603319.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3020",
+      "colour": "Lime",
+      "element_id": "4164023",
+      "image_path": "data/media/supplement-parts/45401-1/4164023.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "50451",
+      "colour": "Black",
+      "element_id": "6043747",
+      "image_path": "data/media/supplement-parts/45401-1/6043747.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Free Throw",
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "73090b",
+      "colour": "Black",
+      "element_id": "73843",
+      "image_path": "data/media/supplement-parts/45401-1/73843.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "14226c41",
+      "colour": "Black",
+      "element_id": "4528334",
+      "image_path": "data/media/supplement-parts/45401-1/4528334.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "55981",
+      "colour": "Yellow",
+      "element_id": "4490142",
+      "image_path": "data/media/supplement-parts/45401-1/4490142.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "56904",
+      "colour": "White",
+      "element_id": "4539270",
+      "image_path": "data/media/supplement-parts/45401-1/4539270.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3023",
+      "colour": "Yellow",
+      "element_id": "302324",
+      "image_path": "data/media/supplement-parts/45401-1/302324.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3022",
+      "colour": "Red",
+      "element_id": "302221",
+      "image_path": "data/media/supplement-parts/45401-1/302221.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "2456",
+      "colour": "Black",
+      "element_id": "245626",
+      "image_path": "data/media/supplement-parts/45401-1/245626.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3703",
+      "colour": "Lime",
+      "element_id": "6132379",
+      "image_path": "data/media/supplement-parts/45401-1/6132379.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3298",
+      "colour": "Dark Purple",
+      "element_id": "4224864",
+      "image_path": "data/media/supplement-parts/45401-1/4224864.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "35446",
+      "colour": "Lime",
+      "element_id": "6302509",
+      "image_path": "data/media/supplement-parts/45401-1/6302509.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "61485",
+      "colour": "White",
+      "element_id": "6619301",
+      "image_path": "data/media/supplement-parts/45401-1/6619301.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "60485",
+      "colour": "Yellow",
+      "element_id": "6130010",
+      "image_path": "data/media/supplement-parts/45401-1/6130010.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "56898",
+      "colour": "Black",
+      "element_id": "6518544",
+      "image_path": "data/media/supplement-parts/45401-1/6518544.jpg",
+      "status": "saved",
+      "builds": [
+        "Weightlifter",
+        "Race Car",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3004",
+      "colour": "Blue",
+      "element_id": "4613959",
+      "image_path": "data/media/supplement-parts/45345-1/4613959.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Winning Goal",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "30145",
+      "colour": "Red",
+      "element_id": "4107634",
+      "image_path": "data/media/supplement-parts/45345-1/4107634.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Good Morning Machine",
+        "The Fast Lane",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3702",
+      "colour": "Dark Azure",
+      "element_id": "6284131",
+      "image_path": "data/media/supplement-parts/45345-1/6284131.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "61332",
+      "colour": "Black",
+      "element_id": "6279875",
+      "image_path": "data/media/supplement-parts/45345-1/6279875.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "32064a",
+      "colour": "Yellow",
+      "element_id": "4114668",
+      "image_path": "data/media/supplement-parts/45345-1/4114668.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "60474",
+      "colour": "Magenta",
+      "element_id": "6096210",
+      "image_path": "data/media/supplement-parts/45345-1/6096210.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Classic Carousel",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "68488",
+      "colour": "White",
+      "element_id": "6305270",
+      "image_path": "data/media/supplement-parts/45345-1/6305270.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "4519",
+      "colour": "Yellow",
+      "element_id": "6130007",
+      "image_path": "data/media/supplement-parts/45345-1/6130007.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3705",
+      "colour": "Black",
+      "element_id": "370526",
+      "image_path": "data/media/supplement-parts/45345-1/370526.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Big Bus",
+        "Cable Car"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3707",
+      "colour": "Black",
+      "element_id": "370726",
+      "image_path": "data/media/supplement-parts/45345-1/370726.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3706",
+      "colour": "Red",
+      "element_id": "4191526",
+      "image_path": "data/media/supplement-parts/45345-1/4191526.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "32062",
+      "colour": "Red",
+      "element_id": "4142865",
+      "image_path": "data/media/supplement-parts/45345-1/4142865.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Big Bus",
+        "Cable Car"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3713",
+      "colour": "Red",
+      "element_id": "4227155",
+      "image_path": "data/media/supplement-parts/45345-1/4227155.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "65249",
+      "colour": "White",
+      "element_id": "6289797",
+      "image_path": "data/media/supplement-parts/45345-1/6289797.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3703",
+      "colour": "Bright Green",
+      "element_id": "6282104",
+      "image_path": "data/media/supplement-parts/45345-1/6282104.jpg",
+      "status": "saved",
+      "builds": [
+        "High-Tech Playground",
+        "Trash Monster Machine",
+        "Winning Goal",
+        "Good Morning Machine",
+        "Big Little Helper",
+        "The Fast Lane",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "37308",
+      "colour": "White",
+      "element_id": "6217705",
+      "image_path": "data/media/supplement-parts/45345-1/6217705.jpg",
+      "status": "saved",
+      "builds": [
+        "Trash Monster Machine",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "A-Maze-Ing",
+        "Avoid the Edge"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3895",
+      "colour": "Bright Light Orange",
+      "element_id": "6282106",
+      "image_path": "data/media/supplement-parts/45345-1/6282106.jpg",
+      "status": "saved",
+      "builds": [
+        "Winning Goal",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Junior Pinball"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3010",
+      "colour": "Orange",
+      "element_id": "4118827",
+      "image_path": "data/media/supplement-parts/45345-1/4118827.jpg",
+      "status": "saved",
+      "builds": [
+        "Winning Goal",
+        "Big Little Helper",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3649",
+      "colour": "Light Bluish Gray",
+      "element_id": "4285634",
+      "image_path": "data/media/supplement-parts/9689-1/4285634.jpg",
+      "status": "saved",
+      "builds": [
+        "Gears",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3648b",
+      "colour": "Dark Bluish Gray",
+      "element_id": "6133119",
+      "image_path": "data/media/supplement-parts/9689-1/6133119.jpg",
+      "status": "saved",
+      "builds": [
+        "Gears",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3650c",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211434",
+      "image_path": "data/media/supplement-parts/9689-1/4211434.jpg",
+      "status": "saved",
+      "builds": [
+        "Gears",
+        "Merry-Go-Round",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3647",
+      "colour": "Dark Bluish Gray",
+      "element_id": "4514559",
+      "image_path": "data/media/supplement-parts/9689-1/4514559.jpg",
+      "status": "saved",
+      "builds": [
+        "Gears",
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "14226c41",
+      "colour": "Black",
+      "element_id": "4528334",
+      "image_path": "data/media/supplement-parts/9689-1/4528334.jpg",
+      "status": "saved",
+      "builds": [
+        "Pulleys"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "32524",
+      "colour": "Blue",
+      "element_id": "4144285",
+      "image_path": "data/media/supplement-parts/45345-1/4144285.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "The Spinning Ferris Wheel",
+        "High Stick Hockey",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "32526",
+      "colour": "Bright Green",
+      "element_id": "6097397",
+      "image_path": "data/media/supplement-parts/45345-1/6097397.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "The Spinning Ferris Wheel",
+        "High Stick Hockey",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Cable Car"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3701",
+      "colour": "Lime",
+      "element_id": "6132373",
+      "image_path": "data/media/supplement-parts/45401-1/6132373.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3702",
+      "colour": "Dark Azure",
+      "element_id": "6284131",
+      "image_path": "data/media/supplement-parts/45401-1/6284131.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3894",
+      "colour": "Yellow",
+      "element_id": "389424",
+      "image_path": "data/media/supplement-parts/45401-1/389424.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3700",
+      "colour": "White",
+      "element_id": "370001",
+      "image_path": "data/media/supplement-parts/45401-1/370001.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "4519",
+      "colour": "Yellow",
+      "element_id": "6130007",
+      "image_path": "data/media/supplement-parts/45401-1/6130007.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3707",
+      "colour": "Black",
+      "element_id": "370726",
+      "image_path": "data/media/supplement-parts/45401-1/370726.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3708",
+      "colour": "Red",
+      "element_id": "4125190",
+      "image_path": "data/media/supplement-parts/45401-1/4125190.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "32270",
+      "colour": "Black",
+      "element_id": "4177431",
+      "image_path": "data/media/supplement-parts/45401-1/4177431.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "18575",
+      "colour": "Tan",
+      "element_id": "6346517",
+      "image_path": "data/media/supplement-parts/45401-1/6346517.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3713",
+      "colour": "Red",
+      "element_id": "4227155",
+      "image_path": "data/media/supplement-parts/45401-1/4227155.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3673",
+      "colour": "Light Bluish Gray",
+      "element_id": "3673194",
+      "image_path": "data/media/supplement-parts/45401-1/3673194.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "39888",
+      "colour": "Tan",
+      "element_id": "6321305",
+      "image_path": "data/media/supplement-parts/45401-1/6321305.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "92402",
+      "colour": "Black",
+      "element_id": "4619323",
+      "image_path": "data/media/supplement-parts/45401-1/4619323.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "92409",
+      "colour": "Black",
+      "element_id": "4617848",
+      "image_path": "data/media/supplement-parts/45401-1/4617848.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "42610",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211758",
+      "image_path": "data/media/supplement-parts/45401-1/4211758.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "13971",
+      "colour": "Red",
+      "element_id": "6048859",
+      "image_path": "data/media/supplement-parts/45401-1/6048859.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "35442",
+      "colour": "Dark Purple",
+      "element_id": "6238330",
+      "image_path": "data/media/supplement-parts/45401-1/6238330.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "35443",
+      "colour": "Medium Azure",
+      "element_id": "6238331",
+      "image_path": "data/media/supplement-parts/45401-1/6238331.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "27448",
+      "colour": "White",
+      "element_id": "6536567",
+      "image_path": "data/media/supplement-parts/45401-1/6536567.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3700",
+      "colour": "Orange",
+      "element_id": "4160555",
+      "image_path": "data/media/supplement-parts/45345-1/4160555.jpg",
+      "status": "saved",
+      "builds": [
+        "The Fast Lane",
+        "Mini Mini-Golf",
+        "Bowling Fun",
+        "A-Maze-Ing",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "39793",
+      "colour": "Magenta",
+      "element_id": "6252656",
+      "image_path": "data/media/supplement-parts/45345-1/6252656.jpg",
+      "status": "saved",
+      "builds": [
+        "Classic Carousel",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "39789",
+      "colour": "Blue",
+      "element_id": "6244916",
+      "image_path": "data/media/supplement-parts/45345-1/6244916.jpg",
+      "status": "saved",
+      "builds": [
+        "Classic Carousel",
+        "Twirling Teacups",
+        "Hovering Helicopter"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "39789",
+      "colour": "Green",
+      "element_id": "6244915",
+      "image_path": "data/media/supplement-parts/45345-1/6244915.jpg",
+      "status": "saved",
+      "builds": [
+        "Classic Carousel",
+        "Twirling Teacups",
+        "Hovering Helicopter"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "39789",
+      "colour": "Magenta",
+      "element_id": "6252647",
+      "image_path": "data/media/supplement-parts/45345-1/6252647.jpg",
+      "status": "saved",
+      "builds": [
+        "Classic Carousel",
+        "Twirling Teacups",
+        "Hovering Helicopter"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "39789",
+      "colour": "Red",
+      "element_id": "6244918",
+      "image_path": "data/media/supplement-parts/45345-1/6244918.jpg",
+      "status": "saved",
+      "builds": [
+        "Classic Carousel",
+        "Twirling Teacups",
+        "Hovering Helicopter"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "39789",
+      "colour": "Yellow",
+      "element_id": "6244914",
+      "image_path": "data/media/supplement-parts/45345-1/6244914.jpg",
+      "status": "saved",
+      "builds": [
+        "Classic Carousel",
+        "Twirling Teacups",
+        "Hovering Helicopter"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "24314c01",
+      "colour": "Trans-Clear",
+      "element_id": "6503208",
+      "image_path": "data/media/supplement-parts/45345-1/6503208.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Bus",
+        "Big Little Helper",
+        "The Spinning Ferris Wheel"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "4519",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211815",
+      "image_path": "data/media/supplement-parts/9689-1/4211815.jpg",
+      "status": "saved",
+      "builds": [
+        "Crazy Floors",
+        "Go-Cart",
+        "Gears"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3705",
+      "colour": "Black",
+      "element_id": "370526",
+      "image_path": "data/media/supplement-parts/9689-1/370526.jpg",
+      "status": "saved",
+      "builds": [
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3706",
+      "colour": "Black",
+      "element_id": "370626",
+      "image_path": "data/media/supplement-parts/9689-1/370626.jpg",
+      "status": "saved",
+      "builds": [
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "32062",
+      "colour": "Red",
+      "element_id": "4142865",
+      "image_path": "data/media/supplement-parts/9689-1/4142865.jpg",
+      "status": "saved",
+      "builds": [
+        "Crazy Floors",
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "20844",
+      "colour": "White",
+      "element_id": "6109228",
+      "image_path": "data/media/supplement-parts/45300-1/6109228.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "4519",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211815",
+      "image_path": "data/media/supplement-parts/45300-1/4211815.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "32062",
+      "colour": "Red",
+      "element_id": "4142865",
+      "image_path": "data/media/supplement-parts/45300-1/4142865.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3713",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211622",
+      "image_path": "data/media/supplement-parts/45300-1/4211622.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "2780",
+      "colour": "Black",
+      "element_id": "4121715",
+      "image_path": "data/media/supplement-parts/45300-1/4121715.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3895",
+      "colour": "Lime",
+      "element_id": "6132377",
+      "image_path": "data/media/supplement-parts/45300-1/6132377.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3703",
+      "colour": "Lime",
+      "element_id": "6132379",
+      "image_path": "data/media/supplement-parts/45300-1/6132379.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3702",
+      "colour": "Lime",
+      "element_id": "6132375",
+      "image_path": "data/media/supplement-parts/45300-1/6132375.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3701",
+      "colour": "Lime",
+      "element_id": "6132373",
+      "image_path": "data/media/supplement-parts/45300-1/6132373.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3700",
+      "colour": "Lime",
+      "element_id": "6132372",
+      "image_path": "data/media/supplement-parts/45300-1/6132372.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3023",
+      "colour": "White",
+      "element_id": "6552100",
+      "image_path": "data/media/supplement-parts/45300-1/6552100.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3710",
+      "colour": "White",
+      "element_id": "6548266",
+      "image_path": "data/media/supplement-parts/45300-1/6548266.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3666",
+      "colour": "White",
+      "element_id": "366601",
+      "image_path": "data/media/supplement-parts/45300-1/366601.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3941",
+      "colour": "Trans-Light Blue",
+      "element_id": "4178398",
+      "image_path": "data/media/supplement-parts/45300-1/4178398.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Flashing Snail",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "60474",
+      "colour": "Medium Azure",
+      "element_id": "6102828",
+      "image_path": "data/media/supplement-parts/45300-1/6102828.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "4282",
+      "colour": "Black",
+      "element_id": "428276",
+      "image_path": "data/media/supplement-parts/45300-1/428276.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3003",
+      "colour": "Black",
+      "element_id": "4103587",
+      "image_path": "data/media/supplement-parts/45300-1/4103587.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail",
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3003",
+      "colour": "Medium Azure",
+      "element_id": "6603316",
+      "image_path": "data/media/supplement-parts/45300-1/6603316.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3004",
+      "colour": "Medium Azure",
+      "element_id": "6603336",
+      "image_path": "data/media/supplement-parts/45300-1/6603336.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail",
+        "Detecting Motion"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "98138pr0008",
+      "colour": "White",
+      "element_id": "6029156",
+      "image_path": "data/media/supplement-parts/45300-1/6029156.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail",
+        "Detecting Motion"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "42022",
+      "colour": "Lime",
+      "element_id": "4172874",
+      "image_path": "data/media/supplement-parts/45300-1/4172874.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "42022",
+      "colour": "Trans-Light Blue",
+      "element_id": "6514068",
+      "image_path": "data/media/supplement-parts/45300-1/6514068.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "50950",
+      "colour": "Lime",
+      "element_id": "4537928",
+      "image_path": "data/media/supplement-parts/45300-1/4537928.jpg",
+      "status": "saved",
+      "builds": [
+        "Flashing Snail"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "32270",
+      "colour": "Black",
+      "element_id": "4177431",
+      "image_path": "data/media/supplement-parts/45300-1/4177431.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "18575",
+      "colour": "Black",
+      "element_id": "6346535",
+      "image_path": "data/media/supplement-parts/45300-1/6346535.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3648b",
+      "colour": "Dark Bluish Gray",
+      "element_id": "6133119",
+      "image_path": "data/media/supplement-parts/45300-1/6133119.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "10928",
+      "colour": "Dark Bluish Gray",
+      "element_id": "6631413",
+      "image_path": "data/media/supplement-parts/45300-1/6631413.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3743",
+      "colour": "White",
+      "element_id": "4250465",
+      "image_path": "data/media/supplement-parts/45300-1/4250465.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3941",
+      "colour": "Green",
+      "element_id": "4239200",
+      "image_path": "data/media/supplement-parts/45345-1/4239200.jpg",
+      "status": "saved",
+      "builds": [
+        "Good Morning Machine",
+        "Big Little Helper",
+        "Classic Carousel",
+        "The Spinning Ferris Wheel",
+        "A-Maze-Ing"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3035",
+      "colour": "Dark Azure",
+      "element_id": "6209672",
+      "image_path": "data/media/supplement-parts/45401-1/6209672.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "32062",
+      "colour": "Red",
+      "element_id": "4142865",
+      "image_path": "data/media/supplement-parts/45401-1/4142865.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3895",
+      "colour": "Red",
+      "element_id": "389521",
+      "image_path": "data/media/supplement-parts/45401-1/389521.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car",
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3958",
+      "colour": "Lime",
+      "element_id": "4525858",
+      "image_path": "data/media/supplement-parts/45401-1/4525858.jpg",
+      "status": "saved",
+      "builds": [
+        "Race Car"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "87079",
+      "colour": "Dark Purple",
+      "element_id": "6167472",
+      "image_path": "data/media/supplement-parts/45401-1/6167472.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw",
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "2431",
+      "colour": "Medium Azure",
+      "element_id": "4624705",
+      "image_path": "data/media/supplement-parts/45401-1/4624705.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "91176",
+      "colour": "Yellow",
+      "element_id": "6072694",
+      "image_path": "data/media/supplement-parts/45401-1/6072694.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw",
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "3464",
+      "colour": "Dark Bluish Gray",
+      "element_id": "6005463",
+      "image_path": "data/media/supplement-parts/45401-1/6005463.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "11641",
+      "colour": "White",
+      "element_id": "6150166",
+      "image_path": "data/media/supplement-parts/45401-1/6150166.jpg",
+      "status": "saved",
+      "builds": [
+        "Free Throw"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "2654",
+      "colour": "Magenta",
+      "element_id": "6143445",
+      "image_path": "data/media/supplement-parts/45345-1/6143445.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "Classic Carousel",
+        "The Perfect Swing",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Mini Mini-Golf",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Avoid the Edge",
+        "Junior Pinball",
+        "Hovering Helicopter",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "85546",
+      "colour": "Yellow",
+      "element_id": "70905",
+      "image_path": "data/media/supplement-parts/45345-1/70905.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "Bowling Fun",
+        "A-Maze-Ing",
+        "Junior Pinball",
+        "Cable Car",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3738",
+      "colour": "Bright Green",
+      "element_id": "6138494",
+      "image_path": "data/media/supplement-parts/45345-1/6138494.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "The Fast Lane",
+        "Twirling Teacups"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "3942c",
+      "colour": "Orange",
+      "element_id": "6022148",
+      "image_path": "data/media/supplement-parts/45345-1/6022148.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "The Fast Lane",
+        "Twirling Teacups",
+        "The Spinning Ferris Wheel",
+        "Cable Car"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "98138pr0008",
+      "colour": "White",
+      "element_id": "6029156",
+      "image_path": "data/media/supplement-parts/45345-1/6029156.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "54821",
+      "colour": "Red",
+      "element_id": "4545430",
+      "image_path": "data/media/supplement-parts/45345-1/4545430.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper",
+        "Mini Mini-Golf",
+        "High Stick Hockey",
+        "A-Maze-Ing",
+        "Junior Pinball"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "92586pr0001",
+      "colour": "Medium Nougat",
+      "element_id": "4614195",
+      "image_path": "data/media/supplement-parts/45345-1/4614195.jpg",
+      "status": "saved",
+      "builds": [
+        "Big Little Helper"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "4282",
+      "colour": "Dark Azure",
+      "element_id": "6249123",
+      "image_path": "data/media/supplement-parts/45401-1/6249123.jpg",
+      "status": "saved",
+      "builds": [
+        "Bobsled",
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "60479",
+      "colour": "Light Bluish Gray",
+      "element_id": "4514846",
+      "image_path": "data/media/supplement-parts/45401-1/4514846.jpg",
+      "status": "saved",
+      "builds": [
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "32526",
+      "colour": "Dark Azure",
+      "element_id": "6211951",
+      "image_path": "data/media/supplement-parts/45401-1/6211951.jpg",
+      "status": "saved",
+      "builds": [
+        "Bobsled"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "90498",
+      "colour": "Black",
+      "element_id": "4603646",
+      "image_path": "data/media/supplement-parts/45401-1/4603646.jpg",
+      "status": "saved",
+      "builds": [
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45401-1",
+      "design_id": "6636",
+      "colour": "Yellow",
+      "element_id": "6388488",
+      "image_path": "data/media/supplement-parts/45401-1/6388488.jpg",
+      "status": "saved",
+      "builds": [
+        "Gravity Car Derby"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "87079",
+      "colour": "Green",
+      "element_id": "4566179",
+      "image_path": "data/media/supplement-parts/45345-1/4566179.jpg",
+      "status": "saved",
+      "builds": [
+        "The Fast Lane"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "87079",
+      "colour": "Red",
+      "element_id": "4560179",
+      "image_path": "data/media/supplement-parts/45345-1/4560179.jpg",
+      "status": "saved",
+      "builds": [
+        "The Fast Lane"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "87079",
+      "colour": "Yellow",
+      "element_id": "6388490",
+      "image_path": "data/media/supplement-parts/45345-1/6388490.jpg",
+      "status": "saved",
+      "builds": [
+        "The Fast Lane"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "32525",
+      "colour": "Magenta",
+      "element_id": "6261634",
+      "image_path": "data/media/supplement-parts/45345-1/6261634.jpg",
+      "status": "saved",
+      "builds": [
+        "High Stick Hockey",
+        "Junior Pinball"
+      ]
+    },
+    {
+      "set": "45345-1",
+      "design_id": "6629",
+      "colour": "Orange",
+      "element_id": "4528279",
+      "image_path": "data/media/supplement-parts/45345-1/4528279.jpg",
+      "status": "saved",
+      "builds": [
+        "High Stick Hockey",
+        "Junior Pinball",
+        "Big Bus"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "33299a",
+      "colour": "Light Bluish Gray",
+      "element_id": "4211688",
+      "image_path": "data/media/supplement-parts/9689-1/4211688.jpg",
+      "status": "saved",
+      "builds": [
+        "Crazy Floors"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "3709",
+      "colour": "White",
+      "element_id": "370901",
+      "image_path": "data/media/supplement-parts/9689-1/370901.jpg",
+      "status": "saved",
+      "builds": [
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "87083",
+      "colour": "Dark Bluish Gray",
+      "element_id": "4560177",
+      "image_path": "data/media/supplement-parts/9689-1/4560177.jpg",
+      "status": "saved",
+      "builds": [
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "9689-1",
+      "design_id": "6558",
+      "colour": "Blue",
+      "element_id": "4514553",
+      "image_path": "data/media/supplement-parts/9689-1/4514553.jpg",
+      "status": "saved",
+      "builds": [
+        "Go-Cart"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3040b",
+      "colour": "Lime",
+      "element_id": "4164024",
+      "image_path": "data/media/supplement-parts/45300-1/4164024.jpg",
+      "status": "saved",
+      "builds": [
+        "Detecting Motion",
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "3062b",
+      "colour": "Trans-Yellow",
+      "element_id": "6514236",
+      "image_path": "data/media/supplement-parts/45300-1/6514236.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "85546",
+      "colour": "Yellow",
+      "element_id": "70905",
+      "image_path": "data/media/supplement-parts/45300-1/70905.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "32123b",
+      "colour": "Yellow",
+      "element_id": "3212324",
+      "image_path": "data/media/supplement-parts/45300-1/3212324.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "98262",
+      "colour": "Red",
+      "element_id": "6000020",
+      "image_path": "data/media/supplement-parts/45300-1/6000020.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    },
+    {
+      "set": "45300-1",
+      "design_id": "15279",
+      "colour": "Bright Green",
+      "element_id": "6188693",
+      "image_path": "data/media/supplement-parts/45300-1/6188693.jpg",
+      "status": "saved",
+      "builds": [
+        "Grabber"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+set,design_id,colour,element_id,image_path,status,builds
+9656-1,4196,Bright Green,4281607,data/media/supplement-parts/9656-1/4281607.jpg,saved,Car Launcher
+9656-1,3437,Red,4583321,data/media/supplement-parts/9656-1/4583321.jpg,saved,Car Launcher
+9656-1,3437,Yellow,343724,data/media/supplement-parts/9656-1/343724.jpg,saved,Car Launcher
+9656-1,3437,Green,343728,data/media/supplement-parts/9656-1/343728.jpg,saved,Car Launcher
+9656-1,3011,Red,4583326,data/media/supplement-parts/9656-1/4583326.jpg,saved,Car Launcher
+9656-1,3011,Yellow,301124,data/media/supplement-parts/9656-1/301124.jpg,saved,Car Launcher
+9656-1,3011,Green,4290071,data/media/supplement-parts/9656-1/4290071.jpg,saved,Car Launcher
+9656-1,6527,Yellow,4271570,data/media/supplement-parts/9656-1/4271570.jpg,saved,Car Launcher
+9656-1,6521,Green,652128,data/media/supplement-parts/9656-1/652128.jpg,saved,Car Launcher
+9656-1,6522,Light Bluish Gray,4211534,data/media/supplement-parts/9656-1/4211534.jpg,saved,Car Launcher
+9656-1,6517,Red,4621141,data/media/supplement-parts/9656-1/4621141.jpg,saved,Car Launcher
+9656-1,4199,Red,419921,data/media/supplement-parts/9656-1/419921.jpg,saved,Car Launcher
+9656-1,6292,Black,4514411,data/media/supplement-parts/9656-1/4514411.jpg,saved,Car Launcher
+9689-1,3702,Red,370221,data/media/supplement-parts/9689-1/370221.jpg,saved,Catapult;Gears;Levers;Pulleys;Wheels and Axles;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3703,Red,370321,data/media/supplement-parts/9689-1/370321.jpg,saved,Catapult;Gears;Levers;Pulleys;Wheels and Axles;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3700,Red,370021,data/media/supplement-parts/9689-1/370021.jpg,saved,Catapult;Gears;Levers;Crazy Floors;Go-Cart
+9689-1,3701,Red,370121,data/media/supplement-parts/9689-1/370121.jpg,saved,Catapult;Gears;Levers;Pulleys;Crazy Floors;Go-Cart
+9689-1,3894,Red,389421,data/media/supplement-parts/9689-1/389421.jpg,saved,Catapult;Gears;Crazy Floors;Go-Cart
+9689-1,3020,Green,302028,data/media/supplement-parts/9689-1/302028.jpg,saved,Catapult;Gears;Levers;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3022,Green,302228,data/media/supplement-parts/9689-1/302228.jpg,saved,Catapult;Gears;Levers;Crazy Floors;Go-Cart
+9689-1,2431,Yellow,243124,data/media/supplement-parts/9689-1/243124.jpg,saved,Catapult;Gears;Levers
+9689-1,2780,Black,4121715,data/media/supplement-parts/9689-1/4121715.jpg,saved,Catapult;Gears;Levers;Pulleys;Wheels and Axles;Crazy Floors;Go-Cart
+9689-1,3673,Light Bluish Gray,3673194,data/media/supplement-parts/9689-1/3673194.jpg,saved,Catapult;Gears;Levers;Wheels and Axles;Crazy Floors;Go-Cart
+9689-1,4185,Light Bluish Gray,4211544,data/media/supplement-parts/9689-1/4211544.jpg,saved,Catapult;Pulleys;Wheels and Axles;Crazy Floors;Go-Cart
+9689-1,2815,Black,281526,data/media/supplement-parts/9689-1/281526.jpg,saved,Catapult;Pulleys;Wheels and Axles;Crazy Floors;Go-Cart
+9689-1,3707,Black,370726,data/media/supplement-parts/9689-1/370726.jpg,saved,Catapult;Crazy Floors;Go-Cart;Gears
+9689-1,3737,Black,373726,data/media/supplement-parts/9689-1/373726.jpg,saved,Catapult;Merry-Go-Round
+9689-1,3713,Light Bluish Gray,4211622,data/media/supplement-parts/9689-1/4211622.jpg,saved,Catapult;Gears;Levers;Pulleys;Crazy Floors;Go-Cart
+9689-1,32123b,Yellow,3212324,data/media/supplement-parts/9689-1/3212324.jpg,saved,Catapult;Gears;Crazy Floors;Go-Cart
+9689-1,3001,Red,300121,data/media/supplement-parts/9689-1/300121.jpg,saved,Catapult;Gears;Levers;Wheels and Axles;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3023,White,6552100,data/media/supplement-parts/9689-1/6552100.jpg,saved,Catapult;Wheels and Axles;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3710,White,6548266,data/media/supplement-parts/9689-1/6548266.jpg,saved,Catapult
+9689-1,85546,Yellow,70905,data/media/supplement-parts/9689-1/70905.jpg,saved,Catapult;Pulleys;Crazy Floors
+45300-1,19071,White,6096146,data/media/supplement-parts/45300-1/6096146.jpg,saved,Cooling Fan;Detecting Motion;Flashing Snail;Grabber
+45300-1,3001,Medium Azure,6603313,data/media/supplement-parts/45300-1/6603313.jpg,saved,Cooling Fan;Grabber
+45300-1,3001,Bright Light Orange,4229356,data/media/supplement-parts/45300-1/4229356.jpg,saved,Cooling Fan;Detecting Motion;Grabber
+45300-1,21980,White,6127110,data/media/supplement-parts/45300-1/6127110.jpg,saved,Cooling Fan;Detecting Motion;Grabber
+45300-1,3738,Bright Green,6138494,data/media/supplement-parts/45300-1/6138494.jpg,saved,Cooling Fan;Detecting Motion;Grabber
+45300-1,3706,Black,370626,data/media/supplement-parts/45300-1/370626.jpg,saved,Cooling Fan;Detecting Motion;Grabber
+45345-1,67351,Yellow,6466707,data/media/supplement-parts/45345-1/6466707.jpg,saved,Literary Randomizer;High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,65826,Bright Green,6301284,data/media/supplement-parts/45345-1/6301284.jpg,saved,Literary Randomizer;High-Tech Playground;Trash Monster Machine;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,91405,White,4618526,data/media/supplement-parts/45345-1/4618526.jpg,saved,Literary Randomizer;High-Tech Playground;Trash Monster Machine;Good Morning Machine;Big Little Helper;The Fast Lane;Mini Mini-Golf;Bowling Fun;A-Maze-Ing;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;High Stick Hockey;Avoid the Edge;Junior Pinball;Cable Car;Big Bus
+45345-1,4162,Green,416228,data/media/supplement-parts/45345-1/416228.jpg,saved,Literary Randomizer;Good Morning Machine;Big Little Helper;Classic Carousel;The Perfect Swing;The Spinning Ferris Wheel;Mini Mini-Golf;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Big Bus
+45345-1,42022,Red,4160390,data/media/supplement-parts/45345-1/4160390.jpg,saved,Literary Randomizer;High-Tech Playground;Trash Monster Machine;The Fast Lane;The Perfect Swing;Junior Pinball
+45345-1,3069b,Orange,4188771,data/media/supplement-parts/45345-1/4188771.jpg,saved,Literary Randomizer;Winning Goal;Big Little Helper
+45345-1,92438,White,4598523,data/media/supplement-parts/45345-1/4598523.jpg,saved,Literary Randomizer
+45345-1,3701,Magenta,6282101,data/media/supplement-parts/45345-1/6282101.jpg,saved,Literary Randomizer;High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,3039,Magenta,4550362,data/media/supplement-parts/45345-1/4550362.jpg,saved,Literary Randomizer
+45345-1,2431,Dark Azure,6205089,data/media/supplement-parts/45345-1/6205089.jpg,saved,Literary Randomizer;Big Little Helper;Good Morning Machine;Mini Mini-Golf;Hovering Helicopter;Cable Car;Big Bus
+45345-1,49153,White,6313138,data/media/supplement-parts/45345-1/6313138.jpg,saved,Literary Randomizer
+45345-1,87087,Red,4558886,data/media/supplement-parts/45345-1/4558886.jpg,saved,Literary Randomizer
+45345-1,6124,Trans-Dark Pink,4499710,data/media/supplement-parts/45345-1/4499710.jpg,saved,Literary Randomizer
+45345-1,38648pat0001,Black,6325525,data/media/supplement-parts/45345-1/6325525.jpg,saved,Literary Randomizer
+45345-1,47592,Medium Azure,6275773,data/media/supplement-parts/45345-1/6275773.jpg,saved,Literary Randomizer
+45345-1,24312,Light Bluish Gray,6154097,data/media/supplement-parts/45345-1/6154097.jpg,saved,Literary Randomizer;Big Little Helper;The Spinning Ferris Wheel;Big Bus
+45345-1,65834pat0002,White,6549422,data/media/supplement-parts/45345-1/6549422.jpg,saved,Literary Randomizer;The Fast Lane;Avoid the Edge;Big Bus;Big Little Helper
+45345-1,2496,Black,4569104,data/media/supplement-parts/45345-1/4569104.jpg,saved,Literary Randomizer;Big Bus
+45401-1,92438,White,4598523,data/media/supplement-parts/45401-1/4598523.jpg,saved,Weightlifter;Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3010,Medium Azure,6603319,data/media/supplement-parts/45401-1/6603319.jpg,saved,Weightlifter;Race Car
+45401-1,3020,Lime,4164023,data/media/supplement-parts/45401-1/4164023.jpg,saved,Weightlifter;Free Throw;Bobsled;Gravity Car Derby
+45401-1,50451,Black,6043747,data/media/supplement-parts/45401-1/6043747.jpg,saved,Weightlifter;Race Car;Free Throw;Bobsled
+45401-1,73090b,Black,73843,data/media/supplement-parts/45401-1/73843.jpg,saved,Weightlifter;Free Throw
+45401-1,14226c41,Black,4528334,data/media/supplement-parts/45401-1/4528334.jpg,saved,Weightlifter;Free Throw
+45401-1,55981,Yellow,4490142,data/media/supplement-parts/45401-1/4490142.jpg,saved,Weightlifter;Race Car;Bobsled;Gravity Car Derby
+45401-1,56904,White,4539270,data/media/supplement-parts/45401-1/4539270.jpg,saved,Weightlifter;Race Car;Bobsled;Gravity Car Derby
+45401-1,3023,Yellow,302324,data/media/supplement-parts/45401-1/302324.jpg,saved,Weightlifter;Race Car;Bobsled;Gravity Car Derby
+45401-1,3022,Red,302221,data/media/supplement-parts/45401-1/302221.jpg,saved,Weightlifter;Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,2456,Black,245626,data/media/supplement-parts/45401-1/245626.jpg,saved,Weightlifter;Bobsled
+45401-1,3703,Lime,6132379,data/media/supplement-parts/45401-1/6132379.jpg,saved,Weightlifter;Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3298,Dark Purple,4224864,data/media/supplement-parts/45401-1/4224864.jpg,saved,Weightlifter
+45401-1,35446,Lime,6302509,data/media/supplement-parts/45401-1/6302509.jpg,saved,Weightlifter;Free Throw
+45401-1,61485,White,6619301,data/media/supplement-parts/45401-1/6619301.jpg,saved,Weightlifter;Race Car;Free Throw
+45401-1,60485,Yellow,6130010,data/media/supplement-parts/45401-1/6130010.jpg,saved,Weightlifter;Bobsled
+45401-1,56898,Black,6518544,data/media/supplement-parts/45401-1/6518544.jpg,saved,Weightlifter;Race Car;Bobsled;Gravity Car Derby
+45345-1,3004,Blue,4613959,data/media/supplement-parts/45345-1/4613959.jpg,saved,High-Tech Playground;Winning Goal;Big Little Helper;The Fast Lane;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;High Stick Hockey;A-Maze-Ing;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,30145,Red,4107634,data/media/supplement-parts/45345-1/4107634.jpg,saved,High-Tech Playground;Trash Monster Machine;Good Morning Machine;The Fast Lane;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;Avoid the Edge;Junior Pinball;Cable Car;Big Bus
+45345-1,3702,Dark Azure,6284131,data/media/supplement-parts/45345-1/6284131.jpg,saved,High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,61332,Black,6279875,data/media/supplement-parts/45345-1/6279875.jpg,saved,High-Tech Playground;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,32064a,Yellow,4114668,data/media/supplement-parts/45345-1/4114668.jpg,saved,High-Tech Playground
+45345-1,60474,Magenta,6096210,data/media/supplement-parts/45345-1/6096210.jpg,saved,High-Tech Playground;Classic Carousel;Twirling Teacups;The Spinning Ferris Wheel;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,68488,White,6305270,data/media/supplement-parts/45345-1/6305270.jpg,saved,High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,4519,Yellow,6130007,data/media/supplement-parts/45345-1/6130007.jpg,saved,High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,3705,Black,370526,data/media/supplement-parts/45345-1/370526.jpg,saved,High-Tech Playground;Trash Monster Machine;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;Avoid the Edge;Junior Pinball;Hovering Helicopter;Big Bus;Cable Car
+45345-1,3707,Black,370726,data/media/supplement-parts/45345-1/370726.jpg,saved,High-Tech Playground;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;Avoid the Edge;Junior Pinball;Hovering Helicopter;Big Bus
+45345-1,3706,Red,4191526,data/media/supplement-parts/45345-1/4191526.jpg,saved,High-Tech Playground;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;Avoid the Edge;Junior Pinball;Hovering Helicopter;Big Bus
+45345-1,32062,Red,4142865,data/media/supplement-parts/45345-1/4142865.jpg,saved,High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;Avoid the Edge;Junior Pinball;Hovering Helicopter;Big Bus;Cable Car
+45345-1,3713,Red,4227155,data/media/supplement-parts/45345-1/4227155.jpg,saved,High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,65249,White,6289797,data/media/supplement-parts/45345-1/6289797.jpg,saved,High-Tech Playground;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,3703,Bright Green,6282104,data/media/supplement-parts/45345-1/6282104.jpg,saved,High-Tech Playground;Trash Monster Machine;Winning Goal;Good Morning Machine;Big Little Helper;The Fast Lane;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+45345-1,37308,White,6217705,data/media/supplement-parts/45345-1/6217705.jpg,saved,Trash Monster Machine;Mini Mini-Golf;Bowling Fun;A-Maze-Ing;Avoid the Edge
+45345-1,3895,Bright Light Orange,6282106,data/media/supplement-parts/45345-1/6282106.jpg,saved,Winning Goal;High Stick Hockey;A-Maze-Ing;Junior Pinball
+45345-1,3010,Orange,4118827,data/media/supplement-parts/45345-1/4118827.jpg,saved,Winning Goal;Big Little Helper;Classic Carousel;The Perfect Swing;The Spinning Ferris Wheel;Mini Mini-Golf;Bowling Fun;High Stick Hockey;A-Maze-Ing;Junior Pinball;Hovering Helicopter;Cable Car;Big Bus
+9689-1,3649,Light Bluish Gray,4285634,data/media/supplement-parts/9689-1/4285634.jpg,saved,Gears;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3648b,Dark Bluish Gray,6133119,data/media/supplement-parts/9689-1/6133119.jpg,saved,Gears;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3650c,Light Bluish Gray,4211434,data/media/supplement-parts/9689-1/4211434.jpg,saved,Gears;Merry-Go-Round;Crazy Floors;Go-Cart
+9689-1,3647,Dark Bluish Gray,4514559,data/media/supplement-parts/9689-1/4514559.jpg,saved,Gears;Crazy Floors;Go-Cart
+9689-1,14226c41,Black,4528334,data/media/supplement-parts/9689-1/4528334.jpg,saved,Pulleys
+45345-1,32524,Blue,4144285,data/media/supplement-parts/45345-1/4144285.jpg,saved,Big Little Helper;Classic Carousel;The Perfect Swing;The Spinning Ferris Wheel;High Stick Hockey;Junior Pinball;Hovering Helicopter;Cable Car
+45345-1,32526,Bright Green,6097397,data/media/supplement-parts/45345-1/6097397.jpg,saved,Big Little Helper;Classic Carousel;The Perfect Swing;The Spinning Ferris Wheel;High Stick Hockey;Junior Pinball;Hovering Helicopter;Cable Car
+45401-1,3701,Lime,6132373,data/media/supplement-parts/45401-1/6132373.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3702,Dark Azure,6284131,data/media/supplement-parts/45401-1/6284131.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3894,Yellow,389424,data/media/supplement-parts/45401-1/389424.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3700,White,370001,data/media/supplement-parts/45401-1/370001.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,4519,Yellow,6130007,data/media/supplement-parts/45401-1/6130007.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3707,Black,370726,data/media/supplement-parts/45401-1/370726.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3708,Red,4125190,data/media/supplement-parts/45401-1/4125190.jpg,saved,Race Car;Gravity Car Derby
+45401-1,32270,Black,4177431,data/media/supplement-parts/45401-1/4177431.jpg,saved,Race Car
+45401-1,18575,Tan,6346517,data/media/supplement-parts/45401-1/6346517.jpg,saved,Race Car
+45401-1,3713,Red,4227155,data/media/supplement-parts/45401-1/4227155.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,3673,Light Bluish Gray,3673194,data/media/supplement-parts/45401-1/3673194.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,39888,Tan,6321305,data/media/supplement-parts/45401-1/6321305.jpg,saved,Race Car;Free Throw;Bobsled;Gravity Car Derby
+45401-1,92402,Black,4619323,data/media/supplement-parts/45401-1/4619323.jpg,saved,Race Car;Bobsled;Gravity Car Derby
+45401-1,92409,Black,4617848,data/media/supplement-parts/45401-1/4617848.jpg,saved,Race Car;Bobsled;Gravity Car Derby
+45401-1,42610,Light Bluish Gray,4211758,data/media/supplement-parts/45401-1/4211758.jpg,saved,Race Car;Gravity Car Derby
+45401-1,13971,Red,6048859,data/media/supplement-parts/45401-1/6048859.jpg,saved,Race Car;Gravity Car Derby
+45401-1,35442,Dark Purple,6238330,data/media/supplement-parts/45401-1/6238330.jpg,saved,Free Throw
+45401-1,35443,Medium Azure,6238331,data/media/supplement-parts/45401-1/6238331.jpg,saved,Free Throw
+45401-1,27448,White,6536567,data/media/supplement-parts/45401-1/6536567.jpg,saved,Free Throw
+45345-1,3700,Orange,4160555,data/media/supplement-parts/45345-1/4160555.jpg,saved,The Fast Lane;Mini Mini-Golf;Bowling Fun;A-Maze-Ing;Big Bus
+45345-1,39793,Magenta,6252656,data/media/supplement-parts/45345-1/6252656.jpg,saved,Classic Carousel;Twirling Teacups;The Spinning Ferris Wheel
+45345-1,39789,Blue,6244916,data/media/supplement-parts/45345-1/6244916.jpg,saved,Classic Carousel;Twirling Teacups;Hovering Helicopter
+45345-1,39789,Green,6244915,data/media/supplement-parts/45345-1/6244915.jpg,saved,Classic Carousel;Twirling Teacups;Hovering Helicopter
+45345-1,39789,Magenta,6252647,data/media/supplement-parts/45345-1/6252647.jpg,saved,Classic Carousel;Twirling Teacups;Hovering Helicopter
+45345-1,39789,Red,6244918,data/media/supplement-parts/45345-1/6244918.jpg,saved,Classic Carousel;Twirling Teacups;Hovering Helicopter
+45345-1,39789,Yellow,6244914,data/media/supplement-parts/45345-1/6244914.jpg,saved,Classic Carousel;Twirling Teacups;Hovering Helicopter
+45345-1,24314c01,Trans-Clear,6503208,data/media/supplement-parts/45345-1/6503208.jpg,saved,Big Bus;Big Little Helper;The Spinning Ferris Wheel
+9689-1,4519,Light Bluish Gray,4211815,data/media/supplement-parts/9689-1/4211815.jpg,saved,Crazy Floors;Go-Cart;Gears
+9689-1,3705,Black,370526,data/media/supplement-parts/9689-1/370526.jpg,saved,Crazy Floors;Go-Cart
+9689-1,3706,Black,370626,data/media/supplement-parts/9689-1/370626.jpg,saved,Crazy Floors;Go-Cart
+9689-1,32062,Red,4142865,data/media/supplement-parts/9689-1/4142865.jpg,saved,Crazy Floors;Go-Cart
+45300-1,20844,White,6109228,data/media/supplement-parts/45300-1/6109228.jpg,saved,Detecting Motion
+45300-1,4519,Light Bluish Gray,4211815,data/media/supplement-parts/45300-1/4211815.jpg,saved,Detecting Motion;Grabber
+45300-1,32062,Red,4142865,data/media/supplement-parts/45300-1/4142865.jpg,saved,Detecting Motion;Grabber
+45300-1,3713,Light Bluish Gray,4211622,data/media/supplement-parts/45300-1/4211622.jpg,saved,Detecting Motion;Grabber
+45300-1,2780,Black,4121715,data/media/supplement-parts/45300-1/4121715.jpg,saved,Detecting Motion;Grabber
+45300-1,3895,Lime,6132377,data/media/supplement-parts/45300-1/6132377.jpg,saved,Detecting Motion;Grabber
+45300-1,3703,Lime,6132379,data/media/supplement-parts/45300-1/6132379.jpg,saved,Detecting Motion;Grabber
+45300-1,3702,Lime,6132375,data/media/supplement-parts/45300-1/6132375.jpg,saved,Detecting Motion;Grabber
+45300-1,3701,Lime,6132373,data/media/supplement-parts/45300-1/6132373.jpg,saved,Detecting Motion;Grabber
+45300-1,3700,Lime,6132372,data/media/supplement-parts/45300-1/6132372.jpg,saved,Detecting Motion;Grabber
+45300-1,3023,White,6552100,data/media/supplement-parts/45300-1/6552100.jpg,saved,Detecting Motion;Grabber
+45300-1,3710,White,6548266,data/media/supplement-parts/45300-1/6548266.jpg,saved,Detecting Motion;Grabber
+45300-1,3666,White,366601,data/media/supplement-parts/45300-1/366601.jpg,saved,Detecting Motion;Grabber
+45300-1,3941,Trans-Light Blue,4178398,data/media/supplement-parts/45300-1/4178398.jpg,saved,Detecting Motion;Flashing Snail;Grabber
+45300-1,60474,Medium Azure,6102828,data/media/supplement-parts/45300-1/6102828.jpg,saved,Detecting Motion;Grabber
+45300-1,4282,Black,428276,data/media/supplement-parts/45300-1/428276.jpg,saved,Flashing Snail;Grabber
+45300-1,3003,Black,4103587,data/media/supplement-parts/45300-1/4103587.jpg,saved,Flashing Snail;Detecting Motion;Grabber
+45300-1,3003,Medium Azure,6603316,data/media/supplement-parts/45300-1/6603316.jpg,saved,Flashing Snail
+45300-1,3004,Medium Azure,6603336,data/media/supplement-parts/45300-1/6603336.jpg,saved,Flashing Snail;Detecting Motion
+45300-1,98138pr0008,White,6029156,data/media/supplement-parts/45300-1/6029156.jpg,saved,Flashing Snail;Detecting Motion
+45300-1,42022,Lime,4172874,data/media/supplement-parts/45300-1/4172874.jpg,saved,Flashing Snail
+45300-1,42022,Trans-Light Blue,6514068,data/media/supplement-parts/45300-1/6514068.jpg,saved,Flashing Snail
+45300-1,50950,Lime,4537928,data/media/supplement-parts/45300-1/4537928.jpg,saved,Flashing Snail
+45300-1,32270,Black,4177431,data/media/supplement-parts/45300-1/4177431.jpg,saved,Grabber
+45300-1,18575,Black,6346535,data/media/supplement-parts/45300-1/6346535.jpg,saved,Grabber
+45300-1,3648b,Dark Bluish Gray,6133119,data/media/supplement-parts/45300-1/6133119.jpg,saved,Grabber
+45300-1,10928,Dark Bluish Gray,6631413,data/media/supplement-parts/45300-1/6631413.jpg,saved,Grabber
+45300-1,3743,White,4250465,data/media/supplement-parts/45300-1/4250465.jpg,saved,Grabber
+45345-1,3941,Green,4239200,data/media/supplement-parts/45345-1/4239200.jpg,saved,Good Morning Machine;Big Little Helper;Classic Carousel;The Spinning Ferris Wheel;A-Maze-Ing
+45401-1,3035,Dark Azure,6209672,data/media/supplement-parts/45401-1/6209672.jpg,saved,Race Car;Bobsled
+45401-1,32062,Red,4142865,data/media/supplement-parts/45401-1/4142865.jpg,saved,Race Car;Gravity Car Derby
+45401-1,3895,Red,389521,data/media/supplement-parts/45401-1/389521.jpg,saved,Race Car;Free Throw
+45401-1,3958,Lime,4525858,data/media/supplement-parts/45401-1/4525858.jpg,saved,Race Car
+45401-1,87079,Dark Purple,6167472,data/media/supplement-parts/45401-1/6167472.jpg,saved,Free Throw;Bobsled
+45401-1,2431,Medium Azure,4624705,data/media/supplement-parts/45401-1/4624705.jpg,saved,Free Throw
+45401-1,91176,Yellow,6072694,data/media/supplement-parts/45401-1/6072694.jpg,saved,Free Throw;Bobsled
+45401-1,3464,Dark Bluish Gray,6005463,data/media/supplement-parts/45401-1/6005463.jpg,saved,Free Throw
+45401-1,11641,White,6150166,data/media/supplement-parts/45401-1/6150166.jpg,saved,Free Throw
+45345-1,2654,Magenta,6143445,data/media/supplement-parts/45345-1/6143445.jpg,saved,Big Little Helper;Classic Carousel;The Perfect Swing;Twirling Teacups;The Spinning Ferris Wheel;Mini Mini-Golf;High Stick Hockey;A-Maze-Ing;Avoid the Edge;Junior Pinball;Hovering Helicopter;Big Bus
+45345-1,85546,Yellow,70905,data/media/supplement-parts/45345-1/70905.jpg,saved,Big Little Helper;Bowling Fun;A-Maze-Ing;Junior Pinball;Cable Car;Big Bus
+45345-1,3738,Bright Green,6138494,data/media/supplement-parts/45345-1/6138494.jpg,saved,Big Little Helper;The Fast Lane;Twirling Teacups
+45345-1,3942c,Orange,6022148,data/media/supplement-parts/45345-1/6022148.jpg,saved,Big Little Helper;The Fast Lane;Twirling Teacups;The Spinning Ferris Wheel;Cable Car
+45345-1,98138pr0008,White,6029156,data/media/supplement-parts/45345-1/6029156.jpg,saved,Big Little Helper
+45345-1,54821,Red,4545430,data/media/supplement-parts/45345-1/4545430.jpg,saved,Big Little Helper;Mini Mini-Golf;High Stick Hockey;A-Maze-Ing;Junior Pinball
+45345-1,92586pr0001,Medium Nougat,4614195,data/media/supplement-parts/45345-1/4614195.jpg,saved,Big Little Helper
+45401-1,4282,Dark Azure,6249123,data/media/supplement-parts/45401-1/6249123.jpg,saved,Bobsled;Gravity Car Derby
+45401-1,60479,Light Bluish Gray,4514846,data/media/supplement-parts/45401-1/4514846.jpg,saved,Bobsled
+45401-1,32526,Dark Azure,6211951,data/media/supplement-parts/45401-1/6211951.jpg,saved,Bobsled
+45401-1,90498,Black,4603646,data/media/supplement-parts/45401-1/4603646.jpg,saved,Gravity Car Derby
+45401-1,6636,Yellow,6388488,data/media/supplement-parts/45401-1/6388488.jpg,saved,Gravity Car Derby
+45345-1,87079,Green,4566179,data/media/supplement-parts/45345-1/4566179.jpg,saved,The Fast Lane
+45345-1,87079,Red,4560179,data/media/supplement-parts/45345-1/4560179.jpg,saved,The Fast Lane
+45345-1,87079,Yellow,6388490,data/media/supplement-parts/45345-1/6388490.jpg,saved,The Fast Lane
+45345-1,32525,Magenta,6261634,data/media/supplement-parts/45345-1/6261634.jpg,saved,High Stick Hockey;Junior Pinball
+45345-1,6629,Orange,4528279,data/media/supplement-parts/45345-1/4528279.jpg,saved,High Stick Hockey;Junior Pinball;Big Bus
+9689-1,33299a,Light Bluish Gray,4211688,data/media/supplement-parts/9689-1/4211688.jpg,saved,Crazy Floors
+9689-1,3709,White,370901,data/media/supplement-parts/9689-1/370901.jpg,saved,Go-Cart
+9689-1,87083,Dark Bluish Gray,4560177,data/media/supplement-parts/9689-1/4560177.jpg,saved,Go-Cart
+9689-1,6558,Blue,4514553,data/media/supplement-parts/9689-1/4514553.jpg,saved,Go-Cart
+45300-1,3040b,Lime,4164024,data/media/supplement-parts/45300-1/4164024.jpg,saved,Detecting Motion;Grabber
+45300-1,3062b,Trans-Yellow,6514236,data/media/supplement-parts/45300-1/6514236.jpg,saved,Grabber
+45300-1,85546,Yellow,70905,data/media/supplement-parts/45300-1/70905.jpg,saved,Grabber
+45300-1,32123b,Yellow,3212324,data/media/supplement-parts/45300-1/3212324.jpg,saved,Grabber
+45300-1,98262,Red,6000020,data/media/supplement-parts/45300-1/6000020.jpg,saved,Grabber
+45300-1,15279,Bright Green,6188693,data/media/supplement-parts/45300-1/6188693.jpg,saved,Grabber
