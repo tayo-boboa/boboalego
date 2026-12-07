@@ -1052,6 +1052,13 @@
       "role": "canonical"
     }
   ],
+  "review_policy": {
+    "approval": false,
+    "owner_signoff": false,
+    "reason": "uploader human verification without owner sign-off",
+    "review_state": "needs_review",
+    "uploader_verified": true
+  },
   "schema_version": "1.0",
   "source_root": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions",
   "summary": {

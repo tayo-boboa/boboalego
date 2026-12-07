@@ -5,6 +5,13 @@
     "rights": "Every row is rights_status=pending.",
     "substitution": "No substitution is automatic; a coach must confirm."
   },
+  "review_policy": {
+    "approval": false,
+    "owner_signoff": false,
+    "reason": "uploader human verification without owner sign-off",
+    "review_state": "needs_review",
+    "uploader_verified": true
+  },
   "rows": [
     {
       "build_id": "a-maze-ing",

@@ -40,6 +40,14 @@ SUBSTITUTION_DOSSIER = (
 )
 SCHEMA_VERSION = "1.0"
 
+REVIEW_POLICY = {
+    "uploader_verified": True,
+    "owner_signoff": False,
+    "approval": False,
+    "review_state": "needs_review",
+    "reason": "uploader human verification without owner sign-off",
+}
+
 CONFIDENCE_BANDS = {
     "exact": ("answer", 0.90),
     "probable": ("candidate_high", 0.70),
@@ -786,6 +794,7 @@ def build_registry() -> dict[str, Any]:
             "canonical_guides": sum(1 for guide in guide_files if guide["role"] == "canonical"),
             "variants": sum(1 for guide in guide_files if guide["role"] != "canonical"),
         },
+        "review_policy": REVIEW_POLICY,
         "boundaries": {
             "review": "Every build guide record stays needs_review.",
             "rights": "Every build guide record stays rights_status=pending.",
@@ -851,6 +860,7 @@ def build_pages() -> dict[str, Any]:
             ),
             "rights_approved": 0,
         },
+        "review_policy": REVIEW_POLICY,
         "boundaries": {
             "claim": "Every page is a derived human interpretation.",
             "review": "Every page is needs_review.",
@@ -919,6 +929,7 @@ def build_parts() -> dict[str, Any]:
             },
             "rights_approved": 0,
         },
+        "review_policy": REVIEW_POLICY,
         "boundaries": {
             "review": "Every candidate row is needs_review.",
             "substitution": "No substitution is automatic; a coach must confirm.",
@@ -1052,6 +1063,7 @@ def build_substitutions() -> dict[str, Any]:
             "edges_with_design_id": sum(1 for edge in edges if edge["to_part_id"]),
             "rights_approved": 0,
         },
+        "review_policy": REVIEW_POLICY,
         "boundaries": {
             "review": "Every substitute edge is needs_review.",
             "confirmation": "No substitution is automatic; a coach must confirm.",

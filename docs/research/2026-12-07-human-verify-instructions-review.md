@@ -15,7 +15,7 @@
 | “Pieces needed” bullets | **857** | 559 unique visual piece descriptions |
 | Candidate part rows | **1,185** | 38 builds, from pilot + batch 2 + batch 3 + page-level passes |
 | Part-card substitutes | **30 part cards / 62 substitute lines** | function-preserving, function-approximating, cosmetic |
-| Book 2 inventory transcription | **277 rows / 278 element IDs** | matches the 277-element main inventory |
+| Book 2 inventory transcription | **277 rows / 277 unique element IDs** | exact match to the 277-element main inventory |
 
 Confidence of the 1,185 candidate rows:
 
@@ -164,7 +164,7 @@ For each covered build, the guides supply:
 
 This can fill the `build_source_id`/page-range gaps in `grades-2-5-corpus-register.json` and the `shortlist`/`build` fields in `building-instruction-registry.json`.
 
-The Book 2 inventory guide is especially valuable: **277 rows / 278 element IDs** can reconcile the 277-element main manifest and the printed inventory, including element IDs that the current vocabulary seed lacks.
+The Book 2 inventory guide is especially valuable: **277 rows / 277 unique element IDs** reconcile exactly with the 277-element main manifest and the printed inventory, including element IDs that the current vocabulary seed lacks. See `data/ontology/book2-inventory-reconciliation.json`.
 
 ### 3.5 Verification, safety, and facilitation
 
@@ -198,7 +198,7 @@ They are still descriptions of the illustration, not a new source of truth, but 
 7. **The guides are visual inferences.** Several state they are not physically tested. Record `verification_status: human_written_not_physically_tested` rather than implying source truth.
 8. **No code/program behavior.** The guides describe construction only. Programming behavior must continue to come from slides/lesson sources, not be invented from these guides.
 9. **Rights stay pending.** The guides are derivative of LEGO Education material. Keep them coach-only and local until a separate rights decision.
-10. **Book 2 inventory has 278 unique IDs for 277 rows.** One ID may be duplicated or a row may contain two IDs. Reconcile before treating it as a one-to-one manifest.
+10. **Book 2 inventory reconciles exactly.** The 277 transcribed rows map one-to-one to the 277-element main manifest, with no duplicates, missing IDs, or quantity mismatches. See `data/ontology/book2-inventory-reconciliation.json`.
 
 ## 5. Proposed ontology shape
 

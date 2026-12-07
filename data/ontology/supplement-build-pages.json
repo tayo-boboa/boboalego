@@ -97214,6 +97214,13 @@
       "title": "Treehouse Camp — Session 4"
     }
   ],
+  "review_policy": {
+    "approval": false,
+    "owner_signoff": false,
+    "reason": "uploader human verification without owner sign-off",
+    "review_state": "needs_review",
+    "uploader_verified": true
+  },
   "schema_version": "1.0",
   "summary": {
     "builds": 42,

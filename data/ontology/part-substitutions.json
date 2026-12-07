@@ -5586,6 +5586,13 @@
       "what_it_is": "A 2 × 2 tile with a pin/stud on top for stacking a Technic connection."
     }
   ],
+  "review_policy": {
+    "approval": false,
+    "owner_signoff": false,
+    "reason": "uploader human verification without owner sign-off",
+    "review_state": "needs_review",
+    "uploader_verified": true
+  },
   "schema_version": "1.0",
   "summary": {
     "edges": 127,

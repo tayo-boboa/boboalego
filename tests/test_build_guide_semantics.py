@@ -134,8 +134,15 @@ class RegistryTests(unittest.TestCase):
         for build in self.data["builds"]:
             self.assertEqual(build["review_state"], "needs_review")
             self.assertEqual(build["rights_status"], "pending")
-        self.assertEqual(self.data["boundaries"]["rights"],
-                         "Every build guide record stays rights_status=pending.")
+        self.assertEqual(
+            self.data["boundaries"]["rights"],
+            "Every build guide record stays rights_status=pending.",
+        )
+        policy = self.data["review_policy"]
+        self.assertTrue(policy["uploader_verified"])
+        self.assertFalse(policy["owner_signoff"])
+        self.assertFalse(policy["approval"])
+        self.assertEqual(policy["review_state"], "needs_review")
 
 
 class PageSemanticsTests(unittest.TestCase):
@@ -154,6 +161,10 @@ class PageSemanticsTests(unittest.TestCase):
         self.assertGreaterEqual(summary["pieces"], 1400)
         self.assertEqual(summary["inventory_rows"], 277)
         self.assertEqual(summary["rights_approved"], 0)
+        policy = self.data["review_policy"]
+        self.assertTrue(policy["uploader_verified"])
+        self.assertFalse(policy["owner_signoff"])
+        self.assertFalse(policy["approval"])
 
     def test_every_record_has_the_semantic_layers(self) -> None:
         for build in self.data["builds"]:
@@ -277,6 +288,10 @@ class PartsAndDeterminismTests(unittest.TestCase):
             self.assertEqual(row["claim_type"], "derived")
             self.assertEqual(row["review_state"], "needs_review")
             self.assertEqual(row["rights_status"], "pending")
+        policy = self.parts["review_policy"]
+        self.assertTrue(policy["uploader_verified"])
+        self.assertFalse(policy["owner_signoff"])
+        self.assertFalse(policy["approval"])
 
     def test_confidence_bands_map_one_to_one(self) -> None:
         self.assertEqual(confidence_band("exact"), ("answer", 0.90))
@@ -347,6 +362,10 @@ class SubstitutionTests(unittest.TestCase):
         self.assertEqual(summary["representation_only"], 30)
         self.assertEqual(summary["edges_with_design_id"], 82)
         self.assertEqual(summary["rights_approved"], 0)
+        policy = self.data["review_policy"]
+        self.assertTrue(policy["uploader_verified"])
+        self.assertFalse(policy["owner_signoff"])
+        self.assertFalse(policy["approval"])
 
     def test_every_part_card_is_present(self) -> None:
         self.assertEqual(len(self.parts), 30)
