@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "suite_id": "supplement-build-golden",
+  "status": "coach_only_needs_review",
+  "review_policy": {
+    "uploader_verified": true,
+    "owner_signoff": false,
+    "approval": false
+  },
+  "entries": [
+    {
+      "id": "supplement-fast-lane-page-1",
+      "suite": "supplement-build",
+      "question": "Fast Lane page 1 underside hub green connectors",
+      "session": "",
+      "audience": "coach",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [
+        "fast-lane#p001#semantic"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-bobsled-verification",
+      "suite": "supplement-build",
+      "question": "Bobsled step 1 purple piece must not be reversed",
+      "session": "",
+      "audience": "coach",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [
+        "bobsled#p040-step01#semantic"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-high-tech-safety",
+      "suite": "supplement-build",
+      "question": "High-Tech Playground page 2 do not stack blue blocks",
+      "session": "",
+      "audience": "coach",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [
+        "high-tech-playground#p002#semantic"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-fast-lane-part",
+      "suite": "supplement-build",
+      "question": "What parts does The Fast Lane page 1 need?",
+      "session": "",
+      "audience": "coach",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [],
+      "expect_any": [
+        "fast-lane#part-001"
+      ],
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-substitute-refusal",
+      "suite": "supplement-build",
+      "question": "What can replace 3001?",
+      "session": "",
+      "audience": "coach",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [
+        "part-card:3001#substitutes"
+      ],
+      "expect_any": [],
+      "expect_text": "curriculum first",
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-substitute-child",
+      "suite": "supplement-build",
+      "question": "What can replace 3001?",
+      "session": "",
+      "audience": "child",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [
+        "part-card:3001#substitutes"
+      ],
+      "expect_any": [],
+      "expect_text": "curriculum first",
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-fast-lane-child-parts",
+      "suite": "supplement-build",
+      "question": "What parts does The Fast Lane page 1 need?",
+      "session": "",
+      "audience": "child",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [],
+      "expect_any": [
+        "fast-lane#part-001"
+      ],
+      "expect_text": "67351",
+      "expect_cross_session": false
+    }
+  ]
+}

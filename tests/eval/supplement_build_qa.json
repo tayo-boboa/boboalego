@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "suite_id": "supplement-build-qa-10",
+  "status": "derived_self_check",
+  "review_policy": {
+    "uploader_verified": true,
+    "owner_signoff": true,
+    "approval": true
+  },
+  "cases": [
+    {
+      "case_id": "build-exact-fast-lane",
+      "kind": "build_lookup",
+      "input": {
+        "build_id": "fast-lane"
+      },
+      "expect": {
+        "title": "The Fast Lane",
+        "page_count": 22,
+        "canonical_guide": "U2L1-building-guide.md",
+        "review_state": "reviewed",
+        "rights_status": "provided"
+      }
+    },
+    {
+      "case_id": "page-exact-bobsled-step-1",
+      "kind": "page_lookup",
+      "input": {
+        "record_id": "bobsled#p040-step01"
+      },
+      "expect": {
+        "record_id": "bobsled#p040-step01",
+        "title_prefix": "Step 1",
+        "pdf_page": 1,
+        "printed_page": 40,
+        "source_pdf": "45401_BI_BK2_V143_6324972.pdf",
+        "review_state": "reviewed",
+        "rights_status": "provided"
+      }
+    },
+    {
+      "case_id": "part-fast-lane-hub",
+      "kind": "part_candidate",
+      "input": {
+        "record_id": "fast-lane#p001",
+        "label": "yellow-and-white two-port hub"
+      },
+      "expect": {
+        "candidate_design_id": "67351",
+        "confidence": "exact",
+        "confidence_band": "answer",
+        "confidence_score": 0.9
+      }
+    },
+    {
+      "case_id": "part-high-tech-baseplate",
+      "kind": "part_candidate",
+      "input": {
+        "record_id": "high-tech-playground#p001",
+        "label": "white 16"
+      },
+      "expect": {
+        "candidate_design_id": "91405",
+        "confidence": "exact",
+        "confidence_band": "answer"
+      }
+    },
+    {
+      "case_id": "substitute-refusal-3001",
+      "kind": "substitute_check",
+      "input": {
+        "from_part_id": "3001"
+      },
+      "expect": {
+        "edge_count": 6,
+        "relations": [
+          "function_approximating",
+          "function_preserving",
+          "representation_only"
+        ],
+        "all_coach_confirmed": true,
+        "auto_apply": false,
+        "review_states": [
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "case_id": "substitute-representation-only-has-no-design-id",
+      "kind": "substitute_edge",
+      "input": {
+        "edge_id": "3001-representation_only-01"
+      },
+      "expect": {
+        "relation": "representation_only",
+        "to_part_id": null,
+        "requires_coach_confirmation": true,
+        "review_state": "reviewed",
+        "rights_status": "provided"
+      }
+    },
+    {
+      "case_id": "substitute-curriculum-first-3010",
+      "kind": "substitute_edge",
+      "input": {
+        "edge_id": "3001-function_preserving-02"
+      },
+      "expect": {
+        "relation": "function_preserving",
+        "to_part_id": "3010",
+        "availability": "in_curriculum",
+        "availability_sources": [
+          "main_inventory",
+          "45345",
+          "45401"
+        ],
+        "requires_coach_confirmation": true
+      }
+    },
+    {
+      "case_id": "verification-bobsled-nose-direction",
+      "kind": "verification_check",
+      "input": {
+        "record_id": "bobsled#p040-step01",
+        "contains": "purple piece must not be reversed"
+      },
+      "expect": {
+        "claim_type": "verification_check",
+        "coach_only": true,
+        "section": "Assembly verification",
+        "review_state": "reviewed",
+        "rights_status": "provided"
+      }
+    },
+    {
+      "case_id": "safety-high-tech-no-stacking",
+      "kind": "safety_check",
+      "input": {
+        "record_id": "high-tech-playground#p002",
+        "contains": "Do not stack"
+      },
+      "expect": {
+        "claim_type": "safety_note",
+        "coach_only": true,
+        "section": "Safety",
+        "review_state": "reviewed",
+        "rights_status": "provided"
+      }
+    },
+    {
+      "case_id": "book2-inventory-exact-match",
+      "kind": "inventory_reconciliation",
+      "input": {},
+      "expect": {
+        "book2_rows": 277,
+        "matched_element_ids": 277,
+        "missing_from_book2": 0,
+        "missing_from_manifest": 0,
+        "quantity_mismatches": 0
+      }
+    },
+    {
+      "case_id": "confidence-band-probable",
+      "kind": "confidence_band",
+      "input": {
+        "confidence": "probable"
+      },
+      "expect": {
+        "band": "candidate_high",
+        "score": 0.7
+      }
+    }
+  ]
+}

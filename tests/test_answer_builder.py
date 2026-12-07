@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import re
 import sys
@@ -16,8 +17,12 @@ from bioglow.answer_builder import (  # noqa: E402
     ANSWER_THRESHOLD,
     CANDIDATE_THRESHOLD,
     answer_question,
+    load_answer_bundle,
 )
 from bioglow.retrieval import Index  # noqa: E402
+from bioglow.supplement_index import build_part_candidate_chunks  # noqa: E402
+
+PARTS = REPO_ROOT / "data" / "ontology" / "supplement-build-parts.json"
 
 
 class FakeEmbedder:
@@ -292,6 +297,117 @@ class ThresholdAndSupplementTests(unittest.TestCase):
             index=self.index,
         )
         self.assertNotIn("XLR-001", supplement.child_text)
+
+
+class SubstitutionAnswerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.bundle = load_answer_bundle()
+
+    def test_coach_substitution_requires_confirmation(self) -> None:
+        result = answer_question(
+            "What can replace 3001?", audience="coach", bundle=self.bundle
+        )
+        self.assertEqual(result.status, "answered")
+        claim_types = [claim.claim_type for claim in result.claims]
+        self.assertIn("part_suggestion", claim_types)
+        self.assertIn("replacement_part", claim_types)
+        self.assertEqual(claim_types[-1], "substitution_confirmation")
+        self.assertTrue(
+            all(
+                claim.citations == ("part-card:3001#substitutes",)
+                for claim in result.claims
+            )
+        )
+        self.assertTrue(any("curriculum first" in claim.text for claim in result.claims))
+        self.assertIn("Check with your coach", result.claims[-1].text)
+        for claim in result.claims:
+            self.assertTrue(claim.child_safe)
+            self.assertFalse(claim.coach_only)
+            self.assertEqual(claim.review_state, "reviewed")
+            self.assertEqual(claim.rights_status, "provided")
+
+    def test_child_substitution_suggests_curriculum_first(self) -> None:
+        result = answer_question(
+            "What can replace 3001?", audience="child", bundle=self.bundle
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertNotEqual(
+            result.child_text, "Not in the sources for this audience."
+        )
+        self.assertIn("curriculum first", result.child_text)
+        self.assertIn("replacement", result.child_text)
+        self.assertNotIn("Supplement:", result.child_text)
+        self.assertNotIn("pending", result.child_text)
+        first_replacement = result.child_text.find("If you don't have")
+        first_curriculum = result.child_text.find("curriculum first")
+        self.assertGreaterEqual(first_curriculum, 0)
+        self.assertLess(first_curriculum, first_replacement)
+        self.assertTrue(all(claim.child_safe for claim in result.claims))
+        self.assertTrue(all(not claim.coach_only for claim in result.claims))
+
+    def test_unknown_part_does_not_invent_a_substitute(self) -> None:
+        result = answer_question(
+            "What can replace 99999999?", audience="coach", bundle=self.bundle
+        )
+        self.assertTrue(
+            all(
+                claim.claim_type != "substitution_option"
+                for claim in result.claims
+            )
+        )
+
+    def test_child_can_get_a_build_part_list(self) -> None:
+        result = answer_question(
+            "What parts does The Fast Lane page 1 need?",
+            audience="child",
+            bundle=self.bundle,
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertIn("fast-lane#part-001", result.coach_text)
+        self.assertIn("67351", result.child_text)
+        self.assertIn("SPIKE hub", result.child_text)
+        self.assertNotIn("pending", result.child_text)
+        self.assertNotIn("Supplement:", result.child_text)
+        self.assertTrue(all(claim.child_safe for claim in result.claims))
+        self.assertTrue(all(not claim.coach_only for claim in result.claims))
+
+
+class SidecarRetrievalTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        root = Path(cls.tmp.name)
+        parts = json.loads(PARTS.read_text(encoding="utf-8"))
+        cls.chunks = [
+            chunk
+            for chunk in build_part_candidate_chunks(parts)
+            if chunk["build_id"] == "fast-lane"
+            and "hub" in str(chunk["text"]).lower()
+        ]
+        cls.index = Index(
+            db_path=root / "db.sqlite3",
+            chroma_dir=root / "chroma",
+            embedder=FakeEmbedder(),
+        )
+        cls.index.build(cls.chunks)
+        cls.bundle = load_answer_bundle()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.tmp.cleanup()
+
+    def test_semantic_part_chunk_is_answerable(self) -> None:
+        result = answer_question(
+            "SPIKE hub",
+            audience="coach",
+            index=self.index,
+            include_supplements=True,
+            bundle=self.bundle,
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertIn("fast-lane#part-001", result.coach_text)
+        self.assertTrue(any(claim.supplemental for claim in result.claims))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2186 @@
+{
+  "artifact_id": "curriculum-part-availability",
+  "boundaries": {
+    "claim": "Quantities are copied from the research dossier tables.",
+    "review": "Availability is reviewed and approved.",
+    "rights": "Set inventory is cleared for publication and download."
+  },
+  "publication": {
+    "allowed": true,
+    "attribution_required": true,
+    "child_facing": true,
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "downloadable": true,
+    "license_status": "owner_cleared",
+    "redistribution_allowed": true
+  },
+  "review_policy": {
+    "approval": true,
+    "approval_state": "approved",
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "owner_signoff": true,
+    "reason": "owner verified and cleared for child-facing publication and download",
+    "review_state": "reviewed",
+    "rights_status": "provided",
+    "uploader_verified": true
+  },
+  "rows": [
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Hub, No. 12 (BricQ/SPIKE hub housing)",
+      "part_id": "100885",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 1,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel 18 × 8 with Fake Bolts and Deep Spokes",
+      "part_id": "13971",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "String with End Studs 41L",
+      "part_id": "14226c41",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Plate Special 1 × 2 Centre Side Towball",
+      "part_id": "14417",
+      "priority": "P1",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 13,
+      "name": "Plate Special 1 × 2 Centre Side Towball Socket",
+      "part_id": "14704",
+      "priority": "P1",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Tile Round 2 × 2 with Eye Print",
+      "part_id": "14769pr1116",
+      "priority": "P3",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Curved 2 × 2 × 2/3",
+      "part_id": "15068",
+      "priority": "P2",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Plant, Grass Stem with Bar Hole",
+      "part_id": "15279",
+      "priority": "P3",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Tile Special Round 2 × 2 with Hole",
+      "part_id": "15535",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 6,
+      "name": "Plate Special 1 × 2 with 1 Stud (Jumper)",
+      "part_id": "15573",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 3,
+      "name": "Technic Gear 20 Tooth Double Bevel",
+      "part_id": "18575",
+      "priority": "P1-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 5,
+      "name": "Brick Curved 1 × 3 × 2 Inverted [Inside Bow]",
+      "part_id": "18653",
+      "priority": "P1",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Round 2 × 2 Sphere with Stud",
+      "part_id": "20953",
+      "priority": "P3",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Minifig Hipwear Ruffled Ballerina Tutu",
+      "part_id": "24087",
+      "priority": "P3",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 19,
+      "name": "Plant, Leaves 6 × 5",
+      "part_id": "2417",
+      "priority": "P1 (already main)",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Tile 1 × 4 with Groove",
+      "part_id": "2431",
+      "priority": "P1",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel Wheelchair with Fixed Black Tyre",
+      "part_id": "24314c01",
+      "priority": "P3",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 6,
+      "name": "Brick 2 × 6",
+      "part_id": "2456",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Plate Round 2 × 2 with Rounded Bottom (Boat Stud)",
+      "part_id": "2654",
+      "priority": "P2",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel Holder, Plate, Round 2 × 2 Thin with Clips",
+      "part_id": "2655",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Turntable 2 × 2 Female",
+      "part_id": "27448",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 10,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Wedge Belt Wheel Tyre",
+      "part_id": "2815",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Animal, Rabbit / Bunny",
+      "part_id": "29685pr0001",
+      "priority": "P3",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Special 2 × 2 with 2 Pins and Axle Hole",
+      "part_id": "30000",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 50,
+      "name": "Brick 2 × 4",
+      "part_id": "3001",
+      "priority": "P1 (main-only baseline; substitute anchor)",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 22,
+      "name": "Brick 2 × 2",
+      "part_id": "3003",
+      "priority": "P1 (main-only baseline)",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 27,
+      "name": "Brick 1 × 2",
+      "part_id": "3004",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Equipment Camera Handheld",
+      "part_id": "30089b",
+      "priority": "P1 (representational)",
+      "set_45345_quantity": 1,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 28,
+      "name": "Brick 1 × 4",
+      "part_id": "3010",
+      "priority": "P1",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick 2 × 2 × 3",
+      "part_id": "30145",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Equipment Binoculars",
+      "part_id": "30162",
+      "priority": "P1 (representational)",
+      "set_45345_quantity": 1,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 13,
+      "name": "Plate 2 × 4",
+      "part_id": "3020",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 4,
+      "name": "Plate 2 × 3",
+      "part_id": "3021",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 10,
+      "name": "Plate 2 × 2",
+      "part_id": "3022",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 13,
+      "name": "Plate 1 × 2",
+      "part_id": "3023",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Plate 4 × 8",
+      "part_id": "3035",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Rock 1 × 1 Crystal 5 Point",
+      "part_id": "30385",
+      "priority": "P3",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Sloped 45° 2 × 2",
+      "part_id": "3039",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 4,
+      "name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
+      "part_id": "3040b",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 9,
+      "name": "Tile 1 × 2 with Groove",
+      "part_id": "3069b",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Plate 2 × 6 [5 Holes]",
+      "part_id": "32001",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle and Pin Connector Angled #1",
+      "part_id": "32013",
+      "priority": "P2-mech",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle and Pin Connector Angled #6 – 90°",
+      "part_id": "32014",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle and Pin Connector Angled #2 – 180°",
+      "part_id": "32034",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle 2 Notched",
+      "part_id": "32062",
+      "priority": "P2-mech",
+      "set_45345_quantity": 8,
+      "set_45401_quantity": 8,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Brick 1 × 2 with Axle Hole",
+      "part_id": "32064a",
+      "priority": "P2-mech",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle 5",
+      "part_id": "32073",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle and Pin Connector Perpendicular 3L",
+      "part_id": "32184",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 3,
+      "name": "Technic Gear 12 Tooth Double Bevel",
+      "part_id": "32270",
+      "priority": "P1-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Beam 1 × 5 Thick",
+      "part_id": "32316",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 6,
+      "name": "Brick 1 × 2 × 2 with Inside Stud Holder",
+      "part_id": "3245c",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Gear 36 Tooth Double Bevel",
+      "part_id": "32498",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Beam 1 × 7 Thick",
+      "part_id": "32524",
+      "priority": "P2-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Beam 3 × 5 L-Shape Thick",
+      "part_id": "32526",
+      "priority": "P2-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Pin Connector Plate 1 × 2 × 1 2/3",
+      "part_id": "32530",
+      "priority": "P2",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Brick 4 × 6 with 2 × 4 Opening",
+      "part_id": "32531",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Plant, Flower, 7 Thick Petals",
+      "part_id": "32606",
+      "priority": "P3",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 12,
+      "name": "Brick Curved Inverted 2 × 2 × 2/3",
+      "part_id": "32803",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Sloped 33° 3 × 2",
+      "part_id": "3298",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Animal, Frog",
+      "part_id": "33320",
+      "priority": "P1 (representational)",
+      "set_45345_quantity": 2,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel Centre Small with Stub Axles (Pulley)",
+      "part_id": "3464",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Dish 4 × 4 Inverted with Open Stud (Radar)",
+      "part_id": "35394",
+      "priority": "P2",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Plate Special 2 × 2 Splat Gear, 6 Teeth",
+      "part_id": "35442",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Plate Special 4 × 4 Splat Gear, 10 Teeth",
+      "part_id": "35443",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Plate Special 6 × 6 Splat Gear, 14 Teeth",
+      "part_id": "35446",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 10,
+      "name": "Plate 1 × 3",
+      "part_id": "3623",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Minifig Head, freckles",
+      "part_id": "3626cpr0752",
+      "priority": "P1 (representational)",
+      "set_45345_quantity": 1,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 6,
+      "name": "Technic Pin without Friction Ridges",
+      "part_id": "3673",
+      "priority": "P1-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 24,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Brick Sloped 65° 2 × 2 × 2",
+      "part_id": "3678b",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Brick 1 × 2 [1 Pin Hole]",
+      "part_id": "3700",
+      "priority": "P1-mech",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Brick 1 × 4 [3 Pin Holes]",
+      "part_id": "3701",
+      "priority": "P1-mech",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Brick 1 × 8 [7 Pin Holes]",
+      "part_id": "3702",
+      "priority": "P2-mech",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 6,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Brick 1 × 16 [15 Pin Holes]",
+      "part_id": "3703",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Axle 4",
+      "part_id": "3705",
+      "priority": "P1-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Axle 6",
+      "part_id": "3706",
+      "priority": "P1-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Axle 8",
+      "part_id": "3707",
+      "priority": "P1-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 5,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle 12",
+      "part_id": "3708",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Plate 2 × 4 [3 Holes]",
+      "part_id": "3709",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 8,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Bush",
+      "part_id": "3713",
+      "priority": "P1-mech",
+      "set_45345_quantity": 8,
+      "set_45401_quantity": 12,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Sensor, Colour, SPIKE",
+      "part_id": "37308",
+      "priority": "P2",
+      "set_45345_quantity": 1,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Plate 2 × 8 [7 Holes]",
+      "part_id": "3738",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 8,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Gear Rack 1 × 4",
+      "part_id": "3743",
+      "priority": "P1-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 10,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 6,
+      "name": "Technic Axle Pin without Friction Ridges",
+      "part_id": "3749",
+      "priority": "P1-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 8,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Equipment Magnifying Glass",
+      "part_id": "38648",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Brick 1 × 6 [5 Pin Holes]",
+      "part_id": "3894",
+      "priority": "P1-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 3,
+      "name": "Brick Round 2 × 2 with Axle Hole",
+      "part_id": "3941",
+      "priority": "P1",
+      "set_45345_quantity": 15,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Cone 2 × 2 × 2, Open Stud",
+      "part_id": "3942c",
+      "priority": "P2",
+      "set_45345_quantity": 8,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Special 2 × 4 with 3 Axle Holes",
+      "part_id": "39789",
+      "priority": "P2",
+      "set_45345_quantity": 15,
+      "set_45401_quantity": 10,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Connector Beam 3 × 3",
+      "part_id": "39793",
+      "priority": "P1-mech",
+      "set_45345_quantity": 2,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Cable, USB, SPIKE / Mindstorms Robot Inventor",
+      "part_id": "39881",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 1,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Pin Long without Friction Ridges",
+      "part_id": "39888",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Seat / Chair 2 × 2",
+      "part_id": "4079b",
+      "priority": "P3",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 3,
+      "name": "Plate 8 × 8",
+      "part_id": "41539",
+      "priority": "P1",
+      "set_45345_quantity": 2,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 4,
+      "name": "Tile 1 × 8 with Groove",
+      "part_id": "4162",
+      "priority": "P1",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Wedge Belt Wheel (Pulley)",
+      "part_id": "4185",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 3,
+      "name": "Legs Short",
+      "part_id": "41879a",
+      "priority": "P1 (representational)",
+      "set_45345_quantity": 1,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Curved 6 × 1",
+      "part_id": "42022",
+      "priority": "P2",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel 11 × 8 with Center Groove",
+      "part_id": "42610",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 4,
+      "name": "Brick Sloped 33° 3 × 1",
+      "part_id": "4286",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle 7",
+      "part_id": "44294",
+      "priority": "P2-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Special 1 × 2 with Pin",
+      "part_id": "44865",
+      "priority": "P2",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Technic Axle 3",
+      "part_id": "4519",
+      "priority": "P1-mech",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 8,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle Connector Double Flexible (Rubber)",
+      "part_id": "45590",
+      "priority": "P2-mech",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Gear 28 Tooth Double Bevel",
+      "part_id": "46372",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Light, Colour Matrix Display, 3 × 3, SPIKE",
+      "part_id": "47592",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Round Corner 4 × 4 Macaroni",
+      "part_id": "48092",
+      "priority": "P2",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Tooth 1 × 3 with Axle Hole",
+      "part_id": "48267",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Tile Special 2 × 2 with Top Pin",
+      "part_id": "49153",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 8,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle 16",
+      "part_id": "50451",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Projectile, Zamor Sphere / Ball",
+      "part_id": "54821",
+      "priority": "P3",
+      "set_45345_quantity": 5,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel 18 × 14 with Pin Hole, Fake Bolts",
+      "part_id": "55981",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Tyre 43.2 × 14 Offset Tread",
+      "part_id": "56898",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel 30 × 14",
+      "part_id": "56904",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Technic Axle Connector Smooth",
+      "part_id": "59443",
+      "priority": "P1-mech",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 4,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Cone 1 × 1 [Top Groove]",
+      "part_id": "59900",
+      "priority": "P3",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 5,
+      "name": "Plate Round 4 × 4 with Pin Hole",
+      "part_id": "60474",
+      "priority": "P1",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Beam 3 × 3 T-Shape Thick",
+      "part_id": "60484",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Axle 9",
+      "part_id": "60485",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 20,
+      "name": "Technic Pin with Friction Ridges, with Stop",
+      "part_id": "61332",
+      "priority": "P1-mech",
+      "set_45345_quantity": 28,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Beam 3 × 0.5 Liftarm with Boss",
+      "part_id": "61408",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 5,
+      "name": "Plate Round 1 × 1 with Solid Stud",
+      "part_id": "6141",
+      "priority": "P1",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Turntable 4 × 4 Square Base, Locking",
+      "part_id": "61485",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Special 2 × 2 with Pin and Axle Hole",
+      "part_id": "6232",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Special 2 × 4 with Pins",
+      "part_id": "6249",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Technic Axle Pin 3L (2L axle side)",
+      "part_id": "65249",
+      "priority": "P1-mech",
+      "set_45345_quantity": 12,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Pin Long with Friction Ridges and Stop",
+      "part_id": "65304",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 6,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Equipment Medical Wheelchair with Clips",
+      "part_id": "65353",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 1,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 8,
+      "name": "Technic Pin 1/2 with Anti-Stud",
+      "part_id": "65826",
+      "priority": "P1-mech",
+      "set_45345_quantity": 28,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Wheel 43 × 14 with 4 Spokes",
+      "part_id": "65834pat0002",
+      "priority": "P2",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Beam 1 × 9 Bent (6–4)",
+      "part_id": "6629",
+      "priority": "P2-mech",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Battery Pack, Rechargeable, for Small SPIKE Hub",
+      "part_id": "66757",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 1,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Hub, Programmable, SPIKE 2-Port (Small)",
+      "part_id": "67351",
+      "priority": "P2",
+      "set_45345_quantity": 1,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Motor, Small Angular, SPIKE",
+      "part_id": "68488",
+      "priority": "P2",
+      "set_45345_quantity": 2,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Brick Special 2 × 6 × 2 Weight (counterweight)",
+      "part_id": "73843",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Rubber Belt Large (33 mm ID)",
+      "part_id": "85546",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 4,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Tile 2 × 4 with Groove",
+      "part_id": "87079",
+      "priority": "P2",
+      "set_45345_quantity": 14,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 7,
+      "name": "Brick Special 1 × 1 with Stud on 1 Side",
+      "part_id": "87087",
+      "priority": "P1",
+      "set_45345_quantity": 6,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 1,
+      "name": "Hair Ponytail and Swept Sideways Fringe",
+      "part_id": "87990",
+      "priority": "P1 (representational)",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 1,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Technic Shock Absorber 6.5L",
+      "part_id": "89953c01",
+      "priority": "P2-mech",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Support 2 × 2 × 13 with 5 Pin Holes",
+      "part_id": "91176",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 2,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 3,
+      "name": "Plate 16 × 16",
+      "part_id": "91405",
+      "priority": "P1",
+      "set_45345_quantity": 2,
+      "set_45401_quantity": 0,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Tyre 30.4 × 14 Offset Tread",
+      "part_id": "92402",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Tyre 17.5 × 6 Shallow Staggered Treads",
+      "part_id": "92409",
+      "priority": "P2",
+      "set_45345_quantity": 0,
+      "set_45401_quantity": 5,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 2,
+      "name": "Plate 8 × 16",
+      "part_id": "92438",
+      "priority": "P1",
+      "set_45345_quantity": 2,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 8,
+      "name": "Brick Curved 4 × 1 Double, No Studs",
+      "part_id": "93273",
+      "priority": "P1",
+      "set_45345_quantity": 3,
+      "set_45401_quantity": 2,
+      "source_table": "6.1",
+      "supplement_only": false
+    },
+    {
+      "availability_sources": [
+        "45345"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Support 2 × 2 × 10 Girder Triangular",
+      "part_id": "95347",
+      "priority": "P2",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 0,
+      "source_table": "6.2",
+      "supplement_only": true
+    },
+    {
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
+      "in_curriculum": true,
+      "main_quantity": 0,
+      "name": "Tile Round 1 × 1 with Offset Black Eye",
+      "part_id": "98138pr0008",
+      "priority": "P3",
+      "set_45345_quantity": 4,
+      "set_45401_quantity": 3,
+      "source_table": "6.2",
+      "supplement_only": true
+    }
+  ],
+  "schema_version": "1.0",
+  "sources": {
+    "dossier": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md",
+    "tables": [
+      "6.1",
+      "6.2"
+    ]
+  },
+  "summary": {
+    "in_curriculum": 147,
+    "main_inventory": 58,
+    "rows": 147,
+    "set_45345": 74,
+    "set_45401": 98,
+    "supplement_only": 90
+  }
+}

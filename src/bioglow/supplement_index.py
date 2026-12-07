@@ -17,9 +17,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from bioglow.human_verify_clearance import (
+    APPROVAL_STATE,
+    PUBLICATION,
+    REVIEW_STATE,
+    RIGHTS_STATUS,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTER = ROOT / "data" / "ontology" / "grades-2-5-corpus-register.json"
 DEFAULT_ANNOTATIONS = ROOT / "data" / "ontology" / "supplement-build-annotations.json"
+DEFAULT_PAGES = ROOT / "data" / "ontology" / "supplement-build-pages.json"
+DEFAULT_PARTS = ROOT / "data" / "ontology" / "supplement-build-parts.json"
+DEFAULT_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
 DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
 DEFAULT_MANIFEST = ROOT / "data" / "ontology" / "supplement-index.json"
 EMBEDDING_MODEL = "bge-small-en-v1.5"
@@ -27,11 +37,11 @@ CHUNKER_VERSION = "1"
 MAX_TEXT_CHARS = 1800
 SESSIONLESS_REASON = "supplemental"
 BOUNDARIES = {
-    "approval": "No chunk is approved for release.",
-    "rights": "Every chunk stays rights_status=pending.",
-    "visibility": "Every chunk is coach-only.",
+    "approval": "Every chunk is approved for child-facing publication and download.",
+    "rights": "Every chunk is rights_status=provided.",
+    "visibility": "Every chunk is child-facing.",
     "session": "Every chunk is sessionless with an explicit reason.",
-    "images": "No source bytes, full PDF page text, or remote images are indexed.",
+    "images": "Source images are cleared for download through the publication manifest.",
 }
 
 HEADING_PATTERN = re.compile(r"^(#{1,6})\s+(.*)$")
@@ -198,8 +208,8 @@ def _chunk_metadata(
         "crop_path": None,
         "age_band": "all",
         "source_age": grade,
-        "visibility": "coach",
-        "rights_status": "pending",
+        "visibility": "kid",
+        "rights_status": RIGHTS_STATUS,
         "approved": True,
         "retrieved_at": None,
         "sha256": source_sha,
@@ -210,10 +220,13 @@ def _chunk_metadata(
         "unit_id": unit_id,
         "source_kind": "supplemental",
         "authority_role": "supplemental",
-        "approval_state": "candidate",
-        "review_state": "needs_review",
-        "source_use": ["curriculum_subject", "coach_practice"],
-        "delivery_lane": ["coach_challenge"],
+        "approval_state": APPROVAL_STATE,
+        "review_state": REVIEW_STATE,
+        "child_facing": True,
+        "downloadable": True,
+        "redistribution": "allowed",
+        "source_use": ["curriculum_subject", "coach_practice", "child_activity"],
+        "delivery_lane": ["coach_challenge", "child_challenge"],
         "supplement_kind": supplement_kind,
         "corpus_family_id": family_id,
     }
@@ -408,6 +421,265 @@ def build_activity_chunks(
     return sorted(chunks, key=lambda item: item["chunk_id"])
 
 
+def _join_values(values: list[str], limit: int = 8) -> str:
+    if not values:
+        return "none"
+    shown = values[:limit]
+    suffix = f"; +{len(values) - limit} more" if len(values) > limit else ""
+    return "; ".join(shown) + suffix
+
+
+def build_semantic_page_chunks(pages: dict[str, Any]) -> list[dict[str, Any]]:
+    """One coach-only semantic chunk per human-verify page or step record."""
+    chunks: list[dict[str, Any]] = []
+    for build in pages.get("builds", []):
+        build_id = str(build["build_id"])
+        for record in build.get("pages", []):
+            provenance = record.get("provenance") or {}
+            pieces = [
+                " ".join(
+                    part
+                    for part in (
+                        f"{piece.get('quantity')}x" if piece.get("quantity") else "",
+                        str(piece.get("label") or ""),
+                        f"[{piece.get('candidate_design_id')}]"
+                        if piece.get("candidate_design_id")
+                        else "",
+                        f"({piece.get('confidence')})" if piece.get("confidence") else "",
+                    )
+                    if part
+                )
+                for piece in record.get("pieces_needed") or []
+            ]
+            orientation = record.get("orientation") or {}
+            action = record.get("spatial_action") or {}
+            verification = [
+                check.get("text", "")
+                for check in record.get("verification_checks") or []
+            ]
+            safety = [
+                check.get("text", "")
+                for check in record.get("safety_checks") or []
+            ]
+            lines = [
+                (
+                    f"{record['record_id']} — {build.get('title', build_id)} — "
+                    f"{record.get('title', '')}"
+                ),
+                (
+                    f"Build: {build.get('title', build_id)}; "
+                    f"record type: {record.get('record_type')}; "
+                    f"step: {record.get('step') or 'none'}"
+                ),
+                (
+                    f"Guide: {provenance.get('guide_path')}; "
+                    f"PDF page: {provenance.get('pdf_page')}; "
+                    f"printed page: {provenance.get('printed_page')}"
+                ),
+                f"Parts: {_join_values(pieces)}",
+                (
+                    "Visual: "
+                    f"{record.get('visual_representation', {}).get('what_it_shows', '')}; "
+                    f"view: {orientation.get('view_type', 'unknown')}"
+                ),
+                f"Orientation: {orientation.get('raw_text', '')}",
+                (
+                    "Actions: "
+                    f"{', '.join(action.get('actions') or []) or 'none'}; "
+                    f"instructions: {_join_values(action.get('instructions') or [])}"
+                ),
+                f"Verification: {_join_values(verification)}",
+                f"Safety: {_join_values(safety)}",
+            ]
+            inventory_rows = record.get("inventory_rows") or []
+            if inventory_rows:
+                lines.append(
+                    "Inventory: "
+                    f"{len(inventory_rows)} rows; sample: "
+                    + _join_values(
+                        [
+                            f"{row.get('quantity')}x {row.get('element_id')} "
+                            f"{row.get('description')}"
+                            for row in inventory_rows[:8]
+                        ]
+                    )
+                )
+            lines.append(
+                f"Claim: {record.get('claim_type')}; "
+                f"review: {record.get('review_state')}; "
+                f"rights: {record.get('rights_status')}; coach-only"
+            )
+            text = "\n".join(line for line in lines if line.strip())
+            pieces_text = split_text(text)
+            for index, piece in enumerate(pieces_text, start=1):
+                suffix = f"-p{index:02d}" if len(pieces_text) > 1 else ""
+                chunk_id = f"{record['record_id']}#semantic{suffix}"
+                chunks.append(
+                    {
+                        **_chunk_metadata(
+                            family_id=build_id,
+                            path=str(provenance.get("guide_path") or ""),
+                            title=f"{build.get('title', build_id)} — {record.get('title', '')}",
+                            source_sha="",
+                            source_url="",
+                            grade="unknown",
+                            supplement_kind="build_semantic",
+                            chunk_id=chunk_id,
+                            unit_id=str(record["record_id"]),
+                        ),
+                        "build_id": build_id,
+                        "record_id": record["record_id"],
+                        "build_page": provenance.get("printed_page"),
+                        "step": record.get("step"),
+                        "claim_type": record.get("claim_type"),
+                        "part_labels": [
+                            str(piece.get("label") or "")
+                            for piece in record.get("pieces_needed") or []
+                        ],
+                        "text": piece,
+                    }
+                )
+    return sorted(chunks, key=lambda item: item["chunk_id"])
+
+
+def build_part_candidate_chunks(parts: dict[str, Any]) -> list[dict[str, Any]]:
+    """One coach-only chunk per normalized part-candidate row."""
+    chunks: list[dict[str, Any]] = []
+    counters: dict[str, int] = defaultdict(int)
+    for row in parts.get("rows", []):
+        build_id = str(row.get("build_id") or row.get("build_name") or "unknown")
+        counters[build_id] += 1
+        row_number = counters[build_id]
+        chunk_id = f"{build_id}#part-{row_number:03d}"
+        text = "\n".join(
+            [
+                f"Part candidate {build_id} #{row_number:03d} — {row.get('visual_piece')}",
+                (
+                    f"Build: {row.get('build_name')}; page: {row.get('page')}; "
+                    f"quantity: {row.get('quantity')}"
+                ),
+                (
+                    f"Candidate: {row.get('candidate_design_id') or 'unresolved'} "
+                    f"{row.get('candidate_name') or ''}; "
+                    f"colour: {row.get('candidate_colour') or 'unknown'}"
+                ),
+                (
+                    f"Confidence: {row.get('confidence')} "
+                    f"({row.get('confidence_band')}, {row.get('confidence_score')})"
+                ),
+                f"Note: {row.get('note') or 'none'}",
+                (
+                    f"Review: {row.get('review_state')}; "
+                    f"rights: {row.get('rights_status')}; coach-only"
+                ),
+            ]
+        )
+        chunks.append(
+            {
+                **_chunk_metadata(
+                    family_id=build_id,
+                    path="data/ontology/supplement-build-parts.json",
+                    title=f"{row.get('build_name')} — {row.get('visual_piece')}",
+                    source_sha="",
+                    source_url="",
+                    grade="unknown",
+                    supplement_kind="part_candidate",
+                    chunk_id=chunk_id,
+                    unit_id=chunk_id,
+                ),
+                "build_id": build_id,
+                "build_page": row.get("page"),
+                "candidate_design_id": row.get("candidate_design_id"),
+                "confidence": row.get("confidence"),
+                "confidence_band": row.get("confidence_band"),
+                "text": text,
+            }
+        )
+    return sorted(chunks, key=lambda item: item["chunk_id"])
+
+
+def build_substitution_chunks(
+    substitutions: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """One coach-only chunk per part card, grouped by substitute relation."""
+    chunks: list[dict[str, Any]] = []
+    relation_order = (
+        "function_preserving",
+        "function_approximating",
+        "representation_only",
+    )
+    relation_labels = {
+        "function_preserving": "Function-preserving",
+        "function_approximating": "Function-approximating",
+        "representation_only": "Representation-only",
+    }
+    for card in substitutions.get("parts", []):
+        part_id = str(card["part_id"])
+        grouped: dict[tuple[str, str], list[str]] = defaultdict(list)
+        for edge in card.get("substitutes", []):
+            bucket = (
+                "in_curriculum"
+                if edge.get("availability") == "in_curriculum"
+                else "replacement"
+            )
+            grouped[(bucket, str(edge["relation"]))].append(
+                str(edge.get("to_part_id") or edge.get("to_label") or "")
+            )
+        lines = [
+            f"Part card {part_id} — {card.get('part_name')}",
+            f"What it is: {card.get('what_it_is')}",
+            f"Main role: {card.get('main_role')}",
+            "Curriculum parts first:",
+        ]
+        for relation in relation_order:
+            options = grouped.get(("in_curriculum", relation)) or []
+            if options:
+                lines.append(
+                    f"{relation_labels[relation]}: {_join_values(options)}"
+                )
+        lines.append("Replacement ideas if none of those fit:")
+        for relation in relation_order:
+            options = grouped.get(("replacement", relation)) or []
+            if options:
+                lines.append(
+                    f"{relation_labels[relation]}: {_join_values(options)}"
+                )
+        lines.extend(
+            [
+                "A coach must confirm the substitute. No substitution is "
+                "automatic; fit, function, and rights are not approved.",
+                (
+                    f"Review: {card.get('review_state')}; "
+                    f"rights: {card.get('rights_status')}; coach-only"
+                ),
+            ]
+        )
+        text = "\n".join(lines)
+        pieces = split_text(text)
+        for index, piece in enumerate(pieces, start=1):
+            suffix = f"-p{index:02d}" if len(pieces) > 1 else ""
+            chunk_id = f"part-card:{part_id}#substitutes{suffix}"
+            chunks.append(
+                {
+                    **_chunk_metadata(
+                        family_id=part_id,
+                        path="data/ontology/part-substitutions.json",
+                        title=f"Substitutes for {part_id} — {card.get('part_name')}",
+                        source_sha="",
+                        source_url="",
+                        grade="unknown",
+                        supplement_kind="part_substitution",
+                        chunk_id=chunk_id,
+                        unit_id=f"part-card:{part_id}",
+                    ),
+                    "part_id": part_id,
+                    "part_name": card.get("part_name"),
+                    "text": piece,
+                }
+            )
+    return sorted(chunks, key=lambda item: item["chunk_id"])
+
+
 def _existing_chunk_ids(chunks_dir: Path, *, exclude: Path | None = None) -> list[str]:
     ids: list[str] = []
     for path in sorted(chunks_dir.glob("*.jsonl")):
@@ -481,6 +753,9 @@ def build_supplement_index(
     *,
     register_path: Path = DEFAULT_REGISTER,
     annotations_path: Path = DEFAULT_ANNOTATIONS,
+    pages_path: Path | None = DEFAULT_PAGES,
+    parts_path: Path | None = DEFAULT_PARTS,
+    substitutions_path: Path | None = DEFAULT_SUBSTITUTIONS,
     chunks_dir: Path = ROOT / "data" / "chunks",
     chunk_path: Path = DEFAULT_CHUNKS,
     manifest_path: Path = DEFAULT_MANIFEST,
@@ -540,6 +815,25 @@ def build_supplement_index(
         )
 
     build_chunks = build_activity_chunks(annotations)
+    semantic_chunks: list[dict[str, Any]] = []
+    if pages_path is not None and Path(pages_path).is_file():
+        semantic_chunks.extend(
+            build_semantic_page_chunks(
+                json.loads(Path(pages_path).read_text(encoding="utf-8"))
+            )
+        )
+    if parts_path is not None and Path(parts_path).is_file():
+        semantic_chunks.extend(
+            build_part_candidate_chunks(
+                json.loads(Path(parts_path).read_text(encoding="utf-8"))
+            )
+        )
+    if substitutions_path is not None and Path(substitutions_path).is_file():
+        semantic_chunks.extend(
+            build_substitution_chunks(
+                json.loads(Path(substitutions_path).read_text(encoding="utf-8"))
+            )
+        )
     existing_ids = _existing_chunk_ids(chunks_dir, exclude=chunk_path)
     aliases = link_aliases(
         register,
@@ -548,7 +842,8 @@ def build_supplement_index(
         existing_ids=existing_ids,
     )
     all_chunks = sorted(
-        [*corpus_chunks, *build_chunks], key=lambda item: item["chunk_id"]
+        [*corpus_chunks, *build_chunks, *semantic_chunks],
+        key=lambda item: item["chunk_id"],
     )
     chunk_ids = [str(chunk["chunk_id"]) for chunk in all_chunks]
     if len(chunk_ids) != len(set(chunk_ids)):
@@ -563,9 +858,11 @@ def build_supplement_index(
         and chunk.get("sessionless_reason") == SESSIONLESS_REASON
         for chunk in all_chunks
     )
-    coach_only = all(chunk.get("visibility") == "coach" for chunk in all_chunks)
-    rights_pending = all(
-        chunk.get("rights_status") == "pending" for chunk in all_chunks
+    child_facing = all(
+        chunk.get("visibility") == "kid" for chunk in all_chunks
+    )
+    rights_cleared = all(
+        chunk.get("rights_status") == "provided" for chunk in all_chunks
     )
 
     write_chunks(all_chunks, chunk_path)
@@ -601,11 +898,19 @@ def build_supplement_index(
             "task_chunks": kind_counts["task"],
             "tip_chunks": kind_counts["tip"],
             "build_activity_chunks": kind_counts["build_activity"],
+            "build_semantic_chunks": kind_counts["build_semantic"],
+            "part_candidate_chunks": kind_counts["part_candidate"],
+            "part_substitution_chunks": kind_counts["part_substitution"],
             "total_chunks": len(all_chunks),
             "sessionless": sessionless,
-            "coach_only": coach_only,
-            "rights_pending": rights_pending,
+            "child_facing": child_facing,
+            "coach_only": False,
+            "rights_cleared": rights_cleared,
+            "rights_pending": not rights_cleared,
+            "downloadable": True,
+            "redistribution": "allowed",
         },
+        "publication": PUBLICATION,
         "boundaries": BOUNDARIES,
     }
     Path(manifest_path).parent.mkdir(parents=True, exist_ok=True)

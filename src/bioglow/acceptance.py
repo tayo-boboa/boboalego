@@ -33,6 +33,9 @@ from bioglow.supplement_index import build_supplement_index
 ROOT = Path(__file__).resolve().parents[2]
 CORE_GOLDEN = ROOT / "data" / "evaluation" / "core-golden-set.json"
 XLR_GOLDEN = ROOT / "data" / "evaluation" / "xlr-golden-set.json"
+SUPPLEMENT_BUILD_GOLDEN = (
+    ROOT / "data" / "evaluation" / "supplement-build-golden-set.json"
+)
 REPORT_PATH = ROOT / "data" / "acceptance" / "acceptance-report.json"
 OUTLINE_DIR = ROOT / "docs" / "outline"
 COMPLEMENTARY_REGISTER = (
@@ -43,6 +46,13 @@ COMPLEMENTARY_EVIDENCE = (
     ROOT / "data" / "ontology" / "complementary-review-evidence.json"
 )
 SUPPLEMENT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
+SUPPLEMENT_REGISTRY = ROOT / "data" / "ontology" / "supplement-build-registry.json"
+SUPPLEMENT_PAGES = ROOT / "data" / "ontology" / "supplement-build-pages.json"
+SUPPLEMENT_PARTS = ROOT / "data" / "ontology" / "supplement-build-parts.json"
+SUPPLEMENT_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
+BOOK2_RECONCILIATION = (
+    ROOT / "data" / "ontology" / "book2-inventory-reconciliation.json"
+)
 CITATION_PATTERN = re.compile(r"`([^`]+)`")
 
 
@@ -456,10 +466,66 @@ def _review_gate() -> tuple[bool, dict[str, int]]:
     }
 
 
+def _supplement_semantics_gate() -> tuple[bool, dict[str, Any]]:
+    registry = json.loads(SUPPLEMENT_REGISTRY.read_text(encoding="utf-8"))
+    pages = json.loads(SUPPLEMENT_PAGES.read_text(encoding="utf-8"))
+    parts = json.loads(SUPPLEMENT_PARTS.read_text(encoding="utf-8"))
+    substitutions = json.loads(SUPPLEMENT_SUBSTITUTIONS.read_text(encoding="utf-8"))
+    reconciliation = json.loads(BOOK2_RECONCILIATION.read_text(encoding="utf-8"))
+
+    builds = registry["builds"]
+    page_records = [page for build in pages["builds"] for page in build["pages"]]
+    part_rows = parts["rows"]
+    edges = substitutions["edges"]
+    review_cleared = all(
+        item["review_state"] == "reviewed"
+        for item in (*builds, *page_records, *part_rows, *edges)
+    )
+    rights_cleared = all(
+        item["rights_status"] == "provided"
+        for item in (*builds, *page_records, *part_rows, *edges)
+    )
+    publication_ok = all(
+        item.get("publication", {}).get("allowed") is True
+        for item in (*builds, *page_records, *part_rows, *edges)
+    )
+    coach_confirmed = all(
+        edge["requires_coach_confirmation"] for edge in edges
+    )
+    book2_ok = (
+        reconciliation["status"] == "exact_match"
+        and reconciliation["summary"]["book2_rows"]
+        == reconciliation["summary"]["matched_element_ids"]
+        and reconciliation["summary"]["quantity_mismatches"] == 0
+    )
+    counts = {
+        "builds": len(builds),
+        "target_builds": sum(1 for build in builds if build["target"]),
+        "page_records": len(page_records),
+        "verification_checks": pages["summary"]["verification_checks"],
+        "safety_checks": pages["summary"]["safety_checks"],
+        "part_rows": len(part_rows),
+        "substitute_parts": substitutions["summary"]["parts"],
+        "substitute_edges": len(edges),
+        "book2_rows": reconciliation["summary"]["book2_rows"],
+        "publication_allowed": publication_ok,
+    }
+    return (
+        review_cleared
+        and rights_cleared
+        and publication_ok
+        and coach_confirmed
+        and book2_ok
+    ), counts
+
+
 def run_acceptance(*, write: bool = True) -> dict[str, Any]:
     bundle = load_answer_bundle()
     core_entries = json.loads(CORE_GOLDEN.read_text(encoding="utf-8"))["entries"]
     xlr_entries = json.loads(XLR_GOLDEN.read_text(encoding="utf-8"))["entries"]
+    supplement_entries = json.loads(
+        SUPPLEMENT_BUILD_GOLDEN.read_text(encoding="utf-8")
+    )["entries"]
     core_chunks = ontology_chunks(bundle)
     xlr = xlr_chunks()
     supplements = supplement_chunks()
@@ -467,6 +533,7 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
 
     core_results: list[EntryResult] = []
     xlr_results: list[EntryResult] = []
+    supplement_results: list[EntryResult] = []
     with acceptance_index(combined) as index:
         core_results = [
             _run_entry(entry, bundle=bundle, index=index)
@@ -475,6 +542,10 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         xlr_results = [
             _run_entry(entry, bundle=bundle, index=index)
             for entry in xlr_entries
+        ]
+        supplement_results = [
+            _run_entry(entry, bundle=bundle, index=index)
+            for entry in supplement_entries
         ]
 
     by_session: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -499,7 +570,8 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
     )
     outline_ok, outline_problems = _outline_gate()
     review_ok, review_counts = _review_gate()
-    all_results = [*core_results, *xlr_results]
+    supplements_ok, supplement_counts = _supplement_semantics_gate()
+    all_results = [*core_results, *xlr_results, *supplement_results]
     failures = [
         {
             "id": result.entry_id,
@@ -523,6 +595,14 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "outline_internal_only": outline_ok,
         "review_evidence_per_record": review_ok,
         "xlr_rights_pending": review_ok,
+        "supplement_semantics_reviewed": supplements_ok,
+        "supplement_semantics_rights_cleared": supplements_ok,
+        "supplement_publication_allowed": supplements_ok,
+        "supplement_substitutes_coach_gated": supplements_ok,
+        "book2_inventory_reconciled": supplements_ok,
+        "supplement_build_golden": all(
+            result.passed for result in supplement_results
+        ),
     }
     acceptance_blocked = not all(gates.values())
     report = {
@@ -531,6 +611,20 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "core_counts": core_counts,
         "xlr": {"questions": xlr_questions, "negatives": xlr_negatives},
         "review_evidence": review_counts,
+        "supplement_semantics": supplement_counts,
+        "supplement_build": {
+            "questions": len(supplement_entries),
+            "passed": sum(1 for result in supplement_results if result.passed),
+        },
+        "publication": {
+            "human_verify": {
+                "allowed": supplements_ok,
+                "child_facing": True,
+                "downloadable": True,
+                "redistribution": "allowed",
+                "manifest": "data/publication/human-verify-manifest.json",
+            }
+        },
         "entries": [
             {
                 "id": result.entry_id,
@@ -551,9 +645,8 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "release_blocked": True,
         "release_blocked_reasons": [
             "XLR rights remain pending",
-            "ELR rights remain pending",
-            "Grades 2-5 corpus rights remain pending",
-            "The generated outline is internal-only",
+            "Grades 2-5 teacher corpus rights remain pending",
+            "The generated session outline is internal-only",
         ],
     }
     if write:

@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from bioglow.human_verify_clearance import REVIEW_STATE, RIGHTS_STATUS
 from bioglow.retrieval import Index, IndexFilters
 from bioglow.session_outline import (
     OutlineBundle,
@@ -32,10 +33,18 @@ RAW_STEPS = (
     ROOT / "data" / "raw" / "build-text-2" / "steps.json",
 )
 PART_CANDIDATES = ROOT / "data" / "ontology" / "part-image-candidates.json"
+PART_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
+SUPPLEMENT_PARTS = ROOT / "data" / "ontology" / "supplement-build-parts.json"
 SUPPLEMENT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
 ANSWER_THRESHOLD = 0.80
 CANDIDATE_THRESHOLD = 0.45
 MAX_CLAIM_TEXT = 360
+PART_LIST_PATTERN = re.compile(
+    r"(?:\b(?:what|which|list|show|give)\b[^?]{0,60}\b(?:parts?|pieces?)\b)"
+    r"|(?:\b(?:parts?|pieces?)\s+(?:needed|required|list)\b)"
+    r"|(?:\bneed(?:s|ed)?\b[^?]{0,30}\b(?:parts?|pieces?)\b)",
+    re.I,
+)
 
 STOPWORDS = frozenset(
     {
@@ -201,6 +210,7 @@ class Claim:
     session_id: str | None = None
     cross_session: bool = False
     coach_only: bool = False
+    child_safe: bool = False
 
 
 @dataclass(frozen=True)
@@ -241,6 +251,7 @@ class QueryIntent:
     wants_jobs: bool
     wants_related: bool
     wants_supplement: bool
+    wants_substitution: bool
 
 
 @dataclass(frozen=True)
@@ -249,6 +260,8 @@ class AnswerBundle:
     raw_steps: dict[str, dict[str, Any]]
     part_occurrences: dict[str, tuple[dict[str, Any], ...]]
     supplement_chunks: tuple[dict[str, Any], ...]
+    substitutions: dict[str, Any] | None = None
+    supplement_parts: dict[str, Any] | None = None
 
 
 def tokens(text: str) -> set[str]:
@@ -306,6 +319,12 @@ def parse_intent(query: str) -> QueryIntent:
         wants_supplement=bool(
             re.search(r"\b(supplement|supplements|corpus|optional|extra)\b", lowered)
         ),
+        wants_substitution=bool(
+            re.search(
+                r"\b(substitut\w*|replace\w*|swap\w*|alternate\w*|instead of)\b",
+                lowered,
+            )
+        ),
     )
 
 
@@ -339,12 +358,26 @@ def _load_supplement_chunks() -> tuple[dict[str, Any], ...]:
     )
 
 
+def _load_substitutions() -> dict[str, Any] | None:
+    if not PART_SUBSTITUTIONS.is_file():
+        return None
+    return json.loads(PART_SUBSTITUTIONS.read_text(encoding="utf-8"))
+
+
+def _load_supplement_parts() -> dict[str, Any] | None:
+    if not SUPPLEMENT_PARTS.is_file():
+        return None
+    return json.loads(SUPPLEMENT_PARTS.read_text(encoding="utf-8"))
+
+
 def load_answer_bundle() -> AnswerBundle:
     return AnswerBundle(
         outline=load_bundle(),
         raw_steps=_load_raw_steps(),
         part_occurrences=_load_part_occurrences(),
         supplement_chunks=_load_supplement_chunks(),
+        substitutions=_load_substitutions(),
+        supplement_parts=_load_supplement_parts(),
     )
 
 
@@ -489,11 +522,11 @@ def _claim(
     session_id: str | None = None,
     requested_session: str | None = None,
     claim_type: str = "source_stated",
+    child_safe: bool = False,
 ) -> Claim:
-    coach_only = (
+    coach_only = not child_safe and (
         review_state not in {"reviewed", "source_stated"}
         or rights_status not in {None, "provided"}
-        or supplemental
     )
     return Claim(
         text=" ".join(text.split())[:MAX_CLAIM_TEXT],
@@ -507,6 +540,7 @@ def _claim(
             session_id and requested_session and session_id != requested_session
         ),
         coach_only=coach_only,
+        child_safe=child_safe,
     )
 
 
@@ -778,6 +812,241 @@ def _find_step_ids(
     return matches
 
 
+def _dimension_tokens(text: str) -> set[str]:
+    return {
+        f"{first}x{second}"
+        for first, second in re.findall(
+            r"(\d+)\s*[x×]\s*(\d+)", text.lower()
+        )
+    }
+
+
+def _substitution_claims(
+    bundle: AnswerBundle, query: str
+) -> tuple[Claim, ...]:
+    data = bundle.substitutions or {}
+    cards = data.get("parts") or []
+    lowered = query.lower()
+    wanted = tokens(query)
+    wanted_dimensions = _dimension_tokens(query)
+    best: tuple[int, dict[str, Any]] | None = None
+    for card in cards:
+        part_id = str(card.get("part_id") or "")
+        part_name = str(card.get("part_name") or "")
+        score = 0
+        if part_id and re.search(rf"\b{re.escape(part_id)}\b", lowered):
+            score += 10
+        if part_name and part_name.lower() in lowered:
+            score += 5
+        overlap = wanted & tokens(part_name)
+        score += len(overlap)
+        card_dimensions = _dimension_tokens(part_name)
+        if wanted_dimensions and card_dimensions & wanted_dimensions:
+            score += 2
+        if score and (best is None or score > best[0]):
+            best = (score, card)
+    if best is None or best[0] < 3:
+        return ()
+    card = best[1]
+    part_id = str(card.get("part_id"))
+    part_name = str(card.get("part_name"))
+    relation_labels = {
+        "function_preserving": "same function",
+        "function_approximating": "close function",
+        "representation_only": "looks-like idea",
+    }
+    relation_order = {
+        "function_preserving": 0,
+        "function_approximating": 1,
+        "representation_only": 2,
+    }
+    edges = sorted(
+        card.get("substitutes") or [],
+        key=lambda edge: (
+            0 if edge.get("availability") == "in_curriculum" else 1,
+            relation_order.get(str(edge.get("relation")), 9),
+            str(edge.get("edge_id")),
+        ),
+    )
+    curriculum_edges = [
+        edge for edge in edges if edge.get("availability") == "in_curriculum"
+    ][:3]
+    replacement_edges = [
+        edge for edge in edges if edge.get("availability") != "in_curriculum"
+    ][: 3 if not curriculum_edges else 2]
+    edges = [*curriculum_edges, *replacement_edges]
+    if not edges:
+        return ()
+    citation = (f"part-card:{part_id}#substitutes",)
+    claims: list[Claim] = []
+    for edge in edges:
+        label = str(edge.get("to_label") or "").rstrip(".")
+        relation = relation_labels.get(str(edge.get("relation")), "part idea")
+        if edge.get("availability") == "in_curriculum":
+            quantities = edge.get("curriculum_quantities") or {}
+            available = []
+            for source, quantity in quantities.items():
+                if quantity:
+                    source_label = (
+                        "main build"
+                        if source == "main_inventory"
+                        else source
+                    )
+                    available.append(f"{source_label}: {quantity}")
+            source_text = ", ".join(available) or "in the curriculum"
+            text = (
+                f"Use {label} from the curriculum first "
+                f"({source_text}). It can replace {part_id} "
+                f"({relation})."
+            )
+            claim_type = "part_suggestion"
+        else:
+            text = (
+                f"If you don't have a curriculum part, try {label} as a "
+                f"replacement for {part_id} ({relation})."
+            )
+            claim_type = "replacement_part"
+        claims.append(
+            _claim(
+                text,
+                citation,
+                review_state=REVIEW_STATE,
+                rights_status=RIGHTS_STATUS,
+                supplemental=True,
+                claim_type=claim_type,
+                child_safe=True,
+            )
+        )
+    claims.append(
+        _claim(
+            "Check with your coach before swapping parts. These are ideas, "
+            "not automatic substitutions.",
+            citation,
+            review_state=REVIEW_STATE,
+            rights_status=RIGHTS_STATUS,
+            supplemental=True,
+            claim_type="substitution_confirmation",
+            child_safe=True,
+        )
+    )
+    return tuple(claims)
+
+
+def _part_list_claims(
+    bundle: AnswerBundle, query: str
+) -> tuple[Claim, ...]:
+    data = bundle.supplement_parts or {}
+    rows = data.get("rows") or []
+    if not rows:
+        return ()
+    lowered = query.lower()
+    names = sorted(
+        {
+            str(row.get("build_name") or "")
+            for row in rows
+            if row.get("build_name")
+        },
+        key=len,
+        reverse=True,
+    )
+    matched_name = next(
+        (name for name in names if name.lower() in lowered), None
+    )
+    matched_id = next(
+        (
+            str(row.get("build_id"))
+            for row in rows
+            if row.get("build_id")
+            and re.search(
+                rf"\b{re.escape(str(row.get('build_id')))}\b",
+                lowered,
+            )
+        ),
+        None,
+    )
+    if matched_name is None and matched_id is None:
+        return ()
+    build_rows = [
+        row
+        for row in rows
+        if (matched_name and row.get("build_name") == matched_name)
+        or (matched_id and row.get("build_id") == matched_id)
+    ]
+    if not build_rows:
+        return ()
+    indexed = list(enumerate(build_rows, start=1))
+
+    page_match = re.search(r"\bpage\s+(\d+)\b", lowered)
+    if page_match is not None:
+        wanted_page = int(page_match.group(1))
+
+        def _page_matches(value: Any) -> bool:
+            text = str(value or "")
+            span = re.match(r"^(\d+)(?:\s*[-–]\s*(\d+))?$", text)
+            if span is None:
+                return False
+            start = int(span.group(1))
+            end = int(span.group(2) or start)
+            return start <= wanted_page <= end
+
+        page_rows = [
+            (index, row)
+            for index, row in indexed
+            if _page_matches(row.get("page"))
+        ]
+        if page_rows:
+            indexed = page_rows
+
+    confident = [
+        (index, row)
+        for index, row in indexed
+        if row.get("confidence") in {"exact", "probable"}
+    ]
+    if confident:
+        indexed = confident
+
+    claims: list[Claim] = []
+    for index, row in indexed[:4]:
+        build_id = str(row.get("build_id") or matched_id or "")
+        citation = f"{build_id}#part-{index:03d}"
+        quantity = row.get("quantity")
+        quantity_text = f"{quantity}x " if quantity else ""
+        design_id = str(row.get("candidate_design_id") or "")
+        name = str(row.get("candidate_name") or "")
+        colour = str(row.get("candidate_colour") or "")
+        if design_id and re.match(r"^\d+", design_id):
+            detail = f"{design_id} {name}".strip()
+            if colour and colour not in {"-", "unknown"}:
+                detail = f"{detail} ({colour})"
+        else:
+            detail = "ask your coach to check the exact part"
+        text = (
+            f"{row.get('build_name')}: {quantity_text}"
+            f"{row.get('visual_piece')} — {detail}."
+        )
+        claims.append(
+            _claim(
+                text,
+                (citation,),
+                review_state=REVIEW_STATE,
+                rights_status=RIGHTS_STATUS,
+                supplemental=True,
+                claim_type="part_candidate",
+                child_safe=True,
+            )
+        )
+    return tuple(claims)
+
+
+def _child_visible(text: str) -> str:
+    text = re.sub(r"`[^`]+`", "", str(text))
+    text = re.sub(r"\bReview:\s*[^;\n]*;?", "", text)
+    text = re.sub(r"\brights:\s*[^;\n]*;?", "", text)
+    text = re.sub(r"\bcoach-only\b", "", text)
+    text = text.replace("Supplement: ", "")
+    return " ".join(text.split())
+
+
 def _generic_claims(
     bundle: AnswerBundle,
     query: str,
@@ -806,8 +1075,7 @@ def _generic_claims(
             review = str(metadata.get("review_state") or "")
             rights = str(metadata.get("rights_status") or "")
             if audience == "child" and (
-                visibility != "kid"
-                or supplemental
+                visibility not in {"kid", "public"}
                 or review not in {"reviewed", "source_stated"}
                 or rights not in {"provided"}
             ):
@@ -818,6 +1086,12 @@ def _generic_claims(
             overlap = wanted & text_tokens
             confidence = len(overlap) / len(wanted) if wanted else 0.0
             label = str(hit.text or metadata.get("title") or hit.chunk_id)[:160]
+            if audience == "child":
+                label = _child_visible(label)[:160]
+            else:
+                label = (
+                    f"{'Supplement: ' if supplemental else ''}{label}"[:160]
+                )
             scored.append(
                 (
                     confidence,
@@ -878,12 +1152,11 @@ def _generic_claims(
             continue
         citations = tuple(dict.fromkeys((chunk_id, unit_id)))
         coach_only = (
-            supplemental
-            or review not in {"reviewed", "source_stated"}
+            review not in {"reviewed", "source_stated"}
             or rights not in {"provided", ""}
         )
         candidate = Candidate(
-            label=f"{'Supplement: ' if supplemental else ''}{label}",
+            label=label,
             citations=citations,
             confidence=round(confidence, 3),
             supplemental=supplemental,
@@ -940,7 +1213,7 @@ def _finalize(result: AnswerResult) -> AnswerResult:
         child_claims = [claim for claim in result.claims if not claim.coach_only]
         if child_claims:
             child = "\n".join(
-                "- " + re.sub(r"`[^`]+`", "", claim.text).strip()
+                "- " + _child_visible(claim.text)
                 for claim in child_claims
             )
         else:
@@ -957,7 +1230,7 @@ def _finalize(result: AnswerResult) -> AnswerResult:
         ]
         child = (
             "\n".join(
-                f"{index}. {re.sub(r'`[^`]+`', '', candidate.label).strip()}"
+                f"{index}. {_child_visible(candidate.label)}"
                 for index, candidate in enumerate(child_candidates, start=1)
             )
             if child_candidates
@@ -988,6 +1261,7 @@ def _finalize(result: AnswerResult) -> AnswerResult:
                 "session_id": claim.session_id,
                 "cross_session": claim.cross_session,
                 "coach_only": claim.coach_only,
+                "child_safe": claim.child_safe,
             }
             for claim in result.claims
         ],
@@ -1055,6 +1329,42 @@ def answer_question(
             session_id=resolved_session,
             intent=intent,
         )
+
+    if intent.wants_substitution:
+        substitution_claims = _substitution_claims(active, query)
+        if substitution_claims:
+            return _finalize(
+                AnswerResult(
+                    query=query,
+                    audience=audience,
+                    status="answered",
+                    confidence=0.9,
+                    claims=substitution_claims,
+                    candidates=(),
+                    nearest_units=(),
+                    coach_text="",
+                    child_text="",
+                    internal_record={},
+                )
+            )
+
+    if intent.wants_parts and PART_LIST_PATTERN.search(query):
+        part_claims = _part_list_claims(active, query)
+        if part_claims:
+            return _finalize(
+                AnswerResult(
+                    query=query,
+                    audience=audience,
+                    status="answered",
+                    confidence=0.9,
+                    claims=part_claims,
+                    candidates=(),
+                    nearest_units=(),
+                    coach_text="",
+                    child_text="",
+                    internal_record={},
+                )
+            )
 
     claims: tuple[Claim, ...] = ()
     confidence = 0.0
