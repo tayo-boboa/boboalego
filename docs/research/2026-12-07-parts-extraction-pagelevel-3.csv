@@ -1,0 +1,40 @@
+build,set,page,qty,visual_piece,candidate_design_id,candidate_name,candidate_colour,confidence,note
+Bobsled,45401-1,40,1,lime 2 x 4 plate,3020,Plate 2 x 4,Lime,exact,Set has 2.
+Bobsled,45401-1,40,1,dark purple 2 x 4 tile,87079,Tile 2 x 4 with Groove,Dark Purple,probable,Set has 4.
+Bobsled,45401-1,41,3,minifigures,45401 minifig parts,Minifigure parts,multi,uncertain,Print-dependent.
+Bobsled,45401-1,42,2,black 2 x 6 bricks,2456,Brick 2 x 6,Black,exact,Set has 2.
+Bobsled,45401-1,42,2,black 2 x 4 bricks,2456,Brick 2 x 6,Black,uncertain,"45401 has 2 x 6, not 2 x 4; check the page image."
+Bobsled,45401-1,43,1,white 8 x 16 baseplate,92438,Plate 8 x 16,White,exact,Set has 2.
+Bobsled,45401-1,44,2,yellow 2 x 2 x 13 supports,91176,Support 2 x 2 x 13 with 5 Pin Holes,Yellow,exact,Set has 2.
+Bobsled,45401-1,45,2,red 2 x 2 plates,3022,Plate 2 x 2,Red,exact,Set has 2.
+Bobsled,45401-1,45,2,lime 2 x 4 plates,3020,Plate 2 x 4,Lime,exact,Set has 2.
+Bobsled,45401-1,47,2,dark azure 1 x 8 technic bricks,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 6.
+Bobsled,45401-1,48,2,lime 1 x 16 technic bricks,3703,Technic Brick 1 x 16,Lime,exact,Set has 6.
+Bobsled,45401-1,49,1,dark azure 2 x 16 plate,4282,Plate 2 x 16,Dark Azure,exact,Set has 6.
+Bobsled,45401-1,49,1,light gray 1 x 12 plate,60479,Plate 1 x 12,Light Bluish Gray,probable,Set has 2.
+Bobsled,45401-1,52,1,gray pin,3673,Technic Pin without Friction,Light Bluish Gray,exact,Set has 24.
+Bobsled,45401-1,53,1,dark azure 3 x 5 L beam,32526,Technic Beam 3 x 5 L-Shape,Dark Azure,exact,Set has 2.
+Bobsled,45401-1,54,1,yellow axle 9,60485,Technic Axle 9,Yellow,exact,Set has 5.
+Bobsled,45401-1,57,1,24T gear,3648b,Technic Gear 24 Tooth,Dark Bluish Gray,exact,Set has 2.
+Bobsled,45401-1,61-63,1,sled body plate,3035,Plate 4 x 8,Dark Azure,probable,Set has 4.
+Bobsled,45401-1,64,1,white 2 x 4 plate,3023,Plate 1 x 2,White,probable,Two 1 x 2 plates per 2 x 4.
+Bobsled,45401-1,65,1,black axle 16,50451,Technic Axle 16,Black,exact,Set has 4.
+Bobsled,45401-1,66,1,lime 1 x 6 technic brick,3894,Technic Brick 1 x 6,Yellow,probable,Set has 4; image reads green.
+Gravity Car Derby,45401-1,88,1,black 8 x 16 tile,90498,Tile 8 x 16 with Bottom Tubes,Black,exact,Set has 3.
+Gravity Car Derby,45401-1,88,2,red 2 x 2 plates,3022,Plate 2 x 2,Red,exact,Set has 2.
+Gravity Car Derby,45401-1,89,2,dark azure 1 x 8 technic bricks,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 6.
+Gravity Car Derby,45401-1,89,2,lime 2 x 4 plates,3020,Plate 2 x 4,Lime,exact,Set has 2.
+Gravity Car Derby,45401-1,90,1,black 8 x 16 tile,90498,Tile 8 x 16 with Bottom Tubes,Black,exact,Set has 3.
+Gravity Car Derby,45401-1,91,2,lime 2 x 4 plates,3020,Plate 2 x 4,Lime,exact,Set has 2.
+Gravity Car Derby,45401-1,93,2,dark azure 1 x 8 technic bricks,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 6.
+Gravity Car Derby,45401-1,94,2,lime 2 x 4 plates,3020,Plate 2 x 4,Lime,exact,Set has 2.
+Gravity Car Derby,45401-1,96,3,yellow 2 x 4 plates,3023,Plate 1 x 2,Yellow,probable,Set has 6; two 1 x 2 plates per 2 x 4.
+Gravity Car Derby,45401-1,97,2,yellow 1 x 6 tiles,6636,Tile 1 x 6 with Groove,Yellow,exact,Set has 2.
+Gravity Car Derby,45401-1,98,1,black 8 x 16 tile,90498,Tile 8 x 16 with Bottom Tubes,Black,exact,Set has 3.
+Gravity Car Derby,45401-1,99,1,white 8 x 16 baseplate,92438,Plate 8 x 16,White,exact,Set has 2.
+Gravity Car Derby,45401-1,99,2,dark azure 2 x 16 plates,4282,Plate 2 x 16,Dark Azure,exact,Set has 6.
+Gravity Car Derby,45401-1,100,2,red axle 2,32062,Technic Axle 2 Notched,Red,exact,Set has 8.
+Gravity Car Derby,45401-1,101,2,dark azure 1 x 8 technic bricks,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 6.
+Gravity Car Derby,45401-1,101,2,red 2 x 2 plates,3022,Plate 2 x 2,Red,exact,Set has 2.
+Gravity Car Derby,45401-1,102,2,dark azure 1 x 8 technic bricks,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 6.
+Gravity Car Derby,45401-1,102,1,minifigure,45401 minifig parts,Minifigure parts,multi,uncertain,Print-dependent.
