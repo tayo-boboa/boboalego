@@ -9,10 +9,10 @@
 
 | Layer | Count | Notes |
 |---|---:|---|
-| Human-verify Markdown guides | **38 files** | 37 unique builds; one duplicate/expanded pair for Gears |
-| Guide pages covered | **938 file pages / ~907 unique** | page-by-page, including covers/reference pages |
-| Assembly-verification sections | **~716 unique** | human-written checks, not source-printed instructions |
-| “Pieces needed” bullets | **616** | 395 unique visual piece descriptions |
+| Human-verify Markdown guides | **43 files** | 42 unique builds; one duplicate/expanded pair for Gears; one book-level Book B guide |
+| Guide pages covered | **1,118 file pages / ~1,011 unique** | page-by-page; the complete Book B guide overlaps the four separate Book B guides |
+| Assembly-verification sections | **949** | human-written checks, not source-printed instructions |
+| “Pieces needed” bullets | **857** | 559 unique visual piece descriptions |
 | Candidate part rows | **1,185** | 38 builds, from pilot + batch 2 + batch 3 + page-level passes |
 | Part-card substitutes | **30 part cards / 62 substitute lines** | function-preserving, function-approximating, cosmetic |
 | Book 2 inventory transcription | **277 rows / 278 element IDs** | matches the 277-element main inventory |
@@ -31,25 +31,25 @@ Confidence of the 1,185 candidate rows:
 
 ## 2. Coverage against the 38-build target
 
-The target is 30 core + 8 requested additions. The guides cover **33 of 38 target builds** plus four core-session guides (Book 1, Book 2 inventory, Animal Alarm, Treehouse Camp).
+The target is 30 core + 8 requested additions. The guides now cover **all 38 target builds**, plus four core-session guides (Book 1, Book 2 inventory, Animal Alarm, Treehouse Camp).
 
 | Target group | Covered | Missing |
 |---|---:|---|
-| P1 — five supplemental builds | 4 | **Weightlifter** |
-| P2 — same unit/book | 2 | **Race Car**, **Free Throw**, **Bobsled**, **Gravity Car Derby** |
+| P1 — five supplemental builds | 5 | none |
+| P2 — same unit/book | 6 | none |
 | P3 — mechanism units | 19 | none |
 | Requested additions | 8 | none |
-| **Total** | **33 / 38** | **5 missing** |
+| **Total** | **38 / 38** | **none** |
 
-The five missing builds already have candidate part rows in the 2026-12-07 extraction files, but not the page-by-page human-verify guides.
+The five newest guides are:
 
-Newest three guides:
+- `BricQ-Race-Car.md` — Race Car, pages 4–18.
+- `BricQ-Free-Throw.md` — Free Throw, pages 20–38.
+- `BricQ-Bobsled-Building-Guide.md` — Bobsled, pages 40–66.
+- `BricQ-Gravity-Car-Derby.md` — Gravity Car Derby, pages 88–102.
+- `ELR-068-complete.md` — the complete 104-page Book B, including **Weightlifter pages 68–87**.
 
-- `U5L1-building-guide.md` — Good Morning Machine, 12 pages.
-- `U5L2-building-guide.md` — Big Little Helper, 31 pages.
-- `winning-goal-building-guide.md` — Winning Goal, 24 pages.
-
-All three have one “Pieces needed” section and one assembly-verification section per page.
+Coverage caveat: **Weightlifter has no dedicated guide**; it is covered in `ELR-068-complete.md`. The four other BricQ builds have both a dedicated guide and the complete Book B guide.
 
 Extra guides outside the 38 target:
 
@@ -75,7 +75,7 @@ Each guide page already has the shape of a canonical build-step record:
 - assembly verification;
 - occasional safety notes.
 
-This is the strongest enrichment: it turns the 5-build, page-level `supplement-build-annotations.json` into a **33-build, human-written instruction layer** with verification checks. It also upgrades the derived S3/S4/Book 1 diagram pages from image inference to human descriptions.
+This is the strongest enrichment: it turns the 5-build, page-level `supplement-build-annotations.json` into a **38-build, human-written instruction layer** with verification checks. It also upgrades the derived S3/S4/Book 1 diagram pages from image inference to human descriptions.
 
 Proposed artifact: `data/ontology/supplement-build-knowledge.json` with one record per build page:
 
@@ -103,6 +103,24 @@ Proposed artifact: `data/ontology/supplement-build-knowledge.json` with one reco
 ```
 
 Keep `claim_type=derived` because the guide is a human interpretation of the illustration, not the source text. The owner can later promote selected pages to `reviewed`.
+
+### 3.1a Semantic extraction contract
+
+The guides must not be ingested as prose only. Each page or step must yield structured fields for the semantic layer:
+
+| Layer | Required fields | Semantic use |
+|---|---|---|
+| Parts | piece label, quantity, colour, shape/dimensions, candidate design ID, confidence, unresolved reason | part occurrences, BOM candidates, substitutes |
+| Visual representation | `what_it_shows`, visual type (model / subassembly / inset / preview / reference), visible components, new components, component roles | visual units and “which image shows …” retrieval |
+| Orientation | view type, view direction, fixed landmarks, rotation instruction, visible faces, hidden/obscured parts | orientation-aware coaching and visual retrieval |
+| Spatial action | action, target location, reference landmark, before state, after state | step instructions and step-to-step reasoning |
+| Verification | assembly check, failure mode, check scope | coach verification claims |
+| Safety | safety note, hazard, constraint | safety profile and facilitation |
+| Provenance | guide path, source PDF, PDF page, printed page, step, span, review state, rights | citation and release gates |
+
+The key rule: **orientation and visual representation are structured facts, not free-text sentences.** “Turn the model over”, “the underside faces up”, “the far-left corner is free”, and “the new piece is the magenta bracket” must each be recoverable as fields. Otherwise the semantic layer cannot answer orientation or part questions without re-reading the prose.
+
+This contract is decision **D11** in map #139.
 
 ### 3.2 Part occurrences and candidate BOMs
 
@@ -150,7 +168,7 @@ The Book 2 inventory guide is especially valuable: **277 rows / 278 element IDs*
 
 ### 3.5 Verification, safety, and facilitation
 
-The ~716 unique assembly-verification sections become coach assistance such as:
+The 949 assembly-verification sections become coach assistance such as:
 
 - “Check that all four green connectors are seated.”
 - “The magenta cap should be horizontal across both tower columns.”
@@ -165,21 +183,22 @@ The guides can replace or supplement image-derived `what_it_shows` for:
 - Session 3 Animal Alarm (28 pages);
 - Session 4 Treehouse Camp (21 pages);
 - Book 1 (64 pages);
-- the 30 supplement builds.
+- the 38 supplement builds.
 
 They are still descriptions of the illustration, not a new source of truth, but they are much stronger evidence than the current generic page-order records.
 
 ## 4. Conflicts, gaps, and cautions
 
-1. **Five target builds lack human guides.** Parts data exists; page-level instruction data does not.
+1. **Coverage is complete at the target level, but not uniform.** Weightlifter has no dedicated guide; it is covered inside `ELR-068-complete.md`. The four other Book B builds have both a dedicated guide and the complete guide.
 2. **Guide filenames are inconsistent.** Some use `U2L1`, some use descriptive names (`happy-traveller`, `junior-pingball`), and some lack a `Source:` line. A canonical build-ID map is required before ingestion.
-3. **Duplicates and expanded guides.** Gears has two files; Literary Randomizer has an expanded guide. Pick one canonical record per build.
-4. **Descriptive part names are not element IDs.** The guides use phrases such as “green 2 × 8 plate”; the 1,185 candidate rows are the bridge, and 59 rows remain unresolved.
-5. **Exact is not approved.** Even `exact` rows are catalogue-resolved, not owner-reviewed. All remain `needs_review`.
-6. **The guides are visual inferences.** Several state they are not physically tested. Record `verification_status: human_written_not_physically_tested` rather than implying source truth.
-7. **No code/program behavior.** The guides describe construction only. Programming behavior must continue to come from slides/lesson sources, not be invented from these guides.
-8. **Rights stay pending.** The guides are derivative of LEGO Education material. Keep them coach-only and local until a separate rights decision.
-9. **Book 2 inventory has 278 unique IDs for 277 rows.** One ID may be duplicated or a row may contain two IDs. Reconcile before treating it as a one-to-one manifest.
+3. **Duplicates and expanded guides.** Gears has two files; Literary Randomizer has an expanded guide; the complete Book B guide overlaps the four dedicated Book B guides. Pick one canonical record per build and keep the others as variants.
+4. **One guide uses a different structure.** `BricQ-Bobsled-Building-Guide.md` is step-level (`## Step N`, `**Parts:**`, `Purpose and check`, page index) rather than page-level (`### Page`, `Pieces needed`, `Assembly verification`). The ingestion parser must support both shapes.
+5. **Descriptive part names are not element IDs.** The guides use phrases such as “green 2 × 8 plate”; the 1,185 candidate rows are the bridge, and 59 rows remain unresolved.
+6. **Exact is not approved.** Even `exact` rows are catalogue-resolved, not owner-reviewed. All remain `needs_review`.
+7. **The guides are visual inferences.** Several state they are not physically tested. Record `verification_status: human_written_not_physically_tested` rather than implying source truth.
+8. **No code/program behavior.** The guides describe construction only. Programming behavior must continue to come from slides/lesson sources, not be invented from these guides.
+9. **Rights stay pending.** The guides are derivative of LEGO Education material. Keep them coach-only and local until a separate rights decision.
+10. **Book 2 inventory has 278 unique IDs for 277 rows.** One ID may be duplicated or a row may contain two IDs. Reconcile before treating it as a one-to-one manifest.
 
 ## 5. Proposed ontology shape
 
@@ -204,7 +223,7 @@ If schema 1.5 is preferred, the additive fields would be:
 
 ## 6. Wayfinder decisions to take next
 
-1. **Canonical build identity** — assign one `build_id` per 38 target build and map all 38 guides, including the 5 missing builds.
+1. **Canonical build identity** — assign one `build_id` per 38 target build and map all 43 guides, including the complete Book B guide and the four dedicated Book B variants.
 2. **Guide review state** — decide whether the uploader’s human verification is `reviewed` or `needs_review` until owner sign-off.
 3. **Part-row confidence** — decide how exact/probable/uncertain/unresolved map to the existing 0.45/0.8 candidate bands.
 4. **Substitute policy** — confirm that no substitution is automatic and every substitute requires coach confirmation.
@@ -217,9 +236,9 @@ If schema 1.5 is preferred, the additive fields would be:
 
 This upload materially enriches the semantic and ontology layer in four ways:
 
-1. It supplies **human-written page instructions and verification checks** for 33 of the 38 supplement builds.
+1. It supplies **human-written page instructions and verification checks** for all 38 supplement builds.
 2. It supplies **1,185 candidate part rows** across all 38 builds, with confidence and unresolved rows.
 3. It supplies a **substitution graph** with 30 part cards and 62 substitute lines.
 4. It supplies a **277-row Book 2 inventory transcription** that can reconcile the main manifest.
 
-It does **not** complete the 38-build guide set: **5 builds still lack human-verify guides**. It also does not approve part identities, substitutes, rights, or release. The next productive step is to define canonical build IDs and normalize the 1,185 rows into a review-gated build-parts artifact.
+It **does** complete the 38-build page-level guide set, with one structural caveat: Weightlifter is covered inside the complete Book B guide rather than a dedicated file. It still does not approve part identities, substitutes, rights, or release. The next productive step is to define canonical build IDs and normalize the 1,185 rows into a review-gated build-parts artifact.

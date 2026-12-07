@@ -1,0 +1,918 @@
+# ruff: noqa: E501
+"""Canonical supplement-build registry and structured guide semantics.
+
+The 43 human-verify guides describe 42 builds. This module maps every guide to
+one canonical build, then projects each page/step into structured semantic
+fields: parts, visual representation, orientation, spatial action, verification,
+safety, and provenance. Nothing is approved or released.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE_ROOT = (
+    ROOT
+    / "docs"
+    / "source"
+    / "First-Inspires"
+    / "First-Inspires"
+    / "Extended-Learning-Resources"
+    / "lego-education-grades-2-5"
+    / "human-verify-instructions"
+)
+CORPUS_REGISTER = ROOT / "data" / "ontology" / "grades-2-5-corpus-register.json"
+PART_CSVS = tuple(
+    sorted((ROOT / "docs" / "research").glob("2026-12-07-parts-extraction-*.csv"))
+)
+REGISTRY_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-registry.json"
+PAGES_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-pages.json"
+PARTS_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-parts.json"
+SCHEMA_VERSION = "1.0"
+
+BOTH_BOOK_B = "45401_BI_BK2_V143_6324972.pdf"
+PAGE_HEADING = re.compile(r"^#{2,3}\s+Page\s+(\d+)\s*[—\-–:]\s*(.*)$", re.M)
+STEP_HEADING = re.compile(r"^###\s+Step\s+(\d+)\s*[—\-–:]\s*(.*)$", re.M)
+BULLET = re.compile(r"^\s*[-*]\s+(.*)$")
+NUMBERED = re.compile(r"^\s*\d+\.\s+(.*)$")
+QUANTITY = re.compile(r"^(\d+(?:\.\d+)?)\s*(?:[×x]\s*)?(.+)$", re.I)
+INVENTORY_ROW = re.compile(
+    r"^\|\s*(\d+)\s*\|\s*`?(\d{6,7})`?\s*\|\s*(.*?)\s*\|\s*$", re.M
+)
+ACTION_VERBS = (
+    "place",
+    "attach",
+    "insert",
+    "push",
+    "press",
+    "rotate",
+    "turn",
+    "flip",
+    "slide",
+    "fit",
+    "connect",
+    "route",
+    "hang",
+    "stack",
+    "align",
+    "remove",
+    "seat",
+    "mount",
+    "snap",
+    "clip",
+)
+
+
+@dataclass(frozen=True)
+class BuildSpec:
+    build_id: str
+    title: str
+    group: str
+    source_pdf: str
+    page_start: int
+    page_end: int
+    guide: str
+    structure: str = "page"
+    family_title: str | None = None
+    candidate_name: str | None = None
+    variants: tuple[tuple[str, int, int, str], ...] = field(default_factory=tuple)
+    note: str | None = None
+    parse_start: int | None = None
+    parse_end: int | None = None
+    printed_start: int | None = None
+
+    @property
+    def guide_page_start(self) -> int:
+        return self.parse_start if self.parse_start is not None else self.page_start
+
+    @property
+    def guide_page_end(self) -> int:
+        return self.parse_end if self.parse_end is not None else self.page_end
+
+    @property
+    def printed_page_start(self) -> int:
+        return self.printed_start if self.printed_start is not None else self.page_start
+
+
+TARGET_SPECS: tuple[BuildSpec, ...] = (
+    BuildSpec("high-tech-playground", "High-Tech Playground", "P1", "High-Tech-Playground-Instructions.pdf", 1, 25, "high-tech-playground-building-guide.md", family_title="High-Tech Playground", candidate_name="High-Tech Playground"),
+    BuildSpec("literary-randomizer", "Literary Randomizer", "P1", "Literary-Randomizer-building-instructions.pdf", 1, 18, "Literary-Randomizer-building-guide-expanded.md", family_title="Literary Randomizer", candidate_name="Literary Randomizer", note="Expanded guide is canonical."),
+    BuildSpec("trash-monster-machine", "Trash Monster Machine", "P1", "Trash-Monster-Machine-building-Instructions.pdf", 1, 25, "trash-monster-machine-building-guide.md", family_title="Trash Monster Machine", candidate_name="Trash Monster Machine"),
+    BuildSpec("winning-goal", "Winning Goal", "P1", "Winning-Goal-building-instructions.pdf", 1, 24, "winning-goal-building-guide.md", family_title="Winning Goal", candidate_name="Winning Goal"),
+    BuildSpec("weightlifter", "Weightlifter", "P1", BOTH_BOOK_B, 68, 87, "ELR-068-complete.md", family_title="Weightlifter", candidate_name="Weightlifter", note="No dedicated guide; canonical source is the complete Book B section, pages 68-87."),
+    BuildSpec("good-morning-machine", "Good Morning Machine", "P2", "U5L1.pdf", 1, 12, "U5L1-building-guide.md", family_title="Good Morning Machine", candidate_name="Good Morning Machine"),
+    BuildSpec("big-little-helper", "Big Little Helper", "P2", "U5L2.pdf", 1, 31, "U5L2-building-guide.md", family_title="Big Little Helper", candidate_name="Big Little Helper"),
+    BuildSpec("race-car", "Race Car", "P2", BOTH_BOOK_B, 4, 18, "BricQ-Race-Car.md", candidate_name="Race Car", variants=(("ELR-068-complete.md", 4, 18, "book_variant"),)),
+    BuildSpec("free-throw", "Free Throw", "P2", BOTH_BOOK_B, 20, 38, "BricQ-Free-Throw.md", candidate_name="Free Throw", variants=(("ELR-068-complete.md", 20, 38, "book_variant"),)),
+    BuildSpec("bobsled", "Bobsled", "P2", BOTH_BOOK_B, 40, 66, "BricQ-Bobsled-Building-Guide.md", structure="step", candidate_name="Bobsled", variants=(("ELR-068-complete.md", 40, 67, "book_variant"),), note="Step-level guide; uses PDF page markers and a page index.", parse_start=1, parse_end=27, printed_start=40),
+    BuildSpec("gravity-car-derby", "Gravity Car Derby", "P2", BOTH_BOOK_B, 88, 102, "BricQ-Gravity-Car-Derby.md", candidate_name="Gravity Car Derby", variants=(("ELR-068-complete.md", 88, 102, "book_variant"),)),
+    BuildSpec("fast-lane", "The Fast Lane", "P3", "U2L1.pdf", 1, 22, "U2L1-building-guide.md", family_title="The Fast Lane", candidate_name="The Fast Lane"),
+    BuildSpec("classic-carousel", "Classic Carousel", "P3", "U2L2.pdf", 1, 12, "U2L2-building-guide.md", family_title="Classic Carousel", candidate_name="Classic Carousel"),
+    BuildSpec("perfect-swing", "The Perfect Swing", "P3", "U2L3.pdf", 1, 24, "U2L3-building-guide.md", family_title="The Perfect Swing", candidate_name="The Perfect Swing"),
+    BuildSpec("twirling-teacups", "Twirling Teacups", "P3", "U2L5.pdf", 1, 22, "U2L5-building-guide.md", family_title="Twirling Teacups", candidate_name="Twirling Teacups"),
+    BuildSpec("spinning-ferris-wheel", "The Spinning Ferris Wheel", "P3", "U2L6.pdf", 1, 29, "spinning-ferrywheel-building-guide.md", family_title="The Spinning Ferris Wheel", candidate_name="The Spinning Ferris Wheel"),
+    BuildSpec("mini-mini-golf", "Mini Mini-Golf", "P3", "U4L1.pdf", 1, 20, "U4L1-building-guide.md", family_title="Mini Mini-Golf", candidate_name="Mini Mini-Golf"),
+    BuildSpec("bowling-fun", "Bowling Fun", "P3", "U4L2.pdf", 1, 29, "U4L2-building-guide.md", family_title="Bowling Fun", candidate_name="Bowling Fun"),
+    BuildSpec("high-stick-hockey", "High Stick Hockey", "P3", "U4L3.pdf", 1, 24, "U4L3-building-guide.md", family_title="High Stick Hockey", candidate_name="High Stick Hockey"),
+    BuildSpec("a-maze-ing", "A-Maze-Ing", "P3", "U4L4.pdf", 1, 24, "U4L4-building-guide.md", family_title="A-Maze-Ing", candidate_name="A-Maze-Ing"),
+    BuildSpec("avoid-the-edge", "Avoid the Edge", "P3", "U4L5.pdf", 1, 20, "U4L5-building-guide.md", family_title="Avoid the Edge", candidate_name="Avoid the Edge"),
+    BuildSpec("junior-pinball", "Junior Pinball", "P3", "U4L6.pdf", 1, 26, "junior-pingball-building-guide.md", family_title="Junior Pinball", candidate_name="Junior Pinball"),
+    BuildSpec("hovering-helicopter", "Hovering Helicopter", "P3", "U3L3.pdf", 1, 29, "U3L3-building-guide.md", family_title="Hovering Helicopter", candidate_name="Hovering Helicopter"),
+    BuildSpec("cable-car", "Cable Car", "P3", "U3L5.pdf", 1, 29, "U3L5-building-guide.md", family_title="Cable Car", candidate_name="Cable Car"),
+    BuildSpec("big-bus", "Big Bus", "P3", "U3L6.pdf", 1, 43, "happy-traveller-building-guide.md", family_title="Big Bus", candidate_name="Big Bus"),
+    BuildSpec("gears", "Gears", "P3", "gears-principle-bi.pdf", 1, 31, "gears-principle-building-guide-expanded.md", family_title="Simple Machines – Principle Models: Gears", candidate_name="Gears", variants=(("gears-principle-building-guide.md", 1, 31, "duplicate_variant"),), note="Expanded guide is canonical; base guide is a variant."),
+    BuildSpec("levers", "Levers", "P3", "levers-principle-bi.pdf", 1, 13, "levers-principle-building-guide.md", family_title="Simple Machines – Principle Models: Levers", candidate_name="Levers"),
+    BuildSpec("pulleys", "Pulleys", "P3", "pulleys-principle-bi.pdf", 1, 31, "pulleys-principle-building-guide.md", family_title="Simple Machines – Principle Models: Pulleys", candidate_name="Pulleys"),
+    BuildSpec("wheels-and-axles", "Wheels and Axles", "P3", "wheel-and-axles-principle-bi.pdf", 1, 19, "wheel-and-axles-principle-building-guide.md", family_title="Simple Machines – Principle Models: Wheels and Axles", candidate_name="Wheels and Axles"),
+    BuildSpec("merry-go-round", "Merry-Go-Round", "P3", "merry-go-round-building-instructions.pdf", 1, 20, "merry-go-round-building-guide.md", family_title="Merry-Go-Round", candidate_name="Merry-Go-Round"),
+    BuildSpec("car-launcher", "Car Launcher", "addition", "car-launcher-building-instructions.pdf", 1, 2, "car-launcher-building-guide.md", family_title="Car Launcher", candidate_name="Car Launcher"),
+    BuildSpec("catapult", "Catapult", "addition", "catapult-building-instructions.pdf", 1, 18, "catapult-building-guide.md", family_title="Catapult", candidate_name="Catapult"),
+    BuildSpec("cooling-fan", "Cooling Fan", "addition", "cooling-fan-instructions.pdf", 1, 10, "cooling-fan-building-guide.md", family_title="Cooling Fan", candidate_name="Cooling Fan"),
+    BuildSpec("crazy-floors", "Crazy Floors", "addition", "crazy-floors-building-instructions.pdf", 1, 24, "crazy-floors-building-guide.md", family_title="Crazy Floors", candidate_name="Crazy Floors"),
+    BuildSpec("detecting-motion", "Detecting Motion", "addition", "detecting-motion-instructions.pdf", 1, 19, "detecting-motion-building-guide.md", family_title="Detecting Motion (Spy Robot)", candidate_name="Detecting Motion"),
+    BuildSpec("flashing-snail", "Flashing Snail", "addition", "flashing-snail-instructions.pdf", 1, 7, "flashing-snail-building-guide.md", family_title="Flashing Snail (Glowing Snail)", candidate_name="Flashing Snail"),
+    BuildSpec("go-cart", "Go-Cart", "addition", "go-cart-building-instructions.pdf", 1, 20, "go-cart-building-guide.md", family_title="Go-Cart", candidate_name="Go-Cart"),
+    BuildSpec("grabber", "Grabber", "addition", "grabber.pdf", 1, 83, "grabber-building-guide.md", family_title="Grabber (Grabbing Objects)", candidate_name="Grabber"),
+)
+
+EXTRA_SPECS: tuple[BuildSpec, ...] = (
+    BuildSpec("bioglow-book-1", "BIOGLOW Book 1 — Tree", "extra", "biglow-buidling-instrction-visual-1.pdf", 1, 64, "bioglow-book-1-building-guide.md"),
+    BuildSpec("bioglow-book-2-inventory", "BIOGLOW Book 2 — Parts Inventory", "extra", "45833_BI_BK2_V29_V39.indd - biglow-buidling-instrction-visual-2(1).pdf", 60, 64, "bioglow-book-2-inventory-guide.md", structure="inventory", note="Printed pages 60-64; 277 inventory rows.", parse_start=1, parse_end=5, printed_start=60),
+    BuildSpec("animal-alarm-session-3", "Animal Alarm — Session 3", "extra", "animal-alarm-building-instruction-session3.pdf", 1, 28, "animal-alarm-building-guide.md", family_title="Animal Alarm"),
+    BuildSpec("treehouse-camp-session-4", "Treehouse Camp — Session 4", "extra", "tree-camphouse-building-instruction-session4.pdf", 1, 21, "tree-camphouse-building-guide.md", family_title="Treehouse Camp"),
+)
+
+ALL_SPECS = (*TARGET_SPECS, *EXTRA_SPECS)
+
+
+def _family_lookup() -> dict[str, str]:
+    data = json.loads(CORPUS_REGISTER.read_text(encoding="utf-8"))
+    lookup = {str(f["title"]): str(f["family_id"]) for f in data.get("families", [])}
+    for alias in data.get("aliases", []):
+        lookup[str(alias["title"])] = str(alias["family_id"])
+    return lookup
+
+
+def load_part_rows() -> list[dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in PART_CSVS:
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows.extend(dict(row) for row in csv.DictReader(handle))
+    deduped: dict[tuple[str, ...], dict[str, str]] = {}
+    for row in rows:
+        key = tuple(sorted(row.items()))
+        deduped[key] = row
+    return list(deduped.values())
+
+
+def _page_range(value: str) -> tuple[int, int] | None:
+    value = value.strip()
+    match = re.match(r"^(\d+)\s*[-–]\s*(\d+)$", value)
+    if match:
+        return int(match.group(1)), int(match.group(2))
+    match = re.match(r"^(\d+)$", value)
+    if match:
+        number = int(match.group(1))
+        return number, number
+    return None
+
+
+def _page_candidates(
+    rows: list[dict[str, str]],
+    build_name: str | None,
+    page: int,
+    page_start: int,
+    page_end: int,
+) -> list[dict[str, Any]]:
+    if not build_name:
+        return []
+    matched: list[dict[str, Any]] = []
+    for row in rows:
+        if row.get("build") != build_name:
+            continue
+        span = _page_range(str(row.get("page") or ""))
+        if span is None:
+            continue
+        start, end = span
+        build_level = start == page_start and end >= page_end
+        if build_level and page != page_start:
+            continue
+        if not build_level and not (start <= page <= end):
+            continue
+        matched.append(
+            {
+                "visual_piece": str(row.get("visual_piece") or ""),
+                "quantity": row.get("qty"),
+                "candidate_design_id": str(row.get("candidate_design_id") or ""),
+                "candidate_name": str(row.get("candidate_name") or ""),
+                "candidate_colour": str(row.get("candidate_colour") or ""),
+                "confidence": str(row.get("confidence") or ""),
+                "note": str(row.get("note") or ""),
+                "scope": "build" if build_level else "page",
+            }
+        )
+    return matched
+
+
+def _tokens(value: str) -> set[str]:
+    synonyms = {
+        "plates": "plate",
+        "pins": "pin",
+        "bricks": "brick",
+        "tiles": "tile",
+        "connectors": "pin",
+        "connector": "pin",
+        "slopes": "slope",
+        "beams": "beam",
+        "gears": "gear",
+        "wheels": "wheel",
+        "axles": "axle",
+        "studs": "stud",
+        "holes": "hole",
+        "elements": "element",
+        "pieces": "piece",
+        "baseplate": "plate",
+        "baseplates": "plate",
+    }
+    return {
+        synonyms.get(token, token)
+        for token in re.findall(r"[a-z0-9]+", value.lower())
+        if len(token) >= 2
+    }
+
+
+GENERIC_TOKENS = frozenset(
+    {
+        "plate",
+        "brick",
+        "tile",
+        "element",
+        "piece",
+        "technic",
+        "slope",
+        "beam",
+        "connector",
+        "pin",
+        "axle",
+        "gear",
+        "wheel",
+        "stud",
+        "hole",
+        "small",
+        "large",
+        "long",
+        "short",
+        "thin",
+        "with",
+        "and",
+        "the",
+        "two",
+        "one",
+    }
+)
+COLOURS = frozenset(
+    {
+        "white",
+        "black",
+        "light",
+        "dark",
+        "gray",
+        "grey",
+        "red",
+        "blue",
+        "yellow",
+        "green",
+        "lime",
+        "tan",
+        "brown",
+        "orange",
+        "purple",
+        "magenta",
+        "cyan",
+        "azure",
+    }
+)
+
+
+def _match_piece(
+    label: str, candidates: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    wanted = _tokens(label)
+    label_colours = wanted & COLOURS
+    if not wanted:
+        return None
+    best: tuple[float, dict[str, Any]] | None = None
+    for candidate in candidates:
+        candidate_colour = str(candidate.get("candidate_colour") or "").lower()
+        candidate_tokens = _tokens(candidate["visual_piece"])
+        overlap = wanted & candidate_tokens
+        if not overlap:
+            continue
+        colour_words = set(re.findall(r"[a-z]+", candidate_colour))
+        if candidate_colour and label_colours and not (colour_words & label_colours):
+            continue
+        coverage = len(overlap) / len(wanted)
+        head_tokens = {
+            token
+            for token in (candidate_tokens - GENERIC_TOKENS - COLOURS)
+            if not token.isdigit()
+        }
+        head_match = bool(head_tokens & wanted)
+        score = max(coverage, 0.5 if head_match else 0.0)
+        if best is None or score > best[0]:
+            best = (score, candidate)
+    if best is not None and best[0] >= 0.4:
+        return best[1]
+    return None
+
+
+def _section(text: str, labels: tuple[str, ...], stops: tuple[str, ...]) -> str:
+    pattern = re.compile(
+        r"(?:^|\n)(?:[-*]\s*)?(?:#{2,4}\s*|\*\*)("
+        + "|".join(labels)
+        + r")(?:\*\*)?\s*:?\s*",
+        re.I,
+    )
+    match = pattern.search(text)
+    if match is None:
+        return ""
+    start = match.end()
+    stop_pattern = re.compile(
+        r"(?:^|\n)(?:[-*]\s*)?(?:#{2,4}\s+|\*\*)(?:"
+        + "|".join(stops)
+        + r")(?:\*\*)?\s*:?\s*",
+        re.I,
+    )
+    stop = stop_pattern.search(text, start)
+    end = stop.start() if stop else len(text)
+    value = text[start:end].strip()
+    value = re.sub(r"^\*{1,2}\s*", "", value)
+    return value.strip()
+
+
+def _bullets(text: str) -> list[str]:
+    values: list[str] = []
+    for line in text.splitlines():
+        match = BULLET.match(line)
+        if match:
+            value = match.group(1).strip()
+            if value:
+                values.append(value)
+    return values
+
+
+def _numbered(text: str) -> list[str]:
+    values: list[str] = []
+    for line in text.splitlines():
+        match = NUMBERED.match(line)
+        if match:
+            value = match.group(1).strip()
+            if value:
+                values.append(value)
+    return values
+
+
+def _pieces(text: str) -> list[dict[str, Any]]:
+    lines = _bullets(text)
+    first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    if (
+        first
+        and not first.startswith(("-", "*"))
+        and not first.startswith("**")
+        and not first.startswith("#")
+    ):
+        lines.insert(0, first)
+    expanded: list[str] = []
+    for line in lines:
+        line = re.sub(r"^Step\s+\d+\s*:\s*", "", line, flags=re.I)
+        parts = re.split(r";\s*|,\s*(?=\d)", line)
+        expanded.extend(part.strip().rstrip(".") for part in parts if part.strip())
+    pieces: list[dict[str, Any]] = []
+    for line in expanded:
+        if line.strip() in {"---", "***", "—"}:
+            continue
+        if re.search(r"no new pieces|none|reference only", line, re.I):
+            continue
+        match = QUANTITY.match(line)
+        quantity = match.group(1) if match else None
+        label = match.group(2).strip() if match else line.strip()
+        pieces.append(
+            {
+                "quantity": quantity,
+                "label": label,
+                "candidate_design_id": None,
+                "candidate_name": None,
+                "candidate_colour": None,
+                "confidence": None,
+                "unresolved_reason": None,
+            }
+        )
+    return pieces
+
+
+def _orientation(text: str) -> dict[str, Any]:
+    lowered = text.lower()
+    if "exploded" in lowered:
+        view_type = "exploded"
+    elif any(word in lowered for word in ("underside", "upside down", "inverted", "bottom")):
+        view_type = "underside"
+    elif any(word in lowered for word in ("from above", "top view", "plan view", "above")):
+        view_type = "top"
+    elif any(word in lowered for word in ("three-quarter", "oblique", "isometric", "diagonal")):
+        view_type = "oblique"
+    else:
+        view_type = "unknown"
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    rotation = [
+        sentence.strip()
+        for sentence in sentences
+        if re.search(r"\b(rotate|turn|flip|rotation symbol)\b", sentence, re.I)
+    ]
+    hidden = [
+        sentence.strip()
+        for sentence in sentences
+        if re.search(r"\b(hidden|obscured|concealed|not visible)\b", sentence, re.I)
+    ]
+    faces = sorted(
+        {
+            face
+            for face in ("front", "back", "left", "right", "top", "underside", "near", "far")
+            if re.search(rf"\b{face}\b", lowered)
+        }
+    )
+    return {
+        "view_type": view_type,
+        "view_direction": sentences[0].strip() if sentences and sentences[0].strip() else "",
+        "fixed_landmarks": [
+            sentence.strip()
+            for sentence in sentences
+            if re.search(r"\b(front|rear|left|right|corner|landmark)\b", sentence, re.I)
+        ][:6],
+        "rotation_instruction": rotation,
+        "visible_faces": faces,
+        "hidden_or_obscured": hidden,
+        "raw_text": text,
+    }
+
+
+def _visual(pieces: list[dict[str, Any]], orientation: dict[str, Any], title: str) -> dict[str, Any]:
+    raw = str(orientation.get("raw_text", "")).lower()
+    if any(word in raw for word in ("finished", "preview", "final")):
+        visual_type = "preview"
+    elif "inset" in raw:
+        visual_type = "inset"
+    elif "subassembly" in raw:
+        visual_type = "subassembly"
+    elif "reference" in raw or "cover" in raw:
+        visual_type = "reference"
+    else:
+        visual_type = "model"
+    labels = [piece["label"] for piece in pieces]
+    return {
+        "what_it_shows": title,
+        "visual_type": visual_type,
+        "visible_components": labels,
+        "new_components": labels,
+        "component_roles": [],
+    }
+
+
+def _spatial(instructions: list[str]) -> dict[str, Any]:
+    lowered = " ".join(instructions).lower()
+    actions = sorted({verb for verb in ACTION_VERBS if re.search(rf"\b{verb}", lowered)})
+    targets = [
+        sentence.strip()
+        for sentence in instructions
+        if re.search(r"\b(onto|into|on|at|inside|under|across)\b", sentence, re.I)
+    ]
+    return {
+        "actions": actions,
+        "instructions": instructions,
+        "target_location": targets[:6],
+        "before_state": instructions[0] if instructions else "",
+        "after_state": instructions[-1] if instructions else "",
+    }
+
+
+def _record(
+    spec: BuildSpec,
+    *,
+    page: int,
+    title: str,
+    step: str | None,
+    section: str,
+    printed_page: int | None = None,
+    record_type: str = "build_step",
+) -> dict[str, Any]:
+    pieces_text = _section(
+        section,
+        ("Pieces needed", "Parts"),
+        ("Image orientation and surroundings", "View and surroundings", "Building instructions", "Build", "Assembly verification", "Purpose and check"),
+    )
+    orientation_text = _section(
+        section,
+        ("Image orientation and surroundings", "View and surroundings"),
+        ("Building instructions", "Build", "Assembly verification", "Purpose and check", "Safety"),
+    )
+    instructions_text = _section(
+        section,
+        ("Building instructions", "Build"),
+        ("Assembly verification", "Assembly check", "Purpose and check", "Safety"),
+    )
+    verification_text = _section(
+        section,
+        ("Assembly verification", "Assembly check", "Purpose and check"),
+        ("Safety",),
+    )
+    pieces = _pieces(pieces_text)
+    if record_type == "inventory":
+        pieces = []
+    instructions = _numbered(instructions_text) or [
+        line.strip() for line in instructions_text.splitlines() if line.strip()
+    ]
+    verification = [
+        line.strip()
+        for line in verification_text.splitlines()
+        if line.strip()
+        and line.strip() not in {"---", "***", "—"}
+        and not line.strip().startswith(("- ", "* "))
+    ] or _bullets(verification_text)
+    safety = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", section)
+        if re.search(r"\b(safety|warning|caution|do not|keep clear|choking)\b", sentence, re.I)
+    ]
+    candidate_page = printed_page if printed_page is not None else page
+    candidates = _page_candidates(
+        _PART_ROWS,
+        spec.candidate_name,
+        candidate_page,
+        spec.printed_page_start,
+        spec.printed_page_start
+        + (spec.page_end - spec.page_start),
+    )
+    for piece in pieces:
+        match = _match_piece(str(piece["label"]), candidates)
+        if match and match.get("confidence") != "unresolved":
+            piece["candidate_design_id"] = match["candidate_design_id"]
+            piece["candidate_name"] = match["candidate_name"]
+            piece["candidate_colour"] = match["candidate_colour"]
+            piece["confidence"] = match["confidence"]
+        else:
+            piece["unresolved_reason"] = "no_candidate_match_on_page"
+    orientation = _orientation(orientation_text)
+    if record_type == "inventory":
+        orientation["view_type"] = "inventory"
+    suffix = (
+        f"-step{int(step):02d}"
+        if spec.structure == "step" and step and step.isdigit()
+        else ""
+    )
+    return {
+        "record_id": f"{spec.build_id}#p{candidate_page:03d}{suffix}",
+        "build_id": spec.build_id,
+        "title": title,
+        "record_type": record_type,
+        "step": step,
+        "pieces_needed": pieces,
+        "visual_representation": _visual(pieces, orientation, title),
+        "orientation": orientation,
+        "spatial_action": _spatial(instructions),
+        "verification": verification,
+        "safety": safety,
+        "part_candidates": candidates,
+        "provenance": {
+            "guide_path": f"docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/{spec.guide}",
+            "source_pdf": spec.source_pdf,
+            "pdf_page": page,
+            "printed_page": printed_page if printed_page is not None else page,
+            "step": step,
+            "span": section.strip()[:240],
+        },
+        "claim_type": "derived",
+        "description_method": "human",
+        "review_state": "needs_review",
+        "rights_status": "pending",
+    }
+
+
+def _parse_page_guide(spec: BuildSpec, text: str) -> list[dict[str, Any]]:
+    matches = list(PAGE_HEADING.finditer(text))
+    records: list[dict[str, Any]] = []
+    for index, match in enumerate(matches):
+        page = int(match.group(1))
+        if not (spec.guide_page_start <= page <= spec.guide_page_end):
+            continue
+        title = match.group(2).strip()
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        section = text[start:end]
+        step_match = re.search(r"Step\s+([0-9.]+)", title, re.I)
+        printed_page = spec.printed_page_start + (page - spec.guide_page_start)
+        records.append(
+            _record(
+                spec,
+                page=page,
+                title=title,
+                step=step_match.group(1) if step_match else None,
+                section=section,
+                printed_page=printed_page,
+                record_type="inventory" if spec.structure == "inventory" else "build_step",
+            )
+        )
+    return records
+
+
+def _parse_step_guide(spec: BuildSpec, text: str) -> list[dict[str, Any]]:
+    matches = list(STEP_HEADING.finditer(text))
+    records: list[dict[str, Any]] = []
+    for index, match in enumerate(matches):
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        section = text[start:end]
+        page_match = re.search(r"PDF\s*p\.\s*(\d+)", section, re.I)
+        page = int(page_match.group(1)) if page_match else spec.guide_page_start
+        if not (spec.guide_page_start <= page <= spec.guide_page_end):
+            continue
+        step = match.group(1)
+        title = match.group(2).strip()
+        printed_page = spec.printed_page_start + (page - spec.guide_page_start)
+        records.append(
+            _record(
+                spec,
+                page=page,
+                title=f"Step {step} — {title}",
+                step=step,
+                section=section,
+                printed_page=printed_page,
+            )
+        )
+    return records
+
+
+def _parse_inventory(spec: BuildSpec, text: str) -> list[dict[str, Any]]:
+    matches = list(PAGE_HEADING.finditer(text))
+    records: list[dict[str, Any]] = []
+    for index, match in enumerate(matches):
+        page = int(match.group(1))
+        if not (spec.guide_page_start <= page <= spec.guide_page_end):
+            continue
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        section = text[start:end]
+        rows = [
+            {
+                "quantity": int(quantity),
+                "element_id": element_id,
+                "description": description.strip(),
+            }
+            for quantity, element_id, description in INVENTORY_ROW.findall(section)
+        ]
+        printed_page = spec.printed_page_start + (page - spec.guide_page_start)
+        record = _record(
+            spec,
+            page=page,
+            title=match.group(2).strip(),
+            step=None,
+            section=section,
+            printed_page=printed_page,
+            record_type="inventory",
+        )
+        record["inventory_rows"] = rows
+        record["element_ids"] = [row["element_id"] for row in rows]
+        records.append(record)
+    return records
+
+
+def parse_guide(spec: BuildSpec) -> list[dict[str, Any]]:
+    path = SOURCE_ROOT / spec.guide
+    text = path.read_text(encoding="utf-8")
+    if spec.structure == "inventory":
+        return _parse_inventory(spec, text)
+    if spec.structure == "step":
+        return _parse_step_guide(spec, text)
+    return _parse_page_guide(spec, text)
+
+
+def build_registry() -> dict[str, Any]:
+    families = _family_lookup()
+    builds: list[dict[str, Any]] = []
+    guide_files: list[dict[str, Any]] = []
+    for spec in ALL_SPECS:
+        family_id = families.get(spec.family_title or "")
+        guide_files.append(
+            {
+                "guide_path": f"docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/{spec.guide}",
+                "build_id": spec.build_id,
+                "role": "canonical",
+                "page_start": spec.page_start,
+                "page_end": spec.page_end,
+            }
+        )
+        for guide, start, end, role in spec.variants:
+            guide_files.append(
+                {
+                    "guide_path": f"docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/{guide}",
+                    "build_id": spec.build_id,
+                    "role": role,
+                    "page_start": start,
+                    "page_end": end,
+                }
+            )
+        builds.append(
+            {
+                "build_id": spec.build_id,
+                "title": spec.title,
+                "group": spec.group,
+                "target": spec.group != "extra",
+                "family_id": family_id,
+                "source_pdf": spec.source_pdf,
+                "page_start": spec.page_start,
+                "page_end": spec.page_end,
+                "page_count": spec.page_end - spec.page_start + 1,
+                "structure": spec.structure,
+                "canonical_guide": spec.guide,
+                "candidate_name": spec.candidate_name,
+                "notes": spec.note,
+                "review_state": "needs_review",
+                "rights_status": "pending",
+            }
+        )
+    builds.sort(key=lambda item: item["build_id"])
+    guide_files.sort(key=lambda item: (item["build_id"], item["role"], item["guide_path"]))
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "artifact_id": "supplement-build-registry",
+        "source_root": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions",
+        "builds": builds,
+        "guide_files": guide_files,
+        "summary": {
+            "builds": len(builds),
+            "target_builds": sum(1 for build in builds if build["target"]),
+            "extra_builds": sum(1 for build in builds if not build["target"]),
+            "guide_files": len(guide_files),
+            "physical_guide_files": len({guide["guide_path"] for guide in guide_files}),
+            "canonical_guides": sum(1 for guide in guide_files if guide["role"] == "canonical"),
+            "variants": sum(1 for guide in guide_files if guide["role"] != "canonical"),
+        },
+        "boundaries": {
+            "review": "Every build guide record stays needs_review.",
+            "rights": "Every build guide record stays rights_status=pending.",
+            "release": "No release or image redistribution is authorized.",
+        },
+    }
+
+
+def build_pages() -> dict[str, Any]:
+    builds: list[dict[str, Any]] = []
+    for spec in ALL_SPECS:
+        records = parse_guide(spec)
+        builds.append(
+            {
+                "build_id": spec.build_id,
+                "title": spec.title,
+                "pages": records,
+            }
+        )
+    total_pages = sum(len(build["pages"]) for build in builds)
+    orientation_pages = sum(
+        1
+        for build in builds
+        for page in build["pages"]
+        if page["orientation"]["raw_text"].strip()
+    )
+    verification_pages = sum(
+        1
+        for build in builds
+        for page in build["pages"]
+        if page["verification"]
+    )
+    part_pages = sum(
+        1
+        for build in builds
+        for page in build["pages"]
+        if page["pieces_needed"]
+    )
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "artifact_id": "supplement-build-pages",
+        "builds": builds,
+        "summary": {
+            "builds": len(builds),
+            "pages": total_pages,
+            "pages_with_parts": part_pages,
+            "pages_with_orientation": orientation_pages,
+            "pages_with_verification": verification_pages,
+            "pieces": sum(
+                len(page["pieces_needed"])
+                for build in builds
+                for page in build["pages"]
+            ),
+            "part_candidates": sum(
+                len(page["part_candidates"])
+                for build in builds
+                for page in build["pages"]
+            ),
+            "inventory_rows": sum(
+                len(page.get("inventory_rows") or [])
+                for build in builds
+                for page in build["pages"]
+            ),
+            "rights_approved": 0,
+        },
+        "boundaries": {
+            "claim": "Every page is a derived human interpretation.",
+            "review": "Every page is needs_review.",
+            "rights": "Every page is rights_status=pending.",
+        },
+    }
+
+
+def build_parts() -> dict[str, Any]:
+    build_by_name = {
+        spec.candidate_name: spec.build_id
+        for spec in TARGET_SPECS
+        if spec.candidate_name
+    }
+    rows: list[dict[str, Any]] = []
+    for row in _PART_ROWS:
+        build_name = str(row.get("build") or "")
+        rows.append(
+            {
+                "build_id": build_by_name.get(build_name),
+                "build_name": build_name,
+                "page": row.get("page"),
+                "quantity": row.get("qty"),
+                "visual_piece": row.get("visual_piece"),
+                "candidate_design_id": row.get("candidate_design_id"),
+                "candidate_name": row.get("candidate_name"),
+                "candidate_colour": row.get("candidate_colour"),
+                "confidence": row.get("confidence"),
+                "note": row.get("note"),
+                "claim_type": "derived",
+                "review_state": "needs_review",
+                "rights_status": "pending",
+            }
+        )
+    rows.sort(
+        key=lambda item: (
+            str(item["build_name"]),
+            str(item["page"]),
+            str(item["visual_piece"]),
+            str(item["candidate_design_id"]),
+        )
+    )
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "artifact_id": "supplement-build-parts",
+        "rows": rows,
+        "summary": {
+            "rows": len(rows),
+            "builds": len({row["build_name"] for row in rows}),
+            "exact": sum(1 for row in rows if row["confidence"] == "exact"),
+            "probable": sum(1 for row in rows if row["confidence"] == "probable"),
+            "uncertain": sum(1 for row in rows if row["confidence"] == "uncertain"),
+            "unresolved": sum(1 for row in rows if row["confidence"] == "unresolved"),
+            "rights_approved": 0,
+        },
+        "boundaries": {
+            "review": "Every candidate row is needs_review.",
+            "substitution": "No substitution is automatic; a coach must confirm.",
+            "rights": "Every row is rights_status=pending.",
+        },
+    }
+
+
+_PART_ROWS = load_part_rows()
+
+
+def write_json(document: dict[str, Any], path: Path) -> None:
+    Path(path).write_text(
+        json.dumps(document, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def main() -> int:
+    registry = build_registry()
+    pages = build_pages()
+    parts = build_parts()
+    write_json(registry, REGISTRY_OUTPUT)
+    write_json(pages, PAGES_OUTPUT)
+    write_json(parts, PARTS_OUTPUT)
+    print(
+        f"wrote {REGISTRY_OUTPUT}: {registry['summary']}\n"
+        f"wrote {PAGES_OUTPUT}: {pages['summary']}\n"
+        f"wrote {PARTS_OUTPUT}: {parts['summary']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
