@@ -10,6 +10,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from bioglow.build_guide_semantics import (  # noqa: E402
     SOURCE_ROOT,
+    build_curriculum_availability,
     build_pages,
     build_parts,
     build_registry,
@@ -21,6 +22,7 @@ REGISTRY = REPO_ROOT / "data" / "ontology" / "supplement-build-registry.json"
 PAGES = REPO_ROOT / "data" / "ontology" / "supplement-build-pages.json"
 PARTS = REPO_ROOT / "data" / "ontology" / "supplement-build-parts.json"
 SUBSTITUTIONS = REPO_ROOT / "data" / "ontology" / "part-substitutions.json"
+CURRICULUM = REPO_ROOT / "data" / "ontology" / "curriculum-part-availability.json"
 
 TARGET_IDS = {
     "high-tech-playground",
@@ -408,6 +410,8 @@ class SubstitutionTests(unittest.TestCase):
         self.assertEqual(summary["function_approximating"], 38)
         self.assertEqual(summary["representation_only"], 30)
         self.assertEqual(summary["edges_with_design_id"], 82)
+        self.assertEqual(summary["edges_in_curriculum"], 38)
+        self.assertEqual(summary["edges_replacement"], 89)
         self.assertEqual(summary["rights_approved"], 0)
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
@@ -466,10 +470,75 @@ class SubstitutionTests(unittest.TestCase):
             {edge["edge_id"] for edge in self.data["edges"]},
         )
 
+    def test_curriculum_availability_is_attached_to_edges(self) -> None:
+        curated = [
+            edge
+            for edge in self.data["edges"]
+            if edge["availability"] == "in_curriculum"
+        ]
+        replacements = [
+            edge
+            for edge in self.data["edges"]
+            if edge["availability"] == "replacement"
+        ]
+        self.assertEqual(len(curated), 38)
+        self.assertEqual(len(replacements), 89)
+        for edge in curated:
+            self.assertTrue(edge["availability_sources"], edge["edge_id"])
+            self.assertTrue(edge["curriculum_quantities"], edge["edge_id"])
+        for edge in replacements:
+            self.assertEqual(edge["availability_sources"], [], edge["edge_id"])
+            self.assertEqual(edge["curriculum_quantities"], {}, edge["edge_id"])
+
+    def test_3010_is_available_in_both_parent_sets(self) -> None:
+        edge = next(
+            edge
+            for edge in self.data["edges"]
+            if edge["edge_id"] == "3001-function_preserving-02"
+        )
+        self.assertEqual(edge["to_part_id"], "3010")
+        self.assertEqual(edge["availability"], "in_curriculum")
+        self.assertIn("45345", edge["availability_sources"])
+        self.assertIn("45401", edge["availability_sources"])
+        self.assertEqual(edge["curriculum_quantities"]["45345"], 5)
+        self.assertEqual(edge["curriculum_quantities"]["45401"], 2)
+
     def test_substitutions_are_deterministic(self) -> None:
         self.assertEqual(
             json.dumps(build_substitutions(), sort_keys=True),
             json.dumps(build_substitutions(), sort_keys=True),
+        )
+
+
+class CurriculumAvailabilityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.data = json.loads(CURRICULUM.read_text(encoding="utf-8"))
+        cls.rows = {row["part_id"]: row for row in cls.data["rows"]}
+
+    def test_curriculum_rows(self) -> None:
+        summary = self.data["summary"]
+        self.assertEqual(summary["rows"], 147)
+        self.assertEqual(summary["in_curriculum"], 147)
+        self.assertEqual(summary["main_inventory"], 58)
+        self.assertEqual(summary["set_45345"], 74)
+        self.assertEqual(summary["set_45401"], 98)
+        self.assertEqual(summary["supplement_only"], 90)
+
+    def test_part_rows_have_curriculum_labels(self) -> None:
+        brick = self.rows["3010"]
+        self.assertTrue(brick["in_curriculum"])
+        self.assertEqual(brick["set_45345_quantity"], 5)
+        self.assertEqual(brick["set_45401_quantity"], 2)
+        self.assertEqual(
+            set(brick["availability_sources"]), {"45345", "45401", "main_inventory"}
+        )
+        self.assertEqual(self.rows["3001"]["main_quantity"], 50)
+
+    def test_curriculum_availability_is_deterministic(self) -> None:
+        self.assertEqual(
+            json.dumps(build_curriculum_availability(), sort_keys=True),
+            json.dumps(build_curriculum_availability(), sort_keys=True),
         )
 
 

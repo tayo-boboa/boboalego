@@ -330,6 +330,7 @@ class SemanticProjectionTests(unittest.TestCase):
             self.assertEqual(chunk["supplement_kind"], "part_substitution")
             self.assertIn("coach must confirm", chunk["text"])
             self.assertIn("No substitution is automatic", chunk["text"])
+            self.assertIn("Curriculum parts first", chunk["text"])
 
     def test_semantic_chunks_remain_pending_and_coach_only(self) -> None:
         for chunk in (

@@ -35,6 +35,9 @@ REGISTRY_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-registry.json"
 PAGES_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-pages.json"
 PARTS_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-parts.json"
 SUBSTITUTIONS_OUTPUT = ROOT / "data" / "ontology" / "part-substitutions.json"
+CURRICULUM_AVAILABILITY_OUTPUT = (
+    ROOT / "data" / "ontology" / "curriculum-part-availability.json"
+)
 SUBSTITUTION_DOSSIER = (
     ROOT / "docs" / "research" / "2026-12-06-supplement-build-parts-and-substitutes.md"
 )
@@ -1045,8 +1048,143 @@ def _card_field(body: str, label: str) -> str:
     return " ".join(match.group(1).split()) if match else ""
 
 
+def _table_quantity(value: str) -> int:
+    value = value.strip()
+    if value in {"", "—", "–", "-"}:
+        return 0
+    match = re.match(r"(\d+)", value)
+    return int(match.group(1)) if match else 0
+
+
+def _table_section(text: str, heading: str, stop: str) -> str:
+    start = text.find(heading)
+    if start < 0:
+        return ""
+    start += len(heading)
+    end = text.find(stop, start)
+    return text[start:end] if end >= 0 else text[start:]
+
+
+def build_curriculum_availability() -> dict[str, Any]:
+    """Parse the parent-set and main-inventory quantities from the dossier."""
+    text = SUBSTITUTION_DOSSIER.read_text(encoding="utf-8")
+    rows: dict[str, dict[str, Any]] = {}
+
+    section_61 = _table_section(text, "### 6.1", "### 6.2")
+    for line in section_61.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 7 or not cells[0].isdigit():
+            continue
+        part_id = cells[1].strip("`")
+        main_quantity = _table_quantity(cells[3])
+        quantity_45345 = _table_quantity(cells[4])
+        quantity_45401 = _table_quantity(cells[5])
+        rows[part_id] = {
+            "part_id": part_id,
+            "name": cells[2],
+            "main_quantity": main_quantity,
+            "set_45345_quantity": quantity_45345,
+            "set_45401_quantity": quantity_45401,
+            "supplement_only": False,
+            "priority": cells[6],
+            "source_table": "6.1",
+        }
+
+    section_62 = _table_section(text, "### 6.2", "## 7")
+    for line in section_62.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 5 or cells[0].lower() == "part":
+            continue
+        part_id = cells[0].strip("`")
+        if not re.match(r"^\d{4,6}[a-z0-9]*$", part_id, re.I):
+            continue
+        set_label = cells[2]
+        set_labels = [label.strip() for label in set_label.split("/")]
+        quantities = [part.strip() for part in cells[3].split("/")]
+        row = rows.setdefault(
+            part_id,
+            {
+                "part_id": part_id,
+                "name": cells[1],
+                "main_quantity": 0,
+                "set_45345_quantity": 0,
+                "set_45401_quantity": 0,
+                "supplement_only": True,
+                "priority": cells[4],
+                "source_table": "6.2",
+            },
+        )
+        row["supplement_only"] = True
+        for label, quantity_text in zip(set_labels, quantities, strict=False):
+            quantity = _table_quantity(quantity_text)
+            if label == "main":
+                row["main_quantity"] = max(row["main_quantity"], quantity)
+            elif "45345" in label:
+                row["set_45345_quantity"] = max(
+                    row["set_45345_quantity"], quantity
+                )
+            elif "45401" in label:
+                row["set_45401_quantity"] = max(
+                    row["set_45401_quantity"], quantity
+                )
+
+    output_rows: list[dict[str, Any]] = []
+    for part_id in sorted(rows):
+        row = rows[part_id]
+        sources: list[str] = []
+        if row["main_quantity"] > 0:
+            sources.append("main_inventory")
+        if row["set_45345_quantity"] > 0:
+            sources.append("45345")
+        if row["set_45401_quantity"] > 0:
+            sources.append("45401")
+        row["availability_sources"] = sources
+        row["in_curriculum"] = bool(sources)
+        output_rows.append(row)
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "artifact_id": "curriculum-part-availability",
+        "sources": {
+            "dossier": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md",
+            "tables": ["6.1", "6.2"],
+        },
+        "rows": output_rows,
+        "summary": {
+            "rows": len(output_rows),
+            "in_curriculum": sum(1 for row in output_rows if row["in_curriculum"]),
+            "main_inventory": sum(
+                1 for row in output_rows if row["main_quantity"] > 0
+            ),
+            "set_45345": sum(
+                1 for row in output_rows if row["set_45345_quantity"] > 0
+            ),
+            "set_45401": sum(
+                1 for row in output_rows if row["set_45401_quantity"] > 0
+            ),
+            "supplement_only": sum(
+                1 for row in output_rows if row["supplement_only"]
+            ),
+        },
+        "review_policy": REVIEW_POLICY,
+        "boundaries": {
+            "claim": "Quantities are copied from the research dossier tables.",
+            "review": "Availability is derived and needs review.",
+            "rights": "No set inventory is approved for redistribution.",
+        },
+    }
+
+
 def build_substitutions() -> dict[str, Any]:
     text = SUBSTITUTION_DOSSIER.read_text(encoding="utf-8")
+    availability = {
+        row["part_id"]: row
+        for row in build_curriculum_availability()["rows"]
+    }
     matches = list(CARD_HEADING.finditer(text))
     parts: list[dict[str, Any]] = []
     edges: list[dict[str, Any]] = []
@@ -1082,6 +1220,8 @@ def build_substitutions() -> dict[str, Any]:
             ):
                 design_match = DESIGN_ID.search(phrase)
                 substitute_id = design_match.group(1) if design_match else None
+                available = availability.get(substitute_id or "")
+                in_curriculum = bool(available and available["in_curriculum"])
                 constraints = (
                     phrase
                     if re.search(r"\b(only if|changes|if)\b", phrase, re.I)
@@ -1094,6 +1234,21 @@ def build_substitutions() -> dict[str, Any]:
                     "to_part_id": substitute_id,
                     "to_label": phrase,
                     "relation": relation,
+                    "availability": (
+                        "in_curriculum" if in_curriculum else "replacement"
+                    ),
+                    "availability_sources": (
+                        available["availability_sources"] if in_curriculum else []
+                    ),
+                    "curriculum_quantities": (
+                        {
+                            "main_inventory": available["main_quantity"],
+                            "45345": available["set_45345_quantity"],
+                            "45401": available["set_45401_quantity"],
+                        }
+                        if in_curriculum
+                        else {}
+                    ),
                     "constraints": constraints,
                     "confidence": confidence,
                     "requires_coach_confirmation": True,
@@ -1119,6 +1274,16 @@ def build_substitutions() -> dict[str, Any]:
                     set(DESIGN_ID.findall(_card_field(body, "Comparable LEGO parts")))
                 ),
                 "substitutes": card_edges,
+                "curriculum_substitute_count": sum(
+                    1
+                    for edge in card_edges
+                    if edge["availability"] == "in_curriculum"
+                ),
+                "replacement_substitute_count": sum(
+                    1
+                    for edge in card_edges
+                    if edge["availability"] == "replacement"
+                ),
                 "confidence": confidence,
                 "claim_type": "derived",
                 "review_state": "needs_review",
@@ -1148,6 +1313,12 @@ def build_substitutions() -> dict[str, Any]:
                 1 for edge in edges if edge["relation"] == "representation_only"
             ),
             "edges_with_design_id": sum(1 for edge in edges if edge["to_part_id"]),
+            "edges_in_curriculum": sum(
+                1 for edge in edges if edge["availability"] == "in_curriculum"
+            ),
+            "edges_replacement": sum(
+                1 for edge in edges if edge["availability"] == "replacement"
+            ),
             "rights_approved": 0,
         },
         "review_policy": REVIEW_POLICY,
@@ -1171,15 +1342,18 @@ def main() -> int:
     registry = build_registry()
     pages = build_pages()
     parts = build_parts()
+    curriculum = build_curriculum_availability()
     substitutions = build_substitutions()
     write_json(registry, REGISTRY_OUTPUT)
     write_json(pages, PAGES_OUTPUT)
     write_json(parts, PARTS_OUTPUT)
+    write_json(curriculum, CURRICULUM_AVAILABILITY_OUTPUT)
     write_json(substitutions, SUBSTITUTIONS_OUTPUT)
     print(
         f"wrote {REGISTRY_OUTPUT}: {registry['summary']}\n"
         f"wrote {PAGES_OUTPUT}: {pages['summary']}\n"
         f"wrote {PARTS_OUTPUT}: {parts['summary']}\n"
+        f"wrote {CURRICULUM_AVAILABILITY_OUTPUT}: {curriculum['summary']}\n"
         f"wrote {SUBSTITUTIONS_OUTPUT}: {substitutions['summary']}"
     )
     return 0

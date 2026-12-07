@@ -115,6 +115,8 @@ def _resolve(case: dict[str, Any], documents: dict[str, Any]) -> dict[str, Any]:
                 return {
                     "relation": edge["relation"],
                     "to_part_id": edge["to_part_id"],
+                    "availability": edge.get("availability"),
+                    "availability_sources": edge.get("availability_sources"),
                     "requires_coach_confirmation": edge[
                         "requires_coach_confirmation"
                     ],

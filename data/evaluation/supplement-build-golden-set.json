@@ -76,7 +76,37 @@
         "part-card:3001#substitutes"
       ],
       "expect_any": [],
-      "expect_text": "coach must confirm",
+      "expect_text": "curriculum first",
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-substitute-child",
+      "suite": "supplement-build",
+      "question": "What can replace 3001?",
+      "session": "",
+      "audience": "child",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [
+        "part-card:3001#substitutes"
+      ],
+      "expect_any": [],
+      "expect_text": "curriculum first",
+      "expect_cross_session": false
+    },
+    {
+      "id": "supplement-fast-lane-child-parts",
+      "suite": "supplement-build",
+      "question": "What parts does The Fast Lane page 1 need?",
+      "session": "",
+      "audience": "child",
+      "include_supplements": true,
+      "expect_status": "answered",
+      "expect_all": [],
+      "expect_any": [
+        "fast-lane#part-001"
+      ],
+      "expect_text": "67351",
       "expect_cross_session": false
     }
   ]

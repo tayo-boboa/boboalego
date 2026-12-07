@@ -33,10 +33,17 @@ RAW_STEPS = (
 )
 PART_CANDIDATES = ROOT / "data" / "ontology" / "part-image-candidates.json"
 PART_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
+SUPPLEMENT_PARTS = ROOT / "data" / "ontology" / "supplement-build-parts.json"
 SUPPLEMENT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
 ANSWER_THRESHOLD = 0.80
 CANDIDATE_THRESHOLD = 0.45
 MAX_CLAIM_TEXT = 360
+PART_LIST_PATTERN = re.compile(
+    r"(?:\b(?:what|which|list|show|give)\b[^?]{0,60}\b(?:parts?|pieces?)\b)"
+    r"|(?:\b(?:parts?|pieces?)\s+(?:needed|required|list)\b)"
+    r"|(?:\bneed(?:s|ed)?\b[^?]{0,30}\b(?:parts?|pieces?)\b)",
+    re.I,
+)
 
 STOPWORDS = frozenset(
     {
@@ -202,6 +209,7 @@ class Claim:
     session_id: str | None = None
     cross_session: bool = False
     coach_only: bool = False
+    child_safe: bool = False
 
 
 @dataclass(frozen=True)
@@ -252,6 +260,7 @@ class AnswerBundle:
     part_occurrences: dict[str, tuple[dict[str, Any], ...]]
     supplement_chunks: tuple[dict[str, Any], ...]
     substitutions: dict[str, Any] | None = None
+    supplement_parts: dict[str, Any] | None = None
 
 
 def tokens(text: str) -> set[str]:
@@ -354,6 +363,12 @@ def _load_substitutions() -> dict[str, Any] | None:
     return json.loads(PART_SUBSTITUTIONS.read_text(encoding="utf-8"))
 
 
+def _load_supplement_parts() -> dict[str, Any] | None:
+    if not SUPPLEMENT_PARTS.is_file():
+        return None
+    return json.loads(SUPPLEMENT_PARTS.read_text(encoding="utf-8"))
+
+
 def load_answer_bundle() -> AnswerBundle:
     return AnswerBundle(
         outline=load_bundle(),
@@ -361,6 +376,7 @@ def load_answer_bundle() -> AnswerBundle:
         part_occurrences=_load_part_occurrences(),
         supplement_chunks=_load_supplement_chunks(),
         substitutions=_load_substitutions(),
+        supplement_parts=_load_supplement_parts(),
     )
 
 
@@ -505,8 +521,9 @@ def _claim(
     session_id: str | None = None,
     requested_session: str | None = None,
     claim_type: str = "source_stated",
+    child_safe: bool = False,
 ) -> Claim:
-    coach_only = (
+    coach_only = not child_safe and (
         review_state not in {"reviewed", "source_stated"}
         or rights_status not in {None, "provided"}
         or supplemental
@@ -523,6 +540,7 @@ def _claim(
             session_id and requested_session and session_id != requested_session
         ),
         coach_only=coach_only,
+        child_safe=child_safe,
     )
 
 
@@ -830,40 +848,194 @@ def _substitution_claims(
     if best is None or best[0] < 3:
         return ()
     card = best[1]
+    part_id = str(card.get("part_id"))
+    part_name = str(card.get("part_name"))
     relation_labels = {
-        "function_preserving": "function-preserving",
-        "function_approximating": "function-approximating",
-        "representation_only": "representation-only",
+        "function_preserving": "same function",
+        "function_approximating": "close function",
+        "representation_only": "looks-like idea",
     }
-    grouped: dict[str, list[str]] = defaultdict(list)
-    for edge in card.get("substitutes") or []:
-        grouped[str(edge["relation"])].append(
-            str(edge.get("to_part_id") or edge.get("to_label") or "")
-        )
-    options = []
-    for relation in (
-        "function_preserving",
-        "function_approximating",
-        "representation_only",
-    ):
-        values = grouped.get(relation) or []
-        if values:
-            options.append(f"{relation_labels[relation]}: {', '.join(values)}")
-    text = (
-        f"Substitutes for {card.get('part_id')} {card.get('part_name')} are "
-        "coach-only and not automatic; a coach must confirm. "
-        + " | ".join(options)
+    relation_order = {
+        "function_preserving": 0,
+        "function_approximating": 1,
+        "representation_only": 2,
+    }
+    edges = sorted(
+        card.get("substitutes") or [],
+        key=lambda edge: (
+            0 if edge.get("availability") == "in_curriculum" else 1,
+            relation_order.get(str(edge.get("relation")), 9),
+            str(edge.get("edge_id")),
+        ),
     )
-    return (
+    curriculum_edges = [
+        edge for edge in edges if edge.get("availability") == "in_curriculum"
+    ][:3]
+    replacement_edges = [
+        edge for edge in edges if edge.get("availability") != "in_curriculum"
+    ][: 3 if not curriculum_edges else 2]
+    edges = [*curriculum_edges, *replacement_edges]
+    if not edges:
+        return ()
+    citation = (f"part-card:{part_id}#substitutes",)
+    claims: list[Claim] = []
+    for edge in edges:
+        label = str(edge.get("to_label") or "").rstrip(".")
+        relation = relation_labels.get(str(edge.get("relation")), "part idea")
+        if edge.get("availability") == "in_curriculum":
+            quantities = edge.get("curriculum_quantities") or {}
+            available = []
+            for source, quantity in quantities.items():
+                if quantity:
+                    source_label = (
+                        "main build"
+                        if source == "main_inventory"
+                        else source
+                    )
+                    available.append(f"{source_label}: {quantity}")
+            source_text = ", ".join(available) or "in the curriculum"
+            text = (
+                f"Use {label} from the curriculum first "
+                f"({source_text}). It can replace {part_id} "
+                f"({relation})."
+            )
+            claim_type = "part_suggestion"
+        else:
+            text = (
+                f"If you don't have a curriculum part, try {label} as a "
+                f"replacement for {part_id} ({relation})."
+            )
+            claim_type = "replacement_part"
+        claims.append(
+            _claim(
+                text,
+                citation,
+                review_state="needs_review",
+                rights_status="pending",
+                supplemental=True,
+                claim_type=claim_type,
+                child_safe=True,
+            )
+        )
+    claims.append(
         _claim(
-            text,
-            (f"part-card:{card.get('part_id')}#substitutes",),
+            "Check with your coach before swapping parts. These are ideas, "
+            "not automatic substitutions.",
+            citation,
             review_state="needs_review",
             rights_status="pending",
             supplemental=True,
-            claim_type="substitution_option",
-        ),
+            claim_type="substitution_confirmation",
+            child_safe=True,
+        )
     )
+    return tuple(claims)
+
+
+def _part_list_claims(
+    bundle: AnswerBundle, query: str
+) -> tuple[Claim, ...]:
+    data = bundle.supplement_parts or {}
+    rows = data.get("rows") or []
+    if not rows:
+        return ()
+    lowered = query.lower()
+    names = sorted(
+        {
+            str(row.get("build_name") or "")
+            for row in rows
+            if row.get("build_name")
+        },
+        key=len,
+        reverse=True,
+    )
+    matched_name = next(
+        (name for name in names if name.lower() in lowered), None
+    )
+    matched_id = next(
+        (
+            str(row.get("build_id"))
+            for row in rows
+            if row.get("build_id")
+            and re.search(
+                rf"\b{re.escape(str(row.get('build_id')))}\b",
+                lowered,
+            )
+        ),
+        None,
+    )
+    if matched_name is None and matched_id is None:
+        return ()
+    build_rows = [
+        row
+        for row in rows
+        if (matched_name and row.get("build_name") == matched_name)
+        or (matched_id and row.get("build_id") == matched_id)
+    ]
+    if not build_rows:
+        return ()
+    indexed = list(enumerate(build_rows, start=1))
+
+    page_match = re.search(r"\bpage\s+(\d+)\b", lowered)
+    if page_match is not None:
+        wanted_page = int(page_match.group(1))
+
+        def _page_matches(value: Any) -> bool:
+            text = str(value or "")
+            span = re.match(r"^(\d+)(?:\s*[-–]\s*(\d+))?$", text)
+            if span is None:
+                return False
+            start = int(span.group(1))
+            end = int(span.group(2) or start)
+            return start <= wanted_page <= end
+
+        page_rows = [
+            (index, row)
+            for index, row in indexed
+            if _page_matches(row.get("page"))
+        ]
+        if page_rows:
+            indexed = page_rows
+
+    confident = [
+        (index, row)
+        for index, row in indexed
+        if row.get("confidence") in {"exact", "probable"}
+    ]
+    if confident:
+        indexed = confident
+
+    claims: list[Claim] = []
+    for index, row in indexed[:4]:
+        build_id = str(row.get("build_id") or matched_id or "")
+        citation = f"{build_id}#part-{index:03d}"
+        quantity = row.get("quantity")
+        quantity_text = f"{quantity}x " if quantity else ""
+        design_id = str(row.get("candidate_design_id") or "")
+        name = str(row.get("candidate_name") or "")
+        colour = str(row.get("candidate_colour") or "")
+        if design_id and re.match(r"^\d+", design_id):
+            detail = f"{design_id} {name}".strip()
+            if colour and colour not in {"-", "unknown"}:
+                detail = f"{detail} ({colour})"
+        else:
+            detail = "ask your coach to check the exact part"
+        text = (
+            f"{row.get('build_name')}: {quantity_text}"
+            f"{row.get('visual_piece')} — {detail}."
+        )
+        claims.append(
+            _claim(
+                text,
+                (citation,),
+                review_state="needs_review",
+                rights_status="pending",
+                supplemental=True,
+                claim_type="part_candidate",
+                child_safe=True,
+            )
+        )
+    return tuple(claims)
 
 
 def _generic_claims(
@@ -1076,6 +1248,7 @@ def _finalize(result: AnswerResult) -> AnswerResult:
                 "session_id": claim.session_id,
                 "cross_session": claim.cross_session,
                 "coach_only": claim.coach_only,
+                "child_safe": claim.child_safe,
             }
             for claim in result.claims
         ],
@@ -1154,6 +1327,24 @@ def answer_question(
                     status="answered",
                     confidence=0.9,
                     claims=substitution_claims,
+                    candidates=(),
+                    nearest_units=(),
+                    coach_text="",
+                    child_text="",
+                    internal_record={},
+                )
+            )
+
+    if intent.wants_parts and PART_LIST_PATTERN.search(query):
+        part_claims = _part_list_claims(active, query)
+        if part_claims:
+            return _finalize(
+                AnswerResult(
+                    query=query,
+                    audience=audience,
+                    status="answered",
+                    confidence=0.9,
+                    claims=part_claims,
                     candidates=(),
                     nearest_units=(),
                     coach_text="",

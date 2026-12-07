@@ -100,6 +100,24 @@
       }
     },
     {
+      "case_id": "substitute-curriculum-first-3010",
+      "kind": "substitute_edge",
+      "input": {
+        "edge_id": "3001-function_preserving-02"
+      },
+      "expect": {
+        "relation": "function_preserving",
+        "to_part_id": "3010",
+        "availability": "in_curriculum",
+        "availability_sources": [
+          "main_inventory",
+          "45345",
+          "45401"
+        ],
+        "requires_coach_confirmation": true
+      }
+    },
+    {
       "case_id": "verification-bobsled-nose-direction",
       "kind": "verification_check",
       "input": {

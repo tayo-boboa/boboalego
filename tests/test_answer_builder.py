@@ -309,21 +309,42 @@ class SubstitutionAnswerTests(unittest.TestCase):
             "What can replace 3001?", audience="coach", bundle=self.bundle
         )
         self.assertEqual(result.status, "answered")
-        self.assertEqual(len(result.claims), 1)
-        claim = result.claims[0]
-        self.assertEqual(claim.claim_type, "substitution_option")
-        self.assertTrue(claim.coach_only)
-        self.assertEqual(claim.review_state, "needs_review")
-        self.assertEqual(claim.rights_status, "pending")
-        self.assertIn("coach must confirm", claim.text)
-        self.assertIn("part-card:3001#substitutes", claim.citations)
+        claim_types = [claim.claim_type for claim in result.claims]
+        self.assertIn("part_suggestion", claim_types)
+        self.assertIn("replacement_part", claim_types)
+        self.assertEqual(claim_types[-1], "substitution_confirmation")
+        self.assertTrue(
+            all(
+                claim.citations == ("part-card:3001#substitutes",)
+                for claim in result.claims
+            )
+        )
+        self.assertTrue(any("curriculum first" in claim.text for claim in result.claims))
+        self.assertIn("Check with your coach", result.claims[-1].text)
+        for claim in result.claims:
+            self.assertTrue(claim.child_safe)
+            self.assertFalse(claim.coach_only)
+            self.assertEqual(claim.review_state, "needs_review")
+            self.assertEqual(claim.rights_status, "pending")
 
-    def test_child_substitution_is_not_exposed(self) -> None:
+    def test_child_substitution_suggests_curriculum_first(self) -> None:
         result = answer_question(
             "What can replace 3001?", audience="child", bundle=self.bundle
         )
-        self.assertEqual(result.child_text, "Not in the sources for this audience.")
-        self.assertTrue(all(claim.coach_only for claim in result.claims))
+        self.assertEqual(result.status, "answered")
+        self.assertNotEqual(
+            result.child_text, "Not in the sources for this audience."
+        )
+        self.assertIn("curriculum first", result.child_text)
+        self.assertIn("replacement", result.child_text)
+        self.assertNotIn("Supplement:", result.child_text)
+        self.assertNotIn("pending", result.child_text)
+        first_replacement = result.child_text.find("If you don't have")
+        first_curriculum = result.child_text.find("curriculum first")
+        self.assertGreaterEqual(first_curriculum, 0)
+        self.assertLess(first_curriculum, first_replacement)
+        self.assertTrue(all(claim.child_safe for claim in result.claims))
+        self.assertTrue(all(not claim.coach_only for claim in result.claims))
 
     def test_unknown_part_does_not_invent_a_substitute(self) -> None:
         result = answer_question(
@@ -335,6 +356,21 @@ class SubstitutionAnswerTests(unittest.TestCase):
                 for claim in result.claims
             )
         )
+
+    def test_child_can_get_a_build_part_list(self) -> None:
+        result = answer_question(
+            "What parts does The Fast Lane page 1 need?",
+            audience="child",
+            bundle=self.bundle,
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertIn("fast-lane#part-001", result.coach_text)
+        self.assertIn("67351", result.child_text)
+        self.assertIn("SPIKE hub", result.child_text)
+        self.assertNotIn("pending", result.child_text)
+        self.assertNotIn("Supplement:", result.child_text)
+        self.assertTrue(all(claim.child_safe for claim in result.claims))
+        self.assertTrue(all(not claim.coach_only for claim in result.claims))
 
 
 class SidecarRetrievalTests(unittest.TestCase):

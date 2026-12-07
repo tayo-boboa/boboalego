@@ -22,19 +22,29 @@ checks, and substitutes were therefore not answerable through retrieval.
   `approval_state=candidate`, sessionless with reason `supplemental`.
 - Chunk IDs are deterministic and derived from `record_id`, build/part row
   order, or `part-card:<part_id>#substitutes`.
-- `answer_question` adds a substitution intent. A part query returns a
-  `substitution_option` claim that names the part card and explicitly says a
-  coach must confirm. It never applies or recommends an automatic swap.
-- Child audiences never receive projected supplement claims, part candidates,
-  or substitute options.
-- Acceptance adds a five-question supplement-build golden set that runs through
-  the real answer builder and index.
+- `answer_question` adds a substitution intent. A part query returns
+  child-safe part suggestions in two ordered groups:
+  - curriculum parts first, with the main-inventory and 45345/45401 quantities
+    attached;
+  - replacement ideas only if no curriculum part fits.
+- Every suggestion still says a coach must confirm the swap; nothing applies
+  automatically.
+- Full guide prose, verification checks, and safety notes remain coach-only.
+  Children receive only the part IDs, names, quantities, and replacement
+  labels needed to choose a part.
+- A named-build part question returns a short child-safe part list, limited to
+  the most useful candidates, again without guide prose.
+- Acceptance adds a seven-question supplement-build golden set that runs
+  through the real answer builder and index, including child part-list and
+  substitution questions.
 
 ## Consequences
 
 - Build pages, part candidates, verification checks, safety notes, and
   substitute cards are retrievable by coaches with citations back to the
   sidecar record.
+- Children can ask for part replacements and receive curriculum-first,
+  coach-confirmed suggestions; full guide prose stays coach-only.
 - The answer path keeps core evidence ahead of supplement evidence and keeps
   child output clean.
 - Rebuilding the supplement corpus now requires the three sidecars. They are

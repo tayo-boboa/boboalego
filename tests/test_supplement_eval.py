@@ -21,10 +21,10 @@ class SupplementEvalTests(unittest.TestCase):
 
     def test_all_cases_pass(self) -> None:
         self.assertEqual(self.report["suite_id"], "supplement-build-qa-10")
-        self.assertEqual(self.report["cases"], 10)
+        self.assertEqual(self.report["cases"], 11)
         self.assertEqual(self.report["failed"], 0)
         self.assertEqual(self.report["failures"], [])
-        self.assertEqual(self.report["passed"], 10)
+        self.assertEqual(self.report["passed"], 11)
 
     def test_required_question_kinds_are_covered(self) -> None:
         kinds = {case["kind"] for case in self.suite["cases"]}

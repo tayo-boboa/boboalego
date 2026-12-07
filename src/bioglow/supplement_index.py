@@ -605,24 +605,39 @@ def build_substitution_chunks(
     }
     for card in substitutions.get("parts", []):
         part_id = str(card["part_id"])
-        grouped: dict[str, list[str]] = defaultdict(list)
+        grouped: dict[tuple[str, str], list[str]] = defaultdict(list)
         for edge in card.get("substitutes", []):
-            grouped[str(edge["relation"])].append(
+            bucket = (
+                "in_curriculum"
+                if edge.get("availability") == "in_curriculum"
+                else "replacement"
+            )
+            grouped[(bucket, str(edge["relation"]))].append(
                 str(edge.get("to_part_id") or edge.get("to_label") or "")
             )
         lines = [
             f"Part card {part_id} — {card.get('part_name')}",
             f"What it is: {card.get('what_it_is')}",
             f"Main role: {card.get('main_role')}",
-            "Substitute options:",
+            "Curriculum parts first:",
         ]
         for relation in relation_order:
-            options = grouped.get(relation) or []
-            lines.append(f"{relation_labels[relation]}: {_join_values(options)}")
+            options = grouped.get(("in_curriculum", relation)) or []
+            if options:
+                lines.append(
+                    f"{relation_labels[relation]}: {_join_values(options)}"
+                )
+        lines.append("Replacement ideas if none of those fit:")
+        for relation in relation_order:
+            options = grouped.get(("replacement", relation)) or []
+            if options:
+                lines.append(
+                    f"{relation_labels[relation]}: {_join_values(options)}"
+                )
         lines.extend(
             [
-                "A coach must confirm the substitute. No substitution is automatic; "
-                "fit, function, and rights are not approved.",
+                "A coach must confirm the substitute. No substitution is "
+                "automatic; fit, function, and rights are not approved.",
                 (
                     f"Review: {card.get('review_state')}; "
                     f"rights: {card.get('rights_status')}; coach-only"

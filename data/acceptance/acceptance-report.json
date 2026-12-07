@@ -1783,10 +1783,9 @@
     {
       "citations": [
         "fast-lane#part-001",
-        "fast-lane#part-009",
-        "CORPUS-010#tip-things-you-will-need"
+        "fast-lane#part-002"
       ],
-      "confidence": 1.0,
+      "confidence": 0.9,
       "failures": [],
       "id": "supplement-fast-lane-part",
       "passed": true,
@@ -1795,11 +1794,44 @@
     },
     {
       "citations": [
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
         "part-card:3001#substitutes"
       ],
       "confidence": 0.9,
       "failures": [],
       "id": "supplement-substitute-refusal",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
+    },
+    {
+      "citations": [
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes",
+        "part-card:3001#substitutes"
+      ],
+      "confidence": 0.9,
+      "failures": [],
+      "id": "supplement-substitute-child",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
+    },
+    {
+      "citations": [
+        "fast-lane#part-001",
+        "fast-lane#part-002"
+      ],
+      "confidence": 0.9,
+      "failures": [],
+      "id": "supplement-fast-lane-child-parts",
       "passed": true,
       "status": "answered",
       "suite": "supplement-build"
@@ -1839,8 +1871,8 @@
   },
   "schema_version": "1.0",
   "supplement_build": {
-    "passed": 5,
-    "questions": 5
+    "passed": 7,
+    "questions": 7
   },
   "supplement_semantics": {
     "book2_rows": 277,

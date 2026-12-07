@@ -7,9 +7,18 @@
   },
   "edges": [
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 0,
+        "main_inventory": 22
+      },
       "edge_id": "3001-function_preserving-01",
       "from_part_id": "3001",
       "from_part_name": "Brick 2 × 4",
@@ -26,9 +35,20 @@
       "to_part_id": "3003"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 5,
+        "45401": 2,
+        "main_inventory": 28
+      },
       "edge_id": "3001-function_preserving-02",
       "from_part_id": "3001",
       "from_part_name": "Brick 2 × 4",
@@ -45,9 +65,19 @@
       "to_part_id": "3010"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 2456 2 × 6 trimmed by a 2 × 2 gap (only if the overhang is supported).",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 2,
+        "main_inventory": 6
+      },
       "edge_id": "3001-function_preserving-03",
       "from_part_id": "3001",
       "from_part_name": "Brick 2 × 4",
@@ -64,9 +94,12 @@
       "to_part_id": "2456"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3001-function_approximating-01",
       "from_part_id": "3001",
       "from_part_name": "Brick 2 × 4",
@@ -83,9 +116,12 @@
       "to_part_id": "3002"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3001-function_approximating-02",
       "from_part_id": "3001",
       "from_part_name": "Brick 2 × 4",
@@ -102,9 +138,12 @@
       "to_part_id": "3009"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3001-representation_only-01",
       "from_part_id": "3001",
       "from_part_name": "Brick 2 × 4",
@@ -121,9 +160,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 6,
+        "45401": 0,
+        "main_inventory": 27
+      },
       "edge_id": "3010-function_preserving-01",
       "from_part_id": "3010",
       "from_part_name": "Brick 1 × 4",
@@ -140,9 +189,12 @@
       "to_part_id": "3004"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3010-function_preserving-02",
       "from_part_id": "3010",
       "from_part_name": "Brick 1 × 4",
@@ -159,9 +211,12 @@
       "to_part_id": "3622"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 3009 1 × 6 with two studs overhanging only if supported.",
+      "curriculum_quantities": {},
       "edge_id": "3010-function_preserving-03",
       "from_part_id": "3010",
       "from_part_name": "Brick 1 × 4",
@@ -178,9 +233,18 @@
       "to_part_id": "3009"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3003 2 × 2 rotated (changes width)",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 0,
+        "main_inventory": 22
+      },
       "edge_id": "3010-function_approximating-01",
       "from_part_id": "3010",
       "from_part_name": "Brick 1 × 4",
@@ -197,9 +261,12 @@
       "to_part_id": "3003"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3010-function_approximating-02",
       "from_part_id": "3010",
       "from_part_name": "Brick 1 × 4",
@@ -216,9 +283,12 @@
       "to_part_id": "3002"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3010-representation_only-01",
       "from_part_id": "3010",
       "from_part_name": "Brick 1 × 4",
@@ -235,9 +305,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3004-function_preserving-01",
       "from_part_id": "3004",
       "from_part_name": "Brick 1 × 2",
@@ -254,9 +327,12 @@
       "to_part_id": "3005"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 3622 1 × 3 with one stud overhang only if supported.",
+      "curriculum_quantities": {},
       "edge_id": "3004-function_preserving-02",
       "from_part_id": "3004",
       "from_part_name": "Brick 1 × 2",
@@ -273,9 +349,18 @@
       "to_part_id": "3622"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3003 2 × 2 (changes width)",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 0,
+        "main_inventory": 22
+      },
       "edge_id": "3004-function_approximating-01",
       "from_part_id": "3004",
       "from_part_name": "Brick 1 × 2",
@@ -292,9 +377,20 @@
       "to_part_id": "3003"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 5,
+        "45401": 2,
+        "main_inventory": 28
+      },
       "edge_id": "3004-function_approximating-02",
       "from_part_id": "3004",
       "from_part_name": "Brick 1 × 2",
@@ -311,9 +407,12 @@
       "to_part_id": "3010"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3004-representation_only-01",
       "from_part_id": "3004",
       "from_part_name": "Brick 1 × 2",
@@ -330,9 +429,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 6,
+        "45401": 0,
+        "main_inventory": 27
+      },
       "edge_id": "3003-function_preserving-01",
       "from_part_id": "3003",
       "from_part_name": "Brick 2 × 2",
@@ -349,9 +458,12 @@
       "to_part_id": "3004"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3003-function_preserving-02",
       "from_part_id": "3003",
       "from_part_name": "Brick 2 × 2",
@@ -368,9 +480,12 @@
       "to_part_id": "3005"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3003-function_approximating-01",
       "from_part_id": "3003",
       "from_part_name": "Brick 2 × 2",
@@ -387,9 +502,20 @@
       "to_part_id": "3002"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3010 1 × 4 rotated (changes footprint).",
+      "curriculum_quantities": {
+        "45345": 5,
+        "45401": 2,
+        "main_inventory": 28
+      },
       "edge_id": "3003-function_approximating-02",
       "from_part_id": "3003",
       "from_part_name": "Brick 2 × 2",
@@ -406,9 +532,12 @@
       "to_part_id": "3010"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3003-representation_only-01",
       "from_part_id": "3003",
       "from_part_name": "Brick 2 × 2",
@@ -425,9 +554,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "61332-function_preserving-01",
       "from_part_id": "61332",
       "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -444,9 +576,12 @@
       "to_part_id": "2780"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "6558 3L only if the extra length does not collide.",
+      "curriculum_quantities": {},
       "edge_id": "61332-function_preserving-02",
       "from_part_id": "61332",
       "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -463,9 +598,19 @@
       "to_part_id": "6558"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3673 frictionless pin plus a bush to add friction — changes the joint behaviour, so coach must confirm.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 24,
+        "main_inventory": 6
+      },
       "edge_id": "61332-function_approximating-01",
       "from_part_id": "61332",
       "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -482,9 +627,12 @@
       "to_part_id": "3673"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "61332-representation_only-01",
       "from_part_id": "61332",
       "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -501,9 +649,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "14704-function_preserving-01",
       "from_part_id": "14704",
       "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -520,9 +671,12 @@
       "to_part_id": "14418"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "14704-function_preserving-02",
       "from_part_id": "14704",
       "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -539,9 +693,12 @@
       "to_part_id": "14419"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "14704-function_approximating-01",
       "from_part_id": "14704",
       "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -558,9 +715,12 @@
       "to_part_id": "22890"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "14704-function_approximating-02",
       "from_part_id": "14704",
       "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -577,9 +737,12 @@
       "to_part_id": "3730"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "14704-representation_only-01",
       "from_part_id": "14704",
       "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -596,9 +759,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 2,
+        "main_inventory": 10
+      },
       "edge_id": "3020-function_preserving-01",
       "from_part_id": "3020",
       "from_part_name": "Plate 2 × 4",
@@ -615,9 +788,19 @@
       "to_part_id": "3022"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 4,
+        "main_inventory": 4
+      },
       "edge_id": "3020-function_preserving-02",
       "from_part_id": "3020",
       "from_part_name": "Plate 2 × 4",
@@ -634,9 +817,19 @@
       "to_part_id": "3021"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "two 3023 1 × 2s side by side (changes seam pattern).",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 6,
+        "main_inventory": 13
+      },
       "edge_id": "3020-function_preserving-03",
       "from_part_id": "3020",
       "from_part_name": "Plate 2 × 4",
@@ -653,9 +846,12 @@
       "to_part_id": "3023"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3795 2 × 6 with overhang only if supported",
+      "curriculum_quantities": {},
       "edge_id": "3020-function_approximating-01",
       "from_part_id": "3020",
       "from_part_name": "Plate 2 × 4",
@@ -672,9 +868,12 @@
       "to_part_id": "3795"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3020-function_approximating-02",
       "from_part_id": "3020",
       "from_part_name": "Plate 2 × 4",
@@ -691,9 +890,12 @@
       "to_part_id": "3034"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3020-representation_only-01",
       "from_part_id": "3020",
       "from_part_name": "Plate 2 × 4",
@@ -710,9 +912,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3023-function_preserving-01",
       "from_part_id": "3023",
       "from_part_name": "Plate 1 × 2",
@@ -729,9 +934,19 @@
       "to_part_id": "3024"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 3623 1 × 3 with one stud overhang if supported.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 6,
+        "main_inventory": 10
+      },
       "edge_id": "3023-function_preserving-02",
       "from_part_id": "3023",
       "from_part_name": "Plate 1 × 2",
@@ -748,9 +963,19 @@
       "to_part_id": "3623"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3022 2 × 2 (changes width).",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 2,
+        "main_inventory": 10
+      },
       "edge_id": "3023-function_approximating-01",
       "from_part_id": "3023",
       "from_part_name": "Plate 1 × 2",
@@ -767,9 +992,12 @@
       "to_part_id": "3022"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3023-representation_only-01",
       "from_part_id": "3023",
       "from_part_name": "Plate 1 × 2",
@@ -786,9 +1014,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "32803-function_preserving-01",
       "from_part_id": "32803",
       "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -805,9 +1036,12 @@
       "to_part_id": "24201"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "32803-function_preserving-02",
       "from_part_id": "32803",
       "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -824,9 +1058,12 @@
       "to_part_id": "13547"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3665 inverted slope (changes the curve profile).",
+      "curriculum_quantities": {},
       "edge_id": "32803-function_approximating-01",
       "from_part_id": "32803",
       "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -843,9 +1080,12 @@
       "to_part_id": "3665"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "32803-representation_only-01",
       "from_part_id": "32803",
       "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -862,9 +1102,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 6,
+        "main_inventory": 13
+      },
       "edge_id": "3623-function_preserving-01",
       "from_part_id": "3623",
       "from_part_name": "Plate 1 × 3",
@@ -881,9 +1131,12 @@
       "to_part_id": "3023"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 3710 1 × 4 with one stud overhang if supported.",
+      "curriculum_quantities": {},
       "edge_id": "3623-function_preserving-02",
       "from_part_id": "3623",
       "from_part_name": "Plate 1 × 3",
@@ -900,9 +1153,19 @@
       "to_part_id": "3710"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3022 2 × 2 (changes width).",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 2,
+        "main_inventory": 10
+      },
       "edge_id": "3623-function_approximating-01",
       "from_part_id": "3623",
       "from_part_name": "Plate 1 × 3",
@@ -919,9 +1182,12 @@
       "to_part_id": "3022"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3623-representation_only-01",
       "from_part_id": "3623",
       "from_part_name": "Plate 1 × 3",
@@ -938,9 +1204,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3069b-function_preserving-01",
       "from_part_id": "3069b",
       "from_part_name": "Tile 1 × 2 with Groove",
@@ -957,9 +1226,20 @@
       "to_part_id": "3070b"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 2431 1 × 4 with overhang only if supported.",
+      "curriculum_quantities": {
+        "45345": 5,
+        "45401": 2,
+        "main_inventory": 2
+      },
       "edge_id": "3069b-function_preserving-02",
       "from_part_id": "3069b",
       "from_part_name": "Tile 1 × 2 with Groove",
@@ -976,9 +1256,12 @@
       "to_part_id": "2431"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "a 1 × 2 plate (adds studs, changes the sliding surface).",
+      "curriculum_quantities": {},
       "edge_id": "3069b-function_approximating-01",
       "from_part_id": "3069b",
       "from_part_name": "Tile 1 × 2 with Groove",
@@ -995,9 +1278,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3069b-representation_only-01",
       "from_part_id": "3069b",
       "from_part_name": "Tile 1 × 2 with Groove",
@@ -1014,9 +1300,20 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 6,
+        "45401": 4,
+        "main_inventory": 9
+      },
       "edge_id": "2431-function_preserving-01",
       "from_part_id": "2431",
       "from_part_name": "Tile 1 × 4 with Groove",
@@ -1033,9 +1330,12 @@
       "to_part_id": "3069b"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "one 6636 1 × 6 with overhang only if supported.",
+      "curriculum_quantities": {},
       "edge_id": "2431-function_preserving-02",
       "from_part_id": "2431",
       "from_part_name": "Tile 1 × 4 with Groove",
@@ -1052,9 +1352,12 @@
       "to_part_id": "6636"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "2431-function_approximating-01",
       "from_part_id": "2431",
       "from_part_name": "Tile 1 × 4 with Groove",
@@ -1071,9 +1374,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "2431-representation_only-01",
       "from_part_id": "2431",
       "from_part_name": "Tile 1 × 4 with Groove",
@@ -1090,9 +1396,20 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 5,
+        "45401": 2,
+        "main_inventory": 2
+      },
       "edge_id": "4162-function_preserving-01",
       "from_part_id": "4162",
       "from_part_name": "Tile 1 × 8 with Groove",
@@ -1109,9 +1426,12 @@
       "to_part_id": "2431"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "4162-function_preserving-02",
       "from_part_id": "4162",
       "from_part_name": "Tile 1 × 8 with Groove",
@@ -1128,9 +1448,12 @@
       "to_part_id": "6636"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "4162-function_approximating-01",
       "from_part_id": "4162",
       "from_part_name": "Tile 1 × 8 with Groove",
@@ -1147,9 +1470,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "4162-representation_only-01",
       "from_part_id": "4162",
       "from_part_name": "Tile 1 × 8 with Groove",
@@ -1166,9 +1492,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "93273-function_preserving-01",
       "from_part_id": "93273",
       "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -1185,9 +1514,12 @@
       "to_part_id": "11477"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "93273-function_preserving-02",
       "from_part_id": "93273",
       "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -1204,9 +1536,18 @@
       "to_part_id": "61678"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "15068 curved 2 × 2 × 2/3 (changes footprint).",
+      "curriculum_quantities": {
+        "45345": 6,
+        "45401": 0,
+        "main_inventory": 0
+      },
       "edge_id": "93273-function_approximating-01",
       "from_part_id": "93273",
       "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -1223,9 +1564,12 @@
       "to_part_id": "15068"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "93273-representation_only-01",
       "from_part_id": "93273",
       "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -1242,9 +1586,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3040a (same shape, no pin) only if the pin is not used.",
+      "curriculum_quantities": {},
       "edge_id": "3040b-function_preserving-01",
       "from_part_id": "3040b",
       "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -1261,9 +1608,19 @@
       "to_part_id": "3040a"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 6,
+        "45401": 0,
+        "main_inventory": 4
+      },
       "edge_id": "3040b-function_approximating-01",
       "from_part_id": "3040b",
       "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -1280,9 +1637,12 @@
       "to_part_id": "4286"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3040b-function_approximating-02",
       "from_part_id": "3040b",
       "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -1299,9 +1659,12 @@
       "to_part_id": "60477"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3040b-representation_only-01",
       "from_part_id": "3040b",
       "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -1318,9 +1681,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "two 3040b 2 × 1 slopes if the seam is acceptable",
+      "curriculum_quantities": {
+        "45345": 6,
+        "45401": 0,
+        "main_inventory": 4
+      },
       "edge_id": "4286-function_preserving-01",
       "from_part_id": "4286",
       "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -1337,9 +1710,18 @@
       "to_part_id": "3040b"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 5,
+        "45401": 0,
+        "main_inventory": 0
+      },
       "edge_id": "4286-function_preserving-02",
       "from_part_id": "4286",
       "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -1356,9 +1738,12 @@
       "to_part_id": "3298"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3038 2 × 3 (changes width).",
+      "curriculum_quantities": {},
       "edge_id": "4286-function_approximating-01",
       "from_part_id": "4286",
       "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -1375,9 +1760,12 @@
       "to_part_id": "3038"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "4286-representation_only-01",
       "from_part_id": "4286",
       "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -1394,9 +1782,20 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 2,
+        "45401": 2,
+        "main_inventory": 2
+      },
       "edge_id": "91405-function_preserving-01",
       "from_part_id": "91405",
       "from_part_name": "Plate 16 × 16",
@@ -1413,9 +1812,19 @@
       "to_part_id": "92438"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 2,
+        "45401": 0,
+        "main_inventory": 3
+      },
       "edge_id": "91405-function_preserving-02",
       "from_part_id": "91405",
       "from_part_name": "Plate 16 × 16",
@@ -1432,9 +1841,12 @@
       "to_part_id": "41539"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "91405-function_approximating-01",
       "from_part_id": "91405",
       "from_part_name": "Plate 16 × 16",
@@ -1451,9 +1863,12 @@
       "to_part_id": "3811"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "91405-function_approximating-02",
       "from_part_id": "91405",
       "from_part_name": "Plate 16 × 16",
@@ -1470,9 +1885,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "91405-representation_only-01",
       "from_part_id": "91405",
       "from_part_name": "Plate 16 × 16",
@@ -1489,9 +1907,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 4,
+        "main_inventory": 2
+      },
       "edge_id": "41539-function_preserving-01",
       "from_part_id": "41539",
       "from_part_name": "Plate 8 × 8",
@@ -1508,9 +1936,20 @@
       "to_part_id": "3035"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 2,
+        "45401": 2,
+        "main_inventory": 2
+      },
       "edge_id": "41539-function_preserving-02",
       "from_part_id": "41539",
       "from_part_name": "Plate 8 × 8",
@@ -1527,9 +1966,12 @@
       "to_part_id": "92438"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "41539-function_approximating-01",
       "from_part_id": "41539",
       "from_part_name": "Plate 8 × 8",
@@ -1546,9 +1988,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "41539-representation_only-01",
       "from_part_id": "41539",
       "from_part_name": "Plate 8 × 8",
@@ -1565,9 +2010,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 2,
+        "45401": 0,
+        "main_inventory": 3
+      },
       "edge_id": "92438-function_preserving-01",
       "from_part_id": "92438",
       "from_part_name": "Plate 8 × 16",
@@ -1584,9 +2039,19 @@
       "to_part_id": "41539"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 2,
+        "45401": 0,
+        "main_inventory": 3
+      },
       "edge_id": "92438-function_preserving-02",
       "from_part_id": "92438",
       "from_part_name": "Plate 8 × 16",
@@ -1603,9 +2068,12 @@
       "to_part_id": "91405"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "92438-function_approximating-01",
       "from_part_id": "92438",
       "from_part_name": "Plate 8 × 16",
@@ -1622,9 +2090,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "92438-representation_only-01",
       "from_part_id": "92438",
       "from_part_name": "Plate 8 × 16",
@@ -1641,9 +2112,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "4274 1/2 pin plus a 1 × 1 plate with hole only if the anti-stud is not needed.",
+      "curriculum_quantities": {},
       "edge_id": "65826-function_preserving-01",
       "from_part_id": "65826",
       "from_part_name": "Technic Pin 1/2 with Anti-Stud",
@@ -1660,9 +2134,19 @@
       "to_part_id": "4274"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3673 2L pin through a 1 × 2 brick with pin hole — changes the standoff.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 24,
+        "main_inventory": 6
+      },
       "edge_id": "65826-function_approximating-01",
       "from_part_id": "65826",
       "from_part_name": "Technic Pin 1/2 with Anti-Stud",
@@ -1679,9 +2163,12 @@
       "to_part_id": "3673"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "65826-representation_only-01",
       "from_part_id": "65826",
       "from_part_name": "Technic Pin 1/2 with Anti-Stud",
@@ -1698,9 +2185,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "two 18942 1 × 2 racks end-to-end if the pitch aligns",
+      "curriculum_quantities": {},
       "edge_id": "3743-function_preserving-01",
       "from_part_id": "3743",
       "from_part_name": "Technic Gear Rack 1 × 4",
@@ -1717,9 +2207,12 @@
       "to_part_id": "18942"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3743-function_preserving-02",
       "from_part_id": "3743",
       "from_part_name": "Technic Gear Rack 1 × 4",
@@ -1736,9 +2229,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "a worm gear or a string-and-pulley linear drive — changes the mechanism.",
+      "curriculum_quantities": {},
       "edge_id": "3743-function_approximating-01",
       "from_part_id": "3743",
       "from_part_name": "Technic Gear Rack 1 × 4",
@@ -1755,9 +2251,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3743-representation_only-01",
       "from_part_id": "3743",
       "from_part_name": "Technic Gear Rack 1 × 4",
@@ -1774,9 +2273,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "32270-function_preserving-01",
       "from_part_id": "32270",
       "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -1793,9 +2295,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "18575 20t only if the spacing is adjusted.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 3,
+        "main_inventory": 3
+      },
       "edge_id": "32270-function_preserving-02",
       "from_part_id": "32270",
       "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -1812,9 +2324,12 @@
       "to_part_id": "18575"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "10928 8t or 32498 36t — changes the gear ratio and the learning outcome.",
+      "curriculum_quantities": {},
       "edge_id": "32270-function_approximating-01",
       "from_part_id": "32270",
       "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -1831,9 +2346,12 @@
       "to_part_id": "10928"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "32270-representation_only-01",
       "from_part_id": "32270",
       "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -1850,9 +2368,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "18575-function_preserving-01",
       "from_part_id": "18575",
       "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -1869,9 +2390,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "32270 12t only with spacing/ratio changes.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 3,
+        "main_inventory": 3
+      },
       "edge_id": "18575-function_preserving-02",
       "from_part_id": "18575",
       "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -1888,9 +2419,18 @@
       "to_part_id": "32270"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "46372 28t or 32498 36t — changes ratio.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 3,
+        "main_inventory": 0
+      },
       "edge_id": "18575-function_approximating-01",
       "from_part_id": "18575",
       "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -1907,9 +2447,12 @@
       "to_part_id": "46372"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "18575-representation_only-01",
       "from_part_id": "18575",
       "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -1926,9 +2469,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3647 8t if the axle/clutch fits.",
+      "curriculum_quantities": {},
       "edge_id": "10928-function_preserving-01",
       "from_part_id": "10928",
       "from_part_name": "Technic Gear 8 Tooth (Reinforced)",
@@ -1945,9 +2491,19 @@
       "to_part_id": "3647"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "32270 12t — changes ratio and spacing.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 3,
+        "main_inventory": 3
+      },
       "edge_id": "10928-function_approximating-01",
       "from_part_id": "10928",
       "from_part_name": "Technic Gear 8 Tooth (Reinforced)",
@@ -1964,9 +2520,12 @@
       "to_part_id": "32270"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "10928-representation_only-01",
       "from_part_id": "10928",
       "from_part_name": "Technic Gear 8 Tooth (Reinforced)",
@@ -1983,9 +2542,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "11214 if the pin/axle lengths match",
+      "curriculum_quantities": {},
       "edge_id": "65249-function_preserving-01",
       "from_part_id": "65249",
       "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -2002,9 +2564,19 @@
       "to_part_id": "11214"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "3749 if the friction is acceptable.",
+      "curriculum_quantities": {
+        "45345": 0,
+        "45401": 8,
+        "main_inventory": 6
+      },
       "edge_id": "65249-function_preserving-02",
       "from_part_id": "65249",
       "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -2021,9 +2593,12 @@
       "to_part_id": "3749"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "6628/43093 with friction — changes slip behaviour.",
+      "curriculum_quantities": {},
       "edge_id": "65249-function_approximating-01",
       "from_part_id": "65249",
       "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -2040,9 +2615,12 @@
       "to_part_id": "6628"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "65249-representation_only-01",
       "from_part_id": "65249",
       "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -2059,9 +2637,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3705-3706-3707-function_preserving-01",
       "from_part_id": "3705 / 3706 / 3707",
       "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -2078,9 +2659,19 @@
       "to_part_id": null
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "45345",
+        "45401"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 8,
+        "45401": 8,
+        "main_inventory": 0
+      },
       "edge_id": "3705-3706-3707-function_preserving-02",
       "from_part_id": "3705 / 3706 / 3707",
       "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -2097,9 +2688,12 @@
       "to_part_id": "32062"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "a shorter axle plus an axle connector — changes stiffness and length.",
+      "curriculum_quantities": {},
       "edge_id": "3705-3706-3707-function_approximating-01",
       "from_part_id": "3705 / 3706 / 3707",
       "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -2116,9 +2710,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3705-3706-3707-representation_only-01",
       "from_part_id": "3705 / 3706 / 3707",
       "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -2135,9 +2732,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3713-function_preserving-01",
       "from_part_id": "3713",
       "from_part_name": "Technic Bush",
@@ -2154,9 +2754,12 @@
       "to_part_id": "42798"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3713-function_preserving-02",
       "from_part_id": "3713",
       "from_part_name": "Technic Bush",
@@ -2173,9 +2776,12 @@
       "to_part_id": "32123"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "a 1L axle connector as a spacer — changes the profile.",
+      "curriculum_quantities": {},
       "edge_id": "3713-function_approximating-01",
       "from_part_id": "3713",
       "from_part_name": "Technic Bush",
@@ -2192,9 +2798,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3713-representation_only-01",
       "from_part_id": "3713",
       "from_part_name": "Technic Bush",
@@ -2211,9 +2820,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3700-3701-3894-function_preserving-01",
       "from_part_id": "3700 / 3701 / 3894",
       "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -2230,9 +2842,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3700-3701-3894-function_preserving-02",
       "from_part_id": "3700 / 3701 / 3894",
       "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -2249,9 +2864,12 @@
       "to_part_id": "5565"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "a standard brick plus a separate pin hole plate — changes rigidity.",
+      "curriculum_quantities": {},
       "edge_id": "3700-3701-3894-function_approximating-01",
       "from_part_id": "3700 / 3701 / 3894",
       "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -2268,9 +2886,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "3700-3701-3894-representation_only-01",
       "from_part_id": "3700 / 3701 / 3894",
       "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -2287,9 +2908,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "4032 if a plate height is acceptable",
+      "curriculum_quantities": {},
       "edge_id": "15535-function_preserving-01",
       "from_part_id": "15535",
       "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -2306,9 +2930,19 @@
       "to_part_id": "4032"
     },
     {
+      "availability": "in_curriculum",
+      "availability_sources": [
+        "main_inventory",
+        "45345"
+      ],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {
+        "45345": 3,
+        "45401": 0,
+        "main_inventory": 5
+      },
       "edge_id": "15535-function_preserving-02",
       "from_part_id": "15535",
       "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -2325,9 +2959,12 @@
       "to_part_id": "60474"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "15535-function_approximating-01",
       "from_part_id": "15535",
       "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -2344,9 +2981,12 @@
       "to_part_id": "14769"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "15535-representation_only-01",
       "from_part_id": "15535",
       "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -2363,9 +3003,12 @@
       "to_part_id": null
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "2460 if a plate height is acceptable.",
+      "curriculum_quantities": {},
       "edge_id": "49153-function_preserving-01",
       "from_part_id": "49153",
       "from_part_name": "Tile Special 2 × 2 with Top Pin",
@@ -2382,9 +3025,12 @@
       "to_part_id": "2460"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": "11203 inverted tile plus a pin — changes the stack height.",
+      "curriculum_quantities": {},
       "edge_id": "49153-function_approximating-01",
       "from_part_id": "49153",
       "from_part_name": "Tile Special 2 × 2 with Top Pin",
@@ -2401,9 +3047,12 @@
       "to_part_id": "11203"
     },
     {
+      "availability": "replacement",
+      "availability_sources": [],
       "claim_type": "derived",
       "confidence": "B",
       "constraints": null,
+      "curriculum_quantities": {},
       "edge_id": "49153-representation_only-01",
       "from_part_id": "49153",
       "from_part_name": "Tile Special 2 × 2 with Top Pin",
@@ -2435,9 +3084,11 @@
         "3010"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 3,
       "main_role": "Highest-quantity part (50 pieces) across seven colours. Builds terrain masses, creature bodies, park structures, and the heavy base of the lift-research device. Its 2 × 4 footprint is the standard \"one module\" that most other bricks align to.",
       "part_id": "3001",
       "part_name": "Brick 2 × 4",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -2447,9 +3098,18 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 0,
+            "main_inventory": 22
+          },
           "edge_id": "3001-function_preserving-01",
           "from_part_id": "3001",
           "from_part_name": "Brick 2 × 4",
@@ -2466,9 +3126,20 @@
           "to_part_id": "3003"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 5,
+            "45401": 2,
+            "main_inventory": 28
+          },
           "edge_id": "3001-function_preserving-02",
           "from_part_id": "3001",
           "from_part_name": "Brick 2 × 4",
@@ -2485,9 +3156,19 @@
           "to_part_id": "3010"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 2456 2 × 6 trimmed by a 2 × 2 gap (only if the overhang is supported).",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 2,
+            "main_inventory": 6
+          },
           "edge_id": "3001-function_preserving-03",
           "from_part_id": "3001",
           "from_part_name": "Brick 2 × 4",
@@ -2504,9 +3185,12 @@
           "to_part_id": "2456"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3001-function_approximating-01",
           "from_part_id": "3001",
           "from_part_name": "Brick 2 × 4",
@@ -2523,9 +3207,12 @@
           "to_part_id": "3002"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3001-function_approximating-02",
           "from_part_id": "3001",
           "from_part_name": "Brick 2 × 4",
@@ -2542,9 +3229,12 @@
           "to_part_id": "3009"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3001-representation_only-01",
           "from_part_id": "3001",
           "from_part_name": "Brick 2 × 4",
@@ -2575,9 +3265,11 @@
         "3622"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "28 pieces in four colours. Long walls, rails, creature limbs, roof edges, and the long sides of the lift base. It is the main \"reach\" brick where a 2 × 4 would be too wide.",
       "part_id": "3010",
       "part_name": "Brick 1 × 4",
+      "replacement_substitute_count": 4,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -2587,9 +3279,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 6,
+            "45401": 0,
+            "main_inventory": 27
+          },
           "edge_id": "3010-function_preserving-01",
           "from_part_id": "3010",
           "from_part_name": "Brick 1 × 4",
@@ -2606,9 +3308,12 @@
           "to_part_id": "3004"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3010-function_preserving-02",
           "from_part_id": "3010",
           "from_part_name": "Brick 1 × 4",
@@ -2625,9 +3330,12 @@
           "to_part_id": "3622"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 3009 1 × 6 with two studs overhanging only if supported.",
+          "curriculum_quantities": {},
           "edge_id": "3010-function_preserving-03",
           "from_part_id": "3010",
           "from_part_name": "Brick 1 × 4",
@@ -2644,9 +3352,18 @@
           "to_part_id": "3009"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3003 2 × 2 rotated (changes width)",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 0,
+            "main_inventory": 22
+          },
           "edge_id": "3010-function_approximating-01",
           "from_part_id": "3010",
           "from_part_name": "Brick 1 × 4",
@@ -2663,9 +3380,12 @@
           "to_part_id": "3003"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3010-function_approximating-02",
           "from_part_id": "3010",
           "from_part_name": "Brick 1 × 4",
@@ -2682,9 +3402,12 @@
           "to_part_id": "3002"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3010-representation_only-01",
           "from_part_id": "3010",
           "from_part_name": "Brick 1 × 4",
@@ -2715,9 +3438,11 @@
         "3622"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "27 pieces across five colours, including 14 dark brown. Fills gaps, offsets courses, makes thin walls, and builds small creature details and plant stems.",
       "part_id": "3004",
       "part_name": "Brick 1 × 2",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -2727,9 +3452,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3004-function_preserving-01",
           "from_part_id": "3004",
           "from_part_name": "Brick 1 × 2",
@@ -2746,9 +3474,12 @@
           "to_part_id": "3005"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 3622 1 × 3 with one stud overhang only if supported.",
+          "curriculum_quantities": {},
           "edge_id": "3004-function_preserving-02",
           "from_part_id": "3004",
           "from_part_name": "Brick 1 × 2",
@@ -2765,9 +3496,18 @@
           "to_part_id": "3622"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3003 2 × 2 (changes width)",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 0,
+            "main_inventory": 22
+          },
           "edge_id": "3004-function_approximating-01",
           "from_part_id": "3004",
           "from_part_name": "Brick 1 × 2",
@@ -2784,9 +3524,20 @@
           "to_part_id": "3003"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 5,
+            "45401": 2,
+            "main_inventory": 28
+          },
           "edge_id": "3004-function_approximating-02",
           "from_part_id": "3004",
           "from_part_name": "Brick 1 × 2",
@@ -2803,9 +3554,12 @@
           "to_part_id": "3010"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3004-representation_only-01",
           "from_part_id": "3004",
           "from_part_name": "Brick 1 × 2",
@@ -2835,9 +3589,11 @@
         "3005"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "22 pieces across six colours. Corners, pillars, creature joints, planters, and the transition between 2 × 4 masses and 1 × 2 details.",
       "part_id": "3003",
       "part_name": "Brick 2 × 2",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -2847,9 +3603,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 6,
+            "45401": 0,
+            "main_inventory": 27
+          },
           "edge_id": "3003-function_preserving-01",
           "from_part_id": "3003",
           "from_part_name": "Brick 2 × 2",
@@ -2866,9 +3632,12 @@
           "to_part_id": "3004"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3003-function_preserving-02",
           "from_part_id": "3003",
           "from_part_name": "Brick 2 × 2",
@@ -2885,9 +3654,12 @@
           "to_part_id": "3005"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3003-function_approximating-01",
           "from_part_id": "3003",
           "from_part_name": "Brick 2 × 2",
@@ -2904,9 +3676,20 @@
           "to_part_id": "3002"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3010 1 × 4 rotated (changes footprint).",
+          "curriculum_quantities": {
+            "45345": 5,
+            "45401": 2,
+            "main_inventory": 28
+          },
           "edge_id": "3003-function_approximating-02",
           "from_part_id": "3003",
           "from_part_name": "Brick 2 × 2",
@@ -2923,9 +3706,12 @@
           "to_part_id": "3010"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3003-representation_only-01",
           "from_part_id": "3003",
           "from_part_name": "Brick 2 × 2",
@@ -2956,9 +3742,11 @@
         "6558"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "20 black pins. Holds the lift-research frame, the scissor arms, the motor mount, and the hub/sensor frame. This is the highest-quantity Technic part in the main build and the one most likely to be lost.",
       "part_id": "61332",
       "part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -2968,9 +3756,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "61332-function_preserving-01",
           "from_part_id": "61332",
           "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -2987,9 +3778,12 @@
           "to_part_id": "2780"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "6558 3L only if the extra length does not collide.",
+          "curriculum_quantities": {},
           "edge_id": "61332-function_preserving-02",
           "from_part_id": "61332",
           "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -3006,9 +3800,19 @@
           "to_part_id": "6558"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3673 frictionless pin plus a bush to add friction — changes the joint behaviour, so coach must confirm.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 24,
+            "main_inventory": 6
+          },
           "edge_id": "61332-function_approximating-01",
           "from_part_id": "61332",
           "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -3025,9 +3829,12 @@
           "to_part_id": "3673"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "61332-representation_only-01",
           "from_part_id": "61332",
           "from_part_name": "Technic Pin with Friction Ridges, Lengthwise with Stop",
@@ -3058,9 +3865,11 @@
         "3730"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 0,
       "main_role": "13 light bluish gray pieces. The main articulation joint for creature limbs, tails, and the organic parts of the park. Pairs with 22890 / 14417 / 14419 towball plates.",
       "part_id": "14704",
       "part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
+      "replacement_substitute_count": 5,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3070,9 +3879,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "14704-function_preserving-01",
           "from_part_id": "14704",
           "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -3089,9 +3901,12 @@
           "to_part_id": "14418"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "14704-function_preserving-02",
           "from_part_id": "14704",
           "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -3108,9 +3923,12 @@
           "to_part_id": "14419"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "14704-function_approximating-01",
           "from_part_id": "14704",
           "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -3127,9 +3945,12 @@
           "to_part_id": "22890"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "14704-function_approximating-02",
           "from_part_id": "14704",
           "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -3146,9 +3967,12 @@
           "to_part_id": "3730"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "14704-representation_only-01",
           "from_part_id": "14704",
           "from_part_name": "Plate Special 1 × 2 5.9 mm Centre Side Towball Socket",
@@ -3179,9 +4003,11 @@
         "3795"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 3,
       "main_role": "13 pieces across six colours. Layers, offsets, rooflines, creature undersides, and the thin top surface of the lift base.",
       "part_id": "3020",
       "part_name": "Plate 2 × 4",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3191,9 +4017,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 2,
+            "main_inventory": 10
+          },
           "edge_id": "3020-function_preserving-01",
           "from_part_id": "3020",
           "from_part_name": "Plate 2 × 4",
@@ -3210,9 +4046,19 @@
           "to_part_id": "3022"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 4,
+            "main_inventory": 4
+          },
           "edge_id": "3020-function_preserving-02",
           "from_part_id": "3020",
           "from_part_name": "Plate 2 × 4",
@@ -3229,9 +4075,19 @@
           "to_part_id": "3021"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "two 3023 1 × 2s side by side (changes seam pattern).",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 6,
+            "main_inventory": 13
+          },
           "edge_id": "3020-function_preserving-03",
           "from_part_id": "3020",
           "from_part_name": "Plate 2 × 4",
@@ -3248,9 +4104,12 @@
           "to_part_id": "3023"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3795 2 × 6 with overhang only if supported",
+          "curriculum_quantities": {},
           "edge_id": "3020-function_approximating-01",
           "from_part_id": "3020",
           "from_part_name": "Plate 2 × 4",
@@ -3267,9 +4126,12 @@
           "to_part_id": "3795"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3020-function_approximating-02",
           "from_part_id": "3020",
           "from_part_name": "Plate 2 × 4",
@@ -3286,9 +4148,12 @@
           "to_part_id": "3034"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3020-representation_only-01",
           "from_part_id": "3020",
           "from_part_name": "Plate 2 × 4",
@@ -3318,9 +4183,11 @@
         "3710"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "13 pieces across five colours. Fine offsets, clip backing, thin trim, and the small steps around the lift and the creatures.",
       "part_id": "3023",
       "part_name": "Plate 1 × 2",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3330,9 +4197,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3023-function_preserving-01",
           "from_part_id": "3023",
           "from_part_name": "Plate 1 × 2",
@@ -3349,9 +4219,19 @@
           "to_part_id": "3024"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 3623 1 × 3 with one stud overhang if supported.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 6,
+            "main_inventory": 10
+          },
           "edge_id": "3023-function_preserving-02",
           "from_part_id": "3023",
           "from_part_name": "Plate 1 × 2",
@@ -3368,9 +4248,19 @@
           "to_part_id": "3623"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3022 2 × 2 (changes width).",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 2,
+            "main_inventory": 10
+          },
           "edge_id": "3023-function_approximating-01",
           "from_part_id": "3023",
           "from_part_name": "Plate 1 × 2",
@@ -3387,9 +4277,12 @@
           "to_part_id": "3022"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3023-representation_only-01",
           "from_part_id": "3023",
           "from_part_name": "Plate 1 × 2",
@@ -3419,9 +4312,11 @@
         "42022"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 0,
       "main_role": "12 pieces across four colours. Makes the undersides of creature bodies, root arches, and the \"lifted\" edges of terrain. It is the main inverted-curve vocabulary piece.",
       "part_id": "32803",
       "part_name": "Brick Curved Inverted 2 × 2 × 2/3",
+      "replacement_substitute_count": 4,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3431,9 +4326,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "32803-function_preserving-01",
           "from_part_id": "32803",
           "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -3450,9 +4348,12 @@
           "to_part_id": "24201"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "32803-function_preserving-02",
           "from_part_id": "32803",
           "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -3469,9 +4370,12 @@
           "to_part_id": "13547"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3665 inverted slope (changes the curve profile).",
+          "curriculum_quantities": {},
           "edge_id": "32803-function_approximating-01",
           "from_part_id": "32803",
           "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -3488,9 +4392,12 @@
           "to_part_id": "3665"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "32803-representation_only-01",
           "from_part_id": "32803",
           "from_part_name": "Brick Curved Inverted 2 × 2 × 2/3",
@@ -3519,9 +4426,11 @@
         "3710"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "10 pieces across three colours. Bridges a 1 × 2 gap, offsets a course by one stud, and makes thin ledges.",
       "part_id": "3623",
       "part_name": "Plate 1 × 3",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3531,9 +4440,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 6,
+            "main_inventory": 13
+          },
           "edge_id": "3623-function_preserving-01",
           "from_part_id": "3623",
           "from_part_name": "Plate 1 × 3",
@@ -3550,9 +4469,12 @@
           "to_part_id": "3023"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 3710 1 × 4 with one stud overhang if supported.",
+          "curriculum_quantities": {},
           "edge_id": "3623-function_preserving-02",
           "from_part_id": "3623",
           "from_part_name": "Plate 1 × 3",
@@ -3569,9 +4491,19 @@
           "to_part_id": "3710"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3022 2 × 2 (changes width).",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 2,
+            "main_inventory": 10
+          },
           "edge_id": "3623-function_approximating-01",
           "from_part_id": "3623",
           "from_part_name": "Plate 1 × 3",
@@ -3588,9 +4520,12 @@
           "to_part_id": "3022"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3623-representation_only-01",
           "from_part_id": "3623",
           "from_part_name": "Plate 1 × 3",
@@ -3621,9 +4556,11 @@
         "87079"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "9 pieces across four colours. Finishes surfaces, makes the smooth track for the rack gear, and gives the clean \"top layer\" to creature and park surfaces.",
       "part_id": "3069b",
       "part_name": "Tile 1 × 2 with Groove",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3633,9 +4570,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3069b-function_preserving-01",
           "from_part_id": "3069b",
           "from_part_name": "Tile 1 × 2 with Groove",
@@ -3652,9 +4592,20 @@
           "to_part_id": "3070b"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 2431 1 × 4 with overhang only if supported.",
+          "curriculum_quantities": {
+            "45345": 5,
+            "45401": 2,
+            "main_inventory": 2
+          },
           "edge_id": "3069b-function_preserving-02",
           "from_part_id": "3069b",
           "from_part_name": "Tile 1 × 2 with Groove",
@@ -3671,9 +4622,12 @@
           "to_part_id": "2431"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "a 1 × 2 plate (adds studs, changes the sliding surface).",
+          "curriculum_quantities": {},
           "edge_id": "3069b-function_approximating-01",
           "from_part_id": "3069b",
           "from_part_name": "Tile 1 × 2 with Groove",
@@ -3690,9 +4644,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3069b-representation_only-01",
           "from_part_id": "3069b",
           "from_part_name": "Tile 1 × 2 with Groove",
@@ -3721,9 +4678,11 @@
         "87079"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "2 pieces (light bluish gray). Long smooth runs, the rack track, and the top of the lift base.",
       "part_id": "2431",
       "part_name": "Tile 1 × 4 with Groove",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3733,9 +4692,20 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 6,
+            "45401": 4,
+            "main_inventory": 9
+          },
           "edge_id": "2431-function_preserving-01",
           "from_part_id": "2431",
           "from_part_name": "Tile 1 × 4 with Groove",
@@ -3752,9 +4722,12 @@
           "to_part_id": "3069b"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "one 6636 1 × 6 with overhang only if supported.",
+          "curriculum_quantities": {},
           "edge_id": "2431-function_preserving-02",
           "from_part_id": "2431",
           "from_part_name": "Tile 1 × 4 with Groove",
@@ -3771,9 +4744,12 @@
           "to_part_id": "6636"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "2431-function_approximating-01",
           "from_part_id": "2431",
           "from_part_name": "Tile 1 × 4 with Groove",
@@ -3790,9 +4766,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "2431-representation_only-01",
           "from_part_id": "2431",
           "from_part_name": "Tile 1 × 4 with Groove",
@@ -3821,9 +4800,11 @@
         "87079"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "4 pieces (white, green). Long smooth runs on the lift and the park surfaces.",
       "part_id": "4162",
       "part_name": "Tile 1 × 8 with Groove",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3833,9 +4814,20 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 5,
+            "45401": 2,
+            "main_inventory": 2
+          },
           "edge_id": "4162-function_preserving-01",
           "from_part_id": "4162",
           "from_part_name": "Tile 1 × 8 with Groove",
@@ -3852,9 +4844,12 @@
           "to_part_id": "2431"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "4162-function_preserving-02",
           "from_part_id": "4162",
           "from_part_name": "Tile 1 × 8 with Groove",
@@ -3871,9 +4866,12 @@
           "to_part_id": "6636"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "4162-function_approximating-01",
           "from_part_id": "4162",
           "from_part_name": "Tile 1 × 8 with Groove",
@@ -3890,9 +4888,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "4162-representation_only-01",
           "from_part_id": "4162",
           "from_part_name": "Tile 1 × 8 with Groove",
@@ -3922,9 +4923,11 @@
         "61678"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "8 pieces (white, red, dark pink). Organic body curves, tails, plant stems, and the soft edges of the park.",
       "part_id": "93273",
       "part_name": "Brick Curved 4 × 1 Double, No Studs",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -3934,9 +4937,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "93273-function_preserving-01",
           "from_part_id": "93273",
           "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -3953,9 +4959,12 @@
           "to_part_id": "11477"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "93273-function_preserving-02",
           "from_part_id": "93273",
           "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -3972,9 +4981,18 @@
           "to_part_id": "61678"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "15068 curved 2 × 2 × 2/3 (changes footprint).",
+          "curriculum_quantities": {
+            "45345": 6,
+            "45401": 0,
+            "main_inventory": 0
+          },
           "edge_id": "93273-function_approximating-01",
           "from_part_id": "93273",
           "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -3991,9 +5009,12 @@
           "to_part_id": "15068"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "93273-representation_only-01",
           "from_part_id": "93273",
           "from_part_name": "Brick Curved 4 × 1 Double, No Studs",
@@ -4023,9 +5044,11 @@
         "60477"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "4 pieces (dark green). Roof edges, root slopes, and the angled parts of the terrain.",
       "part_id": "3040b",
       "part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4035,9 +5058,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3040a (same shape, no pin) only if the pin is not used.",
+          "curriculum_quantities": {},
           "edge_id": "3040b-function_preserving-01",
           "from_part_id": "3040b",
           "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -4054,9 +5080,19 @@
           "to_part_id": "3040a"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 6,
+            "45401": 0,
+            "main_inventory": 4
+          },
           "edge_id": "3040b-function_approximating-01",
           "from_part_id": "3040b",
           "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -4073,9 +5109,12 @@
           "to_part_id": "4286"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3040b-function_approximating-02",
           "from_part_id": "3040b",
           "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -4092,9 +5131,12 @@
           "to_part_id": "60477"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3040b-representation_only-01",
           "from_part_id": "3040b",
           "from_part_name": "Brick Sloped 45° 2 × 1 with Bottom Pin",
@@ -4123,9 +5165,11 @@
         "4287"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "4 pieces (green, dark orange). Gentle roof/terrain slopes and plant forms.",
       "part_id": "4286",
       "part_name": "Brick Sloped 33° 3 × 1",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4135,9 +5179,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "two 3040b 2 × 1 slopes if the seam is acceptable",
+          "curriculum_quantities": {
+            "45345": 6,
+            "45401": 0,
+            "main_inventory": 4
+          },
           "edge_id": "4286-function_preserving-01",
           "from_part_id": "4286",
           "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -4154,9 +5208,18 @@
           "to_part_id": "3040b"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 5,
+            "45401": 0,
+            "main_inventory": 0
+          },
           "edge_id": "4286-function_preserving-02",
           "from_part_id": "4286",
           "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -4173,9 +5236,12 @@
           "to_part_id": "3298"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3038 2 × 3 (changes width).",
+          "curriculum_quantities": {},
           "edge_id": "4286-function_approximating-01",
           "from_part_id": "4286",
           "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -4192,9 +5258,12 @@
           "to_part_id": "3038"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "4286-representation_only-01",
           "from_part_id": "4286",
           "from_part_name": "Brick Sloped 33° 3 × 1",
@@ -4223,9 +5292,11 @@
         "92438"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "3 pieces (tan, green). The large ground planes of the park and the base of the lift.",
       "part_id": "91405",
       "part_name": "Plate 16 × 16",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4235,9 +5306,20 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 2,
+            "45401": 2,
+            "main_inventory": 2
+          },
           "edge_id": "91405-function_preserving-01",
           "from_part_id": "91405",
           "from_part_name": "Plate 16 × 16",
@@ -4254,9 +5336,19 @@
           "to_part_id": "92438"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 2,
+            "45401": 0,
+            "main_inventory": 3
+          },
           "edge_id": "91405-function_preserving-02",
           "from_part_id": "91405",
           "from_part_name": "Plate 16 × 16",
@@ -4273,9 +5365,12 @@
           "to_part_id": "41539"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "91405-function_approximating-01",
           "from_part_id": "91405",
           "from_part_name": "Plate 16 × 16",
@@ -4292,9 +5387,12 @@
           "to_part_id": "3811"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "91405-function_approximating-02",
           "from_part_id": "91405",
           "from_part_name": "Plate 16 × 16",
@@ -4311,9 +5409,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "91405-representation_only-01",
           "from_part_id": "91405",
           "from_part_name": "Plate 16 × 16",
@@ -4342,9 +5443,11 @@
         "92438"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "3 pieces (tan, lime). Mid-size ground and platform modules.",
       "part_id": "41539",
       "part_name": "Plate 8 × 8",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4354,9 +5457,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 4,
+            "main_inventory": 2
+          },
           "edge_id": "41539-function_preserving-01",
           "from_part_id": "41539",
           "from_part_name": "Plate 8 × 8",
@@ -4373,9 +5486,20 @@
           "to_part_id": "3035"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 2,
+            "45401": 2,
+            "main_inventory": 2
+          },
           "edge_id": "41539-function_preserving-02",
           "from_part_id": "41539",
           "from_part_name": "Plate 8 × 8",
@@ -4392,9 +5516,12 @@
           "to_part_id": "92438"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "41539-function_approximating-01",
           "from_part_id": "41539",
           "from_part_name": "Plate 8 × 8",
@@ -4411,9 +5538,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "41539-representation_only-01",
           "from_part_id": "41539",
           "from_part_name": "Plate 8 × 8",
@@ -4441,9 +5571,11 @@
         "91405"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "2 pieces (green). Long ground/platform modules.",
       "part_id": "92438",
       "part_name": "Plate 8 × 16",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4453,9 +5585,19 @@
       },
       "substitutes": [
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 2,
+            "45401": 0,
+            "main_inventory": 3
+          },
           "edge_id": "92438-function_preserving-01",
           "from_part_id": "92438",
           "from_part_name": "Plate 8 × 16",
@@ -4472,9 +5614,19 @@
           "to_part_id": "41539"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 2,
+            "45401": 0,
+            "main_inventory": 3
+          },
           "edge_id": "92438-function_preserving-02",
           "from_part_id": "92438",
           "from_part_name": "Plate 8 × 16",
@@ -4491,9 +5643,12 @@
           "to_part_id": "91405"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "92438-function_approximating-01",
           "from_part_id": "92438",
           "from_part_name": "Plate 8 × 16",
@@ -4510,9 +5665,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "92438-representation_only-01",
           "from_part_id": "92438",
           "from_part_name": "Plate 8 × 16",
@@ -4542,9 +5700,11 @@
         "4274"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "8 bright-green pieces. The bridge between the studded System shell and the Technic lift frame. The build text explicitly uses four of these to mount the motor to studs.",
       "part_id": "65826",
       "part_name": "Technic Pin 1/2 with Anti-Stud",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4554,9 +5714,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "4274 1/2 pin plus a 1 × 1 plate with hole only if the anti-stud is not needed.",
+          "curriculum_quantities": {},
           "edge_id": "65826-function_preserving-01",
           "from_part_id": "65826",
           "from_part_name": "Technic Pin 1/2 with Anti-Stud",
@@ -4573,9 +5736,19 @@
           "to_part_id": "4274"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3673 2L pin through a 1 × 2 brick with pin hole — changes the standoff.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 24,
+            "main_inventory": 6
+          },
           "edge_id": "65826-function_approximating-01",
           "from_part_id": "65826",
           "from_part_name": "Technic Pin 1/2 with Anti-Stud",
@@ -4592,9 +5765,12 @@
           "to_part_id": "3673"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "65826-representation_only-01",
           "from_part_id": "65826",
           "from_part_name": "Technic Pin 1/2 with Anti-Stud",
@@ -4624,9 +5800,11 @@
         "64781"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 0,
       "main_role": "2 white pieces. The heart of the lift-research device: the rack slides on a rail and is driven by the 12t/20t/8t gear train to raise and lower the scissor.",
       "part_id": "3743",
       "part_name": "Technic Gear Rack 1 × 4",
+      "replacement_substitute_count": 4,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4636,9 +5814,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "two 18942 1 × 2 racks end-to-end if the pitch aligns",
+          "curriculum_quantities": {},
           "edge_id": "3743-function_preserving-01",
           "from_part_id": "3743",
           "from_part_name": "Technic Gear Rack 1 × 4",
@@ -4655,9 +5836,12 @@
           "to_part_id": "18942"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3743-function_preserving-02",
           "from_part_id": "3743",
           "from_part_name": "Technic Gear Rack 1 × 4",
@@ -4674,9 +5858,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "a worm gear or a string-and-pulley linear drive — changes the mechanism.",
+          "curriculum_quantities": {},
           "edge_id": "3743-function_approximating-01",
           "from_part_id": "3743",
           "from_part_name": "Technic Gear Rack 1 × 4",
@@ -4693,9 +5880,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3743-representation_only-01",
           "from_part_id": "3743",
           "from_part_name": "Technic Gear Rack 1 × 4",
@@ -4726,9 +5916,11 @@
         "46372"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "3 black gears. The motor-side gear in the lift gear train; the build text calls it the \"middle-sized gear\".",
       "part_id": "32270",
       "part_name": "Technic Gear 12 Tooth Double Bevel",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4738,9 +5930,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "32270-function_preserving-01",
           "from_part_id": "32270",
           "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -4757,9 +5952,19 @@
           "to_part_id": null
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "18575 20t only if the spacing is adjusted.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 3,
+            "main_inventory": 3
+          },
           "edge_id": "32270-function_preserving-02",
           "from_part_id": "32270",
           "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -4776,9 +5981,12 @@
           "to_part_id": "18575"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "10928 8t or 32498 36t — changes the gear ratio and the learning outcome.",
+          "curriculum_quantities": {},
           "edge_id": "32270-function_approximating-01",
           "from_part_id": "32270",
           "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -4795,9 +6003,12 @@
           "to_part_id": "10928"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "32270-representation_only-01",
           "from_part_id": "32270",
           "from_part_name": "Technic Gear 12 Tooth Double Bevel",
@@ -4827,9 +6038,11 @@
         "46372"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 2,
       "main_role": "3 tan gears. The large transfer gear between the motor gear and the 8t/rack; the build text calls it the \"largest gear in this group\".",
       "part_id": "18575",
       "part_name": "Technic Gear 20 Tooth Double Bevel",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4839,9 +6052,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "18575-function_preserving-01",
           "from_part_id": "18575",
           "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -4858,9 +6074,19 @@
           "to_part_id": null
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "32270 12t only with spacing/ratio changes.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 3,
+            "main_inventory": 3
+          },
           "edge_id": "18575-function_preserving-02",
           "from_part_id": "18575",
           "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -4877,9 +6103,18 @@
           "to_part_id": "32270"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "46372 28t or 32498 36t — changes ratio.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 3,
+            "main_inventory": 0
+          },
           "edge_id": "18575-function_approximating-01",
           "from_part_id": "18575",
           "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -4896,9 +6131,12 @@
           "to_part_id": "46372"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "18575-representation_only-01",
           "from_part_id": "18575",
           "from_part_name": "Technic Gear 20 Tooth Double Bevel",
@@ -4927,9 +6165,11 @@
         "3647"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "1 dark-gray gear. The small gear on the 3L axle in the 1 × 3 Technic brick; it meshes with the 20t and completes the motor→rack train.",
       "part_id": "10928",
       "part_name": "Technic Gear 8 Tooth (Reinforced)",
+      "replacement_substitute_count": 2,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -4939,9 +6179,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3647 8t if the axle/clutch fits.",
+          "curriculum_quantities": {},
           "edge_id": "10928-function_preserving-01",
           "from_part_id": "10928",
           "from_part_name": "Technic Gear 8 Tooth (Reinforced)",
@@ -4958,9 +6201,19 @@
           "to_part_id": "3647"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "32270 12t — changes ratio and spacing.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 3,
+            "main_inventory": 3
+          },
           "edge_id": "10928-function_approximating-01",
           "from_part_id": "10928",
           "from_part_name": "Technic Gear 8 Tooth (Reinforced)",
@@ -4977,9 +6230,12 @@
           "to_part_id": "32270"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "10928-representation_only-01",
           "from_part_id": "10928",
           "from_part_name": "Technic Gear 8 Tooth (Reinforced)",
@@ -5008,9 +6264,11 @@
         "6628"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "1 white piece. Connects the 12t motor gear to the motor's axle hole; the build text uses it as the \"white 3L axle/pin combo with a 2L axle side\".",
       "part_id": "65249",
       "part_name": "Technic Axle Pin 3L (2L Axle Side)",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -5020,9 +6278,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "11214 if the pin/axle lengths match",
+          "curriculum_quantities": {},
           "edge_id": "65249-function_preserving-01",
           "from_part_id": "65249",
           "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -5039,9 +6300,19 @@
           "to_part_id": "11214"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "3749 if the friction is acceptable.",
+          "curriculum_quantities": {
+            "45345": 0,
+            "45401": 8,
+            "main_inventory": 6
+          },
           "edge_id": "65249-function_preserving-02",
           "from_part_id": "65249",
           "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -5058,9 +6329,12 @@
           "to_part_id": "3749"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "6628/43093 with friction — changes slip behaviour.",
+          "curriculum_quantities": {},
           "edge_id": "65249-function_approximating-01",
           "from_part_id": "65249",
           "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -5077,9 +6351,12 @@
           "to_part_id": "6628"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "65249-representation_only-01",
           "from_part_id": "65249",
           "from_part_name": "Technic Axle Pin 3L (2L Axle Side)",
@@ -5111,9 +6388,11 @@
         "60485"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "2 each (black/red/black). The lift gear train and scissor pivots; the 3L axle (`4519`) is the short one, and these are the longer spans.",
       "part_id": "3705 / 3706 / 3707",
       "part_name": "Technic Axles 4 / 6 / 8",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -5123,9 +6402,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3705-3706-3707-function_preserving-01",
           "from_part_id": "3705 / 3706 / 3707",
           "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -5142,9 +6424,19 @@
           "to_part_id": null
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "45345",
+            "45401"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 8,
+            "45401": 8,
+            "main_inventory": 0
+          },
           "edge_id": "3705-3706-3707-function_preserving-02",
           "from_part_id": "3705 / 3706 / 3707",
           "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -5161,9 +6453,12 @@
           "to_part_id": "32062"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "a shorter axle plus an axle connector — changes stiffness and length.",
+          "curriculum_quantities": {},
           "edge_id": "3705-3706-3707-function_approximating-01",
           "from_part_id": "3705 / 3706 / 3707",
           "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -5180,9 +6475,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3705-3706-3707-representation_only-01",
           "from_part_id": "3705 / 3706 / 3707",
           "from_part_name": "Technic Axles 4 / 6 / 8",
@@ -5211,9 +6509,11 @@
         "6590"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 0,
       "main_role": "2 red bushes. Axle retention in the lift gear train and scissor pivots.",
       "part_id": "3713",
       "part_name": "Technic Bush",
+      "replacement_substitute_count": 4,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -5223,9 +6523,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3713-function_preserving-01",
           "from_part_id": "3713",
           "from_part_name": "Technic Bush",
@@ -5242,9 +6545,12 @@
           "to_part_id": "42798"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3713-function_preserving-02",
           "from_part_id": "3713",
           "from_part_name": "Technic Bush",
@@ -5261,9 +6567,12 @@
           "to_part_id": "32123"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "a 1L axle connector as a spacer — changes the profile.",
+          "curriculum_quantities": {},
           "edge_id": "3713-function_approximating-01",
           "from_part_id": "3713",
           "from_part_name": "Technic Bush",
@@ -5280,9 +6589,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3713-representation_only-01",
           "from_part_id": "3713",
           "from_part_name": "Technic Bush",
@@ -5313,9 +6625,11 @@
         "6541"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 0,
       "main_role": "2 + 2 + 2 pieces. The studded-to-Technic transition: they hold the gear-train axles, the motor mount, and the scissor frame while still connecting to System bricks.",
       "part_id": "3700 / 3701 / 3894",
       "part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
+      "replacement_substitute_count": 4,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -5325,9 +6639,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3700-3701-3894-function_preserving-01",
           "from_part_id": "3700 / 3701 / 3894",
           "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -5344,9 +6661,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3700-3701-3894-function_preserving-02",
           "from_part_id": "3700 / 3701 / 3894",
           "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -5363,9 +6683,12 @@
           "to_part_id": "5565"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "a standard brick plus a separate pin hole plate — changes rigidity.",
+          "curriculum_quantities": {},
           "edge_id": "3700-3701-3894-function_approximating-01",
           "from_part_id": "3700 / 3701 / 3894",
           "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -5382,9 +6705,12 @@
           "to_part_id": null
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "3700-3701-3894-representation_only-01",
           "from_part_id": "3700 / 3701 / 3894",
           "from_part_name": "Technic Bricks 1 × 2 / 1 × 4 / 1 × 6",
@@ -5413,9 +6739,11 @@
         "60474"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 1,
       "main_role": "2 white pieces. A smooth pivot/axle pass-through on the lift and the creature joints.",
       "part_id": "15535",
       "part_name": "Tile Special Round 2 × 2 with Hole",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -5425,9 +6753,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "4032 if a plate height is acceptable",
+          "curriculum_quantities": {},
           "edge_id": "15535-function_preserving-01",
           "from_part_id": "15535",
           "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -5444,9 +6775,19 @@
           "to_part_id": "4032"
         },
         {
+          "availability": "in_curriculum",
+          "availability_sources": [
+            "main_inventory",
+            "45345"
+          ],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {
+            "45345": 3,
+            "45401": 0,
+            "main_inventory": 5
+          },
           "edge_id": "15535-function_preserving-02",
           "from_part_id": "15535",
           "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -5463,9 +6804,12 @@
           "to_part_id": "60474"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "15535-function_approximating-01",
           "from_part_id": "15535",
           "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -5482,9 +6826,12 @@
           "to_part_id": "14769"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "15535-representation_only-01",
           "from_part_id": "15535",
           "from_part_name": "Tile Special Round 2 × 2 with Hole",
@@ -5513,9 +6860,11 @@
         "2460"
       ],
       "confidence": "B",
+      "curriculum_substitute_count": 0,
       "main_role": "2 light bluish gray pieces. The lift's stacked pivot/connection points.",
       "part_id": "49153",
       "part_name": "Tile Special 2 × 2 with Top Pin",
+      "replacement_substitute_count": 3,
       "review_state": "needs_review",
       "rights_status": "pending",
       "source_ref": {
@@ -5525,9 +6874,12 @@
       },
       "substitutes": [
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "2460 if a plate height is acceptable.",
+          "curriculum_quantities": {},
           "edge_id": "49153-function_preserving-01",
           "from_part_id": "49153",
           "from_part_name": "Tile Special 2 × 2 with Top Pin",
@@ -5544,9 +6896,12 @@
           "to_part_id": "2460"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": "11203 inverted tile plus a pin — changes the stack height.",
+          "curriculum_quantities": {},
           "edge_id": "49153-function_approximating-01",
           "from_part_id": "49153",
           "from_part_name": "Tile Special 2 × 2 with Top Pin",
@@ -5563,9 +6918,12 @@
           "to_part_id": "11203"
         },
         {
+          "availability": "replacement",
+          "availability_sources": [],
           "claim_type": "derived",
           "confidence": "B",
           "constraints": null,
+          "curriculum_quantities": {},
           "edge_id": "49153-representation_only-01",
           "from_part_id": "49153",
           "from_part_name": "Tile Special 2 × 2 with Top Pin",
@@ -5596,6 +6954,8 @@
   "schema_version": "1.0",
   "summary": {
     "edges": 127,
+    "edges_in_curriculum": 38,
+    "edges_replacement": 89,
     "edges_with_design_id": 82,
     "function_approximating": 38,
     "function_preserving": 59,
