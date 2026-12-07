@@ -34,7 +34,25 @@ PART_CSVS = tuple(
 REGISTRY_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-registry.json"
 PAGES_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-pages.json"
 PARTS_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-parts.json"
+SUBSTITUTIONS_OUTPUT = ROOT / "data" / "ontology" / "part-substitutions.json"
+SUBSTITUTION_DOSSIER = (
+    ROOT / "docs" / "research" / "2026-12-06-supplement-build-parts-and-substitutes.md"
+)
 SCHEMA_VERSION = "1.0"
+
+CONFIDENCE_BANDS = {
+    "exact": ("answer", 0.90),
+    "probable": ("candidate_high", 0.70),
+    "uncertain": ("candidate", 0.50),
+    "unresolved": ("below_threshold", 0.30),
+    "n/a": ("not_applicable", 0.0),
+}
+
+
+def confidence_band(value: str | None) -> tuple[str | None, float | None]:
+    if not value:
+        return None, None
+    return CONFIDENCE_BANDS.get(str(value).lower(), (None, None))
 
 BOTH_BOOK_B = "45401_BI_BK2_V143_6324972.pdf"
 PAGE_HEADING = re.compile(r"^#{2,3}\s+Page\s+(\d+)\s*[—\-–:]\s*(.*)$", re.M)
@@ -213,6 +231,8 @@ def _page_candidates(
                 "candidate_name": str(row.get("candidate_name") or ""),
                 "candidate_colour": str(row.get("candidate_colour") or ""),
                 "confidence": str(row.get("confidence") or ""),
+                "confidence_band": confidence_band(row.get("confidence"))[0],
+                "confidence_score": confidence_band(row.get("confidence"))[1],
                 "note": str(row.get("note") or ""),
                 "scope": "build" if build_level else "page",
             }
@@ -410,6 +430,8 @@ def _pieces(text: str) -> list[dict[str, Any]]:
                 "candidate_name": None,
                 "candidate_colour": None,
                 "confidence": None,
+                "confidence_band": None,
+                "confidence_score": None,
                 "unresolved_reason": None,
             }
         )
@@ -564,6 +586,9 @@ def _record(
             piece["candidate_name"] = match["candidate_name"]
             piece["candidate_colour"] = match["candidate_colour"]
             piece["confidence"] = match["confidence"]
+            piece["confidence_band"], piece["confidence_score"] = confidence_band(
+                match["confidence"]
+            )
         else:
             piece["unresolved_reason"] = "no_candidate_match_on_page"
     orientation = _orientation(orientation_text)
@@ -843,6 +868,7 @@ def build_parts() -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     for row in _PART_ROWS:
         build_name = str(row.get("build") or "")
+        band, score = confidence_band(row.get("confidence"))
         rows.append(
             {
                 "build_id": build_by_name.get(build_name),
@@ -854,6 +880,8 @@ def build_parts() -> dict[str, Any]:
                 "candidate_name": row.get("candidate_name"),
                 "candidate_colour": row.get("candidate_colour"),
                 "confidence": row.get("confidence"),
+                "confidence_band": band,
+                "confidence_score": score,
                 "note": row.get("note"),
                 "claim_type": "derived",
                 "review_state": "needs_review",
@@ -879,6 +907,16 @@ def build_parts() -> dict[str, Any]:
             "probable": sum(1 for row in rows if row["confidence"] == "probable"),
             "uncertain": sum(1 for row in rows if row["confidence"] == "uncertain"),
             "unresolved": sum(1 for row in rows if row["confidence"] == "unresolved"),
+            "bands": {
+                band: sum(1 for row in rows if row["confidence_band"] == band)
+                for band in (
+                    "answer",
+                    "candidate_high",
+                    "candidate",
+                    "below_threshold",
+                    "not_applicable",
+                )
+            },
             "rights_approved": 0,
         },
         "boundaries": {
@@ -892,6 +930,137 @@ def build_parts() -> dict[str, Any]:
 _PART_ROWS = load_part_rows()
 
 
+CARD_HEADING = re.compile(r"^### 7\.(\d+)\s+(.+?)\s+—\s+(.+)$", re.M)
+SUBSTITUTE_LINE = re.compile(
+    r"^\s*-\s*\*(Function-preserving|Function-approximating|Representation-only):\*\s*(.+)$",
+    re.I,
+)
+DESIGN_ID = re.compile(r"\b(\d{4,6}[a-z0-9]*)\b", re.I)
+
+
+def _card_field(body: str, label: str) -> str:
+    match = re.search(
+        rf"\*\*{re.escape(label)}:\*\*\s*(.*?)(?=\n- \*\*|\n### |\Z)",
+        body,
+        re.S,
+    )
+    return " ".join(match.group(1).split()) if match else ""
+
+
+def build_substitutions() -> dict[str, Any]:
+    text = SUBSTITUTION_DOSSIER.read_text(encoding="utf-8")
+    matches = list(CARD_HEADING.finditer(text))
+    parts: list[dict[str, Any]] = []
+    edges: list[dict[str, Any]] = []
+    for index, match in enumerate(matches):
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        body = text[start:end]
+        card_number = match.group(1)
+        part_id = match.group(2).strip()
+        part_name = match.group(3).strip()
+        confidence_text = _card_field(body, "Confidence")
+        confidence = "B" if "B" in confidence_text else confidence_text
+        substitutes_match = re.search(
+            r"\*\*Substitutes:\*\*\s*(.*?)(?=\n- \*\*Confidence:|\n### |\Z)",
+            body,
+            re.S,
+        )
+        substitutes_text = substitutes_match.group(1) if substitutes_match else ""
+        card_edges: list[dict[str, Any]] = []
+        for line in substitutes_text.splitlines():
+            line_match = SUBSTITUTE_LINE.match(line)
+            if line_match is None:
+                continue
+            label, phrases = line_match.group(1), line_match.group(2)
+            relation = {
+                "function-preserving": "function_preserving",
+                "function-approximating": "function_approximating",
+                "representation-only": "representation_only",
+            }[label.lower()]
+            for phrase_index, phrase in enumerate(
+                (part.strip() for part in phrases.split(";") if part.strip()),
+                start=1,
+            ):
+                design_match = DESIGN_ID.search(phrase)
+                substitute_id = design_match.group(1) if design_match else None
+                constraints = (
+                    phrase
+                    if re.search(r"\b(only if|changes|if)\b", phrase, re.I)
+                    else None
+                )
+                edge = {
+                    "edge_id": f"{re.sub(r'[^a-z0-9]+', '-', part_id.lower())}-{relation}-{phrase_index:02d}",
+                    "from_part_id": part_id,
+                    "from_part_name": part_name,
+                    "to_part_id": substitute_id,
+                    "to_label": phrase,
+                    "relation": relation,
+                    "constraints": constraints,
+                    "confidence": confidence,
+                    "requires_coach_confirmation": True,
+                    "claim_type": "derived",
+                    "review_state": "needs_review",
+                    "rights_status": "pending",
+                    "source_ref": {
+                        "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md",
+                        "card": f"7.{card_number}",
+                        "heading": f"{part_id} — {part_name}",
+                    },
+                }
+                card_edges.append(edge)
+                edges.append(edge)
+        parts.append(
+            {
+                "part_id": part_id,
+                "part_name": part_name,
+                "what_it_is": _card_field(body, "What it is"),
+                "main_role": _card_field(body, "Main role"),
+                "supplement_role": _card_field(body, "Supplement role"),
+                "comparable_design_ids": sorted(
+                    set(DESIGN_ID.findall(_card_field(body, "Comparable LEGO parts")))
+                ),
+                "substitutes": card_edges,
+                "confidence": confidence,
+                "claim_type": "derived",
+                "review_state": "needs_review",
+                "rights_status": "pending",
+                "source_ref": {
+                    "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md",
+                    "card": f"7.{card_number}",
+                    "heading": f"{part_id} — {part_name}",
+                },
+            }
+        )
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "artifact_id": "part-substitutions",
+        "parts": parts,
+        "edges": edges,
+        "summary": {
+            "parts": len(parts),
+            "edges": len(edges),
+            "function_preserving": sum(
+                1 for edge in edges if edge["relation"] == "function_preserving"
+            ),
+            "function_approximating": sum(
+                1 for edge in edges if edge["relation"] == "function_approximating"
+            ),
+            "representation_only": sum(
+                1 for edge in edges if edge["relation"] == "representation_only"
+            ),
+            "edges_with_design_id": sum(1 for edge in edges if edge["to_part_id"]),
+            "rights_approved": 0,
+        },
+        "boundaries": {
+            "review": "Every substitute edge is needs_review.",
+            "confirmation": "No substitution is automatic; a coach must confirm.",
+            "rights": "Every edge is rights_status=pending.",
+        },
+    }
+
+
+
 def write_json(document: dict[str, Any], path: Path) -> None:
     Path(path).write_text(
         json.dumps(document, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
@@ -903,13 +1072,16 @@ def main() -> int:
     registry = build_registry()
     pages = build_pages()
     parts = build_parts()
+    substitutions = build_substitutions()
     write_json(registry, REGISTRY_OUTPUT)
     write_json(pages, PAGES_OUTPUT)
     write_json(parts, PARTS_OUTPUT)
+    write_json(substitutions, SUBSTITUTIONS_OUTPUT)
     print(
         f"wrote {REGISTRY_OUTPUT}: {registry['summary']}\n"
         f"wrote {PAGES_OUTPUT}: {pages['summary']}\n"
-        f"wrote {PARTS_OUTPUT}: {parts['summary']}"
+        f"wrote {PARTS_OUTPUT}: {parts['summary']}\n"
+        f"wrote {SUBSTITUTIONS_OUTPUT}: {substitutions['summary']}"
     )
     return 0
 

@@ -13,11 +13,14 @@ from bioglow.build_guide_semantics import (  # noqa: E402
     build_pages,
     build_parts,
     build_registry,
+    build_substitutions,
+    confidence_band,
 )
 
 REGISTRY = REPO_ROOT / "data" / "ontology" / "supplement-build-registry.json"
 PAGES = REPO_ROOT / "data" / "ontology" / "supplement-build-pages.json"
 PARTS = REPO_ROOT / "data" / "ontology" / "supplement-build-parts.json"
+SUBSTITUTIONS = REPO_ROOT / "data" / "ontology" / "part-substitutions.json"
 
 TARGET_IDS = {
     "high-tech-playground",
@@ -228,6 +231,34 @@ class PageSemanticsTests(unittest.TestCase):
                             page["record_id"],
                         )
 
+    def test_page_pieces_and_candidates_carry_bands(self) -> None:
+        expected = {
+            "exact": ("answer", 0.90),
+            "probable": ("candidate_high", 0.70),
+            "uncertain": ("candidate", 0.50),
+            "unresolved": ("below_threshold", 0.30),
+            "n/a": ("not_applicable", 0.0),
+        }
+        for build in self.data["builds"]:
+            for page in build["pages"]:
+                for piece in page["pieces_needed"]:
+                    if piece["confidence"]:
+                        self.assertEqual(
+                            (piece["confidence_band"], piece["confidence_score"]),
+                            expected[piece["confidence"]],
+                            page["record_id"],
+                        )
+                for candidate in page["part_candidates"]:
+                    if candidate["confidence"]:
+                        self.assertEqual(
+                            (
+                                candidate["confidence_band"],
+                                candidate["confidence_score"],
+                            ),
+                            expected[candidate["confidence"]],
+                            page["record_id"],
+                        )
+
 
 class PartsAndDeterminismTests(unittest.TestCase):
     @classmethod
@@ -247,6 +278,40 @@ class PartsAndDeterminismTests(unittest.TestCase):
             self.assertEqual(row["review_state"], "needs_review")
             self.assertEqual(row["rights_status"], "pending")
 
+    def test_confidence_bands_map_one_to_one(self) -> None:
+        self.assertEqual(confidence_band("exact"), ("answer", 0.90))
+        self.assertEqual(confidence_band("probable"), ("candidate_high", 0.70))
+        self.assertEqual(confidence_band("uncertain"), ("candidate", 0.50))
+        self.assertEqual(confidence_band("unresolved"), ("below_threshold", 0.30))
+        self.assertEqual(confidence_band(None), (None, None))
+
+    def test_part_rows_carry_matching_confidence_bands(self) -> None:
+        expected = {
+            "exact": ("answer", 0.90),
+            "probable": ("candidate_high", 0.70),
+            "uncertain": ("candidate", 0.50),
+            "unresolved": ("below_threshold", 0.30),
+            "n/a": ("not_applicable", 0.0),
+        }
+        for row in self.parts["rows"]:
+            self.assertEqual(
+                (row["confidence_band"], row["confidence_score"]),
+                expected[row["confidence"]],
+                row["visual_piece"],
+            )
+
+    def test_part_summary_band_counts(self) -> None:
+        self.assertEqual(
+            self.parts["summary"]["bands"],
+            {
+                "answer": 457,
+                "candidate_high": 629,
+                "candidate": 38,
+                "below_threshold": 59,
+                "not_applicable": 2,
+            },
+        )
+
     def test_registry_and_parts_are_deterministic(self) -> None:
         self.assertEqual(
             json.dumps(build_registry(), sort_keys=True),
@@ -264,6 +329,81 @@ class PartsAndDeterminismTests(unittest.TestCase):
         self.assertEqual(
             json.dumps(first, sort_keys=True),
             json.dumps(second, sort_keys=True),
+        )
+
+
+class SubstitutionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.data = json.loads(SUBSTITUTIONS.read_text(encoding="utf-8"))
+        cls.parts = {part["part_id"]: part for part in cls.data["parts"]}
+
+    def test_summary_counts(self) -> None:
+        summary = self.data["summary"]
+        self.assertEqual(summary["parts"], 30)
+        self.assertEqual(summary["edges"], 127)
+        self.assertEqual(summary["function_preserving"], 59)
+        self.assertEqual(summary["function_approximating"], 38)
+        self.assertEqual(summary["representation_only"], 30)
+        self.assertEqual(summary["edges_with_design_id"], 82)
+        self.assertEqual(summary["rights_approved"], 0)
+
+    def test_every_part_card_is_present(self) -> None:
+        self.assertEqual(len(self.parts), 30)
+        self.assertTrue(all(part["part_id"] for part in self.data["parts"]))
+        self.assertEqual(
+            len({part["part_id"] for part in self.data["parts"]}),
+            len(self.data["parts"]),
+        )
+
+    def test_every_edge_is_coach_gated_and_unapproved(self) -> None:
+        self.assertEqual(len(self.data["edges"]), 127)
+        for edge in self.data["edges"]:
+            self.assertTrue(edge["requires_coach_confirmation"], edge["edge_id"])
+            self.assertEqual(edge["claim_type"], "derived")
+            self.assertEqual(edge["review_state"], "needs_review")
+            self.assertEqual(edge["rights_status"], "pending")
+            self.assertIn(
+                edge["relation"],
+                {
+                    "function_preserving",
+                    "function_approximating",
+                    "representation_only",
+                },
+            )
+
+    def test_all_three_relation_types_are_covered(self) -> None:
+        relations = {edge["relation"] for edge in self.data["edges"]}
+        self.assertEqual(
+            relations,
+            {
+                "function_preserving",
+                "function_approximating",
+                "representation_only",
+            },
+        )
+
+    def test_design_id_edges_are_only_physical_parts(self) -> None:
+        for edge in self.data["edges"]:
+            if edge["relation"] == "representation_only":
+                self.assertIsNone(edge["to_part_id"], edge["edge_id"])
+            if edge["to_part_id"]:
+                self.assertRegex(edge["to_part_id"], r"^\d{4,6}[a-z0-9]*$")
+
+    def test_card_edges_match_global_edges(self) -> None:
+        card_edges = [
+            edge for part in self.data["parts"] for edge in part["substitutes"]
+        ]
+        self.assertEqual(len(card_edges), len(self.data["edges"]))
+        self.assertEqual(
+            {edge["edge_id"] for edge in card_edges},
+            {edge["edge_id"] for edge in self.data["edges"]},
+        )
+
+    def test_substitutions_are_deterministic(self) -> None:
+        self.assertEqual(
+            json.dumps(build_substitutions(), sort_keys=True),
+            json.dumps(build_substitutions(), sort_keys=True),
         )
 
 
