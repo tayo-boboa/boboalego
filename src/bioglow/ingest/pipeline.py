@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from bioglow.config import Settings
+from bioglow.index_projection import chunk_id_hash, project_chunks
 from bioglow.ingest.chunk import CHUNKER_VERSION, chunk_all, normalize_text
 from bioglow.ingest.embed import Embedder, FastEmbedEmbedder
 from bioglow.ingest.pdf import (
@@ -496,7 +497,7 @@ class Pipeline:
         return StageReport("embed", "ok", 0, len(context.documents), 0, 0)
 
     def _stage_index(self, context: _Context, resume: bool) -> StageReport:
-        chunks = self._selected_chunks(context.documents)
+        chunks = project_chunks(self._selected_chunks(context.documents))
         if not chunks:
             context.failures.append(Failure("*", "index", "no chunks to index"))
             return StageReport("index", "failed", 0, len(context.documents), 0, 1)
@@ -540,6 +541,7 @@ class Pipeline:
                     "fts_count": stats.fts_count,
                     "duplicate_vectors": stats.duplicate_vectors,
                     "ids": context.index_ids,
+                    "chunk_id_hash": chunk_id_hash(context.index_ids),
                 }
             )
             for document in context.documents:

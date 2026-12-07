@@ -172,14 +172,14 @@ class ComplementaryCoverageTests(unittest.TestCase):
             summary={},
         )
 
-    def test_default_statuses_are_explicit(self) -> None:
+    def test_approved_statuses_are_explicit(self) -> None:
         coverage = build_complementary_coverage(self.register, self.units)
 
         self.assertEqual(
             {family.status for family in coverage.families},
-            {"needs_review"},
+            {"covered"},
         )
-        self.assertEqual(coverage.summary["snapshot_status_counts"]["needs_review"], 7)
+        self.assertEqual(coverage.summary["snapshot_status_counts"]["covered"], 7)
         self.assertEqual(coverage.summary["snapshot_status_counts"]["not_applicable"], 2)
         self.assertEqual(
             {
@@ -189,9 +189,9 @@ class ComplementaryCoverageTests(unittest.TestCase):
             },
             {"XLR-005-S001", "XLR-006-S001"},
         )
-        self.assertEqual(coverage.summary["unit_status_counts"]["needs_review"], 63)
+        self.assertEqual(coverage.summary["unit_status_counts"]["covered"], 63)
         self.assertEqual(coverage.summary["crosswalk_status_counts"]["not_applicable"], 63)
-        self.assertEqual(coverage.summary["family_status_counts"]["needs_review"], 6)
+        self.assertEqual(coverage.summary["family_status_counts"]["covered"], 6)
 
     def test_unavailable_snapshot_propagates(self) -> None:
         register, units = self.single_family_fixture(snapshot={"http_status": 500})
@@ -328,7 +328,7 @@ class ComplementaryCoverageTests(unittest.TestCase):
     ) -> None:
         old_register = load_source_register(EXTENDED_REGISTER_PATH)
         self.assertEqual(old_register.schema_version, "1.0")
-        self.assertEqual(len(old_register.sources), 57)
+        self.assertEqual(len(old_register.sources), 74)
         self.assertEqual(old_register.source_families, ())
         self.assertEqual(old_register.snapshots, ())
 

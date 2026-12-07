@@ -30,6 +30,7 @@ from bioglow.ingest.build_steps import (  # noqa: E402
     crop_region,
     detect_steps,
     merge_text,
+    repair_chunk_ids,
     run_cli,
     run_document,
 )
@@ -635,6 +636,101 @@ class MergeAndChunkTests(unittest.TestCase):
         self.assertIsNone(chunks[0]["step"])
         self.assertEqual(chunks[0]["chunk_id"], "build-visual-1#p023")
         self.assertEqual(chunks[0]["crop_path"], "data/media/build/build-visual-1/page-23.png")
+
+    def test_build_step_chunks_disambiguate_duplicate_steps(self) -> None:
+        page = page_fixture([])
+        regions = [
+            StepRegion(step=5, bbox=[0, 0, 10, 10], ocr_text="first", book=2, bag=1),
+            StepRegion(step=5, bbox=[10, 10, 20, 20], ocr_text="second", book=2, bag=1),
+        ]
+
+        chunks = build_step_chunks(
+            page,
+            regions,
+            captions=["First.", "Second."],
+            crop_paths=["one.png", "two.png"],
+            source_path="Session Material/biglow-buidling-instrction-visual-2.pdf",
+            sha256="abc123",
+        )
+
+        self.assertEqual(
+            [chunk["chunk_id"] for chunk in chunks],
+            ["build-visual-1#p023-step05", "build-visual-1#p023-step05#c02"],
+        )
+
+    def test_build_record_chunks_disambiguate_duplicate_record_ids(self) -> None:
+        records = [
+            StepRecord(
+                doc_id="build-text-2",
+                source_path="Session Material/text.pdf",
+                source_hash="abc123",
+                page=10,
+                step=8,
+                substep="2.1",
+                sub_build="Amphibious Creature",
+                ocr_text="first",
+            ),
+            StepRecord(
+                doc_id="build-text-2",
+                source_path="Session Material/text.pdf",
+                source_hash="abc123",
+                page=10,
+                step=8,
+                substep="2.1",
+                sub_build="Amphibious Creature",
+                ocr_text="second",
+            ),
+        ]
+
+        chunks = build_record_chunks(records, doc_type="pdf")
+
+        self.assertEqual(
+            [chunk["chunk_id"] for chunk in chunks],
+            [
+                "build-text-2#p010-step08.2.1-amphibious-creature",
+                "build-text-2#p010-step08.2.1-amphibious-creature#c02",
+            ],
+        )
+
+    def test_build_record_chunks_falls_back_to_title_for_empty_text(self) -> None:
+        record = StepRecord(
+            doc_id="build-visual-2",
+            source_path="Session Material/visual.pdf",
+            source_hash="abc123",
+            page=63,
+            step=None,
+            substep=None,
+            ocr_text="",
+        )
+
+        chunks = build_record_chunks([record], doc_type="pdf_scanned")
+
+        self.assertEqual(chunks[0]["chunk_id"], "build-visual-2#p063")
+        self.assertEqual(chunks[0]["text"], "Page 63")
+
+    def test_repair_chunk_ids_rewrites_collisions_across_files(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            chunks_dir = Path(temp_dir)
+            (chunks_dir / "a.jsonl").write_text(
+                json.dumps({"chunk_id": "doc#p001-step01"}) + "\n",
+                encoding="utf-8",
+            )
+            (chunks_dir / "b.jsonl").write_text(
+                json.dumps({"chunk_id": "doc#p001-step01"}) + "\n",
+                encoding="utf-8",
+            )
+
+            changed = repair_chunk_ids(chunks_dir)
+
+            self.assertEqual(changed, 1)
+            first = json.loads(
+                (chunks_dir / "a.jsonl").read_text(encoding="utf-8")
+            )
+            second = json.loads(
+                (chunks_dir / "b.jsonl").read_text(encoding="utf-8")
+            )
+            self.assertEqual(first["chunk_id"], "doc#p001-step01")
+            self.assertEqual(second["chunk_id"], "doc#p001-step01#c02")
 
     def test_placeholder_caption_is_available_for_failed_captioning(self) -> None:
         self.assertTrue(PLACEHOLDER_CAPTION)

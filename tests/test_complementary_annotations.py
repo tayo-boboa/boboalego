@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import pymupdf
@@ -17,6 +18,7 @@ from bioglow.complementary_annotations import (  # noqa: E402
     ComplementaryAnnotationError,
     build_complementary_annotations,
     load_complementary_annotations,
+    replace_snapshot_annotations,
     write_complementary_annotations,
 )
 from bioglow.complementary_visual_seeds import (  # noqa: E402
@@ -69,6 +71,110 @@ class ComplementaryAnnotationCorpusTests(unittest.TestCase):
             self.assertEqual(snapshot.content_hash, item.content_hash)
             if item.media_type == "application/pdf":
                 self.assertEqual(snapshot.prepared_pdf_sha256, item.content_hash)
+
+    def test_snapshot_replacement_updates_only_selected_snapshot(self) -> None:
+        snapshot_id = "XLR-005-S002"
+        changed_pdf_hash = "f" * 64
+        changed_image_hash = "e" * 64
+        target_snapshot = next(
+            item for item in self.batch.snapshots if item.snapshot_id == snapshot_id
+        )
+        replacement_snapshots = (
+            replace(target_snapshot, prepared_pdf_sha256=changed_pdf_hash),
+        )
+        replacement_layers = tuple(
+            replace(layer, image_sha256=changed_image_hash)
+            if layer.layer_id == f"{snapshot_id}#p002"
+            else layer
+            for layer in self.batch.layers
+            if layer.snapshot_id == snapshot_id
+        )
+        replacement_descriptions = tuple(
+            replace(item, image_sha256=changed_image_hash)
+            if item.layer_id == f"{snapshot_id}#p002"
+            else item
+            for item in self.batch.descriptions
+            if item.snapshot_id == snapshot_id
+        )
+        replacement_regions = tuple(
+            replace(item, image_sha256=changed_image_hash)
+            if item.layer_id == f"{snapshot_id}#p002"
+            else item
+            for item in self.batch.regions
+            if item.snapshot_id == snapshot_id
+        )
+        replacement = replace(
+            self.batch,
+            snapshots=replacement_snapshots,
+            layers=replacement_layers,
+            assets=tuple(
+                item for item in self.batch.assets if item.snapshot_id == snapshot_id
+            ),
+            descriptions=replacement_descriptions,
+            regions=replacement_regions,
+        )
+
+        updated = replace_snapshot_annotations(
+            self.batch, replacement, snapshot_id
+        )
+
+        updated_snapshot = next(
+            item for item in updated.snapshots if item.snapshot_id == snapshot_id
+        )
+        self.assertEqual(updated_snapshot.prepared_pdf_sha256, changed_pdf_hash)
+        updated_layer = next(
+            item for item in updated.layers if item.layer_id == f"{snapshot_id}#p002"
+        )
+        self.assertEqual(updated_layer.image_sha256, changed_image_hash)
+        self.assertEqual(
+            len(updated.snapshots), len(self.batch.snapshots)
+        )
+        self.assertEqual(
+            {item.snapshot_id for item in updated.snapshots},
+            {item.snapshot_id for item in self.batch.snapshots},
+        )
+        for layer in updated.layers:
+            if layer.snapshot_id != snapshot_id:
+                self.assertEqual(
+                    layer,
+                    next(
+                        original
+                        for original in self.batch.layers
+                        if original.layer_id == layer.layer_id
+                    ),
+                )
+        self.assertEqual(
+            updated.summary["snapshot_count"], self.batch.summary["snapshot_count"]
+        )
+        self.assertEqual(
+            updated.summary["page_layer_count"], len(updated.layers)
+        )
+
+    def test_snapshot_replacement_rejects_source_snapshot_drift(self) -> None:
+        snapshot_id = "XLR-005-S002"
+        target = next(
+            item for item in self.batch.snapshots if item.snapshot_id == snapshot_id
+        )
+        replacement = replace(
+            self.batch,
+            snapshots=(replace(target, content_hash="0" * 64),),
+            layers=tuple(
+                item for item in self.batch.layers if item.snapshot_id == snapshot_id
+            ),
+            assets=tuple(
+                item for item in self.batch.assets if item.snapshot_id == snapshot_id
+            ),
+            descriptions=tuple(
+                item
+                for item in self.batch.descriptions
+                if item.snapshot_id == snapshot_id
+            ),
+            regions=tuple(
+                item for item in self.batch.regions if item.snapshot_id == snapshot_id
+            ),
+        )
+        with self.assertRaises(ComplementaryAnnotationError):
+            replace_snapshot_annotations(self.batch, replacement, snapshot_id)
 
     def test_page_layers_have_locators_and_text_bounds(self) -> None:
         for layer in self.batch.layers:
@@ -375,6 +481,10 @@ class ComplementaryAnnotationBuilderTests(unittest.TestCase):
         self.assertGreater(asset.width_px, 0)
         self.assertGreater(asset.height_px, 0)
         self.assertTrue((self.root / asset.image_path).is_file())
+        self.assertEqual(
+            sha256_file(self.root / first.image_path),
+            first.image_sha256,
+        )
 
     def test_build_is_deterministic(self) -> None:
         first = build_complementary_annotations(

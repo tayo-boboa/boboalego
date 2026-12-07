@@ -14,7 +14,7 @@ import json
 import re
 import shutil
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -621,6 +621,127 @@ def _summary(
         },
         "owner_full_text_override": bool(OWNER_DECISIONS.get("full_derived_text", False)),
     }
+
+
+def replace_snapshot_annotations(
+    batch: ComplementaryAnnotationBatch,
+    replacement: ComplementaryAnnotationBatch,
+    snapshot_id: str,
+) -> ComplementaryAnnotationBatch:
+    """Replace one snapshot's derived annotation records without touching peers.
+
+    The replacement must contain exactly the named snapshot. Its source identity,
+    snapshot hash, media type, storage policy, and page count must match the
+    existing record; prepared-PDF and rendered-layer hashes may change when the
+    local browser/rendering environment changes.
+    """
+    existing_snapshots = {
+        item.snapshot_id: item for item in batch.snapshots
+    }
+    replacement_snapshots = [
+        item for item in replacement.snapshots if item.snapshot_id == snapshot_id
+    ]
+    if snapshot_id not in existing_snapshots:
+        raise ComplementaryAnnotationError(
+            f"cannot replace unknown snapshot {snapshot_id!r}"
+        )
+    if len(replacement.snapshots) != 1 or len(replacement_snapshots) != 1:
+        raise ComplementaryAnnotationError(
+            "replacement batch must contain exactly the requested snapshot"
+        )
+    current = existing_snapshots[snapshot_id]
+    new = replacement_snapshots[0]
+    stable_fields = (
+        "source_id",
+        "media_type",
+        "content_hash",
+        "storage",
+        "page_count",
+    )
+    changed = [
+        field for field in stable_fields if getattr(current, field) != getattr(new, field)
+    ]
+    if changed:
+        raise ComplementaryAnnotationError(
+            f"snapshot {snapshot_id!r}: source identity changed in {changed}"
+        )
+    if replacement.source_register_id != batch.source_register_id:
+        raise ComplementaryAnnotationError(
+            "replacement source_register_id does not match the annotation batch"
+        )
+    groups = (
+        ("layers", replacement.layers),
+        ("assets", replacement.assets),
+        ("descriptions", replacement.descriptions),
+        ("regions", replacement.regions),
+    )
+    for label, records in groups:
+        if any(item.snapshot_id != snapshot_id for item in records):
+            raise ComplementaryAnnotationError(
+                f"replacement {label} include another snapshot"
+            )
+
+    def retain_other(records: tuple[Any, ...]) -> tuple[Any, ...]:
+        return tuple(item for item in records if item.snapshot_id != snapshot_id)
+
+    snapshots = tuple(
+        sorted(
+            (
+                *(
+                    item
+                    for item in batch.snapshots
+                    if item.snapshot_id != snapshot_id
+                ),
+                new,
+            ),
+            key=lambda item: item.snapshot_id,
+        )
+    )
+    layers = tuple(
+        sorted(
+            (*retain_other(batch.layers), *replacement.layers),
+            key=lambda item: item.layer_id,
+        )
+    )
+    assets = tuple(
+        sorted(
+            (*retain_other(batch.assets), *replacement.assets),
+            key=lambda item: item.asset_id,
+        )
+    )
+    descriptions = tuple(
+        sorted(
+            (*retain_other(batch.descriptions), *replacement.descriptions),
+            key=lambda item: item.description_id,
+        )
+    )
+    regions = tuple(
+        sorted(
+            (*retain_other(batch.regions), *replacement.regions),
+            key=lambda item: item.region_id,
+        )
+    )
+    for label, records, id_field in (
+        ("layers", layers, "layer_id"),
+        ("assets", assets, "asset_id"),
+        ("descriptions", descriptions, "description_id"),
+        ("regions", regions, "region_id"),
+    ):
+        ids = [str(getattr(item, id_field)) for item in records]
+        if len(ids) != len(set(ids)):
+            raise ComplementaryAnnotationError(
+                f"replacement creates duplicate {label} IDs"
+            )
+    omitted = tuple(str(item) for item in batch.summary.get("omitted_layer_ids", ()))
+    return replace(
+        batch,
+        snapshots=snapshots,
+        layers=layers,
+        assets=assets,
+        descriptions=descriptions,
+        regions=regions,
+        summary=_summary(snapshots, layers, assets, descriptions, regions, omitted),
+    )
 
 
 def build_complementary_annotations(

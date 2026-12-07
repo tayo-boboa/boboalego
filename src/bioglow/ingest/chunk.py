@@ -112,7 +112,7 @@ def _chunk(
     source_path: str,
     doc_type: str,
     title: str,
-    session: int | None,
+    session: int | str | None,
     text: str,
     sha256: str,
     page: int | None = None,
@@ -122,7 +122,11 @@ def _chunk(
     sheet: str | None = None,
     step: int | None = None,
     crop_path: str | None = None,
+    session_id: str | None = None,
+    sessionless_reason: str | None = None,
 ) -> dict[str, Any]:
+    if session_id is None and session is not None:
+        session_id = f"session-{session}" if str(session).isdigit() else str(session)
     return {
         "chunk_id": chunk_id,
         "doc_id": doc_id,
@@ -131,6 +135,8 @@ def _chunk(
         "doc_type": doc_type,
         "title": title,
         "session": session,
+        "session_id": session_id,
+        "sessionless_reason": sessionless_reason,
         "page": page,
         "slide": slide,
         "step": step,

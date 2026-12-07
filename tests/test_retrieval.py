@@ -20,6 +20,13 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from bioglow.coach_archive_annotations import (  # noqa: E402
     load_semantic_units,
 )
+from bioglow.complementary_chunks import (  # noqa: E402
+    build_complementary_chunks,
+)
+from bioglow.complementary_review import (  # noqa: E402
+    apply_review_evidence,
+    load_review_evidence,
+)
 from bioglow.retrieval import (  # noqa: E402
     Index,
     IndexFilters,
@@ -34,6 +41,9 @@ REGISTER_PATH = (
 )
 UNITS_PATH = (
     REPO_ROOT / "data" / "ontology" / "complementary-semantic-units.json"
+)
+EVIDENCE_PATH = (
+    REPO_ROOT / "data" / "ontology" / "complementary-review-evidence.json"
 )
 
 DIMENSIONS = 16
@@ -175,7 +185,18 @@ class RegisterEligibilityTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.register = load_source_register(REGISTER_PATH)
         cls.units = load_semantic_units(UNITS_PATH, cls.register)
+        cls.evidence = load_review_evidence(
+            EVIDENCE_PATH, cls.register, cls.units
+        )
+        cls.applied_register, cls.applied_units = apply_review_evidence(
+            cls.register, cls.units, cls.evidence
+        )
         cls.policy = RegisterEligibility(cls.register, cls.units.units)
+        cls.approved_policy = RegisterEligibility(
+            cls.applied_register,
+            cls.applied_units.units,
+            retrieval_allowed_unit_ids=cls.evidence.unit_ids,
+        )
 
     def metadata_for(self, unit: Any) -> dict[str, Any]:
         return {
@@ -190,6 +211,38 @@ class RegisterEligibilityTests(unittest.TestCase):
         unit = next(item for item in self.units.units if item.snapshot_id)
 
         self.assertFalse(self.policy(self.metadata_for(unit)))
+
+    def test_rights_pending_requires_explicit_retrieval_allowance(self) -> None:
+        unit = next(item for item in self.applied_units.units if item.snapshot_id)
+        metadata = self.metadata_for(unit)
+        self.assertFalse(
+            RegisterEligibility(
+                self.applied_register, self.applied_units.units
+            )(metadata)
+        )
+        self.assertTrue(self.approved_policy(metadata))
+
+    def test_approved_supplemental_unit_is_retrievable_end_to_end(self) -> None:
+        chunks = build_complementary_chunks(
+            self.applied_register, self.applied_units, self.evidence
+        )
+        with open_index() as index:
+            index.build(chunks)
+            results = retrieve(
+                index,
+                "animal adaptations",
+                eligibility=self.approved_policy,
+                final_limit=8,
+            )
+        ids = [item.chunk_id for item in results]
+        self.assertIn("XLR-002-U008#c01", ids)
+        self.assertTrue(
+            next(
+                item
+                for item in results
+                if item.chunk_id == "XLR-002-U008#c01"
+            ).supplemental
+        )
 
     def test_candidate_supplemental_chunk_is_excluded_end_to_end(self) -> None:
         unit = next(item for item in self.units.units if item.snapshot_id)

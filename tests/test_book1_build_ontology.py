@@ -42,19 +42,23 @@ class Book1BuildOntologyTests(unittest.TestCase):
         visuals = [
             unit
             for unit in self.ontology.units
-            if unit.unit_type == "page" and unit.source_id == "build-visual-1"
+            if unit.source_id == "build-visual-1"
+            and unit.unit_type in {"page", "diagram"}
         ]
         self.assertEqual(len(visuals), 69)
-        flagged_pages = {33, 38, 40, 63}
+        promoted = [unit for unit in visuals if unit.unit_type == "diagram"]
+        self.assertEqual(len(promoted), 66)
         for unit in visuals:
             self.assertIn("page", unit.locator, unit.unit_id)
             self.assertIn("chunk_id", unit.locator, unit.unit_id)
-            expected = (
-                "needs_review"
-                if unit.locator["page"] in flagged_pages
-                else "source_stated"
+        for unit in promoted:
+            self.assertEqual(unit.review_state, "needs_review", unit.unit_id)
+            self.assertTrue(unit.what_it_shows, unit.unit_id)
+            self.assertTrue(unit.part_labels or unit.parts_unknown_reason, unit.unit_id)
+        for unit in [item for item in visuals if item.unit_type == "page"]:
+            self.assertIn(
+                unit.review_state, {"source_stated", "needs_review"}, unit.unit_id
             )
-            self.assertEqual(unit.review_state, expected, unit.unit_id)
 
     def test_links_keep_both_locators_and_correct_context_kind(self) -> None:
         self.assertGreaterEqual(len(self.ontology.visual_context_links), 109)
@@ -64,9 +68,9 @@ class Book1BuildOntologyTests(unittest.TestCase):
             self.assertTrue(link.build_locator.get("step"))
             self.assertIn(link.visual_unit_id, self.units)
             self.assertIn(link.build_step_id, self.units)
-            self.assertEqual(
+            self.assertIn(
                 self.units[link.visual_unit_id].unit_type,
-                "page",
+                {"diagram", "region"},
             )
             self.assertEqual(
                 self.units[link.build_step_id].unit_type,
@@ -90,11 +94,18 @@ class Book1BuildOntologyTests(unittest.TestCase):
         )
         record_types = {record.record_type for record in batch.eligible}
         self.assertIn("content_unit", record_types)
-        self.assertIn("visual_context_link", record_types)
+        self.assertNotIn("visual_context_link", record_types)
         self.assertTrue(
             any(
                 record.record_id.startswith("build-text-1#")
                 for record in batch.eligible
+            )
+        )
+        self.assertTrue(
+            any(
+                record.record_type == "visual_context_link"
+                and record.reason_code == "endpoint_not_eligible"
+                for record in batch.excluded
             )
         )
         self.assertTrue(

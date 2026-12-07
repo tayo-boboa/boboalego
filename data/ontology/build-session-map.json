@@ -1,0 +1,5343 @@
+{
+  "activity_relations": [
+    {
+      "activity_id": "activity-6-1",
+      "note": "Open prototyping. No guided build.",
+      "open_prototyping": true,
+      "related_bags": [
+        "9-12",
+        "9-13"
+      ],
+      "related_build_steps": [],
+      "required_build_steps": [],
+      "session_id": "session-6"
+    },
+    {
+      "activity_id": "activity-6-2",
+      "note": "Bag 8 required. Bag 7 is the base model, related, not required.",
+      "related_build_steps": [
+        "build-text-2#p013-step01.2-lift-research-device",
+        "build-text-2#p013-step02-lift-research-device",
+        "build-text-2#p013-step03-lift-research-device",
+        "build-text-2#p013-step04-lift-research-device",
+        "build-text-2#p013-step05.1.1-lift-research-device",
+        "build-text-2#p013-step05.2-lift-research-device",
+        "build-text-2#p013-step06.2-lift-research-device",
+        "build-text-2#p013-step07-lift-research-device",
+        "build-text-2#p013-step08-lift-research-device",
+        "build-text-2#p013-step09.1-lift-research-device",
+        "build-text-2#p013-step09.2-lift-research-device",
+        "build-text-2#p013-step10.1.1-lift-research-device",
+        "build-text-2#p013-step10.1.2-lift-research-device",
+        "build-text-2#p013-step10.3-lift-research-device",
+        "build-text-2#p014-step10.4-lift-research-device",
+        "build-text-2#p014-step11.2-lift-research-device",
+        "build-text-2#p014-step12.2-lift-research-device",
+        "build-text-2#p014-step13.1.2-lift-research-device",
+        "build-text-2#p014-step13.2-lift-research-device",
+        "build-text-2#p014-step13.3-lift-research-device",
+        "build-text-2#p014-step13.4-lift-research-device",
+        "build-text-2#p014-step15-lift-research-device",
+        "build-text-2#p014-step16.1-lift-research-device",
+        "build-text-2#p014-step16.2-lift-research-device",
+        "build-text-2#p015-step17.1-lift-research-device",
+        "build-text-2#p015-step17.2-lift-research-device",
+        "build-text-2#p015-step18.2-lift-research-device",
+        "build-text-2#p015-step19-lift-research-device",
+        "build-text-2#p015-step20.1-lift-research-device",
+        "build-text-2#p015-step20.2-lift-research-device",
+        "build-text-2#p015-step20.3-lift-research-device",
+        "build-text-2#p015-step21.1-lift-research-device",
+        "build-text-2#p015-step21.2-lift-research-device",
+        "build-text-2#p015-step22-lift-research-device",
+        "build-text-2#p015-step23.2-lift-research-device",
+        "build-text-2#p016-step24-lift-research-device",
+        "build-text-2#p016-step25-lift-research-device",
+        "build-text-2#p016-step26-lift-research-device",
+        "build-text-2#p016-step27-lift-research-device",
+        "build-text-2#p016-step28-lift-research-device",
+        "build-text-2#p016-step29-lift-research-device"
+      ],
+      "required_build_steps": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "session_id": "session-6"
+    },
+    {
+      "activity_id": "activity-6-3",
+      "note": "Challenge reuses the research device.",
+      "related_build_steps": [
+        "build-text-2#p016-step01.1-hub-and-sensor-frame",
+        "build-text-2#p016-step01.2-hub-and-sensor-frame",
+        "build-text-2#p016-step02-hub-and-sensor-frame",
+        "build-text-2#p016-step03-hub-and-sensor-frame",
+        "build-text-2#p017-step04-hub-and-sensor-frame",
+        "build-text-2#p017-step05.1-hub-and-sensor-frame",
+        "build-text-2#p017-step05.2-hub-and-sensor-frame",
+        "build-text-2#p017-step05.3-hub-and-sensor-frame",
+        "build-text-2#p017-step05.4-hub-and-sensor-frame",
+        "build-text-2#p017-step06.1-hub-and-sensor-frame",
+        "build-text-2#p017-step06.2-hub-and-sensor-frame",
+        "build-text-2#p017-step07.1-hub-and-sensor-frame",
+        "build-text-2#p017-step07.2-hub-and-sensor-frame"
+      ],
+      "required_build_steps": [],
+      "session_id": "session-6"
+    },
+    {
+      "activity_id": "activity-7-1",
+      "note": "Self-directed build with a motor, building on Treehouse Camp.",
+      "related_build_steps": [
+        "build-s4-treehouse-camp#p001-step01",
+        "build-s4-treehouse-camp#p002-step02",
+        "build-s4-treehouse-camp#p003-step03",
+        "build-s4-treehouse-camp#p004-step04",
+        "build-s4-treehouse-camp#p005-step05",
+        "build-s4-treehouse-camp#p006-step06",
+        "build-s4-treehouse-camp#p007-step07",
+        "build-s4-treehouse-camp#p008-step08",
+        "build-s4-treehouse-camp#p009-step09",
+        "build-s4-treehouse-camp#p010-step10",
+        "build-s4-treehouse-camp#p011-step11",
+        "build-s4-treehouse-camp#p012-step12",
+        "build-s4-treehouse-camp#p013-step13",
+        "build-s4-treehouse-camp#p014-step14",
+        "build-s4-treehouse-camp#p015-step15",
+        "build-s4-treehouse-camp#p016-step16",
+        "build-s4-treehouse-camp#p017-step17",
+        "build-s4-treehouse-camp#p018-step18",
+        "build-s4-treehouse-camp#p019-step19",
+        "build-s4-treehouse-camp#p020-step20",
+        "build-s4-treehouse-camp#p021-step21"
+      ],
+      "required_build_steps": [],
+      "self_directed": true,
+      "session_id": "session-7"
+    }
+  ],
+  "coverage": {
+    "animal_steps": 159,
+    "bag7_steps": 41,
+    "bag8_steps": 13,
+    "book1_steps": 109,
+    "book2_steps": 213,
+    "by_session": {
+      "session-1": 109,
+      "session-2": 159,
+      "session-5": 41,
+      "session-6": 13
+    },
+    "pilot_links": 12,
+    "pilot_unresolved": 12,
+    "planned_session_3_steps": 28,
+    "planned_session_4_steps": 21,
+    "tree_steps": 109,
+    "visual_conflicts": 0,
+    "visual_steps": 188
+  },
+  "discrepancies": [
+    {
+      "guide": "9-12",
+      "resolution": "flagged_not_resolved",
+      "slide": "9-13",
+      "source_ids": [
+        "session-guide#p031",
+        "slides-6#s06"
+      ],
+      "topic": "prototyping_bags"
+    }
+  ],
+  "map_id": "build-session-map",
+  "pilot_links": [
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p012-step01.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p013-step05.1.2-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p013-step06.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p013-step10.2-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p014-step11.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p014-step12.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p014-step13.1.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p014-step14-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p015-step18.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p015-step23.1-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p016-step30-lift-research-device"
+    },
+    {
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 18,
+        "source_id": "session-guide",
+        "span": "The team will build the lift platform model and use the provided code."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "step_id": "build-text-2#p016-step31-lift-research-device"
+    }
+  ],
+  "pilot_unresolved": [
+    "build-text-2#p012-step01.1-lift-research-device",
+    "build-text-2#p013-step05.1.2-lift-research-device",
+    "build-text-2#p013-step06.1-lift-research-device",
+    "build-text-2#p013-step10.2-lift-research-device",
+    "build-text-2#p014-step11.1-lift-research-device",
+    "build-text-2#p014-step12.1-lift-research-device",
+    "build-text-2#p014-step13.1.1-lift-research-device",
+    "build-text-2#p014-step14-lift-research-device",
+    "build-text-2#p015-step18.1-lift-research-device",
+    "build-text-2#p015-step23.1-lift-research-device",
+    "build-text-2#p016-step30-lift-research-device",
+    "build-text-2#p016-step31-lift-research-device"
+  ],
+  "planned_steps": {
+    "build-s3-animal-alarm#p001-step01": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 1,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 1,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p002-step02": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 2,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 2,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p003-step03": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 3,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 3,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p004-step04": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 4,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 4,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p005-step05": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 5,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 5,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p006-step06": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 6,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 6,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p007-step07": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 7,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 7,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p008-step08": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 8,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 8,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p009-step09": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 9,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 9,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p010-step10": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 10,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 10,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p011-step11": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 11,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 11,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p012-step12": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 12,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 12,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p013-step13": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 13,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 13,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p014-step14": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 14,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 14,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p015-step15": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 15,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 15,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p016-step16": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 16,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 16,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p017-step17": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 17,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 17,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p018-step18": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 18,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 18,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p019-step19": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 19,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 19,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p020-step20": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 20,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 20,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p021-step21": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 21,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 21,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p022-step22": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 22,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 22,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p023-step23": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 23,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 23,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p024-step24": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 24,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 24,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p025-step25": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 25,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 25,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p026-step26": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 26,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 26,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p027-step27": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 27,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 27,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s3-animal-alarm#p028-step28": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 28,
+        "source_id": "build-s3-animal-alarm",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 28,
+      "review_state": "needs_review",
+      "session_id": "session-3",
+      "source": "build-s3-animal-alarm",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p001-step01": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 1,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 1,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p002-step02": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 2,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 2,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p003-step03": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 3,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 3,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p004-step04": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 4,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 4,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p005-step05": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 5,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 5,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p006-step06": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 6,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 6,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p007-step07": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 7,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 7,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p008-step08": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 8,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 8,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p009-step09": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 9,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 9,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p010-step10": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 10,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 10,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p011-step11": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 11,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 11,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p012-step12": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 12,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 12,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p013-step13": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 13,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 13,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p014-step14": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 14,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 14,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p015-step15": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 15,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 15,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p016-step16": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 16,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 16,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p017-step17": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 17,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 17,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p018-step18": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 18,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 18,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p019-step19": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 19,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 19,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p020-step20": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 20,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 20,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    },
+    "build-s4-treehouse-camp#p021-step21": {
+      "claim_type": "derived",
+      "evidence": {
+        "page": 21,
+        "source_id": "build-s4-treehouse-camp",
+        "span": "Image-only building instruction; one page-order step."
+      },
+      "page": 21,
+      "review_state": "needs_review",
+      "session_id": "session-4",
+      "source": "build-s4-treehouse-camp",
+      "status": "planned_pending_extraction"
+    }
+  },
+  "rules": {
+    "bag8_bag7": "Bag 8 is required in Session 6; Bag 7 is the related base model.",
+    "open_prototyping": "Session 6 Activity 1 and Session 7 have no required build.",
+    "pilot_links": "The 12 Bag-7 step-session links are a rationale subset, not the full map.",
+    "session_map": "Every build step maps to the session where the build is assembled."
+  },
+  "schema_version": "1.0",
+  "sources": [
+    "book1-build-ontology",
+    "book2-build-ontology",
+    "bag7-selection-rationales",
+    "session-3 build instruction",
+    "session-4 build instruction"
+  ],
+  "steps": {
+    "build-text-1#p002-step01.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step01.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step02": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step03.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step03.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step04.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step04.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step05.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step05.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step05.3": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step06.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p002-step06.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step06.3": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step06.4": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step07.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step07.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step08.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step08.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step09.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step09.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step09.3": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step10.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step10.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step10.3": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step10.4": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step10.5": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p003-step11.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step11.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step12": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step13": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step14": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step15": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step16": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step17.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step17.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step18": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step19": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step20.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step20.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step21.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p004-step21.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step21.3": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step21.4": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step22.1": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step22.2": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step22.3": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step22.4": {
+      "bag": 1,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step23": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step24": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step25": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step26.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step26.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step26.3": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step26.4": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step27": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p005-step28": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step29": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step30.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step30.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step31.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step31.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step32": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step33": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step34.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step34.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step35.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step35.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step36": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step37": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step38.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step38.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step39": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p006-step40": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step41.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step41.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step42": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step43": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step44": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step45": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step46.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step46.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step47.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step47.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step48.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step48.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step49": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step50.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step50.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step50.3": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p007-step51": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step52.1": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step52.2": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step53": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step54": {
+      "bag": 2,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step55.1": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step55.2": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step56": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step57": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step58": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step59": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step60.1": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step60.2": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step60.3": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p008-step60.4": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p009-step61": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p009-step62.1": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p009-step62.2": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p009-step62.3": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-1#p009-step63": {
+      "bag": 3,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Tree — Book 1 — Bags 1-3"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-1",
+      "source": "book1-build-ontology",
+      "sub_build": null
+    },
+    "build-text-2#p003-step01.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p003-step01.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p003-step02-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p003-step03-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p003-step04.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p003-step04.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p003-step04.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step05.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step05.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step06.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step06.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step06.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step07.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step07.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step08-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step09.1.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step09.1.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step09.2.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step09.2.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step09.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step09.4-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step10.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step10.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step11-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p004-step12.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step12.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step12.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step13.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step13.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step14-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step15-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step16.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step16.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step17-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step18-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step19.1.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step19.1.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step19.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step19.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step19.4-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step19.5-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step20.1.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step20.1.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step20.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p005-step20.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p006-step01.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step01.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step02.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step02.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step02.3-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step02.4-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step03.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step03.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step04-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step05-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step06.1.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step06.1.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step06.2.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p006-step21.1.1-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p006-step21.1.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p006-step21.2-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p006-step21.3-black-and-white-flying-creature": {
+      "bag": 4,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Black and White Flying Creature"
+    },
+    "build-text-2#p007-step06.2.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step06.3-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step06.4-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step06.5-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step07.1.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step07.1.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step07.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step07.3-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step07.4-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step08.1.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step08.1.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step08.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step08.3-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step08.4-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step09.1.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step09.1.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p007-step09.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step09.3-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step09.4-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step10.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step10.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step11-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step12-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step13-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step14.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step14.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step15.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step15.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step16.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step16.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step17-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step18.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p008-step18.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step01.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p009-step01.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p009-step02-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p009-step03-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p009-step04.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p009-step04.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p009-step19-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step20-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step21-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step22.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step22.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step23.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step23.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step24.1-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step24.2-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p009-step25-colorful-flying-creature": {
+      "bag": 5,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Colorful Flying Creature"
+    },
+    "build-text-2#p010-step04.3-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step05-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step06-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step07-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.1.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.1.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.2.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.3-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.4.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.4.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step08.5-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.1.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.1.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.2.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.2.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.3-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.4.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.4.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p010-step09.5-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.1.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.1.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.3.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.3.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.3.3-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.3.4-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.4-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step10.5-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step11.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step11.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step12-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step13.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step13.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step13.3-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step14-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p011-step15-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step16.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step16.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step17.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step17.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step18-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step19-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step20.1.1-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step20.1.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step20.2-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step20.3-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step20.4-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p012-step20.5-amphibious-creature": {
+      "bag": 6,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Animals — Book 2 — Bags 4-6"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-2",
+      "source": "book2-build-ontology",
+      "sub_build": "Amphibious Creature"
+    },
+    "build-text-2#p013-step01.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step02-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step03-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step04-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step05.1.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step05.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step06.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step07-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step08-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step09.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step09.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step10.1.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step10.1.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p013-step10.3-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step10.4-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step11.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step12.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step13.1.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step13.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step13.3-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step13.4-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step15-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step16.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p014-step16.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step17.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step17.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step18.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step19-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step20.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step20.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step20.3-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step21.1-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step21.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step22-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p015-step23.2-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p016-step01.1-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p016-step01.2-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p016-step02-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p016-step03-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p016-step24-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p016-step25-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p016-step26-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p016-step27-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p016-step28-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p016-step29-lift-research-device": {
+      "bag": 7,
+      "claim_type": "source_stated",
+      "evidence": {
+        "page": 31,
+        "source_id": "session-guide",
+        "span": "Lift — Book 2 — Bag 7"
+      },
+      "review_state": "reviewed",
+      "session_id": "session-5",
+      "source": "book2-build-ontology",
+      "sub_build": "Lift Research Device"
+    },
+    "build-text-2#p017-step04-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step05.1-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step05.2-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step05.3-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step05.4-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step06.1-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step06.2-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step07.1-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    },
+    "build-text-2#p017-step07.2-hub-and-sensor-frame": {
+      "bag": 8,
+      "claim_type": "source_stated",
+      "evidence": {
+        "slide": 9,
+        "source_id": "slides-6",
+        "span": "Use Book 2 and Bag 8 to build the research device."
+      },
+      "review_state": "reviewed",
+      "session_id": "session-6",
+      "source": "book2-build-ontology",
+      "sub_build": "Hub and Sensor Frame"
+    }
+  },
+  "visual_conflicts": [],
+  "visual_steps": {
+    "build-visual-1#p001-step01": "session-1",
+    "build-visual-1#p003-step01": "session-1",
+    "build-visual-1#p004-step02": "session-1",
+    "build-visual-1#p005-step03": "session-1",
+    "build-visual-1#p006-step04": "session-1",
+    "build-visual-1#p007-step05": "session-1",
+    "build-visual-1#p008-step06": "session-1",
+    "build-visual-1#p009-step07": "session-1",
+    "build-visual-1#p010-step08": "session-1",
+    "build-visual-1#p011-step09": "session-1",
+    "build-visual-1#p012-step10": "session-1",
+    "build-visual-1#p013-step11": "session-1",
+    "build-visual-1#p014-step12": "session-1",
+    "build-visual-1#p015-step13": "session-1",
+    "build-visual-1#p016-step14": "session-1",
+    "build-visual-1#p017-step15": "session-1",
+    "build-visual-1#p018-step16": "session-1",
+    "build-visual-1#p019-step17": "session-1",
+    "build-visual-1#p020-step18": "session-1",
+    "build-visual-1#p021-step19": "session-1",
+    "build-visual-1#p022-step20": "session-1",
+    "build-visual-1#p023-step21": "session-1",
+    "build-visual-1#p024-step22": "session-1",
+    "build-visual-1#p025-step02": "session-1",
+    "build-visual-1#p026-step23": "session-1",
+    "build-visual-1#p027-step24": "session-1",
+    "build-visual-1#p028-step25": "session-1",
+    "build-visual-1#p029-step26": "session-1",
+    "build-visual-1#p030-step27": "session-1",
+    "build-visual-1#p031-step28": "session-1",
+    "build-visual-1#p032-step29": "session-1",
+    "build-visual-1#p033-step30": "session-1",
+    "build-visual-1#p034-step31": "session-1",
+    "build-visual-1#p035-step32": "session-1",
+    "build-visual-1#p036-step33": "session-1",
+    "build-visual-1#p037-step34": "session-1",
+    "build-visual-1#p038-step35": "session-1",
+    "build-visual-1#p038-step36": "session-1",
+    "build-visual-1#p038-step37": "session-1",
+    "build-visual-1#p039-step38": "session-1",
+    "build-visual-1#p039-step39": "session-1",
+    "build-visual-1#p039-step40": "session-1",
+    "build-visual-1#p040-step41": "session-1",
+    "build-visual-1#p040-step42": "session-1",
+    "build-visual-1#p041-step43": "session-1",
+    "build-visual-1#p042-step44": "session-1",
+    "build-visual-1#p043-step45": "session-1",
+    "build-visual-1#p044-step46": "session-1",
+    "build-visual-1#p045-step47": "session-1",
+    "build-visual-1#p046-step48": "session-1",
+    "build-visual-1#p047-step49": "session-1",
+    "build-visual-1#p048-step50": "session-1",
+    "build-visual-1#p049-step51": "session-1",
+    "build-visual-1#p050-step52": "session-1",
+    "build-visual-1#p051-step53": "session-1",
+    "build-visual-1#p052-step54": "session-1",
+    "build-visual-1#p053-step03": "session-1",
+    "build-visual-1#p054-step55": "session-1",
+    "build-visual-1#p055-step56": "session-1",
+    "build-visual-1#p056-step57": "session-1",
+    "build-visual-1#p057-step58": "session-1",
+    "build-visual-1#p058-step59": "session-1",
+    "build-visual-1#p059-step60": "session-1",
+    "build-visual-1#p060-step61": "session-1",
+    "build-visual-1#p061-step62": "session-1",
+    "build-visual-1#p062-step63": "session-1",
+    "build-visual-2#p001-step01": "session-2",
+    "build-visual-2#p001-step07": "session-2",
+    "build-visual-2#p002-step04": "session-2",
+    "build-visual-2#p002-step05": "session-2",
+    "build-visual-2#p002-step07": "session-2",
+    "build-visual-2#p002-step08": "session-2",
+    "build-visual-2#p004-step01": "session-2",
+    "build-visual-2#p004-step02": "session-2",
+    "build-visual-2#p004-step03": "session-2",
+    "build-visual-2#p004-step04": "session-2",
+    "build-visual-2#p005-step05": "session-2",
+    "build-visual-2#p005-step06": "session-2",
+    "build-visual-2#p005-step07": "session-2",
+    "build-visual-2#p005-step08": "session-2",
+    "build-visual-2#p006-step01": "session-2",
+    "build-visual-2#p006-step02": "session-2",
+    "build-visual-2#p006-step09": "session-2",
+    "build-visual-2#p007-step01": "session-2",
+    "build-visual-2#p007-step10": "session-2",
+    "build-visual-2#p007-step11": "session-2",
+    "build-visual-2#p007-step12": "session-2",
+    "build-visual-2#p007-step13": "session-2",
+    "build-visual-2#p008-step01": "session-2",
+    "build-visual-2#p008-step05": "session-2",
+    "build-visual-2#p008-step14": "session-2",
+    "build-visual-2#p008-step16": "session-2",
+    "build-visual-2#p008-step17": "session-2",
+    "build-visual-2#p009-step18": "session-2",
+    "build-visual-2#p010-step19": "session-2",
+    "build-visual-2#p011-step20": "session-2",
+    "build-visual-2#p012-step21": "session-2",
+    "build-visual-2#p013-step05": "session-2",
+    "build-visual-2#p014-step01": "session-2",
+    "build-visual-2#p014-step02": "session-2",
+    "build-visual-2#p014-step03": "session-2",
+    "build-visual-2#p015-step04": "session-2",
+    "build-visual-2#p015-step05": "session-2",
+    "build-visual-2#p015-step06": "session-2",
+    "build-visual-2#p016-step07": "session-2",
+    "build-visual-2#p017-step08": "session-2",
+    "build-visual-2#p018-step09": "session-2",
+    "build-visual-2#p019-step10": "session-2",
+    "build-visual-2#p019-step11": "session-2",
+    "build-visual-2#p019-step12": "session-2",
+    "build-visual-2#p019-step13": "session-2",
+    "build-visual-2#p020-step14": "session-2",
+    "build-visual-2#p020-step15": "session-2",
+    "build-visual-2#p020-step16": "session-2",
+    "build-visual-2#p021-step17": "session-2",
+    "build-visual-2#p022-step18": "session-2",
+    "build-visual-2#p022-step19": "session-2",
+    "build-visual-2#p022-step20": "session-2",
+    "build-visual-2#p022-step21": "session-2",
+    "build-visual-2#p023-step22": "session-2",
+    "build-visual-2#p023-step23": "session-2",
+    "build-visual-2#p023-step24": "session-2",
+    "build-visual-2#p024-step25": "session-2",
+    "build-visual-2#p025-step06": "session-2",
+    "build-visual-2#p026-step01": "session-2",
+    "build-visual-2#p026-step02": "session-2",
+    "build-visual-2#p026-step03": "session-2",
+    "build-visual-2#p027-step04": "session-2",
+    "build-visual-2#p027-step05": "session-2",
+    "build-visual-2#p027-step06": "session-2",
+    "build-visual-2#p027-step07": "session-2",
+    "build-visual-2#p028-step08": "session-2",
+    "build-visual-2#p029-step09": "session-2",
+    "build-visual-2#p030-step01": "session-2",
+    "build-visual-2#p030-step02": "session-2",
+    "build-visual-2#p030-step03": "session-2",
+    "build-visual-2#p030-step10": "session-2",
+    "build-visual-2#p032-step11": "session-2",
+    "build-visual-2#p032-step12": "session-2",
+    "build-visual-2#p032-step13": "session-2",
+    "build-visual-2#p032-step14": "session-2",
+    "build-visual-2#p033-step01": "session-2",
+    "build-visual-2#p033-step06": "session-2",
+    "build-visual-2#p033-step15": "session-2",
+    "build-visual-2#p033-step17": "session-2",
+    "build-visual-2#p033-step18": "session-2",
+    "build-visual-2#p034-step19": "session-2",
+    "build-visual-2#p035-step20": "session-2",
+    "build-visual-2#p036-step07": "session-2",
+    "build-visual-2#p038-step01": "session-5",
+    "build-visual-2#p038-step02": "session-5",
+    "build-visual-2#p038-step03": "session-5",
+    "build-visual-2#p039-step04": "session-5",
+    "build-visual-2#p039-step05": "session-5",
+    "build-visual-2#p040-step06": "session-5",
+    "build-visual-2#p040-step07": "session-5",
+    "build-visual-2#p041-step08": "session-5",
+    "build-visual-2#p041-step09": "session-5",
+    "build-visual-2#p042-step10": "session-5",
+    "build-visual-2#p043-step11": "session-5",
+    "build-visual-2#p043-step12": "session-5",
+    "build-visual-2#p044-step11": "session-5",
+    "build-visual-2#p044-step13": "session-5",
+    "build-visual-2#p045-step15": "session-5",
+    "build-visual-2#p046-step16": "session-5",
+    "build-visual-2#p046-step17": "session-5",
+    "build-visual-2#p047-step11": "session-5",
+    "build-visual-2#p047-step18": "session-5",
+    "build-visual-2#p047-step19": "session-5",
+    "build-visual-2#p048-step01": "session-5",
+    "build-visual-2#p048-step02": "session-5",
+    "build-visual-2#p048-step11": "session-5",
+    "build-visual-2#p049-step22": "session-5",
+    "build-visual-2#p050-step23": "session-5",
+    "build-visual-2#p050-step24": "session-5",
+    "build-visual-2#p050-step25": "session-5",
+    "build-visual-2#p050-step26": "session-5",
+    "build-visual-2#p051-step27": "session-5",
+    "build-visual-2#p051-step28": "session-5",
+    "build-visual-2#p051-step29": "session-5",
+    "build-visual-2#p054-step08": "session-5",
+    "build-visual-2#p055-step01": "session-6",
+    "build-visual-2#p055-step02": "session-6",
+    "build-visual-2#p055-step03": "session-6",
+    "build-visual-2#p056-step04": "session-6",
+    "build-visual-2#p057-step05": "session-6",
+    "build-visual-2#p058-step06": "session-6",
+    "build-visual-2#p059-step07": "session-6"
+  }
+}

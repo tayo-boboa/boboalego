@@ -56,7 +56,8 @@ class Book2BuildOntologyTests(unittest.TestCase):
         visuals = [
             unit
             for unit in self.ontology.units
-            if unit.unit_type == "page" and unit.source_id == "build-visual-2"
+            if unit.unit_type in {"page", "diagram"}
+            and unit.source_id == "build-visual-2"
         ]
         self.assertEqual(len(visuals), 136)
         flagged_pages = {4, 14, 46, 47, 48, 49, 55, 57, 58}
@@ -65,7 +66,8 @@ class Book2BuildOntologyTests(unittest.TestCase):
             self.assertIn("sub_build", unit.locator, unit.unit_id)
             expected = (
                 "needs_review"
-                if unit.locator["page"] in flagged_pages
+                if unit.unit_type == "diagram"
+                or unit.locator["page"] in flagged_pages
                 else "source_stated"
             )
             self.assertEqual(unit.review_state, expected, unit.unit_id)
@@ -102,11 +104,18 @@ class Book2BuildOntologyTests(unittest.TestCase):
         batch = release_content_batch(
             self.ontology, consumer="child_game_suggestion"
         )
-        self.assertTrue(
+        self.assertFalse(
             any(
                 record.record_type == "visual_context_link"
                 and record.review_state == "reviewed"
                 for record in batch.eligible
+            )
+        )
+        self.assertTrue(
+            any(
+                record.record_type == "visual_context_link"
+                and record.reason_code == "endpoint_not_eligible"
+                for record in batch.excluded
             )
         )
         self.assertTrue(

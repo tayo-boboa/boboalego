@@ -1,0 +1,129 @@
+{
+  "entries": [
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-001-U001",
+        "XLR-001-U001#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-001-u001",
+      "include_supplements": true,
+      "question": "What is Ages 5-8, Lesson 1: What Animals Live in the Rainforest?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-002-U008",
+        "XLR-002-U008#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-002-u008",
+      "include_supplements": true,
+      "question": "What is Animal Adaptations Presentation + ID Game?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-002-U017",
+        "XLR-002-U017#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-002-u017",
+      "include_supplements": true,
+      "question": "What is Species ABCs + Wildlife Species Cards?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-003-U001",
+        "XLR-003-U001#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-003-u001",
+      "include_supplements": true,
+      "question": "What is Watercraft?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-004-U002",
+        "XLR-004-U002#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-004-u002",
+      "include_supplements": true,
+      "question": "What is Creature Construction?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-005-U002",
+        "XLR-005-U002#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-005-u002",
+      "include_supplements": true,
+      "question": "What is Designing Places for People?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-006-U003",
+        "XLR-006-U003#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-006-u003",
+      "include_supplements": true,
+      "question": "What is Six Parts of a Game?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [
+        "XLR-006-U009",
+        "XLR-006-U009#c01"
+      ],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "answered",
+      "id": "xlr-xlr-006-u009",
+      "include_supplements": true,
+      "question": "What is Game Roll-Out Checklist?",
+      "session": ""
+    },
+    {
+      "audience": "coach",
+      "expect_all": [],
+      "expect_any": [],
+      "expect_cross_session": false,
+      "expect_status": "refused",
+      "id": "xlr-negative",
+      "include_supplements": false,
+      "question": "What is the photosynthesis worksheet?",
+      "session": ""
+    }
+  ],
+  "schema_version": "1.0",
+  "suite": "xlr"
+}

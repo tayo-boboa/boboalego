@@ -14,6 +14,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -38,6 +39,29 @@ BOOK_BAG_PATTERN = re.compile(r"\b(book|bag)\s*(\d+)\b", re.IGNORECASE)
 
 FOOTER_TOP = 0.96
 HEADER_BOTTOM = 0.06
+
+_SESSION_MAP_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "data"
+    / "ontology"
+    / "build-session-map.json"
+)
+
+
+@lru_cache(maxsize=1)
+def _load_session_map() -> dict[str, str]:
+    """Load the single build-to-session map, or an empty map when absent."""
+    if not _SESSION_MAP_PATH.is_file():
+        return {}
+    data = json.loads(_SESSION_MAP_PATH.read_text(encoding="utf-8"))
+    lookup: dict[str, str] = {}
+    for key, value in (data.get("steps") or {}).items():
+        lookup[key] = str(value["session_id"])
+    for key, value in (data.get("planned_steps") or {}).items():
+        lookup[key] = str(value["session_id"])
+    for key, value in (data.get("visual_steps") or {}).items():
+        lookup[key] = str(value)
+    return lookup
 
 _CIRCLED = {chr(0x2460 + offset): number for offset, number in enumerate(range(1, 21))}
 
@@ -793,6 +817,52 @@ def _chunk_id(doc_id: str, page: int, step: int | None) -> str:
     return f"{doc_id}#p{page:03d}-step{step:02d}"
 
 
+def unique_chunk_ids(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep the first ID stable and suffix later collisions deterministically."""
+    counts: dict[str, int] = {}
+    unique: list[dict[str, Any]] = []
+    for chunk in chunks:
+        base = str(chunk["chunk_id"])
+        count = counts.get(base, 0) + 1
+        counts[base] = count
+        if count > 1:
+            chunk = {**chunk, "chunk_id": f"{base}#c{count:02d}"}
+        unique.append(chunk)
+    return unique
+
+
+def repair_chunk_ids(chunks_dir: Path) -> int:
+    """Repair duplicate chunk IDs in existing JSONL files deterministically."""
+    counts: dict[str, int] = {}
+    changed = 0
+    for path in sorted(Path(chunks_dir).glob("*.jsonl")):
+        rows = [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        updated: list[dict[str, Any]] = []
+        file_changed = False
+        for row in rows:
+            base = str(row["chunk_id"])
+            count = counts.get(base, 0) + 1
+            counts[base] = count
+            if count > 1:
+                row = {**row, "chunk_id": f"{base}#c{count:02d}"}
+                file_changed = True
+                changed += 1
+            updated.append(row)
+        if file_changed:
+            path.write_text(
+                "".join(
+                    json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                    for row in updated
+                ),
+                encoding="utf-8",
+            )
+    return changed
+
+
 def _title(region: StepRegion, page_number: int) -> str:
     base = f"Step {region.step}" if region.step is not None else f"Page {page_number}"
     labels = [base]
@@ -811,22 +881,26 @@ def build_step_chunks(
     crop_paths: list[str],
     source_path: str,
     sha256: str,
+    session_map: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Build one captioned chunk per step region for a scanned page."""
     from bioglow.ingest.chunk import _chunk
 
+    lookup = session_map if session_map is not None else _load_session_map()
     doc_id = str(page["doc_id"])
     page_number = int(page["page"])
     chunks: list[dict[str, Any]] = []
     for region, caption, crop_path in zip(regions, captions, crop_paths, strict=True):
+        chunk_id = _chunk_id(doc_id, page_number, region.step)
         chunks.append(
             _chunk(
-                chunk_id=_chunk_id(doc_id, page_number, region.step),
+                chunk_id=chunk_id,
                 doc_id=doc_id,
                 source_path=source_path,
                 doc_type="pdf_scanned",
                 title=_title(region, page_number),
-                session=None,
+                session=lookup.get(chunk_id),
+                session_id=lookup.get(chunk_id),
                 page=page_number,
                 bbox=region.bbox,
                 step=region.step,
@@ -835,15 +909,19 @@ def build_step_chunks(
                 sha256=sha256,
             )
         )
-    return chunks
+    return unique_chunk_ids(chunks)
 
 
 def build_record_chunks(
-    records: list[StepRecord], *, doc_type: str
+    records: list[StepRecord],
+    *,
+    doc_type: str,
+    session_map: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Create retrievable chunks from typed records using deterministic text."""
     from bioglow.ingest.chunk import _chunk
 
+    lookup = session_map if session_map is not None else _load_session_map()
     chunks: list[dict[str, Any]] = []
     for record in records:
         title = f"Step {record.step}" if record.step is not None else f"Page {record.page}"
@@ -853,23 +931,26 @@ def build_record_chunks(
             title += f" · Book {record.book}"
         if record.bag is not None:
             title += f" · Bag {record.bag}"
+        record_text = str(record.to_dict()["text"]).strip() or title
+        mapped_session = lookup.get(record.record_id)
         chunk = _chunk(
             chunk_id=record.record_id,
             doc_id=record.doc_id,
             source_path=record.source_path,
             doc_type=doc_type,
             title=title,
-            session=None,
+            session=mapped_session,
+            session_id=mapped_session,
             page=record.page,
             bbox=record.bbox,
             step=record.step,
             crop_path=record.crop_path,
-            text=record.to_dict()["text"],
+            text=record_text,
             sha256=record.source_hash,
         )
         chunk["build_schema_version"] = record.to_dict()["schema_version"]
         chunks.append(chunk)
-    return chunks
+    return unique_chunk_ids(chunks)
 
 
 @dataclass(frozen=True)

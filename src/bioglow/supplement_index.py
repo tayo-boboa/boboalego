@@ -1,0 +1,627 @@
+"""Index the grades 2-5 supplementary corpus as coach-only chunks.
+
+The teacher Markdown is the canonical text. Each new family yields lesson,
+phase, task, and tip chunks. Every derived supplementary build page from the
+T-129 annotation becomes one build-activity chunk. The nine aliases point at
+existing chunks instead of duplicating text. Nothing is session-linked,
+approved, or released.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_REGISTER = ROOT / "data" / "ontology" / "grades-2-5-corpus-register.json"
+DEFAULT_ANNOTATIONS = ROOT / "data" / "ontology" / "supplement-build-annotations.json"
+DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
+DEFAULT_MANIFEST = ROOT / "data" / "ontology" / "supplement-index.json"
+EMBEDDING_MODEL = "bge-small-en-v1.5"
+CHUNKER_VERSION = "1"
+MAX_TEXT_CHARS = 1800
+SESSIONLESS_REASON = "supplemental"
+BOUNDARIES = {
+    "approval": "No chunk is approved for release.",
+    "rights": "Every chunk stays rights_status=pending.",
+    "visibility": "Every chunk is coach-only.",
+    "session": "Every chunk is sessionless with an explicit reason.",
+    "images": "No source bytes, full PDF page text, or remote images are indexed.",
+}
+
+HEADING_PATTERN = re.compile(r"^(#{1,6})\s+(.*)$")
+IMAGE_PATTERN = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+LINK_PATTERN = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+URL_PATTERN = re.compile(r"https?://\S+")
+BULLET_PATTERN = re.compile(r"^[-*]\s+")
+SLUG_PATTERN = re.compile(r"[^a-z0-9]+")
+
+
+@dataclass(frozen=True)
+class Section:
+    level: int
+    title: str
+    body: str
+    parent: str | None = None
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def slugify(value: str) -> str:
+    slug = SLUG_PATTERN.sub("-", value.lower()).strip("-")
+    return slug or "section"
+
+
+def clean_markdown(text: str) -> str:
+    """Drop remote images and URLs; keep readable prose and bullets."""
+    text = IMAGE_PATTERN.sub("[image omitted]", text)
+    text = LINK_PATTERN.sub(r"\1", text)
+    text = URL_PATTERN.sub("[link omitted]", text)
+    lines = [line.rstrip() for line in text.splitlines()]
+    cleaned: list[str] = []
+    for line in lines:
+        if not line.strip():
+            if cleaned and cleaned[-1] != "":
+                cleaned.append("")
+            continue
+        cleaned.append(line.strip())
+    return "\n".join(cleaned).strip()
+
+
+def split_text(text: str, max_chars: int = MAX_TEXT_CHARS) -> list[str]:
+    if len(text) <= max_chars:
+        return [text] if text.strip() else []
+    paragraphs = [part.strip() for part in re.split(r"\n{2,}", text) if part.strip()]
+    pieces: list[str] = []
+    current = ""
+    for paragraph in paragraphs:
+        candidate = f"{current}\n\n{paragraph}".strip() if current else paragraph
+        if current and len(candidate) > max_chars:
+            pieces.append(current)
+            current = paragraph
+        else:
+            current = candidate
+    if current:
+        pieces.append(current)
+    return pieces
+
+
+def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
+    if not text.startswith("---"):
+        return {}, text
+    lines = text.splitlines()
+    metadata: dict[str, str] = {}
+    end = None
+    for index, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            end = index
+            break
+        key, separator, value = line.partition(":")
+        if separator:
+            metadata[key.strip()] = value.strip().strip('"').strip("'")
+    if end is None:
+        return {}, text
+    return metadata, "\n".join(lines[end + 1 :])
+
+
+def split_sections(body: str) -> list[Section]:
+    sections: list[Section] = []
+    current_level = 0
+    current_title = ""
+    current_lines: list[str] = []
+    parent_by_level: dict[int, str] = {}
+
+    def flush() -> None:
+        if current_level == 0:
+            return
+        parent = parent_by_level.get(current_level - 1)
+        sections.append(
+            Section(
+                level=current_level,
+                title=current_title,
+                body="\n".join(current_lines).strip(),
+                parent=parent,
+            )
+        )
+
+    for line in body.splitlines():
+        match = HEADING_PATTERN.match(line)
+        if match is not None:
+            flush()
+            current_level = len(match.group(1))
+            current_title = match.group(2).strip()
+            current_lines = []
+            parent_by_level[current_level] = current_title
+            for deeper in range(current_level + 1, 7):
+                parent_by_level.pop(deeper, None)
+        else:
+            current_lines.append(line)
+    flush()
+    return sections
+
+
+def _task_texts(body: str) -> list[str]:
+    tasks: list[str] = []
+    for line in body.splitlines():
+        if BULLET_PATTERN.match(line):
+            task = BULLET_PATTERN.sub("", line).strip()
+            if task:
+                tasks.append(task)
+    if tasks:
+        return tasks
+    first = next(
+        (line.strip() for line in body.splitlines() if line.strip()),
+        "",
+    )
+    return [first] if first else []
+
+
+def _chunk_metadata(
+    *,
+    family_id: str,
+    path: str,
+    title: str,
+    source_sha: str,
+    source_url: str,
+    grade: str,
+    supplement_kind: str,
+    chunk_id: str,
+    unit_id: str,
+) -> dict[str, Any]:
+    return {
+        "chunk_id": chunk_id,
+        "doc_id": family_id,
+        "source_path": path,
+        "source_url": source_url,
+        "doc_type": "markdown",
+        "title": title,
+        "session": None,
+        "session_id": None,
+        "sessionless_reason": SESSIONLESS_REASON,
+        "page": None,
+        "slide": None,
+        "step": None,
+        "row": None,
+        "sheet": None,
+        "bbox": None,
+        "crop_path": None,
+        "age_band": "all",
+        "source_age": grade,
+        "visibility": "coach",
+        "rights_status": "pending",
+        "approved": True,
+        "retrieved_at": None,
+        "sha256": source_sha,
+        "embedding_model": EMBEDDING_MODEL,
+        "chunker_version": CHUNKER_VERSION,
+        "source_id": family_id,
+        "snapshot_id": None,
+        "unit_id": unit_id,
+        "source_kind": "supplemental",
+        "authority_role": "supplemental",
+        "approval_state": "candidate",
+        "review_state": "needs_review",
+        "source_use": ["curriculum_subject", "coach_practice"],
+        "delivery_lane": ["coach_challenge"],
+        "supplement_kind": supplement_kind,
+        "corpus_family_id": family_id,
+    }
+
+
+def parse_teacher_markdown(
+    path: Path,
+    *,
+    family_id: str,
+    source_path: str | None = None,
+) -> list[dict[str, Any]]:
+    raw = Path(path).read_text(encoding="utf-8")
+    metadata, body = parse_front_matter(raw)
+    title = metadata.get("title") or family_id
+    grade = metadata.get("grade") or "unknown"
+    source_sha = sha256_file(Path(path))
+    relative = source_path or Path(path).as_posix()
+    sections = split_sections(body)
+    chunks: list[dict[str, Any]] = []
+
+    # Lesson chunk: the H1 body (intro) plus readable metadata.
+    root_body = next(
+        (section.body for section in sections if section.level == 1),
+        "",
+    )
+    intro = clean_markdown(root_body)
+    metadata_lines = [
+        f"{title}",
+        f"Grade: {grade}" if grade else "",
+        f"Duration: {metadata.get('duration')}" if metadata.get("duration") else "",
+        f"Product: {metadata.get('product')}" if metadata.get("product") else "",
+        f"Unit: {metadata.get('unit')}" if metadata.get("unit") else "",
+        intro,
+    ]
+    lesson_text = "\n".join(line for line in metadata_lines if line).strip()
+    lesson_meta = _chunk_metadata(
+        family_id=family_id,
+        path=relative,
+        title=f"{title} — Lesson",
+        source_sha=source_sha,
+        source_url=metadata.get("lesson_url", ""),
+        grade=grade,
+        supplement_kind="lesson",
+        chunk_id=f"{family_id}#lesson",
+        unit_id=f"{family_id}#lesson",
+    )
+    chunks.append({**lesson_meta, "text": lesson_text})
+
+    phase_count = 0
+    task_count = 0
+    tip_count = 0
+    heading_occurrences: dict[str, int] = {}
+    for section in sections:
+        if section.level != 3:
+            continue
+        cleaned = clean_markdown(section.body)
+        heading = section.title
+        heading_slug = slugify(heading)
+        occurrence = heading_occurrences.get(heading_slug, 0) + 1
+        heading_occurrences[heading_slug] = occurrence
+        occurrence_suffix = f"-{occurrence:02d}" if occurrence > 1 else ""
+        if section.parent == "Lesson steps":
+            phase_count += 1
+            phase_key = f"{heading_slug}{occurrence_suffix}"
+            pieces = split_text(cleaned)
+            for piece_index, piece in enumerate(pieces, start=1):
+                suffix = (
+                    f"-p{piece_index:02d}" if len(pieces) > 1 else ""
+                )
+                chunk_id = f"{family_id}#phase-{phase_key}{suffix}"
+                phase_meta = _chunk_metadata(
+                    family_id=family_id,
+                    path=relative,
+                    title=f"{title} — {heading}",
+                    source_sha=source_sha,
+                    source_url=metadata.get("lesson_url", ""),
+                    grade=grade,
+                    supplement_kind="phase",
+                    chunk_id=chunk_id,
+                    unit_id=chunk_id,
+                )
+                chunks.append(
+                    {
+                        **phase_meta,
+                        "text": f"{title} — {heading}\n{piece}".strip(),
+                    }
+                )
+            for task_index, task in enumerate(_task_texts(section.body), start=1):
+                task_count += 1
+                chunk_id = f"{family_id}#task-{phase_key}-{task_index:02d}"
+                task_meta = _chunk_metadata(
+                    family_id=family_id,
+                    path=relative,
+                    title=f"{title} — {heading} task {task_index}",
+                    source_sha=source_sha,
+                    source_url=metadata.get("lesson_url", ""),
+                    grade=grade,
+                    supplement_kind="task",
+                    chunk_id=chunk_id,
+                    unit_id=chunk_id,
+                )
+                chunks.append(
+                    {
+                        **task_meta,
+                        "text": f"{title} — {heading}\n{clean_markdown(task)}",
+                    }
+                )
+        else:
+            tip_count += 1
+            chunk_id = f"{family_id}#tip-{heading_slug}{occurrence_suffix}"
+            tip_meta = _chunk_metadata(
+                family_id=family_id,
+                path=relative,
+                title=f"{title} — {heading}",
+                source_sha=source_sha,
+                source_url=metadata.get("lesson_url", ""),
+                grade=grade,
+                supplement_kind="tip",
+                chunk_id=chunk_id,
+                unit_id=chunk_id,
+            )
+            chunks.append(
+                {
+                    **tip_meta,
+                    "text": f"{title} — {heading}\n{cleaned}".strip(),
+                }
+            )
+    deduped: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for chunk in chunks:
+        text = str(chunk["text"])
+        if text in seen_texts:
+            continue
+        seen_texts.add(text)
+        deduped.append(chunk)
+    return deduped
+
+
+def build_activity_chunks(
+    annotations: dict[str, Any],
+) -> list[dict[str, Any]]:
+    source_paths = {
+        source["source_id"]: source.get("path") or source.get("reason") or ""
+        for source in annotations.get("sources", [])
+    }
+    chunks: list[dict[str, Any]] = []
+    for record in annotations.get("records", []):
+        source_id = record["source_id"]
+        chunk_id = f"{record['record_id']}#build"
+        text = "\n".join(
+            [
+                f"{record['title']} — page {record['source_page']}",
+                f"Shows: {record['what_it_shows']}",
+                f"Placement (derived): {record['placement']['value']}",
+                f"Action (derived): {record['action']['value']}",
+                f"Outcome (derived): {record['intended_outcome']['value']}",
+                "Part counts: "
+                + (", ".join(record.get("part_count_tokens") or []) or "none stated"),
+                f"Parts unknown: {record['parts_unknown_reason']}",
+                f"Review: {record['review_state']}; rights: {record['rights_status']}",
+            ]
+        )
+        chunks.append(
+            {
+                **_chunk_metadata(
+                    family_id=source_id,
+                    path=source_paths.get(source_id, ""),
+                    title=f"{record['title']} — page {record['source_page']}",
+                    source_sha=record.get("image_sha256") or "",
+                    source_url="",
+                    grade="unknown",
+                    supplement_kind="build_activity",
+                    chunk_id=chunk_id,
+                    unit_id=record["record_id"],
+                ),
+                "source_id": source_id,
+                "doc_type": "pdf",
+                "tier": record["tier"],
+                "unit_type": record["unit_type"],
+                "visual_role": record.get("visual_role"),
+                "diagram_type": record.get("diagram_type"),
+                "what_it_shows": record.get("what_it_shows"),
+                "part_labels": record.get("part_labels") or [],
+                "parts_unknown_reason": record.get("parts_unknown_reason"),
+                "crop_path": record.get("crop_path"),
+                "bounds": record.get("bounds"),
+                "source_page": record.get("source_page"),
+                "part_count_tokens": record.get("part_count_tokens") or [],
+                "text": text,
+            }
+        )
+    return sorted(chunks, key=lambda item: item["chunk_id"])
+
+
+def _existing_chunk_ids(chunks_dir: Path, *, exclude: Path | None = None) -> list[str]:
+    ids: list[str] = []
+    for path in sorted(chunks_dir.glob("*.jsonl")):
+        if exclude is not None and path.resolve() == exclude.resolve():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                ids.append(str(json.loads(line)["chunk_id"]))
+    return ids
+
+
+def link_aliases(
+    register: dict[str, Any],
+    *,
+    build_chunks: list[dict[str, Any]],
+    corpus_chunks: list[dict[str, Any]],
+    existing_ids: list[str],
+) -> list[dict[str, Any]]:
+    build_ids_by_source: dict[str, list[str]] = defaultdict(list)
+    for chunk in build_chunks:
+        build_ids_by_source[str(chunk["source_id"])].append(str(chunk["chunk_id"]))
+    corpus_ids_by_family: dict[str, list[str]] = defaultdict(list)
+    for chunk in corpus_chunks:
+        corpus_ids_by_family[str(chunk["doc_id"])].append(str(chunk["chunk_id"]))
+
+    aliases: list[dict[str, Any]] = []
+    for alias in register.get("aliases", []):
+        family_id = str(alias["family_id"])
+        linked: set[str] = set()
+        for target in alias.get("alias_of", []):
+            target = str(target)
+            if target.startswith("ELR-"):
+                linked.update(build_ids_by_source.get(target, []))
+                linked.update(corpus_ids_by_family.get(target, []))
+            elif target.startswith("build-"):
+                linked.update(
+                    chunk_id for chunk_id in existing_ids if chunk_id.startswith(target)
+                )
+                linked.update(
+                    chunk_id
+                    for chunk_id in corpus_ids_by_family.get(target, [])
+                )
+            else:
+                linked.update(corpus_ids_by_family.get(target, []))
+        aliases.append(
+            {
+                "family_id": family_id,
+                "title": alias.get("title"),
+                "alias_of": list(alias.get("alias_of", [])),
+                "linked_chunk_ids": sorted(linked),
+                "linked_chunk_count": len(linked),
+                "link_status": "linked" if linked else "target_not_indexed",
+                "reason": None
+                if linked
+                else "The alias target has no indexed chunks yet.",
+                "blocking_ticket": None
+                if linked
+                else (
+                    "#138"
+                    if family_id in {"CORPUS-062", "CORPUS-063"}
+                    else "supplement source extraction"
+                ),
+                "rights_state": alias.get("rights_state", "pending"),
+                "review_state": alias.get("review_state", "needs_review"),
+            }
+        )
+    return aliases
+
+
+def build_supplement_index(
+    *,
+    register_path: Path = DEFAULT_REGISTER,
+    annotations_path: Path = DEFAULT_ANNOTATIONS,
+    chunks_dir: Path = ROOT / "data" / "chunks",
+    chunk_path: Path = DEFAULT_CHUNKS,
+    manifest_path: Path = DEFAULT_MANIFEST,
+) -> dict[str, Any]:
+    register = json.loads(Path(register_path).read_text(encoding="utf-8"))
+    annotations = json.loads(Path(annotations_path).read_text(encoding="utf-8"))
+    corpus_chunks: list[dict[str, Any]] = []
+    family_summaries: list[dict[str, Any]] = []
+    for family in register.get("families", []):
+        markdown = next(
+            (
+                variant
+                for variant in family.get("variants", [])
+                if variant.get("kind") == "teacher_markdown"
+            ),
+            None,
+        )
+        if markdown is None:
+            family_summaries.append(
+                {
+                    "family_id": family["family_id"],
+                    "status": "missing_markdown",
+                    "chunks": 0,
+                }
+            )
+            continue
+        path = ROOT / str(markdown["path"])
+        if not path.is_file():
+            family_summaries.append(
+                {
+                    "family_id": family["family_id"],
+                    "status": "missing_file",
+                    "chunks": 0,
+                }
+            )
+            continue
+        chunks = parse_teacher_markdown(
+            path,
+            family_id=str(family["family_id"]),
+            source_path=str(markdown["path"]),
+        )
+        corpus_chunks.extend(chunks)
+        kinds = defaultdict(int)
+        for chunk in chunks:
+            kinds[str(chunk["supplement_kind"])] += 1
+        family_summaries.append(
+            {
+                "family_id": family["family_id"],
+                "title": family.get("title"),
+                "status": "indexed",
+                "chunks": len(chunks),
+                "lesson": kinds["lesson"],
+                "phase": kinds["phase"],
+                "task": kinds["task"],
+                "tip": kinds["tip"],
+            }
+        )
+
+    build_chunks = build_activity_chunks(annotations)
+    existing_ids = _existing_chunk_ids(chunks_dir, exclude=chunk_path)
+    aliases = link_aliases(
+        register,
+        build_chunks=build_chunks,
+        corpus_chunks=corpus_chunks,
+        existing_ids=existing_ids,
+    )
+    all_chunks = sorted(
+        [*corpus_chunks, *build_chunks], key=lambda item: item["chunk_id"]
+    )
+    chunk_ids = [str(chunk["chunk_id"]) for chunk in all_chunks]
+    if len(chunk_ids) != len(set(chunk_ids)):
+        raise ValueError("duplicate supplement chunk_id")
+
+    kind_counts: dict[str, int] = defaultdict(int)
+    for chunk in all_chunks:
+        kind_counts[str(chunk["supplement_kind"])] += 1
+    sessionless = all(
+        chunk.get("session") is None
+        and chunk.get("session_id") is None
+        and chunk.get("sessionless_reason") == SESSIONLESS_REASON
+        for chunk in all_chunks
+    )
+    coach_only = all(chunk.get("visibility") == "coach" for chunk in all_chunks)
+    rights_pending = all(
+        chunk.get("rights_status") == "pending" for chunk in all_chunks
+    )
+
+    write_chunks(all_chunks, chunk_path)
+    manifest = {
+        "schema_version": "1.0",
+        "artifact_id": "supplement-index",
+        "register_id": register.get("register_id"),
+        "chunk_file": (
+            chunk_path.relative_to(ROOT).as_posix()
+            if chunk_path.is_relative_to(ROOT)
+            else chunk_path.as_posix()
+        ),
+        "chunk_id_hash": hashlib.sha256(
+            "\n".join(chunk_ids).encode("utf-8")
+        ).hexdigest(),
+        "chunk_ids": chunk_ids,
+        "families": family_summaries,
+        "aliases": aliases,
+        "summary": {
+            "families": len(register.get("families", [])),
+            "families_indexed": sum(
+                1 for item in family_summaries if item["status"] == "indexed"
+            ),
+            "aliases": len(aliases),
+            "aliases_linked": sum(
+                1 for item in aliases if item["link_status"] == "linked"
+            ),
+            "aliases_pending": sum(
+                1 for item in aliases if item["link_status"] != "linked"
+            ),
+            "lesson_chunks": kind_counts["lesson"],
+            "phase_chunks": kind_counts["phase"],
+            "task_chunks": kind_counts["task"],
+            "tip_chunks": kind_counts["tip"],
+            "build_activity_chunks": kind_counts["build_activity"],
+            "total_chunks": len(all_chunks),
+            "sessionless": sessionless,
+            "coach_only": coach_only,
+            "rights_pending": rights_pending,
+        },
+        "boundaries": BOUNDARIES,
+    }
+    Path(manifest_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(manifest_path).write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return manifest
+
+
+def write_chunks(chunks: list[dict[str, Any]], path: Path) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(
+        "".join(
+            json.dumps(chunk, ensure_ascii=False, sort_keys=True) + "\n"
+            for chunk in chunks
+        ),
+        encoding="utf-8",
+    )

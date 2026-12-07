@@ -213,7 +213,11 @@ class ExtendedExtractionCorpusTests(unittest.TestCase):
         self.assertEqual(len(self.batch.sources), 57)
         self.assertEqual(
             {source.source_id for source in self.batch.sources},
-            {source.source_id for source in self.register.sources},
+            {
+                source.source_id
+                for source in self.register.sources
+                if source.approval_state == "approved_for_processing"
+            },
         )
         self.assertEqual(self.batch.summary["source_count"], 57)
         self.assertGreater(self.batch.summary["layer_count"], 0)

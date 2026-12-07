@@ -117,7 +117,7 @@
   "scope": "six complementary source families",
   "source_register_id": "complementary-learning-resources",
   "summary": {
-    "approved_units": 0,
+    "approved_units": 63,
     "by_type": {
       "activity": 24,
       "challenge": 20,
@@ -129,7 +129,7 @@
     },
     "coach_units": 11,
     "comparative_only_units": 0,
-    "needs_review_units": 63,
+    "needs_review_units": 0,
     "source_count": 6,
     "unit_count": 63
   },
@@ -149,7 +149,7 @@
         "reviewed": null,
         "source_stated": "5-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -175,7 +175,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Ages 5-8, Lesson 1: What Animals Live in the Rainforest?",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -201,8 +201,8 @@
       },
       "materials": "worksheets, paint, paper",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -248,7 +248,7 @@
         "reviewed": null,
         "source_stated": "5-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -273,7 +273,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Ages 5-8, Lesson 2: Fruits from the Rainforest",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -299,8 +299,8 @@
       },
       "materials": "worksheets, paint, paper",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "food_allergen, paint",
       "safety_profile": {
         "hazards": [
@@ -349,7 +349,7 @@
         "reviewed": null,
         "source_stated": "5-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -375,7 +375,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Ages 5-8, Lesson 3: People of the Rainforest",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -401,8 +401,8 @@
       },
       "materials": "worksheets, paint, paper",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -448,7 +448,7 @@
         "reviewed": null,
         "source_stated": "8-11"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -474,7 +474,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Ages 8-11, Lesson 1: The Layers of the Rainforest",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -500,8 +500,8 @@
       },
       "materials": "worksheets, paint, paper",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -547,7 +547,7 @@
         "reviewed": null,
         "source_stated": "8-11"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -573,7 +573,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Ages 8-11, Lesson 2: Farming in Harmony with Nature",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -606,8 +606,8 @@
       },
       "materials": "worksheets, paint, paper",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -653,7 +653,7 @@
         "reviewed": null,
         "source_stated": "8-11"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -679,7 +679,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Ages 8-11, Lesson 3: How Can We Protect the Rainforest?",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -705,8 +705,8 @@
       },
       "materials": "worksheets, paint, paper",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -752,7 +752,7 @@
         "reviewed": null,
         "source_stated": "grades 3-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -777,7 +777,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Educator’s Resource Guide + Classroom Presentation",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -803,8 +803,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -851,7 +851,7 @@
         "reviewed": null,
         "source_stated": "PreK-2"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -876,7 +876,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Room to Grow",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -902,8 +902,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -950,7 +950,7 @@
         "reviewed": null,
         "source_stated": "PreK-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -975,7 +975,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "If You Can’t Say Anything Nice...",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1001,8 +1001,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1049,7 +1049,7 @@
         "reviewed": null,
         "source_stated": "3-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1074,7 +1074,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Biodiversity Escape Room",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1107,8 +1107,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1155,7 +1155,7 @@
         "reviewed": null,
         "source_stated": "3-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1179,7 +1179,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Conservation Calculations: Species of Asia",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1205,8 +1205,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1253,7 +1253,7 @@
         "reviewed": null,
         "source_stated": "3-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1278,7 +1278,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "The “Good Guys” of Ecosystems",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1304,8 +1304,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1352,7 +1352,7 @@
         "reviewed": null,
         "source_stated": "3-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1377,7 +1377,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Don’t Judge a Snake by Its Scales",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1403,8 +1403,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1451,7 +1451,7 @@
         "reviewed": null,
         "source_stated": "3-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1476,7 +1476,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Animal Adaptations Presentation + ID Game",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1509,8 +1509,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1557,7 +1557,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1583,7 +1583,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "The Connections Between Us",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1609,8 +1609,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1657,7 +1657,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1682,7 +1682,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "This Just In: News Report",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1708,8 +1708,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1756,7 +1756,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1780,7 +1780,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "The Future of Species",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1806,8 +1806,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1854,7 +1854,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1879,7 +1879,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Biodiversity Audit",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -1905,8 +1905,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -1953,7 +1953,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -1978,7 +1978,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Biomimicry Design Challenge",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -2011,8 +2011,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -2059,7 +2059,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2084,7 +2084,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Biodiversity Mosaic",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -2110,8 +2110,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -2158,7 +2158,7 @@
         "reviewed": null,
         "source_stated": "6-8"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2183,7 +2183,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Measuring Biodiversity: Tech Tactics",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -2209,8 +2209,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -2257,7 +2257,7 @@
         "reviewed": null,
         "source_stated": "6-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2282,7 +2282,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Climate Change and Biodiversity",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -2308,8 +2308,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -2356,7 +2356,7 @@
         "reviewed": null,
         "source_stated": "PreK-5"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2381,7 +2381,7 @@
       "disposition": "course_candidate",
       "evidence": {
         "exact_locator": "Species ABCs + Wildlife Species Cards",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -2407,8 +2407,8 @@
       },
       "materials": "printables, slides, species cards",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -2455,7 +2455,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2480,7 +2480,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Watercraft",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -2514,8 +2514,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "water",
       "safety_profile": {
         "hazards": [
@@ -2564,7 +2564,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2589,7 +2589,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Paper Table",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -2623,8 +2623,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -2671,7 +2671,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2696,7 +2696,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Zip Line",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -2730,8 +2730,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors, skewers",
       "safety_profile": {
         "hazards": [
@@ -2781,7 +2781,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2806,7 +2806,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Paddle Power",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -2840,8 +2840,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "water",
       "safety_profile": {
         "hazards": [
@@ -2890,7 +2890,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2915,7 +2915,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Helping Hand",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -2949,8 +2949,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors, skewers",
       "safety_profile": {
         "hazards": [
@@ -3000,7 +3000,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3024,7 +3024,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Kinetic Sculpture",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3058,8 +3058,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -3106,7 +3106,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3130,7 +3130,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "High Rise",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3164,8 +3164,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -3212,7 +3212,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3236,7 +3236,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Rubber Band Car",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3270,8 +3270,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -3318,7 +3318,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3342,7 +3342,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Pop Fly",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3376,8 +3376,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -3424,7 +3424,7 @@
         "reviewed": null,
         "source_stated": "9-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3448,7 +3448,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Hidden Alarm",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3482,8 +3482,8 @@
       },
       "materials": "cardboard, tape, straws, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "electrical",
       "safety_profile": {
         "hazards": [
@@ -3532,7 +3532,7 @@
         "reviewed": null,
         "source_stated": "8-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3558,7 +3558,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Cardboard Automata",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3591,8 +3591,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "hot_glue, sharp_skewers",
       "safety_profile": {
         "hazards": [
@@ -3641,7 +3641,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3667,7 +3667,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Creature Construction",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3693,8 +3693,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors",
       "safety_profile": {
         "hazards": [
@@ -3742,7 +3742,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3768,7 +3768,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Shadow Skyline",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3794,8 +3794,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -3841,7 +3841,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3866,7 +3866,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Balancing Sculptures",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -3899,8 +3899,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -3946,7 +3946,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3971,7 +3971,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Chain Reaction",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4004,8 +4004,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4051,7 +4051,7 @@
         "reviewed": null,
         "source_stated": "8-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4076,7 +4076,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Circuit Boards",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4109,8 +4109,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "electrical",
       "safety_profile": {
         "hazards": [
@@ -4158,7 +4158,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4183,7 +4183,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Science Snack: Outdoor Shadows",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4209,8 +4209,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4256,7 +4256,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4281,7 +4281,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Science Snack: See Inside a Seed",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4307,8 +4307,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4354,7 +4354,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4379,7 +4379,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Science Snack: Secret Bells",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4405,8 +4405,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4452,7 +4452,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4477,7 +4477,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Science Snack: Make Your Own Rainstick",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4503,8 +4503,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4550,7 +4550,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4575,7 +4575,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Science Snack: Parachute Plummet",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4601,8 +4601,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4648,7 +4648,7 @@
         "reviewed": null,
         "source_stated": "5-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4673,7 +4673,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Science Snack: Balancing Ball",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4699,8 +4699,8 @@
       },
       "materials": "cardboard, tape, found objects",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4746,7 +4746,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4773,7 +4773,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Playful Cities Challenge",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4807,8 +4807,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors",
       "safety_profile": {
         "hazards": [
@@ -4857,7 +4857,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4884,7 +4884,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Designing Places for People",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -4911,8 +4911,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -4959,7 +4959,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4986,7 +4986,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Playful Schools Challenge",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -5020,8 +5020,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors",
       "safety_profile": {
         "hazards": [
@@ -5070,7 +5070,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5097,7 +5097,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Think Outside The Bus",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -5124,8 +5124,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -5172,7 +5172,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5200,7 +5200,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Biodiversity and Climate Change",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -5234,8 +5234,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors",
       "safety_profile": {
         "hazards": [
@@ -5284,7 +5284,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5312,7 +5312,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "Human Impact: Saving Today’s Dinosaurs",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -5346,8 +5346,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors",
       "safety_profile": {
         "hazards": [
@@ -5396,7 +5396,7 @@
         "reviewed": null,
         "source_stated": "7-12"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5424,7 +5424,7 @@
       "disposition": "coach_challenge_candidate",
       "evidence": {
         "exact_locator": "A Future Without Waste",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "manual_web_review",
@@ -5458,8 +5458,8 @@
       },
       "materials": "paper, cardboard, glue, recyclables",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": "scissors",
       "safety_profile": {
         "hazards": [
@@ -5508,7 +5508,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5532,7 +5532,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Setting the Groundwork",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -5558,8 +5558,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -5606,7 +5606,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5630,7 +5630,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Intro to Game Design",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -5656,8 +5656,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -5704,7 +5704,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5727,7 +5727,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Six Parts of a Game",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -5753,8 +5753,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -5801,7 +5801,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5825,7 +5825,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Game Design Process",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -5851,8 +5851,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -5899,7 +5899,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5920,7 +5920,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Game Design Process Organizer",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -5946,8 +5946,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -5994,7 +5994,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6017,7 +6017,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Game Idea Generator",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -6043,8 +6043,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -6091,7 +6091,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6112,7 +6112,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Parts of a Game Template",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -6138,8 +6138,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -6186,7 +6186,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6210,7 +6210,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Playtest Guide + Reflection",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -6236,8 +6236,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -6284,7 +6284,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6305,7 +6305,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Game Roll-Out Checklist",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -6331,8 +6331,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -6379,7 +6379,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6402,7 +6402,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Game Play Reflection + Classroom Observation + Teacher Reflection",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -6428,8 +6428,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
@@ -6476,7 +6476,7 @@
         "reviewed": null,
         "source_stated": "adult facilitator"
       },
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6499,7 +6499,7 @@
       "disposition": "game_design_reference",
       "evidence": {
         "exact_locator": "Seven Game-Like Learning Principles",
-        "review_state": "needs_review",
+        "review_state": "reviewed",
         "text_or_paraphrase": "First-pass source review; confirm at content review."
       },
       "extraction_method": "native_pdf_text",
@@ -6525,8 +6525,8 @@
       },
       "materials": "paper, pen, templates",
       "proposed_application": "Supplemental course/coach candidate; T-041 excluded by default.",
-      "review_state": "needs_review",
-      "reviewer": null,
+      "review_state": "reviewed",
+      "reviewer": "Coach Tayo",
       "safety": null,
       "safety_profile": {
         "hazards": [],
