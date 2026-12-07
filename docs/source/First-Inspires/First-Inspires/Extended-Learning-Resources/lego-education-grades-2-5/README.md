@@ -25,6 +25,10 @@ The original research report still lists the full 68-lesson PDF set; this folder
 
 Each of the nine Markdown files also carries a `local_teacher_pdf` pointer and was reconciled against that existing parent-folder PDF. *Animal Alarm* and *Treehouse Camp* use the **FIRST® LEGO® League Explore** pages (`All Grades`, 2-lesson unit) because those are the pages their local PDFs were printed from; the other seven use the same lesson page as their PDF.
 
+**File-level registry (2026-12-06).** `building-instruction-registry.json` / `.csv` is now the authoritative file-level index for this folder. It lists all **67** local BI-like files: 51 official BI PDFs, 4 duplicate PDFs, 2 teacher prints, and 10 written-guide files. Each record carries the SHA-256, byte size, page count, kind, duplicate link, shortlist tag and the paired written guide. Use this registry for file questions; the lesson-level counts above describe the original download set.
+
+**Written companions (2026-12-06).** The Literary Randomizer guide now has eight companions in `building-instructions/`: `car-launcher`, `catapult`, `cooling-fan`, `crazy-floors`, `detecting-motion`, `flashing-snail`, `go-cart` and `grabber-building-guide.md`. Each follows the Literary guide format (page sections, “Pieces needed”, numbered steps) and is inferred from the page images; the original BI remains authoritative.
+
 ## Important: what “teacher instructions” means here
 
 LEGO Education does not expose a separate teacher-guide PDF for these lessons. The sample `High-Tech Playground-lesson.pdf` is a browser print of the lesson page (Firefox → PDF). This folder therefore has two teacher-facing forms:
@@ -38,15 +42,18 @@ The Markdown includes the lesson description, key objectives, materials, standar
 
 | Path | Contents |
 |---|---|
-| `building-instructions/` | Building-instruction PDFs, deduplicated by source file (61-lesson PDF set). |
+| `building-instructions/` | Building-instruction PDFs, deduplicated by source file, plus written `*-building-guide.md` companions. |
 | `teacher-lessons/` | One printed PDF per PDF-set lesson (61). |
 | `teacher-lessons-md/` | One extracted Markdown file per lesson (70, including the nine Markdown-only lessons). |
+| `building-instruction-registry.json` / `.csv` | File-level index of all 67 local BI-like files: hashes, page counts, kind, duplicate links and guide links. |
 | `download-manifest.csv` / `.json` | Lesson-to-PDF mapping, byte sizes, status. |
 | `markdown-manifest.csv` / `.json` | Lesson-to-Markdown mapping and source page-data URLs. |
 
 ## Rights
 
 The LEGO Education legal notice limits downloads to non-commercial, home personal use and prohibits redistribution. These files are for local club reference only. Do not commit them to a public repository, republish them, or distribute them. Confirm written permission before printing or handing out copies for club use.
+
+The owner states that this private, non-commercial use is also covered by an affiliation with First Inspire. That owner statement is recorded in the registry's `rights` block. It does not change the LEGO notice and does not permit redistribution. Keep the source PDFs and page images local; do not commit them.
 
 ## Reproduction notes
 
