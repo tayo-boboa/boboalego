@@ -1741,12 +1741,16 @@
   ],
   "failures": [],
   "gates": {
+    "book2_inventory_reconciled": true,
     "core_counts_5_to_8": true,
     "core_negatives_present": true,
     "exact_ids_and_refusals": true,
     "outline_citations": true,
     "outline_internal_only": true,
     "review_evidence_per_record": true,
+    "supplement_semantics_needs_review": true,
+    "supplement_semantics_rights_pending": true,
+    "supplement_substitutes_coach_gated": true,
     "xlr_count_5_to_8": true,
     "xlr_negative_present": true,
     "xlr_rights_pending": true
@@ -1767,6 +1771,17 @@
     "rights_records": 78
   },
   "schema_version": "1.0",
+  "supplement_semantics": {
+    "book2_rows": 277,
+    "builds": 42,
+    "page_records": 978,
+    "part_rows": 1185,
+    "safety_checks": 246,
+    "substitute_edges": 127,
+    "substitute_parts": 30,
+    "target_builds": 38,
+    "verification_checks": 1400
+  },
   "xlr": {
     "negatives": 1,
     "questions": 8

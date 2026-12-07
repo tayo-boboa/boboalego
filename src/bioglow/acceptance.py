@@ -43,6 +43,13 @@ COMPLEMENTARY_EVIDENCE = (
     ROOT / "data" / "ontology" / "complementary-review-evidence.json"
 )
 SUPPLEMENT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
+SUPPLEMENT_REGISTRY = ROOT / "data" / "ontology" / "supplement-build-registry.json"
+SUPPLEMENT_PAGES = ROOT / "data" / "ontology" / "supplement-build-pages.json"
+SUPPLEMENT_PARTS = ROOT / "data" / "ontology" / "supplement-build-parts.json"
+SUPPLEMENT_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
+BOOK2_RECONCILIATION = (
+    ROOT / "data" / "ontology" / "book2-inventory-reconciliation.json"
+)
 CITATION_PATTERN = re.compile(r"`([^`]+)`")
 
 
@@ -456,6 +463,48 @@ def _review_gate() -> tuple[bool, dict[str, int]]:
     }
 
 
+def _supplement_semantics_gate() -> tuple[bool, dict[str, Any]]:
+    registry = json.loads(SUPPLEMENT_REGISTRY.read_text(encoding="utf-8"))
+    pages = json.loads(SUPPLEMENT_PAGES.read_text(encoding="utf-8"))
+    parts = json.loads(SUPPLEMENT_PARTS.read_text(encoding="utf-8"))
+    substitutions = json.loads(SUPPLEMENT_SUBSTITUTIONS.read_text(encoding="utf-8"))
+    reconciliation = json.loads(BOOK2_RECONCILIATION.read_text(encoding="utf-8"))
+
+    builds = registry["builds"]
+    page_records = [page for build in pages["builds"] for page in build["pages"]]
+    part_rows = parts["rows"]
+    edges = substitutions["edges"]
+    review_pending = all(
+        item["review_state"] == "needs_review"
+        for item in (*builds, *page_records, *part_rows, *edges)
+    )
+    rights_pending = all(
+        item["rights_status"] == "pending"
+        for item in (*builds, *page_records, *part_rows, *edges)
+    )
+    coach_confirmed = all(
+        edge["requires_coach_confirmation"] for edge in edges
+    )
+    book2_ok = (
+        reconciliation["status"] == "exact_match"
+        and reconciliation["summary"]["book2_rows"]
+        == reconciliation["summary"]["matched_element_ids"]
+        and reconciliation["summary"]["quantity_mismatches"] == 0
+    )
+    counts = {
+        "builds": len(builds),
+        "target_builds": sum(1 for build in builds if build["target"]),
+        "page_records": len(page_records),
+        "verification_checks": pages["summary"]["verification_checks"],
+        "safety_checks": pages["summary"]["safety_checks"],
+        "part_rows": len(part_rows),
+        "substitute_parts": substitutions["summary"]["parts"],
+        "substitute_edges": len(edges),
+        "book2_rows": reconciliation["summary"]["book2_rows"],
+    }
+    return review_pending and rights_pending and coach_confirmed and book2_ok, counts
+
+
 def run_acceptance(*, write: bool = True) -> dict[str, Any]:
     bundle = load_answer_bundle()
     core_entries = json.loads(CORE_GOLDEN.read_text(encoding="utf-8"))["entries"]
@@ -499,6 +548,7 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
     )
     outline_ok, outline_problems = _outline_gate()
     review_ok, review_counts = _review_gate()
+    supplements_ok, supplement_counts = _supplement_semantics_gate()
     all_results = [*core_results, *xlr_results]
     failures = [
         {
@@ -523,6 +573,10 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "outline_internal_only": outline_ok,
         "review_evidence_per_record": review_ok,
         "xlr_rights_pending": review_ok,
+        "supplement_semantics_needs_review": supplements_ok,
+        "supplement_semantics_rights_pending": supplements_ok,
+        "supplement_substitutes_coach_gated": supplements_ok,
+        "book2_inventory_reconciled": supplements_ok,
     }
     acceptance_blocked = not all(gates.values())
     report = {
@@ -531,6 +585,7 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "core_counts": core_counts,
         "xlr": {"questions": xlr_questions, "negatives": xlr_negatives},
         "review_evidence": review_counts,
+        "supplement_semantics": supplement_counts,
         "entries": [
             {
                 "id": result.entry_id,

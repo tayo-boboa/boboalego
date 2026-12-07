@@ -510,7 +510,65 @@ def _visual(pieces: list[dict[str, Any]], orientation: dict[str, Any], title: st
         "visible_components": labels,
         "new_components": labels,
         "component_roles": [],
+        "precedence": "human",
+        "derived_comparison": {
+            "status": "not_merged",
+            "policy": "human_guide_supplements_derived_image_description",
+        },
     }
+
+
+def _safety_category(text: str) -> str:
+    lowered = text.lower()
+    if "chok" in lowered or "small part" in lowered:
+        return "choking_hazard"
+    if "pinch" in lowered or "finger" in lowered:
+        return "pinch_point"
+    if any(word in lowered for word in ("eye", "launch", "fly", "projectile")):
+        return "projectile"
+    if any(word in lowered for word in ("battery", "motor", "electrical")):
+        return "electrical"
+    if any(word in lowered for word in ("fall", "drop", "stability", "stand")):
+        return "fall_or_stability"
+    return "supervision"
+
+
+def _verification_checks(
+    record_id: str, items: list[str], citation: dict[str, Any]
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "check_id": f"{record_id}-verify-{index:02d}",
+            "claim_type": "verification_check",
+            "text": text,
+            "citation": {**citation, "section": "Assembly verification"},
+            "relationship": "verifies_assembly_instructions",
+            "coach_only": True,
+            "description_method": "human",
+            "review_state": "needs_review",
+            "rights_status": "pending",
+        }
+        for index, text in enumerate(items, start=1)
+    ]
+
+
+def _safety_checks(
+    record_id: str, items: list[str], citation: dict[str, Any]
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "check_id": f"{record_id}-safety-{index:02d}",
+            "claim_type": "safety_note",
+            "text": text,
+            "safety_category": _safety_category(text),
+            "citation": {**citation, "section": "Safety"},
+            "coach_only": True,
+            "description_method": "human",
+            "review_state": "needs_review",
+            "rights_status": "pending",
+        }
+        for index, text in enumerate(items, start=1)
+    ]
 
 
 def _spatial(instructions: list[str]) -> dict[str, Any]:
@@ -607,8 +665,17 @@ def _record(
         if spec.structure == "step" and step and step.isdigit()
         else ""
     )
+    record_id = f"{spec.build_id}#p{candidate_page:03d}{suffix}"
+    citation = {
+        "guide_path": f"docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/{spec.guide}",
+        "source_pdf": spec.source_pdf,
+        "pdf_page": page,
+        "printed_page": printed_page if printed_page is not None else page,
+        "step": step,
+        "record_id": record_id,
+    }
     return {
-        "record_id": f"{spec.build_id}#p{candidate_page:03d}{suffix}",
+        "record_id": record_id,
         "build_id": spec.build_id,
         "title": title,
         "record_type": record_type,
@@ -618,13 +685,15 @@ def _record(
         "orientation": orientation,
         "spatial_action": _spatial(instructions),
         "verification": verification,
+        "verification_checks": _verification_checks(record_id, verification, citation),
         "safety": safety,
+        "safety_checks": _safety_checks(record_id, safety, citation),
         "part_candidates": candidates,
         "provenance": {
-            "guide_path": f"docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/{spec.guide}",
+            "guide_path": citation["guide_path"],
             "source_pdf": spec.source_pdf,
             "pdf_page": page,
-            "printed_page": printed_page if printed_page is not None else page,
+            "printed_page": citation["printed_page"],
             "step": step,
             "span": section.strip()[:240],
         },
@@ -833,6 +902,16 @@ def build_pages() -> dict[str, Any]:
         for page in build["pages"]
         if page["pieces_needed"]
     )
+    verification_checks = sum(
+        len(page["verification_checks"])
+        for build in builds
+        for page in build["pages"]
+    )
+    safety_checks = sum(
+        len(page["safety_checks"])
+        for build in builds
+        for page in build["pages"]
+    )
     return {
         "schema_version": SCHEMA_VERSION,
         "artifact_id": "supplement-build-pages",
@@ -843,6 +922,8 @@ def build_pages() -> dict[str, Any]:
             "pages_with_parts": part_pages,
             "pages_with_orientation": orientation_pages,
             "pages_with_verification": verification_pages,
+            "verification_checks": verification_checks,
+            "safety_checks": safety_checks,
             "pieces": sum(
                 len(page["pieces_needed"])
                 for build in builds
@@ -861,6 +942,12 @@ def build_pages() -> dict[str, Any]:
             "rights_approved": 0,
         },
         "review_policy": REVIEW_POLICY,
+        "visual_policy": {
+            "human_guide": "takes_precedence_for_build_steps",
+            "derived_image_description": "kept_as_supporting_provenance",
+            "conflict_rule": "record_both_do_not_overwrite_derived_evidence",
+            "coach_only": True,
+        },
         "boundaries": {
             "claim": "Every page is a derived human interpretation.",
             "review": "Every page is needs_review.",

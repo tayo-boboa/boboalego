@@ -206,7 +206,7 @@ Recommended: keep schema 1.4 stable and add **sidecar artifacts** first, then pr
 
 | Artifact | Purpose | Review state |
 |---|---|---|
-| `supplement-build-knowledge.json` | per-build page instructions, pieces, orientation, verification, safety | `needs_review` |
+| `supplement-build-pages.json` | per-build page instructions, pieces, orientation, verification checks, safety checks, provenance | `needs_review` |
 | `supplement-build-parts.json` | normalized 1,185 candidate rows | `needs_review` |
 | `part-substitutions.json` | safe substitute edges and constraints | `needs_review` |
 | `book2-inventory-reconciliation.json` | 277-row inventory vs main manifest | `needs_review` |
@@ -231,6 +231,21 @@ If schema 1.5 is preferred, the additive fields would be:
 6. **Visual reconciliation** — decide whether human guide descriptions replace or supplement the #136/#138 derived `what_it_shows`.
 7. **Rights** — keep pending; no redistribution or child-facing release.
 8. **Acceptance** — add golden questions for exact build/page, parts candidates, substitutes, and verification checks.
+
+Implementation status after the first wayfinder pass:
+
+| Decision | Status |
+|---|---|
+| Canonical build identity | decided — 42 builds / 43 files / 5 variants |
+| Guide review state | decided — uploader verified, owner sign-off absent, `needs_review` |
+| Part-row confidence | decided — exact/probable/uncertain/unresolved map to answer/candidate_high/candidate/below_threshold |
+| Substitute policy | decided — all 127 edges are coach-confirmed; none auto-apply |
+| Schema vs sidecar | decided — schema 1.4 stays, sidecars carry the new fields (ADR-0011) |
+| Visual reconciliation | decided — human text takes precedence; derived evidence is kept (ADR-0012) |
+| Verification and safety | decided — structured `verification_check` and `safety_note` claims with citations (ADR-0012) |
+| Book 2 inventory | decided — exact 277-to-277 reconciliation |
+| Rights | unchanged — all pending, coach-only, release blocked |
+| Acceptance | decided — `tests/eval/supplement_build_qa.json` plus acceptance gates |
 
 ## 7. Bottom line
 

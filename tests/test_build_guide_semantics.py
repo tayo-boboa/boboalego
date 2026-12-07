@@ -160,11 +160,15 @@ class PageSemanticsTests(unittest.TestCase):
         self.assertGreaterEqual(summary["pages_with_verification"], 800)
         self.assertGreaterEqual(summary["pieces"], 1400)
         self.assertEqual(summary["inventory_rows"], 277)
+        self.assertEqual(summary["verification_checks"], 1400)
+        self.assertEqual(summary["safety_checks"], 246)
         self.assertEqual(summary["rights_approved"], 0)
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
         self.assertFalse(policy["owner_signoff"])
         self.assertFalse(policy["approval"])
+        self.assertEqual(self.data["visual_policy"]["human_guide"],
+                         "takes_precedence_for_build_steps")
 
     def test_every_record_has_the_semantic_layers(self) -> None:
         for build in self.data["builds"]:
@@ -180,8 +184,51 @@ class PageSemanticsTests(unittest.TestCase):
                 self.assertIn("provenance", page)
                 self.assertTrue(page["provenance"]["guide_path"], page["record_id"])
                 self.assertTrue(page["provenance"]["source_pdf"], page["record_id"])
+                self.assertEqual(page["visual_representation"]["precedence"], "human")
                 for piece in page["pieces_needed"]:
                     self.assertIn("label", piece)
+
+    def test_verification_and_safety_claims_are_structured(self) -> None:
+        allowed_safety = {
+            "choking_hazard",
+            "pinch_point",
+            "projectile",
+            "electrical",
+            "fall_or_stability",
+            "supervision",
+        }
+        check_ids: set[str] = set()
+        for build in self.data["builds"]:
+            for page in build["pages"]:
+                self.assertEqual(
+                    len(page["verification_checks"]), len(page["verification"])
+                )
+                self.assertEqual(len(page["safety_checks"]), len(page["safety"]))
+                for check in page["verification_checks"]:
+                    self.assertEqual(check["claim_type"], "verification_check")
+                    self.assertTrue(check["coach_only"])
+                    self.assertEqual(check["review_state"], "needs_review")
+                    self.assertEqual(check["rights_status"], "pending")
+                    self.assertEqual(
+                        check["relationship"], "verifies_assembly_instructions"
+                    )
+                    self.assertEqual(check["citation"]["record_id"], page["record_id"])
+                    self.assertEqual(
+                        check["citation"]["section"], "Assembly verification"
+                    )
+                    self.assertTrue(check["citation"]["guide_path"])
+                    self.assertNotIn(check["check_id"], check_ids)
+                    check_ids.add(check["check_id"])
+                for check in page["safety_checks"]:
+                    self.assertEqual(check["claim_type"], "safety_note")
+                    self.assertIn(check["safety_category"], allowed_safety)
+                    self.assertTrue(check["coach_only"])
+                    self.assertEqual(check["review_state"], "needs_review")
+                    self.assertEqual(check["rights_status"], "pending")
+                    self.assertEqual(check["citation"]["section"], "Safety")
+                    self.assertNotIn(check["check_id"], check_ids)
+                    check_ids.add(check["check_id"])
+        self.assertEqual(len(check_ids), 1400 + 246)
 
     def test_fast_lane_parts_are_linked(self) -> None:
         page = self.builds["fast-lane"]["pages"][0]

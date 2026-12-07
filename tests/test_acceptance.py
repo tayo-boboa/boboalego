@@ -85,6 +85,21 @@ class AcceptanceHarnessTests(unittest.TestCase):
         self.assertTrue(self.report["gates"]["exact_ids_and_refusals"])
         self.assertTrue(self.report["gates"]["outline_citations"])
 
+    def test_supplement_semantics_is_counted_and_gated(self) -> None:
+        counts = self.report["supplement_semantics"]
+        self.assertEqual(counts["builds"], 42)
+        self.assertEqual(counts["target_builds"], 38)
+        self.assertEqual(counts["page_records"], 978)
+        self.assertEqual(counts["verification_checks"], 1400)
+        self.assertEqual(counts["safety_checks"], 246)
+        self.assertEqual(counts["part_rows"], 1185)
+        self.assertEqual(counts["substitute_edges"], 127)
+        self.assertEqual(counts["book2_rows"], 277)
+        self.assertTrue(self.report["gates"]["supplement_semantics_needs_review"])
+        self.assertTrue(self.report["gates"]["supplement_semantics_rights_pending"])
+        self.assertTrue(self.report["gates"]["supplement_substitutes_coach_gated"])
+        self.assertTrue(self.report["gates"]["book2_inventory_reconciled"])
+
     def test_stored_report_is_current_and_diffable(self) -> None:
         self.assertTrue(REPORT_PATH.is_file())
         stored = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
