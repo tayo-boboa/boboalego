@@ -100,6 +100,25 @@ class AcceptanceHarnessTests(unittest.TestCase):
         self.assertTrue(self.report["gates"]["supplement_substitutes_coach_gated"])
         self.assertTrue(self.report["gates"]["book2_inventory_reconciled"])
 
+    def test_supplement_build_golden_questions_pass(self) -> None:
+        counts = self.report["supplement_build"]
+        self.assertEqual(counts["questions"], 5)
+        self.assertEqual(counts["passed"], 5)
+        self.assertTrue(self.report["gates"]["supplement_build_golden"])
+        entries = [
+            entry
+            for entry in self.report["entries"]
+            if entry["suite"] == "supplement-build"
+        ]
+        self.assertEqual(len(entries), 5)
+        self.assertTrue(all(entry["passed"] for entry in entries))
+        refusal = next(
+            entry
+            for entry in entries
+            if entry["id"] == "supplement-substitute-refusal"
+        )
+        self.assertIn("part-card:3001#substitutes", refusal["citations"])
+
     def test_stored_report_is_current_and_diffable(self) -> None:
         self.assertTrue(REPORT_PATH.is_file())
         stored = json.loads(REPORT_PATH.read_text(encoding="utf-8"))

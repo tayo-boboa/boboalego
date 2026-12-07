@@ -32,6 +32,7 @@ RAW_STEPS = (
     ROOT / "data" / "raw" / "build-text-2" / "steps.json",
 )
 PART_CANDIDATES = ROOT / "data" / "ontology" / "part-image-candidates.json"
+PART_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
 SUPPLEMENT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
 ANSWER_THRESHOLD = 0.80
 CANDIDATE_THRESHOLD = 0.45
@@ -241,6 +242,7 @@ class QueryIntent:
     wants_jobs: bool
     wants_related: bool
     wants_supplement: bool
+    wants_substitution: bool
 
 
 @dataclass(frozen=True)
@@ -249,6 +251,7 @@ class AnswerBundle:
     raw_steps: dict[str, dict[str, Any]]
     part_occurrences: dict[str, tuple[dict[str, Any], ...]]
     supplement_chunks: tuple[dict[str, Any], ...]
+    substitutions: dict[str, Any] | None = None
 
 
 def tokens(text: str) -> set[str]:
@@ -306,6 +309,12 @@ def parse_intent(query: str) -> QueryIntent:
         wants_supplement=bool(
             re.search(r"\b(supplement|supplements|corpus|optional|extra)\b", lowered)
         ),
+        wants_substitution=bool(
+            re.search(
+                r"\b(substitut\w*|replace\w*|swap\w*|alternate\w*|instead of)\b",
+                lowered,
+            )
+        ),
     )
 
 
@@ -339,12 +348,19 @@ def _load_supplement_chunks() -> tuple[dict[str, Any], ...]:
     )
 
 
+def _load_substitutions() -> dict[str, Any] | None:
+    if not PART_SUBSTITUTIONS.is_file():
+        return None
+    return json.loads(PART_SUBSTITUTIONS.read_text(encoding="utf-8"))
+
+
 def load_answer_bundle() -> AnswerBundle:
     return AnswerBundle(
         outline=load_bundle(),
         raw_steps=_load_raw_steps(),
         part_occurrences=_load_part_occurrences(),
         supplement_chunks=_load_supplement_chunks(),
+        substitutions=_load_substitutions(),
     )
 
 
@@ -778,6 +794,78 @@ def _find_step_ids(
     return matches
 
 
+def _dimension_tokens(text: str) -> set[str]:
+    return {
+        f"{first}x{second}"
+        for first, second in re.findall(
+            r"(\d+)\s*[x×]\s*(\d+)", text.lower()
+        )
+    }
+
+
+def _substitution_claims(
+    bundle: AnswerBundle, query: str
+) -> tuple[Claim, ...]:
+    data = bundle.substitutions or {}
+    cards = data.get("parts") or []
+    lowered = query.lower()
+    wanted = tokens(query)
+    wanted_dimensions = _dimension_tokens(query)
+    best: tuple[int, dict[str, Any]] | None = None
+    for card in cards:
+        part_id = str(card.get("part_id") or "")
+        part_name = str(card.get("part_name") or "")
+        score = 0
+        if part_id and re.search(rf"\b{re.escape(part_id)}\b", lowered):
+            score += 10
+        if part_name and part_name.lower() in lowered:
+            score += 5
+        overlap = wanted & tokens(part_name)
+        score += len(overlap)
+        card_dimensions = _dimension_tokens(part_name)
+        if wanted_dimensions and card_dimensions & wanted_dimensions:
+            score += 2
+        if score and (best is None or score > best[0]):
+            best = (score, card)
+    if best is None or best[0] < 3:
+        return ()
+    card = best[1]
+    relation_labels = {
+        "function_preserving": "function-preserving",
+        "function_approximating": "function-approximating",
+        "representation_only": "representation-only",
+    }
+    grouped: dict[str, list[str]] = defaultdict(list)
+    for edge in card.get("substitutes") or []:
+        grouped[str(edge["relation"])].append(
+            str(edge.get("to_part_id") or edge.get("to_label") or "")
+        )
+    options = []
+    for relation in (
+        "function_preserving",
+        "function_approximating",
+        "representation_only",
+    ):
+        values = grouped.get(relation) or []
+        if values:
+            options.append(f"{relation_labels[relation]}: {', '.join(values)}")
+    text = (
+        f"Substitutes for {card.get('part_id')} {card.get('part_name')} are "
+        "coach-only and not automatic; a coach must confirm. "
+        + " | ".join(options)
+    )
+    return (
+        _claim(
+            text,
+            (f"part-card:{card.get('part_id')}#substitutes",),
+            review_state="needs_review",
+            rights_status="pending",
+            supplemental=True,
+            claim_type="substitution_option",
+        ),
+    )
+
+
 def _generic_claims(
     bundle: AnswerBundle,
     query: str,
@@ -1055,6 +1143,24 @@ def answer_question(
             session_id=resolved_session,
             intent=intent,
         )
+
+    if intent.wants_substitution:
+        substitution_claims = _substitution_claims(active, query)
+        if substitution_claims:
+            return _finalize(
+                AnswerResult(
+                    query=query,
+                    audience=audience,
+                    status="answered",
+                    confidence=0.9,
+                    claims=substitution_claims,
+                    candidates=(),
+                    nearest_units=(),
+                    coach_text="",
+                    child_text="",
+                    internal_record={},
+                )
+            )
 
     claims: tuple[Claim, ...] = ()
     confidence = 0.0

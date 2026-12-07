@@ -246,6 +246,7 @@ Implementation status after the first wayfinder pass:
 | Book 2 inventory | decided — exact 277-to-277 reconciliation |
 | Rights | unchanged — all pending, coach-only, release blocked |
 | Acceptance | decided — `tests/eval/supplement_build_qa.json` plus acceptance gates |
+| Retrieval projection | decided — sidecars project into coach-only supplement chunks; substitutions are explicit and coach-gated (ADR-0013) |
 
 ## 7. Bottom line
 

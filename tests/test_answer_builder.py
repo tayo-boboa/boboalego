@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import re
 import sys
@@ -16,8 +17,12 @@ from bioglow.answer_builder import (  # noqa: E402
     ANSWER_THRESHOLD,
     CANDIDATE_THRESHOLD,
     answer_question,
+    load_answer_bundle,
 )
 from bioglow.retrieval import Index  # noqa: E402
+from bioglow.supplement_index import build_part_candidate_chunks  # noqa: E402
+
+PARTS = REPO_ROOT / "data" / "ontology" / "supplement-build-parts.json"
 
 
 class FakeEmbedder:
@@ -292,6 +297,81 @@ class ThresholdAndSupplementTests(unittest.TestCase):
             index=self.index,
         )
         self.assertNotIn("XLR-001", supplement.child_text)
+
+
+class SubstitutionAnswerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.bundle = load_answer_bundle()
+
+    def test_coach_substitution_requires_confirmation(self) -> None:
+        result = answer_question(
+            "What can replace 3001?", audience="coach", bundle=self.bundle
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertEqual(len(result.claims), 1)
+        claim = result.claims[0]
+        self.assertEqual(claim.claim_type, "substitution_option")
+        self.assertTrue(claim.coach_only)
+        self.assertEqual(claim.review_state, "needs_review")
+        self.assertEqual(claim.rights_status, "pending")
+        self.assertIn("coach must confirm", claim.text)
+        self.assertIn("part-card:3001#substitutes", claim.citations)
+
+    def test_child_substitution_is_not_exposed(self) -> None:
+        result = answer_question(
+            "What can replace 3001?", audience="child", bundle=self.bundle
+        )
+        self.assertEqual(result.child_text, "Not in the sources for this audience.")
+        self.assertTrue(all(claim.coach_only for claim in result.claims))
+
+    def test_unknown_part_does_not_invent_a_substitute(self) -> None:
+        result = answer_question(
+            "What can replace 99999999?", audience="coach", bundle=self.bundle
+        )
+        self.assertTrue(
+            all(
+                claim.claim_type != "substitution_option"
+                for claim in result.claims
+            )
+        )
+
+
+class SidecarRetrievalTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        root = Path(cls.tmp.name)
+        parts = json.loads(PARTS.read_text(encoding="utf-8"))
+        cls.chunks = [
+            chunk
+            for chunk in build_part_candidate_chunks(parts)
+            if chunk["build_id"] == "fast-lane"
+            and "hub" in str(chunk["text"]).lower()
+        ]
+        cls.index = Index(
+            db_path=root / "db.sqlite3",
+            chroma_dir=root / "chroma",
+            embedder=FakeEmbedder(),
+        )
+        cls.index.build(cls.chunks)
+        cls.bundle = load_answer_bundle()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.tmp.cleanup()
+
+    def test_semantic_part_chunk_is_answerable(self) -> None:
+        result = answer_question(
+            "SPIKE hub",
+            audience="coach",
+            index=self.index,
+            include_supplements=True,
+            bundle=self.bundle,
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertIn("fast-lane#part-001", result.coach_text)
+        self.assertTrue(any(claim.supplemental for claim in result.claims))
 
 
 if __name__ == "__main__":

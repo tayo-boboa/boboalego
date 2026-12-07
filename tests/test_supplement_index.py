@@ -15,6 +15,9 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from bioglow.retrieval import Index, IndexFilters, retrieve  # noqa: E402
 from bioglow.supplement_index import (  # noqa: E402
+    build_part_candidate_chunks,
+    build_semantic_page_chunks,
+    build_substitution_chunks,
     clean_markdown,
     parse_teacher_markdown,
     slugify,
@@ -24,6 +27,9 @@ from bioglow.supplement_index import (  # noqa: E402
 REGISTER = REPO_ROOT / "data" / "ontology" / "grades-2-5-corpus-register.json"
 MANIFEST = REPO_ROOT / "data" / "ontology" / "supplement-index.json"
 ANNOTATIONS = REPO_ROOT / "data" / "ontology" / "supplement-build-annotations.json"
+PAGES = REPO_ROOT / "data" / "ontology" / "supplement-build-pages.json"
+PARTS = REPO_ROOT / "data" / "ontology" / "supplement-build-parts.json"
+SUBSTITUTIONS = REPO_ROOT / "data" / "ontology" / "part-substitutions.json"
 SAMPLE_MD = (
     REPO_ROOT
     / "docs"
@@ -119,6 +125,9 @@ class SupplementIndexTests(unittest.TestCase):
         self.assertGreater(summary["task_chunks"], 0)
         self.assertGreater(summary["tip_chunks"], 0)
         self.assertEqual(summary["build_activity_chunks"], 196)
+        self.assertEqual(summary["build_semantic_chunks"], 992)
+        self.assertEqual(summary["part_candidate_chunks"], 1185)
+        self.assertEqual(summary["part_substitution_chunks"], 30)
         self.assertEqual(summary["total_chunks"], len(self.chunks))
 
     def test_build_activity_chunks_match_derived_records(self) -> None:
@@ -278,6 +287,75 @@ class RetrievalBoundaryTests(unittest.TestCase):
             self.assertEqual(allowed[0].label, "supplemental")
 
 
+class SemanticProjectionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.pages = json.loads(PAGES.read_text(encoding="utf-8"))
+        cls.parts = json.loads(PARTS.read_text(encoding="utf-8"))
+        cls.substitutions = json.loads(SUBSTITUTIONS.read_text(encoding="utf-8"))
+        cls.page_chunks = build_semantic_page_chunks(cls.pages)
+        cls.part_chunks = build_part_candidate_chunks(cls.parts)
+        cls.substitution_chunks = build_substitution_chunks(cls.substitutions)
+
+    def test_page_chunk_counts_and_identity(self) -> None:
+        self.assertEqual(len(self.page_chunks), 992)
+        self.assertEqual(len({chunk["chunk_id"] for chunk in self.page_chunks}), 992)
+        record_ids = {
+            chunk["record_id"]
+            for chunk in self.page_chunks
+        }
+        expected = {
+            page["record_id"]
+            for build in self.pages["builds"]
+            for page in build["pages"]
+        }
+        self.assertEqual(record_ids, expected)
+
+    def test_part_chunks_cover_every_row(self) -> None:
+        self.assertEqual(len(self.part_chunks), 1185)
+        self.assertEqual(
+            len({chunk["chunk_id"] for chunk in self.part_chunks}), 1185
+        )
+        for chunk in self.part_chunks:
+            self.assertEqual(chunk["supplement_kind"], "part_candidate")
+            self.assertTrue(chunk["build_id"])
+            self.assertIn("Review: needs_review", chunk["text"])
+
+    def test_substitution_chunks_are_coach_gated(self) -> None:
+        self.assertEqual(len(self.substitution_chunks), 30)
+        self.assertEqual(
+            len({chunk["chunk_id"] for chunk in self.substitution_chunks}), 30
+        )
+        for chunk in self.substitution_chunks:
+            self.assertEqual(chunk["supplement_kind"], "part_substitution")
+            self.assertIn("coach must confirm", chunk["text"])
+            self.assertIn("No substitution is automatic", chunk["text"])
+
+    def test_semantic_chunks_remain_pending_and_coach_only(self) -> None:
+        for chunk in (
+            *self.page_chunks,
+            *self.part_chunks,
+            *self.substitution_chunks,
+        ):
+            self.assertEqual(chunk["visibility"], "coach")
+            self.assertEqual(chunk["review_state"], "needs_review")
+            self.assertEqual(chunk["rights_status"], "pending")
+            self.assertEqual(chunk["approval_state"], "candidate")
+            self.assertIsNone(chunk["session_id"])
+            self.assertEqual(chunk["sessionless_reason"], "supplemental")
+
+    def test_page_chunk_text_carries_semantics(self) -> None:
+        chunk = next(
+            chunk
+            for chunk in self.page_chunks
+            if chunk["record_id"] == "fast-lane#p001"
+        )
+        self.assertIn("Parts:", chunk["text"])
+        self.assertIn("Orientation:", chunk["text"])
+        self.assertIn("Verification:", chunk["text"])
+        self.assertIn("Safety:", chunk["text"])
+
+
 @unittest.skipUnless(MANIFEST.is_file(), "supplement index manifest is not present")
 class StoredManifestTests(unittest.TestCase):
     @classmethod
@@ -289,7 +367,10 @@ class StoredManifestTests(unittest.TestCase):
         self.assertEqual(summary["families_indexed"], 61)
         self.assertEqual(summary["lesson_chunks"], 61)
         self.assertEqual(summary["build_activity_chunks"], 196)
-        self.assertEqual(summary["total_chunks"], 2355)
+        self.assertEqual(summary["build_semantic_chunks"], 992)
+        self.assertEqual(summary["part_candidate_chunks"], 1185)
+        self.assertEqual(summary["part_substitution_chunks"], 30)
+        self.assertEqual(summary["total_chunks"], 4562)
         self.assertTrue(summary["sessionless"])
         self.assertTrue(summary["coach_only"])
         self.assertTrue(summary["rights_pending"])
@@ -298,7 +379,7 @@ class StoredManifestTests(unittest.TestCase):
         boundaries = self.manifest["boundaries"]
         self.assertEqual(boundaries["rights"], "Every chunk stays rights_status=pending.")
         self.assertEqual(boundaries["visibility"], "Every chunk is coach-only.")
-        self.assertEqual(len(self.manifest["chunk_ids"]), 2355)
+        self.assertEqual(len(self.manifest["chunk_ids"]), 4562)
 
 
 if __name__ == "__main__":

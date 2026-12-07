@@ -33,6 +33,9 @@ from bioglow.supplement_index import build_supplement_index
 ROOT = Path(__file__).resolve().parents[2]
 CORE_GOLDEN = ROOT / "data" / "evaluation" / "core-golden-set.json"
 XLR_GOLDEN = ROOT / "data" / "evaluation" / "xlr-golden-set.json"
+SUPPLEMENT_BUILD_GOLDEN = (
+    ROOT / "data" / "evaluation" / "supplement-build-golden-set.json"
+)
 REPORT_PATH = ROOT / "data" / "acceptance" / "acceptance-report.json"
 OUTLINE_DIR = ROOT / "docs" / "outline"
 COMPLEMENTARY_REGISTER = (
@@ -509,6 +512,9 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
     bundle = load_answer_bundle()
     core_entries = json.loads(CORE_GOLDEN.read_text(encoding="utf-8"))["entries"]
     xlr_entries = json.loads(XLR_GOLDEN.read_text(encoding="utf-8"))["entries"]
+    supplement_entries = json.loads(
+        SUPPLEMENT_BUILD_GOLDEN.read_text(encoding="utf-8")
+    )["entries"]
     core_chunks = ontology_chunks(bundle)
     xlr = xlr_chunks()
     supplements = supplement_chunks()
@@ -516,6 +522,7 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
 
     core_results: list[EntryResult] = []
     xlr_results: list[EntryResult] = []
+    supplement_results: list[EntryResult] = []
     with acceptance_index(combined) as index:
         core_results = [
             _run_entry(entry, bundle=bundle, index=index)
@@ -524,6 +531,10 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         xlr_results = [
             _run_entry(entry, bundle=bundle, index=index)
             for entry in xlr_entries
+        ]
+        supplement_results = [
+            _run_entry(entry, bundle=bundle, index=index)
+            for entry in supplement_entries
         ]
 
     by_session: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -549,7 +560,7 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
     outline_ok, outline_problems = _outline_gate()
     review_ok, review_counts = _review_gate()
     supplements_ok, supplement_counts = _supplement_semantics_gate()
-    all_results = [*core_results, *xlr_results]
+    all_results = [*core_results, *xlr_results, *supplement_results]
     failures = [
         {
             "id": result.entry_id,
@@ -577,6 +588,9 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "supplement_semantics_rights_pending": supplements_ok,
         "supplement_substitutes_coach_gated": supplements_ok,
         "book2_inventory_reconciled": supplements_ok,
+        "supplement_build_golden": all(
+            result.passed for result in supplement_results
+        ),
     }
     acceptance_blocked = not all(gates.values())
     report = {
@@ -586,6 +600,10 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "xlr": {"questions": xlr_questions, "negatives": xlr_negatives},
         "review_evidence": review_counts,
         "supplement_semantics": supplement_counts,
+        "supplement_build": {
+            "questions": len(supplement_entries),
+            "passed": sum(1 for result in supplement_results if result.passed),
+        },
         "entries": [
             {
                 "id": result.entry_id,

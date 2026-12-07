@@ -1737,6 +1737,72 @@
       "passed": true,
       "status": "refused",
       "suite": "xlr"
+    },
+    {
+      "citations": [
+        "fast-lane#p001#semantic",
+        "fast-lane#p001",
+        "fast-lane#p002#semantic",
+        "fast-lane#p002"
+      ],
+      "confidence": 1.0,
+      "failures": [],
+      "id": "supplement-fast-lane-page-1",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
+    },
+    {
+      "citations": [
+        "bobsled#p040-step01#semantic",
+        "bobsled#p040-step01",
+        "bobsled#p066-step48#semantic-p02",
+        "bobsled#p066-step48",
+        "race-car#p012#semantic",
+        "race-car#p012"
+      ],
+      "confidence": 1.0,
+      "failures": [],
+      "id": "supplement-bobsled-verification",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
+    },
+    {
+      "citations": [
+        "high-tech-playground#p002#semantic",
+        "high-tech-playground#p002"
+      ],
+      "confidence": 1.0,
+      "failures": [],
+      "id": "supplement-high-tech-safety",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
+    },
+    {
+      "citations": [
+        "fast-lane#part-001",
+        "fast-lane#part-009",
+        "CORPUS-010#tip-things-you-will-need"
+      ],
+      "confidence": 1.0,
+      "failures": [],
+      "id": "supplement-fast-lane-part",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
+    },
+    {
+      "citations": [
+        "part-card:3001#substitutes"
+      ],
+      "confidence": 0.9,
+      "failures": [],
+      "id": "supplement-substitute-refusal",
+      "passed": true,
+      "status": "answered",
+      "suite": "supplement-build"
     }
   ],
   "failures": [],
@@ -1748,6 +1814,7 @@
     "outline_citations": true,
     "outline_internal_only": true,
     "review_evidence_per_record": true,
+    "supplement_build_golden": true,
     "supplement_semantics_needs_review": true,
     "supplement_semantics_rights_pending": true,
     "supplement_substitutes_coach_gated": true,
@@ -1771,6 +1838,10 @@
     "rights_records": 78
   },
   "schema_version": "1.0",
+  "supplement_build": {
+    "passed": 5,
+    "questions": 5
+  },
   "supplement_semantics": {
     "book2_rows": 277,
     "builds": 42,
