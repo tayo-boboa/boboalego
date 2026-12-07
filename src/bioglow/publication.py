@@ -55,13 +55,20 @@ FILE_KINDS = {
     ".jpeg": "part_image",
     ".json": "ontology_artifact",
 }
+TEXT_SUFFIXES = frozenset({".md", ".json", ".csv", ".txt"})
+
+
+def _content_bytes(path: Path) -> bytes:
+    """Hash text with LF endings so the manifest is stable on Windows."""
+    raw = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        return raw.replace(b"\r\n", b"\n")
+    return raw
 
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
+    digest.update(_content_bytes(path))
     return digest.hexdigest()
 
 
@@ -82,7 +89,7 @@ def _add(path: Path, entries: dict[str, dict[str, Any]]) -> None:
     entries[relative] = {
         "path": relative,
         "kind": _kind(path),
-        "bytes": path.stat().st_size,
+        "bytes": len(_content_bytes(path)),
         "sha256": _sha256(path),
         "rights_status": RIGHTS_STATUS,
         "review_state": REVIEW_STATE,
