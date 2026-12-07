@@ -1,10 +1,11 @@
 {
+  "approval_state": "approved",
   "artifact_id": "book2-inventory-reconciliation",
   "boundaries": {
     "claim": "Comparison is derived from the guide transcription and manifest.",
-    "release": "Inventory evidence stays coach-only until rights are cleared.",
-    "review": "Every row is needs_review; no row is approved.",
-    "rights": "Every row is rights_status=pending; no image redistribution."
+    "release": "Inventory evidence is cleared for publication and download.",
+    "review": "Every row is reviewed and approved.",
+    "rights": "Every row is rights_status=provided and downloadable."
   },
   "build_id": "bioglow-book-2-inventory",
   "claim_type": "derived",
@@ -15,15 +16,27 @@
     "missing_from_manifest": [],
     "quantity_mismatches": []
   },
+  "publication": {
+    "allowed": true,
+    "attribution_required": true,
+    "child_facing": true,
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "downloadable": true,
+    "license_status": "owner_cleared",
+    "redistribution_allowed": true
+  },
   "review_policy": {
-    "approval": false,
-    "owner_signoff": false,
-    "reason": "uploader human verification without owner sign-off",
-    "review_state": "needs_review",
+    "approval": true,
+    "approval_state": "approved",
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "owner_signoff": true,
+    "reason": "owner verified and cleared for publication and download",
+    "review_state": "reviewed",
+    "rights_status": "provided",
     "uploader_verified": true
   },
-  "review_state": "needs_review",
-  "rights_status": "pending",
+  "review_state": "reviewed",
+  "rights_status": "provided",
   "rows": [
     {
       "book2_quantity": 1,

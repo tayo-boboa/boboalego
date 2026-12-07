@@ -437,11 +437,11 @@
   ],
   "artifact_id": "supplement-index",
   "boundaries": {
-    "approval": "No chunk is approved for release.",
-    "images": "No source bytes, full PDF page text, or remote images are indexed.",
-    "rights": "Every chunk stays rights_status=pending.",
+    "approval": "Every chunk is approved for child-facing publication and download.",
+    "images": "Source images are cleared for download through the publication manifest.",
+    "rights": "Every chunk is rights_status=provided.",
     "session": "Every chunk is sessionless with an explicit reason.",
-    "visibility": "Every chunk is coach-only."
+    "visibility": "Every chunk is child-facing."
   },
   "chunk_file": "data/chunks/supplement-corpus.jsonl",
   "chunk_id_hash": "b8bc68fb1692005d90522d2fc004df0b3a708a229607e8074ab77f14cdfed706",
@@ -5621,6 +5621,15 @@
       "title": "Simple Machines – Principle Models: Wheels and Axles"
     }
   ],
+  "publication": {
+    "allowed": true,
+    "attribution_required": true,
+    "child_facing": true,
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "downloadable": true,
+    "license_status": "owner_cleared",
+    "redistribution_allowed": true
+  },
   "register_id": "grades-2-5-corpus",
   "schema_version": "1.0",
   "summary": {
@@ -5629,14 +5638,18 @@
     "aliases_pending": 2,
     "build_activity_chunks": 196,
     "build_semantic_chunks": 992,
-    "coach_only": true,
+    "child_facing": true,
+    "coach_only": false,
+    "downloadable": true,
     "families": 61,
     "families_indexed": 61,
     "lesson_chunks": 61,
     "part_candidate_chunks": 1185,
     "part_substitution_chunks": 30,
     "phase_chunks": 480,
-    "rights_pending": true,
+    "redistribution": "allowed",
+    "rights_cleared": true,
+    "rights_pending": false,
     "sessionless": true,
     "task_chunks": 1383,
     "tip_chunks": 235,

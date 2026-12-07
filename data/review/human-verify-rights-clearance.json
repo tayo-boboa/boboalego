@@ -1,0 +1,34 @@
+{
+  "approval_state": "approved",
+  "artifact_id": "human-verify-rights-clearance",
+  "clearance_id": "human-verify-rights-clearance-v1",
+  "date": "2026-12-07",
+  "decision": "cleared",
+  "publication": {
+    "allowed": true,
+    "attribution_required": true,
+    "child_facing": true,
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "downloadable": true,
+    "license_status": "owner_cleared",
+    "redistribution_allowed": true
+  },
+  "redistribution": "allowed",
+  "review_state": "reviewed",
+  "reviewer": "Coach Tayo",
+  "reviewer_role": "owner_rights_authority",
+  "rights_status": "provided",
+  "schema_version": "1.0",
+  "scope": {
+    "canonical_builds": 42,
+    "human_verify_guides": 43,
+    "page_images": true,
+    "part_candidate_rows": 1185,
+    "part_images": true,
+    "semantic_pages": 978,
+    "source_pdf": true,
+    "substitute_edges": 127,
+    "target_builds": 38
+  },
+  "statement": "Coach Tayo verified the human-verify build collection and cleared its guides, derived semantics, parts, substitutes, source PDFs, page images, and part images for child-facing use, publication, download, and redistribution. Attribution to the LEGO Education source material and the BIOGLOW/First Inspires curriculum is required."
+}

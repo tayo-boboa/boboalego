@@ -17,6 +17,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from bioglow.human_verify_clearance import (
+    APPROVAL_STATE,
+    PUBLICATION,
+    REVIEW_STATE,
+    RIGHTS_STATUS,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTER = ROOT / "data" / "ontology" / "grades-2-5-corpus-register.json"
 DEFAULT_ANNOTATIONS = ROOT / "data" / "ontology" / "supplement-build-annotations.json"
@@ -30,11 +37,11 @@ CHUNKER_VERSION = "1"
 MAX_TEXT_CHARS = 1800
 SESSIONLESS_REASON = "supplemental"
 BOUNDARIES = {
-    "approval": "No chunk is approved for release.",
-    "rights": "Every chunk stays rights_status=pending.",
-    "visibility": "Every chunk is coach-only.",
+    "approval": "Every chunk is approved for child-facing publication and download.",
+    "rights": "Every chunk is rights_status=provided.",
+    "visibility": "Every chunk is child-facing.",
     "session": "Every chunk is sessionless with an explicit reason.",
-    "images": "No source bytes, full PDF page text, or remote images are indexed.",
+    "images": "Source images are cleared for download through the publication manifest.",
 }
 
 HEADING_PATTERN = re.compile(r"^(#{1,6})\s+(.*)$")
@@ -201,8 +208,8 @@ def _chunk_metadata(
         "crop_path": None,
         "age_band": "all",
         "source_age": grade,
-        "visibility": "coach",
-        "rights_status": "pending",
+        "visibility": "kid",
+        "rights_status": RIGHTS_STATUS,
         "approved": True,
         "retrieved_at": None,
         "sha256": source_sha,
@@ -213,10 +220,13 @@ def _chunk_metadata(
         "unit_id": unit_id,
         "source_kind": "supplemental",
         "authority_role": "supplemental",
-        "approval_state": "candidate",
-        "review_state": "needs_review",
-        "source_use": ["curriculum_subject", "coach_practice"],
-        "delivery_lane": ["coach_challenge"],
+        "approval_state": APPROVAL_STATE,
+        "review_state": REVIEW_STATE,
+        "child_facing": True,
+        "downloadable": True,
+        "redistribution": "allowed",
+        "source_use": ["curriculum_subject", "coach_practice", "child_activity"],
+        "delivery_lane": ["coach_challenge", "child_challenge"],
         "supplement_kind": supplement_kind,
         "corpus_family_id": family_id,
     }
@@ -848,9 +858,11 @@ def build_supplement_index(
         and chunk.get("sessionless_reason") == SESSIONLESS_REASON
         for chunk in all_chunks
     )
-    coach_only = all(chunk.get("visibility") == "coach" for chunk in all_chunks)
-    rights_pending = all(
-        chunk.get("rights_status") == "pending" for chunk in all_chunks
+    child_facing = all(
+        chunk.get("visibility") == "kid" for chunk in all_chunks
+    )
+    rights_cleared = all(
+        chunk.get("rights_status") == "provided" for chunk in all_chunks
     )
 
     write_chunks(all_chunks, chunk_path)
@@ -891,9 +903,14 @@ def build_supplement_index(
             "part_substitution_chunks": kind_counts["part_substitution"],
             "total_chunks": len(all_chunks),
             "sessionless": sessionless,
-            "coach_only": coach_only,
-            "rights_pending": rights_pending,
+            "child_facing": child_facing,
+            "coach_only": False,
+            "rights_cleared": rights_cleared,
+            "rights_pending": not rights_cleared,
+            "downloadable": True,
+            "redistribution": "allowed",
         },
+        "publication": PUBLICATION,
         "boundaries": BOUNDARIES,
     }
     Path(manifest_path).parent.mkdir(parents=True, exist_ok=True)

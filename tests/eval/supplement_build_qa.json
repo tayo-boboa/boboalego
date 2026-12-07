@@ -4,8 +4,8 @@
   "status": "derived_self_check",
   "review_policy": {
     "uploader_verified": true,
-    "owner_signoff": false,
-    "approval": false
+    "owner_signoff": true,
+    "approval": true
   },
   "cases": [
     {
@@ -18,8 +18,8 @@
         "title": "The Fast Lane",
         "page_count": 22,
         "canonical_guide": "U2L1-building-guide.md",
-        "review_state": "needs_review",
-        "rights_status": "pending"
+        "review_state": "reviewed",
+        "rights_status": "provided"
       }
     },
     {
@@ -34,8 +34,8 @@
         "pdf_page": 1,
         "printed_page": 40,
         "source_pdf": "45401_BI_BK2_V143_6324972.pdf",
-        "review_state": "needs_review",
-        "rights_status": "pending"
+        "review_state": "reviewed",
+        "rights_status": "provided"
       }
     },
     {
@@ -81,7 +81,7 @@
         "all_coach_confirmed": true,
         "auto_apply": false,
         "review_states": [
-          "needs_review"
+          "reviewed"
         ]
       }
     },
@@ -95,8 +95,8 @@
         "relation": "representation_only",
         "to_part_id": null,
         "requires_coach_confirmation": true,
-        "review_state": "needs_review",
-        "rights_status": "pending"
+        "review_state": "reviewed",
+        "rights_status": "provided"
       }
     },
     {
@@ -128,8 +128,8 @@
         "claim_type": "verification_check",
         "coach_only": true,
         "section": "Assembly verification",
-        "review_state": "needs_review",
-        "rights_status": "pending"
+        "review_state": "reviewed",
+        "rights_status": "provided"
       }
     },
     {
@@ -143,8 +143,8 @@
         "claim_type": "safety_note",
         "coach_only": true,
         "section": "Safety",
-        "review_state": "needs_review",
-        "rights_status": "pending"
+        "review_state": "reviewed",
+        "rights_status": "provided"
       }
     },
     {

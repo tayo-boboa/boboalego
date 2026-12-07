@@ -324,8 +324,8 @@ class SubstitutionAnswerTests(unittest.TestCase):
         for claim in result.claims:
             self.assertTrue(claim.child_safe)
             self.assertFalse(claim.coach_only)
-            self.assertEqual(claim.review_state, "needs_review")
-            self.assertEqual(claim.rights_status, "pending")
+            self.assertEqual(claim.review_state, "reviewed")
+            self.assertEqual(claim.rights_status, "provided")
 
     def test_child_substitution_suggests_curriculum_first(self) -> None:
         result = answer_question(

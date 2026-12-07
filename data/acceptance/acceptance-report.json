@@ -1847,21 +1847,30 @@
     "outline_internal_only": true,
     "review_evidence_per_record": true,
     "supplement_build_golden": true,
-    "supplement_semantics_needs_review": true,
-    "supplement_semantics_rights_pending": true,
+    "supplement_publication_allowed": true,
+    "supplement_semantics_reviewed": true,
+    "supplement_semantics_rights_cleared": true,
     "supplement_substitutes_coach_gated": true,
     "xlr_count_5_to_8": true,
     "xlr_negative_present": true,
     "xlr_rights_pending": true
   },
   "outline_problems": [],
+  "publication": {
+    "human_verify": {
+      "allowed": true,
+      "child_facing": true,
+      "downloadable": true,
+      "manifest": "data/publication/human-verify-manifest.json",
+      "redistribution": "allowed"
+    }
+  },
   "release_allowed": false,
   "release_blocked": true,
   "release_blocked_reasons": [
     "XLR rights remain pending",
-    "ELR rights remain pending",
-    "Grades 2-5 corpus rights remain pending",
-    "The generated outline is internal-only"
+    "Grades 2-5 teacher corpus rights remain pending",
+    "The generated session outline is internal-only"
   ],
   "report_id": "ten-session-acceptance",
   "review_evidence": {
@@ -1879,6 +1888,7 @@
     "builds": 42,
     "page_records": 978,
     "part_rows": 1185,
+    "publication_allowed": true,
     "safety_checks": 246,
     "substitute_edges": 127,
     "substitute_parts": 30,

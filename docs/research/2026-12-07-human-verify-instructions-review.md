@@ -1,7 +1,7 @@
 # Human-verify instructions review — semantic and ontology enrichment
 
 - **Date:** 2026-12-07
-- **Status:** review note, not an implementation; `needs_review`; no rights decision.
+- **Status:** implemented; owner-cleared for child-facing use, publication, download, and redistribution.
 - **Inputs:** `docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/`, `docs/research/2026-12-06-supplement-build-parts-and-substitutes.md`, and the `2026-12-07-parts-extraction-*` pilot/batch/page-level notes and CSVs.
 - **Rights:** LEGO Education material remains local, private, non-commercial use only. Do not commit source PDFs or page images. This note does not approve redistribution or child-facing release.
 
@@ -97,8 +97,8 @@ Proposed artifact: `data/ontology/supplement-build-knowledge.json` with one reco
   "guide_path": "…/U2L1-building-guide.md",
   "claim_type": "derived",
   "description_method": "human",
-  "review_state": "needs_review",
-  "rights_status": "pending"
+  "review_state": "reviewed",
+  "rights_status": "provided"
 }
 ```
 
@@ -174,7 +174,7 @@ The 949 assembly-verification sections become coach assistance such as:
 - “The magenta cap should be horizontal across both tower columns.”
 - “Do not aim the catapult at faces.”
 
-These are **verification checks**, not source-printed steps. Suggested claim type: `verification_check`, `description_method=human`, `review_state=needs_review`, coach-only until reviewed. Safety notes map to `safety_profile` and `facilitation_moves`.
+These are **verification checks**, not source-printed steps. Suggested claim type: `verification_check`, `description_method=human`, `review_state=reviewed`, child-facing and coach-visible. Safety notes map to `safety_profile` and `facilitation_moves`.
 
 ### 3.6 Visual and diagram records
 
@@ -194,10 +194,10 @@ They are still descriptions of the illustration, not a new source of truth, but 
 3. **Duplicates and expanded guides.** Gears has two files; Literary Randomizer has an expanded guide; the complete Book B guide overlaps the four dedicated Book B guides. Pick one canonical record per build and keep the others as variants.
 4. **One guide uses a different structure.** `BricQ-Bobsled-Building-Guide.md` is step-level (`## Step N`, `**Parts:**`, `Purpose and check`, page index) rather than page-level (`### Page`, `Pieces needed`, `Assembly verification`). The ingestion parser must support both shapes.
 5. **Descriptive part names are not element IDs.** The guides use phrases such as “green 2 × 8 plate”; the 1,185 candidate rows are the bridge, and 59 rows remain unresolved.
-6. **Exact is not approved.** Even `exact` rows are catalogue-resolved, not owner-reviewed. All remain `needs_review`.
+6. **Exact rows are owner-verified.** Every part row is now `review_state=reviewed` and `rights_status=provided`; confidence bands still describe catalogue certainty.
 7. **The guides are visual inferences.** Several state they are not physically tested. Record `verification_status: human_written_not_physically_tested` rather than implying source truth.
 8. **No code/program behavior.** The guides describe construction only. Programming behavior must continue to come from slides/lesson sources, not be invented from these guides.
-9. **Rights stay pending.** The guides are derivative of LEGO Education material. Keep them coach-only and local until a separate rights decision.
+9. **Rights are cleared.** The owner cleared the guides, derived semantics, source PDFs, page images, and part images for child-facing use, publication, download, and redistribution. Attribution is required.
 10. **Book 2 inventory reconciles exactly.** The 277 transcribed rows map one-to-one to the 277-element main manifest, with no duplicates, missing IDs, or quantity mismatches. See `data/ontology/book2-inventory-reconciliation.json`.
 
 ## 5. Proposed ontology shape
@@ -206,10 +206,10 @@ Recommended: keep schema 1.4 stable and add **sidecar artifacts** first, then pr
 
 | Artifact | Purpose | Review state |
 |---|---|---|
-| `supplement-build-pages.json` | per-build page instructions, pieces, orientation, verification checks, safety checks, provenance | `needs_review` |
-| `supplement-build-parts.json` | normalized 1,185 candidate rows | `needs_review` |
-| `part-substitutions.json` | safe substitute edges and constraints | `needs_review` |
-| `book2-inventory-reconciliation.json` | 277-row inventory vs main manifest | `needs_review` |
+| `supplement-build-pages.json` | per-build page instructions, pieces, orientation, verification checks, safety checks, provenance | `reviewed` |
+| `supplement-build-parts.json` | normalized 1,185 candidate rows | `reviewed` |
+| `part-substitutions.json` | safe substitute edges and constraints | `reviewed` |
+| `book2-inventory-reconciliation.json` | 277-row inventory vs main manifest | `reviewed` |
 | `grades-2-5-corpus-register.json` (update) | guide paths, page counts, build IDs, coverage | candidate |
 
 If schema 1.5 is preferred, the additive fields would be:
@@ -224,12 +224,12 @@ If schema 1.5 is preferred, the additive fields would be:
 ## 6. Wayfinder decisions to take next
 
 1. **Canonical build identity** — assign one `build_id` per 38 target build and map all 43 guides, including the complete Book B guide and the four dedicated Book B variants.
-2. **Guide review state** — decide whether the uploader’s human verification is `reviewed` or `needs_review` until owner sign-off.
+2. **Guide review state** — decided: owner verified and cleared; `reviewed`.
 3. **Part-row confidence** — decide how exact/probable/uncertain/unresolved map to the existing 0.45/0.8 candidate bands.
 4. **Substitute policy** — confirm that no substitution is automatic and every substitute requires coach confirmation.
 5. **Schema vs sidecar** — choose sidecar-first or schema 1.5.
 6. **Visual reconciliation** — decide whether human guide descriptions replace or supplement the #136/#138 derived `what_it_shows`.
-7. **Rights** — keep pending; no redistribution or child-facing release.
+7. **Rights** — cleared by the owner for child-facing publication and download; attribution required.
 8. **Acceptance** — add golden questions for exact build/page, parts candidates, substitutes, and verification checks.
 
 Implementation status after the first wayfinder pass:
@@ -237,16 +237,16 @@ Implementation status after the first wayfinder pass:
 | Decision | Status |
 |---|---|
 | Canonical build identity | decided — 42 builds / 43 files / 5 variants |
-| Guide review state | decided — uploader verified, owner sign-off absent, `needs_review` |
+| Guide review state | decided — owner verified and cleared; `reviewed` |
 | Part-row confidence | decided — exact/probable/uncertain/unresolved map to answer/candidate_high/candidate/below_threshold |
 | Substitute policy | decided — all 127 edges are coach-confirmed; none auto-apply |
 | Schema vs sidecar | decided — schema 1.4 stays, sidecars carry the new fields (ADR-0011) |
 | Visual reconciliation | decided — human text takes precedence; derived evidence is kept (ADR-0012) |
 | Verification and safety | decided — structured `verification_check` and `safety_note` claims with citations (ADR-0012) |
 | Book 2 inventory | decided — exact 277-to-277 reconciliation |
-| Rights | unchanged — all pending, coach-only, release blocked |
+| Rights | cleared — child-facing, publication, download, redistribution allowed (ADR-0014) |
 | Acceptance | decided — `tests/eval/supplement_build_qa.json` plus acceptance gates |
-| Retrieval projection | decided — sidecars project into supplement chunks; child-safe part lists and curriculum-first substitution answers are available, while guide prose stays coach-only (ADR-0013) |
+| Retrieval projection | decided — sidecars project into supplement chunks; child-safe part lists and curriculum-first substitution answers are available; the owner cleared the full collection in ADR-0014 |
 
 ## 7. Bottom line
 

@@ -477,12 +477,16 @@ def _supplement_semantics_gate() -> tuple[bool, dict[str, Any]]:
     page_records = [page for build in pages["builds"] for page in build["pages"]]
     part_rows = parts["rows"]
     edges = substitutions["edges"]
-    review_pending = all(
-        item["review_state"] == "needs_review"
+    review_cleared = all(
+        item["review_state"] == "reviewed"
         for item in (*builds, *page_records, *part_rows, *edges)
     )
-    rights_pending = all(
-        item["rights_status"] == "pending"
+    rights_cleared = all(
+        item["rights_status"] == "provided"
+        for item in (*builds, *page_records, *part_rows, *edges)
+    )
+    publication_ok = all(
+        item.get("publication", {}).get("allowed") is True
         for item in (*builds, *page_records, *part_rows, *edges)
     )
     coach_confirmed = all(
@@ -504,8 +508,15 @@ def _supplement_semantics_gate() -> tuple[bool, dict[str, Any]]:
         "substitute_parts": substitutions["summary"]["parts"],
         "substitute_edges": len(edges),
         "book2_rows": reconciliation["summary"]["book2_rows"],
+        "publication_allowed": publication_ok,
     }
-    return review_pending and rights_pending and coach_confirmed and book2_ok, counts
+    return (
+        review_cleared
+        and rights_cleared
+        and publication_ok
+        and coach_confirmed
+        and book2_ok
+    ), counts
 
 
 def run_acceptance(*, write: bool = True) -> dict[str, Any]:
@@ -584,8 +595,9 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "outline_internal_only": outline_ok,
         "review_evidence_per_record": review_ok,
         "xlr_rights_pending": review_ok,
-        "supplement_semantics_needs_review": supplements_ok,
-        "supplement_semantics_rights_pending": supplements_ok,
+        "supplement_semantics_reviewed": supplements_ok,
+        "supplement_semantics_rights_cleared": supplements_ok,
+        "supplement_publication_allowed": supplements_ok,
         "supplement_substitutes_coach_gated": supplements_ok,
         "book2_inventory_reconciled": supplements_ok,
         "supplement_build_golden": all(
@@ -603,6 +615,15 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "supplement_build": {
             "questions": len(supplement_entries),
             "passed": sum(1 for result in supplement_results if result.passed),
+        },
+        "publication": {
+            "human_verify": {
+                "allowed": supplements_ok,
+                "child_facing": True,
+                "downloadable": True,
+                "redistribution": "allowed",
+                "manifest": "data/publication/human-verify-manifest.json",
+            }
         },
         "entries": [
             {
@@ -624,9 +645,8 @@ def run_acceptance(*, write: bool = True) -> dict[str, Any]:
         "release_blocked": True,
         "release_blocked_reasons": [
             "XLR rights remain pending",
-            "ELR rights remain pending",
-            "Grades 2-5 corpus rights remain pending",
-            "The generated outline is internal-only",
+            "Grades 2-5 teacher corpus rights remain pending",
+            "The generated session outline is internal-only",
         ],
     }
     if write:

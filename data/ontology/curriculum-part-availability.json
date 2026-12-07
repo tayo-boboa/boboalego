@@ -2,14 +2,26 @@
   "artifact_id": "curriculum-part-availability",
   "boundaries": {
     "claim": "Quantities are copied from the research dossier tables.",
-    "review": "Availability is derived and needs review.",
-    "rights": "No set inventory is approved for redistribution."
+    "review": "Availability is reviewed and approved.",
+    "rights": "Set inventory is cleared for publication and download."
+  },
+  "publication": {
+    "allowed": true,
+    "attribution_required": true,
+    "child_facing": true,
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "downloadable": true,
+    "license_status": "owner_cleared",
+    "redistribution_allowed": true
   },
   "review_policy": {
-    "approval": false,
-    "owner_signoff": false,
-    "reason": "uploader human verification without owner sign-off",
-    "review_state": "needs_review",
+    "approval": true,
+    "approval_state": "approved",
+    "clearance_id": "human-verify-rights-clearance-v1",
+    "owner_signoff": true,
+    "reason": "owner verified and cleared for child-facing publication and download",
+    "review_state": "reviewed",
+    "rights_status": "provided",
     "uploader_verified": true
   },
   "rows": [

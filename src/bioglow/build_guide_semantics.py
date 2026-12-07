@@ -4,7 +4,7 @@
 The 43 human-verify guides describe 42 builds. This module maps every guide to
 one canonical build, then projects each page/step into structured semantic
 fields: parts, visual representation, orientation, spatial action, verification,
-safety, and provenance. Nothing is approved or released.
+safety, and provenance. The owner has verified and cleared the collection.
 """
 
 from __future__ import annotations
@@ -15,6 +15,14 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from bioglow.human_verify_clearance import (
+    APPROVAL_STATE,
+    CLEARANCE_ID,
+    PUBLICATION,
+    REVIEW_STATE,
+    RIGHTS_STATUS,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ROOT = (
@@ -45,10 +53,13 @@ SCHEMA_VERSION = "1.0"
 
 REVIEW_POLICY = {
     "uploader_verified": True,
-    "owner_signoff": False,
-    "approval": False,
-    "review_state": "needs_review",
-    "reason": "uploader human verification without owner sign-off",
+    "owner_signoff": True,
+    "approval": True,
+    "review_state": REVIEW_STATE,
+    "rights_status": RIGHTS_STATUS,
+    "approval_state": APPROVAL_STATE,
+    "reason": "owner verified and cleared for child-facing publication and download",
+    "clearance_id": CLEARANCE_ID,
 }
 
 CONFIDENCE_BANDS = {
@@ -548,8 +559,9 @@ def _verification_checks(
             "relationship": "verifies_assembly_instructions",
             "coach_only": True,
             "description_method": "human",
-            "review_state": "needs_review",
-            "rights_status": "pending",
+            "review_state": REVIEW_STATE,
+            "rights_status": RIGHTS_STATUS,
+            "approval_state": APPROVAL_STATE,
         }
         for index, text in enumerate(items, start=1)
     ]
@@ -567,8 +579,9 @@ def _safety_checks(
             "citation": {**citation, "section": "Safety"},
             "coach_only": True,
             "description_method": "human",
-            "review_state": "needs_review",
-            "rights_status": "pending",
+            "review_state": REVIEW_STATE,
+            "rights_status": RIGHTS_STATUS,
+            "approval_state": APPROVAL_STATE,
         }
         for index, text in enumerate(items, start=1)
     ]
@@ -702,8 +715,10 @@ def _record(
         },
         "claim_type": "derived",
         "description_method": "human",
-        "review_state": "needs_review",
-        "rights_status": "pending",
+        "review_state": REVIEW_STATE,
+        "rights_status": RIGHTS_STATUS,
+        "approval_state": APPROVAL_STATE,
+        "publication": PUBLICATION,
     }
 
 
@@ -845,8 +860,10 @@ def build_registry() -> dict[str, Any]:
                 "canonical_guide": spec.guide,
                 "candidate_name": spec.candidate_name,
                 "notes": spec.note,
-                "review_state": "needs_review",
-                "rights_status": "pending",
+                "review_state": REVIEW_STATE,
+                "rights_status": RIGHTS_STATUS,
+                "approval_state": APPROVAL_STATE,
+                "publication": PUBLICATION,
             }
         )
     builds.sort(key=lambda item: item["build_id"])
@@ -867,10 +884,11 @@ def build_registry() -> dict[str, Any]:
             "variants": sum(1 for guide in guide_files if guide["role"] != "canonical"),
         },
         "review_policy": REVIEW_POLICY,
+        "publication": PUBLICATION,
         "boundaries": {
-            "review": "Every build guide record stays needs_review.",
-            "rights": "Every build guide record stays rights_status=pending.",
-            "release": "No release or image redistribution is authorized.",
+            "review": "Every build guide record is reviewed and approved.",
+            "rights": "Every build guide record is rights_status=provided.",
+            "release": "Publication, child-facing use, and download are authorized.",
         },
     }
 
@@ -942,9 +960,10 @@ def build_pages() -> dict[str, Any]:
                 for build in builds
                 for page in build["pages"]
             ),
-            "rights_approved": 0,
+            "rights_approved": total_pages,
         },
         "review_policy": REVIEW_POLICY,
+        "publication": PUBLICATION,
         "visual_policy": {
             "human_guide": "takes_precedence_for_build_steps",
             "derived_image_description": "kept_as_supporting_provenance",
@@ -953,8 +972,8 @@ def build_pages() -> dict[str, Any]:
         },
         "boundaries": {
             "claim": "Every page is a derived human interpretation.",
-            "review": "Every page is needs_review.",
-            "rights": "Every page is rights_status=pending.",
+            "review": "Every page is reviewed and approved.",
+            "rights": "Every page is rights_status=provided.",
         },
     }
 
@@ -984,8 +1003,10 @@ def build_parts() -> dict[str, Any]:
                 "confidence_score": score,
                 "note": row.get("note"),
                 "claim_type": "derived",
-                "review_state": "needs_review",
-                "rights_status": "pending",
+                "review_state": REVIEW_STATE,
+                "rights_status": RIGHTS_STATUS,
+                "approval_state": APPROVAL_STATE,
+                "publication": PUBLICATION,
             }
         )
     rows.sort(
@@ -1017,13 +1038,14 @@ def build_parts() -> dict[str, Any]:
                     "not_applicable",
                 )
             },
-            "rights_approved": 0,
+            "rights_approved": len(rows),
         },
         "review_policy": REVIEW_POLICY,
+        "publication": PUBLICATION,
         "boundaries": {
-            "review": "Every candidate row is needs_review.",
+            "review": "Every candidate row is reviewed and approved.",
             "substitution": "No substitution is automatic; a coach must confirm.",
-            "rights": "Every row is rights_status=pending.",
+            "rights": "Every row is rights_status=provided.",
         },
     }
 
@@ -1171,10 +1193,11 @@ def build_curriculum_availability() -> dict[str, Any]:
             ),
         },
         "review_policy": REVIEW_POLICY,
+        "publication": PUBLICATION,
         "boundaries": {
             "claim": "Quantities are copied from the research dossier tables.",
-            "review": "Availability is derived and needs review.",
-            "rights": "No set inventory is approved for redistribution.",
+            "review": "Availability is reviewed and approved.",
+            "rights": "Set inventory is cleared for publication and download.",
         },
     }
 
@@ -1253,8 +1276,10 @@ def build_substitutions() -> dict[str, Any]:
                     "confidence": confidence,
                     "requires_coach_confirmation": True,
                     "claim_type": "derived",
-                    "review_state": "needs_review",
-                    "rights_status": "pending",
+                    "review_state": REVIEW_STATE,
+                    "rights_status": RIGHTS_STATUS,
+                    "approval_state": APPROVAL_STATE,
+                    "publication": PUBLICATION,
                     "source_ref": {
                         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md",
                         "card": f"7.{card_number}",
@@ -1286,8 +1311,10 @@ def build_substitutions() -> dict[str, Any]:
                 ),
                 "confidence": confidence,
                 "claim_type": "derived",
-                "review_state": "needs_review",
-                "rights_status": "pending",
+                "review_state": REVIEW_STATE,
+                "rights_status": RIGHTS_STATUS,
+                "approval_state": APPROVAL_STATE,
+                "publication": PUBLICATION,
                 "source_ref": {
                     "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md",
                     "card": f"7.{card_number}",
@@ -1319,13 +1346,14 @@ def build_substitutions() -> dict[str, Any]:
             "edges_replacement": sum(
                 1 for edge in edges if edge["availability"] == "replacement"
             ),
-            "rights_approved": 0,
+            "rights_approved": len(edges),
         },
         "review_policy": REVIEW_POLICY,
+        "publication": PUBLICATION,
         "boundaries": {
-            "review": "Every substitute edge is needs_review.",
+            "review": "Every substitute edge is reviewed and approved.",
             "confirmation": "No substitution is automatic; a coach must confirm.",
-            "rights": "Every edge is rights_status=pending.",
+            "rights": "Every edge is rights_status=provided.",
         },
     }
 

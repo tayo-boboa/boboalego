@@ -1,6 +1,6 @@
 # ADR-0013: Project supplement sidecars into coach-only retrieval
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0014 for rights and audience scope
 - **Date:** 2026-12-07
 
 ## Context

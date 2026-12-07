@@ -12,6 +12,14 @@ import json
 from pathlib import Path
 from typing import Any
 
+from bioglow.human_verify_clearance import (
+    APPROVAL_STATE,
+    CLEARANCE_ID,
+    PUBLICATION,
+    REVIEW_STATE,
+    RIGHTS_STATUS,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = ROOT / "data" / "ontology" / "supplement-build-pages.json"
 MANIFEST = ROOT / "data" / "ontology" / "part-image-candidates.json"
@@ -21,10 +29,13 @@ BOOK2_BUILD_ID = "bioglow-book-2-inventory"
 
 REVIEW_POLICY = {
     "uploader_verified": True,
-    "owner_signoff": False,
-    "approval": False,
-    "review_state": "needs_review",
-    "reason": "uploader human verification without owner sign-off",
+    "owner_signoff": True,
+    "approval": True,
+    "review_state": REVIEW_STATE,
+    "rights_status": RIGHTS_STATUS,
+    "approval_state": APPROVAL_STATE,
+    "clearance_id": CLEARANCE_ID,
+    "reason": "owner verified and cleared for publication and download",
 }
 
 
@@ -158,15 +169,17 @@ def build_reconciliation() -> dict[str, Any]:
         },
         "rows": matches,
         "review_policy": REVIEW_POLICY,
+        "publication": PUBLICATION,
         "boundaries": {
             "claim": "Comparison is derived from the guide transcription and manifest.",
-            "review": "Every row is needs_review; no row is approved.",
-            "rights": "Every row is rights_status=pending; no image redistribution.",
-            "release": "Inventory evidence stays coach-only until rights are cleared.",
+            "review": "Every row is reviewed and approved.",
+            "rights": "Every row is rights_status=provided and downloadable.",
+            "release": "Inventory evidence is cleared for publication and download.",
         },
         "claim_type": "derived",
-        "review_state": "needs_review",
-        "rights_status": "pending",
+        "review_state": REVIEW_STATE,
+        "rights_status": RIGHTS_STATUS,
+        "approval_state": APPROVAL_STATE,
     }
 
 

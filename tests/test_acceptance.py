@@ -95,10 +95,16 @@ class AcceptanceHarnessTests(unittest.TestCase):
         self.assertEqual(counts["part_rows"], 1185)
         self.assertEqual(counts["substitute_edges"], 127)
         self.assertEqual(counts["book2_rows"], 277)
-        self.assertTrue(self.report["gates"]["supplement_semantics_needs_review"])
-        self.assertTrue(self.report["gates"]["supplement_semantics_rights_pending"])
+        self.assertTrue(self.report["gates"]["supplement_semantics_reviewed"])
+        self.assertTrue(self.report["gates"]["supplement_semantics_rights_cleared"])
+        self.assertTrue(self.report["gates"]["supplement_publication_allowed"])
         self.assertTrue(self.report["gates"]["supplement_substitutes_coach_gated"])
         self.assertTrue(self.report["gates"]["book2_inventory_reconciled"])
+        publication = self.report["publication"]["human_verify"]
+        self.assertTrue(publication["allowed"])
+        self.assertTrue(publication["child_facing"])
+        self.assertTrue(publication["downloadable"])
+        self.assertEqual(publication["redistribution"], "allowed")
 
     def test_supplement_build_golden_questions_pass(self) -> None:
         counts = self.report["supplement_build"]

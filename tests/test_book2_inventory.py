@@ -50,14 +50,15 @@ class Book2ReconciliationTests(unittest.TestCase):
             self.assertTrue(row["image"], row["element_id"])
             self.assertTrue(row["record_id"], row["element_id"])
 
-    def test_review_and_rights_stay_pending(self) -> None:
+    def test_review_and_rights_are_cleared(self) -> None:
         self.assertEqual(self.data["claim_type"], "derived")
-        self.assertEqual(self.data["review_state"], "needs_review")
-        self.assertEqual(self.data["rights_status"], "pending")
+        self.assertEqual(self.data["review_state"], "reviewed")
+        self.assertEqual(self.data["rights_status"], "provided")
+        self.assertEqual(self.data["approval_state"], "approved")
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
-        self.assertFalse(policy["owner_signoff"])
-        self.assertFalse(policy["approval"])
+        self.assertTrue(policy["owner_signoff"])
+        self.assertTrue(policy["approval"])
 
     def test_reconciliation_is_deterministic(self) -> None:
         self.assertEqual(

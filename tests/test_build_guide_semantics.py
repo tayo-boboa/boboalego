@@ -132,19 +132,19 @@ class RegistryTests(unittest.TestCase):
             "gears-principle-building-guide.md",
         )
 
-    def test_no_approved_or_released_build(self) -> None:
+    def test_collection_is_cleared_and_published(self) -> None:
         for build in self.data["builds"]:
-            self.assertEqual(build["review_state"], "needs_review")
-            self.assertEqual(build["rights_status"], "pending")
+            self.assertEqual(build["review_state"], "reviewed")
+            self.assertEqual(build["rights_status"], "provided")
         self.assertEqual(
             self.data["boundaries"]["rights"],
-            "Every build guide record stays rights_status=pending.",
+            "Every build guide record is rights_status=provided.",
         )
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
-        self.assertFalse(policy["owner_signoff"])
-        self.assertFalse(policy["approval"])
-        self.assertEqual(policy["review_state"], "needs_review")
+        self.assertTrue(policy["owner_signoff"])
+        self.assertTrue(policy["approval"])
+        self.assertEqual(policy["review_state"], "reviewed")
 
 
 class PageSemanticsTests(unittest.TestCase):
@@ -164,11 +164,11 @@ class PageSemanticsTests(unittest.TestCase):
         self.assertEqual(summary["inventory_rows"], 277)
         self.assertEqual(summary["verification_checks"], 1400)
         self.assertEqual(summary["safety_checks"], 246)
-        self.assertEqual(summary["rights_approved"], 0)
+        self.assertEqual(summary["rights_approved"], 978)
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
-        self.assertFalse(policy["owner_signoff"])
-        self.assertFalse(policy["approval"])
+        self.assertTrue(policy["owner_signoff"])
+        self.assertTrue(policy["approval"])
         self.assertEqual(self.data["visual_policy"]["human_guide"],
                          "takes_precedence_for_build_steps")
 
@@ -176,8 +176,8 @@ class PageSemanticsTests(unittest.TestCase):
         for build in self.data["builds"]:
             for page in build["pages"]:
                 self.assertEqual(page["claim_type"], "derived", page["record_id"])
-                self.assertEqual(page["review_state"], "needs_review", page["record_id"])
-                self.assertEqual(page["rights_status"], "pending", page["record_id"])
+                self.assertEqual(page["review_state"], "reviewed", page["record_id"])
+                self.assertEqual(page["rights_status"], "provided", page["record_id"])
                 self.assertIn("visual_representation", page)
                 self.assertIn("orientation", page)
                 self.assertIn("spatial_action", page)
@@ -209,8 +209,8 @@ class PageSemanticsTests(unittest.TestCase):
                 for check in page["verification_checks"]:
                     self.assertEqual(check["claim_type"], "verification_check")
                     self.assertTrue(check["coach_only"])
-                    self.assertEqual(check["review_state"], "needs_review")
-                    self.assertEqual(check["rights_status"], "pending")
+                    self.assertEqual(check["review_state"], "reviewed")
+                    self.assertEqual(check["rights_status"], "provided")
                     self.assertEqual(
                         check["relationship"], "verifies_assembly_instructions"
                     )
@@ -225,8 +225,8 @@ class PageSemanticsTests(unittest.TestCase):
                     self.assertEqual(check["claim_type"], "safety_note")
                     self.assertIn(check["safety_category"], allowed_safety)
                     self.assertTrue(check["coach_only"])
-                    self.assertEqual(check["review_state"], "needs_review")
-                    self.assertEqual(check["rights_status"], "pending")
+                    self.assertEqual(check["review_state"], "reviewed")
+                    self.assertEqual(check["rights_status"], "provided")
                     self.assertEqual(check["citation"]["section"], "Safety")
                     self.assertNotIn(check["check_id"], check_ids)
                     check_ids.add(check["check_id"])
@@ -335,12 +335,12 @@ class PartsAndDeterminismTests(unittest.TestCase):
         self.assertEqual(summary["unresolved"], 59)
         for row in self.parts["rows"]:
             self.assertEqual(row["claim_type"], "derived")
-            self.assertEqual(row["review_state"], "needs_review")
-            self.assertEqual(row["rights_status"], "pending")
+            self.assertEqual(row["review_state"], "reviewed")
+            self.assertEqual(row["rights_status"], "provided")
         policy = self.parts["review_policy"]
         self.assertTrue(policy["uploader_verified"])
-        self.assertFalse(policy["owner_signoff"])
-        self.assertFalse(policy["approval"])
+        self.assertTrue(policy["owner_signoff"])
+        self.assertTrue(policy["approval"])
 
     def test_confidence_bands_map_one_to_one(self) -> None:
         self.assertEqual(confidence_band("exact"), ("answer", 0.90))
@@ -412,11 +412,11 @@ class SubstitutionTests(unittest.TestCase):
         self.assertEqual(summary["edges_with_design_id"], 82)
         self.assertEqual(summary["edges_in_curriculum"], 38)
         self.assertEqual(summary["edges_replacement"], 89)
-        self.assertEqual(summary["rights_approved"], 0)
+        self.assertEqual(summary["rights_approved"], 127)
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
-        self.assertFalse(policy["owner_signoff"])
-        self.assertFalse(policy["approval"])
+        self.assertTrue(policy["owner_signoff"])
+        self.assertTrue(policy["approval"])
 
     def test_every_part_card_is_present(self) -> None:
         self.assertEqual(len(self.parts), 30)
@@ -431,8 +431,8 @@ class SubstitutionTests(unittest.TestCase):
         for edge in self.data["edges"]:
             self.assertTrue(edge["requires_coach_confirmation"], edge["edge_id"])
             self.assertEqual(edge["claim_type"], "derived")
-            self.assertEqual(edge["review_state"], "needs_review")
-            self.assertEqual(edge["rights_status"], "pending")
+            self.assertEqual(edge["review_state"], "reviewed")
+            self.assertEqual(edge["rights_status"], "provided")
             self.assertIn(
                 edge["relation"],
                 {

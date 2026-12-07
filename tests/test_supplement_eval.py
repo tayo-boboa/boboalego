@@ -56,8 +56,8 @@ class SupplementEvalTests(unittest.TestCase):
     def test_eval_suite_stays_unapproved(self) -> None:
         policy = self.suite["review_policy"]
         self.assertTrue(policy["uploader_verified"])
-        self.assertFalse(policy["owner_signoff"])
-        self.assertFalse(policy["approval"])
+        self.assertTrue(policy["owner_signoff"])
+        self.assertTrue(policy["approval"])
         self.assertEqual(self.suite["status"], "derived_self_check")
 
     def test_eval_is_deterministic(self) -> None:

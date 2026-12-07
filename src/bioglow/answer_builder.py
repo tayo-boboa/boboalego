@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from bioglow.human_verify_clearance import REVIEW_STATE, RIGHTS_STATUS
 from bioglow.retrieval import Index, IndexFilters
 from bioglow.session_outline import (
     OutlineBundle,
@@ -526,7 +527,6 @@ def _claim(
     coach_only = not child_safe and (
         review_state not in {"reviewed", "source_stated"}
         or rights_status not in {None, "provided"}
-        or supplemental
     )
     return Claim(
         text=" ".join(text.split())[:MAX_CLAIM_TEXT],
@@ -910,8 +910,8 @@ def _substitution_claims(
             _claim(
                 text,
                 citation,
-                review_state="needs_review",
-                rights_status="pending",
+                review_state=REVIEW_STATE,
+                rights_status=RIGHTS_STATUS,
                 supplemental=True,
                 claim_type=claim_type,
                 child_safe=True,
@@ -922,8 +922,8 @@ def _substitution_claims(
             "Check with your coach before swapping parts. These are ideas, "
             "not automatic substitutions.",
             citation,
-            review_state="needs_review",
-            rights_status="pending",
+            review_state=REVIEW_STATE,
+            rights_status=RIGHTS_STATUS,
             supplemental=True,
             claim_type="substitution_confirmation",
             child_safe=True,
@@ -1028,14 +1028,23 @@ def _part_list_claims(
             _claim(
                 text,
                 (citation,),
-                review_state="needs_review",
-                rights_status="pending",
+                review_state=REVIEW_STATE,
+                rights_status=RIGHTS_STATUS,
                 supplemental=True,
                 claim_type="part_candidate",
                 child_safe=True,
             )
         )
     return tuple(claims)
+
+
+def _child_visible(text: str) -> str:
+    text = re.sub(r"`[^`]+`", "", str(text))
+    text = re.sub(r"\bReview:\s*[^;\n]*;?", "", text)
+    text = re.sub(r"\brights:\s*[^;\n]*;?", "", text)
+    text = re.sub(r"\bcoach-only\b", "", text)
+    text = text.replace("Supplement: ", "")
+    return " ".join(text.split())
 
 
 def _generic_claims(
@@ -1066,8 +1075,7 @@ def _generic_claims(
             review = str(metadata.get("review_state") or "")
             rights = str(metadata.get("rights_status") or "")
             if audience == "child" and (
-                visibility != "kid"
-                or supplemental
+                visibility not in {"kid", "public"}
                 or review not in {"reviewed", "source_stated"}
                 or rights not in {"provided"}
             ):
@@ -1078,6 +1086,12 @@ def _generic_claims(
             overlap = wanted & text_tokens
             confidence = len(overlap) / len(wanted) if wanted else 0.0
             label = str(hit.text or metadata.get("title") or hit.chunk_id)[:160]
+            if audience == "child":
+                label = _child_visible(label)[:160]
+            else:
+                label = (
+                    f"{'Supplement: ' if supplemental else ''}{label}"[:160]
+                )
             scored.append(
                 (
                     confidence,
@@ -1138,12 +1152,11 @@ def _generic_claims(
             continue
         citations = tuple(dict.fromkeys((chunk_id, unit_id)))
         coach_only = (
-            supplemental
-            or review not in {"reviewed", "source_stated"}
+            review not in {"reviewed", "source_stated"}
             or rights not in {"provided", ""}
         )
         candidate = Candidate(
-            label=f"{'Supplement: ' if supplemental else ''}{label}",
+            label=label,
             citations=citations,
             confidence=round(confidence, 3),
             supplemental=supplemental,
@@ -1200,7 +1213,7 @@ def _finalize(result: AnswerResult) -> AnswerResult:
         child_claims = [claim for claim in result.claims if not claim.coach_only]
         if child_claims:
             child = "\n".join(
-                "- " + re.sub(r"`[^`]+`", "", claim.text).strip()
+                "- " + _child_visible(claim.text)
                 for claim in child_claims
             )
         else:
@@ -1217,7 +1230,7 @@ def _finalize(result: AnswerResult) -> AnswerResult:
         ]
         child = (
             "\n".join(
-                f"{index}. {re.sub(r'`[^`]+`', '', candidate.label).strip()}"
+                f"{index}. {_child_visible(candidate.label)}"
                 for index, candidate in enumerate(child_candidates, start=1)
             )
             if child_candidates

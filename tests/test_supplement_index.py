@@ -67,8 +67,10 @@ class MarkdownParsingTests(unittest.TestCase):
         self.assertEqual(kinds, {"lesson", "phase", "task", "tip"})
         self.assertTrue(any(chunk["chunk_id"] == "CORPUS-999#lesson" for chunk in chunks))
         for chunk in chunks:
-            self.assertEqual(chunk["visibility"], "coach")
-            self.assertEqual(chunk["rights_status"], "pending")
+            self.assertEqual(chunk["visibility"], "kid")
+            self.assertEqual(chunk["rights_status"], "provided")
+            self.assertEqual(chunk["review_state"], "reviewed")
+            self.assertEqual(chunk["approval_state"], "approved")
             self.assertIsNone(chunk["session_id"])
             self.assertEqual(chunk["sessionless_reason"], "supplemental")
             self.assertNotIn("http", chunk["text"])
@@ -142,17 +144,19 @@ class SupplementIndexTests(unittest.TestCase):
         }
         self.assertEqual(actual, expected)
 
-    def test_every_chunk_is_sessionless_coach_only_and_pending(self) -> None:
+    def test_every_chunk_is_sessionless_child_facing_and_cleared(self) -> None:
         for chunk in self.chunks:
             self.assertIsNone(chunk["session"])
             self.assertIsNone(chunk["session_id"])
             self.assertEqual(chunk["sessionless_reason"], "supplemental")
-            self.assertEqual(chunk["visibility"], "coach")
-            self.assertEqual(chunk["rights_status"], "pending")
+            self.assertEqual(chunk["visibility"], "kid")
+            self.assertEqual(chunk["rights_status"], "provided")
             self.assertEqual(chunk["source_kind"], "supplemental")
             self.assertEqual(chunk["authority_role"], "supplemental")
-            self.assertEqual(chunk["approval_state"], "candidate")
-            self.assertEqual(chunk["review_state"], "needs_review")
+            self.assertEqual(chunk["approval_state"], "approved")
+            self.assertEqual(chunk["review_state"], "reviewed")
+            self.assertTrue(chunk["child_facing"])
+            self.assertTrue(chunk["downloadable"])
 
     def test_no_remote_media_or_source_bytes(self) -> None:
         for chunk in self.chunks:
@@ -319,7 +323,7 @@ class SemanticProjectionTests(unittest.TestCase):
         for chunk in self.part_chunks:
             self.assertEqual(chunk["supplement_kind"], "part_candidate")
             self.assertTrue(chunk["build_id"])
-            self.assertIn("Review: needs_review", chunk["text"])
+            self.assertIn("Review: reviewed", chunk["text"])
 
     def test_substitution_chunks_are_coach_gated(self) -> None:
         self.assertEqual(len(self.substitution_chunks), 30)
@@ -332,16 +336,18 @@ class SemanticProjectionTests(unittest.TestCase):
             self.assertIn("No substitution is automatic", chunk["text"])
             self.assertIn("Curriculum parts first", chunk["text"])
 
-    def test_semantic_chunks_remain_pending_and_coach_only(self) -> None:
+    def test_semantic_chunks_are_child_facing_and_cleared(self) -> None:
         for chunk in (
             *self.page_chunks,
             *self.part_chunks,
             *self.substitution_chunks,
         ):
-            self.assertEqual(chunk["visibility"], "coach")
-            self.assertEqual(chunk["review_state"], "needs_review")
-            self.assertEqual(chunk["rights_status"], "pending")
-            self.assertEqual(chunk["approval_state"], "candidate")
+            self.assertEqual(chunk["visibility"], "kid")
+            self.assertEqual(chunk["review_state"], "reviewed")
+            self.assertEqual(chunk["rights_status"], "provided")
+            self.assertEqual(chunk["approval_state"], "approved")
+            self.assertTrue(chunk["child_facing"])
+            self.assertTrue(chunk["downloadable"])
             self.assertIsNone(chunk["session_id"])
             self.assertEqual(chunk["sessionless_reason"], "supplemental")
 
@@ -373,13 +379,18 @@ class StoredManifestTests(unittest.TestCase):
         self.assertEqual(summary["part_substitution_chunks"], 30)
         self.assertEqual(summary["total_chunks"], 4562)
         self.assertTrue(summary["sessionless"])
-        self.assertTrue(summary["coach_only"])
-        self.assertTrue(summary["rights_pending"])
+        self.assertTrue(summary["child_facing"])
+        self.assertFalse(summary["coach_only"])
+        self.assertTrue(summary["rights_cleared"])
+        self.assertFalse(summary["rights_pending"])
+        self.assertTrue(summary["downloadable"])
 
     def test_stored_boundaries(self) -> None:
         boundaries = self.manifest["boundaries"]
-        self.assertEqual(boundaries["rights"], "Every chunk stays rights_status=pending.")
-        self.assertEqual(boundaries["visibility"], "Every chunk is coach-only.")
+        self.assertEqual(
+            boundaries["rights"], "Every chunk is rights_status=provided."
+        )
+        self.assertEqual(boundaries["visibility"], "Every chunk is child-facing.")
         self.assertEqual(len(self.manifest["chunk_ids"]), 4562)
 
 
