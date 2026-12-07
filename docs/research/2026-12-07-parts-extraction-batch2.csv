@@ -1,0 +1,112 @@
+build,set,page,qty,visual_piece,candidate_design_id,candidate_name,candidate_colour,confidence,note
+High-Tech Playground,45345-1,1,1,large white baseplate,91405,Plate 16 x 16,White,exact,Only 16 x 16 plate in the set.
+High-Tech Playground,45345-1,1,4,red edge slopes,42022,Brick Curved 6 x 1,Red,probable,Set has 5.
+High-Tech Playground,45345-1,2,2,blue 2 x 4 bricks,3004,Brick 1 x 2,Blue,uncertain,45345 has no 3001; two 1 x 2 bricks per 2 x 4.
+High-Tech Playground,45345-1,2,2,red 2 x 4 bricks,30145,Brick 2 x 2 x 3,Red,uncertain,45345 has no 3001 Red; the tall red brick is the closest candidate.
+High-Tech Playground,45345-1,3,1,dark azure 1 x 8 technic brick,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 5.
+High-Tech Playground,45345-1,3,2,black pins,61332,Technic Pin with Friction,Black,exact,Set has 28.
+High-Tech Playground,45345-1,4,1,yellow axle-hole brick,32064a,Technic Brick 1 x 2 with Axle Hole,Yellow,probable,Set has 6.
+High-Tech Playground,45345-1,4,1,magenta round plate,60474,Plate Round 4 x 4 with Pin Hole,Magenta,probable,Set has 3.
+High-Tech Playground,45345-1,1-25,1,SPIKE hub,67351,"Hub, Programmable, SPIKE 2-Port",Yellow,exact,Set has 1.
+High-Tech Playground,45345-1,1-25,2,small angular motors,68488,"Motor, Small Angular",White,exact,Set has 2.
+High-Tech Playground,45345-1,1-25,4,green 1/2 pins,65826,Technic Pin 1/2 with Anti-Stud,Bright Green,exact,Set has 28.
+High-Tech Playground,45345-1,1-25,4,yellow axle 3,4519,Technic Axle 3,Yellow,exact,Set has 4.
+High-Tech Playground,45345-1,1-25,3,black axle 4,3705,Technic Axle 4,Black,exact,Set has 3.
+High-Tech Playground,45345-1,1-25,3,black axle 8,3707,Technic Axle 8,Black,exact,Set has 3.
+High-Tech Playground,45345-1,1-25,3,red axle 6,3706,Technic Axle 6,Red,exact,Set has 3.
+High-Tech Playground,45345-1,1-25,8,red axle 2,32062,Technic Axle 2 Notched,Red,exact,Set has 8.
+High-Tech Playground,45345-1,1-25,8,red bushes,3713,Technic Bush,Red,exact,Set has 8.
+High-Tech Playground,45345-1,1-25,12,white axle pins,65249,Technic Axle Pin 3L,White,exact,Set has 12.
+High-Tech Playground,45345-1,1-25,5,magenta 1 x 4 technic brick,3701,Technic Brick 1 x 4,Magenta,exact,Set has 5.
+High-Tech Playground,45345-1,1-25,2,bright green 1 x 16 technic brick,3703,Technic Brick 1 x 16,Bright Green,exact,Set has 2.
+Trash Monster Machine,45345-1,1,1,SPIKE hub,67351,"Hub, Programmable, SPIKE 2-Port",Yellow,exact,Set has 1.
+Trash Monster Machine,45345-1,1,4,green 1/2 pins,65826,Technic Pin 1/2 with Anti-Stud,Bright Green,exact,Set has 28.
+Trash Monster Machine,45345-1,2,1,white 16 x 16 baseplate,91405,Plate 16 x 16,White,exact,Set has 2.
+Trash Monster Machine,45345-1,3,4,red edge slopes,42022,Brick Curved 6 x 1,Red,probable,Set has 5.
+Trash Monster Machine,45345-1,4,3,red 2 x 2 / 2 x 4 bricks,30145,Brick 2 x 2 x 3,Red,uncertain,45345 has no 3001 Red; tall red brick is the closest.
+Trash Monster Machine,45345-1,1-25,1,colour sensor,37308,"Sensor, Color, SPIKE",White,exact,Set has 1.
+Trash Monster Machine,45345-1,1-25,2,small angular motors,68488,"Motor, Small Angular",White,exact,Set has 2.
+Trash Monster Machine,45345-1,1-25,4,yellow axle 3,4519,Technic Axle 3,Yellow,exact,Set has 4.
+Trash Monster Machine,45345-1,1-25,3,black axle 4,3705,Technic Axle 4,Black,exact,Set has 3.
+Trash Monster Machine,45345-1,1-25,8,red axle 2,32062,Technic Axle 2 Notched,Red,exact,Set has 8.
+Trash Monster Machine,45345-1,1-25,8,red bushes,3713,Technic Bush,Red,exact,Set has 8.
+Trash Monster Machine,45345-1,1-25,5,magenta 1 x 4 technic brick,3701,Technic Brick 1 x 4,Magenta,exact,Set has 5.
+Trash Monster Machine,45345-1,1-25,5,dark azure 1 x 8 technic brick,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 5.
+Trash Monster Machine,45345-1,1-25,2,bright green 1 x 16 technic brick,3703,Technic Brick 1 x 16,Bright Green,exact,Set has 2.
+Winning Goal,45345-1,1,1,dark azure 1 x 8 technic brick,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 5.
+Winning Goal,45345-1,2,2,blue 2 x 4 bricks,3004,Brick 1 x 2,Blue,probable,Two 1 x 2 bricks per 2 x 4; 45345 has no 3001.
+Winning Goal,45345-1,3,1,dark azure 1 x 8 technic brick,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 5.
+Winning Goal,45345-1,4,2,orange 1 x 12 technic bricks,3895,Technic Brick 1 x 12,Bright Light Orange,probable,Set has 2; image reads orange.
+Winning Goal,45345-1,5,1,orange 1 x 4 brick,3010,Brick 1 x 4,Orange,exact,Set has 5.
+Winning Goal,45345-1,6,1,orange 1 x 2 tile,3069b,Tile 1 x 2 with Groove,Orange,exact,Set has 6.
+Winning Goal,45345-1,1-24,1,SPIKE hub,67351,"Hub, Programmable, SPIKE 2-Port",Yellow,exact,Set has 1.
+Winning Goal,45345-1,1-24,2,small angular motors,68488,"Motor, Small Angular",White,exact,Set has 2.
+Winning Goal,45345-1,1-24,4,yellow axle 3,4519,Technic Axle 3,Yellow,exact,Set has 4.
+Winning Goal,45345-1,1-24,8,red axle 2,32062,Technic Axle 2 Notched,Red,exact,Set has 8.
+Winning Goal,45345-1,1-24,8,red bushes,3713,Technic Bush,Red,exact,Set has 8.
+Winning Goal,45345-1,1-24,5,magenta 1 x 4 technic brick,3701,Technic Brick 1 x 4,Magenta,exact,Set has 5.
+Winning Goal,45345-1,1-24,2,bright green 1 x 16 technic brick,3703,Technic Brick 1 x 16,Bright Green,exact,Set has 2.
+Gears,9689-1,1-31,2,40T gear,3649,Technic Gear 40 Tooth,Light Bluish Gray,exact,Set has 2.
+Gears,9689-1,1-31,2,24T gear,3648b,Technic Gear 24 Tooth,Dark Bluish Gray,exact,Set has 2.
+Gears,9689-1,1-31,2,24T crown gear,3650c,Technic Gear 24 Tooth Crown,Light Bluish Gray,exact,Set has 2.
+Gears,9689-1,1-31,4,8T gear,3647,Technic Gear 8 Tooth,Dark Bluish Gray,exact,Set has 4.
+Gears,9689-1,1-31,6,red 1 x 16 technic brick,3703,Technic Brick 1 x 16,Red,exact,Set has 6.
+Gears,9689-1,1-31,4,red 1 x 8 technic brick,3702,Technic Brick 1 x 8,Red,exact,Set has 4.
+Gears,9689-1,1-31,4,red 1 x 6 technic brick,3894,Technic Brick 1 x 6,Red,exact,Set has 4.
+Gears,9689-1,1-31,4,red 1 x 4 technic brick,3701,Technic Brick 1 x 4,Red,exact,Set has 4.
+Gears,9689-1,1-31,4,red 1 x 2 technic brick,3700,Technic Brick 1 x 2,Red,exact,Set has 4.
+Gears,9689-1,1-31,2,yellow 1 x 4 tile,2431,Tile 1 x 4,Yellow,exact,Set has 4.
+Gears,9689-1,1-31,2,yellow 1 x 2 tile,3069,Tile 1 x 2,Yellow,exact,Set has 2.
+Gears,9689-1,1-31,16,black friction pins,2780,Technic Pin with Friction,Black,exact,Set has 16.
+Gears,9689-1,1-31,10,gray frictionless pins,3673,Technic Pin without Friction,Light Bluish Gray,exact,Set has 10.
+Gears,9689-1,1-31,16,gray bushes,3713,Technic Bush,Light Bluish Gray,exact,Set has 16.
+Gears,9689-1,1-31,16,yellow half-bushes,42136,1/2 Bush,Yellow,exact,Set has 16.
+Gears,9689-1,1-31,2,red 2 x 4 bricks,3001,Brick 2 x 4,Red,exact,Set has 2.
+Gears,9689-1,1-31,4,green 2 x 4 plates,3020,Plate 2 x 4,Green,exact,Set has 4.
+Gears,9689-1,1-31,4,green 2 x 2 plates,3022,Plate 2 x 2,Green,exact,Set has 4.
+Levers,9689-1,1,1,black counterweight,73843,Counterweight,Black,exact,Set has 1.
+Levers,9689-1,1-13,2,red 1 x 16 technic brick,3703,Technic Brick 1 x 16,Red,exact,Set has 6.
+Levers,9689-1,1-13,4,red 1 x 8 technic brick,3702,Technic Brick 1 x 8,Red,exact,Set has 4.
+Levers,9689-1,1-13,4,red 1 x 4 technic brick,3701,Technic Brick 1 x 4,Red,exact,Set has 4.
+Levers,9689-1,1-13,4,red 1 x 2 technic brick,3700,Technic Brick 1 x 2,Red,exact,Set has 4.
+Levers,9689-1,1-13,2,red 2 x 4 bricks,3001,Brick 2 x 4,Red,exact,Set has 2.
+Levers,9689-1,1-13,4,green 2 x 4 plates,3020,Plate 2 x 4,Green,exact,Set has 4.
+Levers,9689-1,1-13,4,green 2 x 2 plates,3022,Plate 2 x 2,Green,exact,Set has 4.
+Levers,9689-1,1-13,2,yellow 1 x 4 tile,2431,Tile 1 x 4,Yellow,exact,Set has 4.
+Levers,9689-1,1-13,2,yellow 1 x 2 tile,3069,Tile 1 x 2,Yellow,exact,Set has 2.
+Levers,9689-1,1-13,16,black friction pins,2780,Technic Pin with Friction,Black,exact,Set has 16.
+Levers,9689-1,1-13,10,gray frictionless pins,3673,Technic Pin without Friction,Light Bluish Gray,exact,Set has 10.
+Levers,9689-1,1-13,16,gray bushes,3713,Technic Bush,Light Bluish Gray,exact,Set has 16.
+Levers,9689-1,1-13,16,yellow half-bushes,42136,1/2 Bush,Yellow,exact,Set has 16.
+Levers,9689-1,6,2,white round plates,4032a,Plate Round 2 x 2,White,unresolved,9689 inventory has no white 2 x 2 round plate.
+Pulleys,9689-1,1-31,4,gray pulleys,4185,Technic Wedge Belt Wheel,Light Bluish Gray,exact,Set has 4.
+Pulleys,9689-1,1-31,4,black tyres,2815,Tyre for Wedge Belt Wheel,Black,exact,Set has 4.
+Pulleys,9689-1,1-31,2,yellow V-belt 33,85546,V-Belt 33 mm,Yellow,exact,Set has 2.
+Pulleys,9689-1,1-31,2,red V-belt 24,85544,V-Belt 24 mm,Red,exact,Set has 2.
+Pulleys,9689-1,1-31,1,string,14226c41,String with End Studs 41L,Black,exact,Set has 1.
+Pulleys,9689-1,1-31,6,red 1 x 16 technic brick,3703,Technic Brick 1 x 16,Red,exact,Set has 6.
+Pulleys,9689-1,1-31,4,red 1 x 8 technic brick,3702,Technic Brick 1 x 8,Red,exact,Set has 4.
+Pulleys,9689-1,1-31,4,red 1 x 4 technic brick,3701,Technic Brick 1 x 4,Red,exact,Set has 4.
+Pulleys,9689-1,1-31,2,yellow 1 x 2 tiles,3069,Tile 1 x 2,Yellow,exact,Set has 2.
+Pulleys,9689-1,1-31,16,black friction pins,2780,Technic Pin with Friction,Black,exact,Set has 16.
+Pulleys,9689-1,1-31,16,gray bushes,3713,Technic Bush,Light Bluish Gray,exact,Set has 16.
+Pulleys,9689-1,1-31,16,yellow half-bushes,42136,1/2 Bush,Yellow,exact,Set has 16.
+Wheels and Axles,9689-1,1-19,4,gray pulleys,4185,Technic Wedge Belt Wheel,Light Bluish Gray,exact,Set has 4.
+Wheels and Axles,9689-1,1-19,4,black tyres,2815,Tyre for Wedge Belt Wheel,Black,exact,Set has 4.
+Wheels and Axles,9689-1,1-19,2,white 2 x 4 plates,3023,Plate 1 x 2,White,probable,Two 1 x 2 plates per 2 x 4; set also has 3710/3666/3460.
+Wheels and Axles,9689-1,1-19,4,red 2 x 2 bricks,3001,Brick 2 x 4,Red,uncertain,9689 has no red 2 x 2 brick; 3001 Red 2 x 4 is the closest.
+Wheels and Axles,9689-1,1-19,4,red 1 x 16 technic brick,3703,Technic Brick 1 x 16,Red,exact,Set has 6.
+Wheels and Axles,9689-1,1-19,4,red 1 x 8 technic brick,3702,Technic Brick 1 x 8,Red,exact,Set has 4.
+Wheels and Axles,9689-1,1-19,16,black friction pins,2780,Technic Pin with Friction,Black,exact,Set has 16.
+Wheels and Axles,9689-1,1-19,10,gray frictionless pins,3673,Technic Pin without Friction,Light Bluish Gray,exact,Set has 10.
+Merry-Go-Round,9689-1,1-20,2,40T gear,3649,Technic Gear 40 Tooth,Light Bluish Gray,exact,Set has 2.
+Merry-Go-Round,9689-1,1-20,2,24T gear,3648b,Technic Gear 24 Tooth,Dark Bluish Gray,exact,Set has 2.
+Merry-Go-Round,9689-1,1-20,2,24T crown gear,3650c,Technic Gear 24 Tooth Crown,Light Bluish Gray,exact,Set has 2.
+Merry-Go-Round,9689-1,1-20,1,long black axle,3737,Technic Axle 10,Black,probable,Set has 2.
+Merry-Go-Round,9689-1,1-20,2,yellow bushes,42136,1/2 Bush,Yellow,exact,Set has 16.
+Merry-Go-Round,9689-1,1-20,2,red 2 x 4 bricks,3001,Brick 2 x 4,Red,exact,Set has 2.
+Merry-Go-Round,9689-1,1-20,6,red 1 x 16 technic brick,3703,Technic Brick 1 x 16,Red,exact,Set has 6.
+Merry-Go-Round,9689-1,1-20,4,red 1 x 8 technic brick,3702,Technic Brick 1 x 8,Red,exact,Set has 4.
+Merry-Go-Round,9689-1,1-20,4,white 2 x 4 plates,3023,Plate 1 x 2,White,probable,Two 1 x 2 plates per 2 x 4.
+Merry-Go-Round,9689-1,1-20,4,green 2 x 4 plates,3020,Plate 2 x 4,Green,exact,Set has 4.
+Merry-Go-Round,9689-1,1-20,2,minifigures,9689 figures,Minifigures,multi,exact,Set has 2.

@@ -1,0 +1,55 @@
+build,set,page,qty,visual_piece,candidate_design_id,candidate_name,candidate_colour,confidence,note
+The Fast Lane,45345-1,1,1,SPIKE hub,67351,"Hub, Programmable, SPIKE 2-Port",Yellow,exact,Set has 1.
+The Fast Lane,45345-1,1,4,green 1/2 pins,65826,Technic Pin 1/2 with Anti-Stud,Bright Green,exact,Set has 28.
+The Fast Lane,45345-1,2,1,white 16 x 16 plate,91405,Plate 16 x 16,White,exact,Set has 2.
+The Fast Lane,45345-1,3,2,red curved slopes,42022,Brick Curved 6 x 1,Red,exact,Set has 5.
+The Fast Lane,45345-1,4,2,red 2 x 2 x 3 bricks,30145,Brick 2 x 2 x 3,Red,probable,Set has 5.
+The Fast Lane,45345-1,5,1,red 2 x 4 brick,30145,Brick 2 x 2 x 3,Red,uncertain,45345 has no 3001 Red; 30145 is the closest red brick.
+The Fast Lane,45345-1,6,1,magenta 2 x 4 tile,87079,Tile 2 x 4 with Groove,Magenta,exact,Set has 2.
+The Fast Lane,45345-1,7,2,black pins,61332,Technic Pin with Friction,Black,exact,Set has 28.
+The Fast Lane,45345-1,8,1,small angular motor,68488,"Motor, Small Angular",White,exact,Set has 2.
+The Fast Lane,45345-1,18,2,green 2 x 8 technic plates,3738,Technic Plate 2 x 8,Bright Green,exact,Set has 2.
+The Fast Lane,45345-1,18,4,blue 2 x 2 bricks,3004,Brick 1 x 2,Blue,probable,Set has 6; two 1 x 2 bricks per 2 x 2.
+The Fast Lane,45345-1,19,2,orange cones,3942c,"Cone 2 x 2 x 2, Open Stud",Orange,exact,Set has 4.
+The Fast Lane,45345-1,20,2,white poles,not in 45345,No bar/pole in the set,-,unresolved,45345 has no matching pole; flag for the official parts list.
+The Fast Lane,45345-1,20,2,red flags,not in 45345,No flag in the set,-,unresolved,45345 has no matching flag; possibly a printed/sticker piece.
+The Fast Lane,45345-1,21,1,minifigure,45345 minifig parts,Minifigure parts,multi,uncertain,Print-dependent.
+The Fast Lane,45345-1,22,1,green 2 x 4 tile,87079,Tile 2 x 4 with Groove,Green,exact,Set has 3.
+The Fast Lane,45345-1,22,1,red 2 x 4 tile,87079,Tile 2 x 4 with Groove,Red,exact,Set has 3.
+The Fast Lane,45345-1,22,1,yellow 2 x 4 tile,87079,Tile 2 x 4 with Groove,Yellow,exact,Set has 3.
+Classic Carousel,45345-1,1,1,SPIKE hub,67351,"Hub, Programmable, SPIKE 2-Port",Yellow,exact,Set has 1.
+Classic Carousel,45345-1,1,4,green 1/2 pins,65826,Technic Pin 1/2 with Anti-Stud,Bright Green,exact,Set has 28.
+Classic Carousel,45345-1,2,1,white 16 x 16 plate,91405,Plate 16 x 16,White,exact,Set has 2.
+Classic Carousel,45345-1,3,1,small angular motor,68488,"Motor, Small Angular",White,exact,Set has 2.
+Classic Carousel,45345-1,3,4,green 1/2 pins,65826,Technic Pin 1/2 with Anti-Stud,Bright Green,exact,Set has 28.
+Classic Carousel,45345-1,5,1,yellow axle 3,4519,Technic Axle 3,Yellow,exact,Set has 4.
+Classic Carousel,45345-1,6,1,green 2 x 2 round brick,3941,Brick Round 2 x 2 with Axle Hole,Green,exact,Set has 5.
+Classic Carousel,45345-1,7,2,black pins,61332,Technic Pin with Friction,Black,exact,Set has 28.
+Classic Carousel,45345-1,7,1,green 1 x 8 plate,4162,Tile 1 x 8 with Groove,Green,probable,Set has 5.
+Classic Carousel,45345-1,8,2,orange 1 x 4 bricks,3010,Brick 1 x 4,Orange,exact,Set has 5.
+Classic Carousel,45345-1,9,2,magenta round plates,2654,Plate Round 2 x 2 with Rounded Bottom,Magenta,probable,Set has 6.
+Classic Carousel,45345-1,10,1,white pole,not in 45345,No bar/pole in the set,-,unresolved,45345 has no matching pole.
+Classic Carousel,45345-1,10,1,red flag,not in 45345,No flag in the set,-,unresolved,45345 has no matching flag.
+Classic Carousel,45345-1,12,1,minifigure,45345 minifig parts,Minifigure parts,multi,uncertain,Print-dependent.
+The Perfect Swing,45345-1,1,1,SPIKE hub,67351,"Hub, Programmable, SPIKE 2-Port",Yellow,exact,Set has 1.
+The Perfect Swing,45345-1,1,4,green 1/2 pins,65826,Technic Pin 1/2 with Anti-Stud,Bright Green,exact,Set has 28.
+The Perfect Swing,45345-1,2,1,white 16 x 16 plate,91405,Plate 16 x 16,White,exact,Set has 2.
+The Perfect Swing,45345-1,3,1,green 2 x 4 plate,3020,Plate 2 x 4,Lime,uncertain,45345 has no 3020; 4162 Green 1 x 8 is the closest.
+The Perfect Swing,45345-1,4,2,red curved slopes,42022,Brick Curved 6 x 1,Red,exact,Set has 5.
+The Perfect Swing,45345-1,5,3,red 2 x 2 x 3 bricks,30145,Brick 2 x 2 x 3,Red,probable,Set has 5.
+The Perfect Swing,45345-1,6,2,yellow 2 x 2 x 13 supports,91176,Support 2 x 2 x 13 with 5 Pin Holes,Yellow,unresolved,"91176 is in 45401, not in the 45345 inventory; check the official SPIKE parts list."
+The Perfect Swing,45345-1,7,1,yellow 2 x 4 plate,3001,Brick 2 x 4,Bright Light Orange,probable,Set has 4; image reads yellow.
+The Perfect Swing,45345-1,8,2,orange 2 x 2 bricks,3010,Brick 1 x 4,Orange,probable,Set has 5; two 1 x 2 per 2 x 2.
+The Perfect Swing,45345-1,9,1,small angular motor,68488,"Motor, Small Angular",White,exact,Set has 2.
+The Perfect Swing,45345-1,11,1,dark azure 1 x 8 technic brick,3702,Technic Brick 1 x 8,Dark Azure,exact,Set has 5.
+The Perfect Swing,45345-1,12,2,magenta round plates,2654,Plate Round 2 x 2 with Rounded Bottom,Magenta,probable,Set has 6.
+The Perfect Swing,45345-1,13,2,red 2 x 2 plates,30145,Brick 2 x 2 x 3,Red,uncertain,45345 has no red 2 x 2 plate; 30145 is the closest.
+The Perfect Swing,45345-1,14,2,yellow 1 x 8 plates,6636,Tile 1 x 6 with Groove,Yellow,unresolved,6636 is in 45401; 45345 has no yellow 1 x 8 plate.
+The Perfect Swing,45345-1,15,1,green 2 x 6 plate,4162,Tile 1 x 8 with Groove,Green,probable,Set has 5.
+The Perfect Swing,45345-1,16,2,yellow 2 x 2 bricks,3001,Brick 2 x 4,Bright Light Orange,uncertain,Set has 4; image reads yellow 2 x 2.
+The Perfect Swing,45345-1,17,1,dark azure 2 x 4 plate,3035,Plate 4 x 8,Dark Azure,unresolved,3035 is in 45401; 45345 has no 2 x 4 dark azure plate.
+The Perfect Swing,45345-1,19,1,black pin,61332,Technic Pin with Friction,Black,exact,Set has 28.
+The Perfect Swing,45345-1,19,1,yellow axle 3,4519,Technic Axle 3,Yellow,exact,Set has 4.
+The Perfect Swing,45345-1,21,1,white pole,not in 45345,No bar/pole in the set,-,unresolved,45345 has no matching pole.
+The Perfect Swing,45345-1,21,1,red flag,not in 45345,No flag in the set,-,unresolved,45345 has no matching flag.
+The Perfect Swing,45345-1,23,1,minifigure,45345 minifig parts,Minifigure parts,multi,uncertain,Print-dependent.
