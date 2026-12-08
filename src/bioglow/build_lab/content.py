@@ -149,6 +149,7 @@ class ContentPack:
     household: tuple[HouseholdRecord, ...]
     synonyms: Mapping[str, tuple[str, ...]]
     compositions: tuple[Composition, ...] = ()
+    mapping_threshold: float = 0.6
 
     def _all_seeds(self) -> tuple[Seed, ...]:
         return (*self.seeds, *(item.to_seed() for item in self.compositions))
@@ -366,6 +367,26 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             cleanup=("Seal it after use.",),
         ),
         HouseholdRecord(
+            household_id="hh-toy-car",
+            label="Toy car",
+            substitutes_roles=("load",),
+            substitutes_part_ids=(),
+            relation="function_approximating",
+            quantity_hint="one toy car",
+            age_floor="builder",
+            choking_hazard=True,
+            allergens=(),
+            tools=(),
+            text_recipe=(
+                "A toy car with a loop of string tied around it. It is the load "
+                "for the lift."
+            ),
+            image_kind=None,
+            image_uri=None,
+            limits=("must fit on the lift hook",),
+            cleanup=("Untie the string and put the car away.",),
+        ),
+        HouseholdRecord(
             household_id="hh-fabric-scrap",
             label="Fabric scrap",
             substitutes_roles=("base", "scene_base"),
@@ -519,6 +540,36 @@ def _relay_slots(prefix: str) -> tuple[Slot, ...]:
     )
 
 
+def _lift_slots(prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick what to rescue.",
+            ("A broken car", "A heavy box", "A fallen sign"),
+        ),
+        Slot(
+            f"{prefix}:choose",
+            "Pick the lift.",
+            ("A low lift", "A high lift", "A slow lift"),
+        ),
+        Slot(
+            f"{prefix}:make",
+            "Add one thing.",
+            ("Keep it", "Add a wide base", "Add a hook"),
+        ),
+        Slot(
+            f"{prefix}:test",
+            "Lift it.",
+            ("Hold for three", "Try again", "Explain it"),
+        ),
+        Slot(
+            f"{prefix}:explain",
+            "Say why it held.",
+            ("The base is wide", "The load is balanced", "The cord is tight"),
+        ),
+    )
+
+
 def _story_slots(prefix: str) -> tuple[Slot, ...]:
     return (
         Slot(
@@ -544,12 +595,28 @@ def default_content_pack() -> ContentPack:
             "seed-crane-lever-session-5": _target_slots("crane"),
             "seed-target-path-penalty": _penalty_slots("penalty"),
             "seed-spin-ball-session-5": _relay_slots("spin"),
+            "seed-rescue-lift-session-5": _lift_slots("lift"),
             "seed-story-session-8-team-model": _story_slots("story"),
         },
         household=household_records(),
         synonyms={
             "path_maze": ("maze", "path", "labyrinth", "rescue"),
-            "balance_tower": ("treehouse", "tree house", "tower", "balance", "platform"),
+            "balance_tower": (
+                "treehouse",
+                "tree house",
+                "tower",
+                "balance",
+                "platform",
+                "broken",
+                "car",
+                "object",
+                "hold",
+                "load",
+                "lift",
+                "rescue lift",
+                "box",
+                "crate",
+            ),
             "target_aim": (
                 "crane",
                 "lever",
@@ -680,6 +747,85 @@ def default_content_pack() -> ContentPack:
                 include_test_step=False,
                 session_title="Team Model",
                 core_values=("inclusion", "impact"),
+            ),
+            Composition(
+                composition_id="seed-rescue-lift-session-5",
+                pattern_id="balance_tower",
+                kit_id=None,
+                theme_id="rescue_lift",
+                twist_id="hold_load",
+                title="Rescue Lift",
+                summary=(
+                    "Lift a broken car with a wide-based lift and hold it for "
+                    "three seconds."
+                ),
+                goal=(
+                    "Build a lift with a wide base, hook the broken car, and hold "
+                    "it up for three seconds without tipping."
+                ),
+                rules=(
+                    "Choose the load.",
+                    "Build the lift with a wide base.",
+                    "Hook the load and turn the crank.",
+                    "The load must hold for three seconds.",
+                ),
+                keywords=(
+                    "lift",
+                    "rescue",
+                    "broken",
+                    "car",
+                    "object",
+                    "hold",
+                    "load",
+                ),
+                session_number=5,
+                evidence_tier="build_backed",
+                build_backed=True,
+                role_by_part=(
+                    ("92438", "base"),
+                    ("3010", "base"),
+                    ("3020", "tower"),
+                    ("50451", "tower"),
+                    ("73090b", "counterweight"),
+                    ("14226c41", "launcher"),
+                    ("55981", "launcher"),
+                    ("56904", "launcher"),
+                    ("3023", "tower"),
+                    ("3022 or 3023", "counterweight"),
+                    ("2456", "counterweight"),
+                    ("3703", "tower"),
+                    ("3298", "tower"),
+                    ("3022", "tower"),
+                    ("35446", "tower"),
+                    ("61485", "tower"),
+                    ("60485", "launcher"),
+                ),
+                page_numbers=(68, 69, 70, 71, 72, 73, 74, 75, 76, 77),
+                fillers=(
+                    RoleFiller(
+                        role="load",
+                        kind="content_pack",
+                        part_id="toy-car",
+                        label="Broken toy car",
+                        instruction=(
+                            "Tie the string loop around the broken toy car and "
+                            "hook it to the lift."
+                        ),
+                        verification=(
+                            "The car hangs from the cord and does not touch the "
+                            "base."
+                        ),
+                    ),
+                ),
+                test_instruction=(
+                    "Turn the crank to lift the broken car and hold it for "
+                    "three seconds."
+                ),
+                test_verification=(
+                    "The car stays up for three seconds and the lift does not tip."
+                ),
+                session_title="Science Helpers",
+                core_values=("innovation", "impact"),
             ),
             Composition(
                 composition_id="seed-treehouse-session-4",

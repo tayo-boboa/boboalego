@@ -87,8 +87,11 @@ allergens. The plan records that band, so turn counts and choices use it.
 ### Free-text values are content
 
 The mapping algorithm is #142's. `mapping_threshold` and per-pattern `synonyms`
-are content-pack fields. #95 fixes the `DescribeResult` shape (`matched`,
-`ambiguous`, `novel`) and the fallback, not the tuning. No model call is made.
+are content-pack fields; composition `keywords` join the same score so new games
+do not need a code change to be discoverable. Phrases outweigh single words, and
+the winner must clear the confidence floor or the result is `ambiguous` with the
+top two games. #95 fixes the `DescribeResult` shape (`matched`, `ambiguous`,
+`novel`) and the fallback, not the tuning. No model call is made.
 
 ### Two typed views
 

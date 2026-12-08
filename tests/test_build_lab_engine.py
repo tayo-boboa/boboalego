@@ -301,6 +301,52 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(len(plan.steps), 11)
         self.assertIn("Spin the platform", plan.steps[-1].instruction)
 
+    def test_rescue_lift_is_balance_tower(self) -> None:
+        session = start_session(request(session_number=5))
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "describe_game",
+                text="I need game to lift broken cars or objects",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-rescue-lift-session-5")
+        self.assertEqual(session.draft.pattern_id, "balance_tower")
+        self.assertIn("rescue", require_question(session).prompt.lower())
+        session = answer_all(session)
+        plan = require_plan(session)
+        self.assertEqual(plan.title, "Rescue Lift")
+        self.assertEqual(plan.activity_pattern_id, "balance_tower")
+        self.assertEqual(plan.evidence_tier, "build_backed")
+        self.assertEqual(len(plan.requirements), 19)
+        self.assertEqual(len(plan.steps), 12)
+        self.assertIn("hold it for three seconds", plan.steps[-1].instruction)
+        load = next(item for item in plan.requirements if item.role == "load")
+        self.assertIsNone(load.missing)
+        self.assertEqual(load.chosen_by, "default")
+        self.assertIn("Toy car", [candidate.label for candidate in load.candidates])
+
+    def test_lift_words_beat_the_generic_lift_synonym(self) -> None:
+        for text in ("lift objects", "rescue lift", "lift a heavy box"):
+            with self.subTest(text=text):
+                session = apply_action(
+                    start_session(request(session_number=5)),
+                    BuildLabAction("describe_game", text=text),
+                )
+                self.assertEqual(session.state, "shaping")
+                self.assertEqual(
+                    session.draft.seed_id, "seed-rescue-lift-session-5"
+                )
+
+        bare = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction("describe_game", text="lift"),
+        )
+        self.assertEqual(bare.state, "coach_needed")
+        assert bare.describe is not None
+        self.assertEqual(bare.describe["status"], "ambiguous")
+
     def test_penalty_path_is_target_aim(self) -> None:
         session = start_session(request(session_number=5))
         session = apply_action(
@@ -363,6 +409,12 @@ class SessionTests(unittest.TestCase):
             BuildLabAction("describe_game", text="maze story"),
         )
         self.assertEqual(ambiguous.state, "coach_needed")
+        assert ambiguous.describe is not None
+        self.assertEqual(ambiguous.describe["status"], "ambiguous")
+        self.assertIn(
+            "Rainforest Rescue Maze", str(ambiguous.describe["coach_question"])
+        )
+        self.assertGreaterEqual(len(ambiguous.describe["matches"]), 2)
 
         novel = apply_action(
             start_session(request()),
