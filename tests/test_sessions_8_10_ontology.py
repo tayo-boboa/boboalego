@@ -96,6 +96,18 @@ class Sessions810OntologyTests(unittest.TestCase):
             )
         )
 
+    def test_notebook_page_units_split_page_22_and_23(self) -> None:
+        units = {unit.unit_id: unit for unit in self.ontology.units}
+        p022 = units["student-engineering-book#p022"]
+        p023 = units["student-engineering-book#p023"]
+        self.assertEqual(p022.locator["page"], 22)
+        self.assertEqual(p022.locator["page_span"], [22, 24])
+        self.assertEqual(p022.pedagogical_intent.outcome_ids, ("outcome-8-1",))
+        self.assertEqual(p023.locator["page"], 23)
+        self.assertEqual(p023.locator["page_span"], [22, 24])
+        self.assertEqual(p023.pedagogical_intent.outcome_ids, ("outcome-8-2",))
+        self.assertIn("Requirements", p023.pedagogical_intent.what)
+
     def test_gaps_and_partial_coverage_are_explicit(self) -> None:
         coverage = {entry.source_kind: entry for entry in self.ontology.coverage}
 

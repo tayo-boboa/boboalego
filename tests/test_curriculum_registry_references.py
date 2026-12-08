@@ -98,7 +98,7 @@ class CurriculumRegistryReferenceTests(unittest.TestCase):
         self.assertEqual(
             attached["supplemental_registry_refs"], [self.reference]
         )
-        self.assertEqual(len(attached["units"]), 59)
+        self.assertEqual(len(attached["units"]), 60)
         self.assertFalse(any(unit["unit_id"].startswith("XLR-") for unit in attached["units"]))
         supplemental = [
             item
@@ -126,7 +126,7 @@ class CurriculumRegistryReferenceTests(unittest.TestCase):
             ontology.supplemental_registry_refs[0].registry_id,
             "complementary-learning-resources",
         )
-        self.assertEqual(len(ontology.units), 59)
+        self.assertEqual(len(ontology.units), 60)
 
     def test_all_original_batch_inputs_remain_unchanged(self) -> None:
         before = {path: path.read_bytes() for path in BATCH_PATHS}

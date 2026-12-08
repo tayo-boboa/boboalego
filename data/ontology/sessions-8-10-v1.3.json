@@ -51,14 +51,15 @@
       ]
     },
     {
-      "reason": "Relevant Session 8-10 notebook pages are included; page 23 is absent from the current extraction.",
+      "reason": "Relevant Session 8-10 notebook pages are included; page 23 is the Team Model Requirements page.",
       "source_kind": "notebook",
       "status": "covered",
       "unit_ids": [
         "student-engineering-book#p022",
         "student-engineering-book#p025",
         "student-engineering-book#p026",
-        "student-engineering-book#p027"
+        "student-engineering-book#p027",
+        "student-engineering-book#p023"
       ]
     },
     {
@@ -2752,7 +2753,11 @@
       "locator": {
         "chunk_id": "student-engineering-book#p022#c01",
         "page": 22,
-        "section": "Session 8 Team Model"
+        "page_span": [
+          22,
+          24
+        ],
+        "section": "Session 8 Team Model drawing"
       },
       "parent_id": null,
       "pedagogical_intent": {
@@ -2761,13 +2766,12 @@
         "no_direct_outcome": false,
         "no_direct_outcome_rationale": null,
         "outcome_ids": [
-          "outcome-8-1",
-          "outcome-8-2"
+          "outcome-8-1"
         ],
         "primary": "design_create",
         "secondary": [],
-        "sequence_role": "Session 8 Team Model",
-        "what": "Session8 Tip It’s time to build your team model! Your team model will be presented to reviewers at the festival. Requirements Use only LEGO® elements. Include all parts of the Explore Set and mat. Use SPIKE Essential to"
+        "sequence_role": "Session 8 Team Model drawing",
+        "what": "Draw and label your team model: Your team needs: Activity 1 Tasks Talk to your team about what you have learned about biodiversity. Check the team model requirements on the next page. Draw your ideas for your team model"
       },
       "review_state": "reviewed",
       "source_id": "student-engineering-book",
@@ -2777,6 +2781,51 @@
         "source_stated_seconds": null
       },
       "unit_id": "student-engineering-book#p022",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "brainstorm",
+        "compare"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p022#c01",
+        "page": 23,
+        "page_span": [
+          22,
+          24
+        ],
+        "section": "Session 8 Team Model requirements"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Invite the team to adapt or create with the available pieces.",
+        "learner_action": "Create or adapt a model and explain the choice.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-8-2"
+        ],
+        "primary": "design_create",
+        "secondary": [],
+        "sequence_role": "Session 8 Team Model requirements",
+        "what": "Requirements Use only LEGO® elements. Include all parts of the Explore Set and mat. Use SPIKE Essential to motorize any part of your model. Feature the following on your team model: A plant or animal that your team desig"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p023",
       "unit_type": "page",
       "visual_message": null,
       "visual_role": null

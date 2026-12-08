@@ -168,7 +168,11 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Page unit unindexed**: A page that exists in the source workbook but has no extracted page unit in the pack.
 
-**Page unit mislabeled**: A page unit whose label or content role is wrong, such as a requirements page described as a drawing page.
+**Page unit mislabeled**: A page unit whose label or content role is wrong. A slide that describes a page as something it is not is a source note, not a page-unit state.
+
+**Page span**: The range of source pages a chunk or page unit covers. A merged chunk cites its first page; a page unit cites its own page within the span.
+
+**Merged page chunk**: A chunk whose heading section spans several workbook pages and is labelled with the first page.
 
 **Text-generation adapter**: An optional post-composition wording service. It may rewrite allowlisted fields and never changes a plan fact.
 

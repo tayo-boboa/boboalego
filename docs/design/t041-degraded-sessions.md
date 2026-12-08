@@ -109,18 +109,21 @@ Rules:
 ### 5.1 The two current cases
 
 Both pages exist in `bioglow-student-engineering-book.pdf` and in
-`data/raw/student-engineering-book/pages.json`; they are missing from the chunk
-and page-unit pack.
+`data/raw/student-engineering-book/pages.json`. The PDF chunker merged page 9
+into `#p008` (pages 8–9) and page 23 into `#p022` (pages 22–24). #159 added
+page units `student-engineering-book#p009` and `#p023` with a `page_span` and
+split the activity/requirements labels.
 
 - **Session 1, page 9.** `slides-1#s09` tells the team to draw the animals on
   workbook page 9. The page is Session 1 Activity 2, “Canopy Connections.” State:
-  `page_present_unindexed`. The plan cites workbook page 9; the coach sees the
-  extraction gap.
+  `indexed`, `page_span: [8, 9]`. The plan cites workbook page 9; the slide's
+  drawing instruction is valid.
 - **Session 8, page 23.** `slides-8#s07` says to draw ideas on pages 22 and 23,
   but page 23 is the **Team Model Requirements** page, not a drawing page.
-  State: `page_present_unindexed` + `page_mislabeled`. The plan cites page 22 for
-  drawing and page 23 for the requirements; it never presents page 23 as a
-  drawing surface.
+  State: `indexed`, `page_span: [22, 24]`. The page unit is correctly labelled;
+  the slide copy is the mislabel. The plan cites page 22 for drawing and page 23
+  for the requirements, and the coach sees the slide note. It never presents
+  page 23 as a drawing surface.
 
 The source-pack fix is [#159](https://github.com/tayo-boboa/boboalego/issues/159).
 

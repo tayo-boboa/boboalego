@@ -106,3 +106,19 @@ No fifth class is added:
 - Page extraction gaps become visible diagnostics instead of invented content.
 - The four provenance classes and #93’s evidence contract remain intact.
 - No code, data, or release state changes in this ticket.
+
+## Amendment: page-unit correction
+
+- **Date:** 2026-12-08
+- **Ticket:** [#159 Extract and label Student Engineering Book pages 9 and 23](https://github.com/tayo-boboa/boboalego/issues/159)
+- **Design:** [T-041 degraded-session content policy](../design/t041-degraded-sessions.md) §5.1
+
+Pages 9 and 23 were not absent. The PDF chunker merged page 9 into
+`student-engineering-book#p008` (pages 8–9) and page 23 into `#p022`
+(pages 22–24), and labelled each chunk with its first page.
+
+#159 added page units `student-engineering-book#p009` and `#p023` with a
+`page_span` and split the activity/requirements labels. Both are `indexed`.
+Page 23 is the **Team Model Requirements** page; the Session 8 slide’s “draw on
+pages 22 and 23” is a slide-copy note, not a page-unit label. The page-state
+model is unchanged.
