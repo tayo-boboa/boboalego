@@ -64,7 +64,25 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Material candidate**: A resolved option for one material requirement: a main-inventory part, a set part, a supplement substitute, or a household recipe.
 
-**Material tier**: The source order for a material candidate: main inventory, set 45345, set 45401, supplement, household.
+**Material tier**: The source order for a material candidate: main inventory, set 45345, set 45401, then supplement substitutes and household recipes shown together. The tier is a discovery source, not always a physical bin.
+
+**Stock basis**: How a candidate's availability is known: counted from an inventory snapshot, unverified because the child must check spare parts, or household-supplied with only a quantity hint.
+
+**Confidence band**: How certain a source row is about a part identity: answer, candidate high, candidate, or below threshold. It is not a review state and does not by itself block a claim.
+
+**Inventory snapshot**: The per-tier quantities of design IDs the resolver reads. The default is the reviewed curriculum baseline; a club stock snapshot can replace it without changing the algorithm.
+
+**Allocation**: The ordered list of stock-tier contributions that satisfies one material requirement, such as two pieces from the club and one from set 45345.
+
+**Default candidate**: The candidate a requirement shows first: its direct part when eligible, otherwise the strongest eligible alternative. A shortage never changes it automatically.
+
+**Colour-critical requirement**: A requirement whose activity depends on an exact colour. Only a candidate recorded in that colour may satisfy it; a near-miss colour is never offered.
+
+**Alternative group**: The single set of supplement substitutes and household recipes offered beside a requirement, ordered by how well each preserves the part's function.
+
+**Unverified candidate**: A substitute with no recorded count. The child checks their own spare parts, and no availability number is shown.
+
+**Ask your coach**: The neutral path when no eligible material exists or every option is blocked. The child sees no reason code.
 
 **Placement**: The stud-grid description of where a part goes, including footprint, layer, orientation, connection type, and overlap.
 

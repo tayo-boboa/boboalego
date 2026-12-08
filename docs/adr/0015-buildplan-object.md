@@ -337,3 +337,118 @@ safety claim.
     as a source fact.
 15. A source tension is coach-only; the child sees the pinned build-backed value
     and quantities are never blended.
+
+## Amendment: tiered materials resolver
+
+- **Date:** 2026-12-08
+- **Ticket:** [#94 Define the tiered materials resolver](https://github.com/tayo-boboa/boboalego/issues/94)
+- **Design:** [T-041 tiered materials resolver](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-materials-resolver.md)
+
+### Resolver input
+
+The resolver is a pure function:
+
+```text
+resolve(requirements, inventory, child_context, choices)
+  -> { candidates, allocations, resolutions, diagnostics }
+```
+
+`inventory` is an `InventorySnapshot`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema_version` | string | Starts at `1.0`. |
+| `snapshot_id` | string | Stored on the plan for replay. |
+| `source` | `curriculum_baseline` \| `club_stock` \| `fixture` | Where the counts came from. |
+| `tiers` | object | `main_inventory`, `set_45345`, `set_45401` maps of `part_id → integer`. |
+
+The default snapshot is derived from the reviewed availability artifact. The
+snapshot is colour-blind: quantities are per design ID, never per colour.
+`child_context` is `{ age_band, allergens[] }`.
+
+### Candidate fields
+
+`Candidate.quantity_available` becomes nullable. Candidate gains:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `stock_basis` | `counted` \| `unverified` \| `household` | How availability is known. |
+| `stock_tier` | `main_inventory` \| `set_45345` \| `set_45401` \| null | First tier the pieces are drawn from. |
+| `constraint` | string \| null | The edge's constraint, promoted for display and composition. |
+| `quantity_hint` | string \| null | Household quantity, such as “one tube”. |
+
+`Candidate.tier` keeps its five values and records how the candidate was found.
+`stock_tier` records where the pieces physically are. They are equal for a
+counted direct part and differ for a substitute.
+
+### Plan fields
+
+`BuildPlan` gains:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `inventory_snapshot` | object | `snapshot_id` and `source`. |
+| `allocations` | `Allocation[]` | Ordered tier contributions per requirement. |
+
+`Allocation`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `requirement_id` | string | The requirement. |
+| `candidate_id` | string | The chosen material identity. |
+| `required` | integer | Requirement quantity. |
+| `allocated` | integer | Sum of contributions. |
+| `missing` | integer | `required - allocated`, never negative. |
+| `contributions` | array | Ordered `{ stock_tier, quantity }`. |
+
+One requirement resolves to one material identity. An allocation may span stock
+tiers for that identity; it never mixes identities.
+
+### `review` object
+
+`review` gains a third coach-only collection:
+
+- `resolutions[]`: `requirement_id`, `chosen_candidate_id`,
+  `offered_candidate_ids[]`, `blocked[]` (`candidate_id`, `reason_code`),
+  `reason_code`, `color_source`. No timestamps.
+
+The coach view is read-only. A swap needs no coach confirmation.
+
+### Reason codes
+
+`ask_coach_reason` and `review.resolutions[].reason_code` use one stable set:
+`no_match`, `stock_short`, `colour_unavailable`, `band_blocked`,
+`allergen_blocked`, `tool_blocked`, `role_unprovided`. These are distinct from
+the evidence codes in the previous amendment.
+
+### Colour
+
+`color_critical: true` requires a non-null `color` and admits only candidates
+whose part is recorded in that exact colour. Colour is a specification, not a
+stock axis. A derived part→colours lookup uses build part rows and the
+45345/45401 element index. A non-critical requirement accepts any colour and
+carries a mandatory “any colour works” note.
+
+### Ranking and grouping
+
+Supplement substitutes and household recipes form one alternative group, ordered
+by relation (`function_preserving`, `function_approximating`,
+`representation_only`), then `counted` before `household` before `unverified`,
+then kind, then stable ID. Constraints annotate; they do not demote. A
+`representation_only` candidate is never the automatic default.
+
+### Added invariants
+
+16. One requirement resolves to one chosen material identity; allocations never
+    mix identities.
+17. Inventory counts are per design ID and colour-blind.
+18. A colour-critical requirement is satisfied only by a candidate recorded in
+    that exact colour.
+19. Stock is consumed once per design ID and stock tier across the plan, and a
+    candidate's allocation never exceeds its counted remaining stock.
+20. A shortfall is shown, never silently swapped; the default candidate does not
+    change because it is short.
+21. A household candidate never enters `allocations[]` and never fills a role
+    without a kit or primitive provider.
+22. The resolver is pure and deterministic, and the coach cannot confirm or
+    override a swap.
