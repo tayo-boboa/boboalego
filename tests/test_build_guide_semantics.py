@@ -410,6 +410,7 @@ class SubstitutionTests(unittest.TestCase):
         self.assertEqual(summary["function_approximating"], 38)
         self.assertEqual(summary["representation_only"], 30)
         self.assertEqual(summary["edges_with_design_id"], 82)
+        self.assertEqual(summary["edges_with_piece_count"], 82)
         self.assertEqual(summary["edges_in_curriculum"], 38)
         self.assertEqual(summary["edges_replacement"], 89)
         self.assertEqual(summary["rights_approved"], 127)
@@ -459,6 +460,27 @@ class SubstitutionTests(unittest.TestCase):
                 self.assertIsNone(edge["to_part_id"], edge["edge_id"])
             if edge["to_part_id"]:
                 self.assertRegex(edge["to_part_id"], r"^\d{4,6}[a-z0-9]*$")
+
+    def test_every_design_id_edge_has_a_piece_count(self) -> None:
+        for edge in self.data["edges"]:
+            if edge["to_part_id"]:
+                self.assertIsInstance(edge["to_quantity"], int, edge["edge_id"])
+                self.assertGreaterEqual(edge["to_quantity"], 1, edge["edge_id"])
+                self.assertEqual(edge["quantity_unit"], "parts_per_set")
+                self.assertEqual(edge["to_quantity_basis"], "source_label")
+            else:
+                self.assertIsNone(edge["to_quantity"], edge["edge_id"])
+                self.assertIsNone(edge["quantity_unit"], edge["edge_id"])
+                self.assertEqual(edge["to_quantity_basis"], "not_applicable")
+
+    def test_known_substitution_piece_counts(self) -> None:
+        edges = {edge["edge_id"]: edge for edge in self.data["edges"]}
+        self.assertEqual(edges["91405-function_preserving-01"]["to_quantity"], 2)
+        self.assertEqual(edges["91405-function_preserving-02"]["to_quantity"], 4)
+        self.assertEqual(edges["3001-function_preserving-01"]["to_quantity"], 2)
+        self.assertEqual(edges["3001-function_preserving-02"]["to_quantity"], 2)
+        self.assertEqual(edges["3004-function_preserving-01"]["to_quantity"], 2)
+        self.assertIsNone(edges["3001-representation_only-01"]["to_quantity"])
 
     def test_card_edges_match_global_edges(self) -> None:
         card_edges = [

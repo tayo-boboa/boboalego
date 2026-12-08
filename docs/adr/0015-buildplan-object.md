@@ -587,3 +587,38 @@ A missing page is never replaced with another page.
     never sits in the build phase.
 33. The four provenance classes are unchanged; `source_kind` distinguishes
     build-guide, content-pack, slide, and lesson sources.
+
+## Amendment: substitution piece counts
+
+- **Date:** 2026-12-08
+- **Ticket:** [#158 Add a structured piece count to substitution edges](https://github.com/tayo-boboa/boboalego/issues/158)
+- **Design:** [T-041 tiered materials resolver](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-materials-resolver.md) §5.4
+
+A substitution edge gains:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `to_quantity` | integer \| null | Target-part pieces per swap; null for a label-only edge. |
+| `quantity_unit` | `parts_per_set` \| null | The unit of `to_quantity`. |
+| `to_quantity_basis` | `source_label` \| `not_applicable` | The count is derived from the reviewed source label when the artifact is built. |
+
+A candidate gains:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `quantity_unit` | `parts` \| `sets` \| null | The unit of `quantity_available`. |
+| `parts_per_set` | integer \| null | `to_quantity` for a substitute; 1 for a direct part. |
+
+A counted substitute is measured in **sets**:
+`floor(sum(stock[to_part_id]) / to_quantity)`. The allocation draws
+`sets × to_quantity` plates in tier order. A label-only edge has
+`to_quantity: null`, no count, and no set arithmetic.
+
+The renderer never parses `to_label`. A future edge with a different secondary
+part may add `to_parts[]`.
+
+### Added invariant
+
+46. A counted substitute is measured in whole sets from its stored
+    `to_quantity`; a label-only edge has no count, and no render-time prose
+    parsing occurs.

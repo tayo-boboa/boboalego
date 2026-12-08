@@ -122,6 +122,12 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Substitution**: A reviewed material stand-in recorded as an edge between a required part and another part. It resolves a material requirement and never becomes a build step.
 
+**Piece count**: The number of target parts one substitution set uses, stored on the edge as `to_quantity`. A label-only edge has none.
+
+**Parts per set**: The unit of a substitution piece count. Availability is measured in whole sets, not raw pieces.
+
+**Set availability**: The number of whole substitutions available, computed as the target part's stock divided by its piece count.
+
 **Household recipe**: A coach-authored, cleared everyday stand-in for a part. Its build guidance is text only; a household material may carry one photo of the item itself.
 
 **Child extra**: A child-authored variation, preference, or idea. It is labelled “Extra” and is never presented as a source fact.

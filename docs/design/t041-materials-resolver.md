@@ -36,6 +36,7 @@ Measured on the current artifacts:
 | Substitute edges | 127: 38 `in_curriculum`, 89 `replacement` |
 | Edge relations | 59 `function_preserving`, 38 `function_approximating`, 30 `representation_only` |
 | Edges with a `to_part_id` | 82; 45 are label-only |
+| Edges with a piece count | 82 (`to_quantity`); 45 label-only have null |
 | Edges whose `to_part_id` has an availability row | 38 of 82 |
 | Edge confidence | 127 `B`; no A or C edges |
 | Edges with a `constraints` string | 41 |
@@ -157,7 +158,8 @@ The plan gains a top-level `allocations[]`:
 - `missing` is `required - allocated` and is never negative.
 - A candidate's `quantity_available` is its counted remaining stock **before**
   this allocation; `quantity_available` is `null` when the candidate is
-  unverified or household.
+  unverified or household. For a substitute set, the count and the allocation
+  are in **sets**; see §5.4.
 - A candidate's `shortfall` is `{ "available": allocated, "missing": missing }`
   when `missing > 0`, otherwise `null`.
 
@@ -217,6 +219,46 @@ Rules:
 - A household recipe's `tier` is `household` and its stock basis is `household`.
 - A label-only edge has `part_id: null`, `stock_basis: unverified`, and its
   label as the swap text.
+- A counted substitute's availability is in **sets**; see §5.4.
+
+### 5.4 Substitution piece counts
+
+A designed substitute edge carries:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `to_quantity` | integer \| null | Target-part pieces per swap. Null for a label-only edge. |
+| `quantity_unit` | `parts_per_set` \| null | The unit of `to_quantity`. |
+| `to_quantity_basis` | `source_label` \| `not_applicable` | The count is derived from the reviewed source label at artifact-build time. |
+
+The count is derived once, when the edge artifact is generated, and stored. The
+renderer never parses `to_label`.
+
+Arithmetic:
+
+- A counted substitute candidate's `quantity_available` is the number of whole
+  **sets**: `floor(sum(stock[to_part_id] across tiers) / to_quantity)`.
+- A candidate carries `quantity_unit: "sets"` and `parts_per_set: to_quantity`.
+- The allocation is in sets; each set draws `to_quantity` plates in tier order.
+- The direct-part candidate uses `quantity_unit: "parts"` and
+  `parts_per_set: 1`.
+- A label-only edge has `to_quantity: null`, no count, and no set arithmetic.
+- The child sees “N swaps available”; the coach sees the set count and the plate
+  draw.
+
+Examples:
+
+| Edge | `to_quantity` | Meaning |
+|---|---|---|
+| `91405-function_preserving-01` | 2 | Two 8 × 16 plates replace one 16 × 16 plate. |
+| `91405-function_preserving-02` | 4 | Four 8 × 8 plates replace one 16 × 16 plate. |
+| `3001-function_preserving-01` | 2 | Two 2 × 2 bricks replace one 2 × 4 brick. |
+| `3001-function_preserving-02` | 2 | Two 1 × 4 bricks replace one 2 × 4 brick. |
+| `3001-representation_only-01` | null | A label-only block; no structured count. |
+
+A future edge that needs a different **secondary** part (for example, a main
+part plus a filler) may add `to_parts[]`; the first tranche uses the primary
+`to_part_id` and keeps the full label as the instruction.
 
 ### 5.2 One alternative group
 
@@ -504,6 +546,8 @@ Required cases in `cases.json`:
 - declared allergen hidden (`allergen_blocked`);
 - tool above the band hidden (`tool_blocked`);
 - label-only swap (`unverified`, no number);
+- a 1:1 swap, a 2:1 swap, and a 4:1 swap, with the set arithmetic and a set
+  shortfall;
 - household alternative (`household`, quantity hint);
 - representation-only offered but never default;
 - constrained swap with the constraint visible.
@@ -526,6 +570,8 @@ Required cases in `cases.json`:
 10. The resolver is pure and deterministic.
 11. The coach cannot confirm or override a swap.
 12. A `quantity_available: null` candidate never renders a numeric availability.
+13. A counted substitute is measured in whole sets from its stored `to_quantity`;
+    the renderer never parses `to_label`.
 
 ## 16. What this does not decide
 
@@ -548,6 +594,8 @@ Required cases in `cases.json`:
 - a colour-critical requirement refuses a near-miss colour;
 - a colour-blind requirement accepts any colour with the note;
 - a label-only edge renders as unverified with no number;
+- a 1:1, 2:1, and 4:1 substitute measures availability in sets, with the plate
+  draw and a set shortfall;
 - a household recipe renders a quantity hint and never a count or image of a
   build;
 - consumption is not double-counted across two requirements;

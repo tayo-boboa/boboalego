@@ -1098,6 +1098,42 @@ def _table_section(text: str, heading: str, stop: str) -> str:
     return text[start:end] if end >= 0 else text[start:]
 
 
+_QUANTITY_WORDS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "a": 1,
+    "an": 1,
+}
+
+
+def _substitute_quantity(phrase: str, to_part_id: str | None) -> int | None:
+    """Derive the primary target-part count from a substitute phrase.
+
+    The source labels are prose. The count is the larger of the leading number
+    word and the number of times the target design ID appears, so
+    "one 3010 1 x 4 plus one 3010" is two. A label with no design ID has no
+    structured piece count.
+    """
+    if not to_part_id:
+        return None
+    leading = 1
+    match = re.match(r"^\s*(one|two|three|four|five|six|a|an)\b", phrase, re.I)
+    if match:
+        leading = _QUANTITY_WORDS[match.group(1).lower()]
+    occurrences = len(
+        re.findall(
+            rf"(?<![0-9a-z]){re.escape(to_part_id)}(?![0-9a-z])",
+            phrase,
+            re.I,
+        )
+    )
+    return max(leading, occurrences, 1)
+
+
 def build_curriculum_availability() -> dict[str, Any]:
     """Parse the parent-set and main-inventory quantities from the dossier."""
     text = SUBSTITUTION_DOSSIER.read_text(encoding="utf-8")
@@ -1254,6 +1290,7 @@ def build_substitutions() -> dict[str, Any]:
             ):
                 design_match = DESIGN_ID.search(phrase)
                 substitute_id = design_match.group(1) if design_match else None
+                to_quantity = _substitute_quantity(phrase, substitute_id)
                 available = availability.get(substitute_id or "")
                 in_curriculum = bool(available and available["in_curriculum"])
                 constraints = (
@@ -1267,6 +1304,13 @@ def build_substitutions() -> dict[str, Any]:
                     "from_part_name": part_name,
                     "to_part_id": substitute_id,
                     "to_label": phrase,
+                    "to_quantity": to_quantity,
+                    "quantity_unit": (
+                        "parts_per_set" if to_quantity is not None else None
+                    ),
+                    "to_quantity_basis": (
+                        "source_label" if to_quantity is not None else "not_applicable"
+                    ),
                     "relation": relation,
                     "availability": (
                         "in_curriculum" if in_curriculum else "replacement"
@@ -1351,6 +1395,9 @@ def build_substitutions() -> dict[str, Any]:
                 1 for edge in edges if edge["relation"] == "representation_only"
             ),
             "edges_with_design_id": sum(1 for edge in edges if edge["to_part_id"]),
+            "edges_with_piece_count": sum(
+                1 for edge in edges if edge["to_quantity"] is not None
+            ),
             "edges_in_curriculum": sum(
                 1 for edge in edges if edge["availability"] == "in_curriculum"
             ),
@@ -1363,7 +1410,10 @@ def build_substitutions() -> dict[str, Any]:
         "publication": PUBLICATION,
         "boundaries": {
             "review": "Every substitute edge is reviewed and approved.",
-            "confirmation": "No substitution is automatic; a coach must confirm.",
+            "confirmation": (
+                "No substitution is automatic; the child chooses. The legacy "
+                "coach-confirmation flag is ignored at render time."
+            ),
             "rights": "Every edge is rights_status=provided.",
         },
     }
