@@ -280,6 +280,27 @@ class SessionTests(unittest.TestCase):
         self.assertIsNotNone(plan.steps[0].placement)
         self.assertEqual(render_child(plan, "builder").summary.title.text, "Treehouse Camp")
 
+    def test_spin_ball_is_relay_race(self) -> None:
+        session = start_session(request(session_number=5))
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "describe_game",
+                text="I need a game to spin the ball around",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-spin-ball-session-5")
+        self.assertEqual(session.draft.pattern_id, "relay_race")
+        self.assertIn("starting", require_question(session).prompt.lower())
+        session = answer_all(session)
+        plan = require_plan(session)
+        self.assertEqual(plan.title, "Spin the Ball")
+        self.assertEqual(plan.activity_pattern_id, "relay_race")
+        self.assertEqual(len(plan.requirements), 13)
+        self.assertEqual(len(plan.steps), 11)
+        self.assertIn("Spin the platform", plan.steps[-1].instruction)
+
     def test_penalty_path_is_target_aim(self) -> None:
         session = start_session(request(session_number=5))
         session = apply_action(

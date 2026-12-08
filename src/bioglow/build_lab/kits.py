@@ -18,6 +18,7 @@ PATTERN_ROLES: dict[str, tuple[str, ...]] = {
         "token",
     ),
     "target_aim": ("launcher", "target", "token", "backstop"),
+    "relay_race": ("track", "token", "start_finish", "obstacle"),
     "balance_tower": ("base", "tower", "counterweight", "test_platform"),
     "story_roleplay": ("scene_base", "characters", "props", "sign"),
 }
@@ -38,6 +39,7 @@ KIT_ROLES: dict[str, frozenset[str]] = {
     "weightlifter": frozenset(
         {"launcher", "base", "load", "counterweight", "token"}
     ),
+    "merry-go-round": frozenset({"track", "base", "spinner", "token"}),
     "content-pack": frozenset(
         {
             "base_surface",
@@ -94,6 +96,7 @@ THEME_KIT_AFFINITY: dict[str, str] = {
     "rainforest_rescue": "a-maze-ing",
     "treehouse": "content-pack",
     "team_model_story": "content-pack",
+    "spin_round": "merry-go-round",
 }
 
 

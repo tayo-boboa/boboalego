@@ -489,6 +489,36 @@ def _penalty_slots(prefix: str) -> tuple[Slot, ...]:
     )
 
 
+def _relay_slots(prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick a starting spot.",
+            ("The centre", "The edge", "A corner"),
+        ),
+        Slot(
+            f"{prefix}:choose",
+            "Pick the spin.",
+            ("A slow spin", "A fast spin", "A count-the-turns spin"),
+        ),
+        Slot(
+            f"{prefix}:make",
+            "Add one thing.",
+            ("Keep it", "Add a wall", "Add a gate"),
+        ),
+        Slot(
+            f"{prefix}:test",
+            "Spin it.",
+            ("Spin once", "Try again", "Explain it"),
+        ),
+        Slot(
+            f"{prefix}:explain",
+            "Say why it moved.",
+            ("The platform turns", "The ball is round", "The base is flat"),
+        ),
+    )
+
+
 def _story_slots(prefix: str) -> tuple[Slot, ...]:
     return (
         Slot(
@@ -513,6 +543,7 @@ def default_content_pack() -> ContentPack:
             "seed-treehouse-session-4": _treehouse_slots("tower"),
             "seed-crane-lever-session-5": _target_slots("crane"),
             "seed-target-path-penalty": _penalty_slots("penalty"),
+            "seed-spin-ball-session-5": _relay_slots("spin"),
             "seed-story-session-8-team-model": _story_slots("story"),
         },
         household=household_records(),
@@ -533,9 +564,90 @@ def default_content_pack() -> ContentPack:
                 "hole",
                 "football",
             ),
+            "relay_race": (
+                "spin",
+                "around",
+                "turn",
+                "circuit",
+                "merry-go-round",
+                "carousel",
+                "ball",
+            ),
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
         compositions=(
+            Composition(
+                composition_id="seed-spin-ball-session-5",
+                pattern_id="relay_race",
+                kit_id=None,
+                theme_id="spin_round",
+                twist_id="ball_circuit",
+                title="Spin the Ball",
+                summary="Spin the ball around the merry-go-round and count the turns.",
+                goal=(
+                    "Place the ball on the merry-go-round, spin it, and count "
+                    "how many turns it makes."
+                ),
+                rules=(
+                    "Pick a starting spot.",
+                    "Place the ball on the platform.",
+                    "Spin once per turn.",
+                    "Count the turns until the ball stops.",
+                ),
+                keywords=(
+                    "spin",
+                    "around",
+                    "turn",
+                    "circuit",
+                    "merry-go-round",
+                    "carousel",
+                    "ball",
+                ),
+                session_number=5,
+                evidence_tier="build_backed",
+                build_backed=True,
+                role_by_part=(
+                    ("3649", "track"),
+                    ("3648b", "track"),
+                    ("3650c", "track"),
+                    ("3737", "track"),
+                    ("3020", "track"),
+                    ("9689 figures", "track"),
+                    ("3703", "track"),
+                    ("3702", "track"),
+                    ("3001", "track"),
+                    ("3023", "track"),
+                    ("42136", "track"),
+                ),
+                page_numbers=(1, 2, 3, 4, 5, 6, 7, 8),
+                fillers=(
+                    RoleFiller(
+                        role="token",
+                        kind="content_pack",
+                        part_id="54821",
+                        label="Red ball",
+                        color="red",
+                        instruction="Place the red ball on the spinning platform.",
+                        verification="The ball sits on the platform.",
+                    ),
+                    RoleFiller(
+                        role="start_finish",
+                        kind="content_pack",
+                        part_id="3003",
+                        label="Green start marker",
+                        color="green",
+                        instruction="Place the green marker on the edge of the platform.",
+                        verification="The marker shows where the count starts.",
+                    ),
+                    RoleFiller(role="obstacle", kind="action"),
+                ),
+                test_instruction=(
+                    "Spin the platform once and count the turns until the ball stops."
+                ),
+                test_verification="The ball stays on the platform for the count.",
+                session_title="Science Helpers",
+                core_values=("discovery", "fun"),
+            ),
             Composition(
                 composition_id="seed-story-session-8-team-model",
                 pattern_id="story_roleplay",
