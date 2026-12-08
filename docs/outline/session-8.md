@@ -8,7 +8,7 @@
 
 **Rights:** core `provided`; supplements `pending`; release blocked
 
-**Review:** `needs_review` × 4, `reviewed` × 13; per-record review only
+**Review:** `needs_review` × 4, `reviewed` × 14; per-record review only
 
 **Release:** internal only; release blocked.
 

@@ -9,6 +9,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 CHUNKS = ROOT / "data" / "chunks"
 OUTPUT = ROOT / "data" / "ontology" / "sessions-8-10.json"
+RAW_BOOK = ROOT / "data" / "raw" / "student-engineering-book" / "pages.json"
 
 SOURCE_HASHES = {
     "session-guide": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
@@ -134,7 +135,8 @@ def source(
 
 
 def clean(text: str, limit: int = 220) -> str:
-    return " ".join(text.split())[:limit].rstrip()
+    value = " ".join(text.split())
+    return value[:limit].rstrip()
 
 
 def slide_unit(
@@ -175,6 +177,15 @@ def slide_unit(
         "visual_message": None,
         "bounds": None,
     }
+
+
+
+
+def notebook_page_text(page_number: int) -> str:
+    document = json.loads(RAW_BOOK.read_text(encoding="utf-8"))
+    page = next(item for item in document["pages"] if int(item["page"]) == page_number)
+    blocks = [str(block.get("text", "")).strip() for block in page.get("blocks", [])]
+    return chr(10).join(text for text in blocks if text)
 
 
 def page_unit(
@@ -293,9 +304,18 @@ def build() -> dict[str, Any]:
         (
             "student-engineering-book#p022#c01",
             22,
-            "Session 8 Team Model",
+            "Session 8 Team Model drawing",
             "design_create",
-            ("outcome-8-1", "outcome-8-2"),
+            ("outcome-8-1",),
+            [22, 24],
+        ),
+        (
+            "student-engineering-book#p022#c01",
+            23,
+            "Session 8 Team Model requirements",
+            "design_create",
+            ("outcome-8-2",),
+            [22, 24],
         ),
         (
             "student-engineering-book#p025#c01",
@@ -303,6 +323,7 @@ def build() -> dict[str, Any]:
             "Session 9 Team Poster plan",
             "practice_apply",
             ("outcome-9-1",),
+            None,
         ),
         (
             "student-engineering-book#p026#c01",
@@ -310,6 +331,7 @@ def build() -> dict[str, Any]:
             "Session 9 festival roles",
             "reflect_share",
             ("outcome-9-2", "outcome-9-3"),
+            None,
         ),
         (
             "student-engineering-book#p027#c01",
@@ -317,19 +339,30 @@ def build() -> dict[str, Any]:
             "Session 10 festival reflection",
             "reflect_share",
             ("outcome-10-1", "outcome-10-2"),
+            None,
         ),
     )
-    for chunk_id, page, section, primary, outcome_ids in notebook_specs:
+    for chunk_id, page, section, primary, outcome_ids, page_span in notebook_specs:
         row = notebook_rows[chunk_id]
+        text = (
+            notebook_page_text(page)
+            if page in {22, 23}
+            else str(row.get("text", ""))
+        )
         units.append(
             page_unit(
-                unit_id=chunk_id.split("#c")[0],
+                unit_id=f"student-engineering-book#p{page:03d}",
                 source_id="student-engineering-book",
-                locator={"page": page, "section": section, "chunk_id": chunk_id},
+                locator={
+                    "page": page,
+                    **({"page_span": page_span} if page_span is not None else {}),
+                    "section": section,
+                    "chunk_id": chunk_id,
+                },
                 primary=primary,
                 outcome_ids=outcome_ids,
                 section=section,
-                text=str(row.get("text", "")),
+                text=text,
                 no_direct_rationale="No builder outcome applies to this page.",
             )
         )

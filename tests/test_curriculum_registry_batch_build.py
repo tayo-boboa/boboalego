@@ -19,7 +19,7 @@ BATCHES = {
     "intro-sessions-1-3-v1.3.json": (
         "intro-sessions-1-3.json",
         12,
-        59,
+        60,
     ),
     "sessions-4-6-7-v1.3.json": (
         "sessions-4-6-7.json",
@@ -29,7 +29,7 @@ BATCHES = {
     "sessions-8-10-v1.3.json": (
         "sessions-8-10.json",
         10,
-        40,
+        41,
     ),
 }
 

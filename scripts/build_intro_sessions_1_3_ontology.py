@@ -14,6 +14,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 CHUNKS = ROOT / "data" / "chunks"
 OUTPUT = ROOT / "data" / "ontology" / "intro-sessions-1-3.json"
+RAW_BOOK = ROOT / "data" / "raw" / "student-engineering-book" / "pages.json"
 
 SOURCE_HASHES = {
     "session-guide": "1d75a04a887f4abb1e682619d2b92038b3fa6ef162972c3083204ec9948722db",
@@ -206,6 +207,15 @@ def slide_unit(
     }
 
 
+
+
+def notebook_page_text(page_number: int) -> str:
+    document = json.loads(RAW_BOOK.read_text(encoding="utf-8"))
+    page = next(item for item in document["pages"] if int(item["page"]) == page_number)
+    blocks = [str(block.get("text", "")).strip() for block in page.get("blocks", [])]
+    return chr(10).join(text for text in blocks if text)
+
+
 def page_unit(
     *,
     unit_id: str,
@@ -324,12 +334,25 @@ def build() -> dict[str, Any]:
             "student-engineering-book#p008#c01",
             {
                 "page": 8,
-                "section": "Session 1 Activity 1 and 2",
+                "page_span": [8, 9],
+                "section": "Session 1 Activity 1",
                 "chunk_id": "student-engineering-book#p008#c01",
             },
             "practice_apply",
-            ("outcome-1-1", "outcome-1-2"),
-            "Session 1 notebook task",
+            ("outcome-1-1",),
+            "Session 1 Activity 1 notebook task",
+        ),
+        (
+            "student-engineering-book#p008#c01",
+            {
+                "page": 9,
+                "page_span": [8, 9],
+                "section": "Session 1 Activity 2",
+                "chunk_id": "student-engineering-book#p008#c01",
+            },
+            "practice_apply",
+            ("outcome-1-2",),
+            "Session 1 Activity 2 notebook task",
         ),
         (
             "student-engineering-book#p011#c01",
@@ -377,15 +400,21 @@ def build() -> dict[str, Any]:
         ),
     ):
         row = notebook_rows[chunk_id]
+        page_number = int(locator["page"])
+        text = (
+            notebook_page_text(page_number)
+            if page_number in {8, 9}
+            else str(row.get("text", ""))
+        )
         units.append(
             page_unit(
-                unit_id=chunk_id.split("#c")[0],
+                unit_id=f"student-engineering-book#p{page_number:03d}",
                 source_id="student-engineering-book",
                 locator=locator,
                 primary=primary,
                 outcome_ids=outcome_ids,
                 section=section,
-                text=str(row.get("text", "")),
+                text=text,
                 no_direct_rationale="No builder outcome applies to this page.",
             )
         )

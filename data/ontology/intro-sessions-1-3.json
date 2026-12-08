@@ -77,7 +77,8 @@
         "student-engineering-book#p011",
         "student-engineering-book#p012",
         "student-engineering-book#p013",
-        "student-engineering-book#p030"
+        "student-engineering-book#p030",
+        "student-engineering-book#p009"
       ]
     },
     {
@@ -2359,7 +2360,11 @@
       "locator": {
         "chunk_id": "student-engineering-book#p008#c01",
         "page": 8,
-        "section": "Session 1 Activity 1 and 2"
+        "page_span": [
+          8,
+          9
+        ],
+        "section": "Session 1 Activity 1"
       },
       "parent_id": null,
       "pedagogical_intent": {
@@ -2368,13 +2373,12 @@
         "no_direct_outcome": false,
         "no_direct_outcome_rationale": null,
         "outcome_ids": [
-          "outcome-1-1",
-          "outcome-1-2"
+          "outcome-1-1"
         ],
         "primary": "practice_apply",
         "secondary": [],
-        "sequence_role": "Session 1 notebook task",
-        "what": "Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and biodiversity with yo"
+        "sequence_role": "Session 1 Activity 1 notebook task",
+        "what": "Your team needs: Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and bio"
       },
       "review_state": "reviewed",
       "source_id": "student-engineering-book",
@@ -2384,6 +2388,50 @@
         "source_stated_seconds": null
       },
       "unit_id": "student-engineering-book#p008",
+      "unit_type": "page",
+      "visual_message": null,
+      "visual_role": null
+    },
+    {
+      "assistant_intents": [
+        "guide_procedure"
+      ],
+      "bounds": null,
+      "facilitation_moves": [
+        "ask_open_ended_question",
+        "guide_not_tell"
+      ],
+      "locator": {
+        "chunk_id": "student-engineering-book#p008#c01",
+        "page": 9,
+        "page_span": [
+          8,
+          9
+        ],
+        "section": "Session 1 Activity 2"
+      },
+      "parent_id": null,
+      "pedagogical_intent": {
+        "how": "Have the team apply the skill using the source materials.",
+        "learner_action": "Practice the skill with the team.",
+        "no_direct_outcome": false,
+        "no_direct_outcome_rationale": null,
+        "outcome_ids": [
+          "outcome-1-2"
+        ],
+        "primary": "practice_apply",
+        "secondary": [],
+        "sequence_role": "Session 1 Activity 2 notebook task",
+        "what": "What kinds of animals live in trees? Your team needs: Canopy Connections Activity 2 Tasks Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree you"
+      },
+      "review_state": "reviewed",
+      "source_id": "student-engineering-book",
+      "timing": {
+        "estimate_reviewer": null,
+        "estimate_seconds": null,
+        "source_stated_seconds": null
+      },
+      "unit_id": "student-engineering-book#p009",
       "unit_type": "page",
       "visual_message": null,
       "visual_role": null

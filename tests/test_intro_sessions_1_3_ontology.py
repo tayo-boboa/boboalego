@@ -118,6 +118,17 @@ class IntroSessionsBatchOntologyTests(unittest.TestCase):
             )
         )
 
+    def test_notebook_page_units_split_page_8_and_9(self) -> None:
+        p008 = self.units["student-engineering-book#p008"]
+        p009 = self.units["student-engineering-book#p009"]
+        self.assertEqual(p008.locator["page"], 8)
+        self.assertEqual(p008.locator["page_span"], [8, 9])
+        self.assertEqual(p008.pedagogical_intent.outcome_ids, ("outcome-1-1",))
+        self.assertEqual(p009.locator["page"], 9)
+        self.assertEqual(p009.locator["page_span"], [8, 9])
+        self.assertEqual(p009.pedagogical_intent.outcome_ids, ("outcome-1-2",))
+        self.assertIn("Build the tree model", p009.pedagogical_intent.what)
+
     def test_unavailable_and_review_sources_are_explicit(self) -> None:
         coverage = {entry.source_kind: entry for entry in self.ontology.coverage}
 
