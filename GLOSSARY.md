@@ -156,6 +156,18 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Page unit mislabeled**: A page unit whose label or content role is wrong, such as a requirements page described as a drawing page.
 
+**Text-generation adapter**: An optional post-composition wording service. It may rewrite allowlisted fields and never changes a plan fact.
+
+**Text overlay**: Adapted text for allowlisted fields, applied after render. The authored copy is always retained.
+
+**Authored copy**: The deterministic child-facing text produced by the engine.
+
+**Wording field**: A title, summary, turn prompt, choice label, transition, or encouragement that the adapter may rewrite. It is not a build fact.
+
+**Model usage**: The per-call and per-plan token and cost record for optional text generation. It is not the plan's cost.
+
+**Budget cap**: The monthly or per-plan limit that stops generation and falls back to authored copy.
+
 ## Work and state
 
 **Open item**: A project or task/game that a child has started and not completed. A child may have at most two open items.

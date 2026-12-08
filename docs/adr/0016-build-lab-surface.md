@@ -153,3 +153,62 @@ Actions: `ChooseSuggestion`, `DescribeGame`, `AnswerTurn`, `SwapMaterial`,
 - The free-text threshold and keywords remain content work; the interface is
   fixed now.
 - No code, data, or release state changes in this ticket.
+
+## Amendment: optional text-generation adapter
+
+- **Date:** 2026-12-08
+- **Ticket:** [#99 Define the optional text-generation adapter and cost boundary](https://github.com/tayo-boboa/boboalego/issues/99)
+- **Design:** [T-041 optional text-generation adapter](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-text-generation-adapter.md)
+
+### Surface
+
+The engine gains two pure helpers and a protocol. It never calls a model.
+
+| Public name | Signature |
+|---|---|
+| `collect_text_fields` | `(ChildView, TextPolicy) -> TextRequest \| None` |
+| `apply_text_overlay` | `(ChildView, TextResult) -> ChildView` |
+| `TextAdapter` | `adapt(TextRequest) -> TextResult` (implemented outside the engine) |
+
+`collect_text_fields` returns `None` when generation is disabled. The adapter is
+post-composition; `compose_plan`, the resolver, and `render_child` never see it.
+
+### Types
+
+- `TextRequest`: `plan_id`, `plan_version`, `age_band`, `policy`, `fields[]`.
+- `TextField`: `field_id`, `kind`, `authored_text`, `authored_speech`,
+  `max_words`, `claims[]`, `allowed_facts[]`, `context`.
+- `TextResult`: `status` (`ok`/`fallback`), `overlay`, `usage`,
+  `fallback_reason`.
+- `TextGenerationUsage`: per-call records and per-plan totals (`adapter_id`,
+  `model`, tokens, estimated cost, latency, status, caps, `budget_status`).
+
+### Allowlist and post-check
+
+Allowed kinds: title, summary, turn prompt, choice label, transition,
+encouragement. Never: step instruction, verification, safety, rationale,
+material, quantity, placement, provenance, citations, labels, review states,
+costs, or scores.
+
+`apply_text_overlay` rejects an overlay that adds a field, drops a field, exceeds
+`max_words`, adds a number/part label outside `allowed_facts`, changes a claim
+ID, or introduces a banned label or source token. A rejected overlay is a
+fallback; the authored view ships.
+
+### Default and cost
+
+Generation is off by default; a `NullTextAdapter` raises if called. A child
+cannot enable it. Cost is a coach-only sidecar, not a `BuildPlan` field, and it
+uses `Settings.monthly_cap_usd` plus a per-plan cap. Timeout, error, invalid
+overlay, or budget exhaustion falls back to authored copy.
+
+### Added invariants
+
+34. The adapter is post-composition and never changes a plan fact.
+35. Generation is off by default, and the deterministic path makes zero model
+    calls.
+36. Only allowlisted text fields are sent; the authored copy is always retained.
+37. Model usage is recorded per call and per plan in a coach-only sidecar, never
+    in the plan.
+38. A fallback, timeout, error, or budget exhaustion ships the authored copy and
+    no child-facing error.
