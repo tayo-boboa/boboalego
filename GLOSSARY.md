@@ -74,6 +74,22 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Provenance class**: The evidence label on a claim: source step, substitution, household recipe, or child extra.
 
+**Source step**: A build or primitive step taken from an authored source. It carries a source kind of `build_guide` or `content_pack`.
+
+**Source kind**: Whether a source step comes from a human-verify build guide (`build_guide`) or from the authored content pack (`content_pack`).
+
+**Substitution**: A reviewed material stand-in recorded as an edge between a required part and another part. It resolves a material requirement and never becomes a build step.
+
+**Household recipe**: A coach-authored, cleared everyday stand-in for a part. Its build guidance is text only; a household material may carry one photo of the item itself.
+
+**Child extra**: A child-authored variation, preference, or idea. It is labelled “Extra” and is never presented as a source fact.
+
+**Surfaceable claim**: A claim whose review, approval, and rights state allow it to appear in child-facing copy.
+
+**Suppressed claim**: A non-surfaceable claim that the plan omits or routes to “Ask your coach”, recorded for the coach with a stable reason code.
+
+**Source tension**: A disagreement between two source records about the same plan input. The plan pins the build-backed value for the child and keeps both locators in a coach-only note.
+
 ## Work and state
 
 **Open item**: A project or task/game that a child has started and not completed. A child may have at most two open items.
