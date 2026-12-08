@@ -515,3 +515,75 @@ coach sees the `Source-stated` tag, distinct from `Reviewed`.
 25. A rationale never changes availability, a candidate, or an allocation.
 26. The rationale pilot is never presented as a complete bill of materials;
     coverage counts are coach-only.
+
+## Amendment: degraded-session evidence
+
+- **Date:** 2026-12-08
+- **Ticket:** [#98 Define the degraded-session content policy](https://github.com/tayo-boboa/boboalego/issues/98)
+- **Decision:** [ADR-0017](0017-degraded-session-evidence.md)
+- **Design:** [T-041 degraded-session content policy](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-degraded-sessions.md)
+
+### Plan fields
+
+`BuildPlan` gains:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `evidence_tier` | `build_backed` \| `lesson_backed` \| `slide_backed` \| `coach_only` | The session’s support. |
+| `prompts` | `DiscussionPrompt[]` | Session-grounded discussion cues, separate from build steps. |
+
+`goal`, `summary`, and each `rules[]` entry become `SourcedText`:
+
+```json
+{
+  "text": "Choose a rainforest research question.",
+  "speech": "Choose a rainforest research question.",
+  "provenance": []
+}
+```
+
+### `Provenance`
+
+- `source_kind` gains `slide` and `lesson`.
+- `Provenance` gains `evidence_tier`.
+
+Locator floors:
+
+| Source kind | Required locator fields |
+|---|---|
+| `slide` | `source_id`, `slide` or `page`, `chunk_id`, `hash`, `review_state`, `evidence_tier` |
+| `lesson` | `source_id`, `page` or `section`, `chunk_id`, `hash`, `review_state`, `evidence_tier` |
+
+### `DiscussionPrompt`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `prompt_id` | string | Stable within the plan. |
+| `turn` | string | `notice`, `choose`, `make`, or `test`; never `build`. |
+| `text` | `SourcedText` | The child-facing prompt and its provenance. |
+| `coach_note` | string \| null | Why it is a prompt, not a build step. |
+| `material` | null | Always null. |
+| `placement` | null | Always null. |
+| `verification` | null | Always null. |
+| `safety` | null | Always null. |
+
+### Page units
+
+A page-dependent claim carries `page_unit_status`:
+`indexed`, `page_present_unindexed`, `page_absent`, or `page_mislabeled`.
+A missing page is never replaced with another page.
+
+### Added invariants
+
+27. A plan’s evidence tier is its session’s tier; a claim may be weaker, never
+    stronger.
+28. A build step, part identity, placement, or verification requires a
+    build-backed source or a content-pack primitive.
+29. A slide or lesson never supplies a build fact, a safety claim, or a
+    source-stated rationale.
+30. A `needs_review` or `candidate` unit never surfaces to the child.
+31. A missing page is never replaced with another page.
+32. A `DiscussionPrompt` has no material, placement, verification, or safety and
+    never sits in the build phase.
+33. The four provenance classes are unchanged; `source_kind` distinguishes
+    build-guide, content-pack, slide, and lesson sources.

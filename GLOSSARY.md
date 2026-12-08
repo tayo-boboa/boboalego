@@ -134,6 +134,28 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Source-stated**: A claim quoted directly from an approved source. It surfaces as a quote, not a derived fact.
 
+**Evidence tier**: The strength of a plan's session support: build-backed, lesson-backed, slide-backed, or coach-only.
+
+**Build-backed**: A plan or claim supported by source build-text and visual records.
+
+**Lesson-backed**: A plan or claim supported by a SPIKE App lesson's reviewed slides and notebook pages, with no build-text.
+
+**Slide-backed**: A plan or claim supported by the Guide, session slides, or notebook page units, with no build-text or lesson text.
+
+**Coach-only**: Not surfaceable to the child because the source is needs-review, a candidate, or absent.
+
+**Degraded plan**: A child-facing plan whose session claims are lesson- or slide-backed. It may use a build-backed kit, but it cannot claim build facts from the slide or lesson.
+
+**Build support**: Whether a session has source build-text, only a kit, or no build.
+
+**Sourced text**: A child-facing string paired with its provenance, such as a goal, rule, or prompt.
+
+**Discussion prompt**: A session-grounded question or discussion cue. It is not a build step and has no material, placement, verification, or safety.
+
+**Page unit unindexed**: A page that exists in the source workbook but has no extracted page unit in the pack.
+
+**Page unit mislabeled**: A page unit whose label or content role is wrong, such as a requirements page described as a drawing page.
+
 ## Work and state
 
 **Open item**: A project or task/game that a child has started and not completed. A child may have at most two open items.
