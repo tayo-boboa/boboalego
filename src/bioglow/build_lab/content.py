@@ -50,6 +50,46 @@ class Seed:
 
 
 @dataclass(frozen=True)
+class Composition:
+    """An authored pattern x kit x theme x twist recipe.
+
+    A composition is not a hand-authored seed. The engine fills the pattern with
+    the kit, theme, and twist at session time; `to_seed` exposes the resulting
+    concrete game to the existing session and plan code.
+    """
+
+    composition_id: str
+    pattern_id: str
+    kit_id: str | None
+    theme_id: str
+    twist_id: str
+    title: str
+    summary: str
+    goal: str
+    rules: tuple[str, ...]
+    keywords: tuple[str, ...]
+    session_number: int
+    evidence_tier: EvidenceTier
+    build_backed: bool
+
+    def to_seed(self) -> Seed:
+        return Seed(
+            seed_id=self.composition_id,
+            pattern_id=self.pattern_id,
+            title=self.title,
+            summary=self.summary,
+            goal=self.goal,
+            rules=self.rules,
+            session_number=self.session_number,
+            evidence_tier=self.evidence_tier,
+            kit_id=self.kit_id,
+            theme=self.theme_id,
+            build_backed=self.build_backed,
+            keywords=self.keywords,
+        )
+
+
+@dataclass(frozen=True)
 class Slot:
     slot_id: str
     prompt: str
@@ -83,22 +123,26 @@ class ContentPack:
     slots: Mapping[str, tuple[Slot, ...]]
     household: tuple[HouseholdRecord, ...]
     synonyms: Mapping[str, tuple[str, ...]]
+    compositions: tuple[Composition, ...] = ()
+
+    def _all_seeds(self) -> tuple[Seed, ...]:
+        return (*self.seeds, *(item.to_seed() for item in self.compositions))
 
     def seed(self, seed_id: str) -> Seed:
-        for seed in self.seeds:
+        for seed in self._all_seeds():
             if seed.seed_id == seed_id:
                 return seed
         raise KeyError(seed_id)
 
     def seed_for_pattern(self, pattern_id: str) -> Seed:
-        for seed in self.seeds:
+        for seed in self._all_seeds():
             if seed.pattern_id == pattern_id:
                 return seed
         raise KeyError(pattern_id)
 
     def seed_for_text(self, pattern_id: str, text: str) -> Seed:
         candidates = [
-            seed for seed in self.seeds if seed.pattern_id == pattern_id
+            seed for seed in self._all_seeds() if seed.pattern_id == pattern_id
         ]
         if not candidates:
             raise KeyError(pattern_id)
@@ -500,28 +544,6 @@ def default_content_pack() -> ContentPack:
                 keywords=("crane", "lever", "lift"),
             ),
             Seed(
-                seed_id="seed-target-path-penalty",
-                pattern_id="target_aim",
-                title="Penalty Path",
-                summary="Kick the ball around the path and into the hole.",
-                goal=(
-                    "Kick the ball along the path, stay inside the walls, "
-                    "and get the ball into the hole."
-                ),
-                rules=(
-                    "Choose where the hole goes.",
-                    "Kick the ball along the path.",
-                    "Stay inside the walls.",
-                    "The game ends when the ball drops into the hole.",
-                ),
-                session_number=5,
-                evidence_tier="build_backed",
-                kit_id="a-maze-ing",
-                theme="Penalty path",
-                build_backed=True,
-                keywords=("penalty", "ball", "kick", "hole", "football", "goal"),
-            ),
-            Seed(
                 seed_id="seed-story-session-8-team-model",
                 pattern_id="story_roleplay",
                 title="Team Model Story",
@@ -567,6 +589,31 @@ def default_content_pack() -> ContentPack:
             ),
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
+        compositions=(
+            Composition(
+                composition_id="seed-target-path-penalty",
+                pattern_id="target_aim",
+                kit_id="a-maze-ing",
+                theme_id="penalty",
+                twist_id="ball_to_hole",
+                title="Penalty Path",
+                summary="Kick the ball around the path and into the hole.",
+                goal=(
+                    "Kick the ball along the path, stay inside the walls, "
+                    "and get the ball into the hole."
+                ),
+                rules=(
+                    "Choose where the hole goes.",
+                    "Kick the ball along the path.",
+                    "Stay inside the walls.",
+                    "The game ends when the ball drops into the hole.",
+                ),
+                keywords=("penalty", "ball", "kick", "hole", "football", "goal"),
+                session_number=5,
+                evidence_tier="build_backed",
+                build_backed=True,
+            ),
+        ),
     )
 
 
