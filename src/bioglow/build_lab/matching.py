@@ -8,19 +8,19 @@ tied result asks the coach instead of guessing.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from typing import Literal
 
 from bioglow.build_lab.content import ContentPack, Seed
+from bioglow.build_lab.words import normalise as _normalise
+from bioglow.build_lab.words import singular as _singular
+from bioglow.build_lab.words import tokens as _tokens
 
 DescribeStatus = Literal["matched", "ambiguous", "novel"]
 WORD_WEIGHT = 2.0
 PHRASE_WEIGHT = 3.0
 KEYWORD_WORD_WEIGHT = 1.0
 KEYWORD_PHRASE_WEIGHT = 1.5
-
-_WORD = re.compile(r"[a-z0-9]+")
 
 
 @dataclass(frozen=True)
@@ -61,22 +61,6 @@ class DescribeResult:
             "matches": [item.as_mapping() for item in self.matches],
             "coach_question": self.coach_question,
         }
-
-
-def _normalise(text: str) -> str:
-    return " ".join(_WORD.findall(text.lower()))
-
-
-def _singular(token: str) -> str:
-    if len(token) > 4 and token.endswith("ies"):
-        return f"{token[:-3]}y"
-    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
-        return token[:-1]
-    return token
-
-
-def _tokens(text: str) -> frozenset[str]:
-    return frozenset(_singular(token) for token in _normalise(text).split())
 
 
 def _matches(alias: str, normalised: str, tokens: frozenset[str]) -> bool:

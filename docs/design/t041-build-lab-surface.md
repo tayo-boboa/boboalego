@@ -282,6 +282,16 @@ positive evidence, so a weak or tied match cannot win by one generic word.
 | `ambiguous` | Enter `coach_needed`; the coach picks from `matches[]` using `coach_question`. |
 | `novel` | Use `nearest_pattern_id` as the frame; record the child text as a `child_extra` `ExtendIdea`. |
 
+For `novel`, the engine also consults the corpus index in `capabilities.py`.
+The index covers every authored supplement build and gives each build one
+reviewed capability profile drawn from a finite function vocabulary (`lift`,
+`hold`, `route`, `spin`, `ride`, `roll`, `aim`, `launch`, `pass`, `support`,
+`gear`, `pulley`, `sense`). Ranking is capability first, then availability, then
+text overlap. The closest build that maps to an existing composition becomes the
+frame; `describe` adds `nearest_build_id`, `nearest_build_title`, and
+`nearest_build_score` for the coach. If no composition-backed build is close, the
+generic frame fallback remains.
+
 `mapping_threshold` and the per-pattern `synonyms` are content-pack fields. The
 default pack declares `0.6`: the winner must hold at least 60% of the matched
 evidence, otherwise the result is `ambiguous` and names the top two games. A

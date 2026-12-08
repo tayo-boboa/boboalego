@@ -87,6 +87,7 @@ class Composition:
     build_backed: bool
     role_by_part: tuple[tuple[str, str], ...] = ()
     page_numbers: tuple[int, ...] = ()
+    source_build_ids: tuple[str, ...] = ()
     fillers: tuple[RoleFiller, ...] = ()
     test_instruction: str = ""
     test_verification: str = ""
@@ -693,6 +694,7 @@ def default_content_pack() -> ContentPack:
                     ("42136", "track"),
                 ),
                 page_numbers=(1, 2, 3, 4, 5, 6, 7, 8),
+                source_build_ids=("merry-go-round",),
                 fillers=(
                     RoleFiller(
                         role="token",
@@ -807,6 +809,7 @@ def default_content_pack() -> ContentPack:
                     ("60485", "launcher"),
                 ),
                 page_numbers=(68, 69, 70, 71, 72, 73, 74, 75, 76, 77),
+                source_build_ids=("weightlifter",),
                 fillers=(
                     RoleFiller(
                         role="load",
@@ -852,6 +855,7 @@ def default_content_pack() -> ContentPack:
                 session_number=4,
                 evidence_tier="lesson_backed",
                 build_backed=False,
+                source_build_ids=("treehouse-camp-session-4",),
                 fillers=(
                     RoleFiller(
                         role="base",
@@ -942,6 +946,7 @@ def default_content_pack() -> ContentPack:
                     ("2654", "goal_marker"),
                 ),
                 page_numbers=(1, 2, 3, 4, 5),
+                source_build_ids=("a-maze-ing",),
                 fillers=(
                     RoleFiller(
                         role="token",
@@ -1018,6 +1023,7 @@ def default_content_pack() -> ContentPack:
                     ("3022", "base"),
                 ),
                 page_numbers=(2, 3, 4, 5, 6, 7, 8, 9, 10),
+                source_build_ids=("levers",),
                 fillers=(
                     RoleFiller(
                         role="target",
@@ -1070,6 +1076,7 @@ def default_content_pack() -> ContentPack:
                     ("2654", "goal_marker"),
                 ),
                 page_numbers=(1, 2, 3, 4, 5),
+                source_build_ids=("a-maze-ing",),
                 fillers=(
                     RoleFiller(
                         role="token",

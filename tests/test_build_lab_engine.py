@@ -28,6 +28,13 @@ from bioglow.build_lab import (  # noqa: E402
     render_coach,
     start_session,
 )
+from bioglow.build_lab.capabilities import (  # noqa: E402
+    build_index,
+    capabilities_for_text,
+    nearest_composition,
+    rank_builds,
+    source_build_id,
+)
 from bioglow.build_lab.content import (  # noqa: E402
     default_content_pack,
     inventory_from_availability,
@@ -593,6 +600,132 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(crane.theme_id, "crane")
         self.assertEqual(crane.twist_id, "lever_lift")
         self.assertEqual(pack.seed("seed-crane-lever-session-5").title, "Crane Lever")
+
+
+class CorpusIndexTests(unittest.TestCase):
+    def test_index_covers_every_authored_build(self) -> None:
+        index = build_index()
+        build_ids = {profile.build_id for profile in index.builds}
+        self.assertEqual(len(build_ids), 42)
+        self.assertIn("weightlifter", build_ids)
+        self.assertIn("a-maze-ing", build_ids)
+        self.assertIn("spinning-ferris-wheel", build_ids)
+        weightlifter = next(
+            profile
+            for profile in index.builds
+            if profile.build_id == "weightlifter"
+        )
+        self.assertIn("lift", weightlifter.capabilities)
+        self.assertTrue(weightlifter.required_parts)
+
+    def test_capabilities_come_from_functions_not_game_names(self) -> None:
+        self.assertLessEqual(
+            {"pass", "ride"},
+            capabilities_for_text("a game that will check pass and give a ride"),
+        )
+        self.assertIn(
+            "lift",
+            capabilities_for_text("a game about a weightlifter"),
+        )
+        self.assertLessEqual(
+            {"ride", "spin"},
+            capabilities_for_text("a game about a ferris wheel"),
+        )
+
+    def test_rank_builds_prefers_the_matching_corpus_build(self) -> None:
+        inventory = inventory_from_availability()
+        cases = {
+            "a game about a weightlifter": "weightlifter",
+            "a game about a maze": "a-maze-ing",
+            "a game about a ferris wheel": "spinning-ferris-wheel",
+            "a game about a carousel": "classic-carousel",
+            "make a bridge for goats": "treehouse-camp-session-4",
+        }
+        for text, build_id in cases.items():
+            with self.subTest(text=text):
+                ranked = rank_builds(text, inventory=inventory)
+                self.assertEqual(ranked[0].build_id, build_id)
+                self.assertGreater(ranked[0].score, 0.0)
+
+    def test_ride_and_spin_queries_rank_a_functional_match(self) -> None:
+        inventory = inventory_from_availability()
+        ride = rank_builds(
+            "a game that will check pass and give a ride",
+            inventory=inventory,
+        )[0]
+        self.assertIn("ride", ride.matched_capabilities)
+        spin = rank_builds("a game about a turntable", inventory=inventory)[0]
+        self.assertIn("spin", spin.matched_capabilities)
+
+    def test_source_builds_are_declared(self) -> None:
+        pack = default_content_pack()
+        expected = {
+            "seed-spin-ball-session-5": "merry-go-round",
+            "seed-rescue-lift-session-5": "weightlifter",
+            "seed-treehouse-session-4": "treehouse-camp-session-4",
+            "seed-path-maze-a-maze-ing": "a-maze-ing",
+            "seed-target-path-penalty": "a-maze-ing",
+            "seed-crane-lever-session-5": "levers",
+            "seed-story-session-8-team-model": None,
+        }
+        for composition in pack.compositions:
+            with self.subTest(composition=composition.composition_id):
+                self.assertEqual(
+                    source_build_id(composition),
+                    expected[composition.composition_id],
+                )
+
+    def test_novel_fallback_uses_the_nearest_build(self) -> None:
+        cases = {
+            "a game about a weightlifter": (
+                "seed-rescue-lift-session-5",
+                "Rescue Lift",
+            ),
+            "a game about a ferris wheel": (
+                "seed-spin-ball-session-5",
+                "Spin the Ball",
+            ),
+            "a game where you find your way through walls": (
+                "seed-path-maze-a-maze-ing",
+                "Rainforest Rescue Maze",
+            ),
+            "a game about a turntable": (
+                "seed-spin-ball-session-5",
+                "Spin the Ball",
+            ),
+            "make a bridge for goats": (
+                "seed-treehouse-session-4",
+                "Treehouse Camp",
+            ),
+        }
+        for text, (seed_id, title) in cases.items():
+            with self.subTest(text=text):
+                session = apply_action(
+                    start_session(request(session_number=5)),
+                    BuildLabAction("describe_game", text=text),
+                )
+                self.assertEqual(session.state, "shaping")
+                self.assertEqual(session.draft.seed_id, seed_id)
+                self.assertEqual(session.extend_text, text)
+                assert session.describe is not None
+                self.assertEqual(session.describe["status"], "novel")
+                self.assertIsNotNone(session.describe["nearest_build_id"])
+                plan = require_plan(answer_all(session))
+                self.assertEqual(plan.title, title)
+
+    def test_nearest_composition_returns_the_build_match(self) -> None:
+        pack = default_content_pack()
+        composition, match = nearest_composition(
+            "a game about a weightlifter",
+            pack,
+            inventory_from_availability(),
+        )
+        self.assertIsNotNone(composition)
+        assert composition is not None
+        self.assertEqual(composition.composition_id, "seed-rescue-lift-session-5")
+        self.assertIsNotNone(match)
+        assert match is not None
+        self.assertEqual(match.build_id, "weightlifter")
 
 
 class KitCoverageTests(unittest.TestCase):
