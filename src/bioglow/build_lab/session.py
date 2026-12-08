@@ -12,6 +12,7 @@ from bioglow.build_lab.capabilities import (
     BuildMatch,
     authored_composition_for_build,
     nearest_composition,
+    preferred_build_match,
     specific_build_match,
 )
 from bioglow.build_lab.compose import compose_plan, plan_hash
@@ -132,17 +133,49 @@ def _choose(session: BuildLabSession, seed: Seed, pack: ContentPack) -> BuildLab
     return base
 
 
-def _specific_describe(
+def _named_frame(
     session: BuildLabSession,
     text: str,
     pack: ContentPack,
     match: BuildMatch,
+) -> BuildLabSession:
+    seed = pack.seed(STORY_SEED if "team" in text.lower() else A_MAZE_SEED)
+    chosen = _choose(session, seed, pack)
+    mapping: dict[str, object] = {
+        "status": "novel",
+        "text": text,
+        "pattern_id": None,
+        "seed_id": None,
+        "nearest_pattern_id": seed.pattern_id,
+        "score": 0.0,
+        "matches": [],
+        "coach_question": None,
+        "nearest_build_id": match.build_id,
+        "nearest_build_title": match.title,
+        "nearest_build_score": round(match.score, 3),
+        "nearest_build_availability": round(match.availability, 3),
+    }
+    return replace(chosen, describe=mapping, extend_text=text)
+
+
+def _specific_describe(
+    session: BuildLabSession,
+    text: str,
+    pack: ContentPack,
+    named: BuildMatch,
 ) -> BuildLabSession | None:
-    composition = composition_for_build(
-        match.build_id, session.request.session_number
+    match = preferred_build_match(
+        text, inventory=session.request.inventory
     )
+    if match is None:
+        return _named_frame(session, text, pack, named)
+    composition = authored_composition_for_build(pack, match.build_id)
     if composition is None:
-        return None
+        composition = composition_for_build(
+            match.build_id, session.request.session_number
+        )
+    if composition is None:
+        return _named_frame(session, text, pack, named)
     seed = composition.to_seed()
     chosen = _choose(session, seed, pack)
     mapping: dict[str, object] = {
@@ -164,8 +197,10 @@ def _specific_describe(
         "nearest_build_id": match.build_id,
         "nearest_build_title": match.title,
         "nearest_build_score": round(match.score, 3),
+        "nearest_build_availability": round(match.availability, 3),
     }
-    return replace(chosen, describe=mapping)
+    fallback_text = text if match.build_id != named.build_id else None
+    return replace(chosen, describe=mapping, extend_text=fallback_text)
 
 
 def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLabSession:
@@ -200,6 +235,9 @@ def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLa
             mapping["nearest_build_id"] = match.build_id
             mapping["nearest_build_title"] = match.title
             mapping["nearest_build_score"] = round(match.score, 3)
+            mapping["nearest_build_availability"] = round(
+                match.availability, 3
+            )
         return replace(chosen, describe=mapping, extend_text=text)
     if result.status == "ambiguous":
         return replace(

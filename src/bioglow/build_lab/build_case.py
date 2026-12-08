@@ -46,6 +46,9 @@ def composition_for_build(
     pages = [page for page in build.get("pages", []) if isinstance(page, dict)]
     if not pages:
         return None
+    if not part_rows(build_id):
+        # A guide with no part rows cannot become a material-backed plan.
+        return None
     page_numbers = _page_numbers(pages)
     title = str(build.get("title") or build_id)
     strict_title = title.strip()

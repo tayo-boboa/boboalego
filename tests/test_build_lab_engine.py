@@ -30,15 +30,18 @@ from bioglow.build_lab import (  # noqa: E402
 )
 from bioglow.build_lab.build_case import composition_for_build  # noqa: E402
 from bioglow.build_lab.capabilities import (  # noqa: E402
+    best_build_match,
     build_index,
     capabilities_for_text,
     nearest_composition,
+    preferred_build_match,
     rank_builds,
     source_build_id,
 )
 from bioglow.build_lab.content import (  # noqa: E402
     default_content_pack,
     inventory_from_availability,
+    inventory_subset,
 )
 from bioglow.build_lab.kits import rank_kits, score_kit, select_kit  # noqa: E402
 from bioglow.build_lab.rationale import (  # noqa: E402
@@ -746,6 +749,73 @@ class CorpusIndexTests(unittest.TestCase):
         self.assertIsNotNone(resumed.question)
         plan = require_plan(answer_all(resumed))
         self.assertEqual(plan.title, "Classic Carousel")
+
+    def test_named_build_with_short_parts_falls_back(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction(
+                "describe_game",
+                text="a game about a car launcher",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-build-race-car")
+        assert session.describe is not None
+        self.assertEqual(session.describe["status"], "matched")
+        self.assertEqual(session.describe["nearest_build_id"], "race-car")
+        self.assertEqual(session.extend_text, "a game about a car launcher")
+        plan = require_plan(answer_all(session))
+        self.assertEqual(plan.title, "Race Car")
+
+    def test_named_build_without_parts_is_not_composed(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction(
+                "describe_game",
+                text="a game about an animal alarm",
+            ),
+        )
+        self.assertNotEqual(
+            session.draft.seed_id, "seed-build-animal-alarm-session-3"
+        )
+        plan = require_plan(answer_all(session))
+        self.assertGreater(len(plan.requirements), 0)
+
+    def test_named_build_with_no_available_parts_uses_generic_frame(self) -> None:
+        text = "a game about a classic carousel"
+        session = apply_action(
+            start_session(
+                request(
+                    session_number=5,
+                    inventory=inventory_subset(()),
+                )
+            ),
+            BuildLabAction("describe_game", text=text),
+        )
+        self.assertEqual(session.draft.seed_id, MAZE)
+        assert session.describe is not None
+        self.assertEqual(session.describe["status"], "novel")
+        self.assertEqual(
+            session.describe["nearest_build_id"], "classic-carousel"
+        )
+        self.assertEqual(session.describe["nearest_build_availability"], 0.0)
+        self.assertEqual(session.extend_text, text)
+
+    def test_availability_floor_skips_an_incomplete_named_build(self) -> None:
+        inventory = inventory_from_availability()
+        match = best_build_match(
+            "a game about a flashing snail", inventory=inventory
+        )
+        self.assertIsNotNone(match)
+        assert match is not None
+        self.assertNotEqual(match.build_id, "flashing-snail")
+        self.assertGreaterEqual(match.availability, 0.5)
+        preferred = preferred_build_match(
+            "a game about a car launcher", inventory=inventory
+        )
+        self.assertIsNotNone(preferred)
+        assert preferred is not None
+        self.assertEqual(preferred.build_id, "race-car")
 
     def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {
