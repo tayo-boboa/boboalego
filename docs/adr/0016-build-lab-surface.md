@@ -93,6 +93,15 @@ the winner must clear the confidence floor or the result is `ambiguous` with the
 top two games. #95 fixes the `DescribeResult` shape (`matched`, `ambiguous`,
 `novel`) and the fallback, not the tuning. No model call is made.
 
+A `novel` result is not guessed from a hardcoded frame. `capabilities.py`
+indexes every authored supplement build by a reviewed function profile and by
+its parts and availability, then ranks builds for the free text. The closest
+build that maps to an existing composition becomes the frame; the result records
+`nearest_build_id`, `nearest_build_title`, and `nearest_build_score`. The full
+index is also available for the later step of composing an arbitrary indexed
+build. Capabilities are a finite function vocabulary, not a synonym per game
+noun.
+
 ### Two typed views
 
 ```text

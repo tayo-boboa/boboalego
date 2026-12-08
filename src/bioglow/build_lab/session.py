@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from bioglow.build_lab.capabilities import nearest_composition
 from bioglow.build_lab.compose import compose_plan, plan_hash
 from bioglow.build_lab.content import (
     ContentPack,
@@ -125,10 +126,22 @@ def _choose(session: BuildLabSession, seed: Seed, pack: ContentPack) -> BuildLab
 def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLabSession:
     result = describe_text(text, pack)
     if result.status == "novel":
-        seed = pack.seed(STORY_SEED if "team" in text.lower() else A_MAZE_SEED)
+        composition, match = nearest_composition(
+            text, pack, session.request.inventory
+        )
+        if composition is not None:
+            seed = composition.to_seed()
+        else:
+            seed = pack.seed(
+                STORY_SEED if "team" in text.lower() else A_MAZE_SEED
+            )
         chosen = _choose(session, seed, pack)
         mapping = result.as_mapping()
         mapping["nearest_pattern_id"] = seed.pattern_id
+        if match is not None:
+            mapping["nearest_build_id"] = match.build_id
+            mapping["nearest_build_title"] = match.title
+            mapping["nearest_build_score"] = round(match.score, 3)
         return replace(chosen, describe=mapping, extend_text=text)
     if result.status == "ambiguous":
         return replace(
