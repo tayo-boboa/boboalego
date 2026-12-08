@@ -52,6 +52,7 @@ def composition_for_build(
     page_numbers = _page_numbers(pages)
     title = str(build.get("title") or build_id)
     strict_title = title.strip()
+    inline_title = _inline_title(strict_title)
     return Composition(
         composition_id=auto_seed_id(build_id),
         pattern_id=AUTO_PATTERN,
@@ -59,9 +60,9 @@ def composition_for_build(
         theme_id=build_id,
         twist_id="source_model",
         title=strict_title,
-        summary=f"Build the {strict_title} from the build guide and test it.",
+        summary=f"Build the {inline_title} from the build guide and test it.",
         goal=(
-            f"Follow the pictured steps to build the {strict_title}, "
+            f"Follow the pictured steps to build the {inline_title}, "
             "then test it."
         ),
         rules=(
@@ -78,7 +79,7 @@ def composition_for_build(
         page_numbers=page_numbers,
         source_build_ids=(build_id,),
         test_instruction=(
-            f"Test the {strict_title} and check that it matches the finished model."
+            f"Test the {inline_title} and check that it matches the finished model."
         ),
         test_verification=_last_verification(pages),
         include_build_parts=True,
@@ -129,6 +130,12 @@ def _build_record(build_id: str) -> dict[str, Any] | None:
         if isinstance(build, dict) and build.get("build_id") == build_id:
             return build
     return None
+
+
+def _inline_title(title: str) -> str:
+    if title.lower().startswith("the "):
+        return title[4:]
+    return title
 
 
 def _page_numbers(pages: list[dict[str, Any]]) -> tuple[int, ...]:
