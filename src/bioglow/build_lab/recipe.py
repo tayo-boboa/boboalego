@@ -8,6 +8,7 @@ it has no per-pattern branch.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, cast
@@ -102,6 +103,11 @@ def _crop_for(record_id: str) -> str | None:
     return None
 
 
+def _row_quantity(value: object) -> int:
+    match = re.search(r"\d+", str(value or ""))
+    return int(match.group()) if match else 0
+
+
 def _row_pages(value: object) -> set[int]:
     text = str(value or "")
     if not text or text == "build":
@@ -121,8 +127,6 @@ def _row_pages(value: object) -> set[int]:
 def _footprint(name: str | None) -> Footprint | None:
     if not name:
         return None
-    import re
-
     match = re.search(r"(\d+)\s*[x×]\s*(\d+)", name)
     if not match:
         return None
@@ -215,7 +219,12 @@ def compose_recipe(
 
     aggregated: dict[tuple[str, str], dict[str, Any]] = {}
     for row in rows:
-        if wanted_pages and not (_row_pages(row.get("page")) & wanted_pages):
+        row_pages = _row_pages(row.get("page"))
+        if wanted_pages and row_pages and not (row_pages & wanted_pages):
+            continue
+        if wanted_pages and not row_pages and not composition.include_build_parts:
+            # Existing recipes keep their page-scoped rows only. Auto-composed
+            # build cases also need the build-scoped part rows.
             continue
         part_id = str(row.get("candidate_design_id") or "")
         if not part_id or part_id.startswith("not in "):
@@ -232,7 +241,7 @@ def compose_recipe(
                 "confidence": row.get("confidence_band"),
             },
         )
-        entry["quantity"] += int(row.get("quantity") or 0)
+        entry["quantity"] += _row_quantity(row.get("quantity"))
 
     reference_page = next(
         (

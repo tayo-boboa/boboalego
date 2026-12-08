@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, replace
 
+from bioglow.build_lab.build_case import resolve_composition
 from bioglow.build_lab.content import default_content_pack
 from bioglow.build_lab.recipe import compose_recipe
 from bioglow.build_lab.resolver import canonical_hash
@@ -18,19 +19,13 @@ from bioglow.build_lab.types import (
 
 def compose_plan(session: BuildLabSession) -> BuildPlan:
     pack = default_content_pack()
-    seed = pack.seed(session.draft.seed_id)
-    composition = next(
-        (
-            item
-            for item in pack.compositions
-            if item.composition_id == seed.seed_id
-        ),
-        None,
+    composition = resolve_composition(
+        pack, session.draft.seed_id, session.request.session_number
     )
     if composition is None:
         raise BuildLabError(
             "content_missing",
-            f"no composition for {seed.seed_id}",
+            f"no composition for {session.draft.seed_id}",
         )
     plan = compose_recipe(
         composition,

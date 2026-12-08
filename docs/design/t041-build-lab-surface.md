@@ -290,8 +290,21 @@ reviewed capability profile drawn from a finite function vocabulary (`lift`,
 text overlap. The closest build that maps to an existing composition becomes the
 frame; `describe` adds `nearest_build_id`, `nearest_build_title`, and
 `nearest_build_score` for the coach. A build needs capability evidence or
-meaningful text overlap before it is used. If no composition-backed build is
-close, the generic frame fallback remains.
+meaningful text overlap before it is used.
+
+When the text names a build that has no authored composition, the engine uses
+that build's own **build case**: the `build_case` pattern wraps the source pages
+and part rows in the normal four-turn shape and uses the final source
+verification as the test. This is how a named build such as **Classic Carousel**
+becomes playable without a hand-written composition. If no build is close, the
+generic frame fallback remains.
+
+The fallback order is therefore:
+
+1. an authored composition selected by the synonyms/keywords;
+2. a named build case when the text names an authored build with no composition;
+3. the closest composition-backed build from the corpus ranker;
+4. the generic frame with the child text as an extra.
 
 `mapping_threshold` and the per-pattern `synonyms` are content-pack fields. The
 default pack declares `0.6`: the winner must hold at least 60% of the matched

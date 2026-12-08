@@ -374,6 +374,47 @@ def source_build_id(composition: Composition) -> str | None:
     return None if kit == "content-pack" else kit
 
 
+def best_build_match(
+    text: str,
+    *,
+    inventory: InventorySnapshot | None = None,
+    index: BuildIndex | None = None,
+) -> BuildMatch | None:
+    return _best_match(rank_builds(text, inventory=inventory, index=index))
+
+
+def specific_build_match(
+    text: str,
+    *,
+    inventory: InventorySnapshot | None = None,
+    index: BuildIndex | None = None,
+) -> BuildMatch | None:
+    query = _query_tokens(text)
+    if not query:
+        return None
+    for match in rank_builds(text, inventory=inventory, index=index):
+        title_tokens = {
+            token for token in tokens(match.title) if token not in _STOPWORDS
+        }
+        shared = query & title_tokens
+        if not title_tokens or not shared:
+            continue
+        coverage = len(shared) / len(title_tokens)
+        distinctive = any(len(token) >= 5 for token in shared)
+        if coverage == 1.0 or (coverage >= 0.5 and distinctive):
+            return match
+    return None
+
+
+def authored_composition_for_build(
+    pack: ContentPack, build_id: str
+) -> Composition | None:
+    for composition in pack.compositions:
+        if source_build_id(composition) == build_id:
+            return composition
+    return None
+
+
 def nearest_composition(
     text: str,
     pack: ContentPack,
@@ -381,26 +422,20 @@ def nearest_composition(
     *,
     index: BuildIndex | None = None,
 ) -> tuple[Composition | None, BuildMatch | None]:
-    ranked = rank_builds(text, inventory=inventory, index=index)
-    by_build: dict[str, Composition] = {}
-    for composition in pack.compositions:
-        build_id = source_build_id(composition)
-        if build_id is not None:
-            by_build.setdefault(build_id, composition)
+    match = best_build_match(text, inventory=inventory, index=index)
+    if match is None:
+        return None, None
+    return authored_composition_for_build(pack, match.build_id), match
+
+
+def _best_match(ranked: tuple[BuildMatch, ...]) -> BuildMatch | None:
     for match in ranked:
         if match.score < MIN_SCORE:
             break
         if match.capability_score <= 0 and match.text_score < MIN_TEXT_SCORE:
             break
-        candidate = by_build.get(match.build_id)
-        if candidate is not None:
-            return candidate, match
-    fallback = None
-    if ranked and ranked[0].score >= MIN_SCORE:
-        head = ranked[0]
-        if head.capability_score > 0 or head.text_score >= MIN_TEXT_SCORE:
-            fallback = head
-    return None, fallback
+        return match
+    return None
 
 
 def _query_tokens(text: str) -> frozenset[str]:
