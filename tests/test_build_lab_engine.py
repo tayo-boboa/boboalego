@@ -32,6 +32,7 @@ from bioglow.build_lab.content import (  # noqa: E402
     default_content_pack,
     inventory_from_availability,
 )
+from bioglow.build_lab.kits import rank_kits, score_kit  # noqa: E402
 from bioglow.build_lab.rationale import (  # noqa: E402
     rationale_coverage,
     rationale_for_step,
@@ -311,11 +312,11 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(plan.title, "Crane Lever")
         self.assertEqual(plan.activity_pattern_id, "target_aim")
         self.assertEqual(plan.evidence_tier, "build_backed")
-        self.assertEqual(len(plan.requirements), 5)
-        self.assertEqual(len(plan.steps), 6)
-        self.assertIsNotNone(plan.steps[0].placement)
+        self.assertEqual(len(plan.requirements), 16)
+        self.assertEqual(len(plan.steps), 11)
+        self.assertIn(2, plan.steps[0].source_pages)
         arm = next(
-            item for item in plan.requirements if item.requirement_id == "req-arm"
+            item for item in plan.requirements if item.part_id == "3703"
         )
         self.assertIn("set_45401", arm.draw_line)
         self.assertEqual(render_child(plan, "builder").summary.title.text, "Crane Lever")
@@ -485,10 +486,26 @@ class CompositionTests(unittest.TestCase):
             if item.composition_id == "seed-crane-lever-session-5"
         )
         self.assertEqual(crane.pattern_id, "target_aim")
-        self.assertIsNone(crane.kit_id)
+        self.assertEqual(crane.kit_id, "levers")
         self.assertEqual(crane.theme_id, "crane")
         self.assertEqual(crane.twist_id, "lever_lift")
         self.assertEqual(pack.seed("seed-crane-lever-session-5").title, "Crane Lever")
+
+
+class KitCoverageTests(unittest.TestCase):
+    def test_target_aim_roles_score_kits(self) -> None:
+        maze = score_kit("a-maze-ing", "target_aim")
+        levers = score_kit("levers", "target_aim")
+        content = score_kit("content-pack", "target_aim")
+        self.assertEqual(maze.coverage, 0.75)
+        self.assertEqual(maze.missing, ("launcher",))
+        self.assertEqual(levers.coverage, 0.5)
+        self.assertEqual(levers.missing, ("target", "backstop"))
+        self.assertEqual(content.coverage, 1.0)
+        self.assertEqual(
+            [item.kit_id for item in rank_kits("target_aim", ("levers", "a-maze-ing"))],
+            ["a-maze-ing", "levers"],
+        )
 
 
 class RationaleTests(unittest.TestCase):
