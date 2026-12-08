@@ -371,9 +371,11 @@ by the existing T-041 release seam.
    occurrence list does not include one.
 6. **Complementary and extended sources:** 0 approved units; no reviewed
    crosswalk; all 63 semantic units remain `needs_review`.
-7. **Page-unit gaps:** Session 8 slide `s07` references notebook pages 22–23,
-   but only page 22 is present; Session 1 slide `s09` references notebook page
-   9, which is not extracted as a page unit.
+7. **Page-unit gaps:** Session 8 slide `s07` references notebook pages 22–23.
+   Both pages exist in the workbook; page 23 is not extracted as a page unit
+   and is the **Team Model Requirements** page, not a drawing page. Session 1
+   slide `s09` references page 9; the page exists in the workbook but is not
+   extracted. The pack marks both `page_present_unindexed`; see #159.
 8. **Source tension:** Session 1 says both Bags 1–2 and Bags 1–3; Session 5 says
    Bag 2 and Bag 7 while the build-text sub-build is Bag 7.
 9. **Session 6 camera:** the camera is a slide discussion prompt, not a build
