@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype — Rainforest Rescue Maze — Build Lab</title>
+<style>
+  :root {
+    --ink: #14231b;
+    --ink-2: #33463a;
+    --paper: #f7f4ec;
+    --card: #fffdf7;
+    --line: #ddd6c6;
+    --leaf: #1f6b4a;
+    --leaf-2: #2f8f62;
+    --leaf-3: #e4f1e8;
+    --amber: #d99a2b;
+    --amber-2: #fbf0d8;
+    --coral: #c65b45;
+    --coral-2: #fbe7e1;
+    --sky: #3f7f9c;
+    --sky-2: #e4f0f5;
+    --muted: #6e7a72;
+    --shadow: 0 1px 2px rgba(20, 35, 27, .06), 0 8px 24px rgba(20, 35, 27, .05);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #eaf4ec 0%, transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, #fbf1dc 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--leaf); }
+  header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 22px 10px;
+  }
+  .proto-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .proto-ribbon span { opacity: .65; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.05;
+    margin: 16px 0 6px;
+    letter-spacing: -.02em;
+  }
+  .subtitle { color: var(--ink-2); max-width: 760px; margin: 0 0 16px; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 8px;
+  }
+  .tabs button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 9px 15px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tabs button.active {
+    background: var(--leaf);
+    border-color: var(--leaf);
+    color: #fff;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 10px 22px 60px; }
+  section[hidden] { display: none; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .panel h2 { font-family: Georgia, serif; margin: 0 0 4px; font-size: 22px; letter-spacing: -.01em; }
+  .panel h3 { margin: 18px 0 8px; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .lede { color: var(--ink-2); margin: 4px 0 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .spread { justify-content: space-between; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .pill.reviewed { background: var(--leaf-3); color: var(--leaf); border-color: #b9dbc5; }
+  .pill.cleared { background: var(--sky-2); color: var(--sky); border-color: #b7d7e3; }
+  .pill.coach { background: var(--amber-2); color: #8a5d12; border-color: #ecd39b; }
+  .pill.extra { background: var(--coral-2); color: var(--coral); border-color: #efc3b7; }
+  .pill.ghost { background: transparent; color: var(--muted); border-color: var(--line); }
+  .pill.warn { background: var(--amber-2); color: #8a5d12; border-color: #ecd39b; }
+  .pill.bad { background: var(--coral-2); color: var(--coral); border-color: #efc3b7; }
+  .btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--leaf-2); }
+  .btn.primary { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .btn.small { padding: 6px 9px; font-size: 13px; }
+  .btn[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .toggle {
+    display: inline-flex;
+    background: #f1ece0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .toggle button {
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    padding: 7px 11px;
+    font: inherit;
+    font-weight: 650;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .toggle button.on { background: #fff; box-shadow: 0 1px 3px rgba(20,35,27,.12); color: var(--ink); }
+  .turnbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 4px; }
+  .turn {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fbf8f0;
+  }
+  .turn.done { background: var(--leaf-3); border-color: #b9dbc5; }
+  .turn.now { background: var(--amber-2); border-color: #ecd39b; }
+  .turn b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .turn span { font-weight: 700; }
+  .grid { display: grid; gap: 12px; }
+  .req-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .req {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .req.short { border-color: #e9b6a8; background: #fff9f6; }
+  .req .top { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+  .req .name { font-weight: 750; line-height: 1.25; }
+  .req .role { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .chip {
+    width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(0,0,0,.18);
+    flex: 0 0 auto;
+  }
+  .qty { font-weight: 800; font-size: 18px; }
+  .draw { font-size: 13px; color: var(--ink-2); background: #f6f2e8; border-radius: 8px; padding: 6px 8px; }
+  .draw.bad { background: var(--coral-2); color: #8f3322; }
+  .draw.sub { background: var(--sky-2); color: #23556a; }
+  details { border-top: 1px dashed var(--line); padding-top: 8px; }
+  details summary { cursor: pointer; font-weight: 650; color: var(--ink-2); font-size: 13px; }
+  details[open] summary { margin-bottom: 8px; }
+  .ways { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .why { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  .steps { display: grid; gap: 10px; }
+  .step {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .step .pic { background: #f0ece2; display: flex; align-items: center; justify-content: center; min-height: 140px; }
+  .step .pic img { width: 100%; height: 100%; max-height: 210px; object-fit: contain; display: block; }
+  .step .pic .none { padding: 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  .step .body { padding: 13px 14px 14px 0; }
+  .step .num { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--leaf); }
+  .step .inst { font-weight: 650; margin: 3px 0 6px; }
+  .step .check { font-size: 13px; color: var(--ink-2); }
+  .step .check b { color: var(--leaf); }
+  .step .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .diag {
+    border-left: 5px solid var(--coral);
+    background: #fff8f5;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .diag dl { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; }
+  .diag dt { font-weight: 800; color: var(--coral); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; padding-top: 3px; }
+  .diag dd { margin: 0; }
+  .safety { display: grid; gap: 8px; }
+  .safety .item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .table th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; border-bottom: 1px solid var(--line); padding: 8px 6px; }
+  .table td { border-bottom: 1px solid #eee8da; padding: 9px 6px; vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cand { border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; background: #fff; }
+  .cand .head { padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .cand .head .label { font-weight: 700; }
+  .cand .body { padding: 0 12px 12px; }
+  .cand.chosen { border-color: var(--leaf-2); box-shadow: inset 0 0 0 1px var(--leaf-2); }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px 10px; font-size: 13px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  pre.json {
+    background: #101a15;
+    color: #d8eadf;
+    border-radius: 12px;
+    padding: 16px;
+    overflow: auto;
+    max-height: 620px;
+    font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .callout {
+    border: 1px solid #ecd39b;
+    background: var(--amber-2);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .callout.green { border-color: #b9dbc5; background: var(--leaf-3); }
+  .callout.blue { border-color: #b7d7e3; background: var(--sky-2); }
+  .callout h3 { margin-top: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 17px; }
+  .findings { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
+  .findings .panel { margin: 0; }
+  ul.tight { margin: 6px 0; padding-left: 20px; }
+  ul.tight li { margin: 5px 0; }
+  code { background: #f1ece0; border-radius: 4px; padding: 1px 5px; font-size: .92em; }
+  @media (max-width: 820px) {
+    .step { grid-template-columns: 1fr; }
+    .step .body { padding: 0 14px 14px; }
+    .turnbar { grid-template-columns: repeat(2, 1fr); }
+    .findings { grid-template-columns: 1fr; }
+    .kv { grid-template-columns: 110px 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="proto-ribbon">Prototype <span>throwaway · not production · do not merge</span></div>
+  <h1>Rainforest Rescue Maze</h1>
+  <p class="subtitle">
+    A-Maze-Ing · <b>path/maze</b> · Builder 8–12 · Session 1.
+    One concrete <code>BuildPlan</code> across curriculum, supplement, and household tiers.
+    Drive the stock and material choices; the plan state is printed after every change.
+  </p>
+  <div class="tabs" role="tablist">
+    <button data-tab="child" class="active" role="tab">Child view</button>
+    <button data-tab="coach" role="tab">Coach view</button>
+    <button data-tab="schema" role="tab">Plan schema</button>
+    <button data-tab="findings" role="tab">Findings</button>
+  </div>
+</header>
+<main>
+  <section id="child">
+    <div class="panel">
+      <div class="row spread">
+        <div>
+          <h2>Make it yours</h2>
+          <p class="lede">Turn 3 of 4. Pick one thing to change, then test the maze.</p>
+        </div>
+        <div class="row">
+          <span class="pill ghost">Builder · 4 turns · 3 choices</span>
+          <div class="toggle" aria-label="Stock scenario">
+            <button id="stock-full" class="on" onclick="setStock('full')">Club stock</button>
+            <button id="stock-short" onclick="setStock('short')">Short base plates</button>
+          </div>
+        </div>
+      </div>
+      <div class="turnbar" id="turnbar"></div>
+    </div>
+
+    <div class="panel">
+      <h2>What you need</h2>
+      <p class="lede">The plan draws from the club first, then the two sets. A swap is your choice; no coach has to approve it.</p>
+      <div class="grid req-grid" id="requirements"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Build it</h2>
+      <p class="lede">Builder shows three steps at a time. This prototype shows all steps so you can inspect the whole plan.</p>
+      <div class="steps" id="steps"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Check it</h2>
+      <div class="diag" id="diagnostic"></div>
+      <h3>Safety</h3>
+      <div class="safety" id="safety"></div>
+    </div>
+
+    <div class="panel">
+      <div class="row spread">
+        <div>
+          <h2>Change one thing</h2>
+          <p class="lede">Three choices for this turn. A material swap does not use a turn.</p>
+        </div>
+      </div>
+      <div class="ways" id="turn-choices"></div>
+      <details style="margin-top:12px">
+        <summary>Plan state after the last change</summary>
+        <pre class="json" id="state-child"></pre>
+      </details>
+    </div>
+  </section>
+
+  <section id="coach" hidden>
+    <div class="panel">
+      <h2>Coach view</h2>
+      <p class="lede">Read-only. The coach sees the offered and blocked candidates, the tier draw, and the evidence. There is no swap confirmation.</p>
+      <div id="coach-summary" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px"></div>
+    </div>
+    <div class="panel">
+      <h2>Requirements and evidence</h2>
+      <div id="coach-requirements"></div>
+    </div>
+    <div class="panel">
+      <h2>Steps and provenance</h2>
+      <div id="coach-steps"></div>
+    </div>
+    <div class="panel">
+      <h2>Review</h2>
+      <div id="coach-review"></div>
+    </div>
+  </section>
+
+  <section id="schema" hidden>
+    <div class="panel">
+      <h2>The sample <code>BuildPlan</code></h2>
+      <p class="lede">This is the same JSON the two views render. It is hand-authored from the real A-Maze-Ing page and part records.</p>
+      <pre class="json" id="schema-json"></pre>
+    </div>
+    <div class="panel">
+      <h2>Proposed shape: a substitution piece count</h2>
+      <div class="callout">
+        <h3>The gap the sample found</h3>
+        <p>
+          The edge says <code>to_label: "two 92438 8 × 16 plates"</code>, but its structured fields only
+          carry <code>to_part_id: "92438"</code>. The resolver cannot tell that one swap uses
+          <strong>two</strong> plates. This prototype adds a proposed <code>to_quantity</code> and
+          <code>quantity_unit</code> so the draw can be computed.
+        </p>
+<pre class="json" style="max-height:320px">{
+  "edge_id": "91405-function_preserving-01",
+  "from_part_id": "91405",
+  "to_part_id": "92438",
+  "to_label": "two 92438 8 × 16 plates",
+  "to_quantity": 2,
+  "quantity_unit": "plates_per_set",
+  "relation": "function_preserving",
+  "constraint": null
+}</pre>
+        <p class="small muted">
+          Alternative: <code>to_parts: [{ "part_id": "92438", "quantity": 2 }]</code>.
+          Either way, the piece count must become structured before #101 asserts substitution arithmetic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="findings" hidden>
+    <div class="findings">
+      <div class="panel">
+        <h2>Verdict</h2>
+        <div class="callout green">
+          <h3>The schema holds a real A-Maze-Ing plan across all three tiers.</h3>
+          <p>
+            The sample resolves a main-inventory match, two set matches, a supplement swap, a
+            household recipe, a two-tier draw, and a shortage. The child and coach views stay
+            separate. One schema gap remains: substitution piece counts live in prose.
+          </p>
+        </div>
+        <h3>What worked</h3>
+        <ul class="tight">
+          <li><b>Tier draw.</b> <code>allocations[]</code> carries “4 from set 45345” and “2 from set 45401” without inventing a colour count.</li>
+          <li><b>Shortage.</b> The base plate drops to one in the short scenario; the child sees “You have 1 of 2” and the swap options, and the default does not move.</li>
+          <li><b>Substitute.</b> The 8 × 16 swap is visible and countable once the proposed <code>to_quantity</code> is added; the label and the edge survive into the coach view.</li>
+          <li><b>Household.</b> The bottle cap is a text-only token with a quantity hint, a choking flag, and a clearance badge. It has no image field.</li>
+          <li><b>Placement.</b> Kit steps keep <code>placement: null</code>; the two primitive markers carry exact grid descriptors. The split is readable.</li>
+          <li><b>Evidence.</b> The coach view shows the page record, a computed hash, the chunk ID, and the review badge; the child view shows none of them.</li>
+        </ul>
+        <h3>What did not</h3>
+        <ul class="tight">
+          <li><b>Substitution piece counts.</b> “two 8 × 16 plates” is prose. The resolver needs <code>to_quantity</code> or <code>to_parts[]</code>.</li>
+          <li><b>Chosen-from-alternatives.</b> The below-threshold seat is a child choice, not a default. <code>review.resolutions[]</code> needs <code>chosen_by</code> and <code>chosen_from</code> so the coach can see that distinction.</li>
+          <li><b>Set units.</b> A counted edge’s <code>quantity_available</code> is in sets while the stock is in plates; the plan needs one explicit unit per candidate.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Schema and location recommendation</h2>
+        <h3>Schema</h3>
+        <ul class="tight">
+          <li>Add a structured piece count to substitution edges: <code>to_quantity: integer</code> with <code>quantity_unit: "plates_per_set"</code>, or <code>to_parts[]</code> for multi-part swaps.</li>
+          <li>Add <code>chosen_by: default | child</code> and <code>chosen_from: direct | alternatives | swap</code> to <code>review.resolutions[]</code>.</li>
+          <li>Carry <code>quantity_unit</code> on every candidate: <code>parts</code>, <code>sets</code>, or <code>null</code> for a household hint.</li>
+          <li>Keep kit <code>placement: null</code>; the page crop carries position. Keep primitives exact.</li>
+        </ul>
+        <h3>Location</h3>
+        <p>
+          Throwaway branch <code>prototype/t041-a-maze-ing-buildplan</code>,
+          directory <code>prototype/t041-a-maze-ing-buildplan/</code>:
+          <code>index.html</code> (self-contained), <code>plan.json</code> (the sample),
+          <code>build.py</code> (regenerates from the real artifacts), <code>README.md</code>.
+        </p>
+        <div class="callout blue">
+          <h3>Not merged</h3>
+          <p>
+            This is not in <code>src/</code> or <code>data/</code> and does not change the design plan.
+            Open <code>index.html</code> directly; the images are embedded and there is no server.
+            The branch is the primary source; link it from #96.
+          </p>
+        </div>
+        <h3>What to do next</h3>
+        <ul class="tight">
+          <li>Carry these proposed fields into the implementation ticket before #101 asserts substitution arithmetic.</li>
+          <li>Reuse <code>plan.json</code> as a hand-authored fixture until #101 builds the real acceptance fixtures.</li>
+          <li>Keep the household token text-only; do not add a build image.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script id="plan-data" type="application/json">__PLAN_JSON__</script>
+<script id="images-data" type="application/json">__IMAGES_JSON__</script>
+<script>
+const PLAN = JSON.parse(document.getElementById('plan-data').textContent);
+const IMAGES = JSON.parse(document.getElementById('images-data').textContent);
+const state = { stock: 'full', base: 'cand-base-direct', token: 'cand-token-hh' };
+
+const COLORS = {
+  white: '#f1eee2', dark_azure: '#1f5f8a', bright_green: '#3f9b52',
+  orange: '#df8a2e', blue: '#2f6fbf', red: '#c94b3f', green: '#3f9b52'
+};
+const COLOR_NAMES = {
+  white: 'White', dark_azure: 'Dark azure', bright_green: 'Bright green',
+  orange: 'Orange', blue: 'Blue', red: 'Red', green: 'Green'
+};
+const BADGE = { 'Reviewed': 'reviewed', 'Cleared': 'cleared', 'Coach only': 'coach', 'Extra': 'extra' };
+
+function colorChip(name) {
+  const bg = COLORS[name] || '#ddd6c6';
+  return `<span class="chip" style="background:${bg}" title="${COLOR_NAMES[name] || name}"></span>`;
+}
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+function badge(name) {
+  return `<span class="pill ${BADGE[name] || 'ghost'}">${esc(name)}</span>`;
+}
+function reqById(id) { return PLAN.requirements.find(r => r.requirement_id === id); }
+function candById(req, id) { return req.candidates.find(c => c.candidate_id === id); }
+function baseCandidate() { return candById(reqById('req-base'), state.base); }
+function tokenCandidate() { return candById(reqById('req-token'), state.token); }
+
+function tierLabel(tier) {
+  return ({ main_inventory: 'the club', set_45345: 'set 45345', set_45401: 'set 45401' })[tier] || tier;
+}
+function fill(stock, required, unit) {
+  const contributions = [];
+  let left = required;
+  for (const tier of ['main_inventory', 'set_45345', 'set_45401']) {
+    if (left <= 0) break;
+    const take = Math.min(stock[tier] || 0, left);
+    if (take > 0) { contributions.push({ stock_tier: tier, quantity: take, unit }); left -= take; }
+  }
+  return { contributions, missing: left, allocated: required - left };
+}
+function drawText(contributions, missing) {
+  if (!contributions.length) return missing ? '0 available' : 'check your spare parts';
+  const [first, ...rest] = contributions;
+  let text = first.stock_tier === 'main_inventory'
+    ? `${first.quantity} available`
+    : `${first.quantity} from ${tierLabel(first.stock_tier)}`;
+  for (const c of rest) text += ` + ${c.quantity} from ${tierLabel(c.stock_tier)}`;
+  return text;
+}
+
+function recompute() {
+  const req = reqById('req-base');
+  const cand = baseCandidate();
+  req.chosen_candidate_id = cand.candidate_id;
+  let allocation;
+  if (cand.kind === 'part') {
+    const stock = state.stock === 'full'
+      ? { main_inventory: 3, set_45345: 2, set_45401: 0 }
+      : { main_inventory: 1, set_45345: 0, set_45401: 0 };
+    const result = fill(stock, req.quantity, 'parts');
+    allocation = {
+      requirement_id: req.requirement_id, candidate_id: cand.candidate_id,
+      required: req.quantity, allocated: result.allocated, missing: result.missing,
+      unit: 'parts', contributions: result.contributions
+    };
+    req.missing = result.missing;
+    req.draw_line = { text: drawText(result.contributions, result.missing), speech: drawText(result.contributions, result.missing) };
+    req.prefix = null;
+  } else if (cand.stock_basis === 'counted') {
+    const stock = cand.stock || {};
+    const total = Object.values(stock).reduce((a, b) => a + b, 0);
+    const availableSets = Math.floor(total / cand.to_quantity);
+    const useSets = Math.min(req.quantity, availableSets);
+    const plates = useSets * cand.to_quantity;
+    const result = fill(stock, plates, 'plates');
+    allocation = {
+      requirement_id: req.requirement_id, candidate_id: cand.candidate_id,
+      required: req.quantity, allocated: useSets, missing: req.quantity - useSets,
+      unit: 'sets', parts_per_set: cand.to_quantity, contributions: result.contributions
+    };
+    req.missing = req.quantity - useSets;
+    req.draw_line = { text: `${availableSets} swaps available`, speech: `${availableSets} swaps available` };
+    req.prefix = 'Swap:';
+  } else {
+    allocation = {
+      requirement_id: req.requirement_id, candidate_id: cand.candidate_id,
+      required: req.quantity, allocated: 0, missing: null, unit: 'unknown', contributions: []
+    };
+    req.missing = null;
+    req.draw_line = { text: 'check your spare parts', speech: 'check your spare parts' };
+    req.prefix = 'Swap:';
+  }
+  PLAN.allocations = PLAN.allocations.filter(a => a.requirement_id !== req.requirement_id);
+  PLAN.allocations.push(allocation);
+  const baseResolution = PLAN.review.resolutions.find(r => r.requirement_id === 'req-base');
+  if (baseResolution) {
+    baseResolution.chosen_candidate_id = cand.candidate_id;
+    baseResolution.chosen_by = cand.candidate_id === 'cand-base-direct' ? 'default' : 'child';
+    baseResolution.chosen_from = cand.candidate_id === 'cand-base-direct' ? 'direct' : 'alternatives';
+  }
+
+  const token = reqById('req-token');
+  token.chosen_candidate_id = state.token;
+  if (state.token === 'cand-token-hh') {
+    token.prefix = 'Maker idea:';
+    token.draw_line = { text: 'from your house', speech: 'from your house' };
+    token.missing = null;
+  } else {
+    token.prefix = null;
+    token.draw_line = { text: '1 from set 45345', speech: 'one from set 45345' };
+    token.missing = 0;
+  }
+  const tokenResolution = PLAN.review.resolutions.find(r => r.requirement_id === 'req-token');
+  if (tokenResolution) {
+    tokenResolution.chosen_candidate_id = token.chosen_candidate_id;
+    tokenResolution.chosen_by = 'child';
+    tokenResolution.chosen_from = 'alternatives';
+  }
+  render();
+}
+
+function setStock(value) {
+  state.stock = value;
+  document.getElementById('stock-full').classList.toggle('on', value === 'full');
+  document.getElementById('stock-short').classList.toggle('on', value === 'short');
+  recompute();
+}
+function chooseBase(id) { state.base = id; recompute(); }
+function chooseToken(id) { state.token = id; recompute(); }
+
+function renderTurnbar() {
+  const turns = [
+    { k: 'Notice', who: 'theme', state: 'done' },
+    { k: 'Choose', who: 'path', state: 'done' },
+    { k: 'Make it yours', who: 'materials', state: 'now' },
+    { k: 'Test / share', who: 'run it', state: '' }
+  ];
+  return turns.map(t => `<div class="turn ${t.state}"><b>${t.k}</b><span>${t.who}</span></div>`).join('');
+}
+
+function renderRequirements() {
+  return PLAN.requirements.map(req => {
+    const chosen = candById(req, req.chosen_candidate_id);
+    const alternatives = req.candidates.filter(c => c.candidate_id !== req.chosen_candidate_id);
+    const short = req.missing > 0;
+    const prefix = req.prefix ? `<span class="pill extra">${esc(req.prefix)}</span> ` : '';
+    const drawClass = short ? 'draw bad' : (chosen.kind === 'recipe' ? 'draw sub' : 'draw');
+    const shortLine = short
+      ? `<div class="small" style="color:#8f3322"><b>You have ${req.quantity - req.missing} of ${req.quantity}</b> — use a swap or ask your coach.</div>`
+      : '';
+    const why = chosen.kind === 'substitute'
+      ? { phrase: 'A swap.', sentence: 'It does the same job as the guide part.', reference: `Edge ${chosen.edge_id}.` }
+      : chosen.kind === 'recipe'
+        ? req.why
+        : (req.source_why || req.why);
+    const chip = chosen.stock_basis === 'household'
+      ? '<span class="chip" style="background:#efe9da" title="Household material"></span>'
+      : colorChip(req.color);
+    const ways = alternatives.length ? `
+      <details>
+        <summary>Other ways (${alternatives.length})</summary>
+        <div class="ways">
+          ${alternatives.map(c => {
+            const canPick = req.requirement_id === 'req-base' || req.requirement_id === 'req-token';
+            const label = c.label + (c.quantity_available != null ? ` · ${c.quantity_available}${c.quantity_unit === 'sets' ? ' swaps' : ' available'}` : ' · check');
+            return canPick
+              ? `<button class="btn small" onclick="${req.requirement_id === 'req-base' ? 'chooseBase' : 'chooseToken'}('${c.candidate_id}')">${esc(label)}</button>`
+              : `<span class="pill ghost">${esc(label)}</span>`;
+          }).join('')}
+        </div>
+      </details>` : '';
+    return `
+      <article class="req ${short ? 'short' : ''}">
+        <div class="top">
+          <div class="row" style="gap:9px;align-items:flex-start">
+            ${chip}
+            <div>
+              <div class="role">${esc(req.role)}</div>
+              <div class="name">${prefix}${esc(chosen.label)}</div>
+            </div>
+          </div>
+          <div class="qty">${req.quantity}×</div>
+        </div>
+        <div class="${drawClass}">${esc(req.draw_line.text)}${chosen.stock_basis === 'household' ? ` · ${esc(chosen.quantity_hint)}` : ''}</div>
+        ${shortLine}
+        ${ways}
+        <details>
+          <summary>Why this?</summary>
+          <div class="why"><b>${esc(why.phrase)}</b> ${esc(why.sentence)} <span class="muted">${esc(why.reference)}</span></div>
+        </details>
+      </article>`;
+  }).join('');
+}
+
+function renderSteps() {
+  return PLAN.steps.map(step => {
+    const image = IMAGES[String(step.order)];
+    const pic = image
+      ? `<div class="pic"><img src="${image}" alt="Step ${step.order} assembly crop"></div>`
+      : `<div class="pic"><div class="none">${step.provenance.class === 'household_recipe' ? 'No picture.<br>Household recipes are text only.' : 'No picture for this step.'}</div></div>`;
+    const placement = step.placement_text ? `<span class="pill ghost">${esc(step.placement_text)}</span>` : '';
+    const placementNote = step.provenance.class === 'household_recipe'
+      ? '<span class="pill ghost">no grid placement</span>'
+      : step.action === 'test'
+        ? '<span class="pill ghost">no placement</span>'
+        : step.placement
+          ? '<span class="pill ghost">placement grid</span>'
+          : '<span class="pill ghost">placement in picture</span>';
+    const badgeName = step.provenance.class === 'household_recipe' ? 'Cleared' : 'Reviewed';
+    return `
+      <article class="step">
+        ${pic}
+        <div class="body">
+          <div class="num">Step ${step.order} · ${esc(step.phase)}</div>
+          <div class="inst">${esc(step.instruction)}</div>
+          <div class="check"><b>Check:</b> ${esc(step.verification)}</div>
+          <div class="meta">
+            ${badge(badgeName)}
+            ${placementNote}
+            ${placement}
+            ${step.provenance.class === 'substitution' ? '<span class="pill extra">Swap:</span>' : ''}
+          </div>
+          <details>
+            <summary>Why this step?</summary>
+            <div class="why">
+              ${step.provenance.class === 'household_recipe'
+                ? '<b>A maker idea.</b> It stands in for the rolling ball. <span class="muted">Household recipe hh-bottle-cap.</span>'
+                : step.provenance.source_kind === 'content_pack'
+                  ? '<b>From the content pack.</b> The pattern adds this marker step. <span class="muted">Content pack, fragment ' + esc(step.provenance.fragment_id) + '.</span>'
+                  : '<b>From the Build Guide.</b> This step comes from the maze guide. <span class="muted">Build guide, page ' + esc(step.provenance.pdf_page) + '.</span>'}
+            </div>
+          </details>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderDiagnostic() {
+  const d = PLAN.diagnostics[0];
+  return `<dl><dt>Symptom</dt><dd>${esc(d.symptom)}</dd><dt>Cause</dt><dd>${esc(d.cause)}</dd><dt>Check</dt><dd>${esc(d.check)}</dd></dl>`;
+}
+function renderSafety() {
+  return PLAN.safety.map(s => `
+    <div class="item">
+      <b>${esc(s.hazard)}</b> ${esc(s.detail)}
+      <div class="small muted">${esc(s.supervision)} · ${esc(s.mitigation)}</div>
+    </div>`).join('');
+}
+
+function renderTurnChoices() {
+  const base = baseCandidate();
+  const token = tokenCandidate();
+  const options = [
+    { label: 'Keep the base plates', sub: base.label, on: state.base === 'cand-base-direct', fn: "chooseBase('cand-base-direct')" },
+    { label: 'Swap the base', sub: 'two 8 × 16 plates', on: state.base === 'cand-base-92438', fn: "chooseBase('cand-base-92438')" },
+    { label: 'Use a bottle cap', sub: 'maker idea for the token', on: state.token === 'cand-token-hh', fn: "chooseToken('cand-token-hh')" }
+  ];
+  return options.map(o => `<button class="btn ${o.on ? 'primary' : ''}" onclick="${o.fn}">${esc(o.label)}<br><span class="small" style="font-weight:500">${esc(o.sub)}</span></button>`).join('');
+}
+
+function childState() {
+  return {
+    selected: { base: state.base, token: state.token, stock: state.stock },
+    plan_version: PLAN.plan_version,
+    base_allocation: PLAN.allocations.find(a => a.requirement_id === 'req-base'),
+    token: reqById('req-token').chosen_candidate_id
+  };
+}
+
+function renderChild() {
+  document.getElementById('turnbar').innerHTML = renderTurnbar();
+  document.getElementById('requirements').innerHTML = renderRequirements();
+  document.getElementById('steps').innerHTML = renderSteps();
+  document.getElementById('diagnostic').innerHTML = renderDiagnostic();
+  document.getElementById('safety').innerHTML = renderSafety();
+  document.getElementById('turn-choices').innerHTML = renderTurnChoices();
+  document.getElementById('state-child').textContent = JSON.stringify(childState(), null, 2);
+}
+
+function renderCoach() {
+  const counts = {
+    requirements: PLAN.requirements.length,
+    steps: PLAN.steps.length,
+    allocations: PLAN.allocations.length,
+    alternatives: PLAN.requirements.reduce((n, r) => n + r.candidates.length - 1, 0)
+  };
+  document.getElementById('coach-summary').innerHTML = `
+    <div class="req"><div class="role">Plan</div><div class="mono">${esc(PLAN.plan_id.slice(0, 26))}…</div><div class="small muted">version ${PLAN.plan_version} · ${esc(PLAN.content_version)}</div></div>
+    <div class="req"><div class="role">Requirements</div><div class="qty">${counts.requirements}</div><div class="small muted">${counts.allocations} allocated</div></div>
+    <div class="req"><div class="role">Steps</div><div class="qty">${counts.steps}</div><div class="small muted">kit + primitive + household</div></div>
+    <div class="req"><div class="role">Alternatives</div><div class="qty">${counts.alternatives}</div><div class="small muted">shown beside the direct part</div></div>`;
+
+  document.getElementById('coach-requirements').innerHTML = PLAN.requirements.map(req => {
+    const chosen = candById(req, req.chosen_candidate_id);
+    const alloc = PLAN.allocations.find(a => a.requirement_id === req.requirement_id);
+    const resolution = PLAN.review.resolutions.find(r => r.requirement_id === req.requirement_id);
+    const candRows = req.candidates.map(c => {
+      const isChosen = c.candidate_id === req.chosen_candidate_id;
+      const confidence = c.confidence_band ? `<span class="pill warn">${esc(c.confidence_band)}</span>` : '';
+      const proposed = c.proposed ? `<span class="pill coach">proposed: ${esc(Object.keys(c.proposed).join(', '))}</span>` : '';
+      return `
+        <div class="cand ${isChosen ? 'chosen' : ''}">
+          <div class="head">
+            <div class="row"><b class="label">${esc(c.label)}</b>${isChosen ? '<span class="pill reviewed">chosen</span>' : ''}${confidence}${proposed}</div>
+            <div class="small muted">${esc(c.tier)} · ${esc(c.kind)} · ${esc(c.stock_basis)}${c.stock_tier ? ' · ' + esc(c.stock_tier) : ''}</div>
+          </div>
+          <div class="body">
+            <dl class="kv">
+              ${c.edge_id ? `<dt>Edge</dt><dd class="mono">${esc(c.edge_id)}</dd>` : ''}
+              ${c.household_id ? `<dt>Household</dt><dd class="mono">${esc(c.household_id)}</dd>` : ''}
+              ${c.relation ? `<dt>Relation</dt><dd>${esc(c.relation)}</dd>` : ''}
+              ${c.constraint ? `<dt>Constraint</dt><dd>${esc(c.constraint)}</dd>` : ''}
+              <dt>Available</dt><dd>${c.quantity_available == null ? '<i>not counted</i>' : esc(String(c.quantity_available)) + (c.quantity_unit ? ' ' + esc(c.quantity_unit) : '')}</dd>
+              ${c.to_quantity && c.proposed ? `<dt>Pieces per swap</dt><dd>${c.to_quantity} <span class="pill coach">proposed</span></dd>` : ''}
+              ${c.edge ? `<dt>Edge hash</dt><dd class="mono">${esc(c.edge.hash)}</dd>` : ''}
+            </dl>
+          </div>
+        </div>`;
+    }).join('');
+    return `
+      <div class="panel" style="box-shadow:none;margin:10px 0">
+        <div class="row spread">
+          <div>
+            <div class="role">${esc(req.requirement_id)} · ${esc(req.role)}</div>
+            <h3 style="margin:2px 0;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink)">${esc(req.label)} · ${req.quantity}×</h3>
+          </div>
+          <div class="row">
+            <span class="pill ghost">${esc(req.color || 'no colour')}${req.color_critical ? ' · critical' : ''}</span>
+            ${resolution && resolution.chosen_by ? `<span class="pill coach">chosen by ${esc(resolution.chosen_by)}</span>` : ''}
+          </div>
+        </div>
+        <dl class="kv" style="margin-top:8px">
+          <dt>Allocation</dt><dd>${alloc ? (alloc.contributions.length ? alloc.contributions.map(c => `${esc(c.quantity)} ${esc(c.unit || 'parts')} from ${esc(tierLabel(c.stock_tier))}`).join(' + ') : '<i>none</i>') : '<i>none</i>'}${alloc && alloc.missing ? ` · missing ${esc(String(alloc.missing))}` : ''}</dd>
+          <dt>Chosen</dt><dd>${esc(chosen.candidate_id)} · ${esc(chosen.kind)}</dd>
+        </dl>
+        ${candRows}
+      </div>`;
+  }).join('');
+
+  document.getElementById('coach-steps').innerHTML = PLAN.steps.map(step => {
+    const p = step.provenance;
+    const locator = p.source_kind === 'build_guide'
+      ? `<span class="mono">${esc(p.record_id)} · page ${esc(String(p.pdf_page))} · step ${esc(p.step_key)}</span>`
+      : p.source_kind === 'content_pack'
+        ? `<span class="mono">${esc(p.pack_id)} · ${esc(p.fragment_id)}</span>`
+        : `<span class="mono">${esc(p.household_id)} · ${esc(p.clearance_id)}</span>`;
+    return `
+      <div class="panel" style="box-shadow:none;margin:8px 0">
+        <div class="row spread">
+          <div><b>Step ${step.order}</b> · ${esc(step.instruction)}</div>
+          <div class="row">
+            ${badge(p.class === 'household_recipe' ? 'Cleared' : 'Reviewed')}
+            <span class="pill ghost">${esc(p.class)}${p.source_kind ? ' · ' + esc(p.source_kind) : ''}</span>
+          </div>
+        </div>
+        <dl class="kv" style="margin-top:8px">
+          <dt>Locator</dt><dd>${locator}</dd>
+          ${p.hash ? `<dt>Computed hash</dt><dd class="mono">${esc(p.hash)}</dd>` : ''}
+          ${p.chunk_id ? `<dt>Chunk</dt><dd class="mono">${esc(p.chunk_id)}</dd>` : ''}
+          ${step.image ? `<dt>Crop</dt><dd class="mono">${esc(step.image.path)}</dd><dt>Crop hash</dt><dd class="mono">${esc(step.image.sha256)}</dd>` : '<dt>Crop</dt><dd><i>none</i> — household text only</dd>'}
+          <dt>Placement</dt><dd>${step.placement ? `<span class="mono">${esc(JSON.stringify(step.placement))}</span>` : step.provenance.class === 'household_recipe' ? '<i>null</i> — household, no grid' : step.action === 'test' ? '<i>null</i> — test step' : '<i>null</i> — kit step, position in the crop'}</dd>
+        </dl>
+      </div>`;
+  }).join('');
+
+  const review = PLAN.review;
+  document.getElementById('coach-review').innerHTML = `
+    <div class="callout blue"><h3>Household record</h3>
+      <dl class="kv">
+        <dt>ID</dt><dd class="mono">${esc(PLAN.prototype.household.household_id)}</dd>
+        <dt>Clearance</dt><dd class="mono">${esc(PLAN.prototype.household.provenance[0].clearance_id)}</dd>
+        <dt>Relation</dt><dd>${esc(PLAN.prototype.household.relation)}</dd>
+        <dt>Quantity</dt><dd>${esc(PLAN.prototype.household.quantity_hint)}</dd>
+        <dt>Choking</dt><dd>${PLAN.prototype.household.choking_hazard ? '<span class="pill warn">yes</span>' : 'no'}</dd>
+        <dt>Image</dt><dd><i>null</i> — text only, never a build diagram</dd>
+      </dl>
+    </div>
+    <h3>Resolutions</h3>
+    <table class="table">
+      <thead><tr><th>Requirement</th><th>Chosen</th><th>By</th><th>From</th><th>Reason</th></tr></thead>
+      <tbody>${review.resolutions.map(r => `<tr><td class="mono">${esc(r.requirement_id)}</td><td class="mono">${esc(r.chosen_candidate_id)}</td><td>${esc(r.chosen_by)}${r.proposed ? ' <span class="pill coach">proposed</span>' : ''}</td><td>${esc(r.chosen_from)}</td><td>${r.reason_code ? esc(r.reason_code) : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody>
+    </table>
+    <h3>Suppressed claims / source tensions</h3>
+    <p class="small muted">None in this sample. The A-Maze-Ing build is not tied to the Session 1 bag tension; the plan carries no source tension.</p>
+    <h3>Computed provenance note</h3>
+    <p class="small muted">Source records store no claim hash or chunk ID. The coach view shows values computed at composition time, per the evidence contract.</p>`;
+}
+
+function renderSchema() {
+  document.getElementById('schema-json').textContent = JSON.stringify(PLAN, null, 2);
+}
+
+function render() {
+  renderChild();
+  renderCoach();
+  renderSchema();
+}
+
+document.querySelectorAll('.tabs button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+    for (const id of ['child', 'coach', 'schema', 'findings']) {
+      document.getElementById(id).hidden = id !== button.dataset.tab;
+    }
+  });
+});
+
+recompute();
+</script>
+</body>
+</html>

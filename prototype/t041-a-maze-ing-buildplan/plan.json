@@ -1,0 +1,1547 @@
+{
+  "schema_version": "prototype-1.0",
+  "plan_id": "sha256:9b350bb957579113047c16c2e94c89176193159b862e44aa2bcafa444e51fcf4",
+  "plan_version": 3,
+  "content_version": "prototype-2026-12-08",
+  "purpose": "game",
+  "activity_pattern_id": "path_maze",
+  "seed_id": "seed-path-maze-a-maze-ing",
+  "age_band": "builder",
+  "title": "Rainforest Rescue Maze",
+  "summary": "Guide a rescuer to the animal.",
+  "session": {
+    "session_number": 1,
+    "title": "Canopy Connections",
+    "core_values": [
+      "discovery",
+      "fun"
+    ]
+  },
+  "goal": "Roll the cap from the start to the goal without crossing a wall.",
+  "rules": [
+    "Choose a start and a goal.",
+    "The walls make the path.",
+    "Move the cap one space per turn.",
+    "Do not cross a wall."
+  ],
+  "choice_path": [
+    "theme:rainforest",
+    "approach:loop",
+    "materials:token-bottle-cap",
+    "test:run"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "req-base",
+      "role": "base_surface",
+      "part_id": "91405",
+      "part_name": "Plate 16 x 16",
+      "label": "White 16 x 16 plate",
+      "quantity": 2,
+      "color": "white",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-base-direct",
+      "prefix": null,
+      "draw_line": {
+        "text": "2 available",
+        "speech": "two available"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "The build starts with two square base plates.",
+        "reference": "Build guide, page 1 and page 4."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-base-direct",
+          "kind": "part",
+          "tier": "main_inventory",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": null,
+          "part_id": "91405",
+          "label": "White 16 x 16 plate",
+          "to_quantity": 1,
+          "quantity_available": 3,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 3,
+            "set_45345": 2,
+            "set_45401": 0
+          },
+          "proposed": null
+        },
+        {
+          "candidate_id": "cand-base-92438",
+          "kind": "substitute",
+          "tier": "supplement",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": "91405-function_preserving-01",
+          "part_id": "92438",
+          "label": "two 8 x 16 plates",
+          "to_quantity": 2,
+          "quantity_available": 3,
+          "quantity_unit": "sets",
+          "stock": {
+            "main_inventory": 2,
+            "set_45345": 2,
+            "set_45401": 2
+          },
+          "relation": "function_preserving",
+          "constraint": null,
+          "edge": {
+            "from_part_id": "91405",
+            "to_part_id": "92438",
+            "to_label": "two 92438 8 × 16 plates",
+            "relation": "function_preserving",
+            "constraint": null,
+            "source_ref": {
+              "card": "7.17",
+              "heading": "91405 — Plate 16 × 16",
+              "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
+            },
+            "review_state": "reviewed",
+            "approval_state": "approved",
+            "rights_status": "provided",
+            "hash": "sha256:93bf28f63e4c08bd3de7f5077b1b1ddd194b67a8d811505f9ea88feef5ebb08a"
+          },
+          "proposed": {
+            "to_quantity": 2,
+            "quantity_unit": "sets"
+          }
+        },
+        {
+          "candidate_id": "cand-base-41539",
+          "kind": "substitute",
+          "tier": "supplement",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": "91405-function_preserving-02",
+          "part_id": "41539",
+          "label": "four 8 x 8 plates",
+          "to_quantity": 4,
+          "quantity_available": 1,
+          "quantity_unit": "sets",
+          "stock": {
+            "main_inventory": 3,
+            "set_45345": 2,
+            "set_45401": 0
+          },
+          "relation": "function_preserving",
+          "constraint": null,
+          "edge": {
+            "from_part_id": "91405",
+            "to_part_id": "41539",
+            "to_label": "four 41539 8 × 8 plates.",
+            "relation": "function_preserving",
+            "constraint": null,
+            "source_ref": {
+              "card": "7.17",
+              "heading": "91405 — Plate 16 × 16",
+              "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
+            },
+            "review_state": "reviewed",
+            "approval_state": "approved",
+            "rights_status": "provided",
+            "hash": "sha256:576d4e24f6ede049263f378a207bd116d2add85ac5dba34d95a8085866bc656d"
+          },
+          "proposed": {
+            "to_quantity": 4,
+            "quantity_unit": "sets"
+          }
+        },
+        {
+          "candidate_id": "cand-base-cardboard",
+          "kind": "substitute",
+          "tier": "supplement",
+          "stock_basis": "unverified",
+          "stock_tier": null,
+          "edge_id": "91405-representation_only-01",
+          "part_id": null,
+          "label": "cardboard base",
+          "to_quantity": 1,
+          "quantity_available": null,
+          "quantity_unit": null,
+          "stock": null,
+          "relation": "representation_only",
+          "constraint": null,
+          "edge": {
+            "from_part_id": "91405",
+            "to_part_id": null,
+            "to_label": "cardboard base.",
+            "relation": "representation_only",
+            "constraint": null,
+            "source_ref": {
+              "card": "7.17",
+              "heading": "91405 — Plate 16 × 16",
+              "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
+            },
+            "review_state": "reviewed",
+            "approval_state": "approved",
+            "rights_status": "provided",
+            "hash": "sha256:a960d90b8bb217651584139cad5143e5df9a696b308d89b03e481c999ca36bd9"
+          },
+          "proposed": {
+            "to_quantity": 1,
+            "quantity_unit": "sets"
+          }
+        }
+      ],
+      "proposed": {
+        "to_quantity": true,
+        "chosen_by": true
+      }
+    },
+    {
+      "requirement_id": "req-wall",
+      "role": "path_wall",
+      "part_id": "3702",
+      "part_name": "Technic Brick 1 x 8",
+      "label": "Dark azure 1 x 8 beam",
+      "quantity": 4,
+      "color": "dark_azure",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-wall-direct",
+      "prefix": null,
+      "draw_line": {
+        "text": "4 from set 45345",
+        "speech": "four from set 45345"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "The maze walls use four dark azure beams.",
+        "reference": "Build guide, page 1 and page 5."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-wall-direct",
+          "kind": "part",
+          "tier": "set_45345",
+          "stock_basis": "counted",
+          "stock_tier": "set_45345",
+          "edge_id": null,
+          "part_id": "3702",
+          "label": "Dark azure 1 x 8 beam",
+          "to_quantity": 1,
+          "quantity_available": 5,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 0,
+            "set_45345": 5,
+            "set_45401": 6
+          },
+          "proposed": null
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "requirement_id": "req-side",
+      "role": "path_wall",
+      "part_id": "3703",
+      "part_name": "Technic Brick 1 x 16",
+      "label": "Bright green 1 x 16 beam",
+      "quantity": 2,
+      "color": "bright_green",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-side-direct",
+      "prefix": null,
+      "draw_line": {
+        "text": "2 from set 45401",
+        "speech": "two from set 45401"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "Two long green beams make the side walls.",
+        "reference": "Build guide, page 3."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-side-direct",
+          "kind": "part",
+          "tier": "set_45401",
+          "stock_basis": "counted",
+          "stock_tier": "set_45401",
+          "edge_id": null,
+          "part_id": "3703",
+          "label": "Bright green 1 x 16 beam",
+          "to_quantity": 1,
+          "quantity_available": 6,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 0,
+            "set_45345": 0,
+            "set_45401": 6
+          },
+          "proposed": null
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "requirement_id": "req-corner",
+      "role": "path_wall",
+      "part_id": "3010",
+      "part_name": "Brick 1 x 4",
+      "label": "Orange 1 x 4 brick",
+      "quantity": 4,
+      "color": "orange",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-corner-direct",
+      "prefix": null,
+      "draw_line": {
+        "text": "4 available",
+        "speech": "four available"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "Orange bricks make the corner and end pieces.",
+        "reference": "Build guide, page 2 and page 5."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-corner-direct",
+          "kind": "part",
+          "tier": "main_inventory",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": null,
+          "part_id": "3010",
+          "label": "Orange 1 x 4 brick",
+          "to_quantity": 1,
+          "quantity_available": 28,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 28,
+            "set_45345": 5,
+            "set_45401": 2
+          },
+          "proposed": null
+        },
+        {
+          "candidate_id": "cand-corner-3004",
+          "kind": "substitute",
+          "tier": "supplement",
+          "stock_basis": "counted",
+          "stock_tier": null,
+          "edge_id": "3010-function_preserving-01",
+          "part_id": "3004",
+          "label": "two 1 x 2 bricks",
+          "to_quantity": 2,
+          "quantity_available": 16,
+          "quantity_unit": "sets",
+          "stock": {
+            "main_inventory": 27,
+            "set_45345": 6,
+            "set_45401": 0
+          },
+          "relation": "function_preserving",
+          "constraint": null,
+          "edge": {
+            "from_part_id": "3010",
+            "to_part_id": "3004",
+            "to_label": "two 3004 1 × 2s",
+            "relation": "function_preserving",
+            "constraint": null,
+            "source_ref": {
+              "card": "7.2",
+              "heading": "3010 — Brick 1 × 4",
+              "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
+            },
+            "review_state": "reviewed",
+            "approval_state": "approved",
+            "rights_status": "provided",
+            "hash": "sha256:e6871d6dbbabc49c8a11a96409783465b48995106eeb570820a8377f20e3ebb2"
+          },
+          "proposed": {
+            "to_quantity": 2,
+            "quantity_unit": "sets"
+          }
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "requirement_id": "req-tab",
+      "role": "path_wall",
+      "part_id": "3004",
+      "part_name": "Brick 1 x 2",
+      "label": "Blue 1 x 2 brick",
+      "quantity": 2,
+      "color": "blue",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-tab-direct",
+      "prefix": null,
+      "draw_line": {
+        "text": "2 available",
+        "speech": "two available"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "Two blue bricks finish the corner extensions.",
+        "reference": "Build guide, page 2."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-tab-direct",
+          "kind": "part",
+          "tier": "main_inventory",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": null,
+          "part_id": "3004",
+          "label": "Blue 1 x 2 brick",
+          "to_quantity": 1,
+          "quantity_available": 27,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 27,
+            "set_45345": 6,
+            "set_45401": 0
+          },
+          "proposed": null
+        },
+        {
+          "candidate_id": "cand-tab-3005",
+          "kind": "substitute",
+          "tier": "supplement",
+          "stock_basis": "counted",
+          "stock_tier": null,
+          "edge_id": "3004-function_preserving-01",
+          "part_id": "3005",
+          "label": "two 1 x 1 bricks",
+          "to_quantity": 2,
+          "quantity_available": 0,
+          "quantity_unit": "sets",
+          "stock": {
+            "main_inventory": 0,
+            "set_45345": 0,
+            "set_45401": 0
+          },
+          "relation": "function_preserving",
+          "constraint": null,
+          "edge": {
+            "from_part_id": "3004",
+            "to_part_id": "3005",
+            "to_label": "two 3005 1 × 1s",
+            "relation": "function_preserving",
+            "constraint": null,
+            "source_ref": {
+              "card": "7.3",
+              "heading": "3004 — Brick 1 × 2",
+              "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
+            },
+            "review_state": "reviewed",
+            "approval_state": "approved",
+            "rights_status": "provided",
+            "hash": "sha256:0de401d693e09dbb3af40c0d4aa15629980e469af3df6c9c5096c6b692f12d8a"
+          },
+          "proposed": {
+            "to_quantity": 2,
+            "quantity_unit": "sets"
+          }
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "requirement_id": "req-seat",
+      "role": "goal_seat",
+      "part_id": "2654",
+      "part_name": "Plate Round 2 x 2",
+      "label": "Orange round seat",
+      "quantity": 1,
+      "color": "orange",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-seat-direct",
+      "chosen_by": "child",
+      "chosen_from": "alternatives",
+      "prefix": "Other way:",
+      "draw_line": {
+        "text": "1 from set 45345",
+        "speech": "one from set 45345"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "The round seat holds the ball at the goal end.",
+        "reference": "Build guide, page 5."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-seat-direct",
+          "kind": "part",
+          "tier": "set_45345",
+          "stock_basis": "counted",
+          "stock_tier": "set_45345",
+          "edge_id": null,
+          "part_id": "2654",
+          "label": "Orange round seat",
+          "to_quantity": 1,
+          "quantity_available": 6,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 0,
+            "set_45345": 6,
+            "set_45401": 0
+          },
+          "confidence_band": "below_threshold",
+          "proposed": null
+        }
+      ],
+      "proposed": {
+        "chosen_by": true
+      }
+    },
+    {
+      "requirement_id": "req-token",
+      "role": "token",
+      "part_id": "54821",
+      "part_name": "Zamor sphere or ball",
+      "label": "Rolling token",
+      "quantity": 1,
+      "color": "red",
+      "color_critical": false,
+      "chosen_candidate_id": "cand-token-hh",
+      "chosen_by": "child",
+      "prefix": "Maker idea:",
+      "draw_line": {
+        "text": "one cap",
+        "speech": "one cap"
+      },
+      "missing": null,
+      "ask_coach": null,
+      "why": {
+        "class": "household_recipe",
+        "phrase": "A maker idea.",
+        "sentence": "A bottle cap rolls like the ball and is easy to find.",
+        "reference": "Household recipe hh-bottle-cap."
+      },
+      "source_why": {
+        "class": "source_step",
+        "phrase": "From the Build Guide.",
+        "sentence": "The guide uses a red ball as the rolling token.",
+        "reference": "Build guide, page 5."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-token-hh",
+          "kind": "recipe",
+          "tier": "household",
+          "stock_basis": "household",
+          "stock_tier": null,
+          "edge_id": null,
+          "part_id": null,
+          "household_id": "hh-bottle-cap",
+          "label": "Bottle cap",
+          "quantity_available": null,
+          "quantity_unit": null,
+          "quantity_hint": "one cap",
+          "relation": "function_approximating",
+          "constraint": null,
+          "proposed": null
+        },
+        {
+          "candidate_id": "cand-token-ball",
+          "kind": "part",
+          "tier": "set_45345",
+          "stock_basis": "counted",
+          "stock_tier": "set_45345",
+          "edge_id": null,
+          "part_id": "54821",
+          "label": "Red ball",
+          "to_quantity": 1,
+          "quantity_available": 5,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 0,
+            "set_45345": 5,
+            "set_45401": 0
+          },
+          "confidence_band": "below_threshold",
+          "proposed": null
+        }
+      ],
+      "proposed": {
+        "chosen_by": true
+      }
+    },
+    {
+      "requirement_id": "req-start",
+      "role": "start_marker",
+      "part_id": null,
+      "part_name": null,
+      "label": "Green start marker",
+      "quantity": 1,
+      "color": "green",
+      "color_critical": true,
+      "chosen_candidate_id": "cand-start-primitive",
+      "prefix": null,
+      "draw_line": {
+        "text": "1 available",
+        "speech": "one available"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the content pack.",
+        "sentence": "The start marker shows where the cap begins.",
+        "reference": "Content pack, fragment primitive-start-marker-01."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-start-primitive",
+          "kind": "part",
+          "tier": "main_inventory",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": null,
+          "part_id": "3003",
+          "label": "Green 2 x 2 brick",
+          "to_quantity": 1,
+          "quantity_available": 1,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 1,
+            "set_45345": 0,
+            "set_45401": 0
+          },
+          "proposed": null
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "requirement_id": "req-goal",
+      "role": "goal_marker",
+      "part_id": null,
+      "part_name": null,
+      "label": "Red goal marker",
+      "quantity": 1,
+      "color": "red",
+      "color_critical": true,
+      "chosen_candidate_id": "cand-goal-primitive",
+      "prefix": null,
+      "draw_line": {
+        "text": "1 available",
+        "speech": "one available"
+      },
+      "missing": 0,
+      "ask_coach": null,
+      "why": {
+        "class": "source_step",
+        "phrase": "From the content pack.",
+        "sentence": "The goal marker shows where the cap must arrive.",
+        "reference": "Content pack, fragment primitive-goal-marker-01."
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand-goal-primitive",
+          "kind": "part",
+          "tier": "main_inventory",
+          "stock_basis": "counted",
+          "stock_tier": "main_inventory",
+          "edge_id": null,
+          "part_id": "3003",
+          "label": "Red 2 x 2 brick",
+          "to_quantity": 1,
+          "quantity_available": 1,
+          "quantity_unit": "parts",
+          "relation": null,
+          "constraint": null,
+          "stock": {
+            "main_inventory": 1,
+            "set_45345": 0,
+            "set_45401": 0
+          },
+          "proposed": null
+        }
+      ],
+      "proposed": null
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "a-maze-ing#-:1",
+      "order": 1,
+      "phase": "base",
+      "sub_build": null,
+      "instruction": "Place the white plate flat.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-base"
+      ],
+      "verification": "The plate is flat and the studs face up.",
+      "source_pages": [
+        1
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s01-p001.png",
+        "sha256": "sha256:c5ab7a1d4f2d3a2a050398d96ca17e304f1b16e2b8b4dc6e1fea1415dff5cdfe",
+        "width": 889,
+        "height": 503
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 1,
+        "printed_page": 1,
+        "step_key": "-:1",
+        "step_id": "a-maze-ing#-:1",
+        "record_id": "a-maze-ing#p001",
+        "chunk_id": "a-maze-ing#p001#semantic",
+        "hash": "sha256:89086e21c1e900fee6200b3c7825e84e7e8d7c3d6cde5781e1f8401869e2b544",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:1",
+      "order": 2,
+      "phase": "walls",
+      "sub_build": null,
+      "instruction": "Lay the two blue beams end to end along the same edge, with side holes horizontal and studs up.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-wall"
+      ],
+      "verification": "The blue wall spans one edge of the square; the opposite edge is completely open.",
+      "source_pages": [
+        1
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s01-p001.png",
+        "sha256": "sha256:c5ab7a1d4f2d3a2a050398d96ca17e304f1b16e2b8b4dc6e1fea1415dff5cdfe",
+        "width": 889,
+        "height": 503
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 1,
+        "printed_page": 1,
+        "step_key": "-:1",
+        "step_id": "a-maze-ing#-:1",
+        "record_id": "a-maze-ing#p001",
+        "chunk_id": "a-maze-ing#p001#semantic",
+        "hash": "sha256:89086e21c1e900fee6200b3c7825e84e7e8d7c3d6cde5781e1f8401869e2b544",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:2",
+      "order": 3,
+      "phase": "walls",
+      "sub_build": null,
+      "instruction": "Place an orange brick along each adjoining edge at right angles to the blue end wall.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-corner"
+      ],
+      "verification": "The wall has two identical short extensions.",
+      "source_pages": [
+        2
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s02-p002.png",
+        "sha256": "sha256:2b82a98f0033703ce85669ece770ea22045a17ff717322736235b29b68ceea33",
+        "width": 889,
+        "height": 503
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 2,
+        "printed_page": 2,
+        "step_key": "-:2",
+        "step_id": "a-maze-ing#-:2",
+        "record_id": "a-maze-ing#p002",
+        "chunk_id": "a-maze-ing#p002#semantic",
+        "hash": "sha256:5a82e11dcdfebe1f7df8a25b67456b01dd2d27d0f82fdce6376b2b106669da72",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:2",
+      "order": 4,
+      "phase": "walls",
+      "sub_build": null,
+      "instruction": "Add a blue 1 x 2 brick directly in line with each orange brick.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-tab"
+      ],
+      "verification": "Orange sits next to the end wall, blue at each exposed tip.",
+      "source_pages": [
+        2
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s02-p002.png",
+        "sha256": "sha256:2b82a98f0033703ce85669ece770ea22045a17ff717322736235b29b68ceea33",
+        "width": 889,
+        "height": 503
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 2,
+        "printed_page": 2,
+        "step_key": "-:2",
+        "step_id": "a-maze-ing#-:2",
+        "record_id": "a-maze-ing#p002",
+        "chunk_id": "a-maze-ing#p002#semantic",
+        "hash": "sha256:5a82e11dcdfebe1f7df8a25b67456b01dd2d27d0f82fdce6376b2b106669da72",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:3",
+      "order": 5,
+      "phase": "walls",
+      "sub_build": null,
+      "instruction": "Place one green beam against each blue 1 x 2 brick, continuing the side wall in a straight line.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-side"
+      ],
+      "verification": "Two parallel green extensions protrude equally beyond the white plate; support their ends when handling.",
+      "source_pages": [
+        3
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s03-p003.png",
+        "sha256": "sha256:d6f0be54fbeb5f7e9266023c557b965ffe82d19b3884cdbec02d5636ff594d50",
+        "width": 889,
+        "height": 561
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 3,
+        "printed_page": 3,
+        "step_key": "-:3",
+        "step_id": "a-maze-ing#-:3",
+        "record_id": "a-maze-ing#p003",
+        "chunk_id": "a-maze-ing#p003#semantic",
+        "hash": "sha256:b1a366506044d0a21267815562d3e2482713dcc4b0c24031c8f66bf48b0524d6",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:4",
+      "order": 6,
+      "phase": "base",
+      "sub_build": null,
+      "instruction": "Bring the second white plate against the open edge of the first and press the seam.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-base"
+      ],
+      "verification": "Both plates form a continuous flat surface; the two green boundaries are secure across the join.",
+      "source_pages": [
+        4
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s04-p004.png",
+        "sha256": "sha256:8999c5c58f0963400d44c3f2b3cfb54b629ba265de918e85ffb220f1691b751a",
+        "width": 889,
+        "height": 610
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 4,
+        "printed_page": 4,
+        "step_key": "-:4",
+        "step_id": "a-maze-ing#-:4",
+        "record_id": "a-maze-ing#p004",
+        "chunk_id": "a-maze-ing#p004#semantic",
+        "hash": "sha256:f1ed8803ba3ce3eeff6f53a4c1cba94bd20b01aa9f5e92c1d4935e625de4c990",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:5",
+      "order": 7,
+      "phase": "walls",
+      "sub_build": null,
+      "instruction": "Attach the two blue beams end to end across the open short edge.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-wall"
+      ],
+      "verification": "The two blue end walls are complete.",
+      "source_pages": [
+        5
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s05-p005.png",
+        "sha256": "sha256:479b336f104f46ed772f3644c84f0e16487ca55c57ed9533dbf0b8bd90cb1fa1",
+        "width": 889,
+        "height": 610
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 5,
+        "printed_page": 5,
+        "step_key": "-:5",
+        "step_id": "a-maze-ing#-:5",
+        "record_id": "a-maze-ing#p005",
+        "chunk_id": "a-maze-ing#p005#semantic",
+        "hash": "sha256:9ef6a54f55ac5e46d6214ff87dfcf1c9a2e62231fd11258a78772916ccd9552a",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:5",
+      "order": 8,
+      "phase": "walls",
+      "sub_build": null,
+      "instruction": "Add one orange brick to the free end of each green side beam.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-corner"
+      ],
+      "verification": "The long side walls keep the intentional gaps near the orange ring end.",
+      "source_pages": [
+        5
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s05-p005.png",
+        "sha256": "sha256:479b336f104f46ed772f3644c84f0e16487ca55c57ed9533dbf0b8bd90cb1fa1",
+        "width": 889,
+        "height": 610
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 5,
+        "printed_page": 5,
+        "step_key": "-:5",
+        "step_id": "a-maze-ing#-:5",
+        "record_id": "a-maze-ing#p005",
+        "chunk_id": "a-maze-ing#p005#semantic",
+        "hash": "sha256:9ef6a54f55ac5e46d6214ff87dfcf1c9a2e62231fd11258a78772916ccd9552a",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "a-maze-ing#-:5",
+      "order": 9,
+      "phase": "goal",
+      "sub_build": null,
+      "instruction": "Place the orange round seat on the white studs near the nearer corner, inside the blue end wall.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-seat"
+      ],
+      "verification": "The seat sits inside the blue end wall and leaves the path clear.",
+      "source_pages": [
+        5
+      ],
+      "image": {
+        "path": "data/media/supplement-steps/a-maze-ing/s05-p005.png",
+        "sha256": "sha256:479b336f104f46ed772f3644c84f0e16487ca55c57ed9533dbf0b8bd90cb1fa1",
+        "width": 889,
+        "height": 610
+      },
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "build_guide",
+        "source_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/U4L4-building-guide.md",
+        "source_pdf": "U4L4.pdf",
+        "pdf_page": 5,
+        "printed_page": 5,
+        "step_key": "-:5",
+        "step_id": "a-maze-ing#-:5",
+        "record_id": "a-maze-ing#p005",
+        "chunk_id": "a-maze-ing#p005#semantic",
+        "hash": "sha256:9ef6a54f55ac5e46d6214ff87dfcf1c9a2e62231fd11258a78772916ccd9552a",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "primitive-start-marker",
+      "order": 10,
+      "phase": "goal",
+      "sub_build": null,
+      "instruction": "Place the green start marker at the near-left corner.",
+      "action": "place",
+      "placement": {
+        "x": 0,
+        "y": 14,
+        "width": 2,
+        "depth": 2,
+        "layer": 1,
+        "orientation": 0,
+        "connection": "stud",
+        "overlap_rule": null
+      },
+      "placement_text": "At the near-left corner, inside the walls.",
+      "requirement_ids": [
+        "req-start"
+      ],
+      "verification": "The marker sits inside the walls, with a clear path beside it.",
+      "source_pages": [],
+      "image": null,
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "content_pack",
+        "pack_id": "t041-build-lab",
+        "content_version": "prototype-2026-12-08",
+        "fragment_id": "primitive-start-marker-01",
+        "chunk_id": "t041-build-lab#primitive-start-marker-01",
+        "hash": "sha256:a95a7dc0f21691bff144f521a6edb5e5316dabf6e975af9d84c7240e3607e4f5",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "primitive-goal-marker",
+      "order": 11,
+      "phase": "goal",
+      "sub_build": null,
+      "instruction": "Place the red goal marker inside the far-right corner.",
+      "action": "place",
+      "placement": {
+        "x": 30,
+        "y": 0,
+        "width": 2,
+        "depth": 2,
+        "layer": 1,
+        "orientation": 0,
+        "connection": "stud",
+        "overlap_rule": null
+      },
+      "placement_text": "At the far-right corner, inside the walls.",
+      "requirement_ids": [
+        "req-goal"
+      ],
+      "verification": "The marker sits inside the walls and does not block the path.",
+      "source_pages": [],
+      "image": null,
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "content_pack",
+        "pack_id": "t041-build-lab",
+        "content_version": "prototype-2026-12-08",
+        "fragment_id": "primitive-goal-marker-01",
+        "chunk_id": "t041-build-lab#primitive-goal-marker-01",
+        "hash": "sha256:7f81f347ee4d630a7859069b9ddb3c8be074479c93317ceb6cd8d0be7cd29216",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "household-token",
+      "order": 12,
+      "phase": "test",
+      "sub_build": null,
+      "instruction": "Maker idea: bottle cap - one cap. It rolls; it does not click.",
+      "action": "place",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-token"
+      ],
+      "verification": "The cap rolls freely along the path.",
+      "source_pages": [],
+      "image": null,
+      "provenance": {
+        "class": "household_recipe",
+        "household_id": "hh-bottle-cap",
+        "recipe_version": "1.0",
+        "clearance_id": "household-recipes-original-v1",
+        "review_state": "cleared"
+      },
+      "extra": false
+    },
+    {
+      "step_id": "test-run",
+      "order": 13,
+      "phase": "test",
+      "sub_build": null,
+      "instruction": "Roll the cap from the start to the goal without crossing a wall.",
+      "action": "test",
+      "placement": null,
+      "placement_text": null,
+      "requirement_ids": [
+        "req-token"
+      ],
+      "verification": "The cap reaches the goal.",
+      "source_pages": [],
+      "image": null,
+      "provenance": {
+        "class": "source_step",
+        "source_kind": "content_pack",
+        "pack_id": "t041-build-lab",
+        "content_version": "prototype-2026-12-08",
+        "fragment_id": "path-maze-test-01",
+        "chunk_id": "t041-build-lab#path-maze-test-01",
+        "hash": "sha256:b99a43f7c5bd96abc64545f88d090309afbdf4651755e62fc212dcb395ba3798",
+        "review_state": "reviewed",
+        "approval_state": "approved",
+        "rights_status": "provided"
+      },
+      "extra": false
+    }
+  ],
+  "allocations": [
+    {
+      "requirement_id": "req-base",
+      "candidate_id": "cand-base-direct",
+      "required": 2,
+      "allocated": 2,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "main_inventory",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-wall",
+      "candidate_id": "cand-wall-direct",
+      "required": 4,
+      "allocated": 4,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "set_45345",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-side",
+      "candidate_id": "cand-side-direct",
+      "required": 2,
+      "allocated": 2,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "set_45401",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-corner",
+      "candidate_id": "cand-corner-direct",
+      "required": 4,
+      "allocated": 4,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "main_inventory",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-tab",
+      "candidate_id": "cand-tab-direct",
+      "required": 2,
+      "allocated": 2,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "main_inventory",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-seat",
+      "candidate_id": "cand-seat-direct",
+      "required": 1,
+      "allocated": 1,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "set_45345",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-start",
+      "candidate_id": "cand-start-primitive",
+      "required": 1,
+      "allocated": 1,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "main_inventory",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "requirement_id": "req-goal",
+      "candidate_id": "cand-goal-primitive",
+      "required": 1,
+      "allocated": 1,
+      "missing": 0,
+      "unit": "parts",
+      "contributions": [
+        {
+          "stock_tier": "main_inventory",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "symptom": "The cap stops at the middle seam.",
+      "cause": "The two base plates are not pressed together, so the cap catches on the lip.",
+      "check": "Press along the seam. Both plates should be flat, and the green beams should sit on studs on both sides."
+    }
+  ],
+  "safety": [
+    {
+      "hazard": "Small part",
+      "detail": "The bottle cap is a choking hazard for children under 3.",
+      "supervision": "coach",
+      "mitigation": "Keep it away from younger siblings.",
+      "age_floor": "builder"
+    },
+    {
+      "hazard": "Overhang",
+      "detail": "The green beams overhang the plate until the second base is joined.",
+      "supervision": "coach",
+      "mitigation": "Support the ends while moving the model.",
+      "age_floor": "builder"
+    }
+  ],
+  "inventory_snapshot": {
+    "snapshot_id": "curriculum-baseline-2026-12-07",
+    "source": "curriculum_baseline",
+    "tiers": {
+      "main_inventory": {
+        "91405": 3,
+        "3010": 28,
+        "3004": 27,
+        "92438": 2,
+        "41539": 3,
+        "3003": 22
+      },
+      "set_45345": {
+        "91405": 2,
+        "3702": 5,
+        "3010": 5,
+        "3004": 6,
+        "2654": 6,
+        "54821": 5,
+        "92438": 2,
+        "41539": 2
+      },
+      "set_45401": {
+        "3702": 6,
+        "3703": 6,
+        "3010": 2,
+        "92438": 2
+      }
+    }
+  },
+  "review": {
+    "resolutions": [
+      {
+        "requirement_id": "req-base",
+        "chosen_candidate_id": "cand-base-direct",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-base-direct",
+          "cand-base-92438",
+          "cand-base-41539",
+          "cand-base-cardboard"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": null
+      },
+      {
+        "requirement_id": "req-wall",
+        "chosen_candidate_id": "cand-wall-direct",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-wall-direct"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": null
+      },
+      {
+        "requirement_id": "req-side",
+        "chosen_candidate_id": "cand-side-direct",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-side-direct"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": null
+      },
+      {
+        "requirement_id": "req-corner",
+        "chosen_candidate_id": "cand-corner-direct",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-corner-direct",
+          "cand-corner-3004"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": null
+      },
+      {
+        "requirement_id": "req-tab",
+        "chosen_candidate_id": "cand-tab-direct",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-tab-direct",
+          "cand-tab-3005"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": null
+      },
+      {
+        "requirement_id": "req-seat",
+        "chosen_candidate_id": "cand-seat-direct",
+        "chosen_by": "child",
+        "chosen_from": "alternatives",
+        "offered_candidate_ids": [
+          "cand-seat-direct"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": {
+          "chosen_by": true,
+          "chosen_from": true
+        }
+      },
+      {
+        "requirement_id": "req-token",
+        "chosen_candidate_id": "cand-token-hh",
+        "chosen_by": "child",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-token-hh",
+          "cand-token-ball"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": null,
+        "proposed": {
+          "chosen_by": true,
+          "chosen_from": true
+        }
+      },
+      {
+        "requirement_id": "req-start",
+        "chosen_candidate_id": "cand-start-primitive",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-start-primitive"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": "requirement",
+        "proposed": null
+      },
+      {
+        "requirement_id": "req-goal",
+        "chosen_candidate_id": "cand-goal-primitive",
+        "chosen_by": "default",
+        "chosen_from": "direct",
+        "offered_candidate_ids": [
+          "cand-goal-primitive"
+        ],
+        "blocked": [],
+        "reason_code": null,
+        "color_source": "requirement",
+        "proposed": null
+      }
+    ],
+    "suppressed_claims": [],
+    "source_tensions": []
+  },
+  "prototype": {
+    "branch": "prototype/t041-a-maze-ing-buildplan",
+    "not_production": true,
+    "note": "Hand-authored sample from the real A-Maze-Ing page and part records.",
+    "household": {
+      "household_id": "hh-bottle-cap",
+      "label": "Bottle cap",
+      "substitutes_roles": [
+        "token"
+      ],
+      "substitutes_part_ids": [
+        "54821"
+      ],
+      "relation": "function_approximating",
+      "quantity_hint": "one cap",
+      "tools": [],
+      "prep_steps": [],
+      "age_floor": "builder",
+      "choking_hazard": true,
+      "allergens": [],
+      "safety": {
+        "hazards": [
+          "small part"
+        ],
+        "supervision": "coach",
+        "mitigations": [
+          "Keep it away from children under 3."
+        ],
+        "tools": [],
+        "allergens": [],
+        "age_floor": "builder"
+      },
+      "limits": [
+        "does not click",
+        "rolls on a flat surface"
+      ],
+      "cleanup": [
+        "Recycle the cap."
+      ],
+      "text_recipe": "A clean plastic bottle cap. It rolls; it does not click.",
+      "image": null,
+      "provenance": [
+        {
+          "class": "household_recipe",
+          "clearance_id": "household-recipes-original-v1",
+          "recipe_version": "1.0",
+          "review_state": "cleared"
+        }
+      ]
+    },
+    "proposed_fields": [
+      "substitution edge to_quantity (or to_parts[])",
+      "review.resolutions[].chosen_by and chosen_from",
+      "Candidate.quantity_unit"
+    ]
+  }
+}
