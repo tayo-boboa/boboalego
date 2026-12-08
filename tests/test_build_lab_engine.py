@@ -449,6 +449,8 @@ class SessionTests(unittest.TestCase):
         assert novel.describe is not None
         self.assertEqual(novel.describe["status"], "novel")
         self.assertEqual(novel.extend_text, "a volcano game")
+        self.assertNotIn("nearest_build_id", novel.describe)
+        self.assertEqual(novel.draft.seed_id, MAZE)
 
 
 class PlanViewTests(unittest.TestCase):

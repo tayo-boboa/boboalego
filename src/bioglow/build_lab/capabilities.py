@@ -148,7 +148,49 @@ BUILD_CAPABILITIES: Mapping[str, frozenset[str]] = {
 }
 
 MIN_SCORE = 0.20
+MIN_TEXT_SCORE = 0.25
 _NUMBER = re.compile(r"\d+")
+_STOPWORDS = frozenset(
+    {
+        "a",
+        "about",
+        "an",
+        "and",
+        "build",
+        "can",
+        "child",
+        "could",
+        "create",
+        "for",
+        "game",
+        "games",
+        "give",
+        "i",
+        "in",
+        "it",
+        "kid",
+        "make",
+        "me",
+        "my",
+        "need",
+        "of",
+        "on",
+        "our",
+        "please",
+        "should",
+        "that",
+        "the",
+        "this",
+        "to",
+        "want",
+        "we",
+        "where",
+        "will",
+        "with",
+        "would",
+        "you",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -275,7 +317,7 @@ def rank_builds(
 ) -> tuple[BuildMatch, ...]:
     corpus = index or build_index()
     snapshot = inventory or inventory_from_availability()
-    query_tokens = tokens(text)
+    query_tokens = _query_tokens(text)
     query_capabilities = capabilities_for_text(text)
     matches: list[BuildMatch] = []
     for profile in corpus.builds:
@@ -348,11 +390,23 @@ def nearest_composition(
     for match in ranked:
         if match.score < MIN_SCORE:
             break
+        if match.capability_score <= 0 and match.text_score < MIN_TEXT_SCORE:
+            break
         candidate = by_build.get(match.build_id)
         if candidate is not None:
             return candidate, match
-    fallback = ranked[0] if ranked and ranked[0].score >= MIN_SCORE else None
+    fallback = None
+    if ranked and ranked[0].score >= MIN_SCORE:
+        head = ranked[0]
+        if head.capability_score > 0 or head.text_score >= MIN_TEXT_SCORE:
+            fallback = head
     return None, fallback
+
+
+def _query_tokens(text: str) -> frozenset[str]:
+    return frozenset(
+        token for token in tokens(text) if token not in _STOPWORDS
+    )
 
 
 def _quantity(value: object) -> int:
