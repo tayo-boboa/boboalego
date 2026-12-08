@@ -347,6 +347,36 @@ def _treehouse_slots(prefix: str) -> tuple[Slot, ...]:
     )
 
 
+def _target_slots(prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick a target.",
+            ("A near target", "A far target", "A high target"),
+        ),
+        Slot(
+            f"{prefix}:choose",
+            "Pick the lever.",
+            ("A short arm", "A long arm", "A two-arm crane"),
+        ),
+        Slot(
+            f"{prefix}:make",
+            "Add one thing.",
+            ("Keep it", "Add a counterweight", "Add a basket"),
+        ),
+        Slot(
+            f"{prefix}:test",
+            "Test it.",
+            ("Lift and drop", "Try again", "Explain it"),
+        ),
+        Slot(
+            f"{prefix}:explain",
+            "Say why it worked.",
+            ("The arm is long", "The load is light", "The base is wide"),
+        ),
+    )
+
+
 def _story_slots(prefix: str) -> tuple[Slot, ...]:
     return (
         Slot(
@@ -403,6 +433,27 @@ def default_content_pack() -> ContentPack:
                 build_backed=False,
             ),
             Seed(
+                seed_id="seed-crane-lever-session-5",
+                pattern_id="target_aim",
+                title="Crane Lever",
+                summary="Lift the load with a lever and drop it on the target.",
+                goal=(
+                    "Build a crane with a lever. Press the long end to lift the load "
+                    "and drop it on the target."
+                ),
+                rules=(
+                    "Choose a target.",
+                    "Build the lever crane.",
+                    "Press the long end once per turn.",
+                    "The game ends when the load lands on the target.",
+                ),
+                session_number=5,
+                evidence_tier="build_backed",
+                kit_id=None,
+                theme="Crane and lever",
+                build_backed=True,
+            ),
+            Seed(
                 seed_id="seed-story-session-8-team-model",
                 pattern_id="story_roleplay",
                 title="Team Model Story",
@@ -423,12 +474,14 @@ def default_content_pack() -> ContentPack:
         slots={
             "path_maze": _slots("path_maze", "maze"),
             "balance_tower": _treehouse_slots("tower"),
+            "target_aim": _target_slots("crane"),
             "story_roleplay": _story_slots("story"),
         },
         household=household_records(),
         synonyms={
             "path_maze": ("maze", "path", "labyrinth", "rescue"),
             "balance_tower": ("treehouse", "tree house", "tower", "balance", "platform"),
+            "target_aim": ("crane", "lever", "lift", "launch", "target", "aim", "drop"),
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
     )

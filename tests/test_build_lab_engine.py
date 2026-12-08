@@ -268,6 +268,33 @@ class SessionTests(unittest.TestCase):
         self.assertIsNotNone(plan.steps[0].placement)
         self.assertEqual(render_child(plan, "builder").summary.title.text, "Treehouse Camp")
 
+    def test_crane_with_lever_describes_and_builds(self) -> None:
+        session = start_session(request(session_number=5))
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "describe_game",
+                text="I need to build a crane with a lever game",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-crane-lever-session-5")
+        self.assertEqual(session.draft.pattern_id, "target_aim")
+        self.assertIn("target", require_question(session).prompt.lower())
+        session = answer_all(session)
+        plan = require_plan(session)
+        self.assertEqual(plan.title, "Crane Lever")
+        self.assertEqual(plan.activity_pattern_id, "target_aim")
+        self.assertEqual(plan.evidence_tier, "build_backed")
+        self.assertEqual(len(plan.requirements), 5)
+        self.assertEqual(len(plan.steps), 6)
+        self.assertIsNotNone(plan.steps[0].placement)
+        arm = next(
+            item for item in plan.requirements if item.requirement_id == "req-arm"
+        )
+        self.assertIn("set_45401", arm.draw_line)
+        self.assertEqual(render_child(plan, "builder").summary.title.text, "Crane Lever")
+
     def test_free_text_matched_ambiguous_novel(self) -> None:
         matched = apply_action(
             start_session(request()),
