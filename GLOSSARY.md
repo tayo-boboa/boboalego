@@ -40,7 +40,7 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 ## Modes and identity
 
-**Sprout**: The 5–7 mode: audio-first, short answers, picture cards, no links.
+**Sprout**: The 5–7 mode: short text, audio on by default, one action at a time, picture cards, no links.
 
 **Builder**: The 8–12 mode: step detail, vocabulary, explanations.
 
