@@ -1,0 +1,370 @@
+"""Generic target/aim composition from a kit and a recipe.
+
+The recipe supplies the pattern, kit, theme, twist, role map, page range, and
+role fillers. This module builds requirements and steps from the kit artifacts;
+it has no per-game branch.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any, cast
+
+from bioglow.build_lab.content import (
+    Composition,
+    ContentPack,
+    RoleFiller,
+    page_records,
+    part_rows,
+)
+from bioglow.build_lab.resolver import (
+    RequirementSpec,
+    canonical_hash,
+    resolve,
+)
+from bioglow.build_lab.types import (
+    BuildDraft,
+    BuildPlan,
+    Diagnostic,
+    Footprint,
+    InventorySnapshot,
+    LearnerProfile,
+    PlanSession,
+    Provenance,
+    Review,
+    SafetyProfile,
+    SourcedText,
+    Step,
+)
+
+CROPS_PATH = Path(__file__).resolve().parents[3] / "data" / "ontology" / "build-step-crops.json"
+
+
+def _pack_provenance(
+    pack: ContentPack, fragment: str, tier: str = "build_backed"
+) -> Provenance:
+    return Provenance(
+        klass="source_step",
+        source_kind="content_pack",
+        locator={
+            "pack_id": pack.pack_id,
+            "content_version": pack.version,
+            "fragment_id": fragment,
+            "chunk_id": f"{pack.pack_id}#{fragment}",
+            "hash": canonical_hash({"fragment_id": fragment, "version": pack.version}),
+        },
+        review_state="reviewed",
+        approval_state="approved",
+        rights_status="provided",
+        badge="Reviewed",
+        evidence_tier=cast(Any, tier),
+    )
+
+
+def _page_provenance(record: Mapping[str, Any]) -> Provenance:
+    provenance = cast(Mapping[str, Any], record.get("provenance") or {})
+    return Provenance(
+        klass="source_step",
+        source_kind="build_guide",
+        locator={
+            "source_path": provenance.get("guide_path"),
+            "source_pdf": provenance.get("source_pdf"),
+            "pdf_page": provenance.get("pdf_page"),
+            "printed_page": provenance.get("printed_page"),
+            "step_key": str(record.get("step") or ""),
+            "step_id": str(record["record_id"]),
+            "chunk_id": f"{record['record_id']}#semantic",
+            "hash": canonical_hash(record),
+        },
+        review_state=str(record.get("review_state") or "reviewed"),
+        approval_state=str(record.get("approval_state") or "approved"),
+        rights_status=str(record.get("rights_status") or "provided"),
+        badge="Reviewed",
+        evidence_tier="build_backed",
+    )
+
+
+def _crop_for(record_id: str) -> str | None:
+    try:
+        raw = json.loads(CROPS_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    for crop in raw.get("crops", []):
+        if crop.get("record_id") == record_id and crop.get("status") == "ok":
+            return str(crop.get("crop_path"))
+    return None
+
+
+def _row_pages(value: object) -> set[int]:
+    text = str(value or "")
+    if not text or text == "build":
+        return set()
+    if "-" in text:
+        start, end = text.split("-", 1)
+        try:
+            return set(range(int(start), int(end) + 1))
+        except ValueError:
+            return set()
+    try:
+        return {int(text)}
+    except ValueError:
+        return set()
+
+
+def _footprint(name: str | None) -> Footprint | None:
+    if not name:
+        return None
+    import re
+
+    match = re.search(r"(\d+)\s*[x×]\s*(\d+)", name)
+    if not match:
+        return None
+    return Footprint(width=int(match.group(1)), depth=int(match.group(2)))
+
+
+def _filler_spec(
+    filler: RoleFiller, pack: ContentPack
+) -> RequirementSpec:
+    if filler.part_id is None:
+        raise ValueError(f"filler {filler.role} has no part")
+    return RequirementSpec(
+        requirement_id=f"req-filler-{filler.role}",
+        role=filler.role,
+        part_id=filler.part_id,
+        part_name=filler.label,
+        label=filler.label,
+        quantity=filler.quantity,
+        color=filler.color,
+        color_critical=False,
+        footprint=_footprint(filler.label),
+        confidence_band="answer",
+        provenance=(_pack_provenance(pack, f"fill-{filler.role}"),),
+    )
+
+
+def compose_target_aim(
+    composition: Composition,
+    pack: ContentPack,
+    inventory: InventorySnapshot,
+    child: LearnerProfile,
+    draft: BuildDraft,
+) -> BuildPlan:
+    if composition.kit_id is None:
+        raise ValueError(f"composition {composition.composition_id} has no kit")
+    pages = page_records(composition.kit_id)
+    rows = part_rows(composition.kit_id)
+    role_by_part = dict(composition.role_by_part)
+    wanted_pages = set(composition.page_numbers)
+
+    aggregated: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows:
+        if wanted_pages and not (_row_pages(row.get("page")) & wanted_pages):
+            continue
+        part_id = str(row.get("candidate_design_id") or "")
+        if not part_id:
+            continue
+        colour = str(row.get("candidate_colour") or "unknown")
+        entry = aggregated.setdefault(
+            (part_id, colour),
+            {
+                "part_id": part_id,
+                "part_name": str(row.get("candidate_name") or part_id),
+                "quantity": 0,
+                "color": colour.lower().replace(" ", "_"),
+                "confidence": row.get("confidence_band"),
+            },
+        )
+        entry["quantity"] += int(row.get("quantity") or 0)
+
+    reference_page = next(
+        (
+            pages[f"{composition.kit_id}#p{page:03d}"]
+            for page in sorted(wanted_pages)
+            if f"{composition.kit_id}#p{page:03d}" in pages
+        ),
+        None,
+    )
+    if reference_page is None:
+        reference_page = next(iter(pages.values()))
+
+    specs: list[RequirementSpec] = []
+    for index, ((part_id, _colour), entry) in enumerate(
+        sorted(aggregated.items()), start=1
+    ):
+        specs.append(
+            RequirementSpec(
+                requirement_id=f"req-{part_id}-{index}",
+                role=role_by_part.get(part_id, "part"),
+                part_id=part_id,
+                part_name=str(entry["part_name"]),
+                label=f"{entry['quantity']}× {entry['color']} {entry['part_name']}",
+                quantity=int(entry["quantity"]),
+                color=str(entry["color"]),
+                color_critical=False,
+                footprint=_footprint(str(entry["part_name"])),
+                confidence_band=entry["confidence"],
+                provenance=(_page_provenance(reference_page),),
+            )
+        )
+    filler_specs = [
+        _filler_spec(filler, pack)
+        for filler in composition.fillers
+        if filler.kind == "content_pack"
+    ]
+    specs.extend(filler_specs)
+
+    result = resolve(
+        specs,
+        inventory,
+        child,
+        {},
+        (),
+        {},
+        pack.household,
+    )
+
+    steps: list[Step] = []
+    order = 1
+    for page_number in composition.page_numbers:
+        record = pages.get(f"{composition.kit_id}#p{page_number:03d}")
+        if not record:
+            continue
+        instructions = cast(
+            list[str], (record.get("spatial_action") or {}).get("instructions") or []
+        )
+        verification = cast(list[str], record.get("verification") or [])
+        steps.append(
+            Step(
+                step_id=f"{record['record_id']}-step",
+                order=order,
+                phase="base" if order <= 2 else "walls",
+                sub_build=None,
+                instruction=(
+                    instructions[0] if instructions else str(record.get("title") or "")
+                ),
+                action="place",
+                placement=None,
+                placement_text="Follow the picture.",
+                requirement_ids=(),
+                verification=(
+                    verification[0] if verification else "The parts match the picture."
+                ),
+                source_pages=(page_number,),
+                image=_crop_for(str(record["record_id"])),
+                provenance=(_page_provenance(record),),
+            )
+        )
+        order += 1
+    for filler in composition.fillers:
+        if filler.kind != "content_pack" or not filler.instruction:
+            continue
+        steps.append(
+            Step(
+                step_id=f"fill-{filler.role}",
+                order=order,
+                phase="goal",
+                sub_build=None,
+                instruction=filler.instruction,
+                action="place",
+                placement=None,
+                placement_text=None,
+                requirement_ids=(f"req-filler-{filler.role}",),
+                verification=filler.verification or "The part sits where it belongs.",
+                source_pages=(),
+                image=None,
+                provenance=(_pack_provenance(pack, f"fill-{filler.role}"),),
+            )
+        )
+        order += 1
+    steps.append(
+        Step(
+            step_id="test-run",
+            order=order,
+            phase="test",
+            sub_build=None,
+            instruction=composition.test_instruction,
+            action="test",
+            placement=None,
+            placement_text=None,
+            requirement_ids=(),
+            verification=composition.test_verification,
+            source_pages=(),
+            image=None,
+            provenance=(_pack_provenance(pack, "test-run"),),
+        )
+    )
+
+    plan_id = canonical_hash(
+        {
+            "session_number": draft.session_number,
+            "activity_pattern_id": composition.pattern_id,
+            "age_band": draft.age_band,
+            "choice_path": list(draft.choice_path),
+            "content_version": pack.version,
+        }
+    )
+    return BuildPlan(
+        schema_version="1.0",
+        plan_id=plan_id,
+        plan_version=draft.plan_version,
+        content_version=pack.version,
+        purpose=draft.purpose,
+        activity_pattern_id=composition.pattern_id,
+        seed_id=composition.composition_id,
+        age_band=draft.age_band,
+        title=composition.title,
+        summary=SourcedText(
+            text=composition.summary,
+            speech=composition.summary,
+            provenance=(_pack_provenance(pack, f"{composition.composition_id}-summary"),),
+        ),
+        session=PlanSession(
+            session_number=composition.session_number,
+            title=composition.session_title,
+            core_values=composition.core_values,
+        ),
+        goal=SourcedText(
+            text=composition.goal,
+            speech=composition.goal,
+            provenance=(_pack_provenance(pack, f"{composition.composition_id}-goal"),),
+        ),
+        rules=tuple(
+            SourcedText(
+                text=rule,
+                speech=rule,
+                provenance=(_pack_provenance(pack, f"{composition.composition_id}-rules"),),
+            )
+            for rule in composition.rules
+        ),
+        requirements=result.requirements,
+        steps=tuple(steps),
+        allocations=result.allocations,
+        diagnostics=(
+            Diagnostic(
+                symptom="The game does not work yet.",
+                cause="A part is loose or missing.",
+                check="Press the parts together and try again.",
+            ),
+        ),
+        safety=(
+            SafetyProfile(
+                hazards=("small parts",),
+                supervision="coach",
+                mitigations=("No adhesive; keep the model on the table.",),
+                age_floor="sprout",
+            ),
+        ),
+        inventory_snapshot={
+            "snapshot_id": inventory.snapshot_id,
+            "source": inventory.source,
+        },
+        review=Review(
+            review_state="reviewed",
+            approval_state="approved",
+            rights_status="provided",
+            resolutions=result.resolutions,
+        ),
+        evidence_tier=composition.evidence_tier,
+    )
