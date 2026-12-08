@@ -289,8 +289,9 @@ reviewed capability profile drawn from a finite function vocabulary (`lift`,
 `gear`, `pulley`, `sense`). Ranking is capability first, then availability, then
 text overlap. The closest build that maps to an existing composition becomes the
 frame; `describe` adds `nearest_build_id`, `nearest_build_title`, and
-`nearest_build_score` for the coach. If no composition-backed build is close, the
-generic frame fallback remains.
+`nearest_build_score` for the coach. A build needs capability evidence or
+meaningful text overlap before it is used. If no composition-backed build is
+close, the generic frame fallback remains.
 
 `mapping_threshold` and the per-pattern `synonyms` are content-pack fields. The
 default pack declares `0.6`: the winner must hold at least 60% of the matched
