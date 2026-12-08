@@ -142,19 +142,30 @@ allergen that matches a child's profile is hidden for that child.
 
 ## 8. Resolver behaviour
 
-Household is **tier 5**, after main inventory, set 45345, set 45401, and
-supplement substitutes. It is shown **beside** supplement substitutes, not
-instead of them.
+Household is **tier 5** in the source order: after main inventory, set 45345, set
+45401, and supplement substitutes. In the child's view it shares one alternative
+group with supplement substitutes, not a separate list. See the amendment below.
 
-- A candidate row renders as `N available + M from household`, using the same
-  shortfall shape as the other tiers.
+- A candidate row renders its `quantity_hint` (“one tube”), not a stock count.
+  Counted tiers use the “N available + M from &lt;tier&gt;” shape; a household
+  item is never printed as “0 available”.
 - The child chooses. Nothing is swapped silently, and the coach does not confirm.
 - The `requires_coach_confirmation: true` flag on the 127 existing substitution
   edges is **ignored at render time**. It is a legacy field, not a gate.
 - A household option is offered only when its tools are inside the child's band
   floor and its allergens do not match the profile.
+- **Amended by [#94](https://github.com/tayo-boboa/boboalego/issues/94):**
+  household records share one alternative group with supplement substitutes,
+  ordered by relation and stock basis rather than tier-first. See
+  [the tiered materials resolver](t041-materials-resolver.md).
 
 ## 9. Resolver input shape
+
+**Superseded by [#94](https://github.com/tayo-boboa/boboalego/issues/94):** the
+resolver now uses a plan-level `InventorySnapshot` plus one chosen candidate per
+requirement, and household candidates carry a `quantity_hint` rather than a
+count. See [the tiered materials resolver](t041-materials-resolver.md) §3–5. The
+shape below records the earlier per-requirement sketch.
 
 ```json
 {
@@ -171,8 +182,10 @@ instead of them.
 }
 ```
 
-Order is by tier, then by `relation` strength, then by `household_id` for
-determinism.
+Order is by relation strength, then stock basis (`counted` before `household`
+before `unverified`), then kind, then stable ID. This supersedes the earlier
+tier-first ordering; see
+[the tiered materials resolver](t041-materials-resolver.md) §5.2.
 
 ## 10. What this does not decide
 
