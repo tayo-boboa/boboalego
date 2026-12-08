@@ -114488,7 +114488,1847 @@
     },
     {
       "build_id": "catapult",
-      "pages": [],
+      "pages": [
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 1,
+            "printed_page": 15,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** No new pieces on this reference page.\n\n**Building instructions / orientation:**\n\n1. Identify the base: two joined red Technic bricks, green plates, a tall black rectangular block, two upright red Technic supports and four",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p015",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [
+              "press"
+            ],
+            "after_state": "Use this view as the appearance reference for the C3 configuration finished on page 16. The C4 variation later changes the pivot position, not the basic pieces.",
+            "before_state": "Identify the base: two joined red Technic bricks, green plates, a tall black rectangular block, two upright red Technic supports and four yellow round end pieces.",
+            "instructions": [
+              "Identify the base: two joined red Technic bricks, green plates, a tall black rectangular block, two upright red Technic supports and four yellow round end pieces.",
+              "Identify the separate lever: a long red double-width arm, yellow tiles at the pressing end, a widened rectangular cradle with green plates and white end plates at the opposite end.",
+              "The arm pivots on a horizontal axle between the red uprights. In the final photograph the cradle is lower and the yellow pressing end is higher.",
+              "Use this view as the appearance reference for the C3 configuration finished on page 16. The C4 variation later changes the pivot position, not the basic pieces."
+            ],
+            "target_location": [
+              "Identify the separate lever: a long red double-width arm, yellow tiles at the pressing end, a widened rectangular cradle with green plates and white end plates at the opposite end.",
+              "The arm pivots on a horizontal axle between the red uprights. In the final photograph the cradle is lower and the yellow pressing end is higher.",
+              "Use this view as the appearance reference for the C3 configuration finished on page 16. The C4 variation later changes the pivot position, not the basic pieces."
+            ]
+          },
+          "step": null,
+          "title": "C3 finished model overview",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [],
+            "precedence": "human",
+            "visible_components": [],
+            "visual_type": "model",
+            "what_it_shows": "C3 finished model overview"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [
+            {
+              "candidate_colour": "Bright Yellow",
+              "candidate_design_id": "85546",
+              "candidate_name": "V-Belt 33 mm",
+              "confidence": "probable",
+              "confidence_band": "candidate_high",
+              "confidence_score": 0.7,
+              "note": "Set has 2.",
+              "quantity": "1",
+              "scope": "page",
+              "visual_piece": "yellow rubber band"
+            },
+            {
+              "candidate_colour": "Bright Red",
+              "candidate_design_id": "85544",
+              "candidate_name": "V-Belt 24 mm",
+              "confidence": "probable",
+              "confidence_band": "candidate_high",
+              "confidence_score": 0.7,
+              "note": "Set has 2.",
+              "quantity": "1",
+              "scope": "page",
+              "visual_piece": "red rubber band"
+            }
+          ],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 8 Technic brick (7 side holes)",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 2,
+            "printed_page": 16,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Step 1 — Select the first beam\n\n**Pieces needed:** 1 red 1 × 8 Technic brick (7 side holes).\n\n1. Lay the red brick horizontally, studs facing up and side holes facing you.\n2. Keep both ends accessible for the next step.\n\n### Step 2 — Jo",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p016",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Base steps 1–2: Join the lower beams",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 8 Technic brick (7 side holes)"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 8 Technic brick (7 side holes)"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base steps 1–2: Join the lower beams"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "green 2 × 4 plates",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 3,
+            "printed_page": 17,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Step 3 — Add the green platform\n\n**Pieces needed:** 2 green 2 × 4 plates.\n\n1. Place one plate over the first four studs of length of the joined beams, spanning both rows of studs.\n2. Place the other plate directly beside it over the rem",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p017",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "### Step 4 — Add the black block\n\n**Pieces needed:** 1 black tall rectangular 2 × 6-stud block, as pictured (do not replace it with a thin plate)."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p017-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 3,
+                "printed_page": 17,
+                "record_id": "catapult#p017",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": null
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "### Step 4 — Add the black block\n\n**Pieces needed:** 1 black tall rectangular 2 × 6-stud block, as pictured (do not replace it with a thin plate)."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Base steps 3–4: Cover and weight the base",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "green 2 × 4 plates"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "green 2 × 4 plates"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base steps 3–4: Cover and weight the base"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow 1 × 2 smooth tiles",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 4,
+            "printed_page": 18,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Step 5 — Add yellow end tiles\n\n**Pieces needed:** 2 yellow 1 × 2 smooth tiles.\n\n1. Place one tile across the two studs at each short end of the black block's top.\n2. Leave the central studs exposed.\n\n### Step 6 — Add the central red con",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p018",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Base steps 5–6: Prepare the upper support connection",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow 1 × 2 smooth tiles"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow 1 × 2 smooth tiles"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base steps 5–6: Prepare the upper support connection"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "black/gray connector pins",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 5,
+            "printed_page": 19,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Step 7 — Insert mounting pins\n\n**Pieces needed:** 2 black/gray connector pins.\n\n1. On the facing long side, insert one pin halfway into the hole of the red central brick above the black block.\n2. Insert the second into the center hole o",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p019",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Base steps 7–8: Install the first upright",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "black/gray connector pins"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "black/gray connector pins"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base steps 7–8: Install the first upright"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "black/gray connector pins",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 6,
+            "printed_page": 20,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Step 9 — Turn the base and add pins\n\n**Pieces needed:** 2 black/gray connector pins.\n\n1. Rotate the base 180 degrees on the work surface to expose the opposite long side.\n2. Insert one pin in the outward-facing red central brick and one",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p020",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Base steps 9–10: Install the opposite upright",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "black/gray connector pins"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "black/gray connector pins"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base steps 9–10: Install the opposite upright"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "dark 10L Technic cross axles (the source has a 1:1 length template marked 10)",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow thin axle bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow round 2 × 2-stud axle-mount elements",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "gray full-length axle bushes",
+              "quantity": "4",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 7,
+            "printed_page": 21,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:**\n\n- 2 dark 10L Technic cross axles (the source has a 1:1 length template marked 10).\n- 2 yellow thin axle bushes.\n- 2 yellow round 2 × 2-stud axle-mount elements.\n- 4 gray full-length axle bushes.\n\n**Building instructions:",
+            "step": "11"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p021",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Do not force an axle through an occupied pin hole."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p021-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 7,
+                "printed_page": 21,
+                "record_id": "catapult#p021",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "11"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not force an axle through an occupied pin hole."
+            }
+          ],
+          "spatial_action": {
+            "actions": [
+              "insert",
+              "mount",
+              "push",
+              "rotate",
+              "slide"
+            ],
+            "after_state": "Push the axles through until the installed bushes sit just outside the frame and bare shafts project from the opposite side.",
+            "before_state": "Make the first axle assembly: slide a yellow round element onto one end of a 10L axle, with its studded face outward and recessed underside inward toward the remaining shaft.",
+            "instructions": [
+              "Make the first axle assembly: slide a yellow round element onto one end of a 10L axle, with its studded face outward and recessed underside inward toward the remaining shaft.",
+              "Slide a gray full bush onto the free end and move it against the yellow round element.",
+              "Add one yellow thin bush, then a second gray full bush. The order from the outer yellow end toward the free shaft is yellow round element → gray bush → thin yellow bush → gray bush.",
+              "Repeat steps 1–3 using the remaining pieces to make a matching axle assembly.",
+              "Rotate the base as indicated by the original curved arrows, so that the two lower axle openings are visible.",
+              "Insert the free shaft of the first assembly through the endmost usable hole in one lower red beam and out through the matching hole in the other beam. Use the hole near one short end, not the center mounting hole.",
+              "Insert the second axle in the corresponding hole near the opposite short end, from the same side.",
+              "Push the axles through until the installed bushes sit just outside the frame and bare shafts project from the opposite side."
+            ],
+            "target_location": [
+              "Make the first axle assembly: slide a yellow round element onto one end of a 10L axle, with its studded face outward and recessed underside inward toward the remaining shaft.",
+              "Slide a gray full bush onto the free end and move it against the yellow round element."
+            ]
+          },
+          "step": "11",
+          "title": "Base step 11: Assemble and insert both lower axles",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "dark 10L Technic cross axles (the source has a 1:1 length template marked 10)",
+              "yellow thin axle bushes",
+              "yellow round 2 × 2-stud axle-mount elements",
+              "gray full-length axle bushes"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "dark 10L Technic cross axles (the source has a 1:1 length template marked 10)",
+              "yellow thin axle bushes",
+              "yellow round 2 × 2-stud axle-mount elements",
+              "gray full-length axle bushes"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base step 11: Assemble and insert both lower axles"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "gray full axle bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 8,
+            "printed_page": 22,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 gray full axle bushes.\n\n1. Locate the two bare axle ends protruding from the other side of the base.\n2. Slide a gray bush onto each exposed axle until it sits near the outside face of the red base beam.\n3. Leave the rem",
+            "step": "12"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p022",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "12",
+          "title": "Base step 12: Add the inner bushes",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "gray full axle bushes"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "gray full axle bushes"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base step 12: Add the inner bushes"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow round 2 × 2 axle-mount elements",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "gray full bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow thin bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 9,
+            "printed_page": 23,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 yellow round 2 × 2 axle-mount elements; 2 gray full bushes; 2 yellow thin bushes.\n\n1. On each exposed axle, add a thin yellow bush next to the gray bush installed in step 12.\n2. Slide a gray full bush on next.\n3. Attach",
+            "step": "13"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p023",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "13",
+          "title": "Base step 13: Finish the four yellow end pieces",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow round 2 × 2 axle-mount elements",
+              "gray full bushes",
+              "yellow thin bushes"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow round 2 × 2 axle-mount elements",
+              "gray full bushes",
+              "yellow thin bushes"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base step 13: Finish the four yellow end pieces"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "dark 6L cross axle (marked 6 on the 1:1 template)",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "gray full axle bush",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 10,
+            "printed_page": 24,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 dark 6L cross axle (marked 6 on the 1:1 template); 1 gray full axle bush.\n\n1. Slide the gray bush onto one end of the 6L axle.\n2. Insert the bare end into the upper pivot hole of one upright, as shown by the arrow (the ",
+            "step": "14"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p024",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Do not add another bush that is not shown."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p024-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 10,
+                "printed_page": 24,
+                "record_id": "catapult#p024",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "14"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not add another bush that is not shown."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "14",
+          "title": "Base step 14: Prepare the pivot axle",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "dark 6L cross axle (marked 6 on the 1:1 template)",
+              "gray full axle bush"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "dark 6L cross axle (marked 6 on the 1:1 template)",
+              "gray full axle bush"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Base step 14: Prepare the pivot axle"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 16 Technic brick (15 side holes)",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 11,
+            "printed_page": 25,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Lever step 1 — Select the first long beam\n\n**Pieces needed:** 1 red 1 × 16 Technic brick (15 side holes).\n\n1. Place the beam flat with the studs up and side holes facing you. This is a separate assembly, not an addition to the base yet.",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p025",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "The ends do not overlap or extend beyond each other."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p025-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 11,
+                "printed_page": 25,
+                "record_id": "catapult#p025",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": null
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "The ends do not overlap or extend beyond each other."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Lever subassembly steps 1–2: Join the long beams",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 16 Technic brick (15 side holes)"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 16 Technic brick (15 side holes)"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Lever subassembly steps 1–2: Join the long beams"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "black/gray connector pins",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 12,
+            "printed_page": 26,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Lever step 3 — Add side pins\n\n**Pieces needed:** 2 black/gray connector pins.\n\n1. Choose one short end of the joined beams to be the cradle end.\n2. Insert one pin into the outer side hole nearest that end on each side of the double beam",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p026",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Lever steps 3–4: Widen the cradle end",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "black/gray connector pins"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "black/gray connector pins"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Lever steps 3–4: Widen the cradle end"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow 1 × 4 smooth tiles",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "green 2 × 4 plate",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 13,
+            "printed_page": 27,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Lever step 5 — Add the upper plates and tiles\n\n**Pieces needed:** 2 yellow 1 × 4 smooth tiles; 1 green 2 × 4 plate.\n\n1. At the narrow end opposite the cradle, attach the two yellow tiles lengthwise, side by side, starting flush with the",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p027",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Lever steps 5–6: Reinforce both faces of the cradle",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow 1 × 4 smooth tiles",
+              "green 2 × 4 plate"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow 1 × 4 smooth tiles",
+              "green 2 × 4 plate"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Lever steps 5–6: Reinforce both faces of the cradle"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 2 Technic brick",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 14,
+            "printed_page": 28,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "### Lever step 7 — Add the red end connector\n\n**Pieces needed:** 1 red 1 × 2 Technic brick.\n\n1. Flip the lever back so the yellow tiles face up.\n2. Place the red 1 × 2 brick between the two outer rails at the far end of the cradle, across t",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p028",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Lever steps 7–8: Finish the cradle frame",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 2 Technic brick"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 2 Technic brick"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Lever steps 7–8: Finish the cradle frame"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "No additional pieces",
+              "quantity": null,
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "use the base from step 14 and the completed lever",
+              "quantity": null,
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 15,
+            "printed_page": 29,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** No additional pieces; use the base from step 14 and the completed lever.\n\n**Building instructions:**\n\n1. Set the base on the work surface with its two upright supports vertical and the partially inserted pivot axle access",
+            "step": "15"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p029",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Do not try to drive it through a hole occupied by a connector pin."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p029-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 15,
+                "printed_page": 29,
+                "record_id": "catapult#p029",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "15"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not try to drive it through a hole occupied by a connector pin."
+            }
+          ],
+          "spatial_action": {
+            "actions": [
+              "align",
+              "connect",
+              "insert",
+              "seat",
+              "slide"
+            ],
+            "after_state": "Gently rock the empty lever to verify that the axle is the pivot and the lever can move without striking the uprights.",
+            "before_state": "Set the base on the work surface with its two upright supports vertical and the partially inserted pivot axle accessible.",
+            "instructions": [
+              "Set the base on the work surface with its two upright supports vertical and the partially inserted pivot axle accessible.",
+              "Hold the lever horizontally, yellow tiles and green cradle plate facing upward. Lower its narrow double-beam section into the gap between the red uprights.",
+              "Align the open side hole shown in the C3 drawing with the pivot holes of the uprights. The C3 position leaves substantial lengths of lever on both sides of the pivot, with the cradle on one side and the yellow pad on the other.",
+              "Slide the 6L pivot axle across the first upright, through both lever beams, and into the corresponding hole of the opposite upright. Do not try to drive it through a hole occupied by a connector pin.",
+              "Seat the axle as shown by the green arrow, keeping the gray bush outside the first support. The axle end projects slightly beyond the other support in the diagram.",
+              "Gently rock the empty lever to verify that the axle is the pivot and the lever can move without striking the uprights."
+            ],
+            "target_location": [
+              "Set the base on the work surface with its two upright supports vertical and the partially inserted pivot axle accessible.",
+              "Hold the lever horizontally, yellow tiles and green cradle plate facing upward. Lower its narrow double-beam section into the gap between the red uprights.",
+              "Align the open side hole shown in the C3 drawing with the pivot holes of the uprights. The C3 position leaves substantial lengths of lever on both sides of the pivot, with the cradle on one side and the yellow pad on the other.",
+              "Slide the 6L pivot axle across the first upright, through both lever beams, and into the corresponding hole of the opposite upright. Do not try to drive it through a hole occupied by a connector pin."
+            ]
+          },
+          "step": "15",
+          "title": "Main step 15: Mount the C3 lever on the base",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "No additional pieces",
+              "use the base from step 14 and the completed lever"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "No additional pieces",
+              "use the base from step 14 and the completed lever"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 15: Mount the C3 lever on the base"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "black lightweight ring (as pictured)",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 16,
+            "printed_page": 30,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 black lightweight ring (as pictured).\n\n**Building instructions:**\n\n1. Place the ring flat in the green-and-red cradle, between the green inner plate and the white outer crosspiece, as illustrated. It rests on the cradle",
+            "step": "16"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p030",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "It rests on the cradle; do not pin it down.",
+            "Follow the warning pictogram: never direct the model toward a face or launch at a person or animal."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p030-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 16,
+                "printed_page": 30,
+                "record_id": "catapult#p030",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "16"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "It rests on the cradle; do not pin it down."
+            },
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p030-safety-02",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 16,
+                "printed_page": 30,
+                "record_id": "catapult#p030",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "16"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "projectile",
+              "text": "Follow the warning pictogram: never direct the model toward a face or launch at a person or animal."
+            }
+          ],
+          "spatial_action": {
+            "actions": [
+              "place"
+            ],
+            "after_state": "Follow the warning pictogram: never direct the model toward a face or launch at a person or animal.",
+            "before_state": "Place the ring flat in the green-and-red cradle, between the green inner plate and the white outer crosspiece, as illustrated. It rests on the cradle; do not pin it down.",
+            "instructions": [
+              "Place the ring flat in the green-and-red cradle, between the green inner plate and the white outer crosspiece, as illustrated. It rests on the cradle; do not pin it down.",
+              "Confirm the pivot axle is secure and the base sits level.",
+              "Check the motion gently with the cradle empty before putting the ring back in place.",
+              "Follow the warning pictogram: never direct the model toward a face or launch at a person or animal."
+            ],
+            "target_location": [
+              "Place the ring flat in the green-and-red cradle, between the green inner plate and the white outer crosspiece, as illustrated. It rests on the cradle; do not pin it down.",
+              "Follow the warning pictogram: never direct the model toward a face or launch at a person or animal."
+            ]
+          },
+          "step": "16",
+          "title": "Main step 16: Complete C3",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "black lightweight ring (as pictured)"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "black lightweight ring (as pictured)"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 16: Complete C3"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 17,
+            "printed_page": 31,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** No new pieces on this reference page.\n\n**Building instructions / orientation:**\n\n1. Compare C4 to C3: the same base, lever and black ring are reused.\n2. In C4, the pivot is closer to the yellow pressing pad. Consequently ",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p031",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Do not build a second base or dismantle the lever."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p031-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 17,
+                "printed_page": 31,
+                "record_id": "catapult#p031",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": null
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not build a second base or dismantle the lever."
+            }
+          ],
+          "spatial_action": {
+            "actions": [
+              "press"
+            ],
+            "after_state": "Do not build a second base or dismantle the lever. The next page shows how to reconnect the same assemblies at the alternate pivot position.",
+            "before_state": "Compare C4 to C3: the same base, lever and black ring are reused.",
+            "instructions": [
+              "Compare C4 to C3: the same base, lever and black ring are reused.",
+              "In C4, the pivot is closer to the yellow pressing pad. Consequently a shorter section extends beyond the pivot on the yellow side and a longer section extends toward the cradle.",
+              "Do not build a second base or dismantle the lever. The next page shows how to reconnect the same assemblies at the alternate pivot position."
+            ],
+            "target_location": [
+              "In C4, the pivot is closer to the yellow pressing pad. Consequently a shorter section extends beyond the pivot on the yellow side and a longer section extends toward the cradle.",
+              "Do not build a second base or dismantle the lever. The next page shows how to reconnect the same assemblies at the alternate pivot position."
+            ]
+          },
+          "step": null,
+          "title": "C4 alternate model overview",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [],
+            "precedence": "human",
+            "visible_components": [],
+            "visual_type": "model",
+            "what_it_shows": "C4 alternate model overview"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "catapult",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "Existing base, completed lever and black ring",
+              "quantity": null,
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "no new elements required by the diagram",
+              "quantity": null,
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+            "pdf_page": 18,
+            "printed_page": 32,
+            "source_pdf": "catapult-building-instructions.pdf",
+            "span": "**Pieces needed:** Existing base, completed lever and black ring; no new elements required by the diagram.\n\n**Building instructions:**\n\n1. Remove the black ring from the cradle and support the lever with one hand.\n2. Pull the pivot axle out",
+            "step": "1"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "catapult#p032",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Keep the axle straight; do not remove structural pins or force the axle through them.",
+            "Follow the repeated warning pictogram and keep the model pointed away from people and animals."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p032-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 18,
+                "printed_page": 32,
+                "record_id": "catapult#p032",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "1"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Keep the axle straight; do not remove structural pins or force the axle through them."
+            },
+            {
+              "approval_state": "approved",
+              "check_id": "catapult#p032-safety-02",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/catapult-building-guide.md",
+                "pdf_page": 18,
+                "printed_page": 32,
+                "record_id": "catapult#p032",
+                "section": "Safety",
+                "source_pdf": "catapult-building-instructions.pdf",
+                "step": "1"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Follow the repeated warning pictogram and keep the model pointed away from people and animals."
+            }
+          ],
+          "spatial_action": {
+            "actions": [
+              "align",
+              "place",
+              "push",
+              "remove"
+            ],
+            "after_state": "Follow the repeated warning pictogram and keep the model pointed away from people and animals.",
+            "before_state": "Remove the black ring from the cradle and support the lever with one hand.",
+            "instructions": [
+              "Remove the black ring from the cradle and support the lever with one hand.",
+              "Pull the pivot axle outward enough to release the lever from between the uprights. Keep the gray bush with the axle.",
+              "Move the lever lengthwise so the open hole closer to the yellow-tiled end, as shown on page 18, lines up with the upright pivot holes. The yellow pad now sits much nearer the supports than in C3.",
+              "Push the same axle back through the first upright, the aligned lever holes, and the opposite upright. Keep the axle straight; do not remove structural pins or force the axle through them.",
+              "Verify that the lever moves freely and that the longer cradle-side section is unobstructed.",
+              "Place the same black ring back in the cradle, matching the C4 illustration.",
+              "Follow the repeated warning pictogram and keep the model pointed away from people and animals."
+            ],
+            "target_location": [
+              "Move the lever lengthwise so the open hole closer to the yellow-tiled end, as shown on page 18, lines up with the upright pivot holes. The yellow pad now sits much nearer the supports than in C3."
+            ]
+          },
+          "step": "1",
+          "title": "C4 step 1: Reposition the pivot",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "Existing base, completed lever and black ring",
+              "no new elements required by the diagram"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "Existing base, completed lever and black ring",
+              "no new elements required by the diagram"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "C4 step 1: Reposition the pivot"
+          }
+        }
+      ],
       "title": "Catapult"
     },
     {
@@ -115626,7 +117466,2192 @@
     },
     {
       "build_id": "crazy-floors",
-      "pages": [],
+      "pages": [
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 1,
+            "printed_page": 33,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** No new pieces on this reference page.\n\n**Building instructions / orientation:**\n\n1. Identify the long rectangular red frame with white reinforcement plates and green end extensions.\n2. Observe the two white figure platfor",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p033",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [
+              "attach",
+              "route"
+            ],
+            "after_state": "Use the photograph to check the completed D6 assembly at page 22. D7, shown on pages 23–24, reuses the mechanism with a different belt route.",
+            "before_state": "Identify the long rectangular red frame with white reinforcement plates and green end extensions.",
+            "instructions": [
+              "Identify the long rectangular red frame with white reinforcement plates and green end extensions.",
+              "Observe the two white figure platforms at the ends of the frame, each attached to an upright axle by yellow round elements.",
+              "Note the three large gray pulleys along the front: one near each end and one at the center. The central pulley shares its axle with a gray crank and yellow handle.",
+              "The two yellow belts link the center pulley to the end pulleys. Inside the frame, toothed gears transfer rotation from the horizontal pulley axles to the upright platform axles.",
+              "Use the photograph to check the completed D6 assembly at page 22. D7, shown on pages 23–24, reuses the mechanism with a different belt route."
+            ],
+            "target_location": [
+              "Observe the two white figure platforms at the ends of the frame, each attached to an upright axle by yellow round elements.",
+              "Note the three large gray pulleys along the front: one near each end and one at the center. The central pulley shares its axle with a gray crank and yellow handle.",
+              "The two yellow belts link the center pulley to the end pulleys. Inside the frame, toothed gears transfer rotation from the horizontal pulley axles to the upright platform axles.",
+              "Use the photograph to check the completed D6 assembly at page 22. D7, shown on pages 23–24, reuses the mechanism with a different belt route."
+            ]
+          },
+          "step": null,
+          "title": "D6 finished model overview",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [],
+            "precedence": "human",
+            "visible_components": [],
+            "visual_type": "model",
+            "what_it_shows": "D6 finished model overview"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 16 Technic brick (15 side holes)",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 2,
+            "printed_page": 34,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "### Step 1 — Select the first long beam\n\n**Pieces needed:** 1 red 1 × 16 Technic brick (15 side holes).\n\n1. Lay the beam horizontally, studs up. This will be the back lower rail of the frame.\n2. Keep both ends free for the white crosspieces",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p034",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Main steps 1–2: Start the rectangular frame",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 16 Technic brick (15 side holes)"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 16 Technic brick (15 side holes)"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main steps 1–2: Start the rectangular frame"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 16 Technic brick",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 3,
+            "printed_page": 35,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 red 1 × 16 Technic brick.\n\n1. Place the second beam parallel to the first, over the free front ends of the two white plates.\n2. Align the two short ends of the new beam with the corresponding ends of the first beam.\n3. ",
+            "step": "3"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p035",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "3",
+          "title": "Main step 3: Close the lower frame",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 16 Technic brick"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 16 Technic brick"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 3: Close the lower frame"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "green 2 × 4 plates",
+              "quantity": "4",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 4 Technic bricks",
+              "quantity": "4",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 4,
+            "printed_page": 36,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 4 green 2 × 4 plates; 4 red 1 × 4 Technic bricks.\n\n**Build two identical end units:**\n\n1. Lay a green 2 × 4 plate flat. Its four-stud length will span the width of the end unit.\n2. Place two red 1 × 4 Technic bricks paral",
+            "step": "4"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p036",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [
+              "attach",
+              "connect",
+              "fit",
+              "place",
+              "press",
+              "rotate"
+            ],
+            "after_state": "Press the connections down. Verify that the inward rails sit at the same height as the existing red frame.",
+            "before_state": "Lay a green 2 × 4 plate flat. Its four-stud length will span the width of the end unit.",
+            "instructions": [
+              "Lay a green 2 × 4 plate flat. Its four-stud length will span the width of the end unit.",
+              "Place two red 1 × 4 Technic bricks parallel to each other at the two ends of the green plate, with their four-stud lengths perpendicular to the plate's four-stud dimension. Each brick uses two studs of length on the green plate and extends by two studs toward the open end. Leave a gap between the red rails.",
+              "Attach another green 2 × 4 plate across the tops of the outer two-stud portions of the red rails, directly over the first green plate. The inward two-stud portions of the rails remain uncovered.",
+              "Repeat with the remaining two green plates and two red bricks to make a matching unit.",
+              "Fit one at the left end of the rectangular base: the two inward-projecting red rails attach to the exposed studs of the white lower crosspiece, inside the two long red rails. The green sandwich extends outward beyond the frame.",
+              "Fit the other unit at the right end, rotated 180 degrees so its green extension points outward in the opposite direction.",
+              "Press the connections down. Verify that the inward rails sit at the same height as the existing red frame."
+            ],
+            "target_location": [
+              "Place two red 1 × 4 Technic bricks parallel to each other at the two ends of the green plate, with their four-stud lengths perpendicular to the plate's four-stud dimension. Each brick uses two studs of length on the green plate and extends by two studs toward the open end. Leave a gap between the red rails.",
+              "Attach another green 2 × 4 plate across the tops of the outer two-stud portions of the red rails, directly over the first green plate. The inward two-stud portions of the rails remain uncovered.",
+              "Fit one at the left end of the rectangular base: the two inward-projecting red rails attach to the exposed studs of the white lower crosspiece, inside the two long red rails. The green sandwich extends outward beyond the frame.",
+              "Fit the other unit at the right end, rotated 180 degrees so its green extension points outward in the opposite direction.",
+              "Press the connections down. Verify that the inward rails sit at the same height as the existing red frame."
+            ]
+          },
+          "step": "4",
+          "title": "Main step 4: Make and attach two green end extensions",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "green 2 × 4 plates",
+              "red 1 × 4 Technic bricks"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "green 2 × 4 plates",
+              "red 1 × 4 Technic bricks"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 4: Make and attach two green end extensions"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "white 2 × 4 plates",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 5,
+            "printed_page": 37,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "### Step 5 — Add white end plates\n\n**Pieces needed:** 2 white 2 × 4 plates.\n\n1. At each end, locate the exposed inner portions of the short red rails from step 4.\n2. Attach a white plate crosswise across those portions, its four-stud dimens",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p037",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Main steps 5–6: Reinforce the lower frame",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "white 2 × 4 plates"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "white 2 × 4 plates"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main steps 5–6: Reinforce the lower frame"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "green 2 × 2 plates",
+              "quantity": "4",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 6,
+            "printed_page": 38,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "### Step 7 — Add green corner plates\n\n**Pieces needed:** 4 green 2 × 2 plates.\n\n1. At the left end, place one green square plate over the back corner of the white rim and one over the front corner. Each bridges the side rail and adjacent en",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p038",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Do not cover the central axle openings."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "crazy-floors#p038-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+                "pdf_page": 6,
+                "printed_page": 38,
+                "record_id": "crazy-floors#p038",
+                "section": "Safety",
+                "source_pdf": "crazy-floors-building-instructions.pdf",
+                "step": null
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not cover the central axle openings."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Main steps 7–8: Create upper-rail mounting pads",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "green 2 × 2 plates"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "green 2 × 2 plates"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main steps 7–8: Create upper-rail mounting pads"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 16 Technic brick",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 7,
+            "printed_page": 39,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 red 1 × 16 Technic brick.\n\n1. Align this beam above the back lower rail, studs facing up and side holes facing across the frame.\n2. Rest its two ends on the white spacer plates fitted to the back corners in step 8.\n3. P",
+            "step": "9"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p039",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "9",
+          "title": "Main step 9: Add the upper back beam",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 16 Technic brick"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 16 Technic brick"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 9: Add the upper back beam"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "white 1 × 2 plates",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "white 1 × 4 plates",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 8,
+            "printed_page": 40,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 white 1 × 2 plates; 2 white 1 × 4 plates.\n\n1. Cover the first six studs at one end of the upper beam using one 1 × 2 and one 1 × 4 plate, with the 1 × 2 nearest the extreme end.\n2. Repeat at the opposite end in mirror o",
+            "step": "10"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p040",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "10",
+          "title": "Main step 10: Cap the ends of the upper back beam",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "white 1 × 2 plates",
+              "white 1 × 4 plates"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "white 1 × 2 plates",
+              "white 1 × 4 plates"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 10: Cap the ends of the upper back beam"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "dark 8L cross axles (marked 8 on the PDF's 1:1 template)",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 9,
+            "printed_page": 41,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 dark 8L cross axles (marked 8 on the PDF's 1:1 template).\n\n1. Identify the vertical axle opening in the white end structure at the left end, centered across the frame between the green mounting pads.\n2. Insert an 8L axl",
+            "step": "11"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p041",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "11",
+          "title": "Main step 11: Insert the two vertical axles",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "dark 8L cross axles (marked 8 on the PDF's 1:1 template)"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "dark 8L cross axles (marked 8 on the PDF's 1:1 template)"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 11: Insert the two vertical axles"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "large gray crown/bevel gears with raised central hubs and teeth around their edges, as pictured",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 10,
+            "printed_page": 42,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 large gray crown/bevel gears with raised central hubs and teeth around their edges, as pictured.\n\n1. Orient the first gear horizontally, with the raised central hub facing upward as in the yellow side-view inset.\n2. Ali",
+            "step": "12"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p042",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "12",
+          "title": "Main step 12: Fit the large crown gears",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "large gray crown/bevel gears with raised central hubs and teeth around their edges, as pictured"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "large gray crown/bevel gears with raised central hubs and teeth around their edges, as pictured"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 12: Fit the large crown gears"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "red 1 × 16 Technic brick",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 11,
+            "printed_page": 43,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "### Rail step 1 — Select the beam\n\n**Pieces needed:** 1 red 1 × 16 Technic brick.\n\n1. Lay the beam flat, studs up, side holes facing you. Do not attach it to the base yet.\n\n### Rail step 2 — Add the matching white caps\n\n**Pieces needed:** 2",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p043",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Do not attach it to the base yet."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "crazy-floors#p043-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+                "pdf_page": 11,
+                "printed_page": 43,
+                "record_id": "crazy-floors#p043",
+                "section": "Safety",
+                "source_pdf": "crazy-floors-building-instructions.pdf",
+                "step": null
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not attach it to the base yet."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Pulley rail subassembly steps 1–2: Prepare the front upper beam",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "red 1 × 16 Technic brick"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "red 1 × 16 Technic brick"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Pulley rail subassembly steps 1–2: Prepare the front upper beam"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "small dark gray toothed gear",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "short dark cross axle with a stop/flange at one end, as shown",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "large gray grooved pulley",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 12,
+            "printed_page": 44,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "### Rail step 3 — Install the right drive shaft\n\n**Pieces needed:** 1 small dark gray toothed gear; 1 short dark cross axle with a stop/flange at one end, as shown; 1 large gray grooved pulley.\n\n1. Slide the small gear onto the free end of ",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p044",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": null,
+          "title": "Pulley rail steps 3–4: Install end gear-and-pulley shafts",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "small dark gray toothed gear",
+              "short dark cross axle with a stop/flange at one end, as shown",
+              "large gray grooved pulley"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "small dark gray toothed gear",
+              "short dark cross axle with a stop/flange at one end, as shown",
+              "large gray grooved pulley"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Pulley rail steps 3–4: Install end gear-and-pulley shafts"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow thin axle bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 13,
+            "printed_page": 45,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "### Rail step 5 — Fit yellow retaining bushes\n\n**Pieces needed:** 2 yellow thin axle bushes.\n\n1. Slide a yellow bush onto the exposed outer axle of each pulley.\n2. Move each bush against the pulley hub without clamping the pulley tightly ag",
+            "step": "5"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p045",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "5",
+          "title": "Rail step 5 and main step 13: Secure pulleys and attach front rail",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow thin axle bushes"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow thin axle bushes"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Rail step 5 and main step 13: Secure pulleys and attach front rail"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "white 2 × 6 plates with the appropriate vertical axle pass-through openings",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 14,
+            "printed_page": 46,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 white 2 × 6 plates with the appropriate vertical axle pass-through openings.\n\n1. Lower one plate over the left vertical axle, keeping its six-stud dimension across the frame from back rail to front rail.\n2. Align the op",
+            "step": "14"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p046",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "14",
+          "title": "Main step 14: Bridge the upper frame at each end",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "white 2 × 6 plates with the appropriate vertical axle pass-through openings"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "white 2 × 6 plates with the appropriate vertical axle pass-through openings"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 14: Bridge the upper frame at each end"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow thin axle bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 15,
+            "printed_page": 47,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 yellow thin axle bushes.\n\n1. Slide a yellow bush down over the top of the left vertical axle until it reaches the white crosspiece.\n2. Fit the second bush on the right vertical axle in the same way.\n3. Leave enough shaf",
+            "step": "15"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p047",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Check that each shaft still turns and does not lift excessively; do not squeeze the bush hard against the white plate."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "crazy-floors#p047-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+                "pdf_page": 15,
+                "printed_page": 47,
+                "record_id": "crazy-floors#p047",
+                "section": "Safety",
+                "source_pdf": "crazy-floors-building-instructions.pdf",
+                "step": "15"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Check that each shaft still turns and does not lift excessively; do not squeeze the bush hard against the white plate."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "15",
+          "title": "Main step 15: Retain the vertical axles",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow thin axle bushes"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow thin axle bushes"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 15: Retain the vertical axles"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "white 1 × 6 plates",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow 1 × 2 smooth tiles",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 16,
+            "printed_page": 48,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 white 1 × 6 plates; 2 yellow 1 × 2 smooth tiles.\n\n1. Locate the four exposed red studs at the center of each upper rail.\n2. Attach one white 1 × 6 plate crosswise across the front and back rails at the first end of the ",
+            "step": "16"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p048",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "16",
+          "title": "Main step 16: Reinforce the central opening",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "white 1 × 6 plates",
+              "yellow 1 × 2 smooth tiles"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "white 1 × 6 plates",
+              "yellow 1 × 2 smooth tiles"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 16: Reinforce the central opening"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "dark 10L cross axle (marked 10 on the 1:1 template)",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "gray full axle bush",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow thin axle bush",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 17,
+            "printed_page": 49,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 dark 10L cross axle (marked 10 on the 1:1 template); 1 gray full axle bush; 1 yellow thin axle bush.\n\n1. Fit the yellow thin bush onto one end of the 10L axle as shown in the inset.\n2. Slide the gray full bush onto the ",
+            "step": "17"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p049",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "17",
+          "title": "Main step 17: Install the center drive axle",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "dark 10L cross axle (marked 10 on the 1:1 template)",
+              "gray full axle bush",
+              "yellow thin axle bush"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "dark 10L cross axle (marked 10 on the 1:1 template)",
+              "gray full axle bush",
+              "yellow thin axle bush"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 17: Install the center drive axle"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "large gray grooved pulley",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow thin axle bushes",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 18,
+            "printed_page": 50,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 large gray grooved pulley; 2 yellow thin axle bushes.\n\n1. Slide the pulley onto the exposed front end of the center axle, keeping its face parallel to the other two pulleys.\n2. Adjust the pulley so its belt groove lines",
+            "step": "18"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p050",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "18",
+          "title": "Main step 18: Mount the center pulley",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "large gray grooved pulley",
+              "yellow thin axle bushes"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "large gray grooved pulley",
+              "yellow thin axle bushes"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 18: Mount the center pulley"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "short gray crank arm with an axle connection at one end and projecting handle pin at the other",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow cylindrical handle",
+              "quantity": "1",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 19,
+            "printed_page": 51,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 1 short gray crank arm with an axle connection at one end and projecting handle pin at the other; 1 yellow cylindrical handle.\n\n1. Attach the axle-hole end of the gray crank arm to the exposed center drive axle outside th",
+            "step": "19"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p051",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "19",
+          "title": "Main step 19: Fit the hand crank",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "short gray crank arm with an axle connection at one end and projecting handle pin at the other",
+              "yellow cylindrical handle"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "short gray crank arm with an axle connection at one end and projecting handle pin at the other",
+              "yellow cylindrical handle"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 19: Fit the hand crank"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow round 2 × 2 axle-mount elements",
+              "quantity": "4",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "white 2 × 6 plates with suitable axle connection",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 20,
+            "printed_page": 52,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 4 yellow round 2 × 2 axle-mount elements; 2 white 2 × 6 plates with suitable axle connection.\n\n**Make two platform units:**\n\n1. Place one yellow round element with its studded face up.\n2. Attach one end of a white 2 × 6 p",
+            "step": "20"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p052",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "20",
+          "title": "Main step 20: Build and fit both rotating platforms",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow round 2 × 2 axle-mount elements",
+              "white 2 × 6 plates with suitable axle connection"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow round 2 × 2 axle-mount elements",
+              "white 2 × 6 plates with suitable axle connection"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 20: Build and fit both rotating platforms"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "LEGO minifigures (or their separate components). The illustration specifically shows one with red legs, white printed torso with green sleeves, yellow head and orange cap",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            },
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "the other with red legs, orange printed torso, yellow head and brown hair",
+              "quantity": null,
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 21,
+            "printed_page": 53,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 LEGO minifigures (or their separate components). The illustration specifically shows one with red legs, white printed torso with green sleeves, yellow head and orange cap; the other with red legs, orange printed torso, ",
+            "step": "21"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p053",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Rotate the platforms gently by hand to make sure the figures and platforms do not collide with fixed pieces."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "crazy-floors#p053-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+                "pdf_page": 21,
+                "printed_page": 53,
+                "record_id": "crazy-floors#p053",
+                "section": "Safety",
+                "source_pdf": "crazy-floors-building-instructions.pdf",
+                "step": "21"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Rotate the platforms gently by hand to make sure the figures and platforms do not collide with fixed pieces."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "21",
+          "title": "Main step 21: Assemble and place the figures",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "LEGO minifigures (or their separate components). The illustration specifically shows one with red legs, white printed torso with green sleeves, yellow head and orange cap",
+              "the other with red legs, orange printed torso, yellow head and brown hair"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "LEGO minifigures (or their separate components). The illustration specifically shows one with red legs, white printed torso with green sleeves, yellow head and orange cap",
+              "the other with red legs, orange printed torso, yellow head and brown hair"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 21: Assemble and place the figures"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "yellow elastic drive belts, matching the illustrated size",
+              "quantity": "2",
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 22,
+            "printed_page": 54,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** 2 yellow elastic drive belts, matching the illustrated size.\n\n1. Locate the grooves on the three large front pulleys: left, center and right.\n2. Loop the first belt around the left and center pulleys, forming an uncrossed",
+            "step": "22"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p054",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "22",
+          "title": "Main step 22: Install D6 drive belts and check movement",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "yellow elastic drive belts, matching the illustrated size"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "yellow elastic drive belts, matching the illustrated size"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "Main step 22: Install D6 drive belts and check movement"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 23,
+            "printed_page": 55,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** No new pieces on this reference page.\n\n**Building instructions / orientation:**\n\n1. Compare the D7 finished photograph with D6: the red-and-white frame, two vertical gear shafts, yellow platform supports, figures and thre",
+            "step": null
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p055",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [],
+          "safety_checks": [],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "Retain the completed D6 base, the crank and both figures. Refer to the next page for the precise alternate belt arrangement.",
+            "before_state": "Compare the D7 finished photograph with D6: the red-and-white frame, two vertical gear shafts, yellow platform supports, figures and three pulleys are unchanged.",
+            "instructions": [
+              "Compare the D7 finished photograph with D6: the red-and-white frame, two vertical gear shafts, yellow platform supports, figures and three pulleys are unchanged.",
+              "Observe that the yellow belt paths on the pulley side differ. D7 changes the belt arrangement rather than the frame or the gear assemblies.",
+              "Retain the completed D6 base, the crank and both figures. Refer to the next page for the precise alternate belt arrangement."
+            ],
+            "target_location": [
+              "Observe that the yellow belt paths on the pulley side differ. D7 changes the belt arrangement rather than the frame or the gear assemblies."
+            ]
+          },
+          "step": null,
+          "title": "D7 alternate model overview",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [],
+            "precedence": "human",
+            "visible_components": [],
+            "visual_type": "model",
+            "what_it_shows": "D7 alternate model overview"
+          }
+        },
+        {
+          "approval_state": "approved",
+          "build_id": "crazy-floors",
+          "claim_type": "derived",
+          "description_method": "human",
+          "orientation": {
+            "fixed_landmarks": [],
+            "hidden_or_obscured": [],
+            "raw_text": "",
+            "rotation_instruction": [],
+            "view_direction": "",
+            "view_type": "unknown",
+            "visible_faces": []
+          },
+          "part_candidates": [],
+          "pieces_needed": [
+            {
+              "candidate_colour": null,
+              "candidate_design_id": null,
+              "candidate_name": null,
+              "confidence": null,
+              "confidence_band": null,
+              "confidence_score": null,
+              "label": "The completed D6 mechanism and 2 yellow elastic belts of the same type (reuse the existing two if undamaged)",
+              "quantity": null,
+              "unresolved_reason": "no_candidate_match_on_page"
+            }
+          ],
+          "provenance": {
+            "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+            "pdf_page": 24,
+            "printed_page": 56,
+            "source_pdf": "crazy-floors-building-instructions.pdf",
+            "span": "**Pieces needed:** The completed D6 mechanism and 2 yellow elastic belts of the same type (reuse the existing two if undamaged).\n\n1. Stop turning the crank. Remove the two D6 belts carefully from the pulley grooves, without disturbing the s",
+            "step": "1"
+          },
+          "publication": {
+            "allowed": true,
+            "attribution_required": true,
+            "child_facing": true,
+            "clearance_id": "human-verify-rights-clearance-v1",
+            "downloadable": true,
+            "license_status": "owner_cleared",
+            "redistribution_allowed": true
+          },
+          "record_id": "crazy-floors#p056",
+          "record_type": "build_step",
+          "review_state": "reviewed",
+          "rights_status": "provided",
+          "safety": [
+            "Fit one belt around the left and center pulleys in the uncrossed arrangement illustrated: its two runs remain separate and do not intersect between the pulley centers.",
+            "Do not add a second twist or a third belt."
+          ],
+          "safety_checks": [
+            {
+              "approval_state": "approved",
+              "check_id": "crazy-floors#p056-safety-01",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+                "pdf_page": 24,
+                "printed_page": 56,
+                "record_id": "crazy-floors#p056",
+                "section": "Safety",
+                "source_pdf": "crazy-floors-building-instructions.pdf",
+                "step": "1"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Fit one belt around the left and center pulleys in the uncrossed arrangement illustrated: its two runs remain separate and do not intersect between the pulley centers."
+            },
+            {
+              "approval_state": "approved",
+              "check_id": "crazy-floors#p056-safety-02",
+              "citation": {
+                "guide_path": "docs/source/First-Inspires/First-Inspires/Extended-Learning-Resources/lego-education-grades-2-5/human-verify-instructions/crazy-floors-building-guide.md",
+                "pdf_page": 24,
+                "printed_page": 56,
+                "record_id": "crazy-floors#p056",
+                "section": "Safety",
+                "source_pdf": "crazy-floors-building-instructions.pdf",
+                "step": "1"
+              },
+              "claim_type": "safety_note",
+              "coach_only": true,
+              "description_method": "human",
+              "review_state": "reviewed",
+              "rights_status": "provided",
+              "safety_category": "supervision",
+              "text": "Do not add a second twist or a third belt."
+            }
+          ],
+          "spatial_action": {
+            "actions": [],
+            "after_state": "",
+            "before_state": "",
+            "instructions": [],
+            "target_location": []
+          },
+          "step": "1",
+          "title": "D7 step 1: Reconfigure the drive belts",
+          "verification": [],
+          "verification_checks": [],
+          "visual_representation": {
+            "component_roles": [],
+            "derived_comparison": {
+              "policy": "human_guide_supplements_derived_image_description",
+              "status": "not_merged"
+            },
+            "new_components": [
+              "The completed D6 mechanism and 2 yellow elastic belts of the same type (reuse the existing two if undamaged)"
+            ],
+            "precedence": "human",
+            "visible_components": [
+              "The completed D6 mechanism and 2 yellow elastic belts of the same type (reuse the existing two if undamaged)"
+            ],
+            "visual_type": "model",
+            "what_it_shows": "D7 step 1: Reconfigure the drive belts"
+          }
+        }
+      ],
       "title": "Crazy Floors"
     },
     {
@@ -147816,14 +151841,14 @@
   "summary": {
     "builds": 42,
     "inventory_rows": 277,
-    "pages": 978,
+    "pages": 1020,
     "pages_with_orientation": 837,
-    "pages_with_parts": 899,
+    "pages_with_parts": 937,
     "pages_with_verification": 832,
-    "part_candidates": 937,
-    "pieces": 1482,
-    "rights_approved": 978,
-    "safety_checks": 246,
+    "part_candidates": 939,
+    "pieces": 1540,
+    "rights_approved": 1020,
+    "safety_checks": 262,
     "verification_checks": 1400
   },
   "visual_policy": {

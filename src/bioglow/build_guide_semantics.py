@@ -77,7 +77,10 @@ def confidence_band(value: str | None) -> tuple[str | None, float | None]:
     return CONFIDENCE_BANDS.get(str(value).lower(), (None, None))
 
 BOTH_BOOK_B = "45401_BI_BK2_V143_6324972.pdf"
-PAGE_HEADING = re.compile(r"^#{2,3}\s+Page\s+(\d+)\s*[—\-–:]\s*(.*)$", re.M)
+PAGE_HEADING = re.compile(
+    r"^#{2,3}\s+Page\s+(\d+)(?:\s*\(printed page\s+(\d+)\))?\s*[—\-–:]\s*(.*)$",
+    re.M,
+)
 STEP_HEADING = re.compile(r"^###\s+Step\s+(\d+)\s*[—\-–:]\s*(.*)$", re.M)
 BULLET = re.compile(r"^\s*[-*]\s+(.*)$")
 NUMBERED = re.compile(r"^\s*\d+\.\s+(.*)$")
@@ -729,12 +732,16 @@ def _parse_page_guide(spec: BuildSpec, text: str) -> list[dict[str, Any]]:
         page = int(match.group(1))
         if not (spec.guide_page_start <= page <= spec.guide_page_end):
             continue
-        title = match.group(2).strip()
+        title = match.group(3).strip()
         start = match.end()
         end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
         section = text[start:end]
         step_match = re.search(r"Step\s+([0-9.]+)", title, re.I)
-        printed_page = spec.printed_page_start + (page - spec.guide_page_start)
+        printed_page = (
+            int(match.group(2))
+            if match.group(2)
+            else spec.printed_page_start + (page - spec.guide_page_start)
+        )
         records.append(
             _record(
                 spec,
@@ -794,11 +801,15 @@ def _parse_inventory(spec: BuildSpec, text: str) -> list[dict[str, Any]]:
             }
             for quantity, element_id, description in INVENTORY_ROW.findall(section)
         ]
-        printed_page = spec.printed_page_start + (page - spec.guide_page_start)
+        printed_page = (
+            int(match.group(2))
+            if match.group(2)
+            else spec.printed_page_start + (page - spec.guide_page_start)
+        )
         record = _record(
             spec,
             page=page,
-            title=match.group(2).strip(),
+            title=match.group(3).strip(),
             step=None,
             section=section,
             printed_page=printed_page,

@@ -1886,10 +1886,10 @@
   "supplement_semantics": {
     "book2_rows": 277,
     "builds": 42,
-    "page_records": 978,
+    "page_records": 1020,
     "part_rows": 1185,
     "publication_allowed": true,
-    "safety_checks": 246,
+    "safety_checks": 262,
     "substitute_edges": 127,
     "substitute_parts": 30,
     "target_builds": 38,

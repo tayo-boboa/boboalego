@@ -127,7 +127,7 @@ class SupplementIndexTests(unittest.TestCase):
         self.assertGreater(summary["task_chunks"], 0)
         self.assertGreater(summary["tip_chunks"], 0)
         self.assertEqual(summary["build_activity_chunks"], 196)
-        self.assertEqual(summary["build_semantic_chunks"], 992)
+        self.assertEqual(summary["build_semantic_chunks"], 1034)
         self.assertEqual(summary["part_candidate_chunks"], 1185)
         self.assertEqual(summary["part_substitution_chunks"], 30)
         self.assertEqual(summary["total_chunks"], len(self.chunks))
@@ -302,8 +302,8 @@ class SemanticProjectionTests(unittest.TestCase):
         cls.substitution_chunks = build_substitution_chunks(cls.substitutions)
 
     def test_page_chunk_counts_and_identity(self) -> None:
-        self.assertEqual(len(self.page_chunks), 992)
-        self.assertEqual(len({chunk["chunk_id"] for chunk in self.page_chunks}), 992)
+        self.assertEqual(len(self.page_chunks), 1034)
+        self.assertEqual(len({chunk["chunk_id"] for chunk in self.page_chunks}), 1034)
         record_ids = {
             chunk["record_id"]
             for chunk in self.page_chunks
@@ -374,10 +374,10 @@ class StoredManifestTests(unittest.TestCase):
         self.assertEqual(summary["families_indexed"], 61)
         self.assertEqual(summary["lesson_chunks"], 61)
         self.assertEqual(summary["build_activity_chunks"], 196)
-        self.assertEqual(summary["build_semantic_chunks"], 992)
+        self.assertEqual(summary["build_semantic_chunks"], 1034)
         self.assertEqual(summary["part_candidate_chunks"], 1185)
         self.assertEqual(summary["part_substitution_chunks"], 30)
-        self.assertEqual(summary["total_chunks"], 4562)
+        self.assertEqual(summary["total_chunks"], 4604)
         self.assertTrue(summary["sessionless"])
         self.assertTrue(summary["child_facing"])
         self.assertFalse(summary["coach_only"])
@@ -391,7 +391,7 @@ class StoredManifestTests(unittest.TestCase):
             boundaries["rights"], "Every chunk is rights_status=provided."
         )
         self.assertEqual(boundaries["visibility"], "Every chunk is child-facing.")
-        self.assertEqual(len(self.manifest["chunk_ids"]), 4562)
+        self.assertEqual(len(self.manifest["chunk_ids"]), 4604)
 
 
 if __name__ == "__main__":

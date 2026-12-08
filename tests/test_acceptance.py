@@ -89,9 +89,9 @@ class AcceptanceHarnessTests(unittest.TestCase):
         counts = self.report["supplement_semantics"]
         self.assertEqual(counts["builds"], 42)
         self.assertEqual(counts["target_builds"], 38)
-        self.assertEqual(counts["page_records"], 978)
+        self.assertEqual(counts["page_records"], 1020)
         self.assertEqual(counts["verification_checks"], 1400)
-        self.assertEqual(counts["safety_checks"], 246)
+        self.assertEqual(counts["safety_checks"], 262)
         self.assertEqual(counts["part_rows"], 1185)
         self.assertEqual(counts["substitute_edges"], 127)
         self.assertEqual(counts["book2_rows"], 277)

@@ -24,6 +24,9 @@ from bioglow.ingest.embed import Embedder
 
 COLLECTION_NAME = "bioglow_v1"
 FTS_TABLE = "chunk_fts"
+# Chroma rejects an upsert larger than 5461 records in one batch. Leave headroom
+# so the whole corpus can be indexed in one build.
+CHROMA_MAX_BATCH = 5000
 
 # Spec 0002 §6 fields stored as Chroma metadata. ``text`` lives in the Chroma
 # document and FTS text column, not in metadata. ``bbox`` is JSON text because
@@ -222,12 +225,16 @@ class Index:
         if len(vectors) != len(records):
             raise ValueError("embedder returned a different number of vectors than chunks")
 
-        collection.upsert(
-            ids=[str(record["chunk_id"]) for record in records],
-            documents=texts,
-            metadatas=[_chroma_metadata(record) for record in records],
-            embeddings=vectors,
-        )
+        ids = [str(record["chunk_id"]) for record in records]
+        metadatas = [_chroma_metadata(record) for record in records]
+        for start in range(0, len(records), CHROMA_MAX_BATCH):
+            stop = start + CHROMA_MAX_BATCH
+            collection.upsert(
+                ids=ids[start:stop],
+                documents=texts[start:stop],
+                metadatas=metadatas[start:stop],
+                embeddings=vectors[start:stop],
+            )
         with self._db() as connection:
             connection.executemany(
                 f"DELETE FROM {FTS_TABLE} WHERE chunk_id = ?",

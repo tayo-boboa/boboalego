@@ -52,10 +52,10 @@ class PublicationManifestTests(unittest.TestCase):
 
     def test_counts(self) -> None:
         summary = self.manifest["summary"]
-        self.assertEqual(summary["files"], 1087)
+        self.assertEqual(summary["files"], 1319)
         self.assertEqual(summary["guides"], 43)
         self.assertEqual(summary["source_pdfs"], 38)
-        self.assertEqual(summary["page_images"], 782)
+        self.assertEqual(summary["page_images"], 1014)
         self.assertEqual(summary["part_images"], 195)
         self.assertGreater(summary["bytes"], 0)
 
