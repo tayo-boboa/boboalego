@@ -11,6 +11,7 @@ from bioglow.build_lab.content import (
     default_content_pack,
     suggestions,
 )
+from bioglow.build_lab.matching import describe_text
 from bioglow.build_lab.types import (
     AGE_BAND_CHOICES,
     AGE_BAND_TURNS,
@@ -122,43 +123,25 @@ def _choose(session: BuildLabSession, seed: Seed, pack: ContentPack) -> BuildLab
 
 
 def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLabSession:
-    lowered = text.lower()
-    hits = {
-        pattern_id: sum(1 for word in words if word in lowered)
-        for pattern_id, words in pack.synonyms.items()
-    }
-    scored = sorted(hits.items(), key=lambda item: (-item[1], item[0]))
-    best_score = scored[0][1] if scored else 0
-    best = [pattern_id for pattern_id, score in scored if score == best_score and score > 0]
-    if best_score == 0:
-        seed = pack.seed(STORY_SEED if "team" in lowered else A_MAZE_SEED)
+    result = describe_text(text, pack)
+    if result.status == "novel":
+        seed = pack.seed(STORY_SEED if "team" in text.lower() else A_MAZE_SEED)
         chosen = _choose(session, seed, pack)
-        return replace(
-            chosen,
-            describe={
-                "status": "novel",
-                "text": text,
-                "nearest_pattern_id": seed.pattern_id,
-            },
-            extend_text=text,
-        )
-    if len(best) > 1:
+        mapping = result.as_mapping()
+        mapping["nearest_pattern_id"] = seed.pattern_id
+        return replace(chosen, describe=mapping, extend_text=text)
+    if result.status == "ambiguous":
         return replace(
             session,
             state="coach_needed",
             question=None,
-            describe={
-                "status": "ambiguous",
-                "text": text,
-                "matches": [pattern_id for pattern_id, score in scored if score > 0],
-            },
+            describe=result.as_mapping(),
         )
-    seed = pack.seed_for_text(best[0], text)
+    if result.seed_id is None:
+        raise BuildLabError("content_invalid", "matched text has no seed")
+    seed = pack.seed(result.seed_id)
     chosen = _choose(session, seed, pack)
-    return replace(
-        chosen,
-        describe={"status": "matched", "text": text, "pattern_id": seed.pattern_id},
-    )
+    return replace(chosen, describe=result.as_mapping())
 
 
 def _answer(session: BuildLabSession, action: BuildLabAction) -> BuildLabSession:

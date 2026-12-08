@@ -37,7 +37,7 @@ KIT_ROLES: dict[str, frozenset[str]] = {
     ),
     "levers": frozenset({"launcher", "pivot", "base", "load", "token"}),
     "weightlifter": frozenset(
-        {"launcher", "base", "load", "counterweight", "token"}
+        {"launcher", "base", "load", "counterweight", "token", "tower"}
     ),
     "merry-go-round": frozenset({"track", "base", "spinner", "token"}),
     "content-pack": frozenset(
@@ -97,6 +97,7 @@ THEME_KIT_AFFINITY: dict[str, str] = {
     "treehouse": "content-pack",
     "team_model_story": "content-pack",
     "spin_round": "merry-go-round",
+    "rescue_lift": "weightlifter",
 }
 
 

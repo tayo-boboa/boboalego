@@ -218,7 +218,8 @@ def compose_recipe(
         if wanted_pages and not (_row_pages(row.get("page")) & wanted_pages):
             continue
         part_id = str(row.get("candidate_design_id") or "")
-        if not part_id:
+        if not part_id or part_id.startswith("not in "):
+            # The source guide marks an absent part with a sentinel id, not a part.
             continue
         colour = str(row.get("candidate_colour") or "unknown")
         entry = aggregated.setdefault(

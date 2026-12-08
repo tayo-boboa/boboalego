@@ -245,34 +245,49 @@ see and change materials before the final test.
 
 ### 5.6 Free-text mapping
 
-`DescribeGame(text)` runs #142's synonym mapping. It makes no model call and no
-embedding lookup.
+`DescribeGame(text)` runs a local weighted mapper. It makes no model call and no
+embedding lookup. Words are normalised and singularised, a multi-word phrase
+outweighs a single word, and a pattern scores from both its `synonyms` and the
+`keywords` of its compositions. The top pattern's `score` is its share of the
+positive evidence, so a weak or tied match cannot win by one generic word.
 
 ```json
 {
   "status": "matched",
-  "pattern_id": "path_maze",
-  "seed_id": "seed-path-maze-a-maze-ing",
-  "score": 0.72,
+  "pattern_id": "balance_tower",
+  "seed_id": "seed-rescue-lift-session-5",
+  "score": 0.8,
   "matches": [
-    { "pattern_id": "path_maze", "score": 0.72 },
-    { "pattern_id": "relay_race", "score": 0.31 }
+    {
+      "pattern_id": "balance_tower",
+      "title": "Rescue Lift",
+      "score": 8.0,
+      "matched": ["broken", "car", "object", "lift"]
+    },
+    {
+      "pattern_id": "target_aim",
+      "title": "Crane Lever",
+      "score": 2.0,
+      "matched": ["lift"]
+    }
   ],
   "coach_question": null,
-  "nearest_pattern_id": "path_maze"
+  "nearest_pattern_id": "balance_tower"
 }
 ```
 
 | Status | Behaviour |
 |---|---|
 | `matched` | Use `pattern_id` and `seed_id`; start turn 1. |
-| `ambiguous` | Enter `coach_needed`; the coach picks from `matches[]`. |
+| `ambiguous` | Enter `coach_needed`; the coach picks from `matches[]` using `coach_question`. |
 | `novel` | Use `nearest_pattern_id` as the frame; record the child text as a `child_extra` `ExtendIdea`. |
 
 `mapping_threshold` and the per-pattern `synonyms` are content-pack fields. The
-ticket fixes the result shape and the fallback, not the tuning. A content pack
-must declare a threshold; the engine applies no hidden default in production. The
-test fixture declares `0.6`.
+default pack declares `0.6`: the winner must hold at least 60% of the matched
+evidence, otherwise the result is `ambiguous` and names the top two games. A
+content pack must declare a threshold; the engine applies no hidden default in
+production. New compositions contribute their keywords automatically, so the
+synonym list only needs the generic words.
 
 ## 6. Actions
 
