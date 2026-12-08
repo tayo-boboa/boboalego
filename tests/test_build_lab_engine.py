@@ -268,6 +268,28 @@ class SessionTests(unittest.TestCase):
         self.assertIsNotNone(plan.steps[0].placement)
         self.assertEqual(render_child(plan, "builder").summary.title.text, "Treehouse Camp")
 
+    def test_penalty_path_is_target_aim(self) -> None:
+        session = start_session(request(session_number=5))
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "describe_game",
+                text="I want a game where I can kick the ball round a path to hole",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-target-path-penalty")
+        self.assertEqual(session.draft.pattern_id, "target_aim")
+        self.assertIn("hole", require_question(session).prompt.lower())
+        session = answer_all(session)
+        plan = require_plan(session)
+        self.assertEqual(plan.title, "Penalty Path")
+        self.assertEqual(plan.activity_pattern_id, "target_aim")
+        self.assertEqual(len(plan.requirements), 9)
+        self.assertEqual(len(plan.steps), 9)
+        self.assertIn("Kick the ball", plan.steps[-1].instruction)
+        self.assertIn("hole", plan.steps[-1].verification.lower())
+
     def test_crane_with_lever_describes_and_builds(self) -> None:
         session = start_session(request(session_number=5))
         session = apply_action(

@@ -64,7 +64,7 @@ def _default_material_choices(seed: Seed) -> tuple[tuple[str, str], ...]:
 def _question(
     pack: ContentPack, draft: BuildDraft, turn_index: int
 ) -> Question:
-    slots = pack.slots_for(draft.pattern_id, draft.age_band)
+    slots = pack.slots_for(draft.seed_id, draft.age_band)
     if turn_index < 1 or turn_index > len(slots):
         raise BuildLabError("invalid_action", "turn is outside the session")
     slot = slots[turn_index - 1]
@@ -153,7 +153,7 @@ def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLa
                 "matches": [pattern_id for pattern_id, score in scored if score > 0],
             },
         )
-    seed = pack.seed_for_pattern(best[0])
+    seed = pack.seed_for_text(best[0], text)
     chosen = _choose(session, seed, pack)
     return replace(
         chosen,

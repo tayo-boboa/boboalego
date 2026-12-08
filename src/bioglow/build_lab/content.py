@@ -45,6 +45,7 @@ class Seed:
     kit_id: str | None
     theme: str
     build_backed: bool
+    keywords: tuple[str, ...] = ()
     age_fit: tuple[AgeBand, ...] = ("sprout", "builder", "innovator")
 
 
@@ -95,10 +96,22 @@ class ContentPack:
                 return seed
         raise KeyError(pattern_id)
 
-    def slots_for(self, pattern_id: str, band: AgeBand) -> tuple[Slot, ...]:
-        if pattern_id not in self.slots:
+    def seed_for_text(self, pattern_id: str, text: str) -> Seed:
+        candidates = [
+            seed for seed in self.seeds if seed.pattern_id == pattern_id
+        ]
+        if not candidates:
             raise KeyError(pattern_id)
-        slots = self.slots[pattern_id]
+        lowered = text.lower()
+        return max(
+            candidates,
+            key=lambda seed: sum(1 for word in seed.keywords if word in lowered),
+        )
+
+    def slots_for(self, seed_id: str, band: AgeBand) -> tuple[Slot, ...]:
+        if seed_id not in self.slots:
+            raise KeyError(seed_id)
+        slots = self.slots[seed_id]
         turns = AGE_BAND_TURNS[band]
         if turns == 3:
             # The three-turn band drops the notice turn and keeps the test turn.
@@ -377,6 +390,36 @@ def _target_slots(prefix: str) -> tuple[Slot, ...]:
     )
 
 
+def _penalty_slots(prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick where the hole goes.",
+            ("A near hole", "A far hole", "A corner hole"),
+        ),
+        Slot(
+            f"{prefix}:choose",
+            "Pick the path.",
+            ("A straight path", "A zigzag path", "A loop path"),
+        ),
+        Slot(
+            f"{prefix}:make",
+            "Add one thing.",
+            ("Keep it", "Add a wall", "Add a gate"),
+        ),
+        Slot(
+            f"{prefix}:test",
+            "Kick it.",
+            ("Kick once", "Try again", "Explain it"),
+        ),
+        Slot(
+            f"{prefix}:explain",
+            "Say why it worked.",
+            ("The path is clear", "The hole is wide", "The ball is round"),
+        ),
+    )
+
+
 def _story_slots(prefix: str) -> tuple[Slot, ...]:
     return (
         Slot(
@@ -413,6 +456,7 @@ def default_content_pack() -> ContentPack:
                 kit_id="a-maze-ing",
                 theme="Rainforest rescue",
                 build_backed=True,
+                keywords=("maze", "path", "rescue", "labyrinth"),
             ),
             Seed(
                 seed_id="seed-treehouse-session-4",
@@ -431,6 +475,7 @@ def default_content_pack() -> ContentPack:
                 kit_id=None,
                 theme="Treehouse camp",
                 build_backed=False,
+                keywords=("treehouse", "tree house", "tower", "balance"),
             ),
             Seed(
                 seed_id="seed-crane-lever-session-5",
@@ -452,6 +497,29 @@ def default_content_pack() -> ContentPack:
                 kit_id=None,
                 theme="Crane and lever",
                 build_backed=True,
+                keywords=("crane", "lever", "lift"),
+            ),
+            Seed(
+                seed_id="seed-target-path-penalty",
+                pattern_id="target_aim",
+                title="Penalty Path",
+                summary="Kick the ball around the path and into the hole.",
+                goal=(
+                    "Kick the ball along the path, stay inside the walls, "
+                    "and get the ball into the hole."
+                ),
+                rules=(
+                    "Choose where the hole goes.",
+                    "Kick the ball along the path.",
+                    "Stay inside the walls.",
+                    "The game ends when the ball drops into the hole.",
+                ),
+                session_number=5,
+                evidence_tier="build_backed",
+                kit_id="a-maze-ing",
+                theme="Penalty path",
+                build_backed=True,
+                keywords=("penalty", "ball", "kick", "hole", "football", "goal"),
             ),
             Seed(
                 seed_id="seed-story-session-8-team-model",
@@ -469,19 +537,34 @@ def default_content_pack() -> ContentPack:
                 kit_id=None,
                 theme="Team model story",
                 build_backed=False,
+                keywords=("story", "role-play", "team model", "poster"),
             ),
         ),
         slots={
-            "path_maze": _slots("path_maze", "maze"),
-            "balance_tower": _treehouse_slots("tower"),
-            "target_aim": _target_slots("crane"),
-            "story_roleplay": _story_slots("story"),
+            "seed-path-maze-a-maze-ing": _slots("path_maze", "maze"),
+            "seed-treehouse-session-4": _treehouse_slots("tower"),
+            "seed-crane-lever-session-5": _target_slots("crane"),
+            "seed-target-path-penalty": _penalty_slots("penalty"),
+            "seed-story-session-8-team-model": _story_slots("story"),
         },
         household=household_records(),
         synonyms={
             "path_maze": ("maze", "path", "labyrinth", "rescue"),
             "balance_tower": ("treehouse", "tree house", "tower", "balance", "platform"),
-            "target_aim": ("crane", "lever", "lift", "launch", "target", "aim", "drop"),
+            "target_aim": (
+                "crane",
+                "lever",
+                "lift",
+                "launch",
+                "target",
+                "aim",
+                "drop",
+                "penalty",
+                "ball",
+                "kick",
+                "hole",
+                "football",
+            ),
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
     )

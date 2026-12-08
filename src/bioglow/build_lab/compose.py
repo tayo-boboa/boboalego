@@ -1086,6 +1086,32 @@ def _compose_crane(
     )
 
 
+def _compose_penalty(
+    pack: ContentPack,
+    seed_id: str,
+    inventory: InventorySnapshot,
+    child: LearnerProfile,
+    draft: BuildDraft,
+) -> BuildPlan:
+    plan = _compose_a_maze(pack, seed_id, inventory, child, draft, {})
+    steps = []
+    for step in plan.steps:
+        if step.step_id == "test-run":
+            steps.append(
+                replace(
+                    step,
+                    instruction=(
+                        "Kick the ball around the path and into the hole "
+                        "without crossing a wall."
+                    ),
+                    verification="The ball drops into the hole.",
+                )
+            )
+        else:
+            steps.append(step)
+    return replace(plan, steps=tuple(steps))
+
+
 def compose_plan(session: BuildLabSession) -> BuildPlan:
     pack = default_content_pack()
     seed = pack.seed(session.draft.seed_id)
@@ -1110,6 +1136,14 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
         )
     elif seed.seed_id == "seed-crane-lever-session-5":
         plan = _compose_crane(
+            pack,
+            seed.seed_id,
+            inventory,
+            child,
+            session.draft,
+        )
+    elif seed.seed_id == "seed-target-path-penalty":
+        plan = _compose_penalty(
             pack,
             seed.seed_id,
             inventory,
