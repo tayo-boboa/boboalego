@@ -1,4 +1,4 @@
-"""Index the grades 2-5 supplementary corpus as coach-only chunks.
+"""Index the grades 2-5 supplementary corpus as reviewed, child-facing chunks.
 
 The teacher Markdown is the canonical text. Each new family yields lesson,
 phase, task, and tip chunks. Every derived supplementary build page from the
@@ -386,7 +386,6 @@ def build_activity_chunks(
                 "Part counts: "
                 + (", ".join(record.get("part_count_tokens") or []) or "none stated"),
                 f"Parts unknown: {record['parts_unknown_reason']}",
-                f"Review: {record['review_state']}; rights: {record['rights_status']}",
             ]
         )
         chunks.append(
@@ -430,7 +429,7 @@ def _join_values(values: list[str], limit: int = 8) -> str:
 
 
 def build_semantic_page_chunks(pages: dict[str, Any]) -> list[dict[str, Any]]:
-    """One coach-only semantic chunk per human-verify page or step record."""
+    """One semantic chunk per human-verify page or step record."""
     chunks: list[dict[str, Any]] = []
     for build in pages.get("builds", []):
         build_id = str(build["build_id"])
@@ -504,11 +503,7 @@ def build_semantic_page_chunks(pages: dict[str, Any]) -> list[dict[str, Any]]:
                         ]
                     )
                 )
-            lines.append(
-                f"Claim: {record.get('claim_type')}; "
-                f"review: {record.get('review_state')}; "
-                f"rights: {record.get('rights_status')}; coach-only"
-            )
+            lines.append(f"Claim: {record.get('claim_type')}")
             text = "\n".join(line for line in lines if line.strip())
             pieces_text = split_text(text)
             for index, piece in enumerate(pieces_text, start=1):
@@ -543,7 +538,7 @@ def build_semantic_page_chunks(pages: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def build_part_candidate_chunks(parts: dict[str, Any]) -> list[dict[str, Any]]:
-    """One coach-only chunk per normalized part-candidate row."""
+    """One chunk per normalized part-candidate row."""
     chunks: list[dict[str, Any]] = []
     counters: dict[str, int] = defaultdict(int)
     for row in parts.get("rows", []):
@@ -568,10 +563,6 @@ def build_part_candidate_chunks(parts: dict[str, Any]) -> list[dict[str, Any]]:
                     f"({row.get('confidence_band')}, {row.get('confidence_score')})"
                 ),
                 f"Note: {row.get('note') or 'none'}",
-                (
-                    f"Review: {row.get('review_state')}; "
-                    f"rights: {row.get('rights_status')}; coach-only"
-                ),
             ]
         )
         chunks.append(
@@ -601,7 +592,7 @@ def build_part_candidate_chunks(parts: dict[str, Any]) -> list[dict[str, Any]]:
 def build_substitution_chunks(
     substitutions: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """One coach-only chunk per part card, grouped by substitute relation."""
+    """One chunk per part card, grouped by substitute relation."""
     chunks: list[dict[str, Any]] = []
     relation_order = (
         "function_preserving",
@@ -644,15 +635,9 @@ def build_substitution_chunks(
                 lines.append(
                     f"{relation_labels[relation]}: {_join_values(options)}"
                 )
-        lines.extend(
-            [
-                "A coach must confirm the substitute. No substitution is "
-                "automatic; fit, function, and rights are not approved.",
-                (
-                    f"Review: {card.get('review_state')}; "
-                    f"rights: {card.get('rights_status')}; coach-only"
-                ),
-            ]
+        lines.append(
+            "The child chooses a substitute. No coach confirmation is "
+            "required. Fit and function are described by the relation."
         )
         text = "\n".join(lines)
         pieces = split_text(text)

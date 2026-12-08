@@ -163,6 +163,18 @@ class SupplementIndexTests(unittest.TestCase):
             self.assertNotIn("http", chunk["text"])
             self.assertNotIn("![", chunk["text"])
 
+    def test_chunk_text_does_not_contradict_structured_fields(self) -> None:
+        for chunk in self.chunks:
+            text = chunk["text"]
+            if chunk["review_state"] == "reviewed":
+                self.assertNotIn("needs_review", text, chunk["chunk_id"])
+            if chunk["rights_status"] == "provided":
+                self.assertNotIn("rights: pending", text, chunk["chunk_id"])
+            if chunk["visibility"] == "kid":
+                self.assertNotIn("coach-only", text, chunk["chunk_id"])
+            if chunk["supplement_kind"] == "part_substitution":
+                self.assertNotIn("not approved", text, chunk["chunk_id"])
+
     def test_chunk_ids_and_texts_are_unique(self) -> None:
         ids = [chunk["chunk_id"] for chunk in self.chunks]
         texts = [chunk["text"] for chunk in self.chunks]
@@ -323,18 +335,23 @@ class SemanticProjectionTests(unittest.TestCase):
         for chunk in self.part_chunks:
             self.assertEqual(chunk["supplement_kind"], "part_candidate")
             self.assertTrue(chunk["build_id"])
-            self.assertIn("Review: reviewed", chunk["text"])
+            self.assertNotIn("coach-only", chunk["text"])
+            self.assertNotIn("needs_review", chunk["text"])
+            self.assertNotIn("rights: pending", chunk["text"])
 
-    def test_substitution_chunks_are_coach_gated(self) -> None:
+    def test_substitution_chunks_are_child_choosable(self) -> None:
         self.assertEqual(len(self.substitution_chunks), 30)
         self.assertEqual(
             len({chunk["chunk_id"] for chunk in self.substitution_chunks}), 30
         )
         for chunk in self.substitution_chunks:
             self.assertEqual(chunk["supplement_kind"], "part_substitution")
-            self.assertIn("coach must confirm", chunk["text"])
-            self.assertIn("No substitution is automatic", chunk["text"])
+            self.assertIn("The child chooses a substitute", chunk["text"])
+            self.assertIn("No coach confirmation is required", chunk["text"])
             self.assertIn("Curriculum parts first", chunk["text"])
+            self.assertNotIn("coach must confirm", chunk["text"])
+            self.assertNotIn("not approved", chunk["text"])
+            self.assertNotIn("coach-only", chunk["text"])
 
     def test_semantic_chunks_are_child_facing_and_cleared(self) -> None:
         for chunk in (
