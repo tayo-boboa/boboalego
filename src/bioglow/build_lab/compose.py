@@ -30,6 +30,7 @@ from bioglow.build_lab.resolver import (
 )
 from bioglow.build_lab.types import (
     BuildDraft,
+    BuildLabError,
     BuildLabSession,
     BuildPlan,
     Diagnostic,
@@ -1117,7 +1118,29 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
     seed = pack.seed(session.draft.seed_id)
     inventory = session.request.inventory
     child = session.request.learner
-    if seed.seed_id == "seed-path-maze-a-maze-ing":
+    composition = next(
+        (
+            item
+            for item in pack.compositions
+            if item.composition_id == seed.seed_id
+        ),
+        None,
+    )
+    if composition is not None:
+        if composition.pattern_id == "target_aim" and composition.kit_id == "a-maze-ing":
+            plan = _compose_penalty(
+                pack,
+                seed.seed_id,
+                inventory,
+                child,
+                session.draft,
+            )
+        else:
+            raise BuildLabError(
+                "content_missing",
+                f"no composer for composition {composition.composition_id}",
+            )
+    elif seed.seed_id == "seed-path-maze-a-maze-ing":
         plan = _compose_a_maze(
             pack,
             seed.seed_id,
@@ -1136,14 +1159,6 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
         )
     elif seed.seed_id == "seed-crane-lever-session-5":
         plan = _compose_crane(
-            pack,
-            seed.seed_id,
-            inventory,
-            child,
-            session.draft,
-        )
-    elif seed.seed_id == "seed-target-path-penalty":
-        plan = _compose_penalty(
             pack,
             seed.seed_id,
             inventory,

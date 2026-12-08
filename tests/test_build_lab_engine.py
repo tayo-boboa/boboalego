@@ -28,7 +28,10 @@ from bioglow.build_lab import (  # noqa: E402
     render_coach,
     start_session,
 )
-from bioglow.build_lab.content import inventory_from_availability  # noqa: E402
+from bioglow.build_lab.content import (  # noqa: E402
+    default_content_pack,
+    inventory_from_availability,
+)
 from bioglow.build_lab.rationale import (  # noqa: E402
     rationale_coverage,
     rationale_for_step,
@@ -452,6 +455,26 @@ class PlanViewTests(unittest.TestCase):
             apply_text_overlay(child, invalid).summary.title.text,
             child.summary.title.text,
         )
+
+
+class CompositionTests(unittest.TestCase):
+    def test_penalty_path_is_composed_from_pattern_kit_theme_twist(self) -> None:
+        pack = default_content_pack()
+        self.assertFalse(
+            any(seed.seed_id == "seed-target-path-penalty" for seed in pack.seeds)
+        )
+        composition = next(
+            item
+            for item in pack.compositions
+            if item.composition_id == "seed-target-path-penalty"
+        )
+        self.assertEqual(composition.pattern_id, "target_aim")
+        self.assertEqual(composition.kit_id, "a-maze-ing")
+        self.assertEqual(composition.theme_id, "penalty")
+        self.assertEqual(composition.twist_id, "ball_to_hole")
+        seed = pack.seed("seed-target-path-penalty")
+        self.assertEqual(seed.title, "Penalty Path")
+        self.assertEqual(seed.pattern_id, "target_aim")
 
 
 class RationaleTests(unittest.TestCase):
