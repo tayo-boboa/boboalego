@@ -21,6 +21,7 @@ from bioglow.build_lab.content import (
     page_records,
     part_rows,
 )
+from bioglow.build_lab.kits import select_kit
 from bioglow.build_lab.resolver import (
     RequirementSpec,
     canonical_hash,
@@ -154,10 +155,11 @@ def compose_recipe(
     draft: BuildDraft,
     choices: Mapping[str, str] | None = None,
 ) -> BuildPlan:
-    if composition.kit_id is None:
-        raise ValueError(f"composition {composition.composition_id} has no kit")
-    pages = page_records(composition.kit_id)
-    rows = part_rows(composition.kit_id)
+    kit_id = select_kit(
+        composition.pattern_id, composition.theme_id, composition.kit_id
+    )
+    pages = page_records(kit_id) if kit_id != "content-pack" else {}
+    rows = part_rows(kit_id) if kit_id != "content-pack" else []
     role_by_part = dict(composition.role_by_part)
     wanted_pages = set(composition.page_numbers)
 
@@ -183,13 +185,13 @@ def compose_recipe(
 
     reference_page = next(
         (
-            pages[f"{composition.kit_id}#p{page:03d}"]
+            pages[f"{kit_id}#p{page:03d}"]
             for page in sorted(wanted_pages)
-            if f"{composition.kit_id}#p{page:03d}" in pages
+            if f"{kit_id}#p{page:03d}" in pages
         ),
         None,
     )
-    if reference_page is None:
+    if reference_page is None and pages:
         reference_page = next(iter(pages.values()))
 
     specs: list[RequirementSpec] = []
@@ -208,7 +210,11 @@ def compose_recipe(
                 color_critical=False,
                 footprint=_footprint(str(entry["part_name"])),
                 confidence_band=entry["confidence"],
-                provenance=(_page_provenance(reference_page),),
+                provenance=(
+                    (_page_provenance(reference_page),)
+                    if reference_page is not None
+                    else (_pack_provenance(pack, f"part-{part_id}"),)
+                ),
             )
         )
     filler_specs = [
@@ -231,7 +237,7 @@ def compose_recipe(
     steps: list[Step] = []
     order = 1
     for page_number in composition.page_numbers:
-        record = pages.get(f"{composition.kit_id}#p{page_number:03d}")
+        record = pages.get(f"{kit_id}#p{page_number:03d}")
         if not record:
             continue
         instructions = cast(
@@ -271,7 +277,7 @@ def compose_recipe(
                 sub_build=None,
                 instruction=filler.instruction,
                 action="place",
-                placement=None,
+                placement=filler.placement,
                 placement_text=None,
                 requirement_ids=(f"req-filler-{filler.role}",),
                 verification=filler.verification or "The part sits where it belongs.",

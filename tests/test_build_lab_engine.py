@@ -32,7 +32,7 @@ from bioglow.build_lab.content import (  # noqa: E402
     default_content_pack,
     inventory_from_availability,
 )
-from bioglow.build_lab.kits import rank_kits, score_kit  # noqa: E402
+from bioglow.build_lab.kits import rank_kits, score_kit, select_kit  # noqa: E402
 from bioglow.build_lab.rationale import (  # noqa: E402
     rationale_coverage,
     rationale_for_step,
@@ -478,7 +478,11 @@ class CompositionTests(unittest.TestCase):
             if item.composition_id == "seed-target-path-penalty"
         )
         self.assertEqual(composition.pattern_id, "target_aim")
-        self.assertEqual(composition.kit_id, "a-maze-ing")
+        self.assertIsNone(composition.kit_id)
+        self.assertEqual(
+            select_kit(composition.pattern_id, composition.theme_id),
+            "a-maze-ing",
+        )
         self.assertEqual(composition.theme_id, "penalty")
         self.assertEqual(composition.twist_id, "ball_to_hole")
         seed = pack.seed("seed-target-path-penalty")
@@ -494,7 +498,8 @@ class CompositionTests(unittest.TestCase):
             if item.composition_id == "seed-crane-lever-session-5"
         )
         self.assertEqual(crane.pattern_id, "target_aim")
-        self.assertEqual(crane.kit_id, "levers")
+        self.assertIsNone(crane.kit_id)
+        self.assertEqual(select_kit(crane.pattern_id, crane.theme_id), "levers")
         self.assertEqual(crane.theme_id, "crane")
         self.assertEqual(crane.twist_id, "lever_lift")
         self.assertEqual(pack.seed("seed-crane-lever-session-5").title, "Crane Lever")
