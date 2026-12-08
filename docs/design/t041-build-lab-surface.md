@@ -290,7 +290,11 @@ reviewed capability profile drawn from a finite function vocabulary (`lift`,
 text overlap. The closest build that maps to an existing composition becomes the
 frame; `describe` adds `nearest_build_id`, `nearest_build_title`, and
 `nearest_build_score` for the coach. A build needs capability evidence or
-meaningful text overlap before it is used.
+meaningful text overlap before it is used. It also needs its part rows and at
+least half of those parts available after substitutions; an incomplete build is
+skipped in favour of the next eligible build. A named build that is short of
+parts falls back to a similar build, and the child's wording is kept as an
+extra.
 
 When the text names a build that has no authored composition, the engine uses
 that build's own **build case**: the `build_case` pattern wraps the source pages

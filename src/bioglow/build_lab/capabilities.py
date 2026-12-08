@@ -149,6 +149,7 @@ BUILD_CAPABILITIES: Mapping[str, frozenset[str]] = {
 
 MIN_SCORE = 0.20
 MIN_TEXT_SCORE = 0.25
+MIN_AVAILABILITY = 0.50
 _NUMBER = re.compile(r"\d+")
 _STOPWORDS = frozenset(
     {
@@ -213,6 +214,7 @@ class BuildMatch:
     availability: float
     matched_capabilities: tuple[str, ...]
     missing_parts: tuple[str, ...]
+    part_count: int
 
     @property
     def buildable(self) -> bool:
@@ -348,6 +350,7 @@ def rank_builds(
                     sorted(query_capabilities & profile.capabilities)
                 ),
                 missing_parts=missing,
+                part_count=len(profile.required_parts),
             )
         )
 
@@ -393,6 +396,8 @@ def specific_build_match(
     if not query:
         return None
     for match in rank_builds(text, inventory=inventory, index=index):
+        if match.part_count == 0:
+            continue
         title_tokens = {
             token for token in tokens(match.title) if token not in _STOPWORDS
         }
@@ -404,6 +409,18 @@ def specific_build_match(
         if coverage == 1.0 or (coverage >= 0.5 and distinctive):
             return match
     return None
+
+
+def preferred_build_match(
+    text: str,
+    *,
+    inventory: InventorySnapshot | None = None,
+    index: BuildIndex | None = None,
+) -> BuildMatch | None:
+    named = specific_build_match(text, inventory=inventory, index=index)
+    if named is not None and named.availability >= MIN_AVAILABILITY:
+        return named
+    return best_build_match(text, inventory=inventory, index=index)
 
 
 def authored_composition_for_build(
@@ -422,10 +439,20 @@ def nearest_composition(
     *,
     index: BuildIndex | None = None,
 ) -> tuple[Composition | None, BuildMatch | None]:
-    match = best_build_match(text, inventory=inventory, index=index)
-    if match is None:
-        return None, None
-    return authored_composition_for_build(pack, match.build_id), match
+    ranked = rank_builds(text, inventory=inventory, index=index)
+    for match in ranked:
+        if match.score < MIN_SCORE:
+            break
+        if match.capability_score <= 0 and match.text_score < MIN_TEXT_SCORE:
+            break
+        if match.availability < MIN_AVAILABILITY:
+            continue
+        composition = authored_composition_for_build(pack, match.build_id)
+        if composition is not None:
+            return composition, match
+        if match.part_count > 0:
+            return None, match
+    return None, None
 
 
 def _best_match(ranked: tuple[BuildMatch, ...]) -> BuildMatch | None:
@@ -434,6 +461,10 @@ def _best_match(ranked: tuple[BuildMatch, ...]) -> BuildMatch | None:
             break
         if match.capability_score <= 0 and match.text_score < MIN_TEXT_SCORE:
             break
+        if match.part_count == 0:
+            continue
+        if match.availability < MIN_AVAILABILITY:
+            continue
         return match
     return None
 

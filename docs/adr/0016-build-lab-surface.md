@@ -106,7 +106,10 @@ noun.
 A build case is not generated geometry. It is the authored guide played under
 the normal four-turn shape. That keeps the plan source-backed while letting the
 corpus grow beyond the hand-written compositions. A build case must still pass
-the usual part resolution and safety checks.
+the usual part resolution and safety checks. Corpus selection also requires the
+build to have part rows and at least half of those parts available after
+substitutions; an incomplete named build falls back to a similar build, with the
+child's wording kept as an `Extra`.
 
 ### Two typed views
 
