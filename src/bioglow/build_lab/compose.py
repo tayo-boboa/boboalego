@@ -29,6 +29,7 @@ from bioglow.build_lab.resolver import (
     canonical_hash,
     resolve,
 )
+from bioglow.build_lab.target_aim import compose_target_aim
 from bioglow.build_lab.types import (
     BuildDraft,
     BuildLabError,
@@ -1377,22 +1378,10 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
         None,
     )
     if composition is not None:
-        if (
-            composition.pattern_id == "target_aim"
-            and composition.kit_id == "a-maze-ing"
-            and composition.twist_id == "ball_to_hole"
-        ):
-            plan = _compose_penalty(
+        if composition.pattern_id == "target_aim":
+            plan = compose_target_aim(
+                composition,
                 pack,
-                seed.seed_id,
-                inventory,
-                child,
-                session.draft,
-            )
-        elif composition.twist_id == "lever_lift":
-            plan = _compose_crane_levers(
-                pack,
-                seed.seed_id,
                 inventory,
                 child,
                 session.draft,

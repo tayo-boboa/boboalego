@@ -50,6 +50,18 @@ class Seed:
 
 
 @dataclass(frozen=True)
+class RoleFiller:
+    role: str
+    kind: str
+    part_id: str | None = None
+    label: str = ""
+    quantity: int = 1
+    color: str | None = None
+    instruction: str | None = None
+    verification: str | None = None
+
+
+@dataclass(frozen=True)
 class Composition:
     """An authored pattern x kit x theme x twist recipe.
 
@@ -71,6 +83,13 @@ class Composition:
     session_number: int
     evidence_tier: EvidenceTier
     build_backed: bool
+    role_by_part: tuple[tuple[str, str], ...] = ()
+    page_numbers: tuple[int, ...] = ()
+    fillers: tuple[RoleFiller, ...] = ()
+    test_instruction: str = ""
+    test_verification: str = ""
+    session_title: str = "Science Helpers"
+    core_values: tuple[str, ...] = ("discovery", "fun")
 
     def to_seed(self) -> Seed:
         return Seed(
@@ -590,6 +609,44 @@ def default_content_pack() -> ContentPack:
                 session_number=5,
                 evidence_tier="build_backed",
                 build_backed=True,
+                role_by_part=(
+                    ("73843", "token"),
+                    ("2780", "pivot"),
+                    ("3713", "pivot"),
+                    ("3673", "pivot"),
+                    ("42136", "pivot"),
+                    ("4032a", "pivot"),
+                    ("3703", "launcher"),
+                    ("3702", "launcher"),
+                    ("3700", "launcher"),
+                    ("3701", "launcher"),
+                    ("3001", "launcher"),
+                    ("3069", "launcher"),
+                    ("2431", "launcher"),
+                    ("3020", "base"),
+                    ("3022", "base"),
+                ),
+                page_numbers=(2, 3, 4, 5, 6, 7, 8, 9, 10),
+                fillers=(
+                    RoleFiller(
+                        role="target",
+                        kind="content_pack",
+                        part_id="3021",
+                        label="Yellow target plate",
+                        color="yellow",
+                        instruction=(
+                            "Place the yellow target plate beyond the long end "
+                            "of the lever."
+                        ),
+                        verification="The target is in front of the long end.",
+                    ),
+                    RoleFiller(role="backstop", kind="action"),
+                ),
+                test_instruction=(
+                    "Press the long end of the lever once. Does the load lift "
+                    "and drop on the target?"
+                ),
+                test_verification="The load leaves the lever and lands on the target.",
             ),
             Composition(
                 composition_id="seed-target-path-penalty",
@@ -613,6 +670,49 @@ def default_content_pack() -> ContentPack:
                 session_number=5,
                 evidence_tier="build_backed",
                 build_backed=True,
+                role_by_part=(
+                    ("91405", "base_surface"),
+                    ("3702", "path_wall"),
+                    ("3004", "path_wall"),
+                    ("3010", "path_wall"),
+                    ("3703", "path_wall"),
+                    ("2654", "goal_marker"),
+                ),
+                page_numbers=(1, 2, 3, 4, 5),
+                fillers=(
+                    RoleFiller(
+                        role="token",
+                        kind="content_pack",
+                        part_id="54821",
+                        label="Red rolling ball",
+                        color="red",
+                        instruction="Place the red ball at the start of the path.",
+                        verification="The ball sits on the start.",
+                    ),
+                    RoleFiller(
+                        role="start_marker",
+                        kind="content_pack",
+                        part_id="3003",
+                        label="Green start marker",
+                        color="green",
+                        instruction="Place the green start marker at the open corner.",
+                        verification="The marker sits inside the walls.",
+                    ),
+                    RoleFiller(
+                        role="goal_marker",
+                        kind="content_pack",
+                        part_id="3003",
+                        label="Red hole marker",
+                        color="red",
+                        instruction="Place the red hole marker beyond the path.",
+                        verification="The marker shows where the hole target is.",
+                    ),
+                    RoleFiller(role="launcher", kind="action"),
+                ),
+                test_instruction=(
+                    "Kick the ball around the path and into the hole without crossing a wall."
+                ),
+                test_verification="The ball drops into the hole.",
             ),
         ),
     )
