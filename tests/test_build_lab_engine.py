@@ -817,6 +817,24 @@ class CorpusIndexTests(unittest.TestCase):
         assert preferred is not None
         self.assertEqual(preferred.build_id, "race-car")
 
+    def test_tree_words_fall_back_to_treehouse(self) -> None:
+        text = "game to decorate christmas tree"
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction("describe_game", text=text),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-treehouse-session-4")
+        assert session.describe is not None
+        self.assertEqual(session.describe["status"], "novel")
+        self.assertEqual(
+            session.describe["nearest_build_id"],
+            "treehouse-camp-session-4",
+        )
+        self.assertEqual(session.extend_text, text)
+        plan = require_plan(answer_all(session))
+        self.assertEqual(plan.title, "Treehouse Camp")
+
     def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {
             "a game about a weightlifter": (
