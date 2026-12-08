@@ -1,4 +1,4 @@
-"""Build the coach-only supplement chunks and their index manifest."""
+"""Build the reviewed supplement chunks and their index manifest."""
 
 from __future__ import annotations
 
