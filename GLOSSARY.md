@@ -28,9 +28,9 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Ask**: The voice-and-text question surface with grounded answers.
 
-**Idea Lab**: The project-idea surface constrained by the team's materials inventory.
+**Build Lab**: The single surface where a child chooses or describes a game or experiment and shapes its build plan. It merges the former Idea Lab and Make it mine.
 
-**Make it mine**: The guided co-creation flow in which a child shapes a suggested idea into their own game.
+**Make it mine**: The shaping step inside the Build Lab where a child changes a suggested plan into their own.
 
 **Our Projects**: The team's uploaded project clips and their searchable memory.
 
@@ -44,9 +44,31 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Builder**: The 8–12 mode: step detail, vocabulary, explanations.
 
+**Innovator**: The 13–15 mode: full step detail, design rationale, and supervised simple tools.
+
 **Team code**: The shared entry code for the club. Not a per-child account.
 
 **Avatar**: A coach-managed profile with nickname, age band, mode, three interests, and an icon. Four by default, up to twelve.
+
+## Build planning
+
+**BuildPlan**: The immutable, versioned plan for one activity. It holds the activity pattern, material requirements and candidates, ordered steps, placement, verification, diagnostics, safety, and provenance.
+
+**Activity pattern**: The bounded shape of a game or experiment, such as path/maze, target/aim, relay/race, matching/sorting, balance/tower, build-and-guess, story/role-play, or signal/alarm. It defines the goal, players, rules, end condition, build role, and turn arc.
+
+**Plan version**: A monotonic revision of a BuildPlan with the same inputs. A plan is immutable; a changed choice creates a new plan.
+
+**Material requirement**: What a build needs, independent of what the club has. It carries a role, an optional part identity, quantity, a color-critical flag, and footprint.
+
+**Material candidate**: A resolved option for one material requirement: a main-inventory part, a set part, a supplement substitute, or a household recipe.
+
+**Material tier**: The source order for a material candidate: main inventory, set 45345, set 45401, supplement, household.
+
+**Placement**: The stud-grid description of where a part goes, including footprint, layer, orientation, connection type, and overlap.
+
+**Diagnostic**: A symptom-to-cause-to-check entry that helps a child or coach recover from a failed step.
+
+**Provenance class**: The evidence label on a claim: source step, substitution, household recipe, or child extra.
 
 ## Work and state
 
