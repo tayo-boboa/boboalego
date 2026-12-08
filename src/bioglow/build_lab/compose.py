@@ -1127,8 +1127,20 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
         None,
     )
     if composition is not None:
-        if composition.pattern_id == "target_aim" and composition.kit_id == "a-maze-ing":
+        if (
+            composition.pattern_id == "target_aim"
+            and composition.kit_id == "a-maze-ing"
+            and composition.twist_id == "ball_to_hole"
+        ):
             plan = _compose_penalty(
+                pack,
+                seed.seed_id,
+                inventory,
+                child,
+                session.draft,
+            )
+        elif composition.twist_id == "lever_lift":
+            plan = _compose_crane(
                 pack,
                 seed.seed_id,
                 inventory,

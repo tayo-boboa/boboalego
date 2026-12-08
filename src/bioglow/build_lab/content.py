@@ -522,28 +522,6 @@ def default_content_pack() -> ContentPack:
                 keywords=("treehouse", "tree house", "tower", "balance"),
             ),
             Seed(
-                seed_id="seed-crane-lever-session-5",
-                pattern_id="target_aim",
-                title="Crane Lever",
-                summary="Lift the load with a lever and drop it on the target.",
-                goal=(
-                    "Build a crane with a lever. Press the long end to lift the load "
-                    "and drop it on the target."
-                ),
-                rules=(
-                    "Choose a target.",
-                    "Build the lever crane.",
-                    "Press the long end once per turn.",
-                    "The game ends when the load lands on the target.",
-                ),
-                session_number=5,
-                evidence_tier="build_backed",
-                kit_id=None,
-                theme="Crane and lever",
-                build_backed=True,
-                keywords=("crane", "lever", "lift"),
-            ),
-            Seed(
                 seed_id="seed-story-session-8-team-model",
                 pattern_id="story_roleplay",
                 title="Team Model Story",
@@ -590,6 +568,29 @@ def default_content_pack() -> ContentPack:
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
         compositions=(
+            Composition(
+                composition_id="seed-crane-lever-session-5",
+                pattern_id="target_aim",
+                kit_id=None,
+                theme_id="crane",
+                twist_id="lever_lift",
+                title="Crane Lever",
+                summary="Lift the load with a lever and drop it on the target.",
+                goal=(
+                    "Build a crane with a lever. Press the long end to lift the load "
+                    "and drop it on the target."
+                ),
+                rules=(
+                    "Choose a target.",
+                    "Build the lever crane.",
+                    "Press the long end once per turn.",
+                    "The game ends when the load lands on the target.",
+                ),
+                keywords=("crane", "lever", "lift"),
+                session_number=5,
+                evidence_tier="build_backed",
+                build_backed=True,
+            ),
             Composition(
                 composition_id="seed-target-path-penalty",
                 pattern_id="target_aim",
