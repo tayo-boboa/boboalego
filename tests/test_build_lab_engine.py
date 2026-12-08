@@ -476,6 +476,20 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(seed.title, "Penalty Path")
         self.assertEqual(seed.pattern_id, "target_aim")
 
+        self.assertFalse(
+            any(seed.seed_id == "seed-crane-lever-session-5" for seed in pack.seeds)
+        )
+        crane = next(
+            item
+            for item in pack.compositions
+            if item.composition_id == "seed-crane-lever-session-5"
+        )
+        self.assertEqual(crane.pattern_id, "target_aim")
+        self.assertIsNone(crane.kit_id)
+        self.assertEqual(crane.theme_id, "crane")
+        self.assertEqual(crane.twist_id, "lever_lift")
+        self.assertEqual(pack.seed("seed-crane-lever-session-5").title, "Crane Lever")
+
 
 class RationaleTests(unittest.TestCase):
     def test_source_stated_rationale_is_quoted(self) -> None:
