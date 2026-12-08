@@ -92,6 +92,10 @@ class Composition:
     test_verification: str = ""
     session_title: str = "Science Helpers"
     core_values: tuple[str, ...] = ("discovery", "fun")
+    prompt_units: tuple[str, ...] = ()
+    prompt_text: str = ""
+    prompt_coach_note: str | None = None
+    include_test_step: bool = True
 
     def to_seed(self) -> Seed:
         return Seed(
@@ -503,26 +507,7 @@ def default_content_pack() -> ContentPack:
     return ContentPack(
         pack_id="t041-build-lab",
         version="1.0.0",
-        seeds=(
-            Seed(
-                seed_id="seed-story-session-8-team-model",
-                pattern_id="story_roleplay",
-                title="Team Model Story",
-                summary="Show one team discovery on the team model.",
-                goal="Choose one model element and tell its rainforest story.",
-                rules=(
-                    "Pick one discovery from your team's work.",
-                    "Point to the model element that shows it.",
-                    "Tell the story in three sentences.",
-                ),
-                session_number=8,
-                evidence_tier="slide_backed",
-                kit_id=None,
-                theme="Team model story",
-                build_backed=False,
-                keywords=("story", "role-play", "team model", "poster"),
-            ),
-        ),
+        seeds=(),
         slots={
             "seed-path-maze-a-maze-ing": _slots("path_maze", "maze"),
             "seed-treehouse-session-4": _treehouse_slots("tower"),
@@ -551,6 +536,39 @@ def default_content_pack() -> ContentPack:
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
         compositions=(
+            Composition(
+                composition_id="seed-story-session-8-team-model",
+                pattern_id="story_roleplay",
+                kit_id=None,
+                theme_id="team_model_story",
+                twist_id="story_scene",
+                title="Team Model Story",
+                summary="Show one team discovery on the team model.",
+                goal="Choose one model element and tell its rainforest story.",
+                rules=(
+                    "Pick one discovery from your team's work.",
+                    "Point to the model element that shows it.",
+                    "Tell the story in three sentences.",
+                ),
+                keywords=("story", "role-play", "team model", "poster"),
+                session_number=8,
+                evidence_tier="slide_backed",
+                build_backed=False,
+                prompt_units=(
+                    "slides-8#s07",
+                    "student-engineering-book#p022",
+                    "student-engineering-book#p023",
+                ),
+                prompt_text=(
+                    "Draw your team model on page 22. Check the requirements on page 23."
+                ),
+                prompt_coach_note=(
+                    "A model-design discussion, not a build instruction."
+                ),
+                include_test_step=False,
+                session_title="Team Model",
+                core_values=("inclusion", "impact"),
+            ),
             Composition(
                 composition_id="seed-treehouse-session-4",
                 pattern_id="balance_tower",
