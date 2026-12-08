@@ -70,6 +70,8 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Diagnostic**: A symptom-to-cause-to-check entry that helps a child or coach recover from a failed step.
 
+**Household material**: An everyday item that stands in for or supports a part without clicking into LEGO. Recipes are text only; a material may carry one photo of the item itself, never a build diagram.
+
 **Provenance class**: The evidence label on a claim: source step, substitution, household recipe, or child extra.
 
 ## Work and state
