@@ -99,7 +99,11 @@ def _child_requirement(plan: BuildPlan, requirement_id: str) -> ChildRequirement
         color_critical=requirement.color_critical,
         chosen_label=spoken(chosen.label if chosen is not None else requirement.label),
         prefix=_candidate_prefix(chosen) if chosen is not None else None,
-        draw_line=spoken(requirement.draw_line or (chosen.label if chosen else "")),
+        draw_line=spoken(
+            requirement.draw_line
+            if requirement.draw_line
+            else "Ask your coach."
+        ),
         alternatives=tuple(alternatives),
         ask_coach=ask,
     )

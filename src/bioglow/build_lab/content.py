@@ -571,7 +571,7 @@ def default_content_pack() -> ContentPack:
             Composition(
                 composition_id="seed-crane-lever-session-5",
                 pattern_id="target_aim",
-                kit_id=None,
+                kit_id="levers",
                 theme_id="crane",
                 twist_id="lever_lift",
                 title="Crane Lever",

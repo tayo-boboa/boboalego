@@ -21,6 +21,7 @@ from bioglow.build_lab.content import (
     load_session_4_6_7_ontology,
     load_session_8_ontology,
     page_records,
+    part_rows,
 )
 from bioglow.build_lab.resolver import (
     RequirementSpec,
@@ -1113,6 +1114,255 @@ def _compose_penalty(
     return replace(plan, steps=tuple(steps))
 
 
+def _compose_crane_levers(
+    pack: ContentPack,
+    seed_id: str,
+    inventory: InventorySnapshot,
+    child: LearnerProfile,
+    draft: BuildDraft,
+) -> BuildPlan:
+    seed = pack.seed(seed_id)
+    pages = page_records("levers")
+    rows = part_rows("levers")
+    reference = pages["levers#p001"]
+    role_by_part = {
+        "73843": "load",
+        "2780": "pivot",
+        "3713": "pivot",
+        "3673": "pivot",
+        "42136": "pivot",
+        "4032a": "pivot",
+        "3703": "launcher",
+        "3702": "launcher",
+        "3700": "launcher",
+        "3701": "launcher",
+        "3001": "launcher",
+        "3069": "launcher",
+        "2431": "launcher",
+        "3020": "base",
+        "3022": "base",
+    }
+    aggregated: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows:
+        part_id = str(row.get("candidate_design_id") or "")
+        if not part_id:
+            continue
+        colour = str(row.get("candidate_colour") or "unknown")
+        key = (part_id, colour)
+        entry = aggregated.setdefault(
+            key,
+            {
+                "part_id": part_id,
+                "part_name": str(row.get("candidate_name") or part_id),
+                "quantity": 0,
+                "color": colour.lower().replace(" ", "_"),
+                "confidence": row.get("confidence_band"),
+                "role": role_by_part.get(part_id, "part"),
+            },
+        )
+        entry["quantity"] += int(row.get("quantity") or 0)
+    specs = [
+        RequirementSpec(
+            requirement_id=f"req-{part_id}-{index}",
+            role=str(entry["role"]),
+            part_id=part_id,
+            part_name=str(entry["part_name"]),
+            label=f"{entry['quantity']}× {entry['color']} {entry['part_name']}",
+            quantity=int(entry["quantity"]),
+            color=str(entry["color"]),
+            color_critical=False,
+            footprint=_footprint(str(entry["part_name"])),
+            confidence_band=entry["confidence"],
+            provenance=(_page_provenance(reference),),
+        )
+        for index, ((part_id, _colour), entry) in enumerate(
+            sorted(aggregated.items()), start=1
+        )
+    ]
+    specs.append(
+        RequirementSpec(
+            requirement_id="req-target",
+            role="target",
+            part_id="3021",
+            part_name="Plate 2 x 3",
+            label="Yellow target plate",
+            quantity=1,
+            color="yellow",
+            color_critical=False,
+            footprint=Footprint(2, 3),
+            confidence_band="answer",
+            provenance=(_pack_provenance(pack, "crane-target-01"),),
+        )
+    )
+    result = resolve(
+        specs,
+        inventory,
+        child,
+        {},
+        edge_list(),
+        _colour_index(),
+        pack.household,
+    )
+    steps: list[Step] = []
+    order = 1
+    for page_number in range(2, 11):
+        record = pages.get(f"levers#p{page_number:03d}")
+        if not record:
+            continue
+        instructions = cast(
+            list[str],
+            (record.get("spatial_action") or {}).get("instructions") or [],
+        )
+        verification = cast(list[str], record.get("verification") or [])
+        steps.append(
+            Step(
+                step_id=f"{record['record_id']}-step",
+                order=order,
+                phase="base" if page_number <= 3 else "walls",
+                sub_build=None,
+                instruction=(
+                    instructions[0]
+                    if instructions
+                    else str(record.get("title") or "")
+                ),
+                action="place",
+                placement=None,
+                placement_text="Follow the picture.",
+                requirement_ids=(),
+                verification=(
+                    verification[0]
+                    if verification
+                    else "The parts match the picture."
+                ),
+                source_pages=(page_number,),
+                image=_crop_for(str(record["record_id"])),
+                provenance=(_page_provenance(record),),
+            )
+        )
+        order += 1
+    steps.append(
+        Step(
+            step_id="crane-target",
+            order=order,
+            phase="goal",
+            sub_build=None,
+            instruction="Place the yellow target plate beyond the long end of the lever.",
+            action="place",
+            placement=None,
+            placement_text="Beyond the long end, on the table.",
+            requirement_ids=("req-target",),
+            verification="The target is in front of the long end.",
+            source_pages=(),
+            image=None,
+            provenance=(_pack_provenance(pack, "crane-target-step-01"),),
+        )
+    )
+    steps.append(
+        Step(
+            step_id="crane-test",
+            order=order + 1,
+            phase="test",
+            sub_build=None,
+            instruction=(
+                "Press the long end of the lever once. Does the load lift "
+                "and drop on the target?"
+            ),
+            action="test",
+            placement=None,
+            placement_text=None,
+            requirement_ids=("req-target",),
+            verification="The load leaves the lever and lands on the target.",
+            source_pages=(),
+            image=None,
+            provenance=(_pack_provenance(pack, "crane-test-01"),),
+        )
+    )
+    plan_id = canonical_hash(
+        {
+            "session_number": draft.session_number,
+            "activity_pattern_id": seed.pattern_id,
+            "age_band": draft.age_band,
+            "choice_path": list(draft.choice_path),
+            "content_version": pack.version,
+        }
+    )
+    return BuildPlan(
+        schema_version="1.0",
+        plan_id=plan_id,
+        plan_version=draft.plan_version,
+        content_version=pack.version,
+        purpose=draft.purpose,
+        activity_pattern_id=seed.pattern_id,
+        seed_id=seed.seed_id,
+        age_band=draft.age_band,
+        title=seed.title,
+        summary=SourcedText(
+            text=seed.summary,
+            speech=seed.summary,
+            provenance=(_pack_provenance(pack, "crane-levers-summary"),),
+        ),
+        session=PlanSession(
+            session_number=5,
+            title="Science Helpers",
+            core_values=("discovery", "impact"),
+        ),
+        goal=SourcedText(
+            text=seed.goal,
+            speech=seed.goal,
+            provenance=(_pack_provenance(pack, "crane-levers-goal"),),
+        ),
+        rules=tuple(
+            SourcedText(
+                text=rule,
+                speech=rule,
+                provenance=(_pack_provenance(pack, "crane-levers-rules"),),
+            )
+            for rule in seed.rules
+        ),
+        requirements=result.requirements,
+        steps=tuple(steps),
+        allocations=result.allocations,
+        diagnostics=(
+            Diagnostic(
+                symptom="The load does not lift.",
+                cause="The load is too close to the pivot.",
+                check="Move the load to the short end and press the long end again.",
+            ),
+        ),
+        safety=(
+            SafetyProfile(
+                hazards=("small parts",),
+                supervision="coach",
+                mitigations=("No adhesive; keep the model on the table.",),
+                age_floor="sprout",
+            ),
+        ),
+        inventory_snapshot={
+            "snapshot_id": inventory.snapshot_id,
+            "source": inventory.source,
+        },
+        review=Review(
+            review_state="reviewed",
+            approval_state="approved",
+            rights_status="provided",
+            resolutions=result.resolutions,
+        ),
+        prompts=(
+            DiscussionPrompt(
+                prompt_id="prompt-crane-levers",
+                turn="notice",
+                text=SourcedText(
+                    text="How can a lever help lift a heavy load?",
+                    speech="How can a lever help lift a heavy load?",
+                    provenance=(_pack_provenance(pack, "crane-levers-prompt"),),
+                ),
+                coach_note="A lever discussion, not a build instruction.",
+            ),
+        ),
+        evidence_tier="build_backed",
+    )
+
+
 def compose_plan(session: BuildLabSession) -> BuildPlan:
     pack = default_content_pack()
     seed = pack.seed(session.draft.seed_id)
@@ -1140,7 +1390,7 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
                 session.draft,
             )
         elif composition.twist_id == "lever_lift":
-            plan = _compose_crane(
+            plan = _compose_crane_levers(
                 pack,
                 seed.seed_id,
                 inventory,
