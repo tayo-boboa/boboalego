@@ -88,6 +88,28 @@ def score_kit(kit_id: str, pattern_id: str) -> KitScore:
     )
 
 
+THEME_KIT_AFFINITY: dict[str, str] = {
+    "crane": "levers",
+    "penalty": "a-maze-ing",
+    "rainforest_rescue": "a-maze-ing",
+    "treehouse": "content-pack",
+}
+
+
+def select_kit(
+    pattern_id: str, theme_id: str, explicit: str | None = None
+) -> str:
+    if explicit:
+        return explicit
+    if theme_id in THEME_KIT_AFFINITY:
+        return THEME_KIT_AFFINITY[theme_id]
+    ranked = rank_kits(
+        pattern_id,
+        tuple(kit for kit in KIT_ROLES if kit != "content-pack"),
+    )
+    return ranked[0].kit_id if ranked else "content-pack"
+
+
 def rank_kits(pattern_id: str, kit_ids: tuple[str, ...]) -> tuple[KitScore, ...]:
     scores = [score_kit(kit_id, pattern_id) for kit_id in kit_ids]
     return tuple(

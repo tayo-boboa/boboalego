@@ -18,6 +18,7 @@ from bioglow.build_lab.types import (
     AgeBand,
     EvidenceTier,
     InventorySnapshot,
+    Placement,
     Suggestion,
 )
 
@@ -59,6 +60,7 @@ class RoleFiller:
     color: str | None = None
     instruction: str | None = None
     verification: str | None = None
+    placement: Placement | None = None
 
 
 @dataclass(frozen=True)
@@ -503,25 +505,6 @@ def default_content_pack() -> ContentPack:
         version="1.0.0",
         seeds=(
             Seed(
-                seed_id="seed-treehouse-session-4",
-                pattern_id="balance_tower",
-                title="Treehouse Camp",
-                summary="Build a treehouse tower that stands for three seconds.",
-                goal="Build a treehouse tower with a platform and test that it stands.",
-                rules=(
-                    "Choose a base.",
-                    "Build a tower.",
-                    "Add a platform.",
-                    "The tower must stand for three seconds.",
-                ),
-                session_number=4,
-                evidence_tier="lesson_backed",
-                kit_id=None,
-                theme="Treehouse camp",
-                build_backed=False,
-                keywords=("treehouse", "tree house", "tower", "balance"),
-            ),
-            Seed(
                 seed_id="seed-story-session-8-team-model",
                 pattern_id="story_roleplay",
                 title="Team Model Story",
@@ -569,9 +552,90 @@ def default_content_pack() -> ContentPack:
         },
         compositions=(
             Composition(
+                composition_id="seed-treehouse-session-4",
+                pattern_id="balance_tower",
+                kit_id=None,
+                theme_id="treehouse",
+                twist_id="tower_platform",
+                title="Treehouse Camp",
+                summary="Build a treehouse tower that stands for three seconds.",
+                goal="Build a treehouse tower with a platform and test that it stands.",
+                rules=(
+                    "Choose a base.",
+                    "Build a tower.",
+                    "Add a platform.",
+                    "The tower must stand for three seconds.",
+                ),
+                keywords=("treehouse", "tree house", "tower", "balance"),
+                session_number=4,
+                evidence_tier="lesson_backed",
+                build_backed=False,
+                fillers=(
+                    RoleFiller(
+                        role="base",
+                        kind="content_pack",
+                        part_id="91405",
+                        label="White 16 x 16 base plate",
+                        color="white",
+                        instruction="Place the white 16 x 16 base plate flat.",
+                        verification="The base sits flat and does not rock.",
+                        placement=Placement(0, 0, 16, 16, 0, 0, "stud", None),
+                    ),
+                    RoleFiller(
+                        role="tower",
+                        kind="content_pack",
+                        part_id="3001",
+                        label="Four green 2 x 4 bricks",
+                        quantity=4,
+                        color="green",
+                        instruction=(
+                            "Place a 2 x 4 brick at each corner to make four posts."
+                        ),
+                        verification=(
+                            "The four posts are at the corners and the same height."
+                        ),
+                    ),
+                    RoleFiller(
+                        role="platform",
+                        kind="content_pack",
+                        part_id="41539",
+                        label="One green 8 x 8 platform",
+                        color="green",
+                        instruction=(
+                            "Place the 8 x 8 platform on top of the four posts."
+                        ),
+                        verification=(
+                            "The platform is level and rests on all four posts."
+                        ),
+                        placement=Placement(4, 4, 8, 8, 1, 0, "stud", None),
+                    ),
+                    RoleFiller(
+                        role="railing",
+                        kind="content_pack",
+                        part_id="3010",
+                        label="Four brown 1 x 4 bricks",
+                        quantity=4,
+                        color="brown",
+                        instruction=(
+                            "Add the 1 x 4 bricks around the platform, leaving "
+                            "one side open."
+                        ),
+                        verification=(
+                            "The rails leave an opening for the treehouse door."
+                        ),
+                    ),
+                ),
+                test_instruction=(
+                    "Let go and count to three. Does the treehouse stand?"
+                ),
+                test_verification="The treehouse stands for three seconds.",
+                session_title="Treehouse Camp",
+                core_values=("innovation", "fun"),
+            ),
+            Composition(
                 composition_id="seed-path-maze-a-maze-ing",
                 pattern_id="path_maze",
-                kit_id="a-maze-ing",
+                kit_id=None,
                 theme_id="rainforest_rescue",
                 twist_id="rescue_path",
                 title="Rainforest Rescue Maze",
@@ -635,7 +699,7 @@ def default_content_pack() -> ContentPack:
             Composition(
                 composition_id="seed-crane-lever-session-5",
                 pattern_id="target_aim",
-                kit_id="levers",
+                kit_id=None,
                 theme_id="crane",
                 twist_id="lever_lift",
                 title="Crane Lever",
@@ -696,7 +760,7 @@ def default_content_pack() -> ContentPack:
             Composition(
                 composition_id="seed-target-path-penalty",
                 pattern_id="target_aim",
-                kit_id="a-maze-ing",
+                kit_id=None,
                 theme_id="penalty",
                 twist_id="ball_to_hole",
                 title="Penalty Path",
