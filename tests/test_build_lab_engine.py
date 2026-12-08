@@ -1,0 +1,429 @@
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from bioglow.build_lab import (  # noqa: E402
+    BuildDraft,
+    BuildLabAction,
+    BuildLabError,
+    BuildLabRequest,
+    BuildLabSession,
+    BuildPlan,
+    ContentRef,
+    InventorySnapshot,
+    LearnerProfile,
+    NullTextAdapter,
+    TextPolicy,
+    apply_action,
+    apply_text_overlay,
+    build_save_payload,
+    collect_text_fields,
+    explain,
+    render_child,
+    render_coach,
+    start_session,
+)
+from bioglow.build_lab.content import inventory_from_availability  # noqa: E402
+from bioglow.build_lab.rationale import (  # noqa: E402
+    rationale_coverage,
+    rationale_for_step,
+)
+from bioglow.build_lab.types import (  # noqa: E402
+    AgeBand,
+    Question,
+    TextOverlay,
+    TextResult,
+)
+
+MAZE = "seed-path-maze-a-maze-ing"
+STORY = "seed-story-session-8-team-model"
+
+
+def request(
+    *,
+    band: AgeBand = "builder",
+    session_number: int = 1,
+    inventory: InventorySnapshot | None = None,
+    prior_draft: BuildDraft | None = None,
+) -> BuildLabRequest:
+    return BuildLabRequest(
+        session_id=f"ses-{session_number}-{band}",
+        session_number=session_number,
+        purpose="game",
+        learner=LearnerProfile(kind="child", age_band=band),
+        content=ContentRef("t041-build-lab", "1.0.0"),
+        inventory=inventory or inventory_from_availability(),
+        prior_draft=prior_draft,
+    )
+
+
+def require_plan(session: BuildLabSession) -> BuildPlan:
+    if session.plan is None:
+        raise AssertionError("plan was not composed")
+    return session.plan
+
+
+def require_question(session: BuildLabSession) -> Question:
+    if session.question is None:
+        raise AssertionError("question was not set")
+    return session.question
+
+
+def choose(seed_id: str, band: AgeBand = "builder") -> BuildLabSession:
+    session = start_session(request(band=band))
+    return apply_action(session, BuildLabAction("choose_suggestion", seed_id=seed_id))
+
+
+def answer_all(session: BuildLabSession) -> BuildLabSession:
+    while session.state == "shaping" and session.question is not None:
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "answer_turn", choice_id=require_question(session).choices[0].choice_id
+            ),
+        )
+    return session
+
+
+class SessionTests(unittest.TestCase):
+    def test_start_suggests_three(self) -> None:
+        session = start_session(request())
+        self.assertEqual(session.state, "suggesting")
+        self.assertEqual(len(session.suggestions), 3)
+        self.assertEqual(session.turn_total, 4)
+
+    def test_preview_and_ready(self) -> None:
+        session = choose(MAZE)
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.turn_index, 1)
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "answer_turn", choice_id=require_question(session).choices[0].choice_id
+            ),
+        )
+        self.assertIsNone(session.plan)
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "answer_turn", choice_id=require_question(session).choices[0].choice_id
+            ),
+        )
+        self.assertIsNotNone(session.plan)
+        session = answer_all(session)
+        self.assertEqual(session.state, "ready")
+        self.assertIsNotNone(session.plan)
+
+    def test_sprout_three_turns_two_choices(self) -> None:
+        session = choose(MAZE, "sprout")
+        self.assertEqual(session.turn_total, 3)
+        self.assertEqual(len(require_question(session).choices), 2)
+        session = answer_all(session)
+        self.assertEqual(len(session.choice_path), 3)
+
+    def test_innovator_five_turns_and_open_slot(self) -> None:
+        session = choose(MAZE, "innovator")
+        self.assertEqual(session.turn_total, 5)
+        self.assertTrue(require_question(session).open_slot)
+        session = apply_action(
+            session,
+            BuildLabAction("answer_turn", open_text="a new idea"),
+        )
+        self.assertEqual(session.choice_path[0], "open:a new idea")
+
+    def test_swap_does_not_advance_and_bumps_version(self) -> None:
+        session = choose(MAZE)
+        session = answer_all(session)
+        self.assertEqual(session.state, "ready")
+        turn = session.turn_index
+        version = require_plan(session).plan_version
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "swap_material",
+                requirement_id="req-base",
+                candidate_id="cand-req-base-91405-function_preserving-01",
+            ),
+        )
+        self.assertEqual(session.turn_index, turn)
+        self.assertEqual(require_plan(session).plan_version, version + 1)
+        requirement = next(
+            item for item in require_plan(session).requirements if item.requirement_id == "req-base"
+        )
+        self.assertEqual(
+            requirement.chosen_candidate_id,
+            "cand-req-base-91405-function_preserving-01",
+        )
+        self.assertTrue(
+            any("two 92438" in candidate.label for candidate in requirement.candidates)
+        )
+        chosen = next(
+            candidate
+            for candidate in requirement.candidates
+            if candidate.candidate_id == requirement.chosen_candidate_id
+        )
+        self.assertEqual(chosen.quantity_unit, "sets")
+        self.assertEqual(chosen.parts_per_set, 2)
+        allocation = next(
+            item for item in require_plan(session).allocations if item.requirement_id == "req-base"
+        )
+        self.assertEqual(allocation.unit, "sets")
+        self.assertEqual(allocation.allocated, 2)
+        self.assertEqual(allocation.contributions[0]["stock_tier"], "main_inventory")
+        self.assertEqual(allocation.contributions[0]["quantity"], 2)
+        self.assertEqual(allocation.contributions[1]["stock_tier"], "set_45345")
+        self.assertEqual(allocation.contributions[1]["quantity"], 2)
+
+    def test_label_only_swap_is_unverified(self) -> None:
+        session = answer_all(choose(MAZE))
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "swap_material",
+                requirement_id="req-base",
+                candidate_id="cand-req-base-91405-representation_only-01",
+            ),
+        )
+        requirement = next(
+            item
+            for item in require_plan(session).requirements
+            if item.requirement_id == "req-base"
+        )
+        chosen = next(
+            candidate
+            for candidate in requirement.candidates
+            if candidate.candidate_id == requirement.chosen_candidate_id
+        )
+        self.assertEqual(chosen.stock_basis, "unverified")
+        self.assertIsNone(chosen.quantity_available)
+        self.assertEqual(requirement.draw_line, "check your spare parts")
+        self.assertIsNone(requirement.missing)
+
+    def test_resume_keeps_the_plan(self) -> None:
+        session = answer_all(choose(MAZE))
+        resumed = start_session(request(prior_draft=session.draft))
+        self.assertEqual(resumed.state, "ready")
+        self.assertIsNotNone(resumed.plan)
+        assert resumed.plan is not None
+        assert session.plan is not None
+        self.assertEqual(resumed.plan.plan_id, session.plan.plan_id)
+        self.assertEqual(resumed.plan.plan_version, session.plan.plan_version)
+
+    def test_shortage_keeps_the_default(self) -> None:
+        full = inventory_from_availability()
+        tiers = {tier: dict(values) for tier, values in full.tiers.items()}
+        tiers["main_inventory"]["91405"] = 1
+        tiers["set_45345"].pop("91405", None)
+        inventory = InventorySnapshot(
+            schema_version=full.schema_version,
+            snapshot_id="short-fixture",
+            source="fixture",
+            tiers=tiers,
+        )
+        session = start_session(request(inventory=inventory))
+        session = apply_action(
+            session, BuildLabAction("choose_suggestion", seed_id=MAZE)
+        )
+        session = answer_all(session)
+        requirement = next(
+            item for item in require_plan(session).requirements if item.requirement_id == "req-base"
+        )
+        self.assertEqual(requirement.missing, 1)
+        self.assertEqual(requirement.chosen_by, "default")
+        self.assertIn("You have 1 of 2", requirement.draw_line)
+
+    def test_revise_truncates_choices(self) -> None:
+        session = choose(MAZE)
+        session = answer_all(session)
+        session = apply_action(session, BuildLabAction("revise_turn", turn_index=2))
+        self.assertEqual(len(session.choice_path), 1)
+        self.assertEqual(session.turn_index, 2)
+        self.assertIsNone(session.plan)
+
+    def test_free_text_matched_ambiguous_novel(self) -> None:
+        matched = apply_action(
+            start_session(request()),
+            BuildLabAction("describe_game", text="a rainforest maze"),
+        )
+        self.assertEqual(matched.state, "shaping")
+        self.assertEqual(matched.draft.seed_id, MAZE)
+
+        ambiguous = apply_action(
+            start_session(request()),
+            BuildLabAction("describe_game", text="maze story"),
+        )
+        self.assertEqual(ambiguous.state, "coach_needed")
+
+        novel = apply_action(
+            start_session(request()),
+            BuildLabAction("describe_game", text="a volcano game"),
+        )
+        self.assertEqual(novel.state, "shaping")
+        self.assertIsNotNone(novel.describe)
+        assert novel.describe is not None
+        self.assertEqual(novel.describe["status"], "novel")
+        self.assertEqual(novel.extend_text, "a volcano game")
+
+
+class PlanViewTests(unittest.TestCase):
+    session: BuildLabSession
+    plan: BuildPlan
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.session = answer_all(choose(MAZE))
+        if cls.session.plan is None:
+            raise AssertionError("plan was not composed")
+        cls.plan = cls.session.plan
+
+    def test_tier_draw_and_provenance_classes(self) -> None:
+        wall = next(
+            item for item in self.plan.requirements if item.requirement_id == "req-wall"
+        )
+        side = next(
+            item for item in self.plan.requirements if item.requirement_id == "req-side"
+        )
+        token = next(
+            item for item in self.plan.requirements if item.requirement_id == "req-token"
+        )
+        self.assertIn("set_45345", wall.draw_line)
+        self.assertIn("set_45401", side.draw_line)
+        self.assertEqual(token.chosen_candidate_id, "cand-req-token-hh-bottle-cap")
+        classes = {
+            provenance.klass
+            for requirement in self.plan.requirements
+            for candidate in requirement.candidates
+            for provenance in candidate.provenance
+        }
+        self.assertIn("source_step", classes)
+        self.assertIn("substitution", classes)
+        self.assertIn("household_recipe", classes)
+
+    def test_child_and_coach_views_are_separate(self) -> None:
+        child = render_child(self.plan, "builder")
+        coach = render_coach(self.plan, self.session.draft)
+        self.assertEqual(len(child.requirements), len(self.plan.requirements))
+        self.assertFalse(hasattr(child.requirements[0], "provenance"))
+        self.assertTrue(any(item.allocation is not None for item in coach.requirements))
+        self.assertFalse(hasattr(coach, "confirm_swap"))
+
+    def test_age_bands_change_step_window(self) -> None:
+        sprout = render_child(self.plan, "sprout")
+        builder = render_child(self.plan, "builder")
+        innovator = render_child(self.plan, "innovator")
+        self.assertEqual(sprout.step_window.shown, 1)
+        self.assertEqual(builder.step_window.shown, 3)
+        self.assertEqual(innovator.step_window.shown, len(self.plan.steps))
+        self.assertTrue(sprout.audio_default_on)
+        self.assertFalse(builder.audio_default_on)
+
+    def test_session_8_is_slide_backed_with_no_build(self) -> None:
+        session = answer_all(choose(STORY))
+        plan = require_plan(session)
+        self.assertEqual(plan.evidence_tier, "slide_backed")
+        self.assertEqual(plan.requirements, ())
+        self.assertEqual(plan.steps, ())
+        self.assertEqual(len(plan.prompts), 1)
+        page_locator = plan.prompts[0].text.provenance[1].locator
+        self.assertEqual(page_locator["page"], 22)
+        self.assertEqual(page_locator["page_span"], [22, 24])
+
+    def test_explain_child_and_coach(self) -> None:
+        step_id = self.plan.steps[0].step_id
+        child = explain(self.plan, step_id, "child")
+        coach = explain(self.plan, step_id, "coach")
+        self.assertIsNone(child.locator)
+        self.assertIsNone(child.badge)
+        self.assertIsNotNone(coach.locator)
+        self.assertEqual(coach.badge, "Reviewed")
+
+    def test_save_payload(self) -> None:
+        payload = build_save_payload(self.session)
+        self.assertEqual(payload.summary.plan_id, self.plan.plan_id)
+        self.assertEqual(payload.summary.step_count, len(self.plan.steps))
+        with self.assertRaises(BuildLabError):
+            build_save_payload(choose(MAZE))
+
+    def test_text_generation_is_off_by_default(self) -> None:
+        child = render_child(self.plan, "builder")
+        self.assertIsNone(collect_text_fields(child, TextPolicy()))
+        request_model = collect_text_fields(child, TextPolicy(enabled=True))
+        assert request_model is not None
+        with self.assertRaises(RuntimeError):
+            NullTextAdapter().adapt(request_model)
+
+    def test_text_overlay_accepts_a_title_and_rejects_an_unknown_field(self) -> None:
+        child = render_child(self.plan, "builder")
+        request_model = collect_text_fields(child, TextPolicy(enabled=True))
+        self.assertIsNotNone(request_model)
+        assert request_model is not None
+        result = TextResult(
+            status="ok",
+            overlay={"title": TextOverlay("Rainforest Maze", "Rainforest Maze")},
+            usage=None,
+            fallback_reason=None,
+        )
+        adapted = apply_text_overlay(child, result)
+        self.assertEqual(adapted.summary.title.text, "Rainforest Maze")
+        invalid = TextResult(
+            status="ok",
+            overlay={"nope": TextOverlay("Bad", "Bad")},
+            usage=None,
+            fallback_reason=None,
+        )
+        self.assertEqual(
+            apply_text_overlay(child, invalid).summary.title.text,
+            child.summary.title.text,
+        )
+
+
+class RationaleTests(unittest.TestCase):
+    def test_source_stated_rationale_is_quoted(self) -> None:
+        rationale = rationale_for_step(
+            "build-text-2#p013-step05.1.2-lift-research-device"
+        )
+        self.assertIsNotNone(rationale)
+        assert rationale is not None
+        self.assertEqual(rationale.rationale_status, "source_stated")
+        self.assertEqual(rationale.provenance.badge, "Source-stated")
+        self.assertIn("attachment point", rationale.rationale_text.lower())
+        self.assertEqual(rationale.provenance.locator["pdf_page"], 13)
+
+    def test_no_rationale_step_is_absent(self) -> None:
+        self.assertIsNone(
+            rationale_for_step("build-text-2#p012-step01.1-lift-research-device")
+        )
+        coverage = rationale_coverage()
+        self.assertEqual(coverage["sub_build_steps"], 41)
+        self.assertEqual(coverage["occurrences"], 12)
+        self.assertEqual(coverage["rationales"], 10)
+        self.assertEqual(coverage["absent"], 2)
+        self.assertFalse(coverage["complete_bom"])
+
+
+class InvalidActionTests(unittest.TestCase):
+    def test_answer_before_choose(self) -> None:
+        session = start_session(request())
+        with self.assertRaises(BuildLabError):
+            apply_action(session, BuildLabAction("answer_turn", choice_id="x"))
+
+    def test_swap_before_preview(self) -> None:
+        session = choose(MAZE)
+        with self.assertRaises(BuildLabError):
+            apply_action(
+                session,
+                BuildLabAction(
+                    "swap_material",
+                    requirement_id="req-base",
+                    candidate_id="cand-req-base-direct",
+                ),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

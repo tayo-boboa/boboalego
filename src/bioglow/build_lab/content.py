@@ -1,0 +1,415 @@
+"""Deterministic content pack and artifact readers for the Build Lab.
+
+The pack is authored content: seeds, turn slots, keywords, and household
+records. The build, part, edge, availability, and page records are read from the
+reviewed ontology artifacts.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from bioglow.build_lab.types import (
+    AGE_BAND_TURNS,
+    AgeBand,
+    EvidenceTier,
+    InventorySnapshot,
+    Suggestion,
+)
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA = ROOT / "data" / "ontology"
+PAGES_PATH = DATA / "supplement-build-pages.json"
+PARTS_PATH = DATA / "supplement-build-parts.json"
+EDGES_PATH = DATA / "part-substitutions.json"
+AVAILABILITY_PATH = DATA / "curriculum-part-availability.json"
+BOOK_PAGES_PATH = ROOT / "data" / "raw" / "student-engineering-book" / "pages.json"
+SESSION_8_PATH = DATA / "sessions-8-10-v1.3.json"
+
+
+@dataclass(frozen=True)
+class Seed:
+    seed_id: str
+    pattern_id: str
+    title: str
+    summary: str
+    goal: str
+    rules: tuple[str, ...]
+    session_number: int
+    evidence_tier: EvidenceTier
+    kit_id: str | None
+    theme: str
+    build_backed: bool
+    age_fit: tuple[AgeBand, ...] = ("sprout", "builder", "innovator")
+
+
+@dataclass(frozen=True)
+class Slot:
+    slot_id: str
+    prompt: str
+    choices: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class HouseholdRecord:
+    household_id: str
+    label: str
+    substitutes_roles: tuple[str, ...]
+    substitutes_part_ids: tuple[str, ...]
+    relation: str
+    quantity_hint: str
+    age_floor: AgeBand
+    choking_hazard: bool
+    allergens: tuple[str, ...]
+    tools: tuple[str, ...]
+    text_recipe: str
+    image_kind: str | None
+    image_uri: str | None
+    limits: tuple[str, ...]
+    cleanup: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ContentPack:
+    pack_id: str
+    version: str
+    seeds: tuple[Seed, ...]
+    slots: Mapping[str, tuple[Slot, ...]]
+    household: tuple[HouseholdRecord, ...]
+    synonyms: Mapping[str, tuple[str, ...]]
+
+    def seed(self, seed_id: str) -> Seed:
+        for seed in self.seeds:
+            if seed.seed_id == seed_id:
+                return seed
+        raise KeyError(seed_id)
+
+    def seed_for_pattern(self, pattern_id: str) -> Seed:
+        for seed in self.seeds:
+            if seed.pattern_id == pattern_id:
+                return seed
+        raise KeyError(pattern_id)
+
+    def slots_for(self, pattern_id: str, band: AgeBand) -> tuple[Slot, ...]:
+        if pattern_id not in self.slots:
+            raise KeyError(pattern_id)
+        slots = self.slots[pattern_id]
+        turns = AGE_BAND_TURNS[band]
+        if turns == 3:
+            # The three-turn band drops the notice turn and keeps the test turn.
+            return (slots[1], slots[2], slots[3])
+        if turns == 4:
+            return slots[:4]
+        return slots
+
+
+def _read(path: Path) -> dict[str, Any]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path} must contain a JSON object")
+    return raw
+
+
+def load_pages() -> dict[str, Any]:
+    return _read(PAGES_PATH)
+
+
+def load_parts() -> dict[str, Any]:
+    return _read(PARTS_PATH)
+
+
+def load_edges() -> dict[str, Any]:
+    return _read(EDGES_PATH)
+
+
+def load_availability() -> dict[str, Any]:
+    return _read(AVAILABILITY_PATH)
+
+
+def load_book_pages() -> dict[str, Any]:
+    return _read(BOOK_PAGES_PATH)
+
+
+def load_session_8_ontology() -> dict[str, Any]:
+    return _read(SESSION_8_PATH)
+
+
+def inventory_from_availability() -> InventorySnapshot:
+    rows = load_availability().get("rows", [])
+    tiers: dict[str, dict[str, int]] = {
+        "main_inventory": {},
+        "set_45345": {},
+        "set_45401": {},
+    }
+    for row in rows:
+        part_id = str(row["part_id"])
+        for tier, key in (
+            ("main_inventory", "main_quantity"),
+            ("set_45345", "set_45345_quantity"),
+            ("set_45401", "set_45401_quantity"),
+        ):
+            quantity = int(row.get(key, 0))
+            if quantity:
+                tiers[tier][part_id] = quantity
+    return InventorySnapshot(
+        schema_version="1.0",
+        snapshot_id="curriculum-baseline-2026-12-07",
+        source="curriculum_baseline",
+        tiers=tiers,
+    )
+
+
+def inventory_subset(parts: tuple[str, ...] | None = None) -> InventorySnapshot:
+    snapshot = inventory_from_availability()
+    if parts is None:
+        return snapshot
+    wanted = set(parts)
+    return InventorySnapshot(
+        schema_version=snapshot.schema_version,
+        snapshot_id="fixture-" + snapshot.snapshot_id,
+        source="fixture",
+        tiers={
+            tier: {part: qty for part, qty in values.items() if part in wanted}
+            for tier, values in snapshot.tiers.items()
+        },
+    )
+
+
+def colour_index() -> dict[str, frozenset[str]]:
+    colours: dict[str, set[str]] = {}
+    for row in load_parts().get("rows", []):
+        part_id = row.get("candidate_design_id")
+        colour = row.get("candidate_colour")
+        if part_id and colour:
+            colours.setdefault(str(part_id), set()).add(str(colour).lower().replace(" ", "_"))
+    return {part: frozenset(values) for part, values in colours.items()}
+
+
+def page_records(build_id: str) -> dict[str, dict[str, Any]]:
+    build = next(
+        item for item in load_pages().get("builds", []) if item.get("build_id") == build_id
+    )
+    return {str(page["record_id"]): page for page in build.get("pages", [])}
+
+
+def part_rows(build_id: str) -> list[dict[str, Any]]:
+    return [
+        row
+        for row in load_parts().get("rows", [])
+        if str(row.get("build_id")) == build_id
+    ]
+
+
+def edge_list() -> list[dict[str, Any]]:
+    return list(load_edges().get("edges", []))
+
+
+def household_records() -> tuple[HouseholdRecord, ...]:
+    return (
+        HouseholdRecord(
+            household_id="hh-bottle-cap",
+            label="Bottle cap",
+            substitutes_roles=("token",),
+            substitutes_part_ids=("54821",),
+            relation="function_approximating",
+            quantity_hint="one cap",
+            age_floor="builder",
+            choking_hazard=True,
+            allergens=(),
+            tools=(),
+            text_recipe="A clean plastic bottle cap. It rolls; it does not click.",
+            image_kind=None,
+            image_uri=None,
+            limits=("does not click", "rolls on a flat surface"),
+            cleanup=("Recycle the cap.",),
+        ),
+        HouseholdRecord(
+            household_id="hh-cardboard-sheet",
+            label="Cardboard sheet",
+            substitutes_roles=("base_surface", "base", "scene_base"),
+            substitutes_part_ids=("91405",),
+            relation="function_approximating",
+            quantity_hint="one sheet",
+            age_floor="sprout",
+            choking_hazard=False,
+            allergens=(),
+            tools=(),
+            text_recipe="A flat piece of clean cardboard. It does not click.",
+            image_kind=None,
+            image_uri=None,
+            limits=("does not hold a stud", "not for load-bearing steps"),
+            cleanup=("Recycle the sheet.",),
+        ),
+        HouseholdRecord(
+            household_id="hh-straw",
+            label="Straw",
+            substitutes_roles=("path_wall", "track"),
+            substitutes_part_ids=(),
+            relation="representation_only",
+            quantity_hint="a handful",
+            age_floor="builder",
+            choking_hazard=True,
+            allergens=(),
+            tools=("scissors",),
+            text_recipe="A clean drinking straw, cut by a coach.",
+            image_kind=None,
+            image_uri=None,
+            limits=("does not connect",),
+            cleanup=("Recycle the straw.",),
+        ),
+        HouseholdRecord(
+            household_id="hh-clay",
+            label="Clay or dough",
+            substitutes_roles=("base", "character"),
+            substitutes_part_ids=(),
+            relation="representation_only",
+            quantity_hint="a handful",
+            age_floor="sprout",
+            choking_hazard=False,
+            allergens=("wheat",),
+            tools=(),
+            text_recipe="Soft clay or dough. Shape it by hand.",
+            image_kind=None,
+            image_uri=None,
+            limits=("does not click",),
+            cleanup=("Seal it after use.",),
+        ),
+        HouseholdRecord(
+            household_id="hh-fabric-scrap",
+            label="Fabric scrap",
+            substitutes_roles=("base", "scene_base"),
+            substitutes_part_ids=(),
+            relation="representation_only",
+            quantity_hint="one scrap",
+            age_floor="sprout",
+            choking_hazard=False,
+            allergens=(),
+            tools=(),
+            text_recipe="A clean fabric scrap. It is a soft surface.",
+            image_kind="material_photo",
+            image_uri="media/household/fabric-scrap.jpg",
+            limits=("does not click",),
+            cleanup=("Shake it out.",),
+        ),
+    )
+
+
+def _slots(pattern_id: str, prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick a place to start.",
+            ("Rainforest", "Forest floor", "Canopy"),
+        ),
+        Slot(f"{prefix}:choose", "Pick a shape.", ("A loop", "A zigzag", "A spiral")),
+        Slot(f"{prefix}:make", "Change one thing.", ("Keep it", "Move a wall", "Add a bridge")),
+        Slot(f"{prefix}:test", "Try it out.", ("Run it", "Try again", "Explain it")),
+        Slot(f"{prefix}:explain", "Say why you chose it.", ("It helps", "It is fun", "It is fair")),
+    )
+
+
+def _story_slots(prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick a discovery.",
+            ("A plant or animal", "A rainforest job", "A tool"),
+        ),
+        Slot(f"{prefix}:choose", "Pick a model part.", ("Our plant or animal", "A job", "A tool")),
+        Slot(f"{prefix}:make", "Choose how to show it.", ("Keep it", "Add a label", "Add a prop")),
+        Slot(f"{prefix}:test", "Share the story.", ("Tell it", "Show it", "Ask a question")),
+        Slot(f"{prefix}:explain", "Say why it matters.", ("It helps", "It is fun", "It is fair")),
+    )
+
+
+def default_content_pack() -> ContentPack:
+    return ContentPack(
+        pack_id="t041-build-lab",
+        version="1.0.0",
+        seeds=(
+            Seed(
+                seed_id="seed-path-maze-a-maze-ing",
+                pattern_id="path_maze",
+                title="Rainforest Rescue Maze",
+                summary="Guide a rescuer to the animal.",
+                goal="Roll the cap from the start to the goal without crossing a wall.",
+                rules=(
+                    "Choose a start and a goal.",
+                    "The walls make the path.",
+                    "Move the cap one space per turn.",
+                    "Do not cross a wall.",
+                ),
+                session_number=1,
+                evidence_tier="build_backed",
+                kit_id="a-maze-ing",
+                theme="Rainforest rescue",
+                build_backed=True,
+            ),
+            Seed(
+                seed_id="seed-story-session-8-team-model",
+                pattern_id="story_roleplay",
+                title="Team Model Story",
+                summary="Show one team discovery on the team model.",
+                goal="Choose one model element and tell its rainforest story.",
+                rules=(
+                    "Pick one discovery from your team's work.",
+                    "Point to the model element that shows it.",
+                    "Tell the story in three sentences.",
+                ),
+                session_number=8,
+                evidence_tier="slide_backed",
+                kit_id=None,
+                theme="Team model story",
+                build_backed=False,
+            ),
+        ),
+        slots={
+            "path_maze": _slots("path_maze", "maze"),
+            "story_roleplay": _story_slots("story"),
+        },
+        household=household_records(),
+        synonyms={
+            "path_maze": ("maze", "path", "labyrinth", "rescue"),
+            "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
+        },
+    )
+
+
+def suggestions(pack: ContentPack) -> tuple[Suggestion, ...]:
+    first, second = pack.seeds
+    return (
+        Suggestion(
+            suggestion_id="suggest-maze",
+            kind="seed",
+            seed_id=first.seed_id,
+            pattern_id=first.pattern_id,
+            title=first.title,
+            summary=first.summary,
+            why="It uses the maze build and a rolling token.",
+            materials_summary="Base plates, beams, and a small rolling token.",
+        ),
+        Suggestion(
+            suggestion_id="suggest-story",
+            kind="seed",
+            seed_id=second.seed_id,
+            pattern_id=second.pattern_id,
+            title=second.title,
+            summary=second.summary,
+            why="It uses the team model and a story.",
+            materials_summary="The team model; no new build.",
+        ),
+        Suggestion(
+            suggestion_id="suggest-describe",
+            kind="describe",
+            seed_id=None,
+            pattern_id=None,
+            title="Describe your own game",
+            summary="Tell us what you want to build and play.",
+            why="We will find the nearest bounded pattern.",
+            materials_summary="We will check the club materials first.",
+        ),
+    )
