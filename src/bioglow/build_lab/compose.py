@@ -23,16 +23,15 @@ from bioglow.build_lab.content import (
     page_records,
     part_rows,
 )
+from bioglow.build_lab.recipe import compose_recipe
 from bioglow.build_lab.resolver import (
     RequirementSpec,
     ResolveResult,
     canonical_hash,
     resolve,
 )
-from bioglow.build_lab.target_aim import compose_target_aim
 from bioglow.build_lab.types import (
     BuildDraft,
-    BuildLabError,
     BuildLabSession,
     BuildPlan,
     Diagnostic,
@@ -1378,19 +1377,14 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
         None,
     )
     if composition is not None:
-        if composition.pattern_id == "target_aim":
-            plan = compose_target_aim(
-                composition,
-                pack,
-                inventory,
-                child,
-                session.draft,
-            )
-        else:
-            raise BuildLabError(
-                "content_missing",
-                f"no composer for composition {composition.composition_id}",
-            )
+        plan = compose_recipe(
+            composition,
+            pack,
+            inventory,
+            child,
+            session.draft,
+            dict(session.material_choices),
+        )
     elif seed.seed_id == "seed-path-maze-a-maze-ing":
         plan = _compose_a_maze(
             pack,

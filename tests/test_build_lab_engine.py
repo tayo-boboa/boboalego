@@ -39,7 +39,9 @@ from bioglow.build_lab.rationale import (  # noqa: E402
 )
 from bioglow.build_lab.types import (  # noqa: E402
     AgeBand,
+    Candidate,
     Question,
+    Requirement,
     TextOverlay,
     TextResult,
 )
@@ -76,6 +78,16 @@ def require_question(session: BuildLabSession) -> Question:
     if session.question is None:
         raise AssertionError("question was not set")
     return session.question
+
+
+def req_by_part(plan: BuildPlan, part_id: str) -> Requirement:
+    return next(item for item in plan.requirements if item.part_id == part_id)
+
+
+def cand_by_edge(requirement: Requirement, edge_id: str) -> Candidate:
+    return next(
+        candidate for candidate in requirement.candidates if candidate.edge_id == edge_id
+    )
 
 
 def choose(seed_id: str, band: AgeBand = "builder") -> BuildLabSession:
@@ -145,24 +157,22 @@ class SessionTests(unittest.TestCase):
         session = answer_all(session)
         self.assertEqual(session.state, "ready")
         turn = session.turn_index
-        version = require_plan(session).plan_version
+        plan_before = require_plan(session)
+        version = plan_before.plan_version
+        base = req_by_part(plan_before, "91405")
+        swap = cand_by_edge(base, "91405-function_preserving-01")
         session = apply_action(
             session,
             BuildLabAction(
                 "swap_material",
-                requirement_id="req-base",
-                candidate_id="cand-req-base-91405-function_preserving-01",
+                requirement_id=base.requirement_id,
+                candidate_id=swap.candidate_id,
             ),
         )
         self.assertEqual(session.turn_index, turn)
         self.assertEqual(require_plan(session).plan_version, version + 1)
-        requirement = next(
-            item for item in require_plan(session).requirements if item.requirement_id == "req-base"
-        )
-        self.assertEqual(
-            requirement.chosen_candidate_id,
-            "cand-req-base-91405-function_preserving-01",
-        )
+        requirement = req_by_part(require_plan(session), "91405")
+        self.assertEqual(requirement.chosen_candidate_id, swap.candidate_id)
         self.assertTrue(
             any("two 92438" in candidate.label for candidate in requirement.candidates)
         )
@@ -174,7 +184,9 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(chosen.quantity_unit, "sets")
         self.assertEqual(chosen.parts_per_set, 2)
         allocation = next(
-            item for item in require_plan(session).allocations if item.requirement_id == "req-base"
+            item
+            for item in require_plan(session).allocations
+            if item.requirement_id == requirement.requirement_id
         )
         self.assertEqual(allocation.unit, "sets")
         self.assertEqual(allocation.allocated, 2)
@@ -185,19 +197,17 @@ class SessionTests(unittest.TestCase):
 
     def test_label_only_swap_is_unverified(self) -> None:
         session = answer_all(choose(MAZE))
+        base = req_by_part(require_plan(session), "91405")
+        swapped = cand_by_edge(base, "91405-representation_only-01")
         session = apply_action(
             session,
             BuildLabAction(
                 "swap_material",
-                requirement_id="req-base",
-                candidate_id="cand-req-base-91405-representation_only-01",
+                requirement_id=base.requirement_id,
+                candidate_id=swapped.candidate_id,
             ),
         )
-        requirement = next(
-            item
-            for item in require_plan(session).requirements
-            if item.requirement_id == "req-base"
-        )
+        requirement = req_by_part(require_plan(session), "91405")
         chosen = next(
             candidate
             for candidate in requirement.candidates
@@ -234,9 +244,7 @@ class SessionTests(unittest.TestCase):
             session, BuildLabAction("choose_suggestion", seed_id=MAZE)
         )
         session = answer_all(session)
-        requirement = next(
-            item for item in require_plan(session).requirements if item.requirement_id == "req-base"
-        )
+        requirement = req_by_part(require_plan(session), "91405")
         self.assertEqual(requirement.missing, 1)
         self.assertEqual(requirement.chosen_by, "default")
         self.assertIn("You have 1 of 2", requirement.draw_line)
@@ -358,18 +366,18 @@ class PlanViewTests(unittest.TestCase):
         cls.plan = cls.session.plan
 
     def test_tier_draw_and_provenance_classes(self) -> None:
-        wall = next(
-            item for item in self.plan.requirements if item.requirement_id == "req-wall"
-        )
-        side = next(
-            item for item in self.plan.requirements if item.requirement_id == "req-side"
-        )
-        token = next(
-            item for item in self.plan.requirements if item.requirement_id == "req-token"
-        )
+        wall = req_by_part(self.plan, "3702")
+        side = req_by_part(self.plan, "3703")
+        token = req_by_part(self.plan, "54821")
         self.assertIn("set_45345", wall.draw_line)
         self.assertIn("set_45401", side.draw_line)
-        self.assertEqual(token.chosen_candidate_id, "cand-req-token-hh-bottle-cap")
+        chosen_token = next(
+            candidate
+            for candidate in token.candidates
+            if candidate.candidate_id == token.chosen_candidate_id
+        )
+        self.assertEqual(chosen_token.kind, "part")
+        self.assertTrue(any(candidate.kind == "recipe" for candidate in token.candidates))
         classes = {
             provenance.klass
             for requirement in self.plan.requirements
