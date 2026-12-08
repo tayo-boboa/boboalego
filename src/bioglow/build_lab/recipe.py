@@ -1,8 +1,8 @@
-"""Generic target/aim composition from a kit and a recipe.
+"""Generic pattern composition from a kit and a recipe.
 
 The recipe supplies the pattern, kit, theme, twist, role map, page range, and
 role fillers. This module builds requirements and steps from the kit artifacts;
-it has no per-game branch.
+it has no per-pattern branch.
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ from bioglow.build_lab.content import (
     Composition,
     ContentPack,
     RoleFiller,
+    colour_index,
+    edge_list,
     page_records,
     part_rows,
 )
@@ -144,12 +146,13 @@ def _filler_spec(
     )
 
 
-def compose_target_aim(
+def compose_recipe(
     composition: Composition,
     pack: ContentPack,
     inventory: InventorySnapshot,
     child: LearnerProfile,
     draft: BuildDraft,
+    choices: Mapping[str, str] | None = None,
 ) -> BuildPlan:
     if composition.kit_id is None:
         raise ValueError(f"composition {composition.composition_id} has no kit")
@@ -219,9 +222,9 @@ def compose_target_aim(
         specs,
         inventory,
         child,
-        {},
-        (),
-        {},
+        choices or {},
+        edge_list(),
+        colour_index(),
         pack.household,
     )
 
