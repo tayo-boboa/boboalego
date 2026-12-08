@@ -103,8 +103,9 @@ against one contract. It adds no code and changes no data.
 | `provenance` | `Provenance[]` | Evidence for this candidate. |
 | `ask_coach_reason` | string \| null | Set only when no candidate exists. |
 
-A household candidate has **no image, sketch, or diagram field**. The flag is
-structural: the schema cannot carry one.
+A household *recipe* has **no image, sketch, or diagram field**; build guidance
+stays text only. A household *material* may carry one `material_photo` only. See
+the amendment at the end of this ADR.
 
 ### `Step`
 
@@ -232,3 +233,22 @@ child-facing and coach-facing string from that view model.
   increments `plan_version`.
 - The old Idea Lab and Make it mine terms collapse into the Build Lab surface.
 - No code, data, or release state changes in this ticket.
+
+## Amendment: household material photos
+
+- **Date:** 2026-12-07
+- **Ticket:** [#144 Define the household-material catalogue](https://github.com/tayo-boboa/boboalego/issues/144)
+
+Invariant 7, "A household candidate has no image or sketch field," is superseded
+by a narrower rule:
+
+- A household **recipe** still has no image or sketch field. Build guidance stays
+  text only.
+- A household **material** may carry one `image` whose `kind` is
+  `material_photo`. The value set admits no diagram, sketch, or step
+  illustration, so the schema still cannot carry build art.
+- `image` is nullable. A material without a cleared photo renders as text.
+- Every image needs its own license, attribution, and `alt_text`.
+
+The intent behind invariant 7 survives: no invented visual grounding for
+household builds. Only the material's own photo is allowed.
