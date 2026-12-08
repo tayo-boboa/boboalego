@@ -632,6 +632,10 @@ def default_content_pack() -> ContentPack:
                 "football",
             ),
             "relay_race": (
+                "relay",
+                "race",
+                "pass",
+                "ride",
                 "spin",
                 "around",
                 "turn",
@@ -662,6 +666,8 @@ def default_content_pack() -> ContentPack:
                     "Count the turns until the ball stops.",
                 ),
                 keywords=(
+                    "relay",
+                    "race",
                     "spin",
                     "around",
                     "turn",

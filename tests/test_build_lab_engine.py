@@ -301,6 +301,23 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(len(plan.steps), 11)
         self.assertIn("Spin the platform", plan.steps[-1].instruction)
 
+    def test_relay_and_ride_words_reach_spin_the_ball(self) -> None:
+        for text in (
+            "relay race",
+            "a game that will check pass and give a ride",
+            "a merry-go-round ride",
+        ):
+            with self.subTest(text=text):
+                session = apply_action(
+                    start_session(request(session_number=5)),
+                    BuildLabAction("describe_game", text=text),
+                )
+                self.assertEqual(session.state, "shaping")
+                self.assertEqual(session.draft.seed_id, "seed-spin-ball-session-5")
+                self.assertEqual(session.draft.pattern_id, "relay_race")
+                assert session.describe is not None
+                self.assertEqual(session.describe["status"], "matched")
+
     def test_rescue_lift_is_balance_tower(self) -> None:
         session = start_session(request(session_number=5))
         session = apply_action(
