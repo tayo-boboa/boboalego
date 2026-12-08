@@ -156,15 +156,15 @@ class PageSemanticsTests(unittest.TestCase):
     def test_summary(self) -> None:
         summary = self.data["summary"]
         self.assertEqual(summary["builds"], 42)
-        self.assertEqual(summary["pages"], 978)
+        self.assertEqual(summary["pages"], 1020)
         self.assertGreaterEqual(summary["pages_with_parts"], 850)
         self.assertGreaterEqual(summary["pages_with_orientation"], 800)
         self.assertGreaterEqual(summary["pages_with_verification"], 800)
         self.assertGreaterEqual(summary["pieces"], 1400)
         self.assertEqual(summary["inventory_rows"], 277)
         self.assertEqual(summary["verification_checks"], 1400)
-        self.assertEqual(summary["safety_checks"], 246)
-        self.assertEqual(summary["rights_approved"], 978)
+        self.assertEqual(summary["safety_checks"], 262)
+        self.assertEqual(summary["rights_approved"], 1020)
         policy = self.data["review_policy"]
         self.assertTrue(policy["uploader_verified"])
         self.assertTrue(policy["owner_signoff"])
@@ -230,7 +230,7 @@ class PageSemanticsTests(unittest.TestCase):
                     self.assertEqual(check["citation"]["section"], "Safety")
                     self.assertNotIn(check["check_id"], check_ids)
                     check_ids.add(check["check_id"])
-        self.assertEqual(len(check_ids), 1400 + 246)
+        self.assertEqual(len(check_ids), 1400 + 262)
 
     def test_fast_lane_parts_are_linked(self) -> None:
         page = self.builds["fast-lane"]["pages"][0]
