@@ -252,3 +252,88 @@ by a narrower rule:
 
 The intent behind invariant 7 survives: no invented visual grounding for
 household builds. Only the material's own photo is allowed.
+
+## Amendment: evidence and provenance contract
+
+- **Date:** 2026-12-08
+- **Ticket:** [#93 Define the evidence and provenance contract for composed plans](https://github.com/tayo-boboa/boboalego/issues/93)
+- **Design:** [T-041 evidence and provenance contract](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-evidence-provenance.md)
+
+### Provenance
+
+`Provenance.class` keeps its four values. `source_step` gains a `source_kind`
+discriminator:
+
+| `source_kind` | Source | Page fields |
+|---|---|---|
+| `build_guide` | A human-verify build guide. | Required. |
+| `content_pack` | An authored primitive, pattern, seed, or fragment. | `null`. |
+
+`Provenance.locator` has a minimum set per class:
+
+| Class | Required locator fields |
+|---|---|
+| `source_step` / `build_guide` | `source_path`, `source_pdf`, `pdf_page`, `printed_page`, `step_key`, `step_id`, `chunk_id`, `hash`, `review_state` |
+| `source_step` / `content_pack` | `pack_id`, `content_version`, `fragment_id`, `chunk_id`, `hash`, `review_state` |
+| `substitution` | `edge_id`, `from_part_id`, `to_part_id`, `relation`, `hash`, `review_state`; plus the applicable step locator when one exists |
+| `household_recipe` | `household_id`, `recipe_version`, `clearance_id`, `review_state: cleared` |
+| `child_extra` | `plan_id`, `draft_id`, `created_by: child` |
+
+- The `chunk_id` is derived from the record ID, not read from a stored field.
+- The `hash` is computed at composition time as `sha256:<hex>` over the exact
+  cited record’s canonical JSON (UTF-8, sorted keys, compact separators). It is
+  not a source-file hash.
+- A crop path is display-only and is not a locator.
+
+### Review states
+
+A claim is surfaceable only when it is reviewed **and** approved **and** rights
+are provided, or, for a household recipe, when it is `cleared` under a valid
+clearance ID. `claim_type: derived` is not a review state. `needs_review`,
+`unknown`, `unresolved`, `approval_state: candidate`, and non-provided rights
+are non-surfaceable. `review_state` gains the value `cleared` for household
+recipes.
+
+### `review` object
+
+`review` gains two coach-only collections:
+
+- `suppressed_claims[]`: `claim_ref`, `class`, `reason_code`, `locator`,
+  `coach_note`.
+- `source_tensions[]`: `topic`, `chosen`, `other`, `reason`, `child_visible`.
+  `child_visible` is always `false`; the child sees only the chosen
+  build-backed value.
+
+### `ExtendIdea`
+
+`ExtendIdea` gains:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `applies_to_step_id` | string \| null | Sourced step the idea modifies. |
+| `replaces` | boolean | True only when the child intends to replace that step’s action. |
+
+A child idea never rewrites the sourced step or its provenance. A material
+preference becomes a new requirement and candidate with `child_extra`
+provenance.
+
+### Fact categories
+
+A class may not assert a fact outside the table in the design document. In
+particular, a substitution carries no build instruction, placement,
+verification, or safety claim; a household recipe carries no build instruction
+or placement; and a child idea carries no sourced instruction, verification, or
+safety claim.
+
+### Added invariants
+
+11. A non-surfaceable claim never appears in child copy; it is omitted or routed
+    to “Ask your coach” and recorded in `review.suppressed_claims[]`.
+12. Every sourced claim carries its class, `source_kind` where applicable, the
+    full locator, and the computed hash.
+13. A household recipe carries `review_state: cleared` and no image or build
+    step; a household material may carry one `material_photo`.
+14. An `Extra` never replaces a sourced step’s provenance and is never presented
+    as a source fact.
+15. A source tension is coach-only; the child sees the pinned build-backed value
+    and quantities are never blended.
