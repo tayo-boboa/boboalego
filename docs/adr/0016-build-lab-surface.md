@@ -212,3 +212,62 @@ overlay, or budget exhaustion falls back to authored copy.
     in the plan.
 38. A fallback, timeout, error, or budget exhaustion ships the authored copy and
     no child-facing error.
+
+## Amendment: save and WIP handoff
+
+- **Date:** 2026-12-08
+- **Ticket:** [#100 Define the T-024 save/WIP handoff contract](https://github.com/tayo-boboa/boboalego/issues/100)
+- **Design:** [T-041 save and WIP handoff](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-save-wip-handoff.md)
+
+### Surface
+
+The engine gains one pure function; save and WIP remain T-024's.
+
+| Public name | Signature |
+|---|---|
+| `build_save_payload` | `BuildLabSession -> SavePayload` |
+
+It is allowed only when `session.state == ready`; otherwise it raises
+`BuildLabError("invalid_action")`. It writes nothing and checks no WIP.
+
+### `SavePayload`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `plan` | `BuildPlan` | The immutable snapshot: title, session, band, requirements, candidates, steps, provenance, `Extra`, safety, allocations, review. |
+| `draft` | `BuildDraft` | The choice/material identity and resume record. |
+| `summary` | `SaveSummary` | A derived list card. |
+| `text_generation` | object \| null | Optional `{ overlay, usage }` from the text adapter. |
+
+`SaveSummary` carries `plan_id`, `plan_version`, `plan_hash`, `title`, `purpose`,
+`age_band`, `session_number`, `content_version`, `inventory_snapshot_id`,
+`requirement_count`, `step_count`, `chosen_material_count`, `extra_count`,
+`shortage_count`, and `ask_coach_count`. It contains no child name, WIP count,
+cost, or progress.
+
+### Ownership
+
+- T-024 persists the plan, draft, summary (optional cache), text-generation
+  sidecar, and its own draft ID, profile reference, timestamps, WIP count, save
+  state, and step progress.
+- The engine recomputes the child/coach views, speech, and session state.
+- T-024 checks the WIP limit before saving. A blocked third item leaves the
+  draft in memory; the engine is not called and the plan does not change.
+- A saved item is never overwritten silently. T-024 decides whether a resume
+  produces a new item or a new version, subject to WIP.
+- A saved `Extra` keeps `extra: true`, `child_extra` provenance,
+  `applies_to_step_id`, and `replaces`; the `Your idea:` label is derived. The
+  Extra has no source citation; the modified source step keeps its own.
+
+### Added invariants
+
+39. Save is T-024's; the engine has no save action, saved state, or WIP field.
+40. `build_save_payload` is pure and allowed only at `ready`.
+41. The plan is persisted as an immutable snapshot; the draft is the resume
+    identity.
+42. Views, speech, and session state are recomputed, not persisted.
+43. WIP count and progress never enter the plan, draft, or summary.
+44. A blocked third item or a save failure leaves the draft intact and does not
+    increment WIP.
+45. One plan and one draft type serve games and experiments; `purpose` is a
+    value.
