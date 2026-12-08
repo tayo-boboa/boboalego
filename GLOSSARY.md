@@ -64,6 +64,14 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Build draft**: The time-free record of a session's choices and plan reference. T-024 stores and owns it; the engine reads it and returns a new value.
 
+**Save payload**: The pure handoff from the engine to T-024: the plan, the draft, a derived summary, and the optional text-generation sidecar.
+
+**Save summary**: A derived, list-friendly summary of a saved plan. It is not the source of truth.
+
+**Saved item**: A T-024 record holding a plan snapshot, its draft, and T-024 metadata. The WIP limit counts these.
+
+**WIP limit**: T-024's rule that blocks a third saved item. It is not an engine field.
+
 **Preview plan**: A plan composed before the final turn so the child can see and change materials. The final plan replaces it at the end.
 
 **Revision**: A change to an earlier choice that drops the later choices and asks them again. A material swap is not a revision.
