@@ -48,8 +48,8 @@ prose. `to_label` says “two 92438 8 × 16 plates”, but the edge only carries
 `review.resolutions[].chosen_by` / `chosen_from` and a `quantity_unit` on every
 candidate.
 
-The real fix belongs in the implementation ticket, before #101 asserts
-substitution arithmetic. Do not edit the ontology here.
+The real fix is tracked in #158, before #101 asserts substitution arithmetic.
+Do not edit the ontology here.
 
 ## Files
 
