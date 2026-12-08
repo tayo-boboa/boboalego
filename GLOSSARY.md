@@ -60,6 +60,22 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Plan version**: A monotonic revision of a BuildPlan with the same inputs. A plan is immutable; a changed choice creates a new plan.
 
+**Build session**: The frozen turn state for one Build Lab attempt: the request, state, current question, choice path, draft, and current plan. The engine returns a new session for every action.
+
+**Build draft**: The time-free record of a session's choices and plan reference. T-024 stores and owns it; the engine reads it and returns a new value.
+
+**Preview plan**: A plan composed before the final turn so the child can see and change materials. The final plan replaces it at the end.
+
+**Revision**: A change to an earlier choice that drops the later choices and asks them again. A material swap is not a revision.
+
+**Open slot**: Innovator's extra, non-authored choice where the child writes their own change. It becomes an `Extra` and does not count as an authored choice.
+
+**Free-text mapping**: The bounded keyword match from a child's description to an activity pattern. It makes no model call; an unclear or novel idea goes to the coach or becomes an `Extra`.
+
+**Child view**: The band-rendered view of a plan. It carries no coach-only locator, badge, resolution, or suppressed claim.
+
+**Coach view**: The read-only view of a plan with locators, badges, blocked candidates, and review notes. The coach cannot confirm or override a material swap.
+
 **Material requirement**: What a build needs, independent of what the club has. It carries a role, an optional part identity, quantity, a color-critical flag, and footprint.
 
 **Material candidate**: A resolved option for one material requirement: a main-inventory part, a set part, a supplement substitute, or a household recipe.

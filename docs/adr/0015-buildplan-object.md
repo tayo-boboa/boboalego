@@ -452,3 +452,19 @@ then kind, then stable ID. Constraints annotate; they do not demote. A
     without a kit or primitive provider.
 22. The resolver is pure and deterministic, and the coach cannot confirm or
     override a swap.
+
+## Amendment: Build Lab surface
+
+- **Date:** 2026-12-08
+- **Ticket:** [#95 Define the Build Lab surface and engine boundary](https://github.com/tayo-boboa/boboalego/issues/95)
+- **Decision:** [ADR-0016](0016-build-lab-surface.md)
+
+- The engine's view model is typed into `ChildView` and `CoachView`. The child
+  view cannot carry coach-only locators, badges, resolutions, or suppressed
+  claims.
+- `BuildLabSession` and `BuildDraft` are engine-defined, time-free values.
+  T-024 still owns draft storage, save, WIP, and UI.
+- A resume whose recomposed body hash matches the saved body keeps its
+  `plan_version`. A changed inventory snapshot increments `plan_version`. A
+  changed content version or choice path creates a new `plan_id`. The draft
+  records `plan_hash` for this comparison.
