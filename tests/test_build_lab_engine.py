@@ -878,6 +878,8 @@ class CorpusIndexTests(unittest.TestCase):
         self.assertEqual(session.extend_text, text)
         plan = require_plan(answer_all(session))
         self.assertEqual(plan.title, "The Spinning Ferris Wheel")
+        self.assertIn("the Spinning Ferris Wheel", plan.summary.text)
+        self.assertNotIn("the The", plan.summary.text)
 
     def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {
