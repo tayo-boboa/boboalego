@@ -32,6 +32,9 @@ Measured on the current artifacts before this decision:
 | Part rows whose name encodes a footprint | 651 |
 | Pages with authored `spatial_action.instructions` | 978 |
 | Pages with orientation narrative | 837 |
+| Cleared page images | 782 |
+| Pages with no step number | 146 |
+| Pages titled with a step range | 37 |
 | Substitute edges | 127 |
 | Availability rows | 147 |
 
@@ -76,7 +79,7 @@ Each `pages[]` entry keeps what the source actually provides:
 
 | Field | Use in a plan |
 |---|---|
-| `step`, `title` | Step order and short label. |
+| `step`, `title` | Step hint and short label. Not a unique key; see 3.2. |
 | `spatial_action.instructions[]` | The child-facing instruction, split to one action per step. |
 | `spatial_action.before_state`, `after_state` | What changes, used for the step's verification. |
 | `spatial_action.actions[]` | Controlled verb (`place`, `attach`, `press`, `align`). |
@@ -87,13 +90,79 @@ Each `pages[]` entry keeps what the source actually provides:
 | `verification_checks[]` | The check the child runs. |
 | `safety_checks[]` | Step-level safety. |
 | `publication` | Per-record rights. |
+| `page-N.png` | The cleared page image. Child-facing; see 3.3. |
 
-A page is **not** a plan step. Pages group several actions, and every page
-carries an image the plan does not reproduce. A plan step is produced by
-splitting `instructions[]` into atomic actions and attaching the page's
-verification to the step that completes the page.
+A page is **not** a plan step, and a step is not a page. The two relate
+many-to-many; see 3.2. A plan step is produced by splitting `instructions[]`
+into atomic actions. When one page carries two steps, the split follows the
+panel boundary named in the page title. When one step spans two pages, its
+actions come from both pages.
 
-### 3.2 Footprint recovery
+### 3.2 Page and step are many-to-many
+
+Measured on the corpus:
+
+| Shape | Count | Example |
+|---|---|---|
+| One page, several steps | 37 pages | Race Car page 4: "Steps 1–2" |
+| One step, several pages | 12 step numbers | Weightlifter step 25 |
+| Page with no step number | 146 pages (14.9%) across 17 builds | Pulleys, 28 pages |
+| Step numbering restarts | Gears A1–A5 | "step 5" appears three times |
+
+Consequences:
+
+- **The step key is `(build_id, sub_build, step)`.** `step` alone is not unique.
+  `sub_build` comes from the section title, such as `A1` or "separate race car
+  chassis".
+- **`source_pages[]` is derived, not stored twice.** A step's pages are the
+  distinct `page` values in its provenance locators, in source order.
+  `Provenance.locator.page` in ADR-0015 already carries it, so the plan adds no
+  new field.
+- **A range page splits at its named boundary.** "Steps 5–7" yields three steps
+  sharing one page image.
+- **A continuation page joins its predecessor.** "Step 25, substeps 4–5 and
+  joining" extends step 25; it does not start a new step.
+- **The 146 unnumbered pages are a backlog, not a blocker.** They need an
+  authored index before a build can compose from them automatically. Until then,
+  composition uses the numbered pages and returns a diagnostic naming the gap.
+  The affected builds can be listed from the pages artifact.
+
+### 3.3 Step display
+
+A child-facing step is four things:
+
+```
+[ 2× blue 1×8 ]  [ 1× white 16×16 ]      requirement strip: image + count + colour
+[ page 10 ]      [ page 11 ]             assembly images, one per source page
+"Lay the two beams end to end..."        instruction, one action
+"Check: both walls sit flush."           verification
+```
+
+**Part tiles** carry identity and quantity. They tell a child what to collect
+before building.
+
+**Assembly images** carry position. A kit step shows the cleared page image for
+each page in `source_pages[]`. This is the picture that answers *where a brick
+goes*, including the part callouts and arrows printed in the guide.
+
+**Image resolution is strict.** A part tile shows a picture only when both the
+design ID **and** the colour resolve in
+`data/media/supplement-parts/_image_index.csv`. Otherwise the tile is a text
+chip: "2× blue 1×8 beam". A near-miss colour is never shown, because a red brick
+pictured where the plan needs blue teaches the wrong thing.
+
+**No per-step crops exist** for the 42 builds. A page image may therefore also
+show the next step. That is how the paper guide reads, so it is acceptable.
+Tight per-step crops are a later media job, roughly 978 crops.
+
+**Household materials use the same tile slot**, with a `material_photo` or a
+text chip, per [#144](https://github.com/tayo-boboa/boboalego/issues/144).
+
+**This supersedes the earlier "the plan does not reproduce the page image"
+line.** The 782 page images are cleared, child-facing, downloadable, and
+redistributable, and they are the only visual that carries position.
+
+### 3.4 Footprint recovery
 
 A footprint is read from a candidate name only when the name ends in a size,
 such as `Plate 16 x 16` or `Technic Brick 1 x 8`. The parse is marked `derived`
@@ -209,7 +278,8 @@ order:
 ### 6.1 Step assembly
 
 - Kit steps are **reused in source order**. Their text is copied as the
-  instruction, split to one action per step.
+  instruction, split to one action per step. Their `source_pages[]` supply the
+  assembly image strip.
 - The pattern adds its own rule, goal, and end-condition steps. These are
   content-pack steps with no placement.
 - A **twist** adds at most one authored step per plan, and only when the twist
@@ -286,6 +356,8 @@ clearing a placement.
 
 - No primitive art, model, or 3D view.
 - No automatic geometry extraction from images.
+- No per-step image crops. A step shows its whole source page for now.
+- No index for the 146 unnumbered pages; that is tracked backlog.
 - No new seed catalogue; A-Maze-Ing remains the only authored seed.
 - No household material binding; that is [#144](https://github.com/tayo-boboa/boboalego/issues/144).
 - No age-band rendering rules; that is [#145](https://github.com/tayo-boboa/boboalego/issues/145).
