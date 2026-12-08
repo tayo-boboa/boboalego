@@ -18,6 +18,7 @@ from bioglow.build_lab.content import (
     RoleFiller,
     colour_index,
     edge_list,
+    load_session_8_ontology,
     page_records,
     part_rows,
 )
@@ -31,6 +32,7 @@ from bioglow.build_lab.types import (
     BuildDraft,
     BuildPlan,
     Diagnostic,
+    DiscussionPrompt,
     Footprint,
     InventorySnapshot,
     LearnerProfile,
@@ -144,6 +146,54 @@ def _filler_spec(
         footprint=_footprint(filler.label),
         confidence_band="answer",
         provenance=(_pack_provenance(pack, f"fill-{filler.role}"),),
+    )
+
+
+def _unit_provenance(unit: Mapping[str, Any]) -> Provenance:
+    locator = cast(Mapping[str, Any], unit.get("locator") or {})
+    return Provenance(
+        klass="source_step",
+        source_kind="slide",
+        locator={
+            "source_id": unit.get("source_id"),
+            "slide": locator.get("slide"),
+            "page": locator.get("page"),
+            "page_span": locator.get("page_span"),
+            "chunk_id": locator.get("chunk_id"),
+            "hash": canonical_hash(unit),
+        },
+        review_state=str(unit.get("review_state") or "reviewed"),
+        approval_state="approved",
+        rights_status="provided",
+        badge="Reviewed",
+        evidence_tier="slide_backed",
+    )
+
+
+def _prompts(composition: Composition) -> tuple[DiscussionPrompt, ...]:
+    if not composition.prompt_units:
+        return ()
+    units = cast(
+        list[Mapping[str, Any]],
+        load_session_8_ontology().get("units") or [],
+    )
+    by_id = {str(unit.get("unit_id")): unit for unit in units}
+    provenance = tuple(
+        _unit_provenance(by_id[unit_id])
+        for unit_id in composition.prompt_units
+        if unit_id in by_id
+    )
+    return (
+        DiscussionPrompt(
+            prompt_id=f"prompt-{composition.composition_id}",
+            turn="notice",
+            text=SourcedText(
+                text=composition.prompt_text,
+                speech=composition.prompt_text,
+                provenance=provenance,
+            ),
+            coach_note=composition.prompt_coach_note,
+        ),
     )
 
 
@@ -287,23 +337,24 @@ def compose_recipe(
             )
         )
         order += 1
-    steps.append(
-        Step(
-            step_id="test-run",
-            order=order,
-            phase="test",
-            sub_build=None,
-            instruction=composition.test_instruction,
-            action="test",
-            placement=None,
-            placement_text=None,
-            requirement_ids=(),
-            verification=composition.test_verification,
-            source_pages=(),
-            image=None,
-            provenance=(_pack_provenance(pack, "test-run"),),
+    if composition.include_test_step:
+        steps.append(
+            Step(
+                step_id="test-run",
+                order=order,
+                phase="test",
+                sub_build=None,
+                instruction=composition.test_instruction,
+                action="test",
+                placement=None,
+                placement_text=None,
+                requirement_ids=(),
+                verification=composition.test_verification,
+                source_pages=(),
+                image=None,
+                provenance=(_pack_provenance(pack, "test-run"),),
+            )
         )
-    )
 
     plan_id = canonical_hash(
         {
@@ -327,7 +378,13 @@ def compose_recipe(
         summary=SourcedText(
             text=composition.summary,
             speech=composition.summary,
-            provenance=(_pack_provenance(pack, f"{composition.composition_id}-summary"),),
+            provenance=(
+                _pack_provenance(
+                    pack,
+                    f"{composition.composition_id}-summary",
+                    composition.evidence_tier,
+                ),
+            ),
         ),
         session=PlanSession(
             session_number=composition.session_number,
@@ -337,13 +394,25 @@ def compose_recipe(
         goal=SourcedText(
             text=composition.goal,
             speech=composition.goal,
-            provenance=(_pack_provenance(pack, f"{composition.composition_id}-goal"),),
+            provenance=(
+                _pack_provenance(
+                    pack,
+                    f"{composition.composition_id}-goal",
+                    composition.evidence_tier,
+                ),
+            ),
         ),
         rules=tuple(
             SourcedText(
                 text=rule,
                 speech=rule,
-                provenance=(_pack_provenance(pack, f"{composition.composition_id}-rules"),),
+                provenance=(
+                    _pack_provenance(
+                        pack,
+                        f"{composition.composition_id}-rules",
+                        composition.evidence_tier,
+                    ),
+                ),
             )
             for rule in composition.rules
         ),
@@ -375,5 +444,6 @@ def compose_recipe(
             rights_status="provided",
             resolutions=result.resolutions,
         ),
+        prompts=_prompts(composition),
         evidence_tier=composition.evidence_tier,
     )

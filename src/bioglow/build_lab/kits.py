@@ -93,6 +93,7 @@ THEME_KIT_AFFINITY: dict[str, str] = {
     "penalty": "a-maze-ing",
     "rainforest_rescue": "a-maze-ing",
     "treehouse": "content-pack",
+    "team_model_story": "content-pack",
 }
 
 
