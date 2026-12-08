@@ -821,6 +821,271 @@ def _compose_treehouse(
     )
 
 
+def _compose_crane(
+    pack: ContentPack,
+    seed_id: str,
+    inventory: InventorySnapshot,
+    child: LearnerProfile,
+    draft: BuildDraft,
+) -> BuildPlan:
+    seed = pack.seed(seed_id)
+
+    def content(fragment: str) -> Provenance:
+        return _pack_provenance(pack, fragment)
+
+    specs = [
+        RequirementSpec(
+            requirement_id="req-base",
+            role="base",
+            part_id="91405",
+            part_name="Plate 16 x 16",
+            label="White 16 x 16 base plate",
+            quantity=1,
+            color="white",
+            color_critical=False,
+            footprint=Footprint(16, 16),
+            confidence_band="answer",
+            provenance=(content("crane-base-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-pivot",
+            role="pivot",
+            part_id="3001",
+            part_name="Brick 2 x 4",
+            label="Two red 2 x 4 pivot posts",
+            quantity=2,
+            color="red",
+            color_critical=False,
+            footprint=Footprint(2, 4),
+            confidence_band="answer",
+            provenance=(content("crane-pivot-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-arm",
+            role="arm",
+            part_id="3703",
+            part_name="Technic Brick 1 x 16",
+            label="One red 1 x 16 lever arm",
+            quantity=1,
+            color="red",
+            color_critical=False,
+            footprint=Footprint(1, 16),
+            confidence_band="answer",
+            provenance=(content("crane-arm-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-load",
+            role="load",
+            part_id="73843",
+            part_name="Brick Special 2 x 6 x 2 Weight",
+            label="Black counterweight",
+            quantity=1,
+            color="black",
+            color_critical=False,
+            footprint=Footprint(2, 6),
+            confidence_band="answer",
+            provenance=(content("crane-load-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-target",
+            role="target",
+            part_id="3021",
+            part_name="Plate 2 x 3",
+            label="Yellow target plate",
+            quantity=1,
+            color="yellow",
+            color_critical=False,
+            footprint=Footprint(2, 3),
+            confidence_band="answer",
+            provenance=(content("crane-target-01"),),
+        ),
+    ]
+    result = resolve(
+        specs,
+        inventory,
+        child,
+        {},
+        edge_list(),
+        _colour_index(),
+        pack.household,
+    )
+    steps = (
+        Step(
+            step_id="crane-base",
+            order=1,
+            phase="base",
+            sub_build=None,
+            instruction="Place the white 16 x 16 base plate flat.",
+            action="place",
+            placement=Placement(0, 0, 16, 16, 0, 0, "stud", None),
+            placement_text="At the centre of the table.",
+            requirement_ids=("req-base",),
+            verification="The base sits flat and does not rock.",
+            source_pages=(),
+            image=None,
+            provenance=(content("crane-base-step-01"),),
+        ),
+        Step(
+            step_id="crane-pivot",
+            order=2,
+            phase="walls",
+            sub_build=None,
+            instruction="Stand the two 2 x 4 bricks upright at the centre to make the pivot.",
+            action="place",
+            placement=None,
+            placement_text="At the centre of the base, with a gap for the arm.",
+            requirement_ids=("req-pivot",),
+            verification="The two posts are upright and the gap fits the arm.",
+            source_pages=(),
+            image=None,
+            provenance=(content("crane-pivot-step-01"),),
+        ),
+        Step(
+            step_id="crane-arm",
+            order=3,
+            phase="walls",
+            sub_build=None,
+            instruction=(
+                "Lay the 1 x 16 beam across the pivot so the long end points at "
+                "the target."
+            ),
+            action="place",
+            placement=None,
+            placement_text="Across the pivot, with the long end toward the target.",
+            requirement_ids=("req-arm",),
+            verification="The beam rests on the pivot and tilts freely.",
+            source_pages=(),
+            image=None,
+            provenance=(content("crane-arm-step-01"),),
+        ),
+        Step(
+            step_id="crane-load",
+            order=4,
+            phase="walls",
+            sub_build=None,
+            instruction="Place the black counterweight on the short end of the beam.",
+            action="place",
+            placement=None,
+            placement_text="On the short end, close to the pivot.",
+            requirement_ids=("req-load",),
+            verification="The load sits on the short end and the long end rises.",
+            source_pages=(),
+            image=None,
+            provenance=(content("crane-load-step-01"),),
+        ),
+        Step(
+            step_id="crane-target",
+            order=5,
+            phase="goal",
+            sub_build=None,
+            instruction="Place the yellow target plate beyond the long end of the beam.",
+            action="place",
+            placement=None,
+            placement_text="Beyond the long end, on the table.",
+            requirement_ids=("req-target",),
+            verification="The target is in front of the long end.",
+            source_pages=(),
+            image=None,
+            provenance=(content("crane-target-step-01"),),
+        ),
+        Step(
+            step_id="crane-test",
+            order=6,
+            phase="test",
+            sub_build=None,
+            instruction="Press the long end down once. Does the load lift and drop on the target?",
+            action="test",
+            placement=None,
+            placement_text=None,
+            requirement_ids=("req-target",),
+            verification="The load leaves the beam and lands on the target.",
+            source_pages=(),
+            image=None,
+            provenance=(content("crane-test-01"),),
+        ),
+    )
+    plan_id = canonical_hash(
+        {
+            "session_number": draft.session_number,
+            "activity_pattern_id": seed.pattern_id,
+            "age_band": draft.age_band,
+            "choice_path": list(draft.choice_path),
+            "content_version": pack.version,
+        }
+    )
+    return BuildPlan(
+        schema_version="1.0",
+        plan_id=plan_id,
+        plan_version=draft.plan_version,
+        content_version=pack.version,
+        purpose=draft.purpose,
+        activity_pattern_id=seed.pattern_id,
+        seed_id=seed.seed_id,
+        age_band=draft.age_band,
+        title=seed.title,
+        summary=SourcedText(
+            text=seed.summary,
+            speech=seed.summary,
+            provenance=(content("crane-summary-01"),),
+        ),
+        session=PlanSession(
+            session_number=5,
+            title="Science Helpers",
+            core_values=("discovery", "impact"),
+        ),
+        goal=SourcedText(
+            text=seed.goal,
+            speech=seed.goal,
+            provenance=(content("crane-goal-01"),),
+        ),
+        rules=tuple(
+            SourcedText(text=rule, speech=rule, provenance=(content("crane-rules-01"),))
+            for rule in seed.rules
+        ),
+        requirements=result.requirements,
+        steps=steps,
+        allocations=result.allocations,
+        diagnostics=(
+            Diagnostic(
+                symptom="The load does not lift.",
+                cause="The load is too close to the pivot.",
+                check="Move the load to the short end and press the long end again.",
+            ),
+        ),
+        safety=(
+            SafetyProfile(
+                hazards=("small parts",),
+                supervision="coach",
+                mitigations=("No adhesive; keep the model on the table.",),
+                age_floor="sprout",
+            ),
+        ),
+        inventory_snapshot={
+            "snapshot_id": inventory.snapshot_id,
+            "source": inventory.source,
+        },
+        review=Review(
+            review_state="reviewed",
+            approval_state="approved",
+            rights_status="provided",
+            resolutions=result.resolutions,
+        ),
+        prompts=(
+            DiscussionPrompt(
+                prompt_id="prompt-crane-load",
+                turn="notice",
+                text=SourcedText(
+                    text="How can a lever help lift a heavy load?",
+                    speech="How can a lever help lift a heavy load?",
+                    provenance=(content("crane-prompt-01"),),
+                ),
+                coach_note="A lever discussion, not a build instruction.",
+            ),
+        ),
+        evidence_tier="build_backed",
+    )
+
+
 def compose_plan(session: BuildLabSession) -> BuildPlan:
     pack = default_content_pack()
     seed = pack.seed(session.draft.seed_id)
@@ -837,6 +1102,14 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
         )
     elif seed.seed_id == "seed-treehouse-session-4":
         plan = _compose_treehouse(
+            pack,
+            seed.seed_id,
+            inventory,
+            child,
+            session.draft,
+        )
+    elif seed.seed_id == "seed-crane-lever-session-5":
+        plan = _compose_crane(
             pack,
             seed.seed_id,
             inventory,
