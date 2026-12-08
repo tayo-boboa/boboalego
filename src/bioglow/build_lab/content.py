@@ -29,6 +29,7 @@ EDGES_PATH = DATA / "part-substitutions.json"
 AVAILABILITY_PATH = DATA / "curriculum-part-availability.json"
 BOOK_PAGES_PATH = ROOT / "data" / "raw" / "student-engineering-book" / "pages.json"
 SESSION_8_PATH = DATA / "sessions-8-10-v1.3.json"
+SESSION_4_6_7_PATH = DATA / "sessions-4-6-7-v1.3.json"
 
 
 @dataclass(frozen=True)
@@ -136,6 +137,10 @@ def load_book_pages() -> dict[str, Any]:
 
 def load_session_8_ontology() -> dict[str, Any]:
     return _read(SESSION_8_PATH)
+
+
+def load_session_4_6_7_ontology() -> dict[str, Any]:
+    return _read(SESSION_4_6_7_PATH)
 
 
 def inventory_from_availability() -> InventorySnapshot:
@@ -312,6 +317,36 @@ def _slots(pattern_id: str, prefix: str) -> tuple[Slot, ...]:
     )
 
 
+def _treehouse_slots(prefix: str) -> tuple[Slot, ...]:
+    return (
+        Slot(
+            f"{prefix}:notice",
+            "Pick a place for your treehouse.",
+            ("Rainforest", "Forest floor", "Canopy"),
+        ),
+        Slot(
+            f"{prefix}:choose",
+            "Pick a tower.",
+            ("A tall tower", "A wide tower", "A tree with a platform"),
+        ),
+        Slot(
+            f"{prefix}:make",
+            "Add one thing.",
+            ("Keep it", "Add a railing", "Add a roof"),
+        ),
+        Slot(
+            f"{prefix}:test",
+            "Test it.",
+            ("Count to three", "Try again", "Explain it"),
+        ),
+        Slot(
+            f"{prefix}:explain",
+            "Say why it matters.",
+            ("It is strong", "It is safe", "It is fun"),
+        ),
+    )
+
+
 def _story_slots(prefix: str) -> tuple[Slot, ...]:
     return (
         Slot(
@@ -350,6 +385,24 @@ def default_content_pack() -> ContentPack:
                 build_backed=True,
             ),
             Seed(
+                seed_id="seed-treehouse-session-4",
+                pattern_id="balance_tower",
+                title="Treehouse Camp",
+                summary="Build a treehouse tower that stands for three seconds.",
+                goal="Build a treehouse tower with a platform and test that it stands.",
+                rules=(
+                    "Choose a base.",
+                    "Build a tower.",
+                    "Add a platform.",
+                    "The tower must stand for three seconds.",
+                ),
+                session_number=4,
+                evidence_tier="lesson_backed",
+                kit_id=None,
+                theme="Treehouse camp",
+                build_backed=False,
+            ),
+            Seed(
                 seed_id="seed-story-session-8-team-model",
                 pattern_id="story_roleplay",
                 title="Team Model Story",
@@ -369,38 +422,41 @@ def default_content_pack() -> ContentPack:
         ),
         slots={
             "path_maze": _slots("path_maze", "maze"),
+            "balance_tower": _treehouse_slots("tower"),
             "story_roleplay": _story_slots("story"),
         },
         household=household_records(),
         synonyms={
             "path_maze": ("maze", "path", "labyrinth", "rescue"),
+            "balance_tower": ("treehouse", "tree house", "tower", "balance", "platform"),
             "story_roleplay": ("story", "role-play", "roleplay", "team model", "poster", "scene"),
         },
     )
 
 
 def suggestions(pack: ContentPack) -> tuple[Suggestion, ...]:
-    first, second = pack.seeds
+    maze = pack.seed("seed-path-maze-a-maze-ing")
+    treehouse = pack.seed("seed-treehouse-session-4")
     return (
         Suggestion(
             suggestion_id="suggest-maze",
             kind="seed",
-            seed_id=first.seed_id,
-            pattern_id=first.pattern_id,
-            title=first.title,
-            summary=first.summary,
+            seed_id=maze.seed_id,
+            pattern_id=maze.pattern_id,
+            title=maze.title,
+            summary=maze.summary,
             why="It uses the maze build and a rolling token.",
             materials_summary="Base plates, beams, and a small rolling token.",
         ),
         Suggestion(
-            suggestion_id="suggest-story",
+            suggestion_id="suggest-treehouse",
             kind="seed",
-            seed_id=second.seed_id,
-            pattern_id=second.pattern_id,
-            title=second.title,
-            summary=second.summary,
-            why="It uses the team model and a story.",
-            materials_summary="The team model; no new build.",
+            seed_id=treehouse.seed_id,
+            pattern_id=treehouse.pattern_id,
+            title=treehouse.title,
+            summary=treehouse.summary,
+            why="It builds a tower with a platform and tests it.",
+            materials_summary="A base plate, bricks, and an 8 x 8 platform.",
         ),
         Suggestion(
             suggestion_id="suggest-describe",

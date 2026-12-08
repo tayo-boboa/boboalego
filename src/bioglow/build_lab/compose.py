@@ -18,6 +18,7 @@ from bioglow.build_lab.content import (
     default_content_pack,
     edge_list,
     load_parts,
+    load_session_4_6_7_ontology,
     load_session_8_ontology,
     page_records,
 )
@@ -580,6 +581,246 @@ def _compose_session_8(
     )
 
 
+def _compose_treehouse(
+    pack: ContentPack,
+    seed_id: str,
+    inventory: InventorySnapshot,
+    child: LearnerProfile,
+    draft: BuildDraft,
+) -> BuildPlan:
+    seed = pack.seed(seed_id)
+    units = cast(
+        list[Mapping[str, Any]],
+        load_session_4_6_7_ontology().get("units") or [],
+    )
+    slide = next(unit for unit in units if unit.get("unit_id") == "slides-4#s01")
+    provenance = _slide_provenance(slide)
+
+    def content(fragment: str) -> Provenance:
+        return _pack_provenance(pack, fragment)
+
+    specs = [
+        RequirementSpec(
+            requirement_id="req-base",
+            role="base",
+            part_id="91405",
+            part_name="Plate 16 x 16",
+            label="White 16 x 16 base plate",
+            quantity=1,
+            color="white",
+            color_critical=False,
+            footprint=Footprint(16, 16),
+            confidence_band="answer",
+            provenance=(content("treehouse-base-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-post",
+            role="tower",
+            part_id="3001",
+            part_name="Brick 2 x 4",
+            label="Four green 2 x 4 bricks",
+            quantity=4,
+            color="green",
+            color_critical=False,
+            footprint=Footprint(2, 4),
+            confidence_band="answer",
+            provenance=(content("treehouse-post-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-platform",
+            role="platform",
+            part_id="41539",
+            part_name="Plate 8 x 8",
+            label="One green 8 x 8 platform",
+            quantity=1,
+            color="green",
+            color_critical=False,
+            footprint=Footprint(8, 8),
+            confidence_band="answer",
+            provenance=(content("treehouse-platform-01"),),
+        ),
+        RequirementSpec(
+            requirement_id="req-rail",
+            role="railing",
+            part_id="3010",
+            part_name="Brick 1 x 4",
+            label="Four brown 1 x 4 bricks",
+            quantity=4,
+            color="brown",
+            color_critical=False,
+            footprint=Footprint(1, 4),
+            confidence_band="answer",
+            provenance=(content("treehouse-rail-01"),),
+        ),
+    ]
+    result = resolve(
+        specs,
+        inventory,
+        child,
+        {},
+        edge_list(),
+        _colour_index(),
+        pack.household,
+    )
+    steps = (
+        Step(
+            step_id="treehouse-base",
+            order=1,
+            phase="base",
+            sub_build=None,
+            instruction="Place the white 16 x 16 base plate flat.",
+            action="place",
+            placement=Placement(0, 0, 16, 16, 0, 0, "stud", None),
+            placement_text="At the centre of the table.",
+            requirement_ids=("req-base",),
+            verification="The base sits flat and does not rock.",
+            source_pages=(),
+            image=None,
+            provenance=(content("treehouse-base-step-01"),),
+        ),
+        Step(
+            step_id="treehouse-posts",
+            order=2,
+            phase="walls",
+            sub_build=None,
+            instruction="Place a 2 x 4 brick at each corner to make four posts.",
+            action="place",
+            placement=None,
+            placement_text="At the four corners of the base.",
+            requirement_ids=("req-post",),
+            verification="The four posts are at the corners and the same height.",
+            source_pages=(),
+            image=None,
+            provenance=(content("treehouse-post-step-01"),),
+        ),
+        Step(
+            step_id="treehouse-platform",
+            order=3,
+            phase="walls",
+            sub_build=None,
+            instruction="Place the 8 x 8 platform on top of the four posts.",
+            action="place",
+            placement=Placement(4, 4, 8, 8, 1, 0, "stud", None),
+            placement_text="In the middle, on top of the posts.",
+            requirement_ids=("req-platform",),
+            verification="The platform is level and rests on all four posts.",
+            source_pages=(),
+            image=None,
+            provenance=(content("treehouse-platform-step-01"),),
+        ),
+        Step(
+            step_id="treehouse-rails",
+            order=4,
+            phase="walls",
+            sub_build=None,
+            instruction="Add the 1 x 4 bricks around the platform, leaving one side open.",
+            action="place",
+            placement=None,
+            placement_text="Around the platform, with one side open.",
+            requirement_ids=("req-rail",),
+            verification="The rails leave an opening for the treehouse door.",
+            source_pages=(),
+            image=None,
+            provenance=(content("treehouse-rail-step-01"),),
+        ),
+        Step(
+            step_id="treehouse-test",
+            order=5,
+            phase="test",
+            sub_build=None,
+            instruction="Let go and count to three. Does the treehouse stand?",
+            action="test",
+            placement=None,
+            placement_text=None,
+            requirement_ids=("req-platform",),
+            verification="The treehouse stands for three seconds.",
+            source_pages=(),
+            image=None,
+            provenance=(content("treehouse-test-01"),),
+        ),
+    )
+    plan_id = canonical_hash(
+        {
+            "session_number": draft.session_number,
+            "activity_pattern_id": seed.pattern_id,
+            "age_band": draft.age_band,
+            "choice_path": list(draft.choice_path),
+            "content_version": pack.version,
+        }
+    )
+    return BuildPlan(
+        schema_version="1.0",
+        plan_id=plan_id,
+        plan_version=draft.plan_version,
+        content_version=pack.version,
+        purpose=draft.purpose,
+        activity_pattern_id=seed.pattern_id,
+        seed_id=seed.seed_id,
+        age_band=draft.age_band,
+        title=seed.title,
+        summary=SourcedText(
+            text=seed.summary,
+            speech=seed.summary,
+            provenance=(provenance,),
+        ),
+        session=PlanSession(
+            session_number=4,
+            title="Treehouse Camp",
+            core_values=("innovation", "fun"),
+        ),
+        goal=SourcedText(
+            text=seed.goal,
+            speech=seed.goal,
+            provenance=(provenance,),
+        ),
+        rules=tuple(
+            SourcedText(text=rule, speech=rule, provenance=(provenance,))
+            for rule in seed.rules
+        ),
+        requirements=result.requirements,
+        steps=steps,
+        allocations=result.allocations,
+        diagnostics=(
+            Diagnostic(
+                symptom="The treehouse tips over.",
+                cause="The base is too small for the tower.",
+                check="Use the 16 x 16 base and put the posts near the corners.",
+            ),
+        ),
+        safety=(
+            SafetyProfile(
+                hazards=("small parts",),
+                supervision="coach",
+                mitigations=("No adhesive; keep the model on the table.",),
+                age_floor="sprout",
+            ),
+        ),
+        inventory_snapshot={
+            "snapshot_id": inventory.snapshot_id,
+            "source": inventory.source,
+        },
+        review=Review(
+            review_state="reviewed",
+            approval_state="approved",
+            rights_status="provided",
+            resolutions=result.resolutions,
+        ),
+        prompts=(
+            DiscussionPrompt(
+                prompt_id="prompt-treehouse-wildlife",
+                turn="notice",
+                text=SourcedText(
+                    text="What would a treehouse need so a scientist could watch wildlife?",
+                    speech="What would a treehouse need so a scientist could watch wildlife?",
+                    provenance=(provenance,),
+                ),
+                coach_note="A lesson discussion, not a build instruction.",
+            ),
+        ),
+        evidence_tier="lesson_backed",
+    )
+
+
 def compose_plan(session: BuildLabSession) -> BuildPlan:
     pack = default_content_pack()
     seed = pack.seed(session.draft.seed_id)
@@ -593,6 +834,14 @@ def compose_plan(session: BuildLabSession) -> BuildPlan:
             child,
             session.draft,
             dict(session.material_choices),
+        )
+    elif seed.seed_id == "seed-treehouse-session-4":
+        plan = _compose_treehouse(
+            pack,
+            seed.seed_id,
+            inventory,
+            child,
+            session.draft,
         )
     else:
         plan = _compose_session_8(

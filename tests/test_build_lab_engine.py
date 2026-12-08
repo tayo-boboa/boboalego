@@ -245,6 +245,29 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(session.turn_index, 2)
         self.assertIsNone(session.plan)
 
+    def test_treehouse_describes_and_builds(self) -> None:
+        session = start_session(request(session_number=4))
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "describe_game",
+                text="I need a game to build my own treehouse",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-treehouse-session-4")
+        self.assertEqual(session.draft.pattern_id, "balance_tower")
+        self.assertIn("treehouse", require_question(session).prompt.lower())
+        session = answer_all(session)
+        plan = require_plan(session)
+        self.assertEqual(plan.title, "Treehouse Camp")
+        self.assertEqual(plan.activity_pattern_id, "balance_tower")
+        self.assertEqual(plan.evidence_tier, "lesson_backed")
+        self.assertEqual(len(plan.requirements), 4)
+        self.assertEqual(len(plan.steps), 5)
+        self.assertIsNotNone(plan.steps[0].placement)
+        self.assertEqual(render_child(plan, "builder").summary.title.text, "Treehouse Camp")
+
     def test_free_text_matched_ambiguous_novel(self) -> None:
         matched = apply_action(
             start_session(request()),
