@@ -56,6 +56,8 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Activity pattern**: The bounded shape of a game or experiment, such as path/maze, target/aim, relay/race, matching/sorting, balance/tower, build-and-guess, story/role-play, or signal/alarm. It defines the goal, players, rules, end condition, build role, and turn arc.
 
+**Game seed**: An authored concrete game that instantiates one activity pattern, such as Rainforest Rescue Maze on A-Maze-Ing. The seed fixes the theme, kit, twist, and bounded parameters, so the engine fills it instead of inventing a new game shape.
+
 **Plan version**: A monotonic revision of a BuildPlan with the same inputs. A plan is immutable; a changed choice creates a new plan.
 
 **Material requirement**: What a build needs, independent of what the club has. It carries a role, an optional part identity, quantity, a color-critical flag, and footprint.
