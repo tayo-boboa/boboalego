@@ -835,6 +835,28 @@ class CorpusIndexTests(unittest.TestCase):
         plan = require_plan(answer_all(session))
         self.assertEqual(plan.title, "Treehouse Camp")
 
+    def test_around_does_not_hijack_trash_pickup(self) -> None:
+        for text in (
+            "games going arround the kitchen picking up trash",
+            "a game going around the kitchen picking up trash",
+        ):
+            with self.subTest(text=text):
+                session = apply_action(
+                    start_session(request(session_number=5)),
+                    BuildLabAction("describe_game", text=text),
+                )
+                self.assertEqual(session.state, "shaping")
+                self.assertEqual(
+                    session.draft.seed_id,
+                    "seed-build-trash-monster-machine",
+                )
+                plan = require_plan(answer_all(session))
+                self.assertEqual(plan.title, "Trash Monster Machine")
+                self.assertTrue(
+                    all(item.missing == 0 for item in plan.requirements)
+                )
+                self.assertEqual(session.extend_text, text)
+
     def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {
             "a game about a weightlifter": (
