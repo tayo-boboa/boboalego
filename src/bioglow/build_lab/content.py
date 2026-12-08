@@ -97,6 +97,7 @@ class Composition:
     prompt_text: str = ""
     prompt_coach_note: str | None = None
     include_test_step: bool = True
+    include_build_parts: bool = False
 
     def to_seed(self) -> Seed:
         return Seed(

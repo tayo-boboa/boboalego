@@ -97,10 +97,16 @@ A `novel` result is not guessed from a hardcoded frame. `capabilities.py`
 indexes every authored supplement build by a reviewed function profile and by
 its parts and availability, then ranks builds for the free text. The closest
 build that maps to an existing composition becomes the frame; the result records
-`nearest_build_id`, `nearest_build_title`, and `nearest_build_score`. The full
-index is also available for the later step of composing an arbitrary indexed
-build. Capabilities are a finite function vocabulary, not a synonym per game
+`nearest_build_id`, `nearest_build_title`, and `nearest_build_score`. A named
+build with no authored composition is wrapped as a `build_case`: the source
+pages and part rows become the plan, and the final source verification becomes
+the test. Capabilities are a finite function vocabulary, not a synonym per game
 noun.
+
+A build case is not generated geometry. It is the authored guide played under
+the normal four-turn shape. That keeps the plan source-backed while letting the
+corpus grow beyond the hand-written compositions. A build case must still pass
+the usual part resolution and safety checks.
 
 ### Two typed views
 

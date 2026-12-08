@@ -28,6 +28,7 @@ from bioglow.build_lab import (  # noqa: E402
     render_coach,
     start_session,
 )
+from bioglow.build_lab.build_case import composition_for_build  # noqa: E402
 from bioglow.build_lab.capabilities import (  # noqa: E402
     build_index,
     capabilities_for_text,
@@ -677,30 +678,109 @@ class CorpusIndexTests(unittest.TestCase):
                     expected[composition.composition_id],
                 )
 
-    def test_novel_fallback_uses_the_nearest_build(self) -> None:
+    def test_build_case_comes_from_the_source_guide(self) -> None:
+        composition = composition_for_build("classic-carousel", 5)
+        self.assertIsNotNone(composition)
+        assert composition is not None
+        self.assertEqual(composition.title, "Classic Carousel")
+        self.assertEqual(composition.pattern_id, "build_case")
+        self.assertEqual(composition.page_numbers, tuple(range(1, 13)))
+        self.assertEqual(composition.source_build_ids, ("classic-carousel",))
+        self.assertTrue(composition.include_build_parts)
+
+    def test_named_build_gets_its_own_case(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction(
+                "describe_game",
+                text="a game about a carousel",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-build-classic-carousel")
+        self.assertEqual(session.draft.pattern_id, "build_case")
+        assert session.describe is not None
+        self.assertEqual(session.describe["status"], "matched")
+        self.assertEqual(
+            session.describe["nearest_build_id"], "classic-carousel"
+        )
+        plan = require_plan(answer_all(session))
+        self.assertEqual(plan.title, "Classic Carousel")
+        self.assertEqual(plan.activity_pattern_id, "build_case")
+        self.assertEqual(plan.evidence_tier, "build_backed")
+        self.assertEqual(len(plan.steps), 13)
+        self.assertGreaterEqual(len(plan.requirements), 25)
+        self.assertGreaterEqual(
+            sum(1 for item in plan.requirements if item.missing == 0),
+            25,
+        )
+        self.assertIn("Classic Carousel", plan.summary.text)
+        self.assertIn("carousel", plan.steps[-1].instruction.lower())
+        self.assertTrue(any(item.role == "drive" for item in plan.requirements))
+        child = render_child(plan, "builder")
+        self.assertEqual(child.summary.title.text, "Classic Carousel")
+        self.assertTrue(child.requirements)
+        self.assertTrue(render_coach(plan).requirements)
+
+    def test_auto_build_case_resumes(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction(
+                "describe_game",
+                text="a game about a classic carousel",
+            ),
+        )
+        session = apply_action(
+            session,
+            BuildLabAction(
+                "answer_turn",
+                choice_id=require_question(session).choices[0].choice_id,
+            ),
+        )
+        resumed = start_session(
+            request(session_number=5, prior_draft=session.draft)
+        )
+        self.assertEqual(
+            resumed.draft.seed_id, "seed-build-classic-carousel"
+        )
+        self.assertIsNotNone(resumed.question)
+        plan = require_plan(answer_all(resumed))
+        self.assertEqual(plan.title, "Classic Carousel")
+
+    def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {
             "a game about a weightlifter": (
                 "seed-rescue-lift-session-5",
                 "Rescue Lift",
+                "novel",
+                True,
             ),
             "a game about a ferris wheel": (
-                "seed-spin-ball-session-5",
-                "Spin the Ball",
+                "seed-build-spinning-ferris-wheel",
+                "The Spinning Ferris Wheel",
+                "matched",
+                False,
             ),
             "a game where you find your way through walls": (
                 "seed-path-maze-a-maze-ing",
                 "Rainforest Rescue Maze",
+                "novel",
+                True,
             ),
             "a game about a turntable": (
-                "seed-spin-ball-session-5",
-                "Spin the Ball",
+                "seed-build-twirling-teacups",
+                "Twirling Teacups",
+                "novel",
+                True,
             ),
             "make a bridge for goats": (
                 "seed-treehouse-session-4",
                 "Treehouse Camp",
+                "novel",
+                True,
             ),
         }
-        for text, (seed_id, title) in cases.items():
+        for text, (seed_id, title, status, keeps_text) in cases.items():
             with self.subTest(text=text):
                 session = apply_action(
                     start_session(request(session_number=5)),
@@ -708,10 +788,13 @@ class CorpusIndexTests(unittest.TestCase):
                 )
                 self.assertEqual(session.state, "shaping")
                 self.assertEqual(session.draft.seed_id, seed_id)
-                self.assertEqual(session.extend_text, text)
                 assert session.describe is not None
-                self.assertEqual(session.describe["status"], "novel")
+                self.assertEqual(session.describe["status"], status)
                 self.assertIsNotNone(session.describe["nearest_build_id"])
+                if keeps_text:
+                    self.assertEqual(session.extend_text, text)
+                else:
+                    self.assertIsNone(session.extend_text)
                 plan = require_plan(answer_all(session))
                 self.assertEqual(plan.title, title)
 

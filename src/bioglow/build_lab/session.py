@@ -4,7 +4,16 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from bioglow.build_lab.capabilities import nearest_composition
+from bioglow.build_lab.build_case import (
+    composition_for_build,
+    resolve_slots,
+)
+from bioglow.build_lab.capabilities import (
+    BuildMatch,
+    authored_composition_for_build,
+    nearest_composition,
+    specific_build_match,
+)
 from bioglow.build_lab.compose import compose_plan, plan_hash
 from bioglow.build_lab.content import (
     ContentPack,
@@ -66,7 +75,7 @@ def _default_material_choices(seed: Seed) -> tuple[tuple[str, str], ...]:
 def _question(
     pack: ContentPack, draft: BuildDraft, turn_index: int
 ) -> Question:
-    slots = pack.slots_for(draft.seed_id, draft.age_band)
+    slots = resolve_slots(pack, draft.seed_id, draft.age_band)
     if turn_index < 1 or turn_index > len(slots):
         raise BuildLabError("invalid_action", "turn is outside the session")
     slot = slots[turn_index - 1]
@@ -123,12 +132,61 @@ def _choose(session: BuildLabSession, seed: Seed, pack: ContentPack) -> BuildLab
     return base
 
 
+def _specific_describe(
+    session: BuildLabSession,
+    text: str,
+    pack: ContentPack,
+    match: BuildMatch,
+) -> BuildLabSession | None:
+    composition = composition_for_build(
+        match.build_id, session.request.session_number
+    )
+    if composition is None:
+        return None
+    seed = composition.to_seed()
+    chosen = _choose(session, seed, pack)
+    mapping: dict[str, object] = {
+        "status": "matched",
+        "text": text,
+        "pattern_id": seed.pattern_id,
+        "seed_id": seed.seed_id,
+        "nearest_pattern_id": seed.pattern_id,
+        "score": round(match.score, 3),
+        "matches": [
+            {
+                "pattern_id": seed.pattern_id,
+                "title": composition.title,
+                "score": round(match.score, 3),
+                "matched": list(match.matched_capabilities),
+            }
+        ],
+        "coach_question": None,
+        "nearest_build_id": match.build_id,
+        "nearest_build_title": match.title,
+        "nearest_build_score": round(match.score, 3),
+    }
+    return replace(chosen, describe=mapping)
+
+
 def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLabSession:
+    specific = specific_build_match(
+        text, inventory=session.request.inventory
+    )
+    if specific is not None and authored_composition_for_build(
+        pack, specific.build_id
+    ) is None:
+        by_name = _specific_describe(session, text, pack, specific)
+        if by_name is not None:
+            return by_name
     result = describe_text(text, pack)
     if result.status == "novel":
         composition, match = nearest_composition(
             text, pack, session.request.inventory
         )
+        if composition is None and match is not None:
+            composition = composition_for_build(
+                match.build_id, session.request.session_number
+            )
         if composition is not None:
             seed = composition.to_seed()
         else:
