@@ -468,3 +468,50 @@ then kind, then stable ID. Constraints annotate; they do not demote. A
   `plan_version`. A changed inventory snapshot increments `plan_version`. A
   changed content version or choice path creates a new `plan_id`. The draft
   records `plan_hash` for this comparison.
+
+## Amendment: source-stated rationale projection
+
+- **Date:** 2026-12-08
+- **Ticket:** [#97 Define Session 5 Bag 7 rationale projection](https://github.com/tayo-boboa/boboalego/issues/97)
+- **Design:** [T-041 Session 5 Bag 7 rationale projection](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-bag7-rationale-projection.md)
+
+### Objects
+
+`Step` and `Requirement` gain an optional `rationale`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `rationale_id` | string | Stable id from the rationale record. |
+| `occurrence_id` | string | The source occurrence. |
+| `goal` | string | Short source-stated purpose. |
+| `rationale_text` | string | The source quote. |
+| `claim_type` | `source_stated` | The claim is quoted, not derived. |
+| `review_state` | `source_stated` | The rationale's own state. |
+| `availability_independent` | boolean | Always true. |
+| `rationale_status` | `source_stated` \| `absent` | Whether a reason exists. |
+| `evidence` | object | `source_id`, `page`, `step`, `span`. |
+| `provenance` | `Provenance` | `source_step` / `build_guide`, full locator, computed hash. |
+
+### `review` object
+
+`review` gains a fourth coach-only collection:
+
+- `rationale_coverage[]`: `sub_build_id`, `sub_build_steps`, `occurrences`,
+  `rationales`, `absent`, `complete_bom`, `scope`.
+
+### Surfacing
+
+A `source_stated` rationale surfaces to the child as a **verbatim quote** when
+the source is approved and rights-provided and the step/session link is
+`reviewed`. This is not a new class and does not allow a derived reason. The
+coach sees the `Source-stated` tag, distinct from `Reviewed`.
+
+### Added invariants
+
+23. A rationale is quoted from an approved source; the engine never adds a
+    reason.
+24. A no-rationale occurrence says so; its function claim is never reused as a
+    reason.
+25. A rationale never changes availability, a candidate, or an allocation.
+26. The rationale pilot is never presented as a complete bill of materials;
+    coverage counts are coach-only.

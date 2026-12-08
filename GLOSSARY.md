@@ -124,6 +124,16 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Source tension**: A disagreement between two source records about the same plan input. The plan pins the build-backed value for the child and keeps both locators in a coach-only note.
 
+**Source-stated rationale**: A source's own stated reason for choosing a part, quoted rather than derived. It is never an availability claim.
+
+**No-rationale occurrence**: A source-listed part whose record gives no selection reason. The plan says the guide does not say why; it never invents one.
+
+**Rationale coverage**: A coach-only note that a rationale set covers only part of a sub-build. It is not a complete bill of materials.
+
+**Bill of materials**: The complete part list for a build. The Bag 7 rationale pilot is not one.
+
+**Source-stated**: A claim quoted directly from an approved source. It surfaces as a quote, not a derived fact.
+
 ## Work and state
 
 **Open item**: A project or task/game that a child has started and not completed. A child may have at most two open items.
