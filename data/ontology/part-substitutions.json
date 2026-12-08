@@ -1,7 +1,7 @@
 {
   "artifact_id": "part-substitutions",
   "boundaries": {
-    "confirmation": "No substitution is automatic; a coach must confirm.",
+    "confirmation": "No substitution is automatic; the child chooses. The legacy coach-confirmation flag is ignored at render time.",
     "review": "Every substitute edge is reviewed and approved.",
     "rights": "Every edge is rights_status=provided."
   },
@@ -32,6 +32,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -42,7 +43,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3003 2 × 2s",
-      "to_part_id": "3003"
+      "to_part_id": "3003",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -72,6 +75,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -82,7 +86,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3010 1 × 4 plus one 3010",
-      "to_part_id": "3010"
+      "to_part_id": "3010",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -111,6 +117,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -121,7 +128,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 2456 2 × 6 trimmed by a 2 × 2 gap (only if the overhang is supported).",
-      "to_part_id": "2456"
+      "to_part_id": "2456",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -143,6 +152,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -153,7 +163,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3002 2 × 3 plus a 1 × 2 filler",
-      "to_part_id": "3002"
+      "to_part_id": "3002",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -175,6 +187,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -185,7 +198,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3009 1 × 6 plus two 1 × 1s.",
-      "to_part_id": "3009"
+      "to_part_id": "3009",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -207,6 +222,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -217,7 +233,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "cardboard block, wooden block, foam block — no clutch, not for load-bearing steps.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -246,6 +264,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -256,7 +275,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3004 1 × 2s",
-      "to_part_id": "3004"
+      "to_part_id": "3004",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -278,6 +299,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -288,7 +310,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3622 1 × 3 plus a 1 × 1",
-      "to_part_id": "3622"
+      "to_part_id": "3622",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -310,6 +334,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -320,7 +345,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3009 1 × 6 with two studs overhanging only if supported.",
-      "to_part_id": "3009"
+      "to_part_id": "3009",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -348,6 +375,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -358,7 +386,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3003 2 × 2 rotated (changes width)",
-      "to_part_id": "3003"
+      "to_part_id": "3003",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -380,6 +410,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -390,7 +421,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3002 2 × 3.",
-      "to_part_id": "3002"
+      "to_part_id": "3002",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -412,6 +445,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -422,7 +456,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "wooden strip, card strip.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -444,6 +480,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -454,7 +491,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3005 1 × 1s",
-      "to_part_id": "3005"
+      "to_part_id": "3005",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -476,6 +515,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -486,7 +526,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3622 1 × 3 with one stud overhang only if supported.",
-      "to_part_id": "3622"
+      "to_part_id": "3622",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -514,6 +556,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -524,7 +567,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3003 2 × 2 (changes width)",
-      "to_part_id": "3003"
+      "to_part_id": "3003",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -554,6 +599,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -564,7 +610,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3010 1 × 4 cut by a 1 × 2 gap.",
-      "to_part_id": "3010"
+      "to_part_id": "3010",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -586,6 +634,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -596,7 +645,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card/wood offcut.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -625,6 +676,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -635,7 +687,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3004 1 × 2s",
-      "to_part_id": "3004"
+      "to_part_id": "3004",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -657,6 +711,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -667,7 +722,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "four 3005 1 × 1s.",
-      "to_part_id": "3005"
+      "to_part_id": "3005",
+      "to_quantity": 4,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -689,6 +746,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -699,7 +757,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3002 2 × 3 with one stud overhang",
-      "to_part_id": "3002"
+      "to_part_id": "3002",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -729,6 +789,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -739,7 +800,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3010 1 × 4 rotated (changes footprint).",
-      "to_part_id": "3010"
+      "to_part_id": "3010",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -761,6 +824,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -771,7 +835,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "square wooden block.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -793,6 +859,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -803,7 +870,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "2780 (same function, older mould)",
-      "to_part_id": "2780"
+      "to_part_id": "2780",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -825,6 +894,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -835,7 +905,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "6558 3L only if the extra length does not collide.",
-      "to_part_id": "6558"
+      "to_part_id": "6558",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -864,6 +936,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -874,7 +947,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3673 frictionless pin plus a bush to add friction — changes the joint behaviour, so coach must confirm.",
-      "to_part_id": "3673"
+      "to_part_id": "3673",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -896,6 +971,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -906,7 +982,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "wooden dowel, paper clip — not for moving joints.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -928,6 +1006,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -938,7 +1017,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "14418 socket",
-      "to_part_id": "14418"
+      "to_part_id": "14418",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -960,6 +1041,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -970,7 +1052,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "14419 combination socket/ball.",
-      "to_part_id": "14419"
+      "to_part_id": "14419",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -992,6 +1076,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1002,7 +1087,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "22890 ball plus a clip/bar",
-      "to_part_id": "22890"
+      "to_part_id": "22890",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1024,6 +1111,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1034,7 +1122,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3730 plate with ball plus a socket.",
-      "to_part_id": "3730"
+      "to_part_id": "3730",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1056,6 +1146,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1066,7 +1157,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "wire, string, or a fixed glue joint — loses poseability.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1095,6 +1188,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1105,7 +1199,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3022 2 × 2s",
-      "to_part_id": "3022"
+      "to_part_id": "3022",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1134,6 +1230,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1144,7 +1241,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3021 2 × 3 plus a 1 × 2",
-      "to_part_id": "3021"
+      "to_part_id": "3021",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1173,6 +1272,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1183,7 +1283,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3023 1 × 2s side by side (changes seam pattern).",
-      "to_part_id": "3023"
+      "to_part_id": "3023",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1205,6 +1307,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1215,7 +1318,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3795 2 × 6 with overhang only if supported",
-      "to_part_id": "3795"
+      "to_part_id": "3795",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1237,6 +1342,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1247,7 +1353,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3034 2 × 8 cut by a 2 × 4 gap.",
-      "to_part_id": "3034"
+      "to_part_id": "3034",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1269,6 +1377,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1279,7 +1388,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card plate.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1301,6 +1412,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1311,7 +1423,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3024 1 × 1s",
-      "to_part_id": "3024"
+      "to_part_id": "3024",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1340,6 +1454,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1350,7 +1465,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3623 1 × 3 with one stud overhang if supported.",
-      "to_part_id": "3623"
+      "to_part_id": "3623",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1379,6 +1496,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1389,7 +1507,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3022 2 × 2 (changes width).",
-      "to_part_id": "3022"
+      "to_part_id": "3022",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1411,6 +1531,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1421,7 +1542,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card strip.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1443,6 +1566,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1453,7 +1577,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 24201 inverted 2 × 1s",
-      "to_part_id": "24201"
+      "to_part_id": "24201",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1475,6 +1601,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1485,7 +1612,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "13547 inverted 4 × 1 for a longer span.",
-      "to_part_id": "13547"
+      "to_part_id": "13547",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1507,6 +1636,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1517,7 +1647,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3665 inverted slope (changes the curve profile).",
-      "to_part_id": "3665"
+      "to_part_id": "3665",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1539,6 +1671,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1549,7 +1682,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card/foam curved shell.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1578,6 +1713,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1588,7 +1724,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3023 1 × 2 plus one 3024 1 × 1",
-      "to_part_id": "3023"
+      "to_part_id": "3023",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1610,6 +1748,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1620,7 +1759,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 3710 1 × 4 with one stud overhang if supported.",
-      "to_part_id": "3710"
+      "to_part_id": "3710",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1649,6 +1790,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1659,7 +1801,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3022 2 × 2 (changes width).",
-      "to_part_id": "3022"
+      "to_part_id": "3022",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1681,6 +1825,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1691,7 +1836,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card strip.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1713,6 +1860,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1723,7 +1871,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3070b 1 × 1 tiles",
-      "to_part_id": "3070b"
+      "to_part_id": "3070b",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1753,6 +1903,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1763,7 +1914,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 2431 1 × 4 with overhang only if supported.",
-      "to_part_id": "2431"
+      "to_part_id": "2431",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1785,6 +1938,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1795,7 +1949,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a 1 × 2 plate (adds studs, changes the sliding surface).",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1817,6 +1973,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1827,7 +1984,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "smooth card/plastic strip.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1857,6 +2016,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1867,7 +2027,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3069b 1 × 2 tiles",
-      "to_part_id": "3069b"
+      "to_part_id": "3069b",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1889,6 +2051,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1899,7 +2062,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 6636 1 × 6 with overhang only if supported.",
-      "to_part_id": "6636"
+      "to_part_id": "6636",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -1921,6 +2086,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1931,7 +2097,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "1 × 4 plate (adds studs).",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1953,6 +2121,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -1963,7 +2132,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card strip.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -1993,6 +2164,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2003,7 +2175,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 2431 1 × 4 tiles",
-      "to_part_id": "2431"
+      "to_part_id": "2431",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2025,6 +2199,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2035,7 +2210,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 6636 1 × 6 plus a 3069b 1 × 2.",
-      "to_part_id": "6636"
+      "to_part_id": "6636",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2057,6 +2234,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2067,7 +2245,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "1 × 8 plate (adds studs).",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2089,6 +2269,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2099,7 +2280,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card strip.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2121,6 +2304,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2131,7 +2315,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 11477 curved 2 × 1s",
-      "to_part_id": "11477"
+      "to_part_id": "11477",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2153,6 +2339,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2163,7 +2350,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 61678 curved 4 × 1 (single curve).",
-      "to_part_id": "61678"
+      "to_part_id": "61678",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2191,6 +2380,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2201,7 +2391,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "15068 curved 2 × 2 × 2/3 (changes footprint).",
-      "to_part_id": "15068"
+      "to_part_id": "15068",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2223,6 +2415,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2233,7 +2426,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card/foam curve.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2255,6 +2450,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2265,7 +2461,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3040a (same shape, no pin) only if the pin is not used.",
-      "to_part_id": "3040a"
+      "to_part_id": "3040a",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2294,6 +2492,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2304,7 +2503,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "4286 3 × 1 slope (longer)",
-      "to_part_id": "4286"
+      "to_part_id": "4286",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2326,6 +2527,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2336,7 +2538,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "60477 2 × 2 slope (wider).",
-      "to_part_id": "60477"
+      "to_part_id": "60477",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2358,6 +2562,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2368,7 +2573,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card wedge.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2397,6 +2604,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2407,7 +2615,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3040b 2 × 1 slopes if the seam is acceptable",
-      "to_part_id": "3040b"
+      "to_part_id": "3040b",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2435,6 +2645,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2445,7 +2656,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3298 3 × 2 for a wider slope.",
-      "to_part_id": "3298"
+      "to_part_id": "3298",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2467,6 +2680,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2477,7 +2691,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3038 2 × 3 (changes width).",
-      "to_part_id": "3038"
+      "to_part_id": "3038",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2499,6 +2715,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2509,7 +2726,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card wedge.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2539,6 +2758,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2549,7 +2769,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 92438 8 × 16 plates",
-      "to_part_id": "92438"
+      "to_part_id": "92438",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2578,6 +2800,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2588,7 +2811,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "four 41539 8 × 8 plates.",
-      "to_part_id": "41539"
+      "to_part_id": "41539",
+      "to_quantity": 4,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2610,6 +2835,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2620,7 +2846,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3811 baseplate (different thickness and clutch)",
-      "to_part_id": "3811"
+      "to_part_id": "3811",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2642,6 +2870,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2652,7 +2881,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "4 × 8 plates tiled together (visible seams).",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2674,6 +2905,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2684,7 +2916,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "cardboard base.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2713,6 +2947,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2723,7 +2958,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 3035 4 × 8 plates",
-      "to_part_id": "3035"
+      "to_part_id": "3035",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2753,6 +2990,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2763,7 +3001,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 92438 8 × 16 cut by an 8 × 8 gap.",
-      "to_part_id": "92438"
+      "to_part_id": "92438",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2785,6 +3025,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2795,7 +3036,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "four 4 × 4 plates (visible seams).",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2817,6 +3060,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2827,7 +3071,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card square.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2856,6 +3102,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2866,7 +3113,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 41539 8 × 8 plates",
-      "to_part_id": "41539"
+      "to_part_id": "41539",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2895,6 +3144,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2905,7 +3155,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "one 91405 16 × 16 cut by an 8 × 8 gap.",
-      "to_part_id": "91405"
+      "to_part_id": "91405",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -2927,6 +3179,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2937,7 +3190,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "four 4 × 8 plates (visible seams).",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2959,6 +3214,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -2969,7 +3225,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card rectangle.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -2991,6 +3249,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3001,7 +3260,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "4274 1/2 pin plus a 1 × 1 plate with hole only if the anti-stud is not needed.",
-      "to_part_id": "4274"
+      "to_part_id": "4274",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3030,6 +3291,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3040,7 +3302,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3673 2L pin through a 1 × 2 brick with pin hole — changes the standoff.",
-      "to_part_id": "3673"
+      "to_part_id": "3673",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3062,6 +3326,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3072,7 +3337,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "glued/pinned dowel — not removable.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3094,6 +3361,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3104,7 +3372,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 18942 1 × 2 racks end-to-end if the pitch aligns",
-      "to_part_id": "18942"
+      "to_part_id": "18942",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3126,6 +3396,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3136,7 +3407,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a longer rack from another set.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3158,6 +3431,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3168,7 +3442,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a worm gear or a string-and-pulley linear drive — changes the mechanism.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3190,6 +3466,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3200,7 +3477,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a grooved card strip — no reliable mesh.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3222,6 +3501,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3232,7 +3512,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "another 12t gear of the same mould",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3261,6 +3543,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3271,7 +3554,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "18575 20t only if the spacing is adjusted.",
-      "to_part_id": "18575"
+      "to_part_id": "18575",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3293,6 +3578,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3303,7 +3589,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "10928 8t or 32498 36t — changes the gear ratio and the learning outcome.",
-      "to_part_id": "10928"
+      "to_part_id": "10928",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3325,6 +3613,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3335,7 +3624,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "printed card gear — no torque.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3357,6 +3648,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3367,7 +3659,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "another 20t of the same mould",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3396,6 +3690,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3406,7 +3701,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "32270 12t only with spacing/ratio changes.",
-      "to_part_id": "32270"
+      "to_part_id": "32270",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3434,6 +3731,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3444,7 +3742,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "46372 28t or 32498 36t — changes ratio.",
-      "to_part_id": "46372"
+      "to_part_id": "46372",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3466,6 +3766,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3476,7 +3777,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card gear.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3498,6 +3801,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3508,7 +3812,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3647 8t if the axle/clutch fits.",
-      "to_part_id": "3647"
+      "to_part_id": "3647",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3537,6 +3843,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3547,7 +3854,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "32270 12t — changes ratio and spacing.",
-      "to_part_id": "32270"
+      "to_part_id": "32270",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3569,6 +3878,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3579,7 +3889,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card gear.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3601,6 +3913,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3611,7 +3924,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "11214 if the pin/axle lengths match",
-      "to_part_id": "11214"
+      "to_part_id": "11214",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3640,6 +3955,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3650,7 +3966,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "3749 if the friction is acceptable.",
-      "to_part_id": "3749"
+      "to_part_id": "3749",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3672,6 +3990,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3682,7 +4001,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "6628/43093 with friction — changes slip behaviour.",
-      "to_part_id": "6628"
+      "to_part_id": "6628",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3704,6 +4025,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3714,7 +4036,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "dowel — no clutch.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3736,6 +4060,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3746,7 +4071,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "the next length up with a bush to take up the extra length",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3775,6 +4102,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3785,7 +4113,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "32062 2L plus a connector.",
-      "to_part_id": "32062"
+      "to_part_id": "32062",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3807,6 +4137,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3817,7 +4148,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a shorter axle plus an axle connector — changes stiffness and length.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3839,6 +4172,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3849,7 +4183,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "wooden dowel — no cross-section clutch.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3871,6 +4207,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3881,7 +4218,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "42798 (same function, newer mould)",
-      "to_part_id": "42798"
+      "to_part_id": "42798",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3903,6 +4242,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3913,7 +4253,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "two 32123 half bushes.",
-      "to_part_id": "32123"
+      "to_part_id": "32123",
+      "to_quantity": 2,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -3935,6 +4277,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3945,7 +4288,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a 1L axle connector as a spacer — changes the profile.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3967,6 +4312,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -3977,7 +4323,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "tape/putty — not reusable.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -3999,6 +4347,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4009,7 +4358,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a longer Technic brick with unused holes",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -4031,6 +4382,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4041,7 +4393,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "5565 for the 1 × 3 case.",
-      "to_part_id": "5565"
+      "to_part_id": "5565",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -4063,6 +4417,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4073,7 +4428,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "a standard brick plus a separate pin hole plate — changes rigidity.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -4095,6 +4452,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4105,7 +4463,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card frame — no pin clutch.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -4127,6 +4487,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4137,7 +4498,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "4032 if a plate height is acceptable",
-      "to_part_id": "4032"
+      "to_part_id": "4032",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -4166,6 +4529,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4176,7 +4540,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "60474 for a larger pivot.",
-      "to_part_id": "60474"
+      "to_part_id": "60474",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -4198,6 +4564,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4208,7 +4575,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "14769 plus a drilled/axle hole — not standard.",
-      "to_part_id": "14769"
+      "to_part_id": "14769",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -4230,6 +4599,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4240,7 +4610,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card disc.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     },
     {
       "approval_state": "approved",
@@ -4262,6 +4634,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_preserving",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4272,7 +4645,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "2460 if a plate height is acceptable.",
-      "to_part_id": "2460"
+      "to_part_id": "2460",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -4294,6 +4669,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": "parts_per_set",
       "relation": "function_approximating",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4304,7 +4680,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "11203 inverted tile plus a pin — changes the stack height.",
-      "to_part_id": "11203"
+      "to_part_id": "11203",
+      "to_quantity": 1,
+      "to_quantity_basis": "source_label"
     },
     {
       "approval_state": "approved",
@@ -4326,6 +4704,7 @@
         "license_status": "owner_cleared",
         "redistribution_allowed": true
       },
+      "quantity_unit": null,
       "relation": "representation_only",
       "requires_coach_confirmation": true,
       "review_state": "reviewed",
@@ -4336,7 +4715,9 @@
         "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
       },
       "to_label": "card square.",
-      "to_part_id": null
+      "to_part_id": null,
+      "to_quantity": null,
+      "to_quantity_basis": "not_applicable"
     }
   ],
   "parts": [
@@ -4403,6 +4784,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4413,7 +4795,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3003 2 × 2s",
-          "to_part_id": "3003"
+          "to_part_id": "3003",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4443,6 +4827,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4453,7 +4838,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3010 1 × 4 plus one 3010",
-          "to_part_id": "3010"
+          "to_part_id": "3010",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4482,6 +4869,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4492,7 +4880,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 2456 2 × 6 trimmed by a 2 × 2 gap (only if the overhang is supported).",
-          "to_part_id": "2456"
+          "to_part_id": "2456",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4514,6 +4904,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4524,7 +4915,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3002 2 × 3 plus a 1 × 2 filler",
-          "to_part_id": "3002"
+          "to_part_id": "3002",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4546,6 +4939,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4556,7 +4950,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3009 1 × 6 plus two 1 × 1s.",
-          "to_part_id": "3009"
+          "to_part_id": "3009",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4578,6 +4974,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4588,7 +4985,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "cardboard block, wooden block, foam block — no clutch, not for load-bearing steps.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "Not in either parent set inventory. This is a main-only baseline part, but it is the first substitute anchor: a missing 2 × 4 can often be rebuilt from two 2 × 2s or a 1 × 4 plus a 1 × 4.",
@@ -4655,6 +5054,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4665,7 +5065,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3004 1 × 2s",
-          "to_part_id": "3004"
+          "to_part_id": "3004",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4687,6 +5089,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4697,7 +5100,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3622 1 × 3 plus a 1 × 1",
-          "to_part_id": "3622"
+          "to_part_id": "3622",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4719,6 +5124,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4729,7 +5135,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3009 1 × 6 with two studs overhanging only if supported.",
-          "to_part_id": "3009"
+          "to_part_id": "3009",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4757,6 +5165,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4767,7 +5176,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3003 2 × 2 rotated (changes width)",
-          "to_part_id": "3003"
+          "to_part_id": "3003",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4789,6 +5200,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4799,7 +5211,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3002 2 × 3.",
-          "to_part_id": "3002"
+          "to_part_id": "3002",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4821,6 +5235,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4831,7 +5246,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "wooden strip, card strip.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "5 in SPIKE Essential (orange), 2 in BricQ (medium azure). Appears in the playground frame and the Weightlifter's long beam/rack base.",
@@ -4891,6 +5308,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4901,7 +5319,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3005 1 × 1s",
-          "to_part_id": "3005"
+          "to_part_id": "3005",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4923,6 +5343,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4933,7 +5354,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3622 1 × 3 with one stud overhang only if supported.",
-          "to_part_id": "3622"
+          "to_part_id": "3622",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -4961,6 +5384,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -4971,7 +5395,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3003 2 × 2 (changes width)",
-          "to_part_id": "3003"
+          "to_part_id": "3003",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5001,6 +5427,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5011,7 +5438,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3010 1 × 4 cut by a 1 × 2 gap.",
-          "to_part_id": "3010"
+          "to_part_id": "3010",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5033,6 +5462,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5043,7 +5473,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card/wood offcut.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in SPIKE Essential (blue). Used in the playground and monster body as a filler/offset brick.",
@@ -5109,6 +5541,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5119,7 +5552,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3004 1 × 2s",
-          "to_part_id": "3004"
+          "to_part_id": "3004",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5141,6 +5576,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5151,7 +5587,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "four 3005 1 × 1s.",
-          "to_part_id": "3005"
+          "to_part_id": "3005",
+          "to_quantity": 4,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5173,6 +5611,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5183,7 +5622,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3002 2 × 3 with one stud overhang",
-          "to_part_id": "3002"
+          "to_part_id": "3002",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5213,6 +5654,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5223,7 +5665,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3010 1 × 4 rotated (changes footprint).",
-          "to_part_id": "3010"
+          "to_part_id": "3010",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5245,6 +5689,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5255,7 +5700,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "square wooden block.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "Not in the parent-set overlap table (the 45345/45401 inventories use 2 × 4 and 1 × 2 more than 2 × 2), but it is the most common \"make a 2 × 4 from two squares\" substitute.",
@@ -5315,6 +5762,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5325,7 +5773,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "2780 (same function, older mould)",
-          "to_part_id": "2780"
+          "to_part_id": "2780",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5347,6 +5797,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5357,7 +5808,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "6558 3L only if the extra length does not collide.",
-          "to_part_id": "6558"
+          "to_part_id": "6558",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5386,6 +5839,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5396,7 +5850,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3673 frictionless pin plus a bush to add friction — changes the joint behaviour, so coach must confirm.",
-          "to_part_id": "3673"
+          "to_part_id": "3673",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5418,6 +5874,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5428,7 +5885,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "wooden dowel, paper clip — not for moving joints.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "28 in SPIKE Essential. Used in the playground, randomizer, monster, and goal frames. The supplement builds are pin-heavy, so this is the strongest shared mechanical part.",
@@ -5488,6 +5947,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5498,7 +5958,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "14418 socket",
-          "to_part_id": "14418"
+          "to_part_id": "14418",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5520,6 +5982,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5530,7 +5993,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "14419 combination socket/ball.",
-          "to_part_id": "14419"
+          "to_part_id": "14419",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5552,6 +6017,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5562,7 +6028,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "22890 ball plus a clip/bar",
-          "to_part_id": "22890"
+          "to_part_id": "22890",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5584,6 +6052,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5594,7 +6063,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3730 plate with ball plus a socket.",
-          "to_part_id": "3730"
+          "to_part_id": "3730",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5616,6 +6087,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5626,7 +6098,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "wire, string, or a fixed glue joint — loses poseability.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "5 in SPIKE Essential. Used for clip-on limbs and moving parts in the playground and monster.",
@@ -5693,6 +6167,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5703,7 +6178,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3022 2 × 2s",
-          "to_part_id": "3022"
+          "to_part_id": "3022",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5732,6 +6209,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5742,7 +6220,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3021 2 × 3 plus a 1 × 2",
-          "to_part_id": "3021"
+          "to_part_id": "3021",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5771,6 +6251,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5781,7 +6262,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3023 1 × 2s side by side (changes seam pattern).",
-          "to_part_id": "3023"
+          "to_part_id": "3023",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5803,6 +6286,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5813,7 +6297,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3795 2 × 6 with overhang only if supported",
-          "to_part_id": "3795"
+          "to_part_id": "3795",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5835,6 +6321,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5845,7 +6332,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3034 2 × 8 cut by a 2 × 4 gap.",
-          "to_part_id": "3034"
+          "to_part_id": "3034",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5867,6 +6356,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5877,7 +6367,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card plate.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "2 in BricQ (lime). Used as a layer/offset in the Weightlifter base.",
@@ -5936,6 +6428,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5946,7 +6439,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3024 1 × 1s",
-          "to_part_id": "3024"
+          "to_part_id": "3024",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -5975,6 +6470,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -5985,7 +6481,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3623 1 × 3 with one stud overhang if supported.",
-          "to_part_id": "3623"
+          "to_part_id": "3623",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6014,6 +6512,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6024,7 +6523,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3022 2 × 2 (changes width).",
-          "to_part_id": "3022"
+          "to_part_id": "3022",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6046,6 +6547,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6056,7 +6558,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card strip.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in BricQ (yellow). Used in the Weightlifter base and as a spacer.",
@@ -6115,6 +6619,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6125,7 +6630,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 24201 inverted 2 × 1s",
-          "to_part_id": "24201"
+          "to_part_id": "24201",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6147,6 +6654,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6157,7 +6665,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "13547 inverted 4 × 1 for a longer span.",
-          "to_part_id": "13547"
+          "to_part_id": "13547",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6179,6 +6689,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6189,7 +6700,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3665 inverted slope (changes the curve profile).",
-          "to_part_id": "3665"
+          "to_part_id": "3665",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6211,6 +6724,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6221,7 +6735,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card/foam curved shell.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "4 in BricQ (black). Used in the Weightlifter base and as an inverted transition.",
@@ -6286,6 +6802,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6296,7 +6813,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3023 1 × 2 plus one 3024 1 × 1",
-          "to_part_id": "3023"
+          "to_part_id": "3023",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6318,6 +6837,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6328,7 +6848,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 3710 1 × 4 with one stud overhang if supported.",
-          "to_part_id": "3710"
+          "to_part_id": "3710",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6357,6 +6879,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6367,7 +6890,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3022 2 × 2 (changes width).",
-          "to_part_id": "3022"
+          "to_part_id": "3022",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6389,6 +6914,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6399,7 +6925,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card strip.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in BricQ (white). Used in the Weightlifter base and as a spacer.",
@@ -6459,6 +6987,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6469,7 +6998,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3070b 1 × 1 tiles",
-          "to_part_id": "3070b"
+          "to_part_id": "3070b",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6499,6 +7030,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6509,7 +7041,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 2431 1 × 4 with overhang only if supported.",
-          "to_part_id": "2431"
+          "to_part_id": "2431",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6531,6 +7065,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6541,7 +7076,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a 1 × 2 plate (adds studs, changes the sliding surface).",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -6563,6 +7100,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6573,7 +7111,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "smooth card/plastic strip.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in SPIKE Essential, 4 in BricQ. Used as the smooth running surface for sliding/rack mechanisms and as a finish tile.",
@@ -6639,6 +7179,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6649,7 +7190,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3069b 1 × 2 tiles",
-          "to_part_id": "3069b"
+          "to_part_id": "3069b",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6671,6 +7214,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6681,7 +7225,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 6636 1 × 6 with overhang only if supported.",
-          "to_part_id": "6636"
+          "to_part_id": "6636",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6703,6 +7249,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6713,7 +7260,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "1 × 4 plate (adds studs).",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -6735,6 +7284,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6745,7 +7295,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card strip.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "5 in SPIKE Essential, 2 in BricQ. Long finish runs and sliding surfaces.",
@@ -6811,6 +7363,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6821,7 +7374,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 2431 1 × 4 tiles",
-          "to_part_id": "2431"
+          "to_part_id": "2431",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6843,6 +7398,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6853,7 +7409,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 6636 1 × 6 plus a 3069b 1 × 2.",
-          "to_part_id": "6636"
+          "to_part_id": "6636",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -6875,6 +7433,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6885,7 +7444,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "1 × 8 plate (adds studs).",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -6907,6 +7468,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6917,7 +7479,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card strip.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "5 in SPIKE Essential (green). Long finish runs on the playground.",
@@ -6976,6 +7540,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -6986,7 +7551,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 11477 curved 2 × 1s",
-          "to_part_id": "11477"
+          "to_part_id": "11477",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7008,6 +7575,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7018,7 +7586,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 61678 curved 4 × 1 (single curve).",
-          "to_part_id": "61678"
+          "to_part_id": "61678",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7046,6 +7616,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7056,7 +7627,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "15068 curved 2 × 2 × 2/3 (changes footprint).",
-          "to_part_id": "15068"
+          "to_part_id": "15068",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7078,6 +7651,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7088,7 +7662,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card/foam curve.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "3 in SPIKE Essential, 2 in BricQ. Curved body/vehicle forms.",
@@ -7147,6 +7723,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7157,7 +7734,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3040a (same shape, no pin) only if the pin is not used.",
-          "to_part_id": "3040a"
+          "to_part_id": "3040a",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7186,6 +7765,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7196,7 +7776,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "4286 3 × 1 slope (longer)",
-          "to_part_id": "4286"
+          "to_part_id": "4286",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7218,6 +7800,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7228,7 +7811,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "60477 2 × 2 slope (wider).",
-          "to_part_id": "60477"
+          "to_part_id": "60477",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7250,6 +7835,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7260,7 +7846,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card wedge.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in SPIKE Essential (bright green). Angled playground and creature forms.",
@@ -7325,6 +7913,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7335,7 +7924,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3040b 2 × 1 slopes if the seam is acceptable",
-          "to_part_id": "3040b"
+          "to_part_id": "3040b",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7363,6 +7954,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7373,7 +7965,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3298 3 × 2 for a wider slope.",
-          "to_part_id": "3298"
+          "to_part_id": "3298",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7395,6 +7989,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7405,7 +8000,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3038 2 × 3 (changes width).",
-          "to_part_id": "3038"
+          "to_part_id": "3038",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7427,6 +8024,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7437,7 +8035,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card wedge.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in SPIKE Essential (bright light orange). Gentle slopes on the playground.",
@@ -7503,6 +8103,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7513,7 +8114,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 92438 8 × 16 plates",
-          "to_part_id": "92438"
+          "to_part_id": "92438",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7542,6 +8145,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7552,7 +8156,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "four 41539 8 × 8 plates.",
-          "to_part_id": "41539"
+          "to_part_id": "41539",
+          "to_quantity": 4,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7574,6 +8180,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7584,7 +8191,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3811 baseplate (different thickness and clutch)",
-          "to_part_id": "3811"
+          "to_part_id": "3811",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7606,6 +8215,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7616,7 +8226,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "4 × 8 plates tiled together (visible seams).",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -7638,6 +8250,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7648,7 +8261,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "cardboard base.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "2 in SPIKE Essential (white). Large base for the playground/randomizer.",
@@ -7713,6 +8328,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7723,7 +8339,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 3035 4 × 8 plates",
-          "to_part_id": "3035"
+          "to_part_id": "3035",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7753,6 +8371,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7763,7 +8382,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 92438 8 × 16 cut by an 8 × 8 gap.",
-          "to_part_id": "92438"
+          "to_part_id": "92438",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7785,6 +8406,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7795,7 +8417,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "four 4 × 4 plates (visible seams).",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -7817,6 +8441,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7827,7 +8452,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card square.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "2 in SPIKE Essential (white). Platform modules.",
@@ -7891,6 +8518,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7901,7 +8529,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 41539 8 × 8 plates",
-          "to_part_id": "41539"
+          "to_part_id": "41539",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7930,6 +8560,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7940,7 +8571,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "one 91405 16 × 16 cut by an 8 × 8 gap.",
-          "to_part_id": "91405"
+          "to_part_id": "91405",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -7962,6 +8595,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -7972,7 +8606,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "four 4 × 8 plates (visible seams).",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -7994,6 +8630,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8004,7 +8641,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card rectangle.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "2 in SPIKE Essential, 2 in BricQ. Long base modules.",
@@ -8063,6 +8702,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8073,7 +8713,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "4274 1/2 pin plus a 1 × 1 plate with hole only if the anti-stud is not needed.",
-          "to_part_id": "4274"
+          "to_part_id": "4274",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8102,6 +8744,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8112,7 +8755,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3673 2L pin through a 1 × 2 brick with pin hole — changes the standoff.",
-          "to_part_id": "3673"
+          "to_part_id": "3673",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8134,6 +8779,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8144,7 +8790,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "glued/pinned dowel — not removable.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "28 in SPIKE Essential. The most-used supplement Technic pin; mounts motors and frames to studded bodies.",
@@ -8203,6 +8851,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8213,7 +8862,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 18942 1 × 2 racks end-to-end if the pitch aligns",
-          "to_part_id": "18942"
+          "to_part_id": "18942",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8235,6 +8886,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8245,7 +8897,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a longer rack from another set.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -8267,6 +8921,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8277,7 +8932,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a worm gear or a string-and-pulley linear drive — changes the mechanism.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -8299,6 +8956,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8309,7 +8967,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a grooved card strip — no reliable mesh.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "10 in BricQ (light bluish gray). Used in the Weightlifter and other BricQ mechanisms for linear motion.",
@@ -8369,6 +9029,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8379,7 +9040,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "another 12t gear of the same mould",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -8408,6 +9071,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8418,7 +9082,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "18575 20t only if the spacing is adjusted.",
-          "to_part_id": "18575"
+          "to_part_id": "18575",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8440,6 +9106,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8450,7 +9117,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "10928 8t or 32498 36t — changes the gear ratio and the learning outcome.",
-          "to_part_id": "10928"
+          "to_part_id": "10928",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8472,6 +9141,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8482,7 +9152,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "printed card gear — no torque.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "3 in BricQ (black). Used in the Weightlifter and other BricQ gear trains.",
@@ -8541,6 +9213,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8551,7 +9224,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "another 20t of the same mould",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -8580,6 +9255,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8590,7 +9266,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "32270 12t only with spacing/ratio changes.",
-          "to_part_id": "32270"
+          "to_part_id": "32270",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8618,6 +9296,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8628,7 +9307,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "46372 28t or 32498 36t — changes ratio.",
-          "to_part_id": "46372"
+          "to_part_id": "46372",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8650,6 +9331,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8660,7 +9342,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card gear.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "3 in BricQ (tan). Same gear train role in the Weightlifter.",
@@ -8718,6 +9402,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8728,7 +9413,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3647 8t if the axle/clutch fits.",
-          "to_part_id": "3647"
+          "to_part_id": "3647",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8757,6 +9444,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8767,7 +9455,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "32270 12t — changes ratio and spacing.",
-          "to_part_id": "32270"
+          "to_part_id": "32270",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8789,6 +9479,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8799,7 +9490,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card gear.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "Not in the parent-set overlap table, but the same 8t gear family is common in BricQ/SPIKE mechanisms.",
@@ -8857,6 +9550,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8867,7 +9561,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "11214 if the pin/axle lengths match",
-          "to_part_id": "11214"
+          "to_part_id": "11214",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8896,6 +9592,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8906,7 +9603,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "3749 if the friction is acceptable.",
-          "to_part_id": "3749"
+          "to_part_id": "3749",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8928,6 +9627,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8938,7 +9638,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "6628/43093 with friction — changes slip behaviour.",
-          "to_part_id": "6628"
+          "to_part_id": "6628",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -8960,6 +9662,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -8970,7 +9673,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "dowel — no clutch.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "12 in SPIKE Essential. Motor/gear connections in the Quirky Creations builds.",
@@ -9031,6 +9736,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9041,7 +9747,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "the next length up with a bush to take up the extra length",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -9070,6 +9778,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9080,7 +9789,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "32062 2L plus a connector.",
-          "to_part_id": "32062"
+          "to_part_id": "32062",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9102,6 +9813,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9112,7 +9824,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a shorter axle plus an axle connector — changes stiffness and length.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -9134,6 +9848,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9144,7 +9859,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "wooden dowel — no cross-section clutch.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "3/3/3 in SPIKE Essential and —/—/5 in BricQ. Beam frames, wheels, and gear positions.",
@@ -9202,6 +9919,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9212,7 +9930,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "42798 (same function, newer mould)",
-          "to_part_id": "42798"
+          "to_part_id": "42798",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9234,6 +9954,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9244,7 +9965,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "two 32123 half bushes.",
-          "to_part_id": "32123"
+          "to_part_id": "32123",
+          "to_quantity": 2,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9266,6 +9989,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9276,7 +10000,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a 1L axle connector as a spacer — changes the profile.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -9298,6 +10024,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9308,7 +10035,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "tape/putty — not reusable.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "8 in SPIKE Essential, 12 in BricQ. Axle retention in the beam frames.",
@@ -9368,6 +10097,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9378,7 +10108,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a longer Technic brick with unused holes",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -9400,6 +10132,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9410,7 +10143,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "5565 for the 1 × 3 case.",
-          "to_part_id": "5565"
+          "to_part_id": "5565",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9432,6 +10167,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9442,7 +10178,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "a standard brick plus a separate pin hole plate — changes rigidity.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         },
         {
           "approval_state": "approved",
@@ -9464,6 +10202,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9474,7 +10213,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card frame — no pin clutch.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6/5/— in SPIKE Essential and 4/4/4 in BricQ. Frame building and motor mounts.",
@@ -9532,6 +10273,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9542,7 +10284,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "4032 if a plate height is acceptable",
-          "to_part_id": "4032"
+          "to_part_id": "4032",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9571,6 +10315,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9581,7 +10326,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "60474 for a larger pivot.",
-          "to_part_id": "60474"
+          "to_part_id": "60474",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9603,6 +10350,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9613,7 +10361,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "14769 plus a drilled/axle hole — not standard.",
-          "to_part_id": "14769"
+          "to_part_id": "14769",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9635,6 +10385,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9645,7 +10396,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card disc.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in SPIKE Essential, 4 in BricQ. Pivot caps and axle pass-throughs.",
@@ -9703,6 +10456,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_preserving",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9713,7 +10467,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "2460 if a plate height is acceptable.",
-          "to_part_id": "2460"
+          "to_part_id": "2460",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9735,6 +10491,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": "parts_per_set",
           "relation": "function_approximating",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9745,7 +10502,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "11203 inverted tile plus a pin — changes the stack height.",
-          "to_part_id": "11203"
+          "to_part_id": "11203",
+          "to_quantity": 1,
+          "to_quantity_basis": "source_label"
         },
         {
           "approval_state": "approved",
@@ -9767,6 +10526,7 @@
             "license_status": "owner_cleared",
             "redistribution_allowed": true
           },
+          "quantity_unit": null,
           "relation": "representation_only",
           "requires_coach_confirmation": true,
           "review_state": "reviewed",
@@ -9777,7 +10537,9 @@
             "source_path": "docs/research/2026-12-06-supplement-build-parts-and-substitutes.md"
           },
           "to_label": "card square.",
-          "to_part_id": null
+          "to_part_id": null,
+          "to_quantity": null,
+          "to_quantity_basis": "not_applicable"
         }
       ],
       "supplement_role": "6 in SPIKE Essential, 8 in BricQ. Stacked connections in the beam frames.",
@@ -9809,6 +10571,7 @@
     "edges_in_curriculum": 38,
     "edges_replacement": 89,
     "edges_with_design_id": 82,
+    "edges_with_piece_count": 82,
     "function_approximating": 38,
     "function_preserving": 59,
     "parts": 30,
