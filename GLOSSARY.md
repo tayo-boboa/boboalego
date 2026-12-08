@@ -72,6 +72,16 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **WIP limit**: T-024's rule that blocks a third saved item. It is not an engine field.
 
+**Acceptance fixture**: A checked-in, coach-approved input or expected output used to prove a T-041 criterion.
+
+**Golden plan**: A canonical expected BuildPlan snapshot with a stored hash. A change requires a snapshot update and a fixture version bump.
+
+**Fixture manifest**: The coach-signed list of fixture files, hashes, version, and manual gates.
+
+**Manual gate**: A coach or owner sign-off that a test cannot make, such as child tone or household safety.
+
+**Release threshold**: The set of automated passes and signed gates required before T-041 ships.
+
 **Preview plan**: A plan composed before the final turn so the child can see and change materials. The final plan replaces it at the end.
 
 **Revision**: A change to an earlier choice that drops the later choices and asks them again. A material swap is not a revision.
