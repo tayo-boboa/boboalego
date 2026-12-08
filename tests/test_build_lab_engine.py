@@ -857,6 +857,28 @@ class CorpusIndexTests(unittest.TestCase):
                 )
                 self.assertEqual(session.extend_text, text)
 
+    def test_pass_word_does_not_hijack_the_spinning_table(self) -> None:
+        text = (
+            "a game with spinning serving table that stop with customer "
+            "pass for food"
+        )
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction("describe_game", text=text),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(
+            session.draft.seed_id, "seed-build-spinning-ferris-wheel"
+        )
+        assert session.describe is not None
+        self.assertEqual(session.describe["status"], "novel")
+        self.assertEqual(
+            session.describe["nearest_build_id"], "spinning-ferris-wheel"
+        )
+        self.assertEqual(session.extend_text, text)
+        plan = require_plan(answer_all(session))
+        self.assertEqual(plan.title, "The Spinning Ferris Wheel")
+
     def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {
             "a game about a weightlifter": (

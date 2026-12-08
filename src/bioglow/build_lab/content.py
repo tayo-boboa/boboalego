@@ -636,7 +636,6 @@ def default_content_pack() -> ContentPack:
             "relay_race": (
                 "relay",
                 "race",
-                "pass",
                 "ride",
                 "spin",
                 "turn",
