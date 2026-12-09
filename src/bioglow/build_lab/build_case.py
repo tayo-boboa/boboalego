@@ -60,9 +60,9 @@ def composition_for_build(
         theme_id=build_id,
         twist_id="source_model",
         title=strict_title,
-        summary=f"Build the {inline_title} from the build guide and test it.",
+        summary=f"Build {inline_title} from the build guide and test it.",
         goal=(
-            f"Follow the pictured steps to build the {inline_title}, "
+            f"Follow the pictured steps to build {inline_title}, "
             "then test it."
         ),
         rules=(
@@ -79,7 +79,7 @@ def composition_for_build(
         page_numbers=page_numbers,
         source_build_ids=(build_id,),
         test_instruction=(
-            f"Test the {inline_title} and check that it matches the finished model."
+            f"Test {inline_title} and check that it matches the finished model."
         ),
         test_verification=_last_verification(pages),
         include_build_parts=True,

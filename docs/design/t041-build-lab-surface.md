@@ -294,7 +294,9 @@ meaningful text overlap before it is used. It also needs its part rows and at
 least half of those parts available after substitutions; an incomplete build is
 skipped in favour of the next eligible build. A named build that is short of
 parts falls back to a similar build, and the child's wording is kept as an
-extra.
+extra. A small set of reviewed build phrases — for example `spot who` for
+Detecting Motion — also counts as evidence. These are build-level aliases, not a
+general synonym table.
 
 When the text names a build that has no authored composition, the engine uses
 that build's own **build case**: the `build_case` pattern wraps the source pages
