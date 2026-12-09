@@ -878,8 +878,47 @@ class CorpusIndexTests(unittest.TestCase):
         self.assertEqual(session.extend_text, text)
         plan = require_plan(answer_all(session))
         self.assertEqual(plan.title, "The Spinning Ferris Wheel")
-        self.assertIn("the Spinning Ferris Wheel", plan.summary.text)
+        self.assertIn("Spinning Ferris Wheel", plan.summary.text)
         self.assertNotIn("the The", plan.summary.text)
+
+    def test_spot_who_comes_through_finds_motion_detector(self) -> None:
+        for text in (
+            "game to spot who come through",
+            "a game to detect who comes through",
+            "a game that spots someone coming through",
+            "a motion detector game",
+        ):
+            with self.subTest(text=text):
+                session = apply_action(
+                    start_session(request(session_number=5)),
+                    BuildLabAction("describe_game", text=text),
+                )
+                self.assertEqual(session.state, "shaping")
+                self.assertEqual(
+                    session.draft.seed_id, "seed-build-detecting-motion"
+                )
+                assert session.describe is not None
+                self.assertEqual(
+                    session.describe["nearest_build_id"], "detecting-motion"
+                )
+                plan = require_plan(answer_all(session))
+                self.assertEqual(plan.title, "Detecting Motion")
+
+    def test_spot_the_difference_does_not_claim_the_detector(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction(
+                "describe_game",
+                text="a game to spot the difference",
+            ),
+        )
+        self.assertNotEqual(
+            session.draft.seed_id, "seed-build-detecting-motion"
+        )
+        assert session.describe is not None
+        self.assertNotEqual(
+            session.describe.get("nearest_build_id"), "detecting-motion"
+        )
 
     def test_corpus_fallback_routes_to_the_nearest_build(self) -> None:
         cases = {

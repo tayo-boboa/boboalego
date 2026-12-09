@@ -155,9 +155,27 @@ BUILD_CAPABILITIES: Mapping[str, frozenset[str]] = {
     "winning-goal": frozenset({"aim"}),
 }
 
+BUILD_ALIASES: Mapping[str, tuple[str, ...]] = {
+    "detecting-motion": (
+        "spot who",
+        "spots who",
+        "spot someone",
+        "spots someone",
+        "spot anyone",
+        "spots anyone",
+        "detect who",
+        "detect someone",
+        "motion detector",
+        "come through",
+        "comes through",
+        "passes through",
+    ),
+}
+
 MIN_SCORE = 0.20
 MIN_TEXT_SCORE = 0.25
 MIN_AVAILABILITY = 0.50
+ALIAS_SCORE = 0.30
 _NUMBER = re.compile(r"\d+")
 _STOPWORDS = frozenset(
     {
@@ -210,6 +228,7 @@ class BuildProfile:
     required_parts: tuple[tuple[str, int], ...]
     title_tokens: frozenset[str]
     body_tokens: frozenset[str]
+    alias_phrases: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -221,6 +240,7 @@ class BuildMatch:
     text_score: float
     availability: float
     matched_capabilities: tuple[str, ...]
+    matched_aliases: tuple[str, ...]
     missing_parts: tuple[str, ...]
     part_count: int
 
@@ -299,6 +319,10 @@ def build_index() -> BuildIndex:
                 required_parts=tuple(sorted(required.items())),
                 title_tokens=tokens(title),
                 body_tokens=tokens(body),
+                alias_phrases=tuple(
+                    normalise(phrase)
+                    for phrase in BUILD_ALIASES.get(build_id, ())
+                ),
             )
         )
 
@@ -329,6 +353,7 @@ def rank_builds(
     snapshot = inventory or inventory_from_availability()
     query_tokens = _query_tokens(text)
     query_capabilities = capabilities_for_text(text)
+    normalised = f" {normalise(text)} "
     matches: list[BuildMatch] = []
     for profile in corpus.builds:
         availability, missing = _parts_available(
@@ -338,6 +363,12 @@ def rank_builds(
             query_capabilities, profile.capabilities
         )
         text_score = _text_score(query_tokens, profile, corpus.idf)
+        aliases = tuple(
+            phrase
+            for phrase in profile.alias_phrases
+            if f" {phrase} " in normalised
+        )
+        alias_score = ALIAS_SCORE * min(1, len(aliases))
         if query_capabilities:
             score = (
                 0.60 * capability_score
@@ -346,6 +377,7 @@ def rank_builds(
             )
         else:
             score = 0.60 * text_score + 0.30 * availability
+        score += alias_score
         matches.append(
             BuildMatch(
                 build_id=profile.build_id,
@@ -357,6 +389,7 @@ def rank_builds(
                 matched_capabilities=tuple(
                     sorted(query_capabilities & profile.capabilities)
                 ),
+                matched_aliases=aliases,
                 missing_parts=missing,
                 part_count=len(profile.required_parts),
             )
@@ -451,8 +484,8 @@ def nearest_composition(
     for match in ranked:
         if match.score < MIN_SCORE:
             break
-        if match.capability_score <= 0 and match.text_score < MIN_TEXT_SCORE:
-            break
+        if not _has_evidence(match):
+            continue
         if match.availability < MIN_AVAILABILITY:
             continue
         composition = authored_composition_for_build(pack, match.build_id)
@@ -467,14 +500,22 @@ def _best_match(ranked: tuple[BuildMatch, ...]) -> BuildMatch | None:
     for match in ranked:
         if match.score < MIN_SCORE:
             break
-        if match.capability_score <= 0 and match.text_score < MIN_TEXT_SCORE:
-            break
+        if not _has_evidence(match):
+            continue
         if match.part_count == 0:
             continue
         if match.availability < MIN_AVAILABILITY:
             continue
         return match
     return None
+
+
+def _has_evidence(match: BuildMatch) -> bool:
+    return (
+        match.capability_score > 0
+        or match.text_score >= MIN_TEXT_SCORE
+        or bool(match.matched_aliases)
+    )
 
 
 def _query_tokens(text: str) -> frozenset[str]:
