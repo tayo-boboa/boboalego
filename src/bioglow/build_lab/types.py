@@ -13,7 +13,14 @@ from typing import Any, Literal
 AgeBand = Literal["sprout", "builder", "innovator"]
 Purpose = Literal["game", "experiment"]
 SessionState = Literal["suggesting", "shaping", "coach_needed", "ready"]
-Tier = Literal["main_inventory", "set_45345", "set_45401", "supplement", "household"]
+Tier = Literal[
+    "main_inventory",
+    "set_45345",
+    "set_45401",
+    "set_45833",
+    "supplement",
+    "household",
+]
 StockBasis = Literal["counted", "unverified", "household"]
 CandidateKind = Literal["part", "substitute", "recipe"]
 Relation = Literal["function_preserving", "function_approximating", "representation_only"]
@@ -53,7 +60,12 @@ class InventorySnapshot:
         return sum(self.quantity(part_id, tier) for tier in TIER_ORDER)
 
 
-TIER_ORDER: tuple[str, ...] = ("main_inventory", "set_45345", "set_45401")
+TIER_ORDER: tuple[str, ...] = (
+    "main_inventory",
+    "set_45345",
+    "set_45401",
+    "set_45833",
+)
 
 
 @dataclass(frozen=True)

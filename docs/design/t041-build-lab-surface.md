@@ -314,6 +314,17 @@ publication manifest. **Animal Alarm** is the first build in this lane: 23
 requirements, all satisfied by stock, while part identity still awaits human
 sign-off.
 
+The Book 1 tree uses the BIOGLOW set 45833 itself. Its Book 2 inventory lists
+element IDs, but stock and part rows are keyed by design ID. The crosswalk at
+`data/ontology/book2-element-crosswalk.json` resolves those element IDs against
+the public Brickset catalogue (274 of 277; 169 designs). Two things follow:
+`inventory_from_book2()` exposes the complete set as a `set_45833` snapshot,
+and Book 1's prose labels were transcribed against that crosswalk into
+`needs_review` rows. The snapshot is not merged into the default baseline,
+because `main_inventory` is already a partial roll-up of the same set. Book 1
+therefore plays only when the caller supplies the Book 2 inventory; on the
+default baseline it stays below the availability gate.
+
 The fallback order is therefore:
 
 1. an authored composition selected by the synonyms/keywords;

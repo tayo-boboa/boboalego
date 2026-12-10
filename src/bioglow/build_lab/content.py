@@ -27,6 +27,7 @@ DATA = ROOT / "data" / "ontology"
 PAGES_PATH = DATA / "supplement-build-pages.json"
 PARTS_PATH = DATA / "supplement-build-parts.json"
 PROVISIONAL_PARTS_PATH = DATA / "supplement-build-parts-provisional.json"
+CROSSWALK_PATH = DATA / "book2-element-crosswalk.json"
 EDGES_PATH = DATA / "part-substitutions.json"
 AVAILABILITY_PATH = DATA / "curriculum-part-availability.json"
 BOOK_PAGES_PATH = ROOT / "data" / "raw" / "student-engineering-book" / "pages.json"
@@ -228,6 +229,10 @@ def load_availability() -> dict[str, Any]:
     return _read(AVAILABILITY_PATH)
 
 
+def load_crosswalk() -> dict[str, Any]:
+    return _read(CROSSWALK_PATH)
+
+
 def load_book_pages() -> dict[str, Any]:
     return _read(BOOK_PAGES_PATH)
 
@@ -262,6 +267,30 @@ def inventory_from_availability() -> InventorySnapshot:
         snapshot_id="curriculum-baseline-2026-12-07",
         source="curriculum_baseline",
         tiers=tiers,
+    )
+
+
+def inventory_from_book2() -> InventorySnapshot:
+    """Complete BIOGLOW Book 1&2 set (45833) as a stand-alone inventory.
+
+    The crosswalk resolves Book 2 element IDs to design IDs. This snapshot is
+    separate from the curriculum baseline because ``main_inventory`` already
+    holds a partial roll-up of the same set; adding both would double count.
+    """
+    crosswalk = load_crosswalk()
+    parts: dict[str, int] = {}
+    for row in crosswalk.get("rows", []):
+        design_id = str(row.get("design_id") or "")
+        if not design_id:
+            continue
+        parts[design_id] = parts.get(design_id, 0) + int(
+            row.get("book2_quantity") or 0
+        )
+    return InventorySnapshot(
+        schema_version=str(crosswalk.get("schema_version") or "1.0"),
+        snapshot_id="book2-crosswalk-45833",
+        source="book2_crosswalk",
+        tiers={"set_45833": parts},
     )
 
 
