@@ -201,6 +201,17 @@ class SegmentGroundingTests(unittest.TestCase):
         assert selected is not None
         self.assertEqual(selected.segment.build_id, "twirling-teacups")
 
+    def test_nonhuman_transport_surfaces_lift_pulley_and_utility_carrier(
+        self,
+    ) -> None:
+        candidates = rank_grounded_games(
+            "game to move a box",
+            inventory_from_availability(),
+            child(),
+        )
+        build_ids = {candidate.segment.build_id for candidate in candidates}
+        self.assertTrue({"levers", "pulleys", "cable-car"} <= build_ids)
+
     def test_rescue_game_grounds_on_the_whole_lift_build(self) -> None:
         # The rescue family declares whole_build because the game needs the
         # complete lifting mechanism, not only the foundation window.

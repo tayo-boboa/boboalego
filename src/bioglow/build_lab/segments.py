@@ -32,6 +32,7 @@ from bioglow.build_lab.capabilities import (
     capabilities_for_text,
     rank_builds,
     source_build_id,
+    specific_build_match,
 )
 from bioglow.build_lab.content import (
     default_content_pack,
@@ -40,6 +41,7 @@ from bioglow.build_lab.content import (
 )
 from bioglow.build_lab.families import (
     capabilities_for_family,
+    family_for_text,
     load_family_data,
     matching_families_for_text,
 )
@@ -380,7 +382,7 @@ def rank_segments(
     *,
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
-    limit: int = 5,
+    limit: int = 6,
 ) -> tuple[SegmentMatch, ...]:
     """Rank the closest reviewed build segments, best first.
 
@@ -410,7 +412,7 @@ def rank_segments(
         _, weights = load_family_data()
         pack = default_content_pack()
         for family in families:
-            for build_id in family.builds:
+            for build_id in (*family.builds, *family.candidate_builds):
                 boosts[build_id] = (
                     boosts.get(build_id, 0.0) + weights.build_boost
                 )
@@ -465,16 +467,32 @@ def rank_segments(
             )
         else:
             candidate_max_pages = max_pages
+        grounded_match = replace(
+            match,
+            score=match.score + boosts.get(match.build_id, 0.0),
+        )
         segment = _segment_for_match(
-            replace(
-                match,
-                score=match.score + boosts.get(match.build_id, 0.0),
-            ),
+            grounded_match,
             query_tokens,
             query_capabilities,
             session_number,
             candidate_max_pages,
         )
+        if (
+            segment is None
+            and candidate_max_pages is not None
+            and match.build_id in family_ids_by_build
+        ):
+            # A preferred family build should not disappear just because its
+            # best focused window has no usable page-scoped part rows. Retry
+            # the full guide; if that still cannot ground, omit it.
+            segment = _segment_for_match(
+                grounded_match,
+                query_tokens,
+                query_capabilities,
+                session_number,
+                None,
+            )
         if segment is not None:
             segments.append(
                 replace(
@@ -496,6 +514,33 @@ def rank_segments(
     selected = segments[:3]
     signatures = {segment.matched_capabilities for segment in selected}
     remaining = segments[3:]
+
+    # Keep one additional build from each represented family when available.
+    # This preserves useful alternatives such as both the bus and car for a
+    # human-transport request, even when their capability signatures match.
+    represented_families = tuple(
+        dict.fromkeys(
+            family_id
+            for segment in selected
+            for family_id in segment.matched_families
+        )
+    )
+    for family_id in represented_families:
+        if any(family_id in segment.matched_families for segment in remaining):
+            alternate = next(
+                segment
+                for segment in remaining
+                if family_id in segment.matched_families
+            )
+            selected.append(alternate)
+            remaining.remove(alternate)
+            signatures.add(alternate.matched_capabilities)
+            if len(selected) >= limit:
+                break
+
+    if len(selected) >= limit:
+        return tuple(selected[:limit])
+
     for segment in remaining:
         signature = segment.matched_capabilities
         if signature in signatures:
@@ -517,9 +562,9 @@ def find_segment(
     *,
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
-    top_builds: int = 3,
+    top_builds: int = 6,
 ) -> SegmentMatch | None:
-    """Find and ground the closest build segment for a description."""
+    """Find a default segment without collapsing the reasoning candidate set."""
     segments = rank_segments(
         text,
         inventory,
@@ -527,6 +572,35 @@ def find_segment(
         max_pages=max_pages,
         limit=top_builds,
     )
+    named = specific_build_match(text, inventory=inventory)
+    if named is not None:
+        named_segment = next(
+            (segment for segment in segments if segment.build_id == named.build_id),
+            None,
+        )
+        if named_segment is not None:
+            return named_segment
+    family = family_for_text(text, inventory=inventory)
+    if family is not None:
+        pack = default_content_pack()
+        for seed_id in family.seeds:
+            composition = resolve_composition(pack, seed_id, session_number)
+            if composition is None:
+                continue
+            source = source_build_id(composition)
+            if source is not None:
+                seeded = next(
+                    (segment for segment in segments if segment.build_id == source),
+                    None,
+                )
+                if seeded is not None:
+                    return seeded
+        preferred = next(
+            (segment for segment in segments if segment.build_id in family.builds),
+            None,
+        )
+        if preferred is not None:
+            return preferred
     return segments[0] if segments else None
 
 
@@ -607,25 +681,40 @@ def ground_game(
     *,
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
-    top_builds: int = 5,
+    top_builds: int = 6,
     candidate_id: str | None = None,
 ) -> GroundedGame | None:
     """Ground the best candidate, or a previously surfaced candidate ID."""
-    candidates = rank_grounded_games(
-        text,
-        inventory,
-        child,
-        session_number=session_number,
-        max_pages=max_pages,
-        limit=top_builds,
-    )
     if candidate_id is not None:
+        candidates = rank_grounded_games(
+            text,
+            inventory,
+            child,
+            session_number=session_number,
+            max_pages=max_pages,
+            limit=top_builds,
+        )
         return next(
             (candidate for candidate in candidates
              if candidate.segment.blueprint.blueprint_id == candidate_id),
             None,
         )
-    return candidates[0] if candidates else None
+    segment = find_segment(
+        text,
+        inventory,
+        session_number=session_number,
+        max_pages=max_pages,
+        top_builds=top_builds,
+    )
+    if segment is None:
+        return None
+    plan = compose_blueprint(
+        segment.blueprint,
+        inventory,
+        child,
+        draft=blueprint_draft(segment.blueprint, inventory),
+    )
+    return GroundedGame(segment=segment, plan=plan)
 
 
 def rank_grounded_games(
@@ -635,7 +724,7 @@ def rank_grounded_games(
     *,
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
-    limit: int = 5,
+    limit: int = 6,
 ) -> tuple[GroundedGame, ...]:
     """Return ranked candidates with real steps, parts, and resolved stock.
 

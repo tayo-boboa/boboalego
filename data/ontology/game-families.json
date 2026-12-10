@@ -33,6 +33,10 @@
       "builds": [
         "levers"
       ],
+      "candidate_builds": [
+        "pulleys",
+        "cable-car"
+      ],
       "capabilities": [
         "lift",
         "pulley"
@@ -61,6 +65,8 @@
         "deliver",
         "convey",
         "relocate",
+        "move",
+        "moving",
         "dispose",
         "disposal",
         "remove",
@@ -121,7 +127,13 @@
         "kart",
         "vehicle",
         "truck",
-        "bus"
+        "bus",
+        "ambulance",
+        "hospital",
+        "human",
+        "patient",
+        "people",
+        "person"
       ]
     }
   ],

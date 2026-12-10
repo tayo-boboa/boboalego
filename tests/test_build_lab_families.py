@@ -182,6 +182,21 @@ class FamilyRoutingTests(unittest.TestCase):
         assert isinstance(matches, list)
         self.assertIn("passenger_ride", matches[0]["matched"])
 
+    def test_human_transport_surfaces_bus_and_car_candidates(self) -> None:
+        session = describe(
+            "game to transport patient to hospital with ambulance"
+        )
+        assert session.describe is not None
+        ranking = session.describe["ranking"]
+        assert isinstance(ranking, list)
+        build_ids = {
+            candidate["build_id"]
+            for candidate in ranking
+            if isinstance(candidate, dict)
+        }
+        self.assertIn("big-bus", build_ids)
+        self.assertIn("race-car", build_ids)
+
     def test_amusement_ride_does_not_become_a_passenger_vehicle(self) -> None:
         session = describe("give my friend a ride on a carousel")
         self.assertNotEqual(session.draft.seed_id, "seed-build-big-bus")

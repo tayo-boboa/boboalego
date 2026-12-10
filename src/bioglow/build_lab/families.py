@@ -66,6 +66,7 @@ class GameFamily:
     words: tuple[str, ...]
     capabilities: frozenset[str]
     builds: tuple[str, ...]
+    candidate_builds: tuple[str, ...]
     seeds: tuple[str, ...]
     priority: int = 0
     passenger_pickup: bool = False
@@ -141,7 +142,11 @@ def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
                 f"{sorted(unknown_capabilities)}"
             )
         builds = _strings(row.get("builds", []), f"{family_id}.builds")
-        unknown_builds = set(builds) - known_builds
+        candidate_builds = _strings(
+            row.get("candidate_builds", []),
+            f"{family_id}.candidate_builds",
+        )
+        unknown_builds = (set(builds) | set(candidate_builds)) - known_builds
         if unknown_builds:
             raise ValueError(
                 f"family {family_id!r} has unknown builds {sorted(unknown_builds)}"
@@ -178,6 +183,7 @@ def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
                 words=words,
                 capabilities=capabilities,
                 builds=builds,
+                candidate_builds=candidate_builds,
                 seeds=seeds,
                 priority=priority,
                 passenger_pickup=passenger_pickup,

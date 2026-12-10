@@ -253,7 +253,7 @@ def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLa
         session.request.inventory,
         session.request.learner,
         session_number=session.request.session_number,
-        limit=5,
+        limit=6,
     )
     mapping["ranking"] = [
         {

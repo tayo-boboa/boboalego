@@ -48,7 +48,7 @@ child text
 ## 3. Grounded segment
 
 `rank_grounded_games(text, inventory, learner)` ranks the reviewed builds and
-returns up to five candidates with their real instructions, page-scoped part
+returns up to six candidates with their real instructions, page-scoped part
 rows, and resolved material requirements. It keeps the strongest three, then
 adds candidates with distinct capability evidence so one mechanism does not
 hide another. A matching family and preferred seed are
@@ -184,11 +184,11 @@ does not claim the wording is a reviewed guide.
 Families live in `data/ontology/game-families.json`. A family supplies phrases,
 words, capabilities, preferred builds, and preferred seeds:
 
-| Family | Preferred build | Capabilities | Example phrase |
-|---|---|---|---|
-| `rescue_lift` | `weightlifter`, `levers` | `hold`, `lift` | “pick up an injured animal” |
-| `transport` | `levers` | `lift`, `pulley` | “from one place to another” |
-| `vehicle` | `race-car`, `go-cart`, `big-bus` | `ride`, `roll` | “pick up friends from their house” |
+| Family | Default build | Candidate alternatives | Capabilities | Example phrase |
+|---|---|---|---|---|
+| `rescue_lift` | `weightlifter`, `levers` | — | `hold`, `lift` | “pick up an injured animal” |
+| `transport` | `levers` | `pulleys`, `cable-car` | `lift`, `pulley` | “move a box” |
+| `vehicle` | `race-car`, `go-cart`, `big-bus` | — | `ride`, `roll` | “transport a patient to hospital” |
 
 The loader validates every family before routing:
 
@@ -223,6 +223,23 @@ evidence, so “pick up friends from their house” reaches the bus without need
 a reviewed phrase for every relationship or building. The joined spelling
 “pickup” is read the same way. The flag is data; the loader rejects a
 non-boolean value.
+
+The vehicle family's word evidence also includes human-transport targets and
+context—patient, human, people, ambulance, and hospital. This makes bus and car
+guides candidates for requests such as “transport a patient to hospital with an
+ambulance,” even when the child does not say “bus” or “car.” It adds candidates;
+it does not assert that a LEGO build is an ambulance or that its instructions
+depict a patient. The reasoning layer still selects only from the actual
+grounded instructions and parts.
+
+The Transport family covers non-human loads as well. A request such as “move a
+box” surfaces Levers, Pulleys, and the Cable Car as grounded alternatives. The
+Cable Car is retried against its full guide if a focused window cannot provide
+grounded part rows. Human-transport requests can surface these utility mechanisms
+alongside Big Bus and Race Car; the reasoning layer chooses among them. In
+`game-families.json`, `builds` remains the legacy default route, while
+`candidate_builds` adds alternatives only to the grounded candidate set. This
+keeps adding alternatives from changing the session's provisional seed.
 
 The vehicle family also declares `"passenger_ride": true`. A give, offer, or
 take verb plus a passenger noun and “ride” counts as phrase-strength evidence,

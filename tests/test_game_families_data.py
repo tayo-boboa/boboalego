@@ -120,6 +120,18 @@ class FamilyDataTests(unittest.TestCase):
         assert family is not None
         self.assertEqual(family.family_id, "ride_demo")
 
+    def test_human_transport_terms_surface_vehicle_family_evidence(self) -> None:
+        for text in (
+            "transport patient to hospital with ambulance",
+            "a sick human",
+            "transport people",
+        ):
+            with self.subTest(text=text):
+                matches = families.matching_families_for_text(text)
+                self.assertIn(
+                    "vehicle", {family.family_id for family in matches}
+                )
+
     def test_passenger_pickup_must_be_boolean(self) -> None:
         row = _family("bad_pickup")
         row["passenger_pickup"] = "yes"
@@ -154,6 +166,16 @@ class FamilyDataTests(unittest.TestCase):
         self.assertEqual(rescue.capabilities, frozenset({"hold", "lift"}))
         self.assertTrue(rescue.whole_build)
 
+    def test_transport_alternatives_do_not_replace_default_build(self) -> None:
+        loaded, _ = families.load_family_data()
+        transport = next(
+            family for family in loaded if family.family_id == "transport"
+        )
+        self.assertEqual(transport.builds, ("levers",))
+        self.assertEqual(
+            set(transport.candidate_builds), {"pulleys", "cable-car"}
+        )
+
     def test_whole_build_must_be_boolean(self) -> None:
         row = _family("bad_scope")
         row["whole_build"] = "yes"
@@ -167,6 +189,11 @@ class FamilyDataTests(unittest.TestCase):
     def test_unknown_build_is_rejected(self) -> None:
         row = _family()
         row["builds"] = ["not-a-build"]
+        self._assert_rejected(_document(row))
+
+    def test_unknown_candidate_build_is_rejected(self) -> None:
+        row = _family()
+        row["candidate_builds"] = ["not-a-build"]
         self._assert_rejected(_document(row))
 
     def test_unknown_seed_is_rejected(self) -> None:
