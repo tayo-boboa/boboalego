@@ -111,9 +111,12 @@ build to have part rows and at least half of those parts available after
 substitutions; an incomplete named build falls back to a similar build, with the
 child's wording kept as an `Extra`. Substitute lookup counts stock in every
 snapshot tier, including `set_45833`, so a part missing from the club tiers can
-still resolve through a Book 2 design. A small reviewed set of build phrases —
-such as `spot who` for Detecting Motion — also counts as evidence; these are
-build-level aliases, not a general synonym table.
+still resolve through a Book 2 design. A default requirement first takes the
+original part's counted stock, then tops up from counted substitutes (Book 2
+stock first), then a household recipe, and only then reports a shortage and asks
+the coach. A small reviewed set of build phrases — such as `spot who` for
+Detecting Motion — also counts as evidence; these are build-level aliases, not a
+general synonym table.
 
 Guide prose can be transcribed into part rows before a human has confirmed the
 part identities. Those rows live in

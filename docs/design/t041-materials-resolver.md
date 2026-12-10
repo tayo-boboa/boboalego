@@ -14,7 +14,7 @@ set part, a supplement substitute, or a household recipe. It covers:
 
 - the resolver's inputs and output;
 - the supply model and the allocation record;
-- tier order and the single alternative group;
+- tier order and the top-up chain;
 - eligibility gates, ranking, and the default candidate;
 - the colour rule;
 - shortage behaviour and the child's labels;
@@ -131,16 +131,21 @@ identity; `part_id` is the current concrete choice.
 
 ## 4. Supply model
 
-### 4.1 One requirement, one material identity
+### 4.1 Original part, then top-up
 
-A requirement resolves to **one chosen material identity**. An allocation may
-span supply tiers for that identity, but it never mixes identities.
+A default requirement fills in this order:
 
-- Correct: 2 dark azure 1 × 8 beams from the club + 1 from set 45345.
-- Wrong: 2 dark azure 1 × 8 beams + two 1 × 4 beams, silently.
+1. the original design's counted stock, up to the required quantity;
+2. counted substitutes for the gap, with targets stocked in `set_45833` first;
+3. a household recipe for the remaining gap;
+4. otherwise a reported shortage, and the child is asked to see the coach.
+
+- Correct: 13 of the original design from the club + 1 reviewed swap.
+- Wrong: inventing a part identity that has no reviewed edge.
 
 Crossing a tier boundary for the same part is not a substitution. Changing the
-part is, and it needs the child's choice.
+part is, and the review state still governs it. A child's explicit swap selects
+one identity and does not top up.
 
 ### 4.2 Allocation
 
@@ -153,8 +158,24 @@ The plan gains a top-level `allocations[]`:
   "required": 4,
   "allocated": 4,
   "missing": 0,
+  "unit": "parts",
   "contributions": [
-    { "stock_tier": "set_45345", "quantity": 4 }
+    { "stock_tier": "set_45345", "quantity": 3 },
+    { "stock_tier": "set_45833", "quantity": 1 }
+  ],
+  "segments": [
+    {
+      "candidate_id": "cand-maze-wall-4-part",
+      "kind": "part",
+      "allocated": 3,
+      "unit": "parts"
+    },
+    {
+      "candidate_id": "cand-maze-wall-4-swap",
+      "kind": "substitute",
+      "allocated": 1,
+      "unit": "sets"
+    }
   ]
 }
 ```
@@ -192,14 +213,19 @@ requirement.
 
 ### 4.5 What “never silently change tier” means
 
-- Moving from the club to set 45345 for the **same part** is allowed, and the
-  contribution is always displayed.
-- Moving to a **different part** is never automatic. It is a child choice,
-  labelled `Swap:` or `Maker idea:`.
-- Moving to a household item is never automatic.
-- A shortage never falls back to a weaker relation without the child's choice.
+- Moving from the club to set 45345 or `set_45833` for the **same part** is
+  allowed, and the contribution is always displayed.
+- Moving to a **different part** is automatic only through a reviewed,
+  counted substitution edge, and only to fill a gap the original part leaves.
+- A substitute target stocked in `set_45833` is tried before a club-only target,
+  then relation and set size break the tie.
+- Moving to a household item happens only after every counted substitute is
+  exhausted.
+- A shortage is reported only after the original, substitute, and household
+  options are exhausted. The child is then asked to see the coach.
+- An explicit child swap still selects one identity and never tops up.
 
-## 5. Tiers and the alternative group
+## 5. Tiers and candidate groups
 
 ### 5.1 Discovery tier and stock tier
 
@@ -210,7 +236,7 @@ substitute.
 | Candidate | `tier` | `stock_basis` | `stock_tier` |
 |---|---|---|---|
 | Direct part counted in the club | `main_inventory` | `counted` | First contributing tier |
-| Direct part counted only in a set | `set_45345` or `set_45401` | `counted` | That set |
+| Direct part counted only in a set | `set_45345`, `set_45401`, or `set_45833` | `counted` | That set |
 | Direct part with no row | `main_inventory` | `unverified` | `null` |
 | Substitute with a counted target part | `supplement` | `counted` | First contributing tier |
 | Substitute with an uncounted target part | `supplement` | `unverified` | `null` |
@@ -267,20 +293,23 @@ A future edge that needs a different **secondary** part (for example, a main
 part plus a filler) may add `to_parts[]`; the first tranche uses the primary
 `to_part_id` and keeps the full label as the instruction.
 
-### 5.2 One alternative group
+### 5.2 Default top-up order
 
-Supplement substitutes and household recipes appear in **one** alternative
-group, beside the direct part. The direct part is listed first, outside the
-group. The group is ordered by:
+The direct part is listed first as the anchor. A default requirement then fills
+any gap from:
 
-1. relation strength,
-2. stock basis: `counted` before `household` before `unverified`,
-3. kind: `part`, `substitute`, `recipe`,
-4. stable ID: `edge_id` or `household_id`.
+1. counted substitutes whose target is stocked in `set_45833`;
+2. other counted substitutes;
+3. a household recipe;
+4. a shortage, with an ask-coach prompt.
 
-The tier label is retained on each candidate for provenance and shortage copy,
-but household is not pushed behind every supplement edge. This supersedes
-household catalogue §9's tier-first ordering.
+Within the substitute groups the order is relation strength, then smallest
+`to_quantity`, then stable `edge_id`. Household recipes are ordered by relation,
+then `household_id`. `representation_only` candidates are never automatic.
+
+The same candidates remain visible as alternatives, so a child can still choose
+a different identity explicitly. The tier label is retained on each candidate
+for provenance and shortage copy.
 
 ### 5.3 Relation rank
 
@@ -403,12 +432,13 @@ percentage, and no reason code.
 
 | Situation | Child sees |
 |---|---|
-| Short, an alternative exists | `You have 1 of 2 — use a swap or ask your coach.` |
-| Short, no alternative | `Ask your coach.` |
-| Unverified swap | `Swap: a longer rack from another set — check your spare parts.` |
-| Household alternative | `Maker idea: cardboard tube — one tube.` |
+| Partial original, topped up | `1 available + 1 swap` |
+| All from a substitute | `4 swaps` |
+| Household fills the gap | `one toy car` |
+| Explicit unverified swap | `Swap: … — check your spare parts` |
+| Nothing counted covers it | `Ask your coach.` |
 
-- A shortfall never changes the default candidate.
+- A child's explicit swap is never changed by a shortfall.
 - A shortfall never borrows stock from another requirement.
 - The band render pass shortens the shortfall sentence to the Sprout cap; the
   numbers and tier labels do not change.
@@ -561,17 +591,18 @@ Required cases in `cases.json`:
 
 ## 15. Invariants
 
-1. One requirement resolves to one chosen material identity; allocations never
-   mix identities.
+1. A requirement fills from the original part's counted stock, then counted
+   substitutes (Book 2 stock first), then one household recipe, then a shortage.
 2. Inventory counts are per design ID and colour-blind.
 3. A colour-critical requirement is satisfied only by a candidate recorded in
    that exact colour.
 4. A candidate's allocation never exceeds its counted remaining stock.
 5. Stock is consumed once per design ID and stock tier across the plan.
-6. A shortfall is shown, never silently swapped.
+6. A shortfall is reported only after the original, substitute, and household
+   options are exhausted.
 7. A `representation_only` candidate is never the automatic default.
-8. A household candidate never enters `allocations[]` and never fills a role
-   without a kit or primitive provider.
+8. A household recipe may enter `allocations[]` as the final segment that fills a
+   gap, and its segment has no tier contributions.
 9. Blocked candidates are hidden from the child and visible to the coach with a
    reason code.
 10. The resolver is pure and deterministic.
@@ -579,6 +610,7 @@ Required cases in `cases.json`:
 12. A `quantity_available: null` candidate never renders a numeric availability.
 13. A counted substitute is measured in whole sets from its stored `to_quantity`;
     the renderer never parses `to_label`.
+14. An explicit child swap selects one identity and is never topped up.
 
 ## 16. What this does not decide
 

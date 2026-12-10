@@ -301,8 +301,10 @@ skipped in favour of the next eligible build. A named build that is short of
 parts falls back to a similar build, and the child's wording is kept as an
 extra. The substitute check sums every inventory tier, so Book 2 stock counts
 both for a direct design and for a substitute, and a substitute is measured in
-whole sets against the required quantity. A small set of reviewed build phrases
-— for example `spot who` for
+whole sets against the required quantity. In the plan, a requirement takes the
+original part's counted stock first, tops up from counted substitutes (Book 2
+stock first), then a household recipe, and only then reports a shortage and asks
+the coach. A small set of reviewed build phrases — for example `spot who` for
 Detecting Motion — also counts as evidence. These are build-level aliases, not a
 general synonym table.
 

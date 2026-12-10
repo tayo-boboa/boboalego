@@ -90,7 +90,11 @@ def _child_requirement(plan: BuildPlan, requirement_id: str) -> ChildRequirement
                 ask_coach=None,
             )
         )
-    ask = None if chosen is not None else spoken("Ask your coach.")
+    ask = (
+        None
+        if chosen is not None and (requirement.missing or 0) == 0
+        else spoken("Ask your coach.")
+    )
     return ChildRequirement(
         requirement_id=requirement.requirement_id,
         label=spoken(requirement.label),

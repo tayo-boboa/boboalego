@@ -42,7 +42,9 @@ from bioglow.build_lab.capabilities import (  # noqa: E402
     source_build_id,
 )
 from bioglow.build_lab.content import (  # noqa: E402
+    HouseholdRecord,
     default_content_pack,
+    household_records,
     inventory_from_availability,
     inventory_from_book2,
     inventory_subset,
@@ -52,9 +54,15 @@ from bioglow.build_lab.rationale import (  # noqa: E402
     rationale_coverage,
     rationale_for_step,
 )
+from bioglow.build_lab.resolver import (  # noqa: E402
+    RequirementSpec,
+    ResolveResult,
+    resolve,
+)
 from bioglow.build_lab.types import (  # noqa: E402
     AgeBand,
     Candidate,
+    Provenance,
     Question,
     Requirement,
     TextOverlay,
@@ -243,7 +251,7 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(resumed.plan.plan_id, session.plan.plan_id)
         self.assertEqual(resumed.plan.plan_version, session.plan.plan_version)
 
-    def test_shortage_keeps_the_default(self) -> None:
+    def test_partial_part_is_topped_up_from_a_substitute(self) -> None:
         full = inventory_from_availability()
         tiers = {tier: dict(values) for tier, values in full.tiers.items()}
         tiers["main_inventory"]["91405"] = 1
@@ -259,10 +267,21 @@ class SessionTests(unittest.TestCase):
             session, BuildLabAction("choose_suggestion", seed_id=MAZE)
         )
         session = answer_all(session)
-        requirement = req_by_part(require_plan(session), "91405")
-        self.assertEqual(requirement.missing, 1)
+        plan = require_plan(session)
+        requirement = req_by_part(plan, "91405")
+        self.assertEqual(requirement.missing, 0)
         self.assertEqual(requirement.chosen_by, "default")
-        self.assertIn("You have 1 of 2", requirement.draw_line)
+        allocation = next(
+            item
+            for item in plan.allocations
+            if item.requirement_id == requirement.requirement_id
+        )
+        self.assertEqual(
+            [segment.kind for segment in allocation.segments],
+            ["part", "substitute"],
+        )
+        self.assertEqual(allocation.segments[0].allocated, 1)
+        self.assertIn("swap", requirement.draw_line)
 
     def test_revise_truncates_choices(self) -> None:
         session = choose(MAZE)
@@ -355,9 +374,22 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(len(plan.steps), 12)
         self.assertIn("hold it for three seconds", plan.steps[-1].instruction)
         load = next(item for item in plan.requirements if item.role == "load")
-        self.assertIsNone(load.missing)
+        self.assertEqual(load.missing, 0)
         self.assertEqual(load.chosen_by, "default")
         self.assertIn("Toy car", [candidate.label for candidate in load.candidates])
+        chosen = next(
+            candidate
+            for candidate in load.candidates
+            if candidate.candidate_id == load.chosen_candidate_id
+        )
+        self.assertEqual(chosen.kind, "recipe")
+        allocation = next(
+            item
+            for item in plan.allocations
+            if item.requirement_id == load.requirement_id
+        )
+        self.assertEqual(allocation.segments[0].kind, "recipe")
+        self.assertEqual(allocation.segments[0].allocated, load.quantity)
 
     def test_lift_words_beat_the_generic_lift_synonym(self) -> None:
         for text in ("lift objects", "rescue lift", "lift a heavy box"):
@@ -1087,6 +1119,177 @@ class SubstituteAvailabilityTests(unittest.TestCase):
         )[0]
         self.assertEqual(match.availability, 0.0)
         self.assertEqual(match.missing_parts, ("3001",))
+
+
+class ResolverTopUpTests(unittest.TestCase):
+    def _provenance(self, reviewed: bool = True) -> tuple[Provenance, ...]:
+        return (
+            Provenance(
+                klass="source_step",
+                source_kind="build_guide",
+                locator={},
+                review_state="reviewed" if reviewed else "needs_review",
+                approval_state="approved" if reviewed else "pending",
+                rights_status="provided",
+                badge="Reviewed",
+                evidence_tier="build_backed",
+            ),
+        )
+
+    def _spec(
+        self, *, quantity: int = 2, role: str = "part", reviewed: bool = True
+    ) -> RequirementSpec:
+        return RequirementSpec(
+            requirement_id="req-x",
+            role=role,
+            part_id="3001",
+            part_name="Brick 2 x 4",
+            label="2× green 2 x 4",
+            quantity=quantity,
+            color="green",
+            color_critical=False,
+            footprint=None,
+            confidence_band="A",
+            provenance=self._provenance(reviewed),
+        )
+
+    def _edge(
+        self,
+        edge_id: str,
+        to_part_id: str,
+        *,
+        relation: str = "function_preserving",
+        to_quantity: int = 1,
+    ) -> dict[str, object]:
+        return {
+            "edge_id": edge_id,
+            "from_part_id": "3001",
+            "to_part_id": to_part_id,
+            "to_label": to_part_id,
+            "to_quantity": to_quantity,
+            "relation": relation,
+            "review_state": "reviewed",
+            "approval_state": "approved",
+            "rights_status": "provided",
+            "confidence": "B",
+        }
+
+    def _resolve(
+        self,
+        inventory: InventorySnapshot,
+        *,
+        edges: tuple[dict[str, object], ...] = (),
+        household: tuple[HouseholdRecord, ...] = (),
+        role: str = "part",
+        reviewed: bool = True,
+    ) -> ResolveResult:
+        return resolve(
+            [self._spec(role=role, reviewed=reviewed)],
+            inventory,
+            LearnerProfile(kind="child", age_band="builder"),
+            {},
+            edges,
+            {},
+            household,
+        )
+
+    def test_book2_substitute_is_tried_before_a_club_substitute(self) -> None:
+        inventory = InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe",
+            source="fixture",
+            tiers={
+                "main_inventory": {"3002": 2},
+                "set_45833": {"3003": 2},
+            },
+        )
+        result = self._resolve(
+            inventory,
+            edges=(
+                self._edge("e-club", "3002"),
+                self._edge(
+                    "e-book2",
+                    "3003",
+                    relation="function_approximating",
+                ),
+            ),
+        )
+        requirement = result.requirements[0]
+        self.assertEqual(requirement.missing, 0)
+        self.assertIn("e-book2", requirement.chosen_candidate_id or "")
+
+    def test_partial_direct_stock_is_topped_up_from_book2(self) -> None:
+        inventory = InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe",
+            source="fixture",
+            tiers={
+                "main_inventory": {"3001": 1},
+                "set_45833": {"3003": 3},
+            },
+        )
+        result = self._resolve(
+            inventory, edges=(self._edge("e-book2", "3003"),)
+        )
+        requirement = result.requirements[0]
+        allocation = result.allocations[0]
+        self.assertEqual(requirement.missing, 0)
+        self.assertEqual(
+            [segment.kind for segment in allocation.segments],
+            ["part", "substitute"],
+        )
+        self.assertEqual(allocation.segments[0].allocated, 1)
+        self.assertEqual(allocation.segments[1].allocated, 1)
+        self.assertEqual(requirement.draw_line, "1 available + 1 swap")
+
+    def test_household_follows_substitutes(self) -> None:
+        inventory = InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe",
+            source="fixture",
+            tiers={},
+        )
+        result = self._resolve(
+            inventory, household=household_records(), role="token"
+        )
+        requirement = result.requirements[0]
+        self.assertEqual(requirement.missing, 0)
+        chosen = next(
+            candidate
+            for candidate in requirement.candidates
+            if candidate.candidate_id == requirement.chosen_candidate_id
+        )
+        self.assertEqual(chosen.kind, "recipe")
+        self.assertEqual(result.allocations[0].segments[0].kind, "recipe")
+
+    def test_coach_is_the_last_resort(self) -> None:
+        inventory = InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe",
+            source="fixture",
+            tiers={},
+        )
+        result = self._resolve(inventory, reviewed=False)
+        requirement = result.requirements[0]
+        self.assertIsNone(requirement.chosen_candidate_id)
+        self.assertEqual(requirement.missing, 2)
+        self.assertEqual(requirement.draw_line, "Ask your coach.")
+        self.assertEqual(result.resolutions[0].reason_code, "no_match")
+
+    def test_shortage_remains_when_no_fallback_covers_it(self) -> None:
+        inventory = InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe",
+            source="fixture",
+            tiers={"main_inventory": {"3001": 1}},
+        )
+        result = self._resolve(
+            inventory, edges=(self._edge("e-empty", "3003"),)
+        )
+        requirement = result.requirements[0]
+        self.assertEqual(requirement.missing, 1)
+        self.assertEqual(requirement.chosen_candidate_id, "cand-req-x-direct")
+        self.assertIn("use a swap or ask your coach", requirement.draw_line)
 
 
 class KitCoverageTests(unittest.TestCase):

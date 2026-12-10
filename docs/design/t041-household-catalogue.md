@@ -149,14 +149,16 @@ group with supplement substitutes, not a separate list. See the amendment below.
 - A candidate row renders its `quantity_hint` (“one tube”), not a stock count.
   Counted tiers use the “N available + M from &lt;tier&gt;” shape; a household
   item is never printed as “0 available”.
-- The child chooses. Nothing is swapped silently, and the coach does not confirm.
+- Automatic top-up uses only reviewed, counted edges and is shown in the draw
+  line. The child can still choose another option, and the coach does not confirm.
 - The `requires_coach_confirmation: true` flag on the 127 existing substitution
   edges is **ignored at render time**. It is a legacy field, not a gate.
 - A household option is offered only when its tools are inside the child's band
   floor and its allergens do not match the profile.
-- **Amended by [#94](https://github.com/tayo-boboa/boboalego/issues/94):**
-  household records share one alternative group with supplement substitutes,
-  ordered by relation and stock basis rather than tier-first. See
+- **Amended by [#94](https://github.com/tayo-boboa/boboalego/issues/94) and the
+  top-up chain:** household records come after counted substitutes, which are
+  tried with Book 2 stock first. A household recipe fills only the remaining gap
+  and can enter `allocations[]` as a final segment. See
   [the tiered materials resolver](t041-materials-resolver.md).
 
 ## 9. Resolver input shape

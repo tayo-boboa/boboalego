@@ -35,7 +35,9 @@ def build_save_payload(session: BuildLabSession) -> SavePayload:
         chosen_material_count=chosen,
         extra_count=sum(1 for idea in plan.extend if idea.extra),
         shortage_count=sum(
-            1 for allocation in plan.allocations if (allocation.missing or 0) > 0
+            1
+            for requirement in plan.requirements
+            if (requirement.missing or 0) > 0
         ),
         ask_coach_count=sum(
             1

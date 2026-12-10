@@ -251,6 +251,17 @@ class Requirement:
 
 
 @dataclass(frozen=True)
+class AllocationSegment:
+    candidate_id: str
+    kind: CandidateKind
+    allocated: int
+    missing: int
+    unit: str
+    parts_per_set: int | None
+    contributions: tuple[Mapping[str, Any], ...]
+
+
+@dataclass(frozen=True)
 class Allocation:
     requirement_id: str
     candidate_id: str
@@ -260,6 +271,7 @@ class Allocation:
     unit: str
     parts_per_set: int | None
     contributions: tuple[Mapping[str, Any], ...]
+    segments: tuple[AllocationSegment, ...] = ()
 
 
 @dataclass(frozen=True)

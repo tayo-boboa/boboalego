@@ -622,35 +622,22 @@ def _parts_available(
     present = 0
     missing: list[str] = []
     for part_id, required in profile.required_parts:
-        if _quantity_in_inventory(part_id, inventory) >= required:
+        coverage = _quantity_in_inventory(part_id, inventory)
+        if coverage < required:
+            for substitute in substitutions.get(part_id, ()):
+                if substitute.relation == "representation_only":
+                    continue
+                coverage += (
+                    _quantity_in_inventory(substitute.part_id, inventory)
+                    // substitute.parts_per_set
+                )
+                if coverage >= required:
+                    break
+        if coverage >= required:
             present += 1
-            continue
-        if _substitute_covers(
-            part_id, required, inventory, substitutions
-        ):
-            present += 1
-            continue
-        missing.append(part_id)
+        else:
+            missing.append(part_id)
     return present / total, tuple(missing)
-
-
-def _substitute_covers(
-    part_id: str,
-    required: int,
-    inventory: InventorySnapshot,
-    substitutions: Mapping[str, tuple[Substitution, ...]],
-) -> bool:
-    """True when one substitute can cover the whole requirement.
-
-    A substitute is counted in whole sets: one set replaces one required part.
-    Stock in any tier counts, so the Book 2 snapshot is consulted alongside the
-    club tiers without special casing.
-    """
-    for substitute in substitutions.get(part_id, ()):
-        stock = _quantity_in_inventory(substitute.part_id, inventory)
-        if stock // substitute.parts_per_set >= required:
-            return True
-    return False
 
 
 def _quantity_in_inventory(

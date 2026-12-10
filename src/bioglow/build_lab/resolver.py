@@ -1,7 +1,9 @@
 """Deterministic tiered materials resolver.
 
-One requirement resolves to one material identity. Availability is counted per
-design ID, never per colour. A swap is a child choice; the coach does not confirm.
+A requirement starts with the original design's counted stock, tops up from a
+substitute (Book 2 stock first), then a household item, then asks the coach.
+Availability is counted per design ID, never per colour. A swap is a child
+choice; the coach does not confirm.
 """
 
 from __future__ import annotations
@@ -10,7 +12,7 @@ import hashlib
 import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 from bioglow.build_lab.content import HouseholdRecord
 from bioglow.build_lab.types import (
@@ -18,6 +20,7 @@ from bioglow.build_lab.types import (
     TIER_ORDER,
     AgeBand,
     Allocation,
+    AllocationSegment,
     Candidate,
     Diagnostic,
     Footprint,
@@ -42,8 +45,6 @@ RELATION_RANK: dict[str, int] = {
     "function_approximating": 1,
     "representation_only": 2,
 }
-STOCK_RANK = {"counted": 0, "household": 1, "unverified": 2}
-KIND_RANK = {"part": 0, "substitute": 1, "recipe": 2}
 REASON_PRECEDENCE = (
     "band_blocked",
     "allergen_blocked",
@@ -295,13 +296,49 @@ def _direct_candidate(
     )
 
 
-def _rank(candidate: Candidate) -> tuple[int, int, int, str]:
+def _book2_first(candidate: Candidate, inventory: InventorySnapshot) -> int:
+    if candidate.part_id and inventory.quantity(candidate.part_id, "set_45833") > 0:
+        return 0
+    return 1
+
+
+def _substitute_key(
+    candidate: Candidate, inventory: InventorySnapshot
+) -> tuple[int, int, int, str]:
     return (
+        _book2_first(candidate, inventory),
         RELATION_RANK.get(candidate.relation or "representation_only", 3),
-        STOCK_RANK[candidate.stock_basis],
-        KIND_RANK[candidate.kind],
+        candidate.parts_per_set or 1,
         candidate.candidate_id,
     )
+
+
+def _household_key(candidate: Candidate) -> tuple[int, str]:
+    return (
+        RELATION_RANK.get(candidate.relation or "representation_only", 3),
+        candidate.candidate_id,
+    )
+
+
+def _contributions_draw(contributions: tuple[Mapping[str, Any], ...]) -> str:
+    parts = [
+        f"{item['quantity']} available"
+        if item["stock_tier"] == "main_inventory"
+        else f"{item['quantity']} from {item['stock_tier']}"
+        for item in contributions
+    ]
+    return " + ".join(parts) if parts else "0 available"
+
+
+def _segment_draw(
+    segment: AllocationSegment, candidate: Candidate
+) -> str:
+    if segment.kind == "part":
+        return _contributions_draw(segment.contributions)
+    if segment.kind == "substitute":
+        noun = "swap" if segment.allocated == 1 else "swaps"
+        return f"{segment.allocated} {noun}"
+    return candidate.quantity_hint or "from your house"
 
 
 def _fill(
@@ -359,6 +396,7 @@ def resolve(
             if household_candidate is not None:
                 candidates.append(household_candidate)
 
+        by_id = {candidate.candidate_id: candidate for candidate in candidates}
         eligible = [c for c in candidates if c.blocked_reason is None]
         direct = next(
             (
@@ -370,43 +408,51 @@ def resolve(
             ),
             None,
         )
-        ranked = sorted(eligible, key=_rank)
-        default = direct
-        if default is None:
-            default = next(
-                (
-                    c
-                    for c in ranked
-                    if c.relation != "representation_only"
-                    and c.confidence_band != "below_threshold"
-                ),
-                None,
-            )
+        substitutes = sorted(
+            (
+                c
+                for c in eligible
+                if c.kind == "substitute"
+                and c.stock_basis == "counted"
+                and c.part_id
+                and c.relation != "representation_only"
+            ),
+            key=lambda candidate: _substitute_key(candidate, inventory),
+        )
+        households = sorted(
+            (
+                c
+                for c in eligible
+                if c.kind == "recipe"
+                and c.relation != "representation_only"
+            ),
+            key=_household_key,
+        )
+
         selected_id = choices.get(spec.requirement_id)
         chosen = next((c for c in eligible if c.candidate_id == selected_id), None)
-        chosen_by: str = "child" if chosen is not None else "default"
-        if chosen is None:
-            chosen = default
-        reason_code: str | None = None
-        if chosen is None:
-            blocked_reasons = {
-                c.blocked_reason for c in candidates if c.blocked_reason is not None
-            }
-            reason_code = next(
-                (code for code in REASON_PRECEDENCE if code in blocked_reasons),
-                "no_match",
-            )
+        chosen_by: Literal["default", "child"] = (
+            "child" if chosen is not None else "default"
+        )
+        segments: list[AllocationSegment] = []
         allocation: Allocation | None = None
         missing: int | None = None
         draw_line = ""
+        reason_code: str | None = None
+        gap = spec.quantity
+
         if chosen is not None:
+            # A child's explicit swap keeps one identity.
             if chosen.stock_basis == "counted" and chosen.part_id:
                 if chosen.kind == "part":
-                    contributions, left = _fill(spec.quantity, "parts", remaining, chosen.part_id)
+                    contributions, left = _fill(
+                        spec.quantity, "parts", remaining, chosen.part_id
+                    )
                     allocated = spec.quantity - left
                     unit = "parts"
                     parts_per_set = 1
                     available_sets = None
+                    gap = left
                 else:
                     total = sum(
                         remaining.get(tier, {}).get(chosen.part_id, 0)
@@ -415,14 +461,29 @@ def resolve(
                     parts_per_set = chosen.parts_per_set or 1
                     available_sets = total // parts_per_set
                     use_sets = min(spec.quantity, available_sets)
-                    plates = use_sets * parts_per_set
-                    contributions, left = _fill(plates, "plates", remaining, chosen.part_id)
+                    contributions, _left = _fill(
+                        use_sets * parts_per_set,
+                        "plates",
+                        remaining,
+                        chosen.part_id,
+                    )
                     allocated = use_sets
-                    left = spec.quantity - use_sets
+                    gap = spec.quantity - use_sets
                     unit = "sets"
                     if available_sets == 0:
                         reason_code = "stock_short"
-                missing = left if left else 0
+                missing = gap if gap else 0
+                segments.append(
+                    AllocationSegment(
+                        candidate_id=chosen.candidate_id,
+                        kind=chosen.kind,
+                        allocated=allocated,
+                        missing=missing,
+                        unit=unit,
+                        parts_per_set=parts_per_set,
+                        contributions=contributions,
+                    )
+                )
                 allocation = Allocation(
                     requirement_id=spec.requirement_id,
                     candidate_id=chosen.candidate_id,
@@ -432,27 +493,148 @@ def resolve(
                     unit=unit,
                     parts_per_set=parts_per_set,
                     contributions=contributions,
+                    segments=tuple(segments),
                 )
                 allocations.append(allocation)
                 if missing:
                     draw_line = (
-                        f"You have {allocated} of {spec.quantity} — use a swap or ask your coach."
+                        f"You have {allocated} of {spec.quantity} — "
+                        "use a swap or ask your coach."
                     )
                 elif unit == "sets":
                     draw_line = f"{available_sets} swaps available"
                 else:
-                    parts = [
-                        f"{c['quantity']} available"
-                        if c["stock_tier"] == "main_inventory"
-                        else f"{c['quantity']} from {c['stock_tier']}"
-                        for c in contributions
-                    ]
-                    draw_line = " + ".join(parts) if parts else "0 available"
+                    draw_line = _contributions_draw(contributions)
             elif chosen.stock_basis == "household":
                 draw_line = chosen.quantity_hint or "from your house"
             else:
                 draw_line = "check your spare parts"
+        else:
+            # Default: take the original part's counted stock, then top up
+            # from a substitute (Book 2 first), then a household item.
+            use_chain = True
+            if direct is not None and direct.stock_basis == "counted" and direct.part_id:
+                contributions, left = _fill(
+                    gap, "parts", remaining, direct.part_id
+                )
+                allocated = gap - left
+                if allocated:
+                    segments.append(
+                        AllocationSegment(
+                            candidate_id=direct.candidate_id,
+                            kind="part",
+                            allocated=allocated,
+                            missing=0,
+                            unit="parts",
+                            parts_per_set=1,
+                            contributions=contributions,
+                        )
+                    )
+                    gap = left
+            elif direct is not None and not substitutes and not households:
+                # Nothing counted is known; keep the guide part and tell the
+                # child to check spare parts instead of inventing a shortage.
+                use_chain = False
+                chosen = direct
+                draw_line = "check your spare parts"
+                missing = None
 
+            if use_chain:
+                for candidate in substitutes:
+                    if gap <= 0:
+                        break
+                    assert candidate.part_id is not None
+                    total = sum(
+                        remaining.get(tier, {}).get(candidate.part_id, 0)
+                        for tier in TIER_ORDER
+                    )
+                    parts_per_set = candidate.parts_per_set or 1
+                    available_sets = total // parts_per_set
+                    use_sets = min(gap, available_sets)
+                    if use_sets <= 0:
+                        continue
+                    contributions, leftover = _fill(
+                        use_sets * parts_per_set,
+                        "plates",
+                        remaining,
+                        candidate.part_id,
+                    )
+                    used_sets = use_sets - (leftover // parts_per_set)
+                    if used_sets <= 0:
+                        continue
+                    segments.append(
+                        AllocationSegment(
+                            candidate_id=candidate.candidate_id,
+                            kind="substitute",
+                            allocated=used_sets,
+                            missing=0,
+                            unit="sets",
+                            parts_per_set=parts_per_set,
+                            contributions=contributions,
+                        )
+                    )
+                    gap -= used_sets
+                if gap > 0 and households:
+                    candidate = households[0]
+                    segments.append(
+                        AllocationSegment(
+                            candidate_id=candidate.candidate_id,
+                            kind="recipe",
+                            allocated=gap,
+                            missing=0,
+                            unit="items",
+                            parts_per_set=None,
+                            contributions=(),
+                        )
+                    )
+                    gap = 0
+
+                missing = gap
+                if segments:
+                    allocated_total = spec.quantity - gap
+                    allocation = Allocation(
+                        requirement_id=spec.requirement_id,
+                        candidate_id=segments[0].candidate_id,
+                        required=spec.quantity,
+                        allocated=allocated_total,
+                        missing=missing,
+                        unit="parts",
+                        parts_per_set=1,
+                        contributions=tuple(
+                            contribution
+                            for segment in segments
+                            for contribution in segment.contributions
+                        ),
+                        segments=tuple(segments),
+                    )
+                    allocations.append(allocation)
+                    draw_line = " + ".join(
+                        _segment_draw(segment, by_id[segment.candidate_id])
+                        for segment in segments
+                    )
+                    if gap:
+                        draw_line += " — use a swap or ask your coach."
+                        reason_code = "stock_short"
+                else:
+                    draw_line = "Ask your coach."
+                    blocked_reasons = {
+                        c.blocked_reason
+                        for c in candidates
+                        if c.blocked_reason is not None
+                    }
+                    reason_code = next(
+                        (code for code in REASON_PRECEDENCE if code in blocked_reasons),
+                        "stock_short" if direct is not None else "no_match",
+                    )
+
+        chosen_id = (
+            segments[0].candidate_id
+            if segments
+            else chosen.candidate_id
+            if chosen is not None
+            else None
+        )
+        chosen_kind = by_id[chosen_id].kind if chosen_id is not None else None
         requirement = Requirement(
             requirement_id=spec.requirement_id,
             role=spec.role,
@@ -463,11 +645,9 @@ def resolve(
             color=spec.color,
             color_critical=spec.color_critical,
             footprint=spec.footprint,
-            chosen_candidate_id=chosen.candidate_id if chosen else None,
-            chosen_by=cast(Any, chosen_by),
-            chosen_from="direct"
-            if chosen is not None and chosen.kind == "part"
-            else "alternatives",
+            chosen_candidate_id=chosen_id,
+            chosen_by=chosen_by,
+            chosen_from="direct" if chosen_kind == "part" else "alternatives",
             draw_line=draw_line,
             missing=missing,
             candidates=tuple(candidates),
@@ -477,11 +657,9 @@ def resolve(
         resolutions.append(
             Resolution(
                 requirement_id=spec.requirement_id,
-                chosen_candidate_id=chosen.candidate_id if chosen else None,
-                chosen_by=cast(Any, chosen_by),
-                chosen_from="direct"
-                if chosen is not None and chosen.kind == "part"
-                else "alternatives",
+                chosen_candidate_id=chosen_id,
+                chosen_by=chosen_by,
+                chosen_from="direct" if chosen_kind == "part" else "alternatives",
                 offered_candidate_ids=tuple(c.candidate_id for c in eligible),
                 blocked=tuple(
                     (c.candidate_id, c.blocked_reason)
@@ -491,9 +669,9 @@ def resolve(
                 reason_code=reason_code,
                 color_source=(
                     "requirement"
-                    if spec.color_critical and chosen is not None and chosen.kind == "part"
+                    if spec.color_critical and chosen_kind == "part"
                     else "part_row"
-                    if spec.color_critical and chosen is not None
+                    if spec.color_critical and chosen_id is not None
                     else None
                 ),
             )

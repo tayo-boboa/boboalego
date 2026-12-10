@@ -258,6 +258,9 @@ def compose_recipe(
     for index, ((part_id, _colour), entry) in enumerate(
         sorted(aggregated.items()), start=1
     ):
+        if int(entry["quantity"]) <= 0:
+            # A page-scoped row with no counted pieces is not a requirement.
+            continue
         specs.append(
             RequirementSpec(
                 requirement_id=f"req-{part_id}-{index}",
