@@ -121,6 +121,17 @@ merges them; the reviewed parts artifact, the acceptance gate, and the
 publication manifest never see them. This lets a build case play from its own
 guide without claiming a review that has not happened.
 
+Book 1's tree needs a second kind of data. The printed Book 2 inventory lists
+element IDs, while stock and part rows use design IDs. A crosswalk artifact
+(`data/ontology/book2-element-crosswalk.json`) resolves 274 of 277 elements
+against the public Brickset catalogue and rolls them up to 169 designs. The
+object was looked up as public reference data, so every row is
+`review_state=needs_review` and is not published. `inventory_from_book2()`
+turns that roll-up into a stand-alone `set_45833` snapshot. It is deliberately
+not merged with the default baseline, because `main_inventory` already holds a
+partial roll-up of the same set. With that snapshot the Book 1 build case plays;
+with the default baseline it stays unavailable.
+
 ### Two typed views
 
 ```text

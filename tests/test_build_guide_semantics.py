@@ -403,7 +403,11 @@ class PartsAndDeterminismTests(unittest.TestCase):
         self.assertEqual(provisional["summary"]["needs_review"], len(rows))
         self.assertEqual(
             {row["build_id"] for row in rows},
-            {"animal-alarm-session-3", "treehouse-camp-session-4"},
+            {
+                "animal-alarm-session-3",
+                "bioglow-book-1",
+                "treehouse-camp-session-4",
+            },
         )
         for row in rows:
             self.assertEqual(row["review_state"], "needs_review")
@@ -415,6 +419,7 @@ class PartsAndDeterminismTests(unittest.TestCase):
         reviewed_builds = {row["build_id"] for row in self.parts["rows"]}
         self.assertNotIn("animal-alarm-session-3", reviewed_builds)
         self.assertNotIn("treehouse-camp-session-4", reviewed_builds)
+        self.assertNotIn("bioglow-book-1", reviewed_builds)
         self.assertEqual(
             json.dumps(build_provisional_parts(), sort_keys=True),
             json.dumps(build_provisional_parts(), sort_keys=True),

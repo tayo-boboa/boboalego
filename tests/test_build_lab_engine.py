@@ -41,6 +41,7 @@ from bioglow.build_lab.capabilities import (  # noqa: E402
 from bioglow.build_lab.content import (  # noqa: E402
     default_content_pack,
     inventory_from_availability,
+    inventory_from_book2,
     inventory_subset,
 )
 from bioglow.build_lab.kits import rank_kits, score_kit, select_kit  # noqa: E402
@@ -767,7 +768,9 @@ class CorpusIndexTests(unittest.TestCase):
         plan = require_plan(answer_all(session))
         self.assertEqual(plan.title, "Race Car")
 
-    def test_named_build_without_parts_is_not_composed(self) -> None:
+    def test_named_build_outside_the_baseline_inventory_is_not_composed(self) -> None:
+        # Book 1 has part rows, but the tree is built from set 45833, not from
+        # the curriculum baseline stock. Without that set it must not be used.
         session = apply_action(
             start_session(request(session_number=5)),
             BuildLabAction(
@@ -780,6 +783,26 @@ class CorpusIndexTests(unittest.TestCase):
         )
         plan = require_plan(answer_all(session))
         self.assertGreater(len(plan.requirements), 0)
+
+    def test_bioglow_tree_plays_from_the_book2_inventory(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5, inventory=inventory_from_book2())),
+            BuildLabAction(
+                "describe_game",
+                text="a game about the bioglow tree",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(session.draft.seed_id, "seed-build-bioglow-book-1")
+        assert session.describe is not None
+        self.assertEqual(session.describe["status"], "matched")
+        self.assertEqual(
+            session.describe["nearest_build_availability"], 1.0
+        )
+        plan = require_plan(answer_all(session))
+        self.assertIn("BIOGLOW", plan.title)
+        self.assertGreaterEqual(len(plan.requirements), 50)
+        self.assertTrue(all(r.missing == 0 for r in plan.requirements))
 
     def test_provisional_parts_make_animal_alarm_composable(self) -> None:
         session = apply_action(

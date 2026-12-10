@@ -86,7 +86,7 @@ against one contract. It adds no code and changes no data.
 |---|---|---|
 | `candidate_id` | string | Stable within the plan. |
 | `requirement_id` | string | The requirement this candidate resolves. |
-| `tier` | `main_inventory` \| `set_45345` \| `set_45401` \| `supplement` \| `household` | Source tier. |
+| `tier` | `main_inventory` \| `set_45345` \| `set_45401` \| `set_45833` \| `supplement` \| `household` | Source tier. |
 | `kind` | `part` \| `substitute` \| `recipe` | Candidate form. |
 | `part_id` | string \| null | Design ID for a part or substitute. |
 | `edge_id` | string \| null | Substitute edge ID, when `kind=substitute`. |
@@ -359,12 +359,17 @@ resolve(requirements, inventory, child_context, choices)
 |---|---|---|
 | `schema_version` | string | Starts at `1.0`. |
 | `snapshot_id` | string | Stored on the plan for replay. |
-| `source` | `curriculum_baseline` \| `club_stock` \| `fixture` | Where the counts came from. |
-| `tiers` | object | `main_inventory`, `set_45345`, `set_45401` maps of `part_id → integer`. |
+| `source` | `curriculum_baseline` \| `club_stock` \| `book2_crosswalk` \| `fixture` | Where the counts came from. |
+| `tiers` | object | `main_inventory`, `set_45345`, `set_45401`, `set_45833` maps of `part_id → integer`. |
 
 The default snapshot is derived from the reviewed availability artifact. The
 snapshot is colour-blind: quantities are per design ID, never per colour.
 `child_context` is `{ age_band, allergens[] }`.
+
+`set_45833` is the BIOGLOW Book 1&2 set. It is a separate snapshot, not part of
+the default baseline, because `main_inventory` already contains a partial
+roll-up of the same set. Adding both would double count. The snapshot is built
+from the Book 2 element crosswalk, which resolves element IDs to design IDs.
 
 ### Candidate fields
 
@@ -373,11 +378,11 @@ snapshot is colour-blind: quantities are per design ID, never per colour.
 | Field | Type | Meaning |
 |---|---|---|
 | `stock_basis` | `counted` \| `unverified` \| `household` | How availability is known. |
-| `stock_tier` | `main_inventory` \| `set_45345` \| `set_45401` \| null | First tier the pieces are drawn from. |
+| `stock_tier` | `main_inventory` \| `set_45345` \| `set_45401` \| `set_45833` \| null | First tier the pieces are drawn from. |
 | `constraint` | string \| null | The edge's constraint, promoted for display and composition. |
 | `quantity_hint` | string \| null | Household quantity, such as “one tube”. |
 
-`Candidate.tier` keeps its five values and records how the candidate was found.
+`Candidate.tier` keeps its six values and records how the candidate was found.
 `stock_tier` records where the pieces physically are. They are equal for a
 counted direct part and differ for a substitute.
 
