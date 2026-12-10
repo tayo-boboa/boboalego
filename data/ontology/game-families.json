@@ -1,0 +1,109 @@
+{
+  "approval_state": "approved",
+  "families": [
+    {
+      "builds": [
+        "weightlifter",
+        "levers"
+      ],
+      "capabilities": [
+        "lift"
+      ],
+      "family_id": "rescue_lift",
+      "phrases": [
+        "lift broken",
+        "lift a broken",
+        "lift the broken",
+        "rescue lift",
+        "lift objects",
+        "lift and hold"
+      ],
+      "priority": 0,
+      "seeds": [
+        "seed-rescue-lift-session-5"
+      ],
+      "title": "Rescue Lift",
+      "words": [
+        "rescue"
+      ]
+    },
+    {
+      "builds": [
+        "levers"
+      ],
+      "capabilities": [
+        "lift",
+        "pulley",
+        "roll",
+        "route"
+      ],
+      "family_id": "transport",
+      "phrases": [
+        "from one place to another",
+        "from here to there",
+        "place to place",
+        "pick up and put down",
+        "pick up and place",
+        "carry something"
+      ],
+      "priority": 1,
+      "seeds": [
+        "seed-crane-lever-session-5"
+      ],
+      "title": "Transport",
+      "words": [
+        "transport",
+        "carry",
+        "deliver",
+        "convey",
+        "relocate"
+      ]
+    },
+    {
+      "builds": [
+        "race-car",
+        "go-cart",
+        "big-bus",
+        "bobsled",
+        "gravity-car-derby",
+        "wheels-and-axles"
+      ],
+      "capabilities": [
+        "ride",
+        "roll"
+      ],
+      "family_id": "vehicle",
+      "phrases": [
+        "build a car",
+        "build a vehicle",
+        "a car that",
+        "a vehicle that",
+        "race car",
+        "go kart",
+        "go-kart",
+        "big bus",
+        "build bus",
+        "bus that",
+        "a bus that"
+      ],
+      "priority": 2,
+      "seeds": [],
+      "title": "Vehicle",
+      "words": [
+        "kart",
+        "vehicle",
+        "truck",
+        "bus"
+      ]
+    }
+  ],
+  "notes": "Reviewed family routing hints. A build or seed match is a boost, not an override.",
+  "review_state": "reviewed",
+  "schema_version": "1.0",
+  "weights": {
+    "build_boost": 0.16,
+    "phrase": 1.0,
+    "seed_boost": 0.25,
+    "word": 0.6
+  }
+}

@@ -69,7 +69,7 @@ def _pack_provenance(
     )
 
 
-def _page_provenance(record: Mapping[str, Any]) -> Provenance:
+def page_provenance(record: Mapping[str, Any]) -> Provenance:
     provenance = cast(Mapping[str, Any], record.get("provenance") or {})
     return Provenance(
         klass="source_step",
@@ -103,12 +103,12 @@ def _crop_for(record_id: str) -> str | None:
     return None
 
 
-def _row_quantity(value: object) -> int:
+def row_quantity(value: object) -> int:
     match = re.search(r"\d+", str(value or ""))
     return int(match.group()) if match else 0
 
 
-def _row_pages(value: object) -> set[int]:
+def row_pages(value: object) -> set[int]:
     text = str(value or "")
     if not text or text == "build":
         return set()
@@ -218,11 +218,11 @@ def compose_recipe(
     wanted_pages = set(composition.page_numbers)
 
     aggregated: dict[tuple[str, str], dict[str, Any]] = {}
-    for row in rows:
-        row_pages = _row_pages(row.get("page"))
-        if wanted_pages and row_pages and not (row_pages & wanted_pages):
+    for row in (() if composition.inline_parts else rows):
+        row_page_set = row_pages(row.get("page"))
+        if wanted_pages and row_page_set and not (row_page_set & wanted_pages):
             continue
-        if wanted_pages and not row_pages and not composition.include_build_parts:
+        if wanted_pages and not row_page_set and not composition.include_build_parts:
             # Existing recipes keep their page-scoped rows only. Auto-composed
             # build cases also need the build-scoped part rows.
             continue
@@ -241,7 +241,7 @@ def compose_recipe(
                 "confidence": row.get("confidence_band"),
             },
         )
-        entry["quantity"] += _row_quantity(row.get("quantity"))
+        entry["quantity"] += row_quantity(row.get("quantity"))
 
     reference_page = next(
         (
@@ -255,28 +255,56 @@ def compose_recipe(
         reference_page = next(iter(pages.values()))
 
     specs: list[RequirementSpec] = []
-    for index, ((part_id, _colour), entry) in enumerate(
-        sorted(aggregated.items()), start=1
-    ):
-        specs.append(
-            RequirementSpec(
-                requirement_id=f"req-{part_id}-{index}",
-                role=role_by_part.get(part_id, "part"),
-                part_id=part_id,
-                part_name=str(entry["part_name"]),
-                label=f"{entry['quantity']}× {entry['color']} {entry['part_name']}",
-                quantity=int(entry["quantity"]),
-                color=str(entry["color"]),
-                color_critical=False,
-                footprint=_footprint(str(entry["part_name"])),
-                confidence_band=entry["confidence"],
-                provenance=(
-                    (_page_provenance(reference_page),)
-                    if reference_page is not None
-                    else (_pack_provenance(pack, f"part-{part_id}"),)
-                ),
+    if composition.inline_parts:
+        for index, part in enumerate(composition.inline_parts, start=1):
+            if part.quantity <= 0:
+                continue
+            specs.append(
+                RequirementSpec(
+                    requirement_id=f"req-{part.part_id}-{index}",
+                    role=part.role,
+                    part_id=part.part_id,
+                    part_name=part.name,
+                    label=(
+                        f"{part.quantity}× {part.name}"
+                        if not part.color
+                        else f"{part.quantity}× {part.color} {part.name}"
+                    ),
+                    quantity=part.quantity,
+                    color=part.color,
+                    color_critical=part.color_critical,
+                    footprint=_footprint(part.name),
+                    confidence_band=part.confidence_band,
+                    provenance=part.provenance
+                    or (_pack_provenance(pack, f"blueprint-{part.part_id}"),),
+                )
             )
-        )
+    else:
+        for index, ((part_id, _colour), entry) in enumerate(
+            sorted(aggregated.items()), start=1
+        ):
+            if int(entry["quantity"]) <= 0:
+                # A page-scoped row with no counted pieces is not a requirement.
+                continue
+            specs.append(
+                RequirementSpec(
+                    requirement_id=f"req-{part_id}-{index}",
+                    role=role_by_part.get(part_id, "part"),
+                    part_id=part_id,
+                    part_name=str(entry["part_name"]),
+                    label=f"{entry['quantity']}× {entry['color']} {entry['part_name']}",
+                    quantity=int(entry["quantity"]),
+                    color=str(entry["color"]),
+                    color_critical=False,
+                    footprint=_footprint(str(entry["part_name"])),
+                    confidence_band=entry["confidence"],
+                    provenance=(
+                        (page_provenance(reference_page),)
+                        if reference_page is not None
+                        else (_pack_provenance(pack, f"part-{part_id}"),)
+                    ),
+                )
+            )
     filler_specs = [
         _filler_spec(filler, pack)
         for filler in composition.fillers
@@ -296,58 +324,113 @@ def compose_recipe(
 
     steps: list[Step] = []
     order = 1
-    for page_number in composition.page_numbers:
-        record = pages.get(f"{kit_id}#p{page_number:03d}")
-        if not record:
-            continue
-        instructions = cast(
-            list[str], (record.get("spatial_action") or {}).get("instructions") or []
-        )
-        verification = cast(list[str], record.get("verification") or [])
-        steps.append(
-            Step(
-                step_id=f"{record['record_id']}-step",
-                order=order,
-                phase="base" if order <= 2 else "walls",
-                sub_build=None,
-                instruction=(
-                    instructions[0] if instructions else str(record.get("title") or "")
-                ),
-                action="place",
-                placement=None,
-                placement_text="Follow the picture.",
-                requirement_ids=(),
-                verification=(
-                    verification[0] if verification else "The parts match the picture."
-                ),
-                source_pages=(page_number,),
-                image=_crop_for(str(record["record_id"])),
-                provenance=(_page_provenance(record),),
+    if composition.inline_steps:
+        requirement_ids_by_role: dict[str, list[str]] = {}
+        for spec in specs:
+            requirement_ids_by_role.setdefault(spec.role, []).append(
+                spec.requirement_id
             )
-        )
-        order += 1
-    for filler in composition.fillers:
-        if filler.kind != "content_pack" or not filler.instruction:
-            continue
+        for inline in composition.inline_steps:
+            steps.append(
+                Step(
+                    step_id=inline.step_id,
+                    order=order,
+                    phase="base" if order <= 2 else "walls",
+                    sub_build=None,
+                    instruction=inline.instruction,
+                    action="place",
+                    placement=inline.placement,
+                    placement_text=None,
+                    requirement_ids=tuple(
+                        requirement_id
+                        for role in inline.requirement_roles
+                        for requirement_id in requirement_ids_by_role.get(role, ())
+                    ),
+                    verification=inline.verification,
+                    source_pages=(),
+                    image=None,
+                    provenance=inline.provenance,
+                )
+            )
+            order += 1
+    else:
+        for page_number in composition.page_numbers:
+            record = pages.get(f"{kit_id}#p{page_number:03d}")
+            if not record:
+                continue
+            instructions = cast(
+                list[str],
+                (record.get("spatial_action") or {}).get("instructions") or [],
+            )
+            verification = cast(list[str], record.get("verification") or [])
+            steps.append(
+                Step(
+                    step_id=f"{record['record_id']}-step",
+                    order=order,
+                    phase="base" if order <= 2 else "walls",
+                    sub_build=None,
+                    instruction=(
+                        instructions[0]
+                        if instructions
+                        else str(record.get("title") or "")
+                    ),
+                    action="place",
+                    placement=None,
+                    placement_text="Follow the picture.",
+                    requirement_ids=(),
+                    verification=(
+                        verification[0]
+                        if verification
+                        else "The parts match the picture."
+                    ),
+                    source_pages=(page_number,),
+                    image=_crop_for(str(record["record_id"])),
+                    provenance=(page_provenance(record),),
+                )
+            )
+            order += 1
+        for filler in composition.fillers:
+            if filler.kind != "content_pack" or not filler.instruction:
+                continue
+            steps.append(
+                Step(
+                    step_id=f"fill-{filler.role}",
+                    order=order,
+                    phase="goal",
+                    sub_build=None,
+                    instruction=filler.instruction,
+                    action="place",
+                    placement=filler.placement,
+                    placement_text=None,
+                    requirement_ids=(f"req-filler-{filler.role}",),
+                    verification=filler.verification
+                    or "The part sits where it belongs.",
+                    source_pages=(),
+                    image=None,
+                    provenance=(_pack_provenance(pack, f"fill-{filler.role}"),),
+                )
+            )
+            order += 1
+    if composition.inline_test is not None:
+        inline_test = composition.inline_test
         steps.append(
             Step(
-                step_id=f"fill-{filler.role}",
+                step_id=inline_test.step_id,
                 order=order,
-                phase="goal",
+                phase="test",
                 sub_build=None,
-                instruction=filler.instruction,
-                action="place",
-                placement=filler.placement,
+                instruction=inline_test.instruction,
+                action="test",
+                placement=None,
                 placement_text=None,
-                requirement_ids=(f"req-filler-{filler.role}",),
-                verification=filler.verification or "The part sits where it belongs.",
+                requirement_ids=(),
+                verification=inline_test.verification,
                 source_pages=(),
                 image=None,
-                provenance=(_pack_provenance(pack, f"fill-{filler.role}"),),
+                provenance=inline_test.provenance,
             )
         )
-        order += 1
-    if composition.include_test_step:
+    elif composition.include_test_step:
         steps.append(
             Step(
                 step_id="test-run",
@@ -369,6 +452,7 @@ def compose_recipe(
     plan_id = canonical_hash(
         {
             "session_number": draft.session_number,
+            "composition_id": composition.composition_id,
             "activity_pattern_id": composition.pattern_id,
             "age_band": draft.age_band,
             "choice_path": list(draft.choice_path),
@@ -450,9 +534,17 @@ def compose_recipe(
             "unreviewed_tiers": ",".join(inventory.unreviewed_tiers),
         },
         review=Review(
-            review_state="reviewed",
-            approval_state="approved",
-            rights_status="provided",
+            review_state=composition.review_state,
+            approval_state=(
+                "approved"
+                if composition.review_state == "reviewed"
+                else "pending"
+            ),
+            rights_status=(
+                "provided"
+                if composition.review_state == "reviewed"
+                else "pending"
+            ),
             resolutions=result.resolutions,
         ),
         prompts=_prompts(composition),

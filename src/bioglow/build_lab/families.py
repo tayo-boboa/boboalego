@@ -1,0 +1,261 @@
+"""Data-driven game-family routing.
+
+Families live in ``data/ontology/game-families.json``. A family supplies
+phrases, words, capabilities, preferred builds, and preferred seeds. Routing
+scores the request against those values; a preferred build or seed is a boost,
+not a hard override, so capability and text evidence can still win.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+from bioglow.build_lab.build_case import composition_for_build, resolve_composition
+from bioglow.build_lab.capabilities import (
+    CAPABILITY_WORDS,
+    MIN_AVAILABILITY,
+    MIN_SCORE,
+    authored_composition_for_build,
+    build_index,
+    capabilities_for_text,
+    rank_builds,
+)
+from bioglow.build_lab.content import (
+    Composition,
+    ContentPack,
+    default_content_pack,
+)
+from bioglow.build_lab.types import InventorySnapshot
+from bioglow.build_lab.words import normalise, singular, tokens
+
+FAMILIES_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "data"
+    / "ontology"
+    / "game-families.json"
+)
+
+
+@dataclass(frozen=True)
+class FamilyWeights:
+    phrase: float
+    word: float
+    build_boost: float
+    seed_boost: float
+
+
+@dataclass(frozen=True)
+class GameFamily:
+    family_id: str
+    title: str
+    phrases: tuple[str, ...]
+    words: tuple[str, ...]
+    capabilities: frozenset[str]
+    builds: tuple[str, ...]
+    seeds: tuple[str, ...]
+    priority: int = 0
+
+
+@dataclass(frozen=True)
+class FamilyMatch:
+    family_id: str
+    title: str
+    seed_id: str
+    composition_title: str
+    matched: tuple[str, ...]
+    score: float = 0.0
+
+
+def _strings(value: object, field: str) -> tuple[str, ...]:
+    if not isinstance(value, list) or not all(
+        isinstance(item, str) and item.strip() for item in value
+    ):
+        raise ValueError(f"family {field} must be a list of non-empty strings")
+    return tuple(value)
+
+
+@cache
+def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
+    """Load and validate the reviewed family table."""
+    try:
+        raw = json.loads(FAMILIES_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        raise ValueError(f"missing family data: {FAMILIES_PATH}") from error
+    if not isinstance(raw, dict):
+        raise ValueError("family data must be a JSON object")
+
+    weights_raw = raw.get("weights") or {}
+    weights = FamilyWeights(
+        phrase=float(weights_raw.get("phrase", 1.0)),
+        word=float(weights_raw.get("word", 0.6)),
+        build_boost=float(weights_raw.get("build_boost", 0.16)),
+        seed_boost=float(weights_raw.get("seed_boost", 0.25)),
+    )
+    known_builds = {profile.build_id for profile in build_index().builds}
+    known_capabilities = set(CAPABILITY_WORDS)
+    pack = default_content_pack()
+    families: list[GameFamily] = []
+    seen: set[str] = set()
+    rows = raw.get("families")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("family data needs at least one family")
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("each family must be an object")
+        family_id = str(row.get("family_id") or "")
+        title = str(row.get("title") or "")
+        if not family_id or not title:
+            raise ValueError("each family needs a family_id and title")
+        if family_id in seen:
+            raise ValueError(f"duplicate family_id {family_id!r}")
+        seen.add(family_id)
+        phrases = _strings(row.get("phrases", []), f"{family_id}.phrases")
+        words = _strings(row.get("words", []), f"{family_id}.words")
+        if not phrases and not words:
+            raise ValueError(f"family {family_id!r} needs a phrase or word")
+        capabilities = frozenset(
+            _strings(row.get("capabilities", []), f"{family_id}.capabilities")
+        )
+        unknown_capabilities = capabilities - known_capabilities
+        if unknown_capabilities:
+            raise ValueError(
+                f"family {family_id!r} has unknown capabilities "
+                f"{sorted(unknown_capabilities)}"
+            )
+        builds = _strings(row.get("builds", []), f"{family_id}.builds")
+        unknown_builds = set(builds) - known_builds
+        if unknown_builds:
+            raise ValueError(
+                f"family {family_id!r} has unknown builds {sorted(unknown_builds)}"
+            )
+        seeds = _strings(row.get("seeds", []), f"{family_id}.seeds")
+        for seed_id in seeds:
+            if resolve_composition(pack, seed_id, 5) is None:
+                raise ValueError(
+                    f"family {family_id!r} has unknown seed {seed_id!r}"
+                )
+        priority = row.get("priority", 0)
+        if not isinstance(priority, int):
+            raise ValueError(f"family {family_id!r} priority must be an integer")
+        families.append(
+            GameFamily(
+                family_id=family_id,
+                title=title,
+                phrases=phrases,
+                words=words,
+                capabilities=capabilities,
+                builds=builds,
+                seeds=seeds,
+                priority=priority,
+            )
+        )
+    families.sort(key=lambda family: (family.priority, family.family_id))
+    return tuple(families), weights
+
+
+def _family_score(
+    family: GameFamily, text: str, weights: FamilyWeights
+) -> tuple[float, tuple[str, ...]]:
+    normalised = f" {normalise(text)} "
+    words = tokens(text)
+    score = 0.0
+    matched: list[str] = []
+    for phrase in family.phrases:
+        alias = normalise(phrase)
+        if alias and f" {alias} " in normalised:
+            score += weights.phrase
+            matched.append(phrase)
+    for word in family.words:
+        alias = normalise(word)
+        if alias and singular(alias) in words:
+            score += weights.word
+            matched.append(word)
+    return score, tuple(matched)
+
+
+def family_for_text(text: str) -> GameFamily | None:
+    families, weights = load_family_data()
+    scored = [
+        (_family_score(family, text, weights)[0], family)
+        for family in families
+    ]
+    positive = [(score, family) for score, family in scored if score > 0]
+    if not positive:
+        return None
+    positive.sort(
+        key=lambda item: (-item[0], item[1].priority, item[1].family_id)
+    )
+    return positive[0][1]
+
+
+def capabilities_for_family(text: str) -> frozenset[str]:
+    """Capability hints from the best matching family, empty when none match."""
+    family = family_for_text(text)
+    return family.capabilities if family is not None else frozenset()
+
+
+def match_family(
+    text: str,
+    pack: ContentPack,
+    inventory: InventorySnapshot,
+    session_number: int,
+) -> FamilyMatch | None:
+    """Route a request through the family's capabilities, builds, and seeds."""
+    family = family_for_text(text)
+    if family is None:
+        return None
+    _, weights = load_family_data()
+    matched = _family_score(family, text, weights)[1]
+    query_capabilities = capabilities_for_text(text) | family.capabilities
+    ranked = rank_builds(
+        text, inventory=inventory, capabilities=query_capabilities
+    )
+    best: tuple[float, Composition] | None = None
+    for match in ranked:
+        if match.score < MIN_SCORE or match.availability < MIN_AVAILABILITY:
+            continue
+        if not (
+            match.matched_capabilities
+            or match.matched_aliases
+            or match.text_score > 0
+        ):
+            continue
+        composition = authored_composition_for_build(pack, match.build_id)
+        if composition is None:
+            composition = composition_for_build(match.build_id, session_number)
+        if composition is None:
+            continue
+        score = match.score
+        if match.build_id in family.builds:
+            score += weights.build_boost
+        if composition.composition_id in family.seeds:
+            score += weights.seed_boost
+        if best is None or score > best[0]:
+            best = (score, composition)
+    if best is not None:
+        score, composition = best
+        return FamilyMatch(
+            family_id=family.family_id,
+            title=family.title,
+            seed_id=composition.composition_id,
+            composition_title=composition.title,
+            matched=matched,
+            score=score,
+        )
+    # A seed whose source build is not ranked still gets a reviewed fallback.
+    family_score = _family_score(family, text, weights)[0]
+    for seed_id in family.seeds:
+        composition = resolve_composition(pack, seed_id, session_number)
+        if composition is not None:
+            return FamilyMatch(
+                family_id=family.family_id,
+                title=family.title,
+                seed_id=composition.composition_id,
+                composition_title=composition.title,
+                matched=matched,
+                score=family_score + weights.seed_boost,
+            )
+    return None

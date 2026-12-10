@@ -98,7 +98,7 @@ A subset of `InventorySnapshot` with `source: fixture`. Missing keys mean zero.
 | 3010 | 28 / 5 / 2 | All three tiers. |
 | 3702 | 0 / 5 / 6 | Zero-main, two-tier draw. |
 | 3703 | 0 / 0 / 6 | 45401-only. |
-| 91405 | 3 / 2 / 0 | A-Maze-Ing base plate; shortage case. |
+| 91405 | 3 / 2 / 0 | A-Maze-Ing base plate; partial-stock top-up case. |
 | 92438 | 2 / 2 / 2 | 2:1 swap target. |
 | 41539 | 3 / 2 / 0 | 4:1 swap target. |
 | 2654 | 0 / 6 / 0 | Below-threshold seat; alternative-only. |
@@ -180,7 +180,7 @@ branch is not the source of truth.
 A 3-turn, 2-choice variant of the same body. It proves:
 
 - the Sprout turn count and choice count;
-- one step shown at a time;
+- every step delivered; the UI agent paces disclosure;
 - audio on by default;
 - no tools, with coach pre-cut copy;
 - the same plan facts rendered at Sprout.
@@ -205,7 +205,8 @@ The slide-backed plan. It proves:
 
 | Case | Expected |
 |---|---|
-| `shortage-base` | Base plate stock 1; child sees “You have 1 of 2”; default stays direct; `missing: 1`. |
+| `top-up-base` | Base plate stock 1; child sees “1 available + 1 swap”; segments `part 1` + `substitute 1`; `missing: 0`. |
+| `shortage-coach` | No counted part, counted substitute, or household recipe; child is asked to see the coach; `missing` equals the requirement. |
 | `swap-2to1` | 92438 chosen; 3 sets available; 2 sets allocated; 4 plates drawn; no coach confirmation. |
 | `swap-4to1` | 41539 chosen; 1 set available; 1 missing; child sees the set shortfall. |
 | `label-only-swap` | Cardboard base chosen; `stock_basis: unverified`; no number. |
@@ -275,9 +276,9 @@ the demo; the test harness is `pytest` plus the fixture directory.
 | Criterion | Fixture / case | Layer | Pass condition |
 |---|---|---|---|
 | Pattern mapping | `free-text-*` | U | Matched, ambiguous, and novel behave as specified; no model call. |
-| Tier order | `a-maze-ing-builder`, `shortage-base` | I | Main → 45345 → 45401 → one alternative group; no silent tier change. |
+| Tier order | `a-maze-ing-builder`, `top-up-base` | I | Main → 45345 → 45401 → 45833, then Book 2-first substitutes, then household; no silent tier change. |
 | No coach confirmation | `swap-2to1` | I | A swap is a child choice; no confirmation field or gate. |
-| Shortage display | `shortage-base` | I | “You have 1 of 2”; default unchanged; `missing: 1`. |
+| Shortage display | `shortage-coach` | I | Shortage only after original, substitute, and household options; child sees the coach ask. |
 | Colour rule | `colour-critical-refused`, `colour-blind-any` | U | Critical refuses a near-miss; non-critical allows any colour with the note. |
 | Placement validity | A-Maze-Ing golden, `backtrack` | U/I | Primitive placement exact; kit `null`; invalid assembly drops + diagnostic. |
 | Provenance classes | A-Maze-Ing and Session 8 goldens | I | All four classes; child view has no coach-only field; coach has locators and badges. |

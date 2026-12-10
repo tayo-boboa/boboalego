@@ -54,13 +54,24 @@ class CrosswalkTests(unittest.TestCase):
             if row["element_id"] in UNRESOLVED:
                 self.assertEqual(row["lookup_status"], "no_design")
 
-    def test_rows_are_unreviewed_derived_references(self) -> None:
+    def test_rows_are_reviewed_derived_references(self) -> None:
         for row in self.rows:
             self.assertEqual(row["claim_type"], "derived")
-            self.assertEqual(row["review_state"], "needs_review")
+            self.assertEqual(row["review_state"], "reviewed")
+            self.assertEqual(row["approval_state"], "approved")
             self.assertEqual(row["rights_status"], "public_reference")
             self.assertTrue(row["source_url"].startswith("https://brickset.com/"))
-        self.assertFalse(self.data["review_policy"]["approval"])
+        self.assertTrue(self.data["review_policy"]["approval"])
+        self.assertEqual(self.data["review_policy"]["review_state"], "reviewed")
+
+    def test_unresolved_rows_are_approved_but_unresolved(self) -> None:
+        for row in self.rows:
+            if row["element_id"] not in UNRESOLVED:
+                continue
+            self.assertEqual(row["review_state"], "reviewed")
+            self.assertEqual(row["approval_state"], "approved")
+            self.assertIsNone(row["design_id"])
+            self.assertEqual(row["lookup_status"], "no_design")
 
     def test_design_name_is_the_part_name_not_the_number(self) -> None:
         for row in self.rows:
@@ -91,7 +102,7 @@ class Book2InventoryTests(unittest.TestCase):
         self.assertIn("set_45833", TIER_ORDER)
         baseline = inventory_from_availability()
         self.assertIn("set_45833", baseline.tiers)
-        self.assertEqual(baseline.unreviewed_tiers, ("set_45833",))
+        self.assertEqual(baseline.unreviewed_tiers, ())
 
     def test_default_snapshot_folds_book2_without_double_counting(self) -> None:
         baseline = inventory_from_availability()
@@ -110,7 +121,7 @@ class Book2InventoryTests(unittest.TestCase):
         snapshot = inventory_from_book2()
         self.assertEqual(set(snapshot.tiers), {"set_45833"})
         self.assertEqual(snapshot.source, "book2_crosswalk")
-        self.assertEqual(snapshot.unreviewed_tiers, ("set_45833",))
+        self.assertEqual(snapshot.unreviewed_tiers, ())
         parts = snapshot.tiers["set_45833"]
         self.assertEqual(len(parts), 169)
         self.assertEqual(parts["3001"], 50)

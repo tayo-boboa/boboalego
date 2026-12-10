@@ -51,8 +51,8 @@ class BookBuildVisualTests(unittest.TestCase):
     def test_every_promoted_diagram_has_fields_and_uses(self) -> None:
         for visual_id in self.data["visual_target_ids"]:
             unit = self.units[visual_id]
-            self.assertEqual(unit.review_state, "needs_review", visual_id)
-            self.assertIn(unit.approval_state, {"candidate", "approved"}, visual_id)
+            self.assertEqual(unit.review_state, "reviewed", visual_id)
+            self.assertEqual(unit.approval_state, "approved", visual_id)
             self.assertEqual(unit.rights_status, "provided", visual_id)
             self.assertEqual(unit.diagram_type, "build_step", visual_id)
             self.assertEqual(unit.visual_role, "process", visual_id)
@@ -97,7 +97,7 @@ class BookBuildVisualTests(unittest.TestCase):
     def test_boundaries_are_explicit(self) -> None:
         self.assertEqual(
             self.data["boundaries"]["review"],
-            "Every promoted diagram is needs_review.",
+            "Every promoted diagram is owner-reviewed and approved.",
         )
         self.assertEqual(self.data["summary"]["rights_approved"], 0)
 

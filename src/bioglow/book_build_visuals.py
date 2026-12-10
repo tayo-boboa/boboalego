@@ -1,9 +1,9 @@
 """Promote linked Book 1 and Book 2 build visuals to typed diagrams.
 
 Each visual linked from a build step becomes a canonical ``diagram`` under that
-build step. Text and parts are copied from the step record; the visual content
-itself remains needs_review. Unlinked visuals and steps without visuals are
-recorded as explicit coverage gaps.
+build step. Text and parts are copied from the step record; the visual content is
+owner-approved, while the OCR quality flag remains visible. Unlinked visuals and
+steps without visuals are recorded as explicit coverage gaps.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ SELECTION_RULE = {
     "scope": "Every visual unit named by a build-step visual_context_link.",
     "text": "Step text is copied from the linked build-step record; no image is invented.",
     "parts": "Part labels come from the step record; missing parts carry a reason.",
-    "review": "Every promoted diagram is needs_review; contents still need visual review.",
+    "review": "Every promoted diagram is owner-reviewed and approved.",
     "gaps": "Unlinked visuals and build steps without visuals are explicit gaps.",
 }
 
@@ -339,7 +339,7 @@ def build_book_visuals() -> dict[str, Any]:
             "rights_approved": 0,
         },
         "boundaries": {
-            "review": "Every promoted diagram is needs_review.",
+            "review": "Every promoted diagram is owner-reviewed and approved.",
             "rights": "Build rights remain provided; no release is authorized.",
             "images": "Text and parts are copied from step records; images are not described.",
         },

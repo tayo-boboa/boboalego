@@ -2402,7 +2402,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2450,7 +2450,7 @@
         "sequence_role": "Book 1 build step 01.1.",
         "what": "Book 1 page 1 step 01.1 visual: We’re going to build a tree! Let’s start by placing a base. Place a green 16x16 plate in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -2541,7 +2541,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2589,7 +2589,7 @@
         "sequence_role": "Book 1 build step 01.1.",
         "what": "Book 1 page 3 step 01.1 visual: We’re going to build a tree! Let’s start by placing a base. Place a green 16x16 plate in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -2662,7 +2662,7 @@
       "what_it_shows": "Book 1 page 3 step 01.1 visual: We’re going to build a tree! Let’s start by placing a base. Place a green 16x16 plate in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2710,7 +2710,7 @@
         "sequence_role": "Book 1 build step 02.",
         "what": "Book 1 page 4 step 02 visual: Place a dark green 2x6 brick, vertically and centered vertically, to the left of the previous piece. Repeat on the right side so the whole thing looks like a capital letter H."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -2763,7 +2763,7 @@
       "what_it_shows": "Book 1 page 4 step 02 visual: Place a dark green 2x6 brick, vertically and centered vertically, to the left of the previous piece. Repeat on the right side so the whole thing looks like a capital letter H."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2812,7 +2812,7 @@
         "sequence_role": "Book 1 build step 03.1.",
         "what": "Book 1 page 5 step 03.1 visual: Place a red 2x2 brick in front of the first 2x2 brick. The front side will be even with the front of the H."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -2885,7 +2885,7 @@
       "what_it_shows": "Book 1 page 5 step 03.1 visual: Place a red 2x2 brick in front of the first 2x2 brick. The front side will be even with the front of the H."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -2934,7 +2934,7 @@
         "sequence_role": "Book 1 build step 04.1.",
         "what": "Book 1 page 6 step 04.1 visual: Place a blue 1x2 brick, horizontally, behind the previous piece. Place another, horizontally and centered horizontally, in front of the front 2x2 brick from step 3.1."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3007,7 +3007,7 @@
       "what_it_shows": "Book 1 page 6 step 04.1 visual: Place a blue 1x2 brick, horizontally, behind the previous piece. Place another, horizontally and centered horizontally, in front of the front 2x2 brick from step 3.1."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3056,7 +3056,7 @@
         "sequence_role": "Book 1 build step 05.1.",
         "what": "Book 1 page 7 step 05.1 visual: Place a dark green 2x6 brick, horizontally and centered horizontally, on the second and third rows from the front of the tree. There will be a horizontal 1x2 brick in front of this piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3149,7 +3149,7 @@
       "what_it_shows": "Book 1 page 7 step 05.1 visual: Place a dark green 2x6 brick, horizontally and centered horizontally, on the second and third rows from the front of the tree. There will be a horizontal 1x2 brick in front of this piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3199,7 +3199,7 @@
         "sequence_role": "Book 1 build step 06.1.",
         "what": "Book 1 page 8 step 06.1 visual: Next, we’ll widen the base of the tree! Find a brown 1x5x4 inverted half arch. This piece has only two studs, is curved on top, and is stepped on the bottom. Rotate it so it’s vertical with the tall s"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3312,7 +3312,7 @@
       "what_it_shows": "Book 1 page 8 step 06.1 visual: Next, we’ll widen the base of the tree! Find a brown 1x5x4 inverted half arch. This piece has only two studs, is curved on top, and is stepped on the bottom. Rotate it so it’s vertical with the tall s"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3360,7 +3360,7 @@
         "sequence_role": "Book 1 build step 07.1.",
         "what": "Book 1 page 9 step 07.1 visual: Place a brown 2x2x2 tall slope brick, with the slope on the right, in front of the right two pieces from the previous step and to the right of the rest of the tree. There will be three free columns to"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3433,7 +3433,7 @@
       "what_it_shows": "Book 1 page 9 step 07.1 visual: Place a brown 2x2x2 tall slope brick, with the slope on the right, in front of the right two pieces from the previous step and to the right of the rest of the tree. There will be three free columns to"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3483,7 +3483,7 @@
         "sequence_role": "Book 1 build step 08.1.",
         "what": "Book 1 page 10 step 08.1 visual: Find a dark brown 1x2 right wedged curved slope tile. If you place this piece, vertically with the point at the front, in front of you, the longest side will be on the right. Place the back stud of on"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3556,7 +3556,7 @@
       "what_it_shows": "Book 1 page 10 step 08.1 visual: Find a dark brown 1x2 right wedged curved slope tile. If you place this piece, vertically with the point at the front, in front of you, the longest side will be on the right. Place the back stud of on"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3611,7 +3611,7 @@
         "sequence_role": "Book 1 build step 09.1.",
         "what": "Book 1 page 11 step 09.1 visual: Next, we’ll add some roots poking through the ground. Find the 2x2x2 tall slope brick that’s in front of the left pair of inverted half arches. Find a light brown 2x2 rounded corner tile. This tile is"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3704,7 +3704,7 @@
       "what_it_shows": "Book 1 page 11 step 09.1 visual: Next, we’ll add some roots poking through the ground. Find the 2x2x2 tall slope brick that’s in front of the left pair of inverted half arches. Find a light brown 2x2 rounded corner tile. This tile is"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3754,7 +3754,7 @@
         "sequence_role": "Book 1 build step 10.1.",
         "what": "Book 1 page 12 step 10.1 visual: Now, we’ll round out the roots we just placed. Place a brown 1x1 quarter circle tile, with the flat sides at the front and left, to the right of the front column of the previous brown 3x3 corner plate"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -3887,7 +3887,7 @@
       "what_it_shows": "Book 1 page 12 step 10.1 visual: Now, we’ll round out the roots we just placed. Place a brown 1x1 quarter circle tile, with the flat sides at the front and left, to the right of the front column of the previous brown 3x3 corner plate"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -3938,7 +3938,7 @@
         "sequence_role": "Book 1 build step 11.1.",
         "what": "Book 1 page 13 step 11.1 visual: Find the two 2x2 double slope bricks that are on either side of the front inverted half arches. Place a green 1x1 brick with a stud on one side, with the side stud at the front, on each of these two p"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4011,7 +4011,7 @@
       "what_it_shows": "Book 1 page 13 step 11.1 visual: Find the two 2x2 double slope bricks that are on either side of the front inverted half arches. Place a green 1x1 brick with a stud on one side, with the side stud at the front, on each of these two p"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4061,7 +4061,7 @@
         "sequence_role": "Book 1 build step 12.",
         "what": "Book 1 page 14 step 12 visual: Place a brown 2x2 double slope brick, with the stud at the back right, in front of the left piece from the previous step and to the left of a 1x5x4 inverted half arch. Repeat symmetrically on the righ"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4114,7 +4114,7 @@
       "what_it_shows": "Book 1 page 14 step 12 visual: Place a brown 2x2 double slope brick, with the stud at the back right, in front of the left piece from the previous step and to the left of a 1x5x4 inverted half arch. Repeat symmetrically on the righ"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4162,7 +4162,7 @@
         "sequence_role": "Book 1 build step 13.",
         "what": "Book 1 page 15 step 13 visual: Place a green 1x1 brick with a stud on one side, with the side stud at the front, on each of the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4215,7 +4215,7 @@
       "what_it_shows": "Book 1 page 15 step 13 visual: Place a green 1x1 brick with a stud on one side, with the side stud at the front, on each of the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4266,7 +4266,7 @@
         "sequence_role": "Book 1 build step 14.",
         "what": "Book 1 page 16 step 14 visual: Rotate the tree 180 degrees so the side with the roots is at the back. There should be two 1x5x4 inverted half arches at the front whose front studs are free. Place a black 1x2x2 tall brick, verticall"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4319,7 +4319,7 @@
       "what_it_shows": "Book 1 page 16 step 14 visual: Rotate the tree 180 degrees so the side with the roots is at the back. There should be two 1x5x4 inverted half arches at the front whose front studs are free. Place a black 1x2x2 tall brick, verticall"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4367,7 +4367,7 @@
         "sequence_role": "Book 1 build step 15.",
         "what": "Book 1 page 17 step 15 visual: The tallest part of the tree now has a row of four studs at the back. Place the back row of a brown 3x6 half circle plate, horizontally with the rounded part at the back, on this row."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4420,7 +4420,7 @@
       "what_it_shows": "Book 1 page 17 step 15 visual: The tallest part of the tree now has a row of four studs at the back. Place the back row of a brown 3x6 half circle plate, horizontally with the rounded part at the back, on this row."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4470,7 +4470,7 @@
         "sequence_role": "Book 1 build step 16.",
         "what": "Book 1 page 18 step 16 visual: Place a dark brown 1x2 brick, vertically, to the left of the front pair of 1x5x4 inverted half arches so the are three free studs in front of it. Repeat symmetrically on the right side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4523,7 +4523,7 @@
       "what_it_shows": "Book 1 page 18 step 16 visual: Place a dark brown 1x2 brick, vertically, to the left of the front pair of 1x5x4 inverted half arches so the are three free studs in front of it. Repeat symmetrically on the right side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4571,7 +4571,7 @@
         "sequence_role": "Book 1 build step 17.1.",
         "what": "Book 1 page 19 step 17.1 visual: Place a tan 1x2 inverted half arch, horizontally with the stud on the right, to the left of the back stud of the left piece from the previous step. Repeat symmetrically on the back side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4644,7 +4644,7 @@
       "what_it_shows": "Book 1 page 19 step 17.1 visual: Place a tan 1x2 inverted half arch, horizontally with the stud on the right, to the left of the back stud of the left piece from the previous step. Repeat symmetrically on the back side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4695,7 +4695,7 @@
         "sequence_role": "Book 1 build step 18.",
         "what": "Book 1 page 20 step 18 visual: Place the back left stud of a brown 2x2 double slope brick, with the stud at the back right, on the left 1x2 inverted half arch that’s horizontal from step 17.1. This piece will be to the left of the "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4748,7 +4748,7 @@
       "what_it_shows": "Book 1 page 20 step 18 visual: Place the back left stud of a brown 2x2 double slope brick, with the stud at the back right, on the left 1x2 inverted half arch that’s horizontal from step 17.1. This piece will be to the left of the "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4797,7 +4797,7 @@
         "sequence_role": "Book 1 build step 19.",
         "what": "Book 1 page 21 step 19 visual: Place a green 1x3x3 inverted half arch, horizontally with the tall side on the right, in front of the left pair of 1x5x4 inverted half arches so there are two free studs to the left of it. The right s"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4850,7 +4850,7 @@
       "what_it_shows": "Book 1 page 21 step 19 visual: Place a green 1x3x3 inverted half arch, horizontally with the tall side on the right, in front of the left pair of 1x5x4 inverted half arches so there are two free studs to the left of it. The right s"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4898,7 +4898,7 @@
         "sequence_role": "Book 1 build step 20.1.",
         "what": "Book 1 page 22 step 20.1 visual: Place the left stud of a tan 1x2 inverted half arch, horizontally with the stud on the right, on the previous piece so the right side connects to the rest of the tree."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -4971,7 +4971,7 @@
       "what_it_shows": "Book 1 page 22 step 20.1 visual: Place the left stud of a tan 1x2 inverted half arch, horizontally with the stud on the right, on the previous piece so the right side connects to the rest of the tree."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5021,7 +5021,7 @@
         "sequence_role": "Book 1 build step 21.1.",
         "what": "Book 1 page 23 step 21.1 visual: Place a brown 1x1 quarter circle tile from group 4, with the flat sides on the right and back, in front of the 1x3x3 inverted half arch from step 19 and to the left of the rest of the tree. There will"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5134,7 +5134,7 @@
       "what_it_shows": "Book 1 page 23 step 21.1 visual: Place a brown 1x1 quarter circle tile from group 4, with the flat sides on the right and back, in front of the 1x3x3 inverted half arch from step 19 and to the left of the rest of the tree. There will"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5184,7 +5184,7 @@
         "sequence_role": "Book 1 build step 22.1.",
         "what": "Book 1 page 24 step 22.1 visual: Now we’ll add some roots to the other 1x2 half arches! Find the right pair. Place the back stud of a tan 2x2 macaroni tile, with the flat sides at the left and front, to the right of the back one."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5297,7 +5297,7 @@
       "what_it_shows": "Book 1 page 24 step 22.1 visual: Now we’ll add some roots to the other 1x2 half arches! Find the right pair. Place the back stud of a tan 2x2 macaroni tile, with the flat sides at the left and front, to the right of the back one."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5345,7 +5345,7 @@
         "sequence_role": "Book 1 build step 02.",
         "what": "Book 1 page 25 step 02 visual: Place a dark green 2x6 brick, vertically and centered vertically, to the left of the previous piece. Repeat on the right side so the whole thing looks like a capital letter H."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5398,7 +5398,7 @@
       "what_it_shows": "Book 1 page 25 step 02 visual: Place a dark green 2x6 brick, vertically and centered vertically, to the left of the previous piece. Repeat on the right side so the whole thing looks like a capital letter H."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5451,7 +5451,7 @@
         "sequence_role": "Book 1 build step 23.",
         "what": "Book 1 page 26 step 23 visual: The 16 x 16 plate with the tree should be in front of you, and the front pair of 1x5x4 inverted half arches should have free studs at the front. Find the 3x6 half circle plate that’s on top of the tre"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5504,7 +5504,7 @@
       "what_it_shows": "Book 1 page 26 step 23 visual: The 16 x 16 plate with the tree should be in front of you, and the front pair of 1x5x4 inverted half arches should have free studs at the front. Find the 3x6 half circle plate that’s on top of the tre"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5556,7 +5556,7 @@
         "sequence_role": "Book 1 build step 24.",
         "what": "Book 1 page 27 step 24 visual: Place a tan 1x5x4 half arch, horizontally with the arch overhanging to the right, in front of the right pair of 1x5x4 inverted half arches and to the right of a 1x2x2 tall brick."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5609,7 +5609,7 @@
       "what_it_shows": "Book 1 page 27 step 24 visual: Place a tan 1x5x4 half arch, horizontally with the arch overhanging to the right, in front of the right pair of 1x5x4 inverted half arches and to the right of a 1x2x2 tall brick."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5657,7 +5657,7 @@
         "sequence_role": "Book 1 build step 25.",
         "what": "Book 1 page 28 step 25 visual: Place the front right corner of a dark green 2x6 brick, horizontally, on the leftmost stud of the previous piece. The left side of this piece will be even with the left side of the tree."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5710,7 +5710,7 @@
       "what_it_shows": "Book 1 page 28 step 25 visual: Place the front right corner of a dark green 2x6 brick, horizontally, on the leftmost stud of the previous piece. The left side of this piece will be even with the left side of the tree."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5760,7 +5760,7 @@
         "sequence_role": "Book 1 build step 26.1.",
         "what": "Book 1 page 29 step 26.1 visual: Place a tan 1x3 brick, horizontally, on the front row of the previous piece so the rightmost stud overhangs and attaches to the tan 1x5x4 half arch from step 24."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5873,7 +5873,7 @@
       "what_it_shows": "Book 1 page 29 step 26.1 visual: Place a tan 1x3 brick, horizontally, on the front row of the previous piece so the rightmost stud overhangs and attaches to the tan 1x5x4 half arch from step 24."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5922,7 +5922,7 @@
         "sequence_role": "Book 1 build step 27.",
         "what": "Book 1 page 30 step 27 visual: Place a brown 2x2 brick on the previous two pieces. Skip two columns to the right and place another. The second will attach to a 1x2 and a 1x3 brick."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -5975,7 +5975,7 @@
       "what_it_shows": "Book 1 page 30 step 27 visual: Place a brown 2x2 brick on the previous two pieces. Skip two columns to the right and place another. The second will attach to a 1x2 and a 1x3 brick."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6023,7 +6023,7 @@
         "sequence_role": "Book 1 build step 28.",
         "what": "Book 1 page 31 step 28 visual: Place a brown 2x2x5 angled wall panel, with the angled side at the front left, in front of the left piece from the previous step so the left sides are even. The top should be even with the piece behin"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6076,7 +6076,7 @@
       "what_it_shows": "Book 1 page 31 step 28 visual: Place a brown 2x2x5 angled wall panel, with the angled side at the front left, in front of the left piece from the previous step so the left sides are even. The top should be even with the piece behin"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6126,7 +6126,7 @@
         "sequence_role": "Book 1 build step 29.",
         "what": "Book 1 page 32 step 29 visual: Place the back stud of a brown 1x2x3 inverted slope brick, vertically with the slope at the front, to the right of the front stud of the left piece from the previous step. The slope will extend one st"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6179,7 +6179,7 @@
       "what_it_shows": "Book 1 page 32 step 29 visual: Place the back stud of a brown 1x2x3 inverted slope brick, vertically with the slope at the front, to the right of the front stud of the left piece from the previous step. The slope will extend one st"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6229,7 +6229,7 @@
         "sequence_role": "Book 1 build step 30.1.",
         "what": "Book 1 page 33 step 30.1 visual: Find the two 3x3x5 quarter cylinders at the back of the tree. Place a brown 1x6x3 arch, horizontally and centered horizontally, in front of the two pieces we just found."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6302,7 +6302,7 @@
       "what_it_shows": "Book 1 page 33 step 30.1 visual: Find the two 3x3x5 quarter cylinders at the back of the tree. Place a brown 1x6x3 arch, horizontally and centered horizontally, in front of the two pieces we just found."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6350,7 +6350,7 @@
         "sequence_role": "Book 1 build step 31.1.",
         "what": "Book 1 page 34 step 31.1 visual: Place a light brown 3x3 corner plate with a rounded corner, with the rounded corner at the front left, in front of the previous piece so the left sides are even. Place another symmetrically to the rig"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6423,7 +6423,7 @@
       "what_it_shows": "Book 1 page 34 step 31.1 visual: Place a light brown 3x3 corner plate with a rounded corner, with the rounded corner at the front left, in front of the previous piece so the left sides are even. Place another symmetrically to the rig"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6473,7 +6473,7 @@
         "sequence_role": "Book 1 build step 32.",
         "what": "Book 1 page 35 step 32 visual: Place a brown 3x3x5 quarter cylinder with two 1x2 arch tops, with the curved side at the front left, on the left 3x3 corner plate with a rounded corner that’s behind the previous piece. Place another "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6526,7 +6526,7 @@
       "what_it_shows": "Book 1 page 35 step 32 visual: Place a brown 3x3x5 quarter cylinder with two 1x2 arch tops, with the curved side at the front left, on the left 3x3 corner plate with a rounded corner that’s behind the previous piece. Place another "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6576,7 +6576,7 @@
         "sequence_role": "Book 1 build step 33.",
         "what": "Book 1 page 36 step 33 visual: The front arch tops from the previous two pieces will meet and make a 2x2 of studs that overhangs the front of the tree. Place a green 1x2 plate with rounded ends, horizontally, on the back row of the"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6629,7 +6629,7 @@
       "what_it_shows": "Book 1 page 36 step 33 visual: The front arch tops from the previous two pieces will meet and make a 2x2 of studs that overhangs the front of the tree. Place a green 1x2 plate with rounded ends, horizontally, on the back row of the"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6679,7 +6679,7 @@
         "sequence_role": "Book 1 build step 34.1.",
         "what": "Book 1 page 37 step 34.1 visual: Now we’ll do the same thing on the other side of the tree. Rotate the tree 180 degrees. Find another pair of arch tops that extend from the front side of the tree. Place a green 1x2 plate with rounded"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6752,7 +6752,7 @@
       "what_it_shows": "Book 1 page 37 step 34.1 visual: Now we’ll do the same thing on the other side of the tree. Rotate the tree 180 degrees. Find another pair of arch tops that extend from the front side of the tree. Place a green 1x2 plate with rounded"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6800,7 +6800,7 @@
         "sequence_role": "Book 1 build step 35.1.",
         "what": "Book 1 page 38 step 35.1 visual: Next, we’ll build a platform that goes in the tree. Set the tree aside for now. Place a green 2x3 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6873,7 +6873,7 @@
       "what_it_shows": "Book 1 page 38 step 35.1 visual: Next, we’ll build a platform that goes in the tree. Set the tree aside for now. Place a green 2x3 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6922,7 +6922,7 @@
         "sequence_role": "Book 1 build step 36.",
         "what": "Book 1 page 38 step 36 visual: Place the rightmost stud of a brown 1x10 plate, horizontally, under each of the two overhanging studs on the previous piece. These pieces will go in front of and behind the 2x3 plate."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -6975,7 +6975,7 @@
       "what_it_shows": "Book 1 page 38 step 36 visual: Place the rightmost stud of a brown 1x10 plate, horizontally, under each of the two overhanging studs on the previous piece. These pieces will go in front of and behind the 2x3 plate."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7025,7 +7025,7 @@
         "sequence_role": "Book 1 build step 37.",
         "what": "Book 1 page 38 step 37 visual: Place a green 1x1 round brick on each of the previous two pieces and to the left of the 1x4x2 fence panel."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7078,7 +7078,7 @@
       "what_it_shows": "Book 1 page 38 step 37 visual: Place a green 1x1 round brick on each of the previous two pieces and to the left of the 1x4x2 fence panel."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7126,7 +7126,7 @@
         "sequence_role": "Book 1 build step 38.1.",
         "what": "Book 1 page 39 step 38.1 visual: Place a brown 1x4x2 ornate fence panel, vertically and centered vertically, on the leftmost column of the assembly."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7199,7 +7199,7 @@
       "what_it_shows": "Book 1 page 39 step 38.1 visual: Place a brown 1x4x2 ornate fence panel, vertically and centered vertically, on the leftmost column of the assembly."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7249,7 +7249,7 @@
         "sequence_role": "Book 1 build step 39.",
         "what": "Book 1 page 39 step 39 visual: Place a green 1x1 round brick to the right of the front stud of the left 1x4x2 ornate fence panel. Repeat symmetrically on the back side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7302,7 +7302,7 @@
       "what_it_shows": "Book 1 page 39 step 39 visual: Place a green 1x1 round brick to the right of the front stud of the left 1x4x2 ornate fence panel. Repeat symmetrically on the back side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7350,7 +7350,7 @@
         "sequence_role": "Book 1 build step 40.",
         "what": "Book 1 page 39 step 40 visual: Place a light brown 1x4 brick with a log pattern, horizontally and centered horizontally, on the front row of the platform assembly. Repeat symmetrically on the back side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7403,7 +7403,7 @@
       "what_it_shows": "Book 1 page 39 step 40 visual: Place a light brown 1x4 brick with a log pattern, horizontally and centered horizontally, on the front row of the platform assembly. Repeat symmetrically on the back side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7451,7 +7451,7 @@
         "sequence_role": "Book 1 build step 41.1.",
         "what": "Book 1 page 40 step 41.1 visual: Place a brown 1x12 brick, vertically, to the left of the previous two pieces so it overhangs the front of the platform by two studs. Repeat symmetrically on the right side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7524,7 +7524,7 @@
       "what_it_shows": "Book 1 page 40 step 41.1 visual: Place a brown 1x12 brick, vertically, to the left of the previous two pieces so it overhangs the front of the platform by two studs. Repeat symmetrically on the right side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7572,7 +7572,7 @@
         "sequence_role": "Book 1 build step 42.",
         "what": "Book 1 page 40 step 42 visual: Place a green 1x8 tile, horizontally and centered horizontally, behind the previous two pieces. Skip two rows behind the first and place another."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7625,7 +7625,7 @@
       "what_it_shows": "Book 1 page 40 step 42 visual: Place a green 1x8 tile, horizontally and centered horizontally, behind the previous two pieces. Skip two rows behind the first and place another."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7677,7 +7677,7 @@
         "sequence_role": "Book 1 build step 43.",
         "what": "Book 1 page 41 step 43 visual: Now we’ll place the platform on the tree. Place the tree back in front of you so the taller half of the trunk is at the back. There should be a 2x4 brick horizontally on the front two rows of the trun"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7730,7 +7730,7 @@
       "what_it_shows": "Book 1 page 41 step 43 visual: Now we’ll place the platform on the tree. Place the tree back in front of you so the taller half of the trunk is at the back. There should be a 2x4 brick horizontally on the front two rows of the trun"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7780,7 +7780,7 @@
         "sequence_role": "Book 1 build step 44.",
         "what": "Book 1 page 42 step 44 visual: Place a brown 1x5x4 half arch, horizontally with the arch overhanging to the left, on the back stud of the left 1x12 brick on the platform so it overhangs to the left. Repeat symmetrically on the righ"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7833,7 +7833,7 @@
       "what_it_shows": "Book 1 page 42 step 44 visual: Place a brown 1x5x4 half arch, horizontally with the arch overhanging to the left, on the back stud of the left 1x12 brick on the platform so it overhangs to the left. Repeat symmetrically on the righ"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7881,7 +7881,7 @@
         "sequence_role": "Book 1 build step 45.",
         "what": "Book 1 page 43 step 45 visual: Place a brown 1x6x3 arch brick, horizontally and centered horizontally, in front of the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -7934,7 +7934,7 @@
       "what_it_shows": "Book 1 page 43 step 45 visual: Place a brown 1x6x3 arch brick, horizontally and centered horizontally, in front of the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7982,7 +7982,7 @@
         "sequence_role": "Book 1 build step 46.1.",
         "what": "Book 1 page 44 step 46.1 visual: Place a green 1x1 plate with a triangle hanging down from one side, with the triangle on the left, in front of the leftmost stud of the previous piece. Repeat symmetrically on the right side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8055,7 +8055,7 @@
       "what_it_shows": "Book 1 page 44 step 46.1 visual: Place a green 1x1 plate with a triangle hanging down from one side, with the triangle on the left, in front of the leftmost stud of the previous piece. Repeat symmetrically on the right side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8103,7 +8103,7 @@
         "sequence_role": "Book 1 build step 47.1.",
         "what": "Book 1 page 45 step 47.1 visual: Place a brown 1x5x4 half arch, horizontally with the arch overhanging to the left, in front of the left piece from the previous step so it overhangs to the left. Repeat symmetrically on the right side"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8176,7 +8176,7 @@
       "what_it_shows": "Book 1 page 45 step 47.1 visual: Place a brown 1x5x4 half arch, horizontally with the arch overhanging to the left, in front of the left piece from the previous step so it overhangs to the left. Repeat symmetrically on the right side"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8226,7 +8226,7 @@
         "sequence_role": "Book 1 build step 48.1.",
         "what": "Book 1 page 46 step 48.1 visual: Place a brown 1x2x2 tall brick, horizontally and centered horizontally, on the back row of the trunk. This will be on the two tallest 3x3x5 quarter cylinders."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8299,7 +8299,7 @@
       "what_it_shows": "Book 1 page 46 step 48.1 visual: Place a brown 1x2x2 tall brick, horizontally and centered horizontally, on the back row of the trunk. This will be on the two tallest 3x3x5 quarter cylinders."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8347,7 +8347,7 @@
         "sequence_role": "Book 1 build step 49.",
         "what": "Book 1 page 47 step 49 visual: Place the right column of a green 2x6 plate, vertically, in front of the left piece from the previous step. Place two more to the right of the first to make a square platform at the top of the tree."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8400,7 +8400,7 @@
       "what_it_shows": "Book 1 page 47 step 49 visual: Place the right column of a green 2x6 plate, vertically, in front of the left piece from the previous step. Place two more to the right of the first to make a square platform at the top of the tree."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8452,7 +8452,7 @@
         "sequence_role": "Book 1 build step 50.1.",
         "what": "Book 1 page 48 step 50.1 visual: Place a green 1x4 plate, horizontally and centered horizontally, behind the previous three pieces. This piece will attach to a 1x2x2 tall brick and two 1x5x4 half arches."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8545,7 +8545,7 @@
       "what_it_shows": "Book 1 page 48 step 50.1 visual: Place a green 1x4 plate, horizontally and centered horizontally, behind the previous three pieces. This piece will attach to a 1x2x2 tall brick and two 1x5x4 half arches."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8593,7 +8593,7 @@
         "sequence_role": "Book 1 build step 51.",
         "what": "Book 1 page 49 step 51 visual: Repeat steps 50.2 and 50.3 symmetrically on the left side of the tree."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8646,7 +8646,7 @@
       "what_it_shows": "Book 1 page 49 step 51 visual: Repeat steps 50.2 and 50.3 symmetrically on the left side of the tree."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8696,7 +8696,7 @@
         "sequence_role": "Book 1 build step 52.1.",
         "what": "Book 1 page 50 step 52.1 visual: Place a brown 1x6 brick, vertically, to the right of the previous two pieces and so the front side is even with the platform of 2x6 plates. Repeat symmetrically on the right side. There will be a gap "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8769,7 +8769,7 @@
       "what_it_shows": "Book 1 page 50 step 52.1 visual: Place a brown 1x6 brick, vertically, to the right of the previous two pieces and so the front side is even with the platform of 2x6 plates. Repeat symmetrically on the right side. There will be a gap "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8821,7 +8821,7 @@
         "sequence_role": "Book 1 build step 53.",
         "what": "Book 1 page 51 step 53 visual: Place the front stud of a brown 1x2x2 curved slope tile, vertically with the tall side at the back, on the back stud of each of the 1x6 bricks that are under the previous two pieces. The back stud wil"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8874,7 +8874,7 @@
       "what_it_shows": "Book 1 page 51 step 53 visual: Place the front stud of a brown 1x2x2 curved slope tile, vertically with the tall side at the back, on the back stud of each of the 1x6 bricks that are under the previous two pieces. The back stud wil"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8924,7 +8924,7 @@
         "sequence_role": "Book 1 build step 54.",
         "what": "Book 1 page 52 step 54 visual: Place the right column of a brown 2x2 plate on the left 1x2 brick from step 52.2. Repeat symmetrically on the right side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -8977,7 +8977,7 @@
       "what_it_shows": "Book 1 page 52 step 54 visual: Place the right column of a brown 2x2 plate on the left 1x2 brick from step 52.2. Repeat symmetrically on the right side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9026,7 +9026,7 @@
         "sequence_role": "Book 1 build step 03.1.",
         "what": "Book 1 page 53 step 03.1 visual: Place a red 2x2 brick in front of the first 2x2 brick. The front side will be even with the front of the H."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9099,7 +9099,7 @@
       "what_it_shows": "Book 1 page 53 step 03.1 visual: Place a red 2x2 brick in front of the first 2x2 brick. The front side will be even with the front of the H."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9149,7 +9149,7 @@
         "sequence_role": "Book 1 build step 55.1.",
         "what": "Book 1 page 54 step 55.1 visual: Our tree is pretty empty right now. Let’s add some leaves to fix that! The tree should be in front of you, with the overhanging platform at the front. There are about five half arches that extend from"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9222,7 +9222,7 @@
       "what_it_shows": "Book 1 page 54 step 55.1 visual: Our tree is pretty empty right now. Let’s add some leaves to fix that! The tree should be in front of you, with the overhanging platform at the front. There are about five half arches that extend from"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9270,7 +9270,7 @@
         "sequence_role": "Book 1 build step 56.",
         "what": "Book 1 page 55 step 56 visual: Place a dark green 1x2 plate with a rounded end and a large curved leaf, horizontally with the leaf on the left, so it connects the previous two pieces and overhangs to the left."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9323,7 +9323,7 @@
       "what_it_shows": "Book 1 page 55 step 56 visual: Place a dark green 1x2 plate with a rounded end and a large curved leaf, horizontally with the leaf on the left, so it connects the previous two pieces and overhangs to the left."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9371,7 +9371,7 @@
         "sequence_role": "Book 1 build step 57.",
         "what": "Book 1 page 56 step 57 visual: Place the left stud of a dark green 1x2 curved slope tile, horizontally with the tall side on the left, on the right stud of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9424,7 +9424,7 @@
       "what_it_shows": "Book 1 page 56 step 57 visual: Place the left stud of a dark green 1x2 curved slope tile, horizontally with the tall side on the left, on the right stud of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9468,7 +9468,7 @@
         "sequence_role": "Book 1 build step 58.",
         "what": "Book 1 page 57 step 58 visual: Rotate the tree 90 degrees clockwise so the platform is on the left. There are four side studs on the front side of the tree. Find the row of two side studs. Find a dark green 4x3 plant leaves. This p"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9521,7 +9521,7 @@
       "what_it_shows": "Book 1 page 57 step 58 visual: Rotate the tree 90 degrees clockwise so the platform is on the left. There are four side studs on the front side of the tree. Find the row of two side studs. Find a dark green 4x3 plant leaves. This p"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9565,7 +9565,7 @@
         "sequence_role": "Book 1 build step 59.",
         "what": "Book 1 page 58 step 59 visual: Push the bar of a green bar with two small leaves on one side through the leftmost hollow stud of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9618,7 +9618,7 @@
       "what_it_shows": "Book 1 page 58 step 59 visual: Push the bar of a green bar with two small leaves on one side through the leftmost hollow stud of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9668,7 +9668,7 @@
         "sequence_role": "Book 1 build step 60.1.",
         "what": "Book 1 page 59 step 60.1 visual: Next, we’ll add some large leaves! These will all be green 6x5 plate leaves. These pieces are shaped kind of like a triangle with fourteen studs, only five of which have anti-studs. Each of the points"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9781,7 +9781,7 @@
       "what_it_shows": "Book 1 page 59 step 60.1 visual: Next, we’ll add some large leaves! These will all be green 6x5 plate leaves. These pieces are shaped kind of like a triangle with fourteen studs, only five of which have anti-studs. Each of the points"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9831,7 +9831,7 @@
         "sequence_role": "Book 1 build step 61.",
         "what": "Book 1 page 60 step 61 visual: Place the front two studs of a green 1x3 plate, vertically, on the points of each of the front two pairs of 6x5 plate leaves. The back studs will connect the leaves to the branches. Repeat symmetrical"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -9884,7 +9884,7 @@
       "what_it_shows": "Book 1 page 60 step 61 visual: Place the front two studs of a green 1x3 plate, vertically, on the points of each of the front two pairs of 6x5 plate leaves. The back studs will connect the leaves to the branches. Repeat symmetrical"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9933,7 +9933,7 @@
         "sequence_role": "Book 1 build step 62.1.",
         "what": "Book 1 page 61 step 62.1 visual: Next, we’ll repeat this with another layer of leaves! These will also be 6x5 plate leaves, but they are light green to add some depth of color. Rotate the tree 90 degrees counterclockwise so the platf"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -10026,7 +10026,7 @@
       "what_it_shows": "Book 1 page 61 step 62.1 visual: Next, we’ll repeat this with another layer of leaves! These will also be 6x5 plate leaves, but they are light green to add some depth of color. Rotate the tree 90 degrees counterclockwise so the platf"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10076,7 +10076,7 @@
         "sequence_role": "Book 1 build step 63.",
         "what": "Book 1 page 62 step 63 visual: Place the front two studs of a light green 1x3 plate, vertically, on the points of each of the front two pairs of 6x5 plate leaves. The back studs will connect the leaves to the branches. Repeat symme"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-1",
       "source_id": "build-visual-1",
@@ -10129,6 +10129,7 @@
       "what_it_shows": "Book 1 page 62 step 63 visual: Place the front two studs of a light green 1x3 plate, vertically, on the points of each of the front two pairs of 6x5 plate leaves. The back studs will connect the leaves to the branches. Repeat symme"
     },
     {
+      "approval_state": "approved",
       "assistant_intents": [],
       "bounds": null,
       "locator": {
@@ -10138,7 +10139,7 @@
       },
       "parent_id": null,
       "pedagogical_intent": null,
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "source_id": "build-visual-1",
       "timing": {},
       "unit_id": "build-visual-1#p063",

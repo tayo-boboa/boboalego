@@ -37,8 +37,10 @@ class Bag8VisualRecordTests(unittest.TestCase):
             self.assertTrue(unit.what_it_shows, unit_id)
             self.assertTrue(unit.visual_message, unit_id)
             self.assertEqual(len(unit.uses), 2, unit_id)
-            self.assertEqual(unit.review_state, "needs_review", unit_id)
+            self.assertEqual(unit.review_state, "reviewed", unit_id)
+            self.assertEqual(unit.approval_state, "approved", unit_id)
             self.assertEqual(unit.rights_status, "provided", unit_id)
+            # Part identity is still unreviewed, even though the page is approved.
             self.assertEqual(unit.parts_unknown_reason, "unreviewed", unit_id)
             self.assertTrue(unit.part_labels, unit_id)
 

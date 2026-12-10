@@ -361,7 +361,7 @@ resolve(requirements, inventory, child_context, choices)
 | `snapshot_id` | string | Stored on the plan for replay. |
 | `source` | `curriculum_baseline` \| `club_stock` \| `book2_crosswalk` \| `fixture` | Where the counts came from. |
 | `tiers` | object | `main_inventory`, `set_45345`, `set_45401`, `set_45833` maps of `part_id → integer`. |
-| `unreviewed_tiers` | array of strings | Tiers whose counts come from data still marked `needs_review`. Empty by default. |
+| `unreviewed_tiers` | array of strings | Tiers whose counts come from data still marked `needs_review`. Empty when every contributing artifact is reviewed. |
 
 The default snapshot follows the reviewed availability artifact and also folds
 in the BIOGLOW Book 1&2 set. `set_45833` is derived from the Book 2 element
@@ -369,8 +369,8 @@ crosswalk, which resolves element IDs to design IDs. Because `main_inventory`
 already holds a partial roll-up of the same set, the overlapping designs are
 counted once: `set_45833` stores only the remainder, never a second copy. This
 is why the default snapshot exposes 272 designs without double counting, and
-why the Book 1 tree plays without a caller-supplied snapshot. The `set_45833`
-tier is listed in `unreviewed_tiers` until the crosswalk is human-verified.
+why the Book 1 tree plays without a caller-supplied snapshot. The crosswalk is
+approved, so `set_45833` is no longer listed in `unreviewed_tiers`.
 `child_context` is `{ age_band, allergens[] }`. The snapshot is colour-blind:
 quantities are per design ID, never per colour.
 
@@ -406,11 +406,26 @@ counted direct part and differ for a substitute.
 | `candidate_id` | string | The chosen material identity. |
 | `required` | integer | Requirement quantity. |
 | `allocated` | integer | Sum of contributions. |
-| `missing` | integer | `required - allocated`, never negative. |
-| `contributions` | array | Ordered `{ stock_tier, quantity }`. |
+| `missing` | integer \| null | `required - allocated`, never negative. |
+| `contributions` | array | Ordered `{ stock_tier, quantity }` entries across every segment. |
+| `segments` | `AllocationSegment[]` | One entry per identity that contributes to the requirement. |
 
-One requirement resolves to one material identity. An allocation may span stock
-tiers for that identity; it never mixes identities.
+`AllocationSegment`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `candidate_id` | string | The identity used for this segment. |
+| `kind` | `part` \| `substitute` \| `recipe` | Segment form. |
+| `allocated` | integer | Pieces or sets supplied by this segment. |
+| `missing` | integer | Unfilled amount for this segment. |
+| `unit` | `parts` \| `sets` \| `items` | Segment unit. |
+| `parts_per_set` | integer \| null | Plates per swap for a substitute. |
+| `contributions` | array | Stock tiers consumed by this segment. |
+
+One requirement may top up from more than one identity. The top-level
+`candidate_id` is the first contributing identity; an all-substitute or mixed
+allocation reports source units in `unit=parts`. An unsegmented legacy allocation
+keeps its original shape.
 
 ### `review` object
 
@@ -439,25 +454,26 @@ carries a mandatory “any colour works” note.
 
 ### Ranking and grouping
 
-Supplement substitutes and household recipes form one alternative group, ordered
-by relation (`function_preserving`, `function_approximating`,
-`representation_only`), then `counted` before `household` before `unverified`,
-then kind, then stable ID. Constraints annotate; they do not demote. A
-`representation_only` candidate is never the automatic default.
+A requirement fills from the original design's counted stock first. If that
+leaves a gap, it tops up from counted substitutes — Book 2-stocked targets
+first, then relation (`function_preserving`, `function_approximating`), then the
+smallest set size — then a household recipe. If nothing covers the gap, the
+requirement asks the coach. A `representation_only` candidate is never the
+automatic choice. A child's explicit swap still selects one identity.
 
 ### Added invariants
 
-16. One requirement resolves to one chosen material identity; allocations never
-    mix identities.
+16. Superseded by the top-up amendment: a requirement may draw from more than
+    one identity.
 17. Inventory counts are per design ID and colour-blind.
 18. A colour-critical requirement is satisfied only by a candidate recorded in
     that exact colour.
 19. Stock is consumed once per design ID and stock tier across the plan, and a
     candidate's allocation never exceeds its counted remaining stock.
-20. A shortfall is shown, never silently swapped; the default candidate does not
-    change because it is short.
-21. A household candidate never enters `allocations[]` and never fills a role
-    without a kit or primitive provider.
+20. Superseded by the top-up amendment: a shortage is reported only after the
+    original, substitute, and household options are exhausted.
+21. Superseded by the top-up amendment: a household candidate may enter
+    `allocations[]` when it fills the remaining gap.
 22. The resolver is pure and deterministic, and the coach cannot confirm or
     override a swap.
 
@@ -630,3 +646,36 @@ part may add `to_parts[]`.
 46. A counted substitute is measured in whole sets from its stored
     `to_quantity`; a label-only edge has no count, and no render-time prose
     parsing occurs.
+
+## Amendment: automatic top-up chain
+
+- **Date:** 2026-12-10
+- **Map:** [T-041 co-creation engine map](https://github.com/tayo-boboa/boboalego/issues/92)
+- **Design:** [T-041 tiered materials resolver](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-materials-resolver.md) §4.5
+
+A default requirement now fills in this order:
+
+1. the original design's counted stock, up to the required quantity;
+2. counted substitutes for the remaining gap, with targets stocked in
+   `set_45833` tried first;
+3. a household recipe for whatever gap remains;
+4. otherwise the shortfall is reported and the child is asked to see the coach.
+
+A substitute is automatic only when its target part is counted; a label-only or
+`representation_only` edge is never the default. Within each group the order is
+Book 2 stock, relation rank, then the smallest set size, with the stable candidate
+ID as the final tie-break. A child's explicit swap still selects one identity and
+does not top up.
+
+`Allocation` gains `segments[]`. The top-level total remains in source-part units;
+each segment carries its own unit, parts-per-set, and tier contributions.
+`shortage_count` now counts requirements with `missing > 0`, matching the save
+handoff contract.
+
+### Added invariants
+
+47. A requirement may top up across the original part, substitutes, and one
+    household recipe; the plan still never invents a part identity.
+48. A Book 2-stocked substitute is tried before a club-only substitute, and both
+    are tried before a household recipe or a shortage.
+49. An explicit child swap remains a single identity and is never topped up.

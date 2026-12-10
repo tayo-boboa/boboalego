@@ -90,7 +90,11 @@ def _child_requirement(plan: BuildPlan, requirement_id: str) -> ChildRequirement
                 ask_coach=None,
             )
         )
-    ask = None if chosen is not None else spoken("Ask your coach.")
+    ask = (
+        None
+        if chosen is not None and (requirement.missing or 0) == 0
+        else spoken("Ask your coach.")
+    )
     return ChildRequirement(
         requirement_id=requirement.requirement_id,
         label=spoken(requirement.label),
@@ -109,16 +113,9 @@ def _child_requirement(plan: BuildPlan, requirement_id: str) -> ChildRequirement
     )
 
 
-def _step_window(band: AgeBand, total: int) -> int:
-    if band == "sprout":
-        return 1
-    if band == "builder":
-        return 3
-    return total
-
-
 def render_child(plan: BuildPlan, band: AgeBand) -> ChildView:
-    shown = _step_window(band, len(plan.steps))
+    # The child view carries every step. The interactive UI decides pacing;
+    # the engine no longer hides steps by age band.
     steps = tuple(
         ChildStep(
             step_id=step.step_id,
@@ -130,7 +127,7 @@ def render_child(plan: BuildPlan, band: AgeBand) -> ChildView:
             placement_text=spoken(step.placement_text) if step.placement_text else None,
             extra=step.extra,
         )
-        for step in plan.steps[:shown]
+        for step in plan.steps
     )
     safety = tuple(
         ChildSafety(

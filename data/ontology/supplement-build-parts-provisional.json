@@ -1,7 +1,7 @@
 {
   "artifact_id": "supplement-build-parts-provisional",
   "boundaries": {
-    "review": "No row is reviewed or approved yet.",
+    "review": "All provisional part rows were reviewed and approved by the owner on 2026-12-10. Builds without an inventory source remain out of scope.",
     "rights": "Every row is rights_status=provided.",
     "substitution": "No substitution is automatic; a coach must confirm."
   },
@@ -15,18 +15,18 @@
     "redistribution_allowed": true
   },
   "review_policy": {
-    "approval": false,
+    "approval": true,
     "approval_state": "approved",
     "clearance_id": "human-verify-rights-clearance-v1",
-    "owner_signoff": false,
-    "reason": "Derived from guide prose; awaiting human part-identity review.",
-    "review_state": "needs_review",
+    "owner_signoff": true,
+    "reason": "Approved by the owner on 2026-12-10. Builds with no inventory source remain out of scope.",
+    "review_state": "reviewed",
     "rights_status": "provided",
-    "uploader_verified": false
+    "uploader_verified": true
   },
   "rows": [
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Yellow",
@@ -48,12 +48,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "programmable hub"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Green",
@@ -75,12 +75,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short green connector pins"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Blue",
@@ -102,12 +102,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue 1 x 8 Technic bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -129,12 +129,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small white square studded plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Green",
@@ -156,12 +156,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green connector pins"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -183,12 +183,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "wired colour sensor"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Blue",
@@ -210,12 +210,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue 1 x 8 Technic bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -237,12 +237,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small white square studded plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Red",
@@ -264,12 +264,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "red long curved slope bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Yellow",
@@ -291,12 +291,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "yellow 1 x 2 Technic bricks with side holes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Light Gray",
@@ -318,12 +318,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "light-gray axle/pin connectors with shoulder"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -345,12 +345,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "white square 16 x 16 stud plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -372,12 +372,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "wired 3 x 3 light matrix"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Blue",
@@ -399,12 +399,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue 2 x 4 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Blue",
@@ -426,12 +426,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue 1 x 2 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Red",
@@ -453,12 +453,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "red 1 x 1 bricks with side attachment"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Blue",
@@ -480,12 +480,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue wedge/slope bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -507,12 +507,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "white round printed eyes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Magenta",
@@ -534,12 +534,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "magenta sloped brick with two exposed studs"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Magenta",
@@ -561,12 +561,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small magenta cone elements"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Blue",
@@ -588,12 +588,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue small sloped/foot elements"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Yellow",
@@ -615,12 +615,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tall yellow lattice columns"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Magenta",
@@ -642,12 +642,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "magenta 2 x 4 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "White",
@@ -669,12 +669,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "white square mounting plates with projecting centre pegs"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Red",
@@ -696,12 +696,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "red long curved slope bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Orange",
@@ -723,12 +723,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long orange Technic brick with top studs and side holes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Dark Gray",
@@ -750,12 +750,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short dark Technic friction pins"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "animal-alarm-session-3",
       "build_name": "Animal Alarm",
       "candidate_colour": "Green",
@@ -777,12 +777,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short green connector pins"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -804,12 +804,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 2 × 3 plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -831,12 +831,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long narrow brown bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -858,12 +858,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "separately supplied square green 16 × 16 stud plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Red",
@@ -885,12 +885,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "red 2 × 2 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -912,12 +912,12 @@
         "redistribution_allowed": true
       },
       "quantity": "5",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small dark reddish-brown curved/tapered caps"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -939,12 +939,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 1 × 1 modified bricks with side studs"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -966,12 +966,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green tall curved slopes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -993,12 +993,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short brown faceted corner slopes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -1020,12 +1020,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 1 × 1 modified bricks with side studs"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Black",
@@ -1047,12 +1047,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tall black rectangular support bricks (two studs across at top)"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1074,12 +1074,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "large reddish-brown semicircular studded plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -1101,12 +1101,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-brown 1 × 2 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Brick Yellow",
@@ -1128,12 +1128,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tan small curved slope pieces, each with a top stud"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1155,12 +1155,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short reddish-brown faceted slopes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -1182,12 +1182,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green tall curved slope"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -1209,12 +1209,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-green long rectangular bricks, each two studs wide"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -1236,12 +1236,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 1 × 1 modified side-stud brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Brick Yellow",
@@ -1263,12 +1263,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tan small curved slope"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -1290,12 +1290,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small dark-brown root cap"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Medium Nougat",
@@ -1317,12 +1317,12 @@
         "redistribution_allowed": true
       },
       "quantity": "3",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small lighter brown curved end pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Orange",
@@ -1344,12 +1344,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tan curved smooth root tiles"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1371,12 +1371,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short brown faceted slope"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Medium Nougat",
@@ -1398,12 +1398,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small lighter brown curved end pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Orange",
@@ -1425,12 +1425,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tan curved smooth root tile"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1452,12 +1452,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "large reddish-brown molded curved trunk sections (from the separately supplied four)"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Brick Yellow",
@@ -1479,12 +1479,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tan stepped curved arch/branch support"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -1506,12 +1506,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long dark-green two-stud-wide rectangular brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -1533,12 +1533,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-brown 1 × 2 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -1560,12 +1560,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green modified 1 × 2 brick with side studs"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Brick Yellow",
@@ -1587,12 +1587,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tan 1 × 3 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1614,12 +1614,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown 2 × 2 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1641,12 +1641,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tall curved reddish-brown vertical column pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1668,12 +1668,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tall reddish-brown tapered/faceted bark filler pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Red",
@@ -1695,12 +1695,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "red 2 × 2 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Yellow",
@@ -1722,12 +1722,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "yellow 2 × 3 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1749,12 +1749,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown arch brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -1776,12 +1776,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown long narrow plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -1803,12 +1803,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green rounded-end 1 × 2 plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1830,12 +1830,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "lighter reddish-brown curved studded plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1857,12 +1857,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "remaining separately supplied molded curved brown trunk-wall sections"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -1884,12 +1884,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green rounded-end 1 × 2 plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -1911,12 +1911,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green rounded-end 1 × 2 plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Orange",
@@ -1938,12 +1938,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown 2 × 4 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -1965,12 +1965,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown ornamental lattice/arched panel. Step 36: 2 long narrow brown plates. Step 37: 2 green 1 × 1 round bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -1992,12 +1992,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown ornamental lattice/arched panel. Step 36: 2 long narrow brown plates. Step 37: 2 green 1 × 1 round bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2019,12 +2019,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown ornamental lattice/arched panel. Step 36: 2 long narrow brown plates. Step 37: 2 green 1 × 1 round bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2046,12 +2046,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown ornamental panel. Step 39: 2 green 1 × 1 round bricks. Step 40: 2 lighter brown four-stud rounded/log-profile bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Medium Nougat",
@@ -2073,12 +2073,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown ornamental panel. Step 39: 2 green 1 × 1 round bricks. Step 40: 2 lighter brown four-stud rounded/log-profile bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2100,12 +2100,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown ornamental panel. Step 39: 2 green 1 × 1 round bricks. Step 40: 2 lighter brown four-stud rounded/log-profile bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Blue",
@@ -2127,12 +2127,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue 1 × 2 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2154,12 +2154,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small green smooth 1 × 2 tiles. Step 42: 2 long green smooth tiles"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2181,12 +2181,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small green smooth 1 × 2 tiles. Step 42: 2 long green smooth tiles"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2208,12 +2208,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown curved stepped arch/branch pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2235,12 +2235,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown wide arch brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -2262,12 +2262,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green small modified connection pieces with projecting tab"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Yellowish Green",
@@ -2289,12 +2289,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "lime-green tall 1 × 1 modified bricks with two side studs"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2316,12 +2316,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown curved shell/rim segment"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2343,12 +2343,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown stepped curved branch pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2370,12 +2370,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown stepped curved branch pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -2397,12 +2397,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-brown 1 × 2 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2424,12 +2424,12 @@
         "redistribution_allowed": true
       },
       "quantity": "3",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 2 × 6 plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -2451,12 +2451,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long dark-green two-stud-wide brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Red",
@@ -2478,12 +2478,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "red 2 × 2 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Orange",
@@ -2505,12 +2505,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown 2 × 4 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2532,12 +2532,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown stepped curved branch"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2559,12 +2559,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 1 × 4 plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2586,12 +2586,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green tall curved slope"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2613,12 +2613,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown stepped curved branch"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Green",
@@ -2640,12 +2640,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green tall curved slope"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -2667,12 +2667,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-brown 1 × 2 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2694,12 +2694,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown 1 × 6 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2721,12 +2721,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "brown short curved sloping pieces"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2748,12 +2748,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown 2 × 2 plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -2775,12 +2775,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-green long broad leaf pieces with studded attachment end"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -2802,12 +2802,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-green long broad leaf piece"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -2829,12 +2829,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-green small curved/rounded cover tile"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Earth Green",
@@ -2856,12 +2856,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-green small branching plant piece with rounded tips"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -2883,12 +2883,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small green stem/shoot with forked end"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -2910,12 +2910,12 @@
         "redistribution_allowed": true
       },
       "quantity": "8",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "identical long reddish-brown curved root/buttress pieces (tall at one end, low studded toe at the other)"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -2937,12 +2937,12 @@
         "redistribution_allowed": true
       },
       "quantity": "8",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green large branching foliage plates with many rounded studded tips"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Green",
@@ -2964,12 +2964,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 1 × 3 plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Yellowish Green",
@@ -2991,12 +2991,12 @@
         "redistribution_allowed": true
       },
       "quantity": "8",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "lime-green large branching foliage plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Bright Yellowish Green",
@@ -3018,12 +3018,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "lime-green 1 × 3 plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -3045,12 +3045,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "shorter brown corner/roof-like slopes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -3072,12 +3072,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tall brown faceted slopes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -3099,12 +3099,12 @@
         "redistribution_allowed": true
       },
       "quantity": "3",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-brown left-handed wedge tips"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Brown",
@@ -3126,12 +3126,12 @@
         "redistribution_allowed": true
       },
       "quantity": "3",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark-brown mirrored right-handed wedge tips"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Dark Orange",
@@ -3153,12 +3153,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "lighter reddish-brown curved smooth tile"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "bioglow-book-1",
       "build_name": "BIOGLOW Book 1 — Tree",
       "candidate_colour": "Reddish Brown",
@@ -3180,12 +3180,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "reddish-brown curved studded plates"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Yellow",
@@ -3207,12 +3207,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "programmable hub"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Green",
@@ -3234,12 +3234,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "short green mounting pins"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Dark Gray",
@@ -3261,12 +3261,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark friction connector pin"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Blue",
@@ -3288,12 +3288,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "wired angular motor"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Yellow",
@@ -3315,12 +3315,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "yellow cross axle marked 3"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Dark Gray",
@@ -3342,12 +3342,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "dark Technic friction pins"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "White",
@@ -3369,12 +3369,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small white square studded plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Green",
@@ -3396,12 +3396,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "broader green rectangular smooth tile"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Green",
@@ -3423,12 +3423,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long narrow green smooth tiles"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Blue",
@@ -3450,12 +3450,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue 1 x 2 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Blue",
@@ -3477,12 +3477,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue long Technic brick with side holes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Green",
@@ -3504,12 +3504,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "green 2 x 4 brick"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Blue",
@@ -3531,12 +3531,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "blue broad smooth rectangular tiles"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Red",
@@ -3558,12 +3558,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small red axle stop"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "White",
@@ -3585,12 +3585,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "white square 16 x 16 stud plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Green",
@@ -3612,12 +3612,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long green smooth tile"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Red",
@@ -3639,12 +3639,12 @@
         "redistribution_allowed": true
       },
       "quantity": "4",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "tall red 2 x 2 pillars"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "White",
@@ -3666,12 +3666,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "small white square studded plate"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Orange",
@@ -3693,12 +3693,12 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long orange Technic beam with side holes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Orange",
@@ -3720,12 +3720,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "orange 1 x 4 bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Red",
@@ -3747,12 +3747,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long red curved slopes"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Orange",
@@ -3774,12 +3774,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "orange 1 x 2 Technic bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Orange",
@@ -3801,12 +3801,12 @@
         "redistribution_allowed": true
       },
       "quantity": "2",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "orange tall curved slope/support bricks"
     },
     {
-      "approval_state": "pending",
+      "approval_state": "approved",
       "build_id": "treehouse-camp-session-4",
       "build_name": "Treehouse Camp",
       "candidate_colour": "Green",
@@ -3828,7 +3828,7 @@
         "redistribution_allowed": true
       },
       "quantity": "1",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "visual_piece": "long green smooth tile"
     }
@@ -3844,9 +3844,9 @@
     },
     "builds": 3,
     "exact": 100,
-    "needs_review": 141,
+    "needs_review": 0,
     "probable": 41,
-    "reviewed": 0,
+    "reviewed": 141,
     "rights_approved": 141,
     "rows": 141,
     "uncertain": 0,
