@@ -7,6 +7,7 @@
         "levers"
       ],
       "capabilities": [
+        "hold",
         "lift"
       ],
       "family_id": "rescue_lift",
@@ -23,6 +24,7 @@
         "seed-rescue-lift-session-5"
       ],
       "title": "Rescue Lift",
+      "whole_build": true,
       "words": [
         "rescue"
       ]
@@ -33,9 +35,7 @@
       ],
       "capabilities": [
         "lift",
-        "pulley",
-        "roll",
-        "route"
+        "pulley"
       ],
       "family_id": "transport",
       "phrases": [
@@ -44,7 +44,11 @@
         "place to place",
         "pick up and put down",
         "pick up and place",
-        "carry something"
+        "dispose of",
+        "get rid of",
+        "take away",
+        "take out",
+        "for disposal"
       ],
       "priority": 1,
       "seeds": [
@@ -56,7 +60,14 @@
         "carry",
         "deliver",
         "convey",
-        "relocate"
+        "relocate",
+        "dispose",
+        "disposal",
+        "remove",
+        "removal",
+        "haul",
+        "dump",
+        "discard"
       ]
     },
     {
@@ -73,6 +84,8 @@
         "roll"
       ],
       "family_id": "vehicle",
+      "passenger_pickup": true,
+      "passenger_ride": true,
       "phrases": [
         "build a car",
         "build a vehicle",
@@ -84,7 +97,22 @@
         "big bus",
         "build bus",
         "bus that",
-        "a bus that"
+        "a bus that",
+        "school bus",
+        "school run",
+        "school pickup",
+        "pick up kids",
+        "pick up the kids",
+        "pick kids up",
+        "collect kids",
+        "collect the kids",
+        "drop off kids",
+        "kids from school",
+        "kids to school",
+        "children from school",
+        "children to school",
+        "pick up passengers",
+        "collect passengers"
       ],
       "priority": 2,
       "seeds": [],
@@ -97,11 +125,12 @@
       ]
     }
   ],
-  "notes": "Reviewed family routing hints. A build or seed match is a boost, not an override.",
+  "notes": "Reviewed family routing hints. Phrase, word, and capability evidence all count; a build or seed match is a boost, not an override. One shared capability alone is below the routing threshold.",
   "review_state": "reviewed",
   "schema_version": "1.0",
   "weights": {
     "build_boost": 0.16,
+    "capability": 0.35,
     "phrase": 1.0,
     "seed_boost": 0.25,
     "word": 0.6

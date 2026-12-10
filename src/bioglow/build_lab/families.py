@@ -9,6 +9,7 @@ not a hard override, so capability and text evidence can still win.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -19,9 +20,13 @@ from bioglow.build_lab.capabilities import (
     MIN_AVAILABILITY,
     MIN_SCORE,
     authored_composition_for_build,
+    best_build_match,
     build_index,
     capabilities_for_text,
+    is_passenger_pickup,
+    is_passenger_ride,
     rank_builds,
+    specific_build_match,
 )
 from bioglow.build_lab.content import (
     Composition,
@@ -38,11 +43,17 @@ FAMILIES_PATH = (
     / "game-families.json"
 )
 
+# A single shared capability is weak evidence: "pick up trash" is a hold game,
+# not automatically a crane. Two capability hits, a phrase, or a word clear the
+# bar; the threshold is intentionally data-tunable through the weights.
+MIN_FAMILY_SCORE = 0.5
+
 
 @dataclass(frozen=True)
 class FamilyWeights:
     phrase: float
     word: float
+    capability: float
     build_boost: float
     seed_boost: float
 
@@ -57,6 +68,9 @@ class GameFamily:
     builds: tuple[str, ...]
     seeds: tuple[str, ...]
     priority: int = 0
+    passenger_pickup: bool = False
+    passenger_ride: bool = False
+    whole_build: bool = False
 
 
 @dataclass(frozen=True)
@@ -91,6 +105,7 @@ def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
     weights = FamilyWeights(
         phrase=float(weights_raw.get("phrase", 1.0)),
         word=float(weights_raw.get("word", 0.6)),
+        capability=float(weights_raw.get("capability", 0.35)),
         build_boost=float(weights_raw.get("build_boost", 0.16)),
         seed_boost=float(weights_raw.get("seed_boost", 0.25)),
     )
@@ -140,6 +155,21 @@ def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
         priority = row.get("priority", 0)
         if not isinstance(priority, int):
             raise ValueError(f"family {family_id!r} priority must be an integer")
+        passenger_pickup = row.get("passenger_pickup", False)
+        if not isinstance(passenger_pickup, bool):
+            raise ValueError(
+                f"family {family_id!r} passenger_pickup must be a boolean"
+            )
+        passenger_ride = row.get("passenger_ride", False)
+        if not isinstance(passenger_ride, bool):
+            raise ValueError(
+                f"family {family_id!r} passenger_ride must be a boolean"
+            )
+        whole_build = row.get("whole_build", False)
+        if not isinstance(whole_build, bool):
+            raise ValueError(
+                f"family {family_id!r} whole_build must be a boolean"
+            )
         families.append(
             GameFamily(
                 family_id=family_id,
@@ -150,6 +180,9 @@ def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
                 builds=builds,
                 seeds=seeds,
                 priority=priority,
+                passenger_pickup=passenger_pickup,
+                passenger_ride=passenger_ride,
+                whole_build=whole_build,
             )
         )
     families.sort(key=lambda family: (family.priority, family.family_id))
@@ -157,7 +190,10 @@ def load_family_data() -> tuple[tuple[GameFamily, ...], FamilyWeights]:
 
 
 def _family_score(
-    family: GameFamily, text: str, weights: FamilyWeights
+    family: GameFamily,
+    text: str,
+    weights: FamilyWeights,
+    text_capabilities: frozenset[str] | None = None,
 ) -> tuple[float, tuple[str, ...]]:
     normalised = f" {normalise(text)} "
     words = tokens(text)
@@ -173,28 +209,82 @@ def _family_score(
         if alias and singular(alias) in words:
             score += weights.word
             matched.append(word)
+    capabilities = (
+        text_capabilities
+        if text_capabilities is not None
+        else capabilities_for_text(text)
+    )
+    for capability in sorted(family.capabilities & capabilities):
+        score += weights.capability
+        matched.append(f"capability:{capability}")
+    if family.passenger_pickup and is_passenger_pickup(text):
+        score += weights.phrase
+        matched.append("passenger_pickup")
+    if family.passenger_ride and is_passenger_ride(text):
+        score += weights.phrase
+        matched.append("passenger_ride")
     return score, tuple(matched)
 
 
-def family_for_text(text: str) -> GameFamily | None:
+def matching_families_for_text(
+    text: str,
+    inventory: InventorySnapshot | None = None,
+) -> tuple[GameFamily, ...]:
+    """Return all threshold-clearing families as evidence, not a winner."""
     families, weights = load_family_data()
+    capabilities = capabilities_for_text(text)
     scored = [
-        (_family_score(family, text, weights)[0], family)
+        (_family_score(family, text, weights, capabilities)[0], family)
         for family in families
     ]
-    positive = [(score, family) for score, family in scored if score > 0]
+    positive = [
+        (score, family)
+        for score, family in scored
+        if score >= MIN_FAMILY_SCORE
+    ]
     if not positive:
-        return None
+        return ()
     positive.sort(
         key=lambda item: (-item[0], item[1].priority, item[1].family_id)
     )
-    return positive[0][1]
+    if inventory is not None:
+        named = specific_build_match(
+            text, inventory=inventory
+        ) or best_build_match(text, inventory=inventory)
+        if (
+            named is not None
+            and named.matched_aliases
+        ):
+            # A reviewed alias such as "pick up trash" names a build directly.
+            # Exclude families that only share the verb; keep any family that
+            # explicitly owns the named build.
+            positive = [
+                (score, family)
+                for score, family in positive
+                if named.build_id in family.builds
+            ]
+    return tuple(family for _score, family in positive)
 
 
-def capabilities_for_family(text: str) -> frozenset[str]:
-    """Capability hints from the best matching family, empty when none match."""
-    family = family_for_text(text)
-    return family.capabilities if family is not None else frozenset()
+def family_for_text(
+    text: str,
+    inventory: InventorySnapshot | None = None,
+) -> GameFamily | None:
+    """Return the strongest family for legacy single-family session flows."""
+    matches = matching_families_for_text(text, inventory=inventory)
+    return matches[0] if matches else None
+
+
+def capabilities_for_family(
+    text: str,
+    inventory: InventorySnapshot | None = None,
+) -> frozenset[str]:
+    """Capability evidence from every matching family."""
+    return frozenset(
+        capability
+        for family in matching_families_for_text(text, inventory=inventory)
+        for capability in family.capabilities
+    )
 
 
 def match_family(
@@ -202,9 +292,15 @@ def match_family(
     pack: ContentPack,
     inventory: InventorySnapshot,
     session_number: int,
+    *,
+    viable_build: Callable[[str], bool] | None = None,
 ) -> FamilyMatch | None:
-    """Route a request through the family's capabilities, builds, and seeds."""
-    family = family_for_text(text)
+    """Route a request through the family's capabilities, builds, and seeds.
+
+    ``viable_build`` lets the caller reject a build that the grounding layer
+    cannot turn into steps, so the routed seed and the grounded segment agree.
+    """
+    family = family_for_text(text, inventory=inventory)
     if family is None:
         return None
     _, weights = load_family_data()
@@ -216,6 +312,8 @@ def match_family(
     best: tuple[float, Composition] | None = None
     for match in ranked:
         if match.score < MIN_SCORE or match.availability < MIN_AVAILABILITY:
+            continue
+        if viable_build is not None and not viable_build(match.build_id):
             continue
         if not (
             match.matched_capabilities

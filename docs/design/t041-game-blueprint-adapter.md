@@ -30,32 +30,50 @@ optional reasoning agent adapt the wording.
 
 ```text
 child text
-  -> family + build matcher        (reviewed builds, capability + text score)
-  -> grounded segment              (focused window or whole build + part rows)
-  -> resolver                      (inventory, Book 2 top-up, household, coach)
-  -> optional wording adaptation   (same parts, same steps, new wording)
+  -> candidate retrieval            (rank reviewed builds, no final choice)
+  -> ground each candidate           (instructions, parts, stock, shortages)
+  -> reasoning layer selects ID      (one internally consistent candidate)
+  -> optional wording adaptation     (same parts, same steps, new wording)
   -> BuildPlan
 ```
 
 - The build logic owns parts, step order, and provenance.
+- Candidate scores are retrieval hints, not a final semantic decision. The
+  reasoning layer may choose any returned candidate by its stable
+  `candidate_id`; it may not merge candidates.
 - The agent may rewrite title, summary, goal, rules, step wording, and the test.
 - The agent cannot add, remove, or reorder a step or a part.
 - The default path never calls a model.
 
 ## 3. Grounded segment
 
-`find_segment(text, inventory)` ranks the 42 reviewed builds with the existing
-capability and text scorer. A matching family can name the preferred build
-first. A preferred seed also boosts the seed's source build, so grounding picks
-the same build the router's authored composition came from. The segment finder
-then:
+`rank_grounded_games(text, inventory, learner)` ranks the reviewed builds and
+returns up to five candidates with their real instructions, page-scoped part
+rows, and resolved material requirements. It keeps the strongest three, then
+adds candidates with distinct capability evidence so one mechanism does not
+hide another. A matching family and preferred seed are
+ranking evidence, not a command to choose the first result. Each candidate has a
+stable ID derived from its build and page window. The reasoning layer compares
+the request with the returned candidate instructions and selects one ID; the
+host can pass that ID to `ground_game(..., candidate_id=...)` to retrieve that
+exact grounded candidate. It cannot silently fall back to a different candidate
+if the ID is unknown.
+
+The legacy interactive session still carries a provisional seed for its
+slot-question flow; `describe["candidate_selection"]` marks that seed as
+provisional and candidate choice as pending. The reasoning-adaptation path must
+select from the grounded candidate IDs before adapting wording, rather than
+treating that compatibility seed as the final build.
+
+The segment finder then:
 
 1. scores each instruction page against the request's capabilities and words;
 2. chooses the scope. A request that names gameplay beats — stops, passengers,
    a location — grounds the **whole build**, because the game usually needs the
    complete model. A motion or mechanism request grounds a contiguous window of
    up to five pages, bounded by section markers (`C1 —`, `C2 —`) or a
-   cover/back-cover page;
+   cover/back-cover page. A family can also declare `"whole_build": true` when
+   its game cannot work from a fragment;
 3. builds one step per page from the page instruction and verification;
 4. uses the page-scoped part rows that name a page in the window; the build's
    summary rows are the fallback only when the guide has no page-scoped rows,
@@ -67,13 +85,15 @@ then:
    provenance.
 
 `max_pages="auto"` applies the scope rule. `max_pages=5` forces a focused
-window; `max_pages=None` forces the whole build.
+window; `max_pages=None` forces the whole build. `find_segment` remains the
+convenience API for callers that intentionally want only the top-ranked result.
 
 The result is a `GameBlueprint` with `origin="build_guide"`. It is reviewed and
 `build_backed` before any adaptation happens. `ground_game` runs the segment
-finder and the resolver together, returning the segment plus the composed plan.
-The host passes that pair to the adapter, so the agent sees the real steps, the
-real parts, and every draw line and shortage.
+finder and the resolver together, returning the selected segment plus the
+composed plan. `rank_grounded_games` returns that pair for each candidate, so
+the reasoning layer sees each build's steps, exact parts, draw lines, and
+shortages before it selects a candidate.
 
 For the transport request this grounds **Levers, pages 6–10**: five instruction
 steps and fourteen catalog parts. Thirteen draw from counted stock or the
@@ -166,9 +186,9 @@ words, capabilities, preferred builds, and preferred seeds:
 
 | Family | Preferred build | Capabilities | Example phrase |
 |---|---|---|---|
-| `rescue_lift` | `weightlifter`, `levers` | `lift` | “lift broken cars” |
-| `transport` | `levers` | `lift`, `pulley`, `roll`, `route` | “from one place to another” |
-| `vehicle` | `race-car`, `go-cart`, `big-bus` | `ride`, `roll` | “build a car that…” |
+| `rescue_lift` | `weightlifter`, `levers` | `hold`, `lift` | “pick up an injured animal” |
+| `transport` | `levers` | `lift`, `pulley` | “from one place to another” |
+| `vehicle` | `race-car`, `go-cart`, `big-bus` | `ride`, `roll` | “pick up friends from their house” |
 
 The loader validates every family before routing:
 
@@ -178,32 +198,82 @@ The loader validates every family before routing:
 - every seed resolves to a composition or build case;
 - weights are positive and the table is ordered by `priority`.
 
-A preferred build or seed is a **boost**, not a hard override. The router ranks
-the builds with the family's capabilities and adds `build_boost` for a preferred
-build and `seed_boost` for a preferred seed. Capability and text evidence can
-still beat a preferred build when the request is a stronger match elsewhere. The
+Families are evidence groups, not exclusive routes. Phrase, word, and
+capability evidence scores each family independently; every family clearing the
+threshold can contribute capabilities and build boosts to candidate ranking. A
+single shared capability is weak evidence, so it does not clear the threshold
+by itself: “pick up trash” is a hold game for the Trash Monster Machine, not
+automatically a crane. The capability lexicon is deliberately broad because
+grade 2–7 children describe the same mechanism many ways (“scoop up”, “hoist”,
+“pick up” for lift; “find the way” for route).
+
+The verb is disambiguated by its object without discarding evidence. “Pick up
+trash” or “pick up a block” is a lift or hold; “pick up kids from school” keeps
+that lift/hold reading and also adds ride, because a passenger noun follows the
+collection verb. The engine reports the components; the UI reasoning agent
+decides which grounded build fits and which of its steps support the game. A
+family phrase such as `school bus` or
+`kids from school`, plus the build alias on the bus, supplies the stronger
+routing evidence so a school run lands on the bus build rather than the
+weightlifter.
+
+A family can also declare `"passenger_pickup": true`. The vehicle family does:
+any collection verb followed by a person noun then counts as phrase-strength
+evidence, so “pick up friends from their house” reaches the bus without needing
+a reviewed phrase for every relationship or building. The joined spelling
+“pickup” is read the same way. The flag is data; the loader rejects a
+non-boolean value.
+
+The vehicle family also declares `"passenger_ride": true`. A give, offer, or
+take verb plus a passenger noun and “ride” counts as phrase-strength evidence,
+so “give my friend a ride to school” reaches the bus without a destination
+phrase. An amusement ride — “ride on a carousel” — is excluded, so the spin
+build keeps that request. The flag is data and is validated as a boolean.
+
+The Rescue Lift family declares both `hold` and `lift`, matching its Weightlifter
+build. “Pick up an injured animal” therefore contributes two independent
+capability components, clears the family threshold, and needs no phrase for
+“injured animal”. The family also declares `"whole_build": true`: a rescue game
+needs the full lifting mechanism, not only a foundation fragment. This is a
+scope flag, not a synonym list. The loader validates it as a boolean.
+
+The candidate set only includes builds the grounding layer can turn into steps.
+A build with no readable page records, such as the step-level Bobsled pages, is
+skipped rather than exposed as a candidate with no usable instructions.
+
+A preferred build or seed is a **boost**, not a hard override. Candidate
+retrieval combines the capabilities and boosts from all threshold-clearing
+families. Capability and text evidence can still rank another build higher. The
 weights are data:
 
 ```json
 {
   "phrase": 1.0,
   "word": 0.6,
+  "capability": 0.35,
   "build_boost": 0.16,
   "seed_boost": 0.25
 }
 ```
 
-Families run before the loose pattern aliases. That is why “build a car that can
-move front and backwards” reaches the race-car chassis instead of the `car`
-alias for Rescue Lift, and why “lift broken cars” stays a rescue game rather
-than becoming a vehicle build. The `vehicle` family declares several builds and
-no fixed seed, so the capability matcher chooses the bus for a bus request and
-the race car for a car request.
+Family evidence supplements candidate retrieval; it does not remove other
+grounded candidates. That lets “build a car that can move front and backwards”
+surface the race-car chassis while still exposing alternatives, and lets the
+reasoning layer compare the instructions before choosing. The `vehicle` family
+declares several builds and no fixed seed; build-specific evidence ranks the bus
+for bus requests and the race car for car requests.
 
 The table is approved and reviewed. Adding a family is a data edit; no Python
 change is needed. A family with no reviewed build is the
 signal for a new build guide or a coach-authored blueprint, not for a model to
 guess parts.
+
+A disposal request — “pick up dead animals for disposal” — combines the `lift`
+capability with the transport word `disposal`, so it routes to Crane Lever. The
+topic noun “animal” cannot hijack it back to Animal Alarm. Removing the disposal
+word leaves a lift request, which stays with Rescue Lift. In the same way, “pick
+up trash” keeps the Trash Monster Machine because the `hold` alias is explicit
+and one shared lift capability is not enough to claim a transport family.
 
 ## 9. Zero-model-call proof
 
@@ -225,6 +295,6 @@ guess parts.
 5. The resolver, allocations, top-up, household fallback, and ask-coach path are
    shared with authored plans.
 6. A blueprint or adaptation cannot invent stock.
-7. A gameplay request may ground the whole build; a motion request grounds a
-   focused window.
+7. A gameplay request or a `whole_build` family may ground the whole build; a
+   motion request grounds a focused window.
 8. The default path makes no model call.

@@ -97,7 +97,10 @@ A `novel` result is not guessed from a hardcoded frame. `capabilities.py`
 indexes every authored supplement build by a reviewed function profile and by
 its parts and availability, then ranks builds for the free text. The closest
 build that maps to an existing composition becomes the frame; the result records
-`nearest_build_id`, `nearest_build_title`, and `nearest_build_score`. A named
+`nearest_build_id`, `nearest_build_title`, and `nearest_build_score`. It also
+returns a `ranking` of the grounded component segments — build ID, pages,
+capabilities, and stable step IDs — so the UI reasoning agent can see how each
+candidate build would use the request. A named
 build with no authored composition is wrapped as a `build_case`: the source
 pages and part rows become the plan, and the final source verification becomes
 the test. Capabilities are a finite function vocabulary, not a synonym per game
@@ -342,10 +345,18 @@ while the coach can see what changed.
   label such as `3022 or 3023` is rejected, not guessed.
 - The segment finder is deterministic: capability and text score, a reviewed
   family, page scores, and a contiguous window. A preferred seed boosts its
-  source build, so the grounded build matches the routed seed.
-- Families are data in `data/ontology/game-families.json`. A preferred build or
-  seed is a score boost, not an override; capability and text evidence can still
-  win.
+  source build, so the grounded build matches the routed seed. Routing skips a
+  build with no readable page records, so the seed it names is one grounding can
+  honour.
+- Families are data in `data/ontology/game-families.json`. Phrases, words, and
+  capability overlap all contribute. A single shared capability is below the
+  routing threshold, and a preferred build or seed is a score boost, not an
+  override; capability and text evidence can still win. A family may declare
+  `whole_build` when its game needs the complete model rather than a focused
+  fragment.
+- The capability lexicon is intentionally rich for grade 2-7 language. It stays
+  a finite, reviewed function vocabulary; it is not a model-generated synonym
+  list.
 - A part row's `confidence_band` survives grounding. A `below_threshold` part is
   not an automatic direct match, so the resolver asks the coach.
 - The adaptation validator requires the same step IDs in the same order.

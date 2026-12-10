@@ -9,7 +9,7 @@ adapt: the agent rewrites wording, but the parts and steps are already real.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 from bioglow.build_lab.blueprint import (
@@ -40,8 +40,8 @@ from bioglow.build_lab.content import (
 )
 from bioglow.build_lab.families import (
     capabilities_for_family,
-    family_for_text,
     load_family_data,
+    matching_families_for_text,
 )
 from bioglow.build_lab.recipe import page_provenance, row_pages, row_quantity
 from bioglow.build_lab.types import BuildPlan, InventorySnapshot, LearnerProfile
@@ -117,6 +117,7 @@ class SegmentMatch:
     pages: tuple[int, ...]
     score: float
     matched_capabilities: tuple[str, ...]
+    matched_families: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -248,6 +249,14 @@ def _window(
     return tuple(window)
 
 
+def is_groundable_build(build_id: str) -> bool:
+    """True when a build has page records the segment cutter can read."""
+    try:
+        return bool(_build_pages(build_id))
+    except StopIteration:
+        return False
+
+
 def _build_pages(build_id: str) -> list[tuple[int, dict[str, Any]]]:
     build = next(
         item
@@ -365,58 +374,72 @@ def _segment_steps(
     return tuple(steps)
 
 
-def find_segment(
+def rank_segments(
     text: str,
     inventory: InventorySnapshot,
     *,
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
-    top_builds: int = 3,
-) -> SegmentMatch | None:
-    """Find and ground the closest build segment for a description.
+    limit: int = 5,
+) -> tuple[SegmentMatch, ...]:
+    """Rank the closest reviewed build segments, best first.
 
     ``auto`` uses the whole build when the request names gameplay beats such as
-    stops, passengers, or a location, and a focused window otherwise.
+    stops, passengers, or a location, or when the routed family declares that
+    its game needs the whole model. Otherwise it uses a focused window. Every
+    returned segment is already grounded in real part rows; the caller decides
+    which one becomes the game.
     """
-    if max_pages == "auto":
-        max_pages = (
-            None
-            if tokens(text) & _GAMEPLAY_WORDS
-            else 5
-        )
+    families = matching_families_for_text(text, inventory=inventory)
+    gameplay_scope = bool(tokens(text) & _GAMEPLAY_WORDS)
     query_tokens = frozenset(
         token for token in tokens(text) if token not in _STOPWORDS
     )
-    query_capabilities = (
-        capabilities_for_text(text) | capabilities_for_family(text)
+    query_capabilities = capabilities_for_text(text) | capabilities_for_family(
+        text, inventory=inventory
     )
     ranked = rank_builds(
         text,
         inventory=inventory,
         capabilities=query_capabilities,
     )
-    family = family_for_text(text)
-    if family is not None:
+    boosts: dict[str, float] = {}
+    family_ids_by_build: dict[str, list[str]] = {}
+    whole_build_ids: set[str] = set()
+    if families:
         _, weights = load_family_data()
         pack = default_content_pack()
-        boosts: dict[str, float] = {}
-        for build_id in family.builds:
-            boosts[build_id] = boosts.get(build_id, 0.0) + weights.build_boost
-        for seed_id in family.seeds:
-            composition = resolve_composition(pack, seed_id, session_number)
-            if composition is None:
-                continue
-            source = source_build_id(composition)
-            if source:
-                boosts[source] = boosts.get(source, 0.0) + weights.seed_boost
-        scored = [
-            (match.score + boosts.get(match.build_id, 0.0), match)
-            for match in ranked
-        ]
+        for family in families:
+            for build_id in family.builds:
+                boosts[build_id] = (
+                    boosts.get(build_id, 0.0) + weights.build_boost
+                )
+                family_ids_by_build.setdefault(build_id, []).append(
+                    family.family_id
+                )
+                if family.whole_build:
+                    whole_build_ids.add(build_id)
+            for seed_id in family.seeds:
+                composition = resolve_composition(pack, seed_id, session_number)
+                if composition is None:
+                    continue
+                source = source_build_id(composition)
+                if source:
+                    boosts[source] = (
+                        boosts.get(source, 0.0) + weights.seed_boost
+                    )
+                    family_ids_by_build.setdefault(source, []).append(
+                        family.family_id
+                    )
+                    if family.whole_build:
+                        whole_build_ids.add(source)
         ranked = tuple(
             match
             for _, match in sorted(
-                scored,
+                (
+                    (match.score + boosts.get(match.build_id, 0.0), match)
+                    for match in ranked
+                ),
                 key=lambda item: (
                     -item[0],
                     len(item[1].missing_parts),
@@ -424,8 +447,8 @@ def find_segment(
                 ),
             )
         )
-    candidates = ranked[:top_builds]
-    for match in candidates:
+    segments: list[SegmentMatch] = []
+    for match in ranked:
         if match.score < MIN_SCORE or match.availability < MIN_AVAILABILITY:
             continue
         if not (
@@ -434,16 +457,77 @@ def find_segment(
             or match.text_score > 0
         ):
             continue
+        if max_pages == "auto":
+            candidate_max_pages = (
+                None
+                if gameplay_scope or match.build_id in whole_build_ids
+                else 5
+            )
+        else:
+            candidate_max_pages = max_pages
         segment = _segment_for_match(
-            match,
+            replace(
+                match,
+                score=match.score + boosts.get(match.build_id, 0.0),
+            ),
             query_tokens,
             query_capabilities,
             session_number,
-            max_pages,
+            candidate_max_pages,
         )
         if segment is not None:
-            return segment
-    return None
+            segments.append(
+                replace(
+                    segment,
+                    matched_families=tuple(
+                        dict.fromkeys(
+                            family_ids_by_build.get(match.build_id, ())
+                        )
+                    ),
+                )
+            )
+    if limit <= 3 or len(segments) <= 3:
+        return tuple(segments[:limit])
+
+    # Keep the strongest matches first, then include a few candidates with
+    # different capability evidence. This lets the reasoning layer
+    # compare a vehicle ride with an amusement ride instead of seeing only
+    # near-duplicate vehicles.
+    selected = segments[:3]
+    signatures = {segment.matched_capabilities for segment in selected}
+    remaining = segments[3:]
+    for segment in remaining:
+        signature = segment.matched_capabilities
+        if signature in signatures:
+            continue
+        selected.append(segment)
+        signatures.add(signature)
+        if len(selected) >= limit:
+            break
+    if len(selected) < limit:
+        selected.extend(
+            segment for segment in remaining if segment not in selected
+        )
+    return tuple(selected[:limit])
+
+
+def find_segment(
+    text: str,
+    inventory: InventorySnapshot,
+    *,
+    session_number: int = 5,
+    max_pages: int | None | Literal["auto"] = "auto",
+    top_builds: int = 3,
+) -> SegmentMatch | None:
+    """Find and ground the closest build segment for a description."""
+    segments = rank_segments(
+        text,
+        inventory,
+        session_number=session_number,
+        max_pages=max_pages,
+        limit=top_builds,
+    )
+    return segments[0] if segments else None
 
 
 def _segment_for_match(
@@ -523,22 +607,58 @@ def ground_game(
     *,
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
-    top_builds: int = 3,
+    top_builds: int = 5,
+    candidate_id: str | None = None,
 ) -> GroundedGame | None:
-    """Find a segment and resolve its parts in one deterministic step."""
-    segment = find_segment(
+    """Ground the best candidate, or a previously surfaced candidate ID."""
+    candidates = rank_grounded_games(
+        text,
+        inventory,
+        child,
+        session_number=session_number,
+        max_pages=max_pages,
+        limit=top_builds,
+    )
+    if candidate_id is not None:
+        return next(
+            (candidate for candidate in candidates
+             if candidate.segment.blueprint.blueprint_id == candidate_id),
+            None,
+        )
+    return candidates[0] if candidates else None
+
+
+def rank_grounded_games(
+    text: str,
+    inventory: InventorySnapshot,
+    child: LearnerProfile,
+    *,
+    session_number: int = 5,
+    max_pages: int | None | Literal["auto"] = "auto",
+    limit: int = 5,
+) -> tuple[GroundedGame, ...]:
+    """Return ranked candidates with real steps, parts, and resolved stock.
+
+    Candidate order is a retrieval hint, not a final choice. The reasoning
+    layer may select one of these candidate IDs; each candidate remains
+    internally consistent and is never merged with another build.
+    """
+    segments = rank_segments(
         text,
         inventory,
         session_number=session_number,
         max_pages=max_pages,
-        top_builds=top_builds,
+        limit=limit,
     )
-    if segment is None:
-        return None
-    plan = compose_blueprint(
-        segment.blueprint,
-        inventory,
-        child,
-        draft=blueprint_draft(segment.blueprint, inventory),
+    return tuple(
+        GroundedGame(
+            segment=segment,
+            plan=compose_blueprint(
+                segment.blueprint,
+                inventory,
+                child,
+                draft=blueprint_draft(segment.blueprint, inventory),
+            ),
+        )
+        for segment in segments
     )
-    return GroundedGame(segment=segment, plan=plan)

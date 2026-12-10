@@ -36,6 +36,7 @@ from bioglow.build_lab.capabilities import (  # noqa: E402
     best_build_match,
     build_index,
     capabilities_for_text,
+    is_passenger_ride,
     nearest_composition,
     preferred_build_match,
     rank_builds,
@@ -674,6 +675,57 @@ class CorpusIndexTests(unittest.TestCase):
         self.assertLessEqual(
             {"ride", "spin"},
             capabilities_for_text("a game about a ferris wheel"),
+        )
+
+    def test_capabilities_use_everyday_grade_school_phrasing(self) -> None:
+        cases = {
+            "scoop up the blocks": "lift",
+            "grab the block with a claw": "hold",
+            "find the way out of a maze": "route",
+            "spin the turntable": "spin",
+            "ride the school bus": "ride",
+            "roll down the ramp": "roll",
+            "throw at the target": "aim",
+            "catapult a ball": "launch",
+            "pass the baton in a relay": "pass",
+            "build a strong bridge": "support",
+            "turn the gears": "gear",
+            "pull the rope over a pulley": "pulley",
+            "a light sensor alarm": "sense",
+        }
+        for text, capability in cases.items():
+            with self.subTest(text=text):
+                self.assertIn(capability, capabilities_for_text(text))
+
+    def test_passenger_pickup_adds_ride_evidence(self) -> None:
+        school_run = capabilities_for_text(
+            "I need a game to pick up kids from school"
+        )
+        self.assertIn("ride", school_run)
+        # The lift/hold reading stays available as component evidence for the
+        # reasoning agent; it is not overwritten by the passenger reading.
+        self.assertLessEqual({"hold", "lift"}, school_run)
+        # A non-passenger object keeps its existing lift-only reading.
+        self.assertLessEqual(
+            {"hold", "lift"}, capabilities_for_text("pick up trash")
+        )
+        self.assertNotIn("ride", capabilities_for_text("pick up trash"))
+        self.assertNotIn(
+            "ride",
+            capabilities_for_text("pick up dead animals for disposal"),
+        )
+        # Children often write the verb as one word.
+        joined = capabilities_for_text("I game to pickup my friends")
+        self.assertIn("ride", joined)
+        self.assertLessEqual({"hold", "lift"}, joined)
+
+    def test_passenger_ride_is_not_an_amusement_ride(self) -> None:
+        self.assertTrue(
+            is_passenger_ride("give my friend a ride to school")
+        )
+        self.assertTrue(is_passenger_ride("give my friend a ride"))
+        self.assertFalse(
+            is_passenger_ride("give my friend a ride on a carousel")
         )
 
     def test_rank_builds_prefers_the_matching_corpus_build(self) -> None:

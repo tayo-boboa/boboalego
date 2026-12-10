@@ -27,6 +27,8 @@ from bioglow.build_lab.segments import (
     SegmentMatch,
     find_segment,
     ground_game,
+    rank_grounded_games,
+    rank_segments,
 )
 from bioglow.build_lab.session import apply_action, start_session
 from bioglow.build_lab.text import (
@@ -90,6 +92,8 @@ __all__ = [
     "explain",
     "find_segment",
     "ground_game",
+    "rank_grounded_games",
+    "rank_segments",
     "render_child",
     "render_coach",
     "start_session",

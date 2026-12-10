@@ -308,6 +308,35 @@ the coach. A small set of reviewed build phrases — for example `spot who` for
 Detecting Motion — also counts as evidence. These are build-level aliases, not a
 general synonym table.
 
+`describe` also returns a `ranking` list from the same grounded segment finder.
+Each entry carries the build ID and title, its effective score (including family
+boost), the grounded page window, the capabilities that build actually offers,
+and the grounded steps with their stable step IDs. The top entry normally
+matches the chosen seed; the rest are component context for the UI reasoning
+agent, so it can see how another build would use the request rather than
+inventing a plan.
+
+```json
+{
+  "ranking": [
+    {
+      "build_id": "levers",
+      "title": "Crane Lever",
+      "score": 0.779,
+      "pages": [6, 7, 8, 9, 10],
+      "matched_capabilities": ["lift"],
+      "steps": [
+        {
+          "step_id": "levers#p006-step",
+          "instruction": "Turn each short Technic beam ...",
+          "verification": "Both uprights are parallel ..."
+        }
+      ]
+    }
+  ]
+}
+```
+
 When the text names a build that has no authored composition, the engine uses
 that build's own **build case**: the `build_case` pattern wraps the source pages
 and part rows in the normal four-turn shape and uses the final source

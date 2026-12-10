@@ -25,6 +25,10 @@ from bioglow.build_lab.content import (
 )
 from bioglow.build_lab.families import FamilyMatch, match_family
 from bioglow.build_lab.matching import describe_text
+from bioglow.build_lab.segments import (
+    is_groundable_build,
+    rank_grounded_games,
+)
 from bioglow.build_lab.types import (
     AGE_BAND_CHOICES,
     AGE_BAND_TURNS,
@@ -240,6 +244,95 @@ def _family_describe(
 
 
 def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLabSession:
+    described = _describe_decision(session, text, pack)
+    if described.describe is None:
+        return described
+    mapping = dict(described.describe)
+    grounded_candidates = rank_grounded_games(
+        text,
+        session.request.inventory,
+        session.request.learner,
+        session_number=session.request.session_number,
+        limit=5,
+    )
+    mapping["ranking"] = [
+        {
+            "candidate_id": game.segment.blueprint.blueprint_id,
+            "build_id": game.segment.build_id,
+            "title": game.segment.build_title,
+            "score": round(game.segment.score, 3),
+            "pages": list(game.segment.pages),
+            "matched_capabilities": list(
+                game.segment.matched_capabilities
+            ),
+            "matched_families": list(game.segment.matched_families),
+            "summary": game.segment.blueprint.summary,
+            "goal": game.segment.blueprint.goal,
+            "rules": list(game.segment.blueprint.rules),
+            "parts": [
+                {
+                    "part_id": part.part_id,
+                    "name": part.name,
+                    "quantity": part.quantity,
+                    "color": part.color,
+                    "role": part.role,
+                    "confidence_band": part.confidence_band,
+                }
+                for part in game.segment.blueprint.parts
+            ],
+            "steps": [
+                {
+                    "step_id": step.step_id,
+                    "instruction": step.instruction,
+                    "verification": step.verification,
+                }
+                for step in game.segment.blueprint.steps
+            ],
+            "test_instruction": game.segment.blueprint.test_instruction,
+            "test_verification": game.segment.blueprint.test_verification,
+            "requirements": [
+                {
+                    "requirement_id": requirement.requirement_id,
+                    "part_id": requirement.part_id,
+                    "label": requirement.label,
+                    "quantity": requirement.quantity,
+                    "chosen_candidate_id": requirement.chosen_candidate_id,
+                    "draw_line": requirement.draw_line,
+                    "missing": requirement.missing,
+                    "candidates": [
+                        {
+                            "candidate_id": candidate.candidate_id,
+                            "kind": candidate.kind,
+                            "label": candidate.label,
+                            "part_id": candidate.part_id,
+                            "tier": candidate.tier,
+                            "quantity_available": candidate.quantity_available,
+                            "quantity_unit": candidate.quantity_unit,
+                            "stock_basis": candidate.stock_basis,
+                            "confidence_band": candidate.confidence_band,
+                            "blocked_reason": candidate.blocked_reason,
+                        }
+                        for candidate in requirement.candidates
+                    ],
+                }
+                for requirement in game.plan.requirements
+            ],
+        }
+        for game in grounded_candidates
+    ]
+    mapping["candidate_selection"] = {
+        "status": "pending",
+        "owner": "reasoning_layer",
+        "select_by": "candidate_id",
+        "must_not_merge_candidates": True,
+        "provisional_session_seed_id": described.draft.seed_id,
+    }
+    return replace(described, describe=mapping)
+
+
+def _describe_decision(
+    session: BuildLabSession, text: str, pack: ContentPack
+) -> BuildLabSession:
     specific = specific_build_match(
         text, inventory=session.request.inventory
     )
@@ -255,6 +348,7 @@ def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLa
             pack,
             session.request.inventory,
             session.request.session_number,
+            viable_build=is_groundable_build,
         )
         if family is not None:
             by_family = _family_describe(session, text, pack, family)

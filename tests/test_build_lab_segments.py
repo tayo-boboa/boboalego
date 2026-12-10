@@ -15,6 +15,8 @@ from bioglow.build_lab import (
     compose_blueprint,
     find_segment,
     ground_game,
+    rank_grounded_games,
+    rank_segments,
     validate_adaptation,
 )
 from bioglow.build_lab.content import inventory_from_availability
@@ -135,6 +137,109 @@ class SegmentGroundingTests(unittest.TestCase):
         )
         self.assertIsNone(coach.chosen_candidate_id)
 
+    def test_school_pickup_grounds_on_the_bus(self) -> None:
+        # "pick up" here means collect passengers, not lift an object.
+        segment = segment_for("I need a game to pick up kids from school")
+        self.assertEqual(segment.build_id, "big-bus")
+        self.assertIn("ride", segment.matched_capabilities)
+
+    def test_school_ride_grounds_on_the_bus(self) -> None:
+        text = "game to give my friend a ride to school"
+        segment = segment_for(text)
+        self.assertEqual(segment.build_id, "big-bus")
+        self.assertIn("ride", segment.matched_capabilities)
+        grounded = ground_game(
+            text, inventory_from_availability(), child()
+        )
+        assert grounded is not None
+        self.assertEqual(grounded.plan.title, "Big Bus")
+        self.assertTrue(
+            all((item.missing or 0) == 0 for item in grounded.plan.requirements)
+        )
+
+    def test_reasoning_layer_can_select_a_ranked_grounded_candidate(self) -> None:
+        text = "game to give my friend a ride to school"
+        candidates = rank_grounded_games(
+            text, inventory_from_availability(), child()
+        )
+        self.assertGreaterEqual(len(candidates), 2)
+        self.assertEqual(candidates[0].segment.build_id, "big-bus")
+        alternate = candidates[1]
+        selected = ground_game(
+            text,
+            inventory_from_availability(),
+            child(),
+            candidate_id=alternate.segment.blueprint.blueprint_id,
+        )
+        assert selected is not None
+        self.assertEqual(
+            selected.segment.blueprint.blueprint_id,
+            alternate.segment.blueprint.blueprint_id,
+        )
+        self.assertEqual(selected.plan.requirements, alternate.plan.requirements)
+
+    def test_candidate_set_includes_a_distinct_ride_mechanism(self) -> None:
+        candidates = rank_grounded_games(
+            "give my friend a ride",
+            inventory_from_availability(),
+            child(),
+        )
+        build_ids = {candidate.segment.build_id for candidate in candidates}
+        self.assertIn("big-bus", build_ids)
+        self.assertIn("twirling-teacups", build_ids)
+        carousel = next(
+            candidate
+            for candidate in candidates
+            if candidate.segment.build_id == "twirling-teacups"
+        )
+        selected = ground_game(
+            "give my friend a ride",
+            inventory_from_availability(),
+            child(),
+            candidate_id=carousel.segment.blueprint.blueprint_id,
+        )
+        assert selected is not None
+        self.assertEqual(selected.segment.build_id, "twirling-teacups")
+
+    def test_rescue_game_grounds_on_the_whole_lift_build(self) -> None:
+        # The rescue family declares whole_build because the game needs the
+        # complete lifting mechanism, not only the foundation window.
+        for text in (
+            "I need a game to rescue an injured animal",
+            "I need a game to pick up injured animal",
+        ):
+            with self.subTest(text=text):
+                segment = segment_for(text)
+                self.assertEqual(segment.build_id, "weightlifter")
+                self.assertEqual(segment.pages, tuple(range(68, 88)))
+                self.assertEqual(len(segment.blueprint.steps), 20)
+                grounded = ground_game(
+                    text, inventory_from_availability(), child()
+                )
+                assert grounded is not None
+                self.assertEqual(grounded.plan.title, "Weightlifter")
+                self.assertEqual(
+                    len(grounded.plan.requirements),
+                    len(segment.blueprint.parts),
+                )
+                self.assertTrue(
+                    all(
+                        (item.missing or 0) == 0
+                        for item in grounded.plan.requirements
+                    )
+                )
+
+    def test_rank_segments_returns_grounded_candidates_in_order(self) -> None:
+        segments = rank_segments(
+            "I need a game to pick up dead animals for disposal",
+            inventory_from_availability(),
+        )
+        self.assertEqual(segments[0].build_id, "weightlifter")
+        self.assertIn("levers", {segment.build_id for segment in segments})
+        self.assertTrue(
+            all(segment.blueprint.steps for segment in segments)
+        )
+
     def test_car_request_grounds_on_the_race_car_chassis(self) -> None:
         segment = segment_for(
             "I need a game to build a car that can move front and backwards"
@@ -182,6 +287,36 @@ class SegmentGroundingTests(unittest.TestCase):
         self.assertTrue(
             all((item.missing or 0) == 0 for item in plan.requirements)
         )
+
+    def test_pick_up_for_disposal_grounds_on_the_lever_build(self) -> None:
+        # "pick up" is a lift; the disposal wording is transport. The topic
+        # noun "animal" must not win over the gameplay evidence.
+        text = "I need a game to pick up dead animals for disposal"
+        candidates = rank_grounded_games(
+            text, inventory_from_availability(), child()
+        )
+        lever_candidate = next(
+            candidate
+            for candidate in candidates
+            if candidate.segment.build_id == "levers"
+        )
+        segment = lever_candidate.segment
+        self.assertEqual(segment.build_id, "levers")
+        self.assertIn("lift", segment.matched_capabilities)
+        grounded = ground_game(
+            text,
+            inventory_from_availability(),
+            child(),
+            candidate_id=segment.blueprint.blueprint_id,
+        )
+        assert grounded is not None
+        self.assertEqual(grounded.plan.title, "Levers")
+        gaps = [
+            item.part_id
+            for item in grounded.plan.requirements
+            if item.missing
+        ]
+        self.assertEqual(gaps, ["4032a"])
 
     def test_vet_transport_request_grounds_on_the_routed_lever_build(self) -> None:
         # The family routes this to the Crane Lever seed, whose source build is
