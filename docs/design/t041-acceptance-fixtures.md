@@ -180,7 +180,7 @@ branch is not the source of truth.
 A 3-turn, 2-choice variant of the same body. It proves:
 
 - the Sprout turn count and choice count;
-- one step shown at a time;
+- every step delivered; the UI agent paces disclosure;
 - audio on by default;
 - no tools, with coach pre-cut copy;
 - the same plan facts rendered at Sprout.

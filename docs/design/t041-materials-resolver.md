@@ -109,8 +109,8 @@ Rules:
 - The default snapshot also folds the BIOGLOW Book 2 crosswalk into
   `set_45833`, netting out `main_inventory` so the same physical set is counted
   once. `set_45833` is the fourth stock tier, consulted last, and its substitute
-  targets are available to every build. The tier is listed in
-  `unreviewed_tiers` until the crosswalk is human-verified.
+  targets are available to every build. The crosswalk is approved, so the tier
+  is not listed in `unreviewed_tiers`.
 - A club snapshot can replace the default without changing the algorithm.
 - The snapshot itself is retained by the caller under `snapshot_id`; the plan
   stores only the ID and source, plus the resolved allocations.

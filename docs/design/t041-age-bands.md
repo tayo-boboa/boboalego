@@ -43,7 +43,7 @@ records the band it was generated for so choices and wording stay reproducible.
 | Reading | Short text + audio on by default | Text + vocabulary list + audio | Text + rationale + audio |
 | Choices per turn | 2 | 3 | 3 authored + 1 open slot |
 | Turns | 3 | 4 | 5 |
-| Steps shown at once | 1 | 3 | Full phase |
+| Steps delivered | All | All | All (UI agent paces) |
 | Tools | None; coach pre-cuts | Scissors, tape, glue stick | + low-temp glue gun, supervised |
 | Placement shown | Hidden | Relative prose | Full grid values |
 | Safety display | Icon + coach line + spoken | Text + icon | Text + mitigation |
@@ -71,8 +71,9 @@ calls a model.
    Innovator gets the term in place, with a one-line reason.
 4. **Choice pruning.** Keep the first *n* authored choices by authored order.
    The pruned IDs are recorded in `choice_path`, so the plan replays.
-5. **Detail gating.** Sprout sees one step; Builder sees three; Innovator sees
-   the whole phase, with sub-builds expanded.
+5. **Step delivery.** Every band receives the full step list. Pacing and
+   progressive disclosure belong to the interactive UI agent, not the engine, so
+   `render_child` never drops a step.
 6. **Tool substitution.** A step that needs a tool above the band floor is
    replaced by its pre-cut or coach-assisted variant, or hidden with a
    diagnostic. It is never shown as "ask an adult to do this for you" at Sprout

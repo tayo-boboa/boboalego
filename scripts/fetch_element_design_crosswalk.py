@@ -176,6 +176,9 @@ def main() -> int:
         entry["elements"] += 1
         if row["colour"] and row["colour"] not in entry["colours"]:
             entry["colours"].append(row["colour"])
+    # Fresh lookups start unreviewed. The checked-in artifact
+    # (data/ontology/book2-element-crosswalk.json) carries the owner sign-off
+    # from 2026-12-10; rerunning this script requires re-approval.
     document = {
         "schema_version": "1.0",
         "artifact_id": "book2-element-crosswalk",

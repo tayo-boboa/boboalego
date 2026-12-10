@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,7 @@ from bioglow.build_lab.types import (
     EvidenceTier,
     InventorySnapshot,
     Placement,
+    Provenance,
     Suggestion,
 )
 
@@ -66,6 +68,32 @@ class RoleFiller:
 
 
 @dataclass(frozen=True)
+class InlinePart:
+    """A part row supplied by a blueprint instead of a build guide."""
+
+    part_id: str
+    name: str
+    quantity: int
+    role: str = "part"
+    color: str | None = None
+    color_critical: bool = False
+    confidence_band: str | None = "answer"
+    provenance: tuple[Provenance, ...] = ()
+
+
+@dataclass(frozen=True)
+class InlineStep:
+    """A build step supplied by a blueprint instead of a page record."""
+
+    step_id: str
+    instruction: str
+    verification: str
+    requirement_roles: tuple[str, ...] = ()
+    placement: Placement | None = None
+    provenance: tuple[Provenance, ...] = ()
+
+
+@dataclass(frozen=True)
 class Composition:
     """An authored pattern x kit x theme x twist recipe.
 
@@ -100,6 +128,10 @@ class Composition:
     prompt_coach_note: str | None = None
     include_test_step: bool = True
     include_build_parts: bool = False
+    inline_parts: tuple[InlinePart, ...] = ()
+    inline_steps: tuple[InlineStep, ...] = ()
+    inline_test: InlineStep | None = None
+    review_state: str = "reviewed"
 
     def to_seed(self) -> Seed:
         return Seed(
@@ -296,7 +328,6 @@ def inventory_from_availability() -> InventorySnapshot:
         snapshot_id="curriculum-baseline-2026-12-07",
         source="curriculum_baseline",
         tiers=tiers,
-        unreviewed_tiers=("set_45833",) if tiers["set_45833"] else (),
     )
 
 
@@ -313,7 +344,6 @@ def inventory_from_book2() -> InventorySnapshot:
         snapshot_id="book2-crosswalk-45833",
         source="book2_crosswalk",
         tiers={"set_45833": _book2_parts()},
-        unreviewed_tiers=("set_45833",),
     )
 
 
@@ -335,6 +365,36 @@ def inventory_subset(parts: tuple[str, ...] | None = None) -> InventorySnapshot:
             tier for tier in snapshot.unreviewed_tiers if tiers.get(tier)
         ),
     )
+
+
+@cache
+def known_design_ids() -> frozenset[str]:
+    """Every design ID the reviewed artifacts already name.
+
+    A blueprint may only use one of these IDs; the set is the union of the
+    availability artifact, build part rows, the Book 2 crosswalk, and both ends
+    of every reviewed substitution edge.
+    """
+    ids: set[str] = set()
+    for row in load_availability().get("rows", []):
+        part_id = str(row.get("part_id") or "")
+        if part_id:
+            ids.add(part_id)
+    for row in load_parts().get("rows", []):
+        part_id = str(row.get("candidate_design_id") or "")
+        if part_id and not part_id.startswith("not in "):
+            ids.add(part_id)
+    for row in load_crosswalk().get("rows", []):
+        part_id = str(row.get("design_id") or "")
+        if part_id:
+            ids.add(part_id)
+    for edge in load_edges().get("edges", []):
+        for key in ("from_part_id", "to_part_id"):
+            part_id = str(edge.get(key) or "")
+            if part_id:
+                ids.add(part_id)
+    ids.discard("")
+    return frozenset(ids)
 
 
 def colour_index() -> dict[str, frozenset[str]]:

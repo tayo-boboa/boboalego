@@ -6,6 +6,7 @@ from dataclasses import replace
 
 from bioglow.build_lab.build_case import (
     composition_for_build,
+    resolve_composition,
     resolve_slots,
 )
 from bioglow.build_lab.capabilities import (
@@ -22,6 +23,7 @@ from bioglow.build_lab.content import (
     default_content_pack,
     suggestions,
 )
+from bioglow.build_lab.families import FamilyMatch, match_family
 from bioglow.build_lab.matching import describe_text
 from bioglow.build_lab.types import (
     AGE_BAND_CHOICES,
@@ -203,6 +205,40 @@ def _specific_describe(
     return replace(chosen, describe=mapping, extend_text=fallback_text)
 
 
+def _family_describe(
+    session: BuildLabSession,
+    text: str,
+    pack: ContentPack,
+    family: FamilyMatch,
+) -> BuildLabSession | None:
+    composition = resolve_composition(
+        pack, family.seed_id, session.request.session_number
+    )
+    if composition is None:
+        return None
+    seed = composition.to_seed()
+    chosen = _choose(session, seed, pack)
+    mapping: dict[str, object] = {
+        "status": "matched",
+        "text": text,
+        "pattern_id": seed.pattern_id,
+        "seed_id": seed.seed_id,
+        "nearest_pattern_id": seed.pattern_id,
+        "score": 1.0,
+        "matches": [
+            {
+                "pattern_id": seed.pattern_id,
+                "title": family.composition_title,
+                "score": 1.0,
+                "matched": list(family.matched),
+            }
+        ],
+        "coach_question": None,
+        "family_id": family.family_id,
+    }
+    return replace(chosen, describe=mapping, extend_text=None)
+
+
 def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLabSession:
     specific = specific_build_match(
         text, inventory=session.request.inventory
@@ -213,6 +249,17 @@ def _describe(session: BuildLabSession, text: str, pack: ContentPack) -> BuildLa
         by_name = _specific_describe(session, text, pack, specific)
         if by_name is not None:
             return by_name
+    if specific is None:
+        family = match_family(
+            text,
+            pack,
+            session.request.inventory,
+            session.request.session_number,
+        )
+        if family is not None:
+            by_family = _family_describe(session, text, pack, family)
+            if by_family is not None:
+                return by_family
     result = describe_text(text, pack)
     if result.status == "novel":
         composition, match = nearest_composition(

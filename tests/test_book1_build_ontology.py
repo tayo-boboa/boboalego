@@ -38,7 +38,7 @@ class Book1BuildOntologyTests(unittest.TestCase):
         self.assertEqual(coverage["build"].status, "covered")
         self.assertEqual(len(coverage["build"].unit_ids), 109)
 
-    def test_visual_pages_are_source_located_and_flagged_pages_need_review(self) -> None:
+    def test_visual_pages_are_source_located_and_approved(self) -> None:
         visuals = [
             unit
             for unit in self.ontology.units
@@ -52,12 +52,15 @@ class Book1BuildOntologyTests(unittest.TestCase):
             self.assertIn("page", unit.locator, unit.unit_id)
             self.assertIn("chunk_id", unit.locator, unit.unit_id)
         for unit in promoted:
-            self.assertEqual(unit.review_state, "needs_review", unit.unit_id)
+            self.assertEqual(unit.review_state, "reviewed", unit.unit_id)
+            self.assertEqual(unit.approval_state, "approved", unit.unit_id)
+            # Approval does not erase the OCR quality flag on the source page.
+            self.assertEqual(unit.ocr_quality, "flagged", unit.unit_id)
             self.assertTrue(unit.what_it_shows, unit.unit_id)
             self.assertTrue(unit.part_labels or unit.parts_unknown_reason, unit.unit_id)
         for unit in [item for item in visuals if item.unit_type == "page"]:
             self.assertIn(
-                unit.review_state, {"source_stated", "needs_review"}, unit.unit_id
+                unit.review_state, {"source_stated", "reviewed"}, unit.unit_id
             )
 
     def test_links_keep_both_locators_and_correct_context_kind(self) -> None:
@@ -88,32 +91,35 @@ class Book1BuildOntologyTests(unittest.TestCase):
             any("p033" in link.visual_unit_id for link in needs_review)
         )
 
-    def test_eligible_build_records_pass_the_public_boundary(self) -> None:
+    def test_approved_pages_and_reviewed_links_pass_the_public_boundary(self) -> None:
         batch = release_content_batch(
             self.ontology, consumer="child_game_suggestion"
         )
         record_types = {record.record_type for record in batch.eligible}
         self.assertIn("content_unit", record_types)
-        self.assertNotIn("visual_context_link", record_types)
+        self.assertIn("visual_context_link", record_types)
+        self.assertEqual(
+            sum(
+                1
+                for record in batch.eligible
+                if record.record_type == "content_unit"
+            ),
+            len(self.ontology.units),
+        )
         self.assertTrue(
             any(
                 record.record_id.startswith("build-text-1#")
                 for record in batch.eligible
             )
         )
-        self.assertTrue(
-            any(
-                record.record_type == "visual_context_link"
-                and record.reason_code == "endpoint_not_eligible"
-                for record in batch.excluded
-            )
-        )
-        self.assertTrue(
-            any(
-                record.reason_code == "claim_not_approved"
-                for record in batch.excluded
-            )
-        )
+        ambiguous = [
+            record
+            for record in batch.excluded
+            if record.record_type == "visual_context_link"
+            and record.reason_code == "claim_not_approved"
+        ]
+        self.assertTrue(ambiguous)
+        self.assertTrue(any("p033" in record.record_id for record in ambiguous))
 
 
 class Book1BuildOccurrenceTests(unittest.TestCase):

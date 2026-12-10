@@ -64,13 +64,14 @@ class Book2BuildOntologyTests(unittest.TestCase):
         for unit in visuals:
             self.assertIn("page", unit.locator, unit.unit_id)
             self.assertIn("sub_build", unit.locator, unit.unit_id)
-            expected = (
-                "needs_review"
-                if unit.unit_type == "diagram"
+            approved = (
+                unit.unit_type == "diagram"
                 or unit.locator["page"] in flagged_pages
-                else "source_stated"
             )
+            expected = "reviewed" if approved else "source_stated"
             self.assertEqual(unit.review_state, expected, unit.unit_id)
+            if approved:
+                self.assertEqual(unit.approval_state, "approved", unit.unit_id)
 
     def test_links_are_sub_build_aware_and_keep_both_locators(self) -> None:
         self.assertGreaterEqual(len(self.ontology.visual_context_links), 200)
@@ -104,7 +105,15 @@ class Book2BuildOntologyTests(unittest.TestCase):
         batch = release_content_batch(
             self.ontology, consumer="child_game_suggestion"
         )
-        self.assertFalse(
+        self.assertEqual(
+            sum(
+                1
+                for record in batch.eligible
+                if record.record_type == "content_unit"
+            ),
+            len(self.ontology.units),
+        )
+        self.assertTrue(
             any(
                 record.record_type == "visual_context_link"
                 and record.review_state == "reviewed"
@@ -114,13 +123,7 @@ class Book2BuildOntologyTests(unittest.TestCase):
         self.assertTrue(
             any(
                 record.record_type == "visual_context_link"
-                and record.reason_code == "endpoint_not_eligible"
-                for record in batch.excluded
-            )
-        )
-        self.assertTrue(
-            any(
-                record.reason_code == "claim_not_approved"
+                and record.reason_code == "claim_not_approved"
                 for record in batch.excluded
             )
         )

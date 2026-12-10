@@ -1,6 +1,6 @@
 {
   "artifact_id": "book2-element-crosswalk",
-  "attribution": "Element identity corroborated against the public Brickset catalogue. Only design number, name, colour, and source URL are stored; internal review is pending.",
+  "attribution": "Element identity corroborated against the public Brickset catalogue. Only design number, name, colour, and source URL are stored; the owner reviewed and approved the crosswalk on 2026-12-10.",
   "build_id": "bioglow-book-2-inventory",
   "designs": [
     {
@@ -1631,12 +1631,13 @@
     }
   ],
   "review_policy": {
-    "approval": false,
-    "reason": "Derived lookup; awaiting owner sign-off.",
-    "review_state": "needs_review"
+    "approval": true,
+    "reason": "Derived lookup reviewed and approved by the owner on 2026-12-10. Three elements have no Brickset design ID and remain unresolved.",
+    "review_state": "reviewed"
   },
   "rows": [
     {
+      "approval_state": "approved",
       "book2_description": "yellow 2 × 3 brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -1649,11 +1650,12 @@
       "element_name": "BRICK 2X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/300224"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red 2 × 2 brick",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -1666,11 +1668,12 @@
       "element_name": "BRICK 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/300321"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 2 × 2 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1683,11 +1686,12 @@
       "element_name": "BRICK 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/300328"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue 1 × 2 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1700,11 +1704,12 @@
       "element_name": "BRICK 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/300423"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red 1 × 1 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1717,11 +1722,12 @@
       "element_name": "BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/300521"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 1 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1734,11 +1740,12 @@
       "element_name": "BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/300528"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white 2 × 4 plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -1751,11 +1758,12 @@
       "element_name": "PLATE 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302001"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue 2 × 4 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1768,11 +1776,12 @@
       "element_name": "PLATE 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302023"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black 2 × 4 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -1785,11 +1794,12 @@
       "element_name": "PLATE 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302026"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 2 × 4 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -1802,11 +1812,12 @@
       "element_name": "PLATE 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302028"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red 2 × 3 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -1819,11 +1830,12 @@
       "element_name": "PLATE 2X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302121"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 2 × 3 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -1836,11 +1848,12 @@
       "element_name": "PLATE 2X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302128"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white 2 × 2 plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -1853,11 +1866,12 @@
       "element_name": "PLATE 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302201"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow 2 × 2 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -1870,11 +1884,12 @@
       "element_name": "PLATE 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302224"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black 2 × 2 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -1887,11 +1902,12 @@
       "element_name": "PLATE 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302226"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red 1 × 2 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1904,11 +1920,12 @@
       "element_name": "PLATE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302321"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue 1 × 2 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1921,11 +1938,12 @@
       "element_name": "PLATE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302323"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow 1 × 2 plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -1938,11 +1956,12 @@
       "element_name": "PLATE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/302324"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white 1 × 1 round brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1955,11 +1974,12 @@
       "element_name": "ROUND BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/306201"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 1 round brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -1972,11 +1992,12 @@
       "element_name": "ROUND BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/306228"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white 1 × 2 smooth tile",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -1989,11 +2010,12 @@
       "element_name": "FLAT TILE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/306901"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red 1 × 2 smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2006,11 +2028,12 @@
       "element_name": "FLAT TILE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/306921"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black 1 × 2 smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2023,11 +2046,12 @@
       "element_name": "FLAT TILE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/306926"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 2 smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2040,11 +2064,12 @@
       "element_name": "FLAT TILE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/306928"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow 1 × 3 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2057,11 +2082,12 @@
       "element_name": "PLATE 1X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/362324"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black axle, length 4 (circled)",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2074,11 +2100,12 @@
       "element_name": "CROSS AXLE 4M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/370526"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black axle, length 8 (circled)",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2091,11 +2118,12 @@
       "element_name": "CROSS AXLE 8M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/370726"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black 1 × 4 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2108,11 +2136,12 @@
       "element_name": "PLATE 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/371026"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 4 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2125,11 +2154,12 @@
       "element_name": "PLATE 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/371028"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 2 × 6 plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -2142,11 +2172,12 @@
       "element_name": "PLATE 2X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/379528"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 2 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2159,11 +2190,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4106356"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan minifigure legs",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2176,11 +2208,12 @@
       "element_name": "MINI LOWER PART, BRICK YELLOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4107623"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green long low sloped brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2193,11 +2226,12 @@
       "element_name": "ROOF TILE 1X3/25Â°",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4107637"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 2 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2210,11 +2244,12 @@
       "element_name": "BRICK 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4107736"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 6 brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2227,11 +2262,12 @@
       "element_name": "BRICK 1X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4111844"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2244,11 +2280,12 @@
       "element_name": "BRICK 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4112838"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 1 × 6 brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2261,11 +2298,12 @@
       "element_name": "BRICK 1X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4112982"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 1 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2278,11 +2316,12 @@
       "element_name": "BRICK 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4113916"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan long two-stud-wide plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2295,11 +2334,12 @@
       "element_name": "PLATE 2X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4113988"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan rectangular studded plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2312,11 +2352,12 @@
       "element_name": "PLATE 4X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4114001"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 2 × 2 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2329,11 +2370,12 @@
       "element_name": "BRICK 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4114306"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 2 × 4 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2346,11 +2388,12 @@
       "element_name": "PLATE 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4114309"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 2 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2363,11 +2406,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4114319"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green forked stem",
       "book2_quantity": 8,
       "claim_type": "derived",
@@ -2380,11 +2424,12 @@
       "element_name": "CARROT TOP",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4119479"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan long narrow plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2397,11 +2442,12 @@
       "element_name": "PLATE 1X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4124067"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black modified plate with clip-like extensions",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2414,11 +2460,12 @@
       "element_name": "PLATE 1X2 W. STICK",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4140588"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red short rounded Technic liftarm",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2431,11 +2478,12 @@
       "element_name": "TECHNIC 3M BEAM",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4153718"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white long smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2448,11 +2496,12 @@
       "element_name": "FLAT TILE 1X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/416201"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 1 × 3 brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2465,11 +2514,12 @@
       "element_name": "BRICK 1X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4162465"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green 2 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2482,11 +2532,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4165967"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray small toothed gear",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -2499,11 +2550,12 @@
       "element_name": "DOUBLE CONICAL WHEEL Z12 1M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4177431"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan 2 × 6 brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2516,11 +2568,12 @@
       "element_name": "BRICK 2X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4181134"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green 1 × 4 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2533,11 +2586,12 @@
       "element_name": "PLATE 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4187743"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green 1 × 3 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2550,11 +2604,12 @@
       "element_name": "PLATE 1X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4210210"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray long narrow plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2567,11 +2622,12 @@
       "element_name": "PLATE 1X8 WITH RAIL",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4210967"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray long two-stud-wide plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2584,11 +2640,12 @@
       "element_name": "PLATE 2X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4210997"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray 1 × 3 brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2601,11 +2658,12 @@
       "element_name": "BRICK 1X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211104"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 1 × 2 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2618,11 +2676,12 @@
       "element_name": "BRICK 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211149"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown round 2 × 2 brick",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -2635,11 +2694,12 @@
       "element_name": "BRICK Ã˜16 W. CROSS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211166"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 2 × 4 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2652,11 +2712,12 @@
       "element_name": "PLATE 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211186"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 1 × 6 brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2669,11 +2730,12 @@
       "element_name": "BRICK 1X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211193"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 2 × 4 brick",
       "book2_quantity": 8,
       "claim_type": "derived",
@@ -2686,11 +2748,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211201"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 2 × 2 brick",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -2703,11 +2766,12 @@
       "element_name": "BRICK 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211210"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 1 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2720,11 +2784,12 @@
       "element_name": "BRICK 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211225"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown modified brick with side connection",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2737,11 +2802,12 @@
       "element_name": "TECHNIC BRICK 1X2, Ã˜4.9",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211252"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown tall faceted slope",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2754,11 +2820,12 @@
       "element_name": "ROOF TILE 2X2X2/65 DEG.",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211320"
     },
     {
+      "approval_state": "approved",
       "book2_description": "gray long smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2771,11 +2838,12 @@
       "element_name": "FLAT TILE 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211356"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray 2 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -2788,11 +2856,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211385"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray 2 × 2 brick",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -2805,11 +2874,12 @@
       "element_name": "BRICK 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211387"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray 1 × 2 brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2822,11 +2892,12 @@
       "element_name": "BRICK 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211388"
     },
     {
+      "approval_state": "approved",
       "book2_description": "gray Technic brick with side holes",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2839,11 +2910,12 @@
       "element_name": "BRICK 1X6, Ã˜4,9",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211466"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray tall 1 × 2 brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2856,11 +2928,12 @@
       "element_name": "BRICK 1X2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211564"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray grooved rectangular brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2873,11 +2946,12 @@
       "element_name": "SLIDING PIECE 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211613"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray short connector pin",
       "book2_quantity": 6,
       "claim_type": "derived",
@@ -2890,11 +2964,12 @@
       "element_name": "CONNECTOR PEG",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4211807"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown 2 × 2 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2907,11 +2982,12 @@
       "element_name": "PLATE 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4216695"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green 2 × 2 brick",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -2924,11 +3000,12 @@
       "element_name": "BRICK 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4220632"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green 1 × 1 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -2941,11 +3018,12 @@
       "element_name": "BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4220634"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown long narrow plate",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -2958,11 +3036,12 @@
       "element_name": "PLATE 1X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4221590"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown minifigure legs",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -2975,11 +3054,12 @@
       "element_name": "MINI LOWER PART",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4221886"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown extra-long narrow brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -2992,11 +3072,12 @@
       "element_name": "BRICK 1X12",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4222627"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown extra-long narrow plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3009,11 +3090,12 @@
       "element_name": "PLATE 1X10",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4223683"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan Technic brick with side holes",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3026,11 +3108,12 @@
       "element_name": "TECHNIC BRICK 1X4, Ã˜4,9",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4234365"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green 1 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -3043,11 +3126,12 @@
       "element_name": "BRICK 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4245571"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green small curved/sloped brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3060,11 +3144,12 @@
       "element_name": "ROOF TILE 1X2/45Â°",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4255624"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green 2 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -3077,11 +3162,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4260493"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown long narrow brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3094,11 +3180,12 @@
       "element_name": "BRICK 1X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4263776"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown tall tapered bark filler",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3111,11 +3198,12 @@
       "element_name": "ROOF TILE 1X2X3/74Â° INV.",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4264755"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green rectangular studded plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3128,11 +3216,12 @@
       "element_name": "PLATE 4X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4277361"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green long smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3145,11 +3234,12 @@
       "element_name": "FLAT TILE 1X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4296081"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow small sloped tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3162,11 +3252,12 @@
       "element_name": "ROOF TILE 1X1X2/3, ABS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4504381"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray short ridged axle/connector",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3179,11 +3270,12 @@
       "element_name": "CROSS AXLE, EXTENSION, 2M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4512360"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white round studded plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -3196,11 +3288,12 @@
       "element_name": "PLATE 4X4 ROUND W. SNAP",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4515347"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red round studded plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3213,11 +3306,12 @@
       "element_name": "PLATE 4X4 ROUND W. SNAP",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4515348"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black round studded plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3230,11 +3324,12 @@
       "element_name": "PLATE 4X4 ROUND W. SNAP",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4515350"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown long narrow plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3247,11 +3342,12 @@
       "element_name": "PLATE 1X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4519946"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green 1 × 1 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3264,11 +3360,12 @@
       "element_name": "BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4521915"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter brown small rounded cap",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3281,11 +3378,12 @@
       "element_name": "WIG BOY",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4529755"
     },
     {
+      "approval_state": "approved",
       "book2_description": "gray rectangular open Technic frame",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3298,11 +3396,12 @@
       "element_name": "BEAM FRAME 5X7 Ã˜ 4.85",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4539880"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red long straight Technic liftarm, 15 (boxed length)",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3315,11 +3414,12 @@
       "element_name": "TECHNIC 15M BEAM",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4542575"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray small modified plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3332,11 +3432,12 @@
       "element_name": "PLATE 1X2 WITH SLIDE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4543086"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green wedge-shaped Technic panel, opposite orientation",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3349,11 +3450,12 @@
       "element_name": "RIGHT PLATE 2X4 W/ANGLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4543259"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green wedge-shaped Technic panel, one orientation",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3366,11 +3468,12 @@
       "element_name": "LEFT PLATE 2X4 W/ANGLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4543262"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black curved connector element",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3383,11 +3486,12 @@
       "element_name": "MINI WIG NO. 4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4610232"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green large rectangular studded plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3400,11 +3504,12 @@
       "element_name": "PLATE 8X16",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4610602"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan large square studded plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3417,11 +3522,12 @@
       "element_name": "PLATE 16X16",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4611414"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black tall two-stud-wide support brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3434,11 +3540,12 @@
       "element_name": "BRICK 1X2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4618852"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan square studded plate, smaller size",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3451,11 +3558,12 @@
       "element_name": "PLATE 8X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4624223"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red curved smooth slope",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3468,11 +3576,12 @@
       "element_name": "PLATE W. BOW 1X4X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4633914"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter brown rounded/log-profile brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3485,11 +3594,12 @@
       "element_name": "PALISADE BRICK 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4651232"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan short axle-pin connector",
       "book2_quantity": 6,
       "claim_type": "derived",
@@ -3502,11 +3612,12 @@
       "element_name": "CONNECTOR PEG/CROSS AXLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/4666579"
     },
     {
+      "approval_state": "approved",
       "book2_description": "orange 2 × 2 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3519,11 +3630,12 @@
       "element_name": "PLATE 2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6003033"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black short multi-connection element",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3536,11 +3648,12 @@
       "element_name": "PRISMATIC BINOCULARS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6003301"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown minifigure legs",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3553,11 +3666,12 @@
       "element_name": "MINI LEG",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6005225"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan-gray minifigure legs",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3570,11 +3684,12 @@
       "element_name": "MINI LEG",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6016059"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray modified plate with raised side-facing round feature",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3587,11 +3702,12 @@
       "element_name": "PLATE 1X2 W. HOR. HOLE Ã˜ 4.8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6019987"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green larger curved sector-shaped studded plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3604,11 +3720,12 @@
       "element_name": "PLATE 6X6 W. BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6021999"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown 1 × 1 round brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3621,11 +3738,12 @@
       "element_name": "ROUND BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6022105"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white curved slope",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -3638,11 +3756,12 @@
       "element_name": "PLATE W. BOW 1X4X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6023806"
     },
     {
+      "approval_state": "approved",
       "book2_description": "gray long two-stud-wide brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3655,11 +3774,12 @@
       "element_name": "BRICK 2X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6037399"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black long narrow tapered slope",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3672,11 +3792,12 @@
       "element_name": "BRICK WITH BOW 1x10",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6037664"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green curved sector-shaped studded plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3689,11 +3810,12 @@
       "element_name": "PLATE 4X4, 1/4 CIRCLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6038682"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow printed minifigure head",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3706,11 +3828,12 @@
       "element_name": "MINI HEAD NO. '752'",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6039464"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray small modified plate with round projection",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3723,11 +3846,12 @@
       "element_name": "PLATE 1X2 BALL Ã˜5.9 MIDDLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6039479"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray link/modified plate with projecting connector ends",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -3740,11 +3864,12 @@
       "element_name": "PLATE 1X2 BALL Ã˜5.9/CUP/FRICTION",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6039482"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray modified plate with projecting connector",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3757,11 +3882,12 @@
       "element_name": "PLATE 1X2 BALL CUP / FRICTION END",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6043639"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray modified plate with clip or hinge",
       "book2_quantity": 13,
       "claim_type": "derived",
@@ -3774,11 +3900,12 @@
       "element_name": "PLATE 1X2 BALL CUP / FRICTION MIDDLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6043656"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown stepped curved branch support",
       "book2_quantity": 8,
       "claim_type": "derived",
@@ -3791,11 +3918,12 @@
       "element_name": "BRICK W. BOW 1X5X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6044725"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green small curved cover tile",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3808,11 +3936,12 @@
       "element_name": "PLATE W. BOW 1X2X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6055225"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pink 1 × 2 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3825,11 +3954,12 @@
       "element_name": "PLATE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6057387"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red narrow curved/studded piece",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3842,11 +3972,12 @@
       "element_name": "BRICK 1X4X1 INV. BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6057432"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown 1 × 2 brick",
       "book2_quantity": 14,
       "claim_type": "derived",
@@ -3859,11 +3990,12 @@
       "element_name": "BRICK 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6058257"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green molded plant cluster",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3876,11 +4008,12 @@
       "element_name": "MINI LEG",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6074870"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan stepped curved arch support",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3893,11 +4026,12 @@
       "element_name": "BRICK W. BOW 1X5X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6075057"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown small angled plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -3910,11 +4044,12 @@
       "element_name": "ROOF TILE 1X2 45Â° W 1/3 PLATE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6075287"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow jumper plate with centered stud",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3927,11 +4062,12 @@
       "element_name": "PLATE 1X2, W/ 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6092583"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green jumper plate with centered stud",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -3944,11 +4080,12 @@
       "element_name": "PLATE 1X2, W/ 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6092592"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light blond minifigure hairpiece",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3961,11 +4098,12 @@
       "element_name": "MINI WIG NO. 5",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6092833"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white angular plate or shell, shown underside-up",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3978,11 +4116,12 @@
       "element_name": "ROOF TILE 4X2/18Â° INV.",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6092950"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow printed minifigure head",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -3995,11 +4134,12 @@
       "element_name": "MINI HEAD NO. 1614",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6103171"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small round plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4012,11 +4152,12 @@
       "element_name": "PLATE 1X1 ROUND",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6109808"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow Technic liftarm, 9 (boxed length)",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4029,11 +4170,12 @@
       "element_name": "TECHNIC 9M BEAM",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6115616"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow printed minifigure head",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4046,11 +4188,12 @@
       "element_name": "MINI HEAD 'NO. 1769'",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6123728"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray small plate with ball end",
       "book2_quantity": 11,
       "claim_type": "derived",
@@ -4063,11 +4206,12 @@
       "element_name": "PLATE 1X2 W/5.9 BALL END",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6123814"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 2 modified brick with side studs",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4080,11 +4224,12 @@
       "element_name": "BRICK 1X2 W. 2 KNOBS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6129807"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red axle, length 6 (circled)",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4097,11 +4242,12 @@
       "element_name": "CROSS AXLE 6M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6130002"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow axle, length 3 (circled)",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4114,11 +4260,12 @@
       "element_name": "CROSS AXLE 3M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6130007"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red round disk with central opening",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4131,11 +4278,12 @@
       "element_name": "PLATE ROUND W. 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6132541"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan-gray modified 1 × 2 side-stud brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4148,11 +4296,12 @@
       "element_name": "BRICK 1X2 W. FOUR KNOBS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6135609"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white 1 × 1 round plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4165,11 +4314,12 @@
       "element_name": "ROUND PLATE 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/614101"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue small round plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4182,11 +4332,12 @@
       "element_name": "ROUND PLATE 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/614123"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow elongated modified studded plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4199,11 +4350,12 @@
       "element_name": "BRICK 1X4X1 INV. BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6146298"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown small tapered/curved cap",
       "book2_quantity": 6,
       "claim_type": "derived",
@@ -4216,11 +4368,12 @@
       "element_name": "1/4 CIRCLE TILE 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6149677"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pink 1 × 4 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4233,11 +4386,12 @@
       "element_name": "PLATE 1X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6161222"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown modified vertical plate with two side connections",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4250,11 +4404,12 @@
       "element_name": "BOOK, NO. 3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6167879"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown tall 1 × 2 brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4267,11 +4422,12 @@
       "element_name": "BRICK 1X2X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6172808"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown thin rectangular vertical panel",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4284,11 +4440,12 @@
       "element_name": "BOOK, NO. 2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6174229"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pale-yellow 2 × 6 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4301,11 +4458,12 @@
       "element_name": "PLATE 2X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6175294"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown wide arch brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4318,11 +4476,12 @@
       "element_name": "BRICK W/ INSIDE BOW 1X6X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6177998"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green jumper plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4335,11 +4494,12 @@
       "element_name": "PLATE 1X2, W/ 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6192250"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black round disk with center hole",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4352,11 +4512,12 @@
       "element_name": "PLATE ROUND W. 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6195325"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red small round plate with central hole",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4369,11 +4530,12 @@
       "element_name": "FLOWER 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6206148"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green modified 1 × 2 brick with side studs",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4386,11 +4548,12 @@
       "element_name": "BRICK 1X2 W. 2 KNOBS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6208291"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red rounded 1 × 2 plate",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -4403,11 +4566,12 @@
       "element_name": "PLATE 1X2, ROUNDED, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6210269"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black rounded 1 × 2 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4420,11 +4584,12 @@
       "element_name": "PLATE 1X2, ROUNDED, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6210270"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green rounded 1 × 2 plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -4437,11 +4602,12 @@
       "element_name": "PLATE 1X2, ROUNDED, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6210271"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white rounded 1 × 2 plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -4454,11 +4620,12 @@
       "element_name": "PLATE 1X2, ROUNDED, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6210272"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black small modified plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4471,11 +4638,12 @@
       "element_name": "BRICK 2X2X2/3, INVERTED BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6211476"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green small smooth sloped tile",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4488,11 +4656,12 @@
       "element_name": "1/4 CIRCLE TILE 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6211875"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow printed minifigure head",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4505,11 +4674,12 @@
       "element_name": "MINI HEAD, NO. 2492",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6215170"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green 2 × 6 brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4522,11 +4692,12 @@
       "element_name": "BRICK 2X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6215657"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light orange/tan small leaf-like decoration",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4539,11 +4710,12 @@
       "element_name": "PLANT, W/ PLATE 1X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6219088"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan curved flat tile",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -4556,11 +4728,12 @@
       "element_name": "TILE 2X2, W/ BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6226565"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow small curved slope",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -4573,11 +4746,12 @@
       "element_name": "ROOF TILE 1X2, DEG. 45, W/O KNOBS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6228597"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small leaf cluster",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -4590,11 +4764,12 @@
       "element_name": "PLANT, W/ PLATE 1X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6229130"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pink small round ring/plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4607,11 +4782,12 @@
       "element_name": "PL.ROUND 1X1 W. THROUGHG. HOLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6230582"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown spider-like molded accessory",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4624,11 +4800,12 @@
       "element_name": "SPIDER NO. 2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6234805"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter brown small curved end cap",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -4641,11 +4818,12 @@
       "element_name": "1/4 CIRCLE TILE 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6248536"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow rounded 1 × 2 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4658,11 +4836,12 @@
       "element_name": "PLATE 1X2, ROUNDED, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6248971"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green long narrow brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4675,11 +4854,12 @@
       "element_name": "BRICK 1X10",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6252809"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green 2 × 6 plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4692,11 +4872,12 @@
       "element_name": "PLATE 2X6",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6253283"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown tapered wedge, one handed orientation",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -4709,11 +4890,12 @@
       "element_name": "RIGHT PLATE 1X2, W/ BOW, 45 DEG. CUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6258950"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown tapered wedge, mirrored orientation",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -4726,11 +4908,12 @@
       "element_name": "LEFT PLATE 1X2, W/ BOW, 45 DEG. CUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6258952"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown short faceted corner slope",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -4743,11 +4926,12 @@
       "element_name": "ROOF TILE 2X2X1 45 DEGR. - BOT. 45 DEGR.",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6266770"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green large branching foliage plate",
       "book2_quantity": 11,
       "claim_type": "derived",
@@ -4760,11 +4944,12 @@
       "element_name": "LIMB ELEMENT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6266964"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green short branching plant piece",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4777,11 +4962,12 @@
       "element_name": "LIMB ELEMENT, SMALL",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6268814"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green thin branching plant stem",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4794,11 +4980,12 @@
       "element_name": "STALK W. 1,5 SHAFT AND 3,2 SHAFT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6269940"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black broader curved slope/panel",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4811,11 +4998,12 @@
       "element_name": "LEFT SHELL 3X8X2 W/BOW/ANGLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6271277"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black narrow tall curved slope/panel",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4828,11 +5016,12 @@
       "element_name": "RIGHT SHELL 3X8X2 W/BOW/ANGLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6271278"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red short connector pin",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4845,11 +5034,12 @@
       "element_name": "BUSH FOR CROSS AXLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6271820"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown molded curved trunk-wall section with side ledges",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -4862,11 +5052,12 @@
       "element_name": "WALL 3X3X5, W/ ARCH, 1X4 CIRCLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6276850"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black Technic connector pin",
       "book2_quantity": 20,
       "claim_type": "derived",
@@ -4879,11 +5070,12 @@
       "element_name": "CONNECTOR PEG W. FRICTION",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6279875"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black small round spacer or ring",
       "book2_quantity": 6,
       "claim_type": "derived",
@@ -4896,11 +5088,12 @@
       "element_name": "FLAT TILE 1X1, ROUND",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6284070"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white round flat tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4913,11 +5106,12 @@
       "element_name": "FLAT TILE 1X1, ROUND",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6284572"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow small leaf/flower-like decoration",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4930,11 +5124,12 @@
       "element_name": "PLANT, W/ PLATE 1X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6286830"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green small leaf cluster",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -4947,11 +5142,12 @@
       "element_name": "PLANT, W/ PLATE 1X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6286831"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue small molded animal-like accessory",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4964,11 +5160,12 @@
       "element_name": "BIRD, NO. 9",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6287947"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray ridged axle/pin",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -4981,11 +5178,12 @@
       "element_name": "4.85 BUSH, W/ 2 MODULE CROSS AXLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6289797"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue elongated pin connector",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -4998,11 +5196,12 @@
       "element_name": "CONNECTOR PEG W. FRICTION 3M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6299413"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow round disk with central opening",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5015,11 +5214,12 @@
       "element_name": "PLATE ROUND W. 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6299764"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow tiny round element with dark center marking",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -5032,11 +5232,12 @@
       "element_name": "FLOWER 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6299813"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green short connector pin",
       "book2_quantity": 8,
       "claim_type": "derived",
@@ -5049,11 +5250,12 @@
       "element_name": "4.85 BUSH,W/ SINGLE TUBE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6301284"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue square modified plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5066,11 +5268,12 @@
       "element_name": "BRICK 2X2X2/3, INVERTED BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6307924"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue small modified connector brick",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5083,11 +5286,12 @@
       "element_name": "PLATE 1X1, W/ 1.5 PLATE 1X1, UPWARDS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6307926"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue small modified plate",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -5100,11 +5304,12 @@
       "element_name": "PLATE, W/ HALF BOW, INV. 1X2X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6308097"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white round disk with central opening",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5117,11 +5322,12 @@
       "element_name": "FLAT TILE 2X2 ROUND W. HOLE Ã˜4.85",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6310185"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray square plate with raised pin/post",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5134,11 +5340,12 @@
       "element_name": "PLATE 2X2 W. VERTICAL SNAP",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6313188"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green large branching foliage plate",
       "book2_quantity": 8,
       "claim_type": "derived",
@@ -5151,11 +5358,12 @@
       "element_name": "LIMB ELEMENT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6328137"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green tiny round ring/plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -5168,11 +5376,12 @@
       "element_name": "PL.ROUND 1X1 W. THROUGHG. HOLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6338221"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray long smooth pin/rod",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5185,11 +5394,12 @@
       "element_name": "4.85 BUSH 3 MODULE, W/ END STOP",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6338962"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter brown curved studded plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5202,11 +5412,12 @@
       "element_name": "PLATE 3X3, 1/4 CIRCLE, W/ CUT OUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6339915"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter brown curved smooth tile",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5219,11 +5430,12 @@
       "element_name": "TILE 2X2, W/ BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6340042"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small modified plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5236,11 +5448,12 @@
       "element_name": "PLATE 1X2",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6343326"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan toothed gear",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -5253,11 +5466,12 @@
       "element_name": "DOUBLE CONICAL WHEEL Z20 1M",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6346517"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black long narrow plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5270,11 +5484,12 @@
       "element_name": "PLATE 1X5",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6350415"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan-gray small modified plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5287,11 +5502,12 @@
       "element_name": "PLATE, W/ HALF BOW, INV. 1X2X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6353065"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown curved studded plate",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5304,11 +5520,12 @@
       "element_name": "PLATE 3X3, 1/4 CIRCLE, W/ CUT OUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6361038"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green minifigure legs",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5321,11 +5538,12 @@
       "element_name": "MINI LOWER PART",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6368255"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow printed minifigure head",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5338,11 +5556,12 @@
       "element_name": "MINI HEAD, NO. 3584",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6369661"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan small curved root slope",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -5355,11 +5574,12 @@
       "element_name": "BRICK 1X2, OUTSIDE HALF ARCH, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6383295"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 1 brick with side stud",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5372,11 +5592,12 @@
       "element_name": "BRICK 1X1 W. 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6385644"
     },
     {
+      "approval_state": "approved",
       "book2_description": "purple small leaf/rounded decoration",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5389,11 +5610,12 @@
       "element_name": "FROG",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6395622"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown wide-brimmed hat",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5406,11 +5628,12 @@
       "element_name": "FEDORA HAT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6396165"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green large square studded plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5423,11 +5646,12 @@
       "element_name": "PLATE 16X16",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6397826"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small modified plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -5440,11 +5664,12 @@
       "element_name": "BRICK 2X2X2/3, INVERTED BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6399784"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small round brick",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -5457,11 +5682,12 @@
       "element_name": "ROUND BRICK 1X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6401707"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown rounded cap",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5474,11 +5700,12 @@
       "element_name": "MINI HAT, NO. 184",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6408343"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black narrow link with ball-like ends",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5491,11 +5718,12 @@
       "element_name": "PLATE 1X2, W/ 5.9 BALL, DOUBLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6416838"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown semicircular studded rim plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5508,11 +5736,12 @@
       "element_name": "PLATE HALF CIRCLE 3x6 WITH CUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6430291"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown curved shell/rim segment",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5525,11 +5754,12 @@
       "element_name": "WALL 1/2 CIRCLE, 2X4X2 W/ CUTOUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6430292"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown decorative lattice/arched panel",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5542,11 +5772,12 @@
       "element_name": "IRON FENCE 1X4X2 W/ 4 STUDS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6431676"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow 1 × 1 side-stud brick",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5559,11 +5790,12 @@
       "element_name": "BRICK 1X1 W. 2 KNOBS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6432030"
     },
     {
+      "approval_state": "approved",
       "book2_description": "light-gray modified plate with ball-like end",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5576,11 +5808,12 @@
       "element_name": "PLATE 1X2, W/ 4.85 HOLE, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6438836"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black L-shaped corner plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5593,11 +5826,12 @@
       "element_name": "CORNER PLATE 1X3X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6439175"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green square studded plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5610,11 +5844,12 @@
       "element_name": "PLATE 8X8",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6440842"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small modified tab/connector",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5627,11 +5862,12 @@
       "element_name": "PLADE 1X1 M. 1 LOD. TAND",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6446106"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan printed minifigure torso with yellow hands",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5644,11 +5880,12 @@
       "element_name": "MINI UPPER PART, NO. 6731",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6448535"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown short rounded cap",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5661,11 +5898,12 @@
       "element_name": "MINI FIGURE WIG NO. 51",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6451126"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white gear-rack strip with raised teeth",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5678,11 +5916,12 @@
       "element_name": "TOOTHED BAR M=1, Z=10",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6457281"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan narrow decorative printed element",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5695,11 +5934,12 @@
       "element_name": "FENCE 1X4X1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6458386"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green small curved cover plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5712,11 +5952,12 @@
       "element_name": "PLATE W. BOW 1X2X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6460836"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green 1 × 3 plate",
       "book2_quantity": 4,
       "claim_type": "derived",
@@ -5729,11 +5970,12 @@
       "element_name": "PLATE 1X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6462578"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green modified 1 × 1 brick with side stud",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -5746,11 +5988,12 @@
       "element_name": "BRICK 1X1 W. 1 KNOB",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6464978"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown long curved root/buttress piece",
       "book2_quantity": 8,
       "claim_type": "derived",
@@ -5763,11 +6006,12 @@
       "element_name": "BRICK 1X5X4, INV. ARCH W/ CUT OUT",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6470193"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red modified brick with multiple projecting side studs",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5780,11 +6024,12 @@
       "element_name": "FRAME 3X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6471288"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white/light-gray studded Technic brick with three side holes",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5797,11 +6042,12 @@
       "element_name": "BRICK 1X3 W/ 3X4.85 HOLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6476051"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black multi-hole connector block",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5814,11 +6060,12 @@
       "element_name": "CAMERA",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6476480"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pink long curved slope",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5831,11 +6078,12 @@
       "element_name": "PLATE W. BOW 1X4X2/3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6486716"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-brown/red printed minifigure torso with yellow hands",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5848,11 +6096,12 @@
       "element_name": "MINI UPPER PART, NO. 7065",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6487170"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter reddish-brown 2 × 4 brick",
       "book2_quantity": 7,
       "claim_type": "derived",
@@ -5865,11 +6114,12 @@
       "element_name": "BRICK 2X4",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6487946"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green minifigure torso with yellow hands",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5882,11 +6132,12 @@
       "element_name": "MINI UPPER PART, NO. 7252",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6503677"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green long broad pointed leaf",
       "book2_quantity": 3,
       "claim_type": "derived",
@@ -5899,11 +6150,12 @@
       "element_name": "LEAF 2X6X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6510113"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green tall curved slope/root accent",
       "book2_quantity": 5,
       "claim_type": "derived",
@@ -5916,11 +6168,12 @@
       "element_name": "Brick 1x3x2 w. inside bow",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6512253"
     },
     {
+      "approval_state": "approved",
       "book2_description": "tan modified small plate with raised connection features",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -5933,11 +6186,12 @@
       "element_name": "BRICK 2X2X2/3, INVERTED BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6517736"
     },
     {
+      "approval_state": "approved",
       "book2_description": "gray/green printed minifigure torso with yellow hands",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5950,11 +6204,12 @@
       "element_name": "MINI UPPER PART, NO. 7358",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6525020"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow printed minifigure head",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5967,11 +6222,12 @@
       "element_name": "MINI HEAD, NO. 4611",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6530128"
     },
     {
+      "approval_state": "approved",
       "book2_description": "orange/gray printed minifigure torso",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -5984,11 +6240,12 @@
       "element_name": "MINI UPPER PART, NO. 7316",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6531809"
     },
     {
+      "approval_state": "approved",
       "book2_description": "blue boat-like hull, shown open side up",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6001,11 +6258,12 @@
       "element_name": "BRICK 4 X 6 W/BOW, INVERTED",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6534278"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green curved arch/slope",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6018,11 +6276,12 @@
       "element_name": "BRICK, 1X3X1 2/3, CIRCLE ARCH",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6540221"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green tall modified brick with two side studs",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6035,11 +6294,12 @@
       "element_name": "BRICK 1X1X1 2/3, W/ VERT. KNOBS",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6548899"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown short curved slope",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6052,11 +6312,12 @@
       "element_name": "BRICK 1X2X1 2/3, BOW W/ CUTOUT, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6551997"
     },
     {
+      "approval_state": "approved",
       "book2_description": "small translucent red rounded element",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6069,11 +6330,12 @@
       "element_name": "SPHERE 1X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6564868"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pale lime long narrow tapered element",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6086,11 +6348,12 @@
       "element_name": "ROOF TILE 1X6X1, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6566910"
     },
     {
+      "approval_state": "approved",
       "book2_description": "green elongated serrated leaf",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6103,11 +6366,12 @@
       "element_name": "PLANT, W/ PLATE 2X3X2, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6581711"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lime-green elongated serrated leaf",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6120,11 +6384,12 @@
       "element_name": "PLANT, W/ PLATE 2X3X2, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6581712"
     },
     {
+      "approval_state": "approved",
       "book2_description": "reddish-brown tall curved vertical bark column",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6137,11 +6402,12 @@
       "element_name": "WALL 2X2X5, DEG. 45, NO. 1",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6582498"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow rounded smooth tile",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6154,11 +6420,12 @@
       "element_name": "TILE 1X2, 1/2 CIRCLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6584403"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pale-yellow 2 × 3 plate",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6171,11 +6438,12 @@
       "element_name": "PLATE 2X3",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6585256"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-green short branching plant sprig",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6188,11 +6456,12 @@
       "element_name": "LIMB ELEMENT, SMALL",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6586465"
     },
     {
+      "approval_state": "approved",
       "book2_description": "yellow elongated curved slope",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6205,11 +6474,12 @@
       "element_name": "BRICK 1X3X2/3, BOW",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6586861"
     },
     {
+      "approval_state": "approved",
       "book2_description": "pink modified plate with small clip",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6222,11 +6492,12 @@
       "element_name": "PLATE 1X2 W/ HOLDER",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6590158"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red modified brick with four side studs",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6239,11 +6510,12 @@
       "element_name": "PLATE 1X2, W/ 1.5 PLATE 2X2, CENTERED",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6605639"
     },
     {
+      "approval_state": "approved",
       "book2_description": "brown animal-like molded figure",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6256,11 +6528,12 @@
       "element_name": null,
       "evidence": "brickset_element_page",
       "lookup_status": "no_design",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6606095"
     },
     {
+      "approval_state": "approved",
       "book2_description": "lighter brown long slope",
       "book2_quantity": 2,
       "claim_type": "derived",
@@ -6273,11 +6546,12 @@
       "element_name": "ROOF TILE 1X3/25Â°",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6610300"
     },
     {
+      "approval_state": "approved",
       "book2_description": "white square printed tile with green illustration",
       "book2_quantity": 6,
       "claim_type": "derived",
@@ -6290,11 +6564,12 @@
       "element_name": null,
       "evidence": "brickset_element_page",
       "lookup_status": "no_design",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6618295"
     },
     {
+      "approval_state": "approved",
       "book2_description": "red large curved shell/wing-like piece",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6307,11 +6582,12 @@
       "element_name": null,
       "evidence": "brickset_element_page",
       "lookup_status": "no_design",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6621800"
     },
     {
+      "approval_state": "approved",
       "book2_description": "black large curved shell / wing piece",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6324,11 +6600,12 @@
       "element_name": "BRICK 4X6 W/ BOW, W/ ANGLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6621861"
     },
     {
+      "approval_state": "approved",
       "book2_description": "dark-gray small toothed gear",
       "book2_quantity": 1,
       "claim_type": "derived",
@@ -6341,7 +6618,7 @@
       "element_name": "SPUR GEAR, M1, Z8, W/ CROSS HOLE",
       "evidence": "brickset_element_page",
       "lookup_status": "ok",
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "public_reference",
       "source_url": "https://brickset.com/parts/6631413"
     }

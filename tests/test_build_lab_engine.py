@@ -535,13 +535,15 @@ class PlanViewTests(unittest.TestCase):
         self.assertTrue(any(item.allocation is not None for item in coach.requirements))
         self.assertFalse(hasattr(coach, "confirm_swap"))
 
-    def test_age_bands_change_step_window(self) -> None:
+    def test_child_view_carries_every_step_for_every_band(self) -> None:
         sprout = render_child(self.plan, "sprout")
         builder = render_child(self.plan, "builder")
         innovator = render_child(self.plan, "innovator")
-        self.assertEqual(sprout.step_window.shown, 1)
-        self.assertEqual(builder.step_window.shown, 3)
-        self.assertEqual(innovator.step_window.shown, len(self.plan.steps))
+        total = len(self.plan.steps)
+        for view in (sprout, builder, innovator):
+            self.assertEqual(len(view.steps), total)
+            self.assertEqual(view.step_window.shown, total)
+            self.assertEqual(view.step_window.total, total)
         self.assertTrue(sprout.audio_default_on)
         self.assertFalse(builder.audio_default_on)
 
@@ -820,7 +822,7 @@ class CorpusIndexTests(unittest.TestCase):
         self.assertIn("BIOGLOW", plan.title)
         self.assertTrue(all(r.missing == 0 for r in plan.requirements))
         self.assertEqual(
-            plan.inventory_snapshot["unreviewed_tiers"], "set_45833"
+            plan.inventory_snapshot["unreviewed_tiers"], ""
         )
         self.assertTrue(
             any(
@@ -1289,7 +1291,22 @@ class ResolverTopUpTests(unittest.TestCase):
         requirement = result.requirements[0]
         self.assertEqual(requirement.missing, 1)
         self.assertEqual(requirement.chosen_candidate_id, "cand-req-x-direct")
-        self.assertIn("use a swap or ask your coach", requirement.draw_line)
+        self.assertIn("ask your coach", requirement.draw_line)
+        self.assertNotIn("use a swap", requirement.draw_line)
+
+    def test_shortage_after_a_partial_swap_points_to_another_swap(self) -> None:
+        inventory = InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe",
+            source="fixture",
+            tiers={"set_45833": {"3003": 1}},
+        )
+        result = self._resolve(
+            inventory, edges=(self._edge("e-book2", "3003"),)
+        )
+        requirement = result.requirements[0]
+        self.assertEqual(requirement.missing, 1)
+        self.assertIn("another swap", requirement.draw_line)
 
 
 class KitCoverageTests(unittest.TestCase):

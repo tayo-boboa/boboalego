@@ -613,7 +613,16 @@ def resolve(
                         for segment in segments
                     )
                     if gap:
-                        draw_line += " — use a swap or ask your coach."
+                        used_swap = any(
+                            segment.kind == "substitute"
+                            for segment in segments
+                        )
+                        if used_swap:
+                            draw_line += (
+                                " — use another swap or ask your coach."
+                            )
+                        else:
+                            draw_line += " — ask your coach."
                         reason_code = "stock_short"
                 else:
                     draw_line = "Ask your coach."

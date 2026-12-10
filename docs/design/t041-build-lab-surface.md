@@ -316,13 +316,12 @@ becomes playable without a hand-written composition. If no build is close, the
 generic frame fallback remains.
 
 A guide can also have prose piece lists but no reviewed part rows. That
-extraction is staged in `data/ontology/supplement-build-parts-provisional.json`,
-where every row is tagged `review_state=needs_review` and
-`approval_state=pending`. The Build Lab loader merges those rows so the build
-case can play, but they never enter the reviewed parts artifact or the
-publication manifest. **Animal Alarm** is the first build in this lane: 23
-requirements, all satisfied by stock, while part identity still awaits human
-sign-off.
+extraction is staged in `data/ontology/supplement-build-parts-provisional.json`.
+Its rows are now `review_state=reviewed` and `approval_state=approved` after the
+owner sign-off, while the original confidence bands remain visible. The Build Lab
+loader merges those rows so the build case can play, but they never enter the
+reviewed parts artifact or the publication manifest. **Animal Alarm** is the
+first build in this lane: 23 requirements, all satisfied by stock.
 
 The Book 1 tree uses the BIOGLOW set 45833 itself. Its Book 2 inventory lists
 element IDs, but stock and part rows are keyed by design ID. The crosswalk at
@@ -330,11 +329,11 @@ element IDs, but stock and part rows are keyed by design ID. The crosswalk at
 the public Brickset catalogue (274 of 277; 169 designs). The default curriculum
 snapshot folds that roll-up into its `set_45833` tier and nets out the
 `main_inventory` overlap, so the same physical set is counted once. Book 1's
-prose labels were transcribed against the same crosswalk into `needs_review`
-rows. The tree therefore plays on the default snapshot, and every build's
+prose labels were transcribed against the same crosswalk into reviewed rows. The
+tree therefore plays on the default snapshot, and every build's
 substitute check can draw on Book 2 stock; `inventory_from_book2()` remains
-available for callers that want the set on its own. While the crosswalk is
-unverified, the snapshot reports `set_45833` in `unreviewed_tiers`.
+available for callers that want the set on its own. The crosswalk is approved,
+so the snapshot no longer lists `set_45833` in `unreviewed_tiers`.
 
 The fallback order is therefore:
 
@@ -529,7 +528,7 @@ HTTP, persistence, save, and WIP. It is not the engine.
       "extra": false
     }
   ],
-  "step_window": { "shown": 3, "total": 9 },
+  "step_window": { "shown": 9, "total": 9 },
   "safety": [
     { "icon": "hand", "text": { "text": "Ask a coach to cut.", "speech": "Ask a coach to cut." } }
   ],
@@ -541,9 +540,9 @@ HTTP, persistence, save, and WIP. It is not the engine.
 - Every child-facing string is a `SpokenString` `{text, speech}`. There is no
   audio-only content.
 - `turn` is null in `ready`.
-- `steps` is already gated by the render band: one step at Sprout, three at
-  Builder, the whole phase at Innovator. `step_window` tells T-024 how many
-  remain.
+- `steps` carries every step for every band. The interactive UI agent decides
+  pacing and progressive disclosure; the engine never drops a step.
+  `step_window` is retained for compatibility and always equals `total`.
 - `audio.default_on` is true only at Sprout. The toggle is per profile and lives
   in T-024.
 - `ChildView` has no locator, hash, review state, badge, resolution, suppressed

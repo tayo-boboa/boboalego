@@ -120,24 +120,24 @@ general synonym table.
 
 Guide prose can be transcribed into part rows before a human has confirmed the
 part identities. Those rows live in
-`data/ontology/supplement-build-parts-provisional.json` with
-`review_state=needs_review` and `approval_state=pending`. The Build Lab loader
-merges them; the reviewed parts artifact, the acceptance gate, and the
-publication manifest never see them. This lets a build case play from its own
-guide without claiming a review that has not happened.
+`data/ontology/supplement-build-parts-provisional.json`. The owner reviewed and
+approved them on 2026-12-10, so they now carry `review_state=reviewed` and
+`approval_state=approved` while the original confidence bands stay visible. The
+Build Lab loader merges them; the reviewed parts artifact, the acceptance gate,
+and the publication manifest never see them.
 
 Book 1's tree needs a second kind of data. The printed Book 2 inventory lists
 element IDs, while stock and part rows use design IDs. A crosswalk artifact
 (`data/ontology/book2-element-crosswalk.json`) resolves 274 of 277 elements
 against the public Brickset catalogue and rolls them up to 169 designs. The
-object was looked up as public reference data, so every row is
-`review_state=needs_review` and is not published. The default environment folds
+owner reviewed and approved the crosswalk on 2026-12-10; the three elements with
+no Brickset design ID stay explicitly unresolved. The default environment folds
 that roll-up into the `set_45833` tier of the curriculum snapshot, netting out
 `main_inventory` so the same physical set is never counted twice, and
 `inventory_from_book2()` still exposes the complete set as a stand-alone
 snapshot. Book 1 therefore plays on the default snapshot, and every build's
-substitute check can draw on Book 2 stock. Until a human verifies the crosswalk,
-the tier is reported in the snapshot's `unreviewed_tiers`.
+substitute check can draw on Book 2 stock. Because the crosswalk is approved,
+the tier is no longer reported in the snapshot's `unreviewed_tiers`.
 
 ### Two typed views
 
@@ -320,3 +320,46 @@ cost, or progress.
     increment WIP.
 45. One plan and one draft type serve games and experiments; `purpose` is a
     value.
+
+## Amendment: grounded segments and wording adaptation
+
+- **Date:** 2026-12-10
+- **Design:** [T-041 grounded game segments](https://github.com/tayo-boboa/boboalego/blob/main/docs/design/t041-game-blueprint-adapter.md)
+
+The build logic grounds a game before any model is involved. It finds the
+closest reviewed build, cuts a contiguous segment of its instruction pages — or
+grounds the whole build when the request names gameplay beats — and resolves the
+segment's part rows with the existing resolver. The result is a reviewed
+`GameBlueprint`.
+
+An optional reasoning agent may then adapt the wording only: title, summary,
+goal, rules, the existing steps, and the test. It cannot add, remove, or reorder
+a step or a part. The adapted step keeps its grounded page provenance and gains
+an `Adapted wording` marker, so the plan remains `build_backed` and `reviewed`
+while the coach can see what changed.
+
+- A part row is one design ID from the reviewed catalog. A composite source
+  label such as `3022 or 3023` is rejected, not guessed.
+- The segment finder is deterministic: capability and text score, a reviewed
+  family, page scores, and a contiguous window. A preferred seed boosts its
+  source build, so the grounded build matches the routed seed.
+- Families are data in `data/ontology/game-families.json`. A preferred build or
+  seed is a score boost, not an override; capability and text evidence can still
+  win.
+- A part row's `confidence_band` survives grounding. A `below_threshold` part is
+  not an automatic direct match, so the resolver asks the coach.
+- The adaptation validator requires the same step IDs in the same order.
+- The default provider is null, so the deterministic path makes no model call.
+- The provider returns wording data, never a plan; the engine keeps the pure
+  validation and resolution step.
+
+### Added invariants
+
+50. Build logic grounds the parts and the step order before an agent is involved.
+51. One part row is one design ID; a source choice label is never a part.
+52. An agent may adapt wording only; it cannot add, remove, or reorder a step or
+    a part.
+53. A grounded segment keeps its page provenance; an adaptation adds an
+    `Adapted wording` marker.
+54. Every blueprint source uses the shared resolver and allocations.
+55. The default blueprint provider is null and makes no model call.

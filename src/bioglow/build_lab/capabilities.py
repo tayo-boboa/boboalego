@@ -357,11 +357,16 @@ def rank_builds(
     inventory: InventorySnapshot | None = None,
     index: BuildIndex | None = None,
     limit: int | None = None,
+    capabilities: frozenset[str] | None = None,
 ) -> tuple[BuildMatch, ...]:
     corpus = index or build_index()
     snapshot = inventory or inventory_from_availability()
     query_tokens = _query_tokens(text)
-    query_capabilities = capabilities_for_text(text)
+    query_capabilities = (
+        capabilities
+        if capabilities is not None
+        else capabilities_for_text(text)
+    )
     normalised = f" {normalise(text)} "
     matches: list[BuildMatch] = []
     for profile in corpus.builds:

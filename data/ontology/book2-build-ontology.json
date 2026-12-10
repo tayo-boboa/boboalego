@@ -4866,7 +4866,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -4915,7 +4915,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 1 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -4988,7 +4988,7 @@
       "what_it_shows": "Book 2 page 1 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5037,7 +5037,7 @@
         "sequence_role": "Book 2 build step 07.1.",
         "what": "Book 2 page 1 step 07.1 visual: Place a white 1x4 double curved slope tile, vertically and centered vertically, to the right of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5110,7 +5110,7 @@
       "what_it_shows": "Book 2 page 1 step 07.1 visual: Place a white 1x4 double curved slope tile, vertically and centered vertically, to the right of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5159,7 +5159,7 @@
         "sequence_role": "Book 2 build step 04.1.",
         "what": "Book 2 page 2 step 04.1 visual: Place a white 2x4 plate, vertically and centered vertically, to the left of the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5252,7 +5252,7 @@
       "what_it_shows": "Book 2 page 2 step 04.1 visual: Place a white 2x4 plate, vertically and centered vertically, to the left of the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5301,7 +5301,7 @@
         "sequence_role": "Book 2 build step 05.1.",
         "what": "Book 2 page 2 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5374,7 +5374,7 @@
       "what_it_shows": "Book 2 page 2 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5423,7 +5423,7 @@
         "sequence_role": "Book 2 build step 07.1.",
         "what": "Book 2 page 2 step 07.1 visual: Place a white 1x4 double curved slope tile, vertically and centered vertically, to the right of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5496,7 +5496,7 @@
       "what_it_shows": "Book 2 page 2 step 07.1 visual: Place a white 1x4 double curved slope tile, vertically and centered vertically, to the right of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5547,7 +5547,7 @@
         "sequence_role": "Book 2 build step 08.",
         "what": "Book 2 page 2 step 08 visual: Place a black 6x4 triple curved slope, horizontally with the columns of studs on the left, on the assembly to the right of the 1x4 double curved slope tile from step 7.1."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5657,7 +5657,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5706,7 +5706,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 4 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5779,7 +5779,7 @@
       "what_it_shows": "Book 2 page 4 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5828,7 +5828,7 @@
         "sequence_role": "Book 2 build step 02.",
         "what": "Book 2 page 4 step 02 visual: Place a white 2x4 plate, horizontally and centered vertically, on the assembly so it overhangs two columns to the left."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5881,7 +5881,7 @@
       "what_it_shows": "Book 2 page 4 step 02 visual: Place a white 2x4 plate, horizontally and centered vertically, on the assembly so it overhangs two columns to the left."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -5930,7 +5930,7 @@
         "sequence_role": "Book 2 build step 03.",
         "what": "Book 2 page 4 step 03 visual: Place a dark gray 1x2 plate with a ball on one short side, horizontally with the ball on the right, to the right of the front row of the previous piece. Place another behind the first."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -5983,7 +5983,7 @@
       "what_it_shows": "Book 2 page 4 step 03 visual: Place a dark gray 1x2 plate with a ball on one short side, horizontally with the ball on the right, to the right of the front row of the previous piece. Place another behind the first."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6032,7 +6032,7 @@
         "sequence_role": "Book 2 build step 04.1.",
         "what": "Book 2 page 4 step 04.1 visual: Place a white 2x4 plate, vertically and centered vertically, to the left of the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6125,7 +6125,7 @@
       "what_it_shows": "Book 2 page 4 step 04.1 visual: Place a white 2x4 plate, vertically and centered vertically, to the left of the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6174,7 +6174,7 @@
         "sequence_role": "Book 2 build step 05.1.",
         "what": "Book 2 page 5 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6247,7 +6247,7 @@
       "what_it_shows": "Book 2 page 5 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6296,7 +6296,7 @@
         "sequence_role": "Book 2 build step 06.1.",
         "what": "Book 2 page 5 step 06.1 visual: Place the red 1x2 plate with rounded ends from group 2, vertically, on the right column of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6389,7 +6389,7 @@
       "what_it_shows": "Book 2 page 5 step 06.1 visual: Place the red 1x2 plate with rounded ends from group 2, vertically, on the right column of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6438,7 +6438,7 @@
         "sequence_role": "Book 2 build step 07.1.",
         "what": "Book 2 page 5 step 07.1 visual: Place a white 1x4 double curved slope tile, vertically and centered vertically, to the right of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6511,7 +6511,7 @@
       "what_it_shows": "Book 2 page 5 step 07.1 visual: Place a white 1x4 double curved slope tile, vertically and centered vertically, to the right of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6562,7 +6562,7 @@
         "sequence_role": "Book 2 build step 08.",
         "what": "Book 2 page 5 step 08 visual: Place a black 6x4 triple curved slope, horizontally with the columns of studs on the left, on the assembly to the right of the 1x4 double curved slope tile from step 7.1."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6615,7 +6615,7 @@
       "what_it_shows": "Book 2 page 5 step 08 visual: Place a black 6x4 triple curved slope, horizontally with the columns of studs on the left, on the assembly to the right of the 1x4 double curved slope tile from step 7.1."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6664,7 +6664,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 6 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6737,7 +6737,7 @@
       "what_it_shows": "Book 2 page 6 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6786,7 +6786,7 @@
         "sequence_role": "Book 2 build step 02.",
         "what": "Book 2 page 6 step 02 visual: Place a white 2x4 plate, horizontally and centered vertically, on the assembly so it overhangs two columns to the left."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -6839,7 +6839,7 @@
       "what_it_shows": "Book 2 page 6 step 02 visual: Place a white 2x4 plate, horizontally and centered vertically, on the assembly so it overhangs two columns to the left."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -6888,7 +6888,7 @@
         "sequence_role": "Book 2 build step 09.1.",
         "what": "Book 2 page 6 step 09.1 visual: Next, we’ll build two legs for our creature! Set the body aside for now. Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7041,7 +7041,7 @@
       "what_it_shows": "Book 2 page 6 step 09.1 visual: Next, we’ll build two legs for our creature! Set the body aside for now. Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7090,7 +7090,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 7 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7163,7 +7163,7 @@
       "what_it_shows": "Book 2 page 7 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7212,7 +7212,7 @@
         "sequence_role": "Book 2 build step 10.1.",
         "what": "Book 2 page 7 step 10.1 visual: Next, we’ll build the creature’s head. Set the body aside for now. Place a black 2x4 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7285,7 +7285,7 @@
       "what_it_shows": "Book 2 page 7 step 10.1 visual: Next, we’ll build the creature’s head. Set the body aside for now. Place a black 2x4 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7330,7 +7330,7 @@
         "sequence_role": "Book 2 build step 11.",
         "what": "Book 2 page 7 step 11 visual: Repeat the previous step symmetrically on the front side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7383,7 +7383,7 @@
       "what_it_shows": "Book 2 page 7 step 11 visual: Repeat the previous step symmetrically on the front side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7432,7 +7432,7 @@
         "sequence_role": "Book 2 build step 12.1.",
         "what": "Book 2 page 7 step 12.1 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the head so the socket overhangs."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7525,7 +7525,7 @@
       "what_it_shows": "Book 2 page 7 step 12.1 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the head so the socket overhangs."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7574,7 +7574,7 @@
         "sequence_role": "Book 2 build step 13.1.",
         "what": "Book 2 page 7 step 13.1 visual: The front and back rows of the head should only have two studs each. Place a blue 1x1 plate with a stud sticking up from one side, with the side stud at the front, on the left stud of the front row of"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7647,7 +7647,7 @@
       "what_it_shows": "Book 2 page 7 step 13.1 visual: The front and back rows of the head should only have two studs each. Place a blue 1x1 plate with a stud sticking up from one side, with the side stud at the front, on the left stud of the front row of"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7696,7 +7696,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 8 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7769,7 +7769,7 @@
       "what_it_shows": "Book 2 page 8 step 01.1 visual: Let’s build a black and white flying creature! This has a lot of the same colors as a toucan, including a colorful beak! We’ll start by making the body. Place a white 4x4 triple inverted slope, with t"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7818,7 +7818,7 @@
         "sequence_role": "Book 2 build step 05.1.",
         "what": "Book 2 page 8 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7891,7 +7891,7 @@
       "what_it_shows": "Book 2 page 8 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -7940,7 +7940,7 @@
         "sequence_role": "Book 2 build step 14.",
         "what": "Book 2 page 8 step 14 visual: Place a white 4x4 round plate, centered vertically and horizontally, on the head."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -7993,7 +7993,7 @@
       "what_it_shows": "Book 2 page 8 step 14 visual: Place a white 4x4 round plate, centered vertically and horizontally, on the head."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8043,7 +8043,7 @@
         "sequence_role": "Book 2 build step 16.1.",
         "what": "Book 2 page 8 step 16.1 visual: Place a white 2x2 plate, centered vertically and horizontally, on the 4x4 round plate."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8116,7 +8116,7 @@
       "what_it_shows": "Book 2 page 8 step 16.1 visual: Place a white 2x2 plate, centered vertically and horizontally, on the 4x4 round plate."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8165,7 +8165,7 @@
         "sequence_role": "Book 2 build step 17.",
         "what": "Book 2 page 8 step 17 visual: Place a white 1x4 double curved slope tile, horizontally and centered horizontally, behind the front piece from the previous step. Place another behind the first."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8218,7 +8218,7 @@
       "what_it_shows": "Book 2 page 8 step 17 visual: Place a white 1x4 double curved slope tile, horizontally and centered horizontally, behind the front piece from the previous step. Place another behind the first."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8263,7 +8263,7 @@
         "sequence_role": "Book 2 build step 18.",
         "what": "Book 2 page 9 step 18 visual: Now we’ll attach the head to the body! Place the body, horizontally with the legs on the right, in front of you. Find the socket on the left side of the body. Clip the bar on the right side of the hea"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8316,7 +8316,7 @@
       "what_it_shows": "Book 2 page 9 step 18 visual: Now we’ll attach the head to the body! Place the body, horizontally with the legs on the right, in front of you. Find the socket on the left side of the body. Clip the bar on the right side of the hea"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8365,7 +8365,7 @@
         "sequence_role": "Book 2 build step 19.1.",
         "what": "Book 2 page 10 step 19.1 visual: Next we’ll build the colorful beak! Set the rest of the creature aside. Place a yellow 1x4 inverted curved slope, horizontally with the slope on the left, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8518,7 +8518,7 @@
       "what_it_shows": "Book 2 page 10 step 19.1 visual: Next we’ll build the colorful beak! Set the rest of the creature aside. Place a yellow 1x4 inverted curved slope, horizontally with the slope on the left, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8567,7 +8567,7 @@
         "sequence_role": "Book 2 build step 20.1.",
         "what": "Book 2 page 11 step 20.1 visual: Now, we’ll make wings! Place a light gray 1x2 plate with a socket on one long side, horizontally with the socket at the front, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8680,7 +8680,7 @@
       "what_it_shows": "Book 2 page 11 step 20.1 visual: Now, we’ll make wings! Place a light gray 1x2 plate with a socket on one long side, horizontally with the socket at the front, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8729,7 +8729,7 @@
         "sequence_role": "Book 2 build step 21.1.",
         "what": "Book 2 page 12 step 21.1 visual: Now we’ll make the other wing! Place a light gray 1x2 plate with a socket on one long side, horizontally with the socket at the front, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8842,7 +8842,7 @@
       "what_it_shows": "Book 2 page 12 step 21.1 visual: Now we’ll make the other wing! Place a light gray 1x2 plate with a socket on one long side, horizontally with the socket at the front, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -8891,7 +8891,7 @@
         "sequence_role": "Book 2 build step 05.1.",
         "what": "Book 2 page 13 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -8964,7 +8964,7 @@
       "what_it_shows": "Book 2 page 13 step 05.1 visual: Place the leftmost column of a black 4x4 round plate, centered vertically, on the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9013,7 +9013,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 14 step 01.1 visual: Next, we’ll build another flying creature! This one has lots of green and yellow and looks kind of like a butterfly! Let’s start by building the body. Place a pale yellow 2x6 plate, horizontally, in f"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9086,7 +9086,7 @@
       "what_it_shows": "Book 2 page 14 step 01.1 visual: Next, we’ll build another flying creature! This one has lots of green and yellow and looks kind of like a butterfly! Let’s start by building the body. Place a pale yellow 2x6 plate, horizontally, in f"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9135,7 +9135,7 @@
         "sequence_role": "Book 2 build step 02.1.",
         "what": "Book 2 page 14 step 02.1 visual: Next, we’ll make some attachment points for the wings. Place a black 1x2 plate with two balls on opposite ends, vertically, to the left of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9248,7 +9248,7 @@
       "what_it_shows": "Book 2 page 14 step 02.1 visual: Next, we’ll make some attachment points for the wings. Place a black 1x2 plate with two balls on opposite ends, vertically, to the left of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9297,7 +9297,7 @@
         "sequence_role": "Book 2 build step 03.1.",
         "what": "Book 2 page 14 step 03.1 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the previous piece. The socket on this piece looks kind of like a cube with a spherical hole tha"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9370,7 +9370,7 @@
       "what_it_shows": "Book 2 page 14 step 03.1 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the previous piece. The socket on this piece looks kind of like a cube with a spherical hole tha"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9419,7 +9419,7 @@
         "sequence_role": "Book 2 build step 04.",
         "what": "Book 2 page 15 step 04 visual: Place a black 1x10 curved slope tile, horizontally with the studs on the left, on the front row of the creature’s body so the left sides are even. Place another behind the first."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9472,7 +9472,7 @@
       "what_it_shows": "Book 2 page 15 step 04 visual: Place a black 1x10 curved slope tile, horizontally with the studs on the left, on the front row of the creature’s body so the left sides are even. Place another behind the first."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9521,7 +9521,7 @@
         "sequence_role": "Book 2 build step 05.",
         "what": "Book 2 page 15 step 05 visual: Place a yellow 2x2 plate on the left two columns of the body. This will go on the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9574,7 +9574,7 @@
       "what_it_shows": "Book 2 page 15 step 05 visual: Place a yellow 2x2 plate on the left two columns of the body. This will go on the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9623,7 +9623,7 @@
         "sequence_role": "Book 2 build step 06.1.",
         "what": "Book 2 page 15 step 06.1 visual: Now we’ll build the creature’s head. Set the body aside for now. Place a yellow 1x2 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9796,7 +9796,7 @@
       "what_it_shows": "Book 2 page 15 step 06.1 visual: Now we’ll build the creature’s head. Set the body aside for now. Place a yellow 1x2 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -9845,7 +9845,7 @@
         "sequence_role": "Book 2 build step 07.1.",
         "what": "Book 2 page 16 step 07.1 visual: Next, we’ll make the creature’s mouth. Set the rest of the creature aside for now. This is a long, curved appendage that looks like a butterfly’s proboscis! Place a green 1x2 plate, horizontally, in f"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -9978,7 +9978,7 @@
       "what_it_shows": "Book 2 page 16 step 07.1 visual: Next, we’ll make the creature’s mouth. Set the rest of the creature aside for now. This is a long, curved appendage that looks like a butterfly’s proboscis! Place a green 1x2 plate, horizontally, in f"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10027,7 +10027,7 @@
         "sequence_role": "Book 2 build step 08.1.",
         "what": "Book 2 page 17 step 08.1 visual: Next, we’ll start making the wings. This creature has four wings! Set the creature aside for now. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the left"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10160,7 +10160,7 @@
       "what_it_shows": "Book 2 page 17 step 08.1 visual: Next, we’ll start making the wings. This creature has four wings! Set the creature aside for now. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the left"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10209,7 +10209,7 @@
         "sequence_role": "Book 2 build step 09.1.",
         "what": "Book 2 page 18 step 09.1 visual: Let’s build another wing. Set the creature aside for now. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the right, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10342,7 +10342,7 @@
       "what_it_shows": "Book 2 page 18 step 09.1 visual: Let’s build another wing. Set the creature aside for now. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the right, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10391,7 +10391,7 @@
         "sequence_role": "Book 2 build step 10.1.",
         "what": "Book 2 page 19 step 10.1 visual: Next, we’ll build the creature’s larger pair of wings. Set the creature aside for now. Place a green 2x4 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10464,7 +10464,7 @@
       "what_it_shows": "Book 2 page 19 step 10.1 visual: Next, we’ll build the creature’s larger pair of wings. Set the creature aside for now. Place a green 2x4 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10513,7 +10513,7 @@
         "sequence_role": "Book 2 build step 11.",
         "what": "Book 2 page 19 step 11 visual: Place a green 2x4 left wedge plate, horizontally with the row of four studs at the back and the pointed corner at the front right, in front of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10566,7 +10566,7 @@
       "what_it_shows": "Book 2 page 19 step 11 visual: Place a green 2x4 left wedge plate, horizontally with the row of four studs at the back and the pointed corner at the front right, in front of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10615,7 +10615,7 @@
         "sequence_role": "Book 2 build step 12.",
         "what": "Book 2 page 19 step 12 visual: Place a green 6x6 plate with one rounded corner, with the rounded corner at the front right, to the right of the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10668,7 +10668,7 @@
       "what_it_shows": "Book 2 page 19 step 12 visual: Place a green 6x6 plate with one rounded corner, with the rounded corner at the front right, to the right of the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10717,7 +10717,7 @@
         "sequence_role": "Book 2 build step 13.",
         "what": "Book 2 page 19 step 13 visual: Now we’ll start adding some markings to the wing! This creature has large circles on the wings that might look like eyes to scare off potential predators! Place a white 4x4 round plate, centered verti"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10770,7 +10770,7 @@
       "what_it_shows": "Book 2 page 19 step 13 visual: Now we’ll start adding some markings to the wing! This creature has large circles on the wings that might look like eyes to scare off potential predators! Place a white 4x4 round plate, centered verti"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10819,7 +10819,7 @@
         "sequence_role": "Book 2 build step 14.1.",
         "what": "Book 2 page 20 step 14.1 visual: Place a black 2x2 round tile with a single stud, centered vertically and horizontally, on the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -10892,7 +10892,7 @@
       "what_it_shows": "Book 2 page 20 step 14.1 visual: Place a black 2x2 round tile with a single stud, centered vertically and horizontally, on the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -10941,7 +10941,7 @@
         "sequence_role": "Book 2 build step 15.1.",
         "what": "Book 2 page 20 step 15.1 visual: Place the black 1x1 round tile from group 8 on the second stud from the front on the second column from the right of the wing."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11014,7 +11014,7 @@
       "what_it_shows": "Book 2 page 20 step 15.1 visual: Place the black 1x1 round tile from group 8 on the second stud from the front on the second column from the right of the wing."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11063,7 +11063,7 @@
         "sequence_role": "Book 2 build step 16.1.",
         "what": "Book 2 page 20 step 16.1 visual: Now, we’ll make a way to attach the wing to the rest of the creature. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the right, under the back row of the"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11136,7 +11136,7 @@
       "what_it_shows": "Book 2 page 20 step 16.1 visual: Now, we’ll make a way to attach the wing to the rest of the creature. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the right, under the back row of the"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11181,7 +11181,7 @@
         "sequence_role": "Book 2 build step 17.",
         "what": "Book 2 page 21 step 17 visual: Place the creature, horizontally with the mouth on the left, in front of you. Rotate the large wing 90 degrees clockwise so the socket is at the front and clip the socket onto the remaining ball on th"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11234,7 +11234,7 @@
       "what_it_shows": "Book 2 page 21 step 17 visual: Place the creature, horizontally with the mouth on the left, in front of you. Rotate the large wing 90 degrees clockwise so the socket is at the front and clip the socket onto the remaining ball on th"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11283,7 +11283,7 @@
         "sequence_role": "Book 2 build step 18.1.",
         "what": "Book 2 page 22 step 18.1 visual: Let’s build the last wing. Set the creature aside for now. Place a green 2x4 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11356,7 +11356,7 @@
       "what_it_shows": "Book 2 page 22 step 18.1 visual: Let’s build the last wing. Set the creature aside for now. Place a green 2x4 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11405,7 +11405,7 @@
         "sequence_role": "Book 2 build step 19.",
         "what": "Book 2 page 22 step 19 visual: Place a green 2x4 right wedge plate, horizontally with the row of four studs at the back and the pointed corner at the front left, in front of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11458,7 +11458,7 @@
       "what_it_shows": "Book 2 page 22 step 19 visual: Place a green 2x4 right wedge plate, horizontally with the row of four studs at the back and the pointed corner at the front left, in front of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11507,7 +11507,7 @@
         "sequence_role": "Book 2 build step 20.",
         "what": "Book 2 page 22 step 20 visual: Place a green 6x6 plate with one rounded corner, with the rounded corner at the front left, to the left of the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11560,7 +11560,7 @@
       "what_it_shows": "Book 2 page 22 step 20 visual: Place a green 6x6 plate with one rounded corner, with the rounded corner at the front left, to the left of the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11609,7 +11609,7 @@
         "sequence_role": "Book 2 build step 21.",
         "what": "Book 2 page 22 step 21 visual: This wing has the same markings as the other wing. Place a white 4x4 round plate, centered vertically, on the wing so there are two free columns to the right of it."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11662,7 +11662,7 @@
       "what_it_shows": "Book 2 page 22 step 21 visual: This wing has the same markings as the other wing. Place a white 4x4 round plate, centered vertically, on the wing so there are two free columns to the right of it."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11711,7 +11711,7 @@
         "sequence_role": "Book 2 build step 22.1.",
         "what": "Book 2 page 23 step 22.1 visual: Place a black 2x2 round tile with a single stud, centered vertically and horizontally, on the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11784,7 +11784,7 @@
       "what_it_shows": "Book 2 page 23 step 22.1 visual: Place a black 2x2 round tile with a single stud, centered vertically and horizontally, on the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11833,7 +11833,7 @@
         "sequence_role": "Book 2 build step 23.1.",
         "what": "Book 2 page 23 step 23.1 visual: Place the black 1x1 round tile from group 10 on the second stud from the front on the second column from the left of the wing."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -11906,7 +11906,7 @@
       "what_it_shows": "Book 2 page 23 step 23.1 visual: Place the black 1x1 round tile from group 10 on the second stud from the front on the second column from the left of the wing."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -11955,7 +11955,7 @@
         "sequence_role": "Book 2 build step 24.1.",
         "what": "Book 2 page 23 step 24.1 visual: We’ll need to attach this wing to the rest of the creature as well. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the left, under the back row of the wi"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12028,7 +12028,7 @@
       "what_it_shows": "Book 2 page 23 step 24.1 visual: We’ll need to attach this wing to the rest of the creature as well. Place a light gray 1x2 plate with a socket on one short side, horizontally with the socket on the left, under the back row of the wi"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12073,7 +12073,7 @@
         "sequence_role": "Book 2 build step 25.",
         "what": "Book 2 page 24 step 25 visual: Place the creature, horizontally with the mouth on the left, in front of you. Rotate the large wing 90 degrees clockwise so the socket is at the back and clip the socket onto the remaining ball on the"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12126,7 +12126,7 @@
       "what_it_shows": "Book 2 page 24 step 25 visual: Place the creature, horizontally with the mouth on the left, in front of you. Rotate the large wing 90 degrees clockwise so the socket is at the back and clip the socket onto the remaining ball on the"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12175,7 +12175,7 @@
         "sequence_role": "Book 2 build step 06.1.",
         "what": "Book 2 page 25 step 06.1 visual: Now we’ll build the creature’s head. Set the body aside for now. Place a yellow 1x2 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12348,7 +12348,7 @@
       "what_it_shows": "Book 2 page 25 step 06.1 visual: Now we’ll build the creature’s head. Set the body aside for now. Place a yellow 1x2 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12397,7 +12397,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 26 step 01.1 visual: Next, we’ll build an amphibious creature that looks similar to a frog! Let’s start by making the body. Place a light blue 4x6 triple inverted slope, with the columns of two studs on the right, in fron"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12470,7 +12470,7 @@
       "what_it_shows": "Book 2 page 26 step 01.1 visual: Next, we’ll build an amphibious creature that looks similar to a frog! Let’s start by making the body. Place a light blue 4x6 triple inverted slope, with the columns of two studs on the right, in fron"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12519,7 +12519,7 @@
         "sequence_role": "Book 2 build step 02.",
         "what": "Book 2 page 26 step 02 visual: Place a blue 2x4 plate, horizontally, on the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12572,7 +12572,7 @@
       "what_it_shows": "Book 2 page 26 step 02 visual: Place a blue 2x4 plate, horizontally, on the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12621,7 +12621,7 @@
         "sequence_role": "Book 2 build step 03.",
         "what": "Book 2 page 26 step 03 visual: Place a red 1x2 plate with rounded ends, vertically, on the rightmost column of the creature."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12674,7 +12674,7 @@
       "what_it_shows": "Book 2 page 26 step 03 visual: Place a red 1x2 plate with rounded ends, vertically, on the rightmost column of the creature."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12723,7 +12723,7 @@
         "sequence_role": "Book 2 build step 04.1.",
         "what": "Book 2 page 27 step 04.1 visual: Now we’ll add some attachment points for the legs. Place a dark gray 1x2 plate with a ball on one short side, vertically with the ball at the front, on the leftmost column so the ball overhangs to the"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12816,7 +12816,7 @@
       "what_it_shows": "Book 2 page 27 step 04.1 visual: Now we’ll add some attachment points for the legs. Place a dark gray 1x2 plate with a ball on one short side, vertically with the ball at the front, on the leftmost column so the ball overhangs to the"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12865,7 +12865,7 @@
         "sequence_role": "Book 2 build step 05.",
         "what": "Book 2 page 27 step 05 visual: Place a blue 2x4 plate, horizontally and centered vertically, on the creature’s body so the left sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -12918,7 +12918,7 @@
       "what_it_shows": "Book 2 page 27 step 05 visual: Place a blue 2x4 plate, horizontally and centered vertically, on the creature’s body so the left sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -12967,7 +12967,7 @@
         "sequence_role": "Book 2 build step 06.",
         "what": "Book 2 page 27 step 06 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13020,7 +13020,7 @@
       "what_it_shows": "Book 2 page 27 step 06 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13069,7 +13069,7 @@
         "sequence_role": "Book 2 build step 07.",
         "what": "Book 2 page 27 step 07 visual: Place a red 6x4 triple curved slope, horizontally with the columns of studs on the left, on the body. The right sides should be even, and only the socket should extend to the left of this piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13122,7 +13122,7 @@
       "what_it_shows": "Book 2 page 27 step 07 visual: Place a red 6x4 triple curved slope, horizontally with the columns of studs on the left, on the body. The right sides should be even, and only the socket should extend to the left of this piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13171,7 +13171,7 @@
         "sequence_role": "Book 2 build step 08.1.",
         "what": "Book 2 page 28 step 08.1 visual: Next, we’ll build the creature’s back legs. These look really strong, probably to help with jumping and swimming! Set the body aside for now. Place a red 1x4 inverted curved slope, horizontally with t"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13344,7 +13344,7 @@
       "what_it_shows": "Book 2 page 28 step 08.1 visual: Next, we’ll build the creature’s back legs. These look really strong, probably to help with jumping and swimming! Set the body aside for now. Place a red 1x4 inverted curved slope, horizontally with t"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13393,7 +13393,7 @@
         "sequence_role": "Book 2 build step 09.1.",
         "what": "Book 2 page 29 step 09.1 visual: Let’s build the creature’s other back leg. Set the body aside for now. Place a red 1x4 inverted curved slope, horizontally with the slope on the left, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13586,7 +13586,7 @@
       "what_it_shows": "Book 2 page 29 step 09.1 visual: Let’s build the creature’s other back leg. Set the body aside for now. Place a red 1x4 inverted curved slope, horizontally with the slope on the left, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13635,7 +13635,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 30 step 01.1 visual: Next, we’ll build an amphibious creature that looks similar to a frog! Let’s start by making the body. Place a light blue 4x6 triple inverted slope, with the columns of two studs on the right, in fron"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13708,7 +13708,7 @@
       "what_it_shows": "Book 2 page 30 step 01.1 visual: Next, we’ll build an amphibious creature that looks similar to a frog! Let’s start by making the body. Place a light blue 4x6 triple inverted slope, with the columns of two studs on the right, in fron"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13757,7 +13757,7 @@
         "sequence_role": "Book 2 build step 02.",
         "what": "Book 2 page 30 step 02 visual: Place a blue 2x4 plate, horizontally, on the previous two pieces."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13810,7 +13810,7 @@
       "what_it_shows": "Book 2 page 30 step 02 visual: Place a blue 2x4 plate, horizontally, on the previous two pieces."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13859,7 +13859,7 @@
         "sequence_role": "Book 2 build step 03.",
         "what": "Book 2 page 30 step 03 visual: Place a red 1x2 plate with rounded ends, vertically, on the rightmost column of the creature."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -13912,7 +13912,7 @@
       "what_it_shows": "Book 2 page 30 step 03 visual: Place a red 1x2 plate with rounded ends, vertically, on the rightmost column of the creature."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -13961,7 +13961,7 @@
         "sequence_role": "Book 2 build step 10.1.",
         "what": "Book 2 page 30 step 10.1 visual: Next, we’ll build the creature’s front legs. Set the rest of the creature aside for now. Place a blue 1x2 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14193,7 +14193,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14242,7 +14242,7 @@
         "sequence_role": "Book 2 build step 11.1.",
         "what": "Book 2 page 32 step 11.1 visual: Next we’ll build the head. Set the rest of the creature aside for now. Place a blue 2x4 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14315,7 +14315,7 @@
       "what_it_shows": "Book 2 page 32 step 11.1 visual: Next we’ll build the head. Set the rest of the creature aside for now. Place a blue 2x4 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14364,7 +14364,7 @@
         "sequence_role": "Book 2 build step 12.",
         "what": "Book 2 page 32 step 12 visual: Repeat the previous step symmetrically on the front side."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14417,7 +14417,7 @@
       "what_it_shows": "Book 2 page 32 step 12 visual: Repeat the previous step symmetrically on the front side."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14466,7 +14466,7 @@
         "sequence_role": "Book 2 build step 13.1.",
         "what": "Book 2 page 32 step 13.1 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the head so the socket overhangs."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14559,7 +14559,7 @@
       "what_it_shows": "Book 2 page 32 step 13.1 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the head so the socket overhangs."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14608,7 +14608,7 @@
         "sequence_role": "Book 2 build step 14.",
         "what": "Book 2 page 32 step 14 visual: The front and back rows of the head should only have two studs each. Place a red 1x2 plate with a 2x2 of studs on one side, horizontally with the side studs at the front, on the front row of the head."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14661,7 +14661,7 @@
       "what_it_shows": "Book 2 page 32 step 14 visual: The front and back rows of the head should only have two studs each. Place a red 1x2 plate with a 2x2 of studs on one side, horizontally with the side studs at the front, on the front row of the head."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14710,7 +14710,7 @@
         "sequence_role": "Book 2 build step 01.1.",
         "what": "Book 2 page 33 step 01.1 visual: Next, we’ll build an amphibious creature that looks similar to a frog! Let’s start by making the body. Place a light blue 4x6 triple inverted slope, with the columns of two studs on the right, in fron"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14783,7 +14783,7 @@
       "what_it_shows": "Book 2 page 33 step 01.1 visual: Next, we’ll build an amphibious creature that looks similar to a frog! Let’s start by making the body. Place a light blue 4x6 triple inverted slope, with the columns of two studs on the right, in fron"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14832,7 +14832,7 @@
         "sequence_role": "Book 2 build step 06.",
         "what": "Book 2 page 33 step 06 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14885,7 +14885,7 @@
       "what_it_shows": "Book 2 page 33 step 06 visual: Place a light gray 1x2 plate with a socket on one long side, vertically with the socket on the left, on the left column of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -14934,7 +14934,7 @@
         "sequence_role": "Book 2 build step 15.",
         "what": "Book 2 page 33 step 15 visual: Place a red 4x4 round plate, centered vertically and horizontally, on the head."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -14987,7 +14987,7 @@
       "what_it_shows": "Book 2 page 33 step 15 visual: Place a red 4x4 round plate, centered vertically and horizontally, on the head."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15036,7 +15036,7 @@
         "sequence_role": "Book 2 build step 17.1.",
         "what": "Book 2 page 33 step 17.1 visual: Place a red 1x2 plate with rounded ends, vertically and centered vertically, on the leftmost column of the head."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -15109,7 +15109,7 @@
       "what_it_shows": "Book 2 page 33 step 17.1 visual: Place a red 1x2 plate with rounded ends, vertically and centered vertically, on the leftmost column of the head."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15158,7 +15158,7 @@
         "sequence_role": "Book 2 build step 18.",
         "what": "Book 2 page 33 step 18 visual: Place a red 1x4 double curved slope tile, vertically and centered vertically on the leftmost column of the previous piece. Place another to the right of the first."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -15211,7 +15211,7 @@
       "what_it_shows": "Book 2 page 33 step 18 visual: Place a red 1x4 double curved slope tile, vertically and centered vertically on the leftmost column of the previous piece. Place another to the right of the first."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15256,7 +15256,7 @@
         "sequence_role": "Book 2 build step 19.",
         "what": "Book 2 page 34 step 19 visual: Place the rest of the creature, with the back legs on the right and the socket on the left. In front of you. Clip the ball on the right side of the head into the socket on the left side of the body."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -15309,7 +15309,7 @@
       "what_it_shows": "Book 2 page 34 step 19 visual: Place the rest of the creature, with the back legs on the right and the socket on the left. In front of you. Clip the ball on the right side of the head into the socket on the left side of the body."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15358,7 +15358,7 @@
         "sequence_role": "Book 2 build step 20.1.",
         "what": "Book 2 page 35 step 20.1 visual: Finally, we’ll make the creature’s long tongue! Set the rest of the creature aside for now. Place a pink 1x4 plate, horizontally, in front of you."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -15511,7 +15511,7 @@
       "what_it_shows": "Book 2 page 35 step 20.1 visual: Finally, we’ll make the creature’s long tongue! Set the rest of the creature aside for now. Place a pink 1x4 plate, horizontally, in front of you."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15560,7 +15560,7 @@
         "sequence_role": "Book 2 build step 07.",
         "what": "Book 2 page 36 step 07 visual: Place a red 6x4 triple curved slope, horizontally with the columns of studs on the left, on the body. The right sides should be even, and only the socket should extend to the left of this piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-2",
       "source_id": "build-visual-2",
@@ -15632,7 +15632,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15681,7 +15681,7 @@
         "sequence_role": "Book 2 build step 01.2.",
         "what": "Book 2 page 38 step 01.2 visual: Place a light gray 1x4 tile, vertically, on the right column of the previous piece so the back sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -15734,7 +15734,7 @@
       "what_it_shows": "Book 2 page 38 step 01.2 visual: Place a light gray 1x4 tile, vertically, on the right column of the previous piece so the back sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15783,7 +15783,7 @@
         "sequence_role": "Book 2 build step 02.",
         "what": "Book 2 page 38 step 02 visual: Place a light gray 2x2 tile with a pin on top to the left of the previous piece so the back sides are even. Place another in front of the first. The left column of these pieces will overhang."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -15836,7 +15836,7 @@
       "what_it_shows": "Book 2 page 38 step 02 visual: Place a light gray 2x2 tile with a pin on top to the left of the previous piece so the back sides are even. Place another in front of the first. The left column of these pieces will overhang."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15886,7 +15886,7 @@
         "sequence_role": "Book 2 build step 03.",
         "what": "Book 2 page 38 step 03 visual: Place the rightmost column of a tan 8x8 plate under the overhanging column of the previous two pieces so the front side is even with the front of the 2x8 plate."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -15939,7 +15939,7 @@
       "what_it_shows": "Book 2 page 38 step 03 visual: Place the rightmost column of a tan 8x8 plate under the overhanging column of the previous two pieces so the front side is even with the front of the 2x8 plate."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -15989,7 +15989,7 @@
         "sequence_role": "Book 2 build step 04.",
         "what": "Book 2 page 39 step 04 visual: Place a light gray 1x4 tile, vertically, to the left of the two 2x2 tiles with pins."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16042,7 +16042,7 @@
       "what_it_shows": "Book 2 page 39 step 04 visual: Place a light gray 1x4 tile, vertically, to the left of the two 2x2 tiles with pins."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16091,7 +16091,7 @@
         "sequence_role": "Book 2 build step 05.1.",
         "what": "Book 2 page 39 step 05.1 visual: Place a tan 1x6 plate, horizontally, on the front row of the lift research device so the left sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16164,7 +16164,7 @@
       "what_it_shows": "Book 2 page 39 step 05.1 visual: Place a tan 1x6 plate, horizontally, on the front row of the lift research device so the left sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16213,7 +16213,7 @@
         "sequence_role": "Book 2 build step 06.2.",
         "what": "Book 2 page 40 step 06.2 visual: Place a white 1x8 tile, horizontally, to the right of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16266,7 +16266,7 @@
       "what_it_shows": "Book 2 page 40 step 06.2 visual: Place a white 1x8 tile, horizontally, to the right of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16315,7 +16315,7 @@
         "sequence_role": "Book 2 build step 07.",
         "what": "Book 2 page 40 step 07 visual: Place a light gray 1x4 brick with a groove on one side, horizontally with the groove at the front, behind the previous piece so the left side is even with the left side of the lift research device. Pl"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16368,7 +16368,7 @@
       "what_it_shows": "Book 2 page 40 step 07 visual: Place a light gray 1x4 brick with a groove on one side, horizontally with the groove at the front, behind the previous piece so the left side is even with the left side of the lift research device. Pl"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16417,7 +16417,7 @@
         "sequence_role": "Book 2 build step 08.",
         "what": "Book 2 page 41 step 08 visual: Place a light gray 1x2x2 tall brick, vertically, behind the left piece from the previous step so the left sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16470,7 +16470,7 @@
       "what_it_shows": "Book 2 page 41 step 08 visual: Place a light gray 1x2x2 tall brick, vertically, behind the left piece from the previous step so the left sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16520,7 +16520,7 @@
         "sequence_role": "Book 2 build step 09.1.",
         "what": "Book 2 page 41 step 09.1 visual: Place the left stud of a light gray 1x2 brick, horizontally, in front of the previous piece. This piece will be on one of the 1x4 bricks with grooves from step 7."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16593,7 +16593,7 @@
       "what_it_shows": "Book 2 page 41 step 09.1 visual: Place the left stud of a light gray 1x2 brick, horizontally, in front of the previous piece. This piece will be on one of the 1x4 bricks with grooves from step 7."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16644,7 +16644,7 @@
         "sequence_role": "Book 2 build step 10.1.",
         "what": "Book 2 page 42 step 10.1 visual: Next, we’ll build the rack gear assembly. Set the rest of the lift research device aside for now. Place a dark gray 1x8 plate with a rail on one side, horizontally with the rail at the back, in front "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16757,7 +16757,7 @@
       "what_it_shows": "Book 2 page 42 step 10.1 visual: Next, we’ll build the rack gear assembly. Set the rest of the lift research device aside for now. Place a dark gray 1x8 plate with a rail on one side, horizontally with the rail at the back, in front "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16808,7 +16808,7 @@
         "sequence_role": "Book 2 build step 11.2.",
         "what": "Book 2 page 43 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16861,7 +16861,7 @@
       "what_it_shows": "Book 2 page 43 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -16914,7 +16914,7 @@
         "sequence_role": "Book 2 build step 12.2.",
         "what": "Book 2 page 43 step 12.2 visual: Push the axle on the bottom of the axle/gear assembly into the hole in the center of the cylinder on top of the motor. When the motor is commanded to run, the motor will now spin the gear!"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -16967,7 +16967,7 @@
       "what_it_shows": "Book 2 page 43 step 12.2 visual: Push the axle on the bottom of the axle/gear assembly into the hole in the center of the cylinder on top of the motor. When the motor is commanded to run, the motor will now spin the gear!"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17018,7 +17018,7 @@
         "sequence_role": "Book 2 build step 11.2.",
         "what": "Book 2 page 44 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17071,7 +17071,7 @@
       "what_it_shows": "Book 2 page 44 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17122,7 +17122,7 @@
         "sequence_role": "Book 2 build step 13.1.",
         "what": "Book 2 page 44 step 13.1 visual: Push a yellow 3L axle, from the top, into the axle hole of the previous piece. Only push it in until the bottom side is even with the bottom of the gear."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17254,7 +17254,7 @@
       "visual_role": null
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17310,7 +17310,7 @@
         "sequence_role": "Book 2 build step 15.",
         "what": "Book 2 page 45 step 15 visual: Place the rest of the lift research device, horizontally with the rack gear near the front, in front of you. Find the three stud gap in the wall that’s behind the rack gear. Rotate the motor assembly "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17363,7 +17363,7 @@
       "what_it_shows": "Book 2 page 45 step 15 visual: Place the rest of the lift research device, horizontally with the rack gear near the front, in front of you. Find the three stud gap in the wall that’s behind the rack gear. Rotate the motor assembly "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17414,7 +17414,7 @@
         "sequence_role": "Book 2 build step 16.1.",
         "what": "Book 2 page 46 step 16.1 visual: Place a black 1x5 plate, horizontally, on the wall behind the rack gear so the right sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17487,7 +17487,7 @@
       "what_it_shows": "Book 2 page 46 step 16.1 visual: Place a black 1x5 plate, horizontally, on the wall behind the rack gear so the right sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17536,7 +17536,7 @@
         "sequence_role": "Book 2 build step 17.1.",
         "what": "Book 2 page 46 step 17.1 visual: Place a white 1x2 tile, vertically, on the back two studs of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17609,7 +17609,7 @@
       "what_it_shows": "Book 2 page 46 step 17.1 visual: Place a white 1x2 tile, vertically, on the back two studs of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17660,7 +17660,7 @@
         "sequence_role": "Book 2 build step 11.2.",
         "what": "Book 2 page 47 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17713,7 +17713,7 @@
       "what_it_shows": "Book 2 page 47 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17758,7 +17758,7 @@
         "sequence_role": "Book 2 build step 18.2.",
         "what": "Book 2 page 47 step 18.2 visual: Push a light gray 2L pin, from the top, into the rightmost and center holes in the previous piece so they extend 1L above it. There will be three holes between these two pieces. These pins do not have"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17811,7 +17811,7 @@
       "what_it_shows": "Book 2 page 47 step 18.2 visual: Push a light gray 2L pin, from the top, into the rightmost and center holes in the previous piece so they extend 1L above it. There will be three holes between these two pieces. These pins do not have"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17856,7 +17856,7 @@
         "sequence_role": "Book 2 build step 19.",
         "what": "Book 2 page 47 step 19 visual: Push the center hole of a yellow 9L thick liftarm, vertically with the holes facing up and down, onto the top side of the left pin from the previous step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -17909,7 +17909,7 @@
       "what_it_shows": "Book 2 page 47 step 19 visual: Push the center hole of a yellow 9L thick liftarm, vertically with the holes facing up and down, onto the top side of the left pin from the previous step."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -17958,7 +17958,7 @@
         "sequence_role": "Book 2 build step 01.2.",
         "what": "Book 2 page 48 step 01.2 visual: Place a light gray 1x4 tile, vertically, on the right column of the previous piece so the back sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18011,7 +18011,7 @@
       "what_it_shows": "Book 2 page 48 step 01.2 visual: Place a light gray 1x4 tile, vertically, on the right column of the previous piece so the back sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18060,7 +18060,7 @@
         "sequence_role": "Book 2 build step 02.",
         "what": "Book 2 page 48 step 02 visual: Place a light gray 2x2 tile with a pin on top to the left of the previous piece so the back sides are even. Place another in front of the first. The left column of these pieces will overhang."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18113,7 +18113,7 @@
       "what_it_shows": "Book 2 page 48 step 02 visual: Place a light gray 2x2 tile with a pin on top to the left of the previous piece so the back sides are even. Place another in front of the first. The left column of these pieces will overhang."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18164,7 +18164,7 @@
         "sequence_role": "Book 2 build step 11.2.",
         "what": "Book 2 page 48 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18217,7 +18217,7 @@
       "what_it_shows": "Book 2 page 48 step 11.2 visual: Find a white 3L axle/pin combo with a 2L axle side. Push the axle side, with the pin on top, through the hole on top of the previous piece. Push it all the way through until the axle extends 1L below "
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18266,7 +18266,7 @@
         "sequence_role": "Book 2 build step 22.",
         "what": "Book 2 page 49 step 22 visual: Now we’ll attach the scissors to the rest of the lift. Place the rest of the lift research device assembly, horizontally with the motor at the back, in front of you. There are two holes near the front"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18319,7 +18319,7 @@
       "what_it_shows": "Book 2 page 49 step 22 visual: Now we’ll attach the scissors to the rest of the lift. Place the rest of the lift research device assembly, horizontally with the motor at the back, in front of you. There are two holes near the front"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18368,7 +18368,7 @@
         "sequence_role": "Book 2 build step 23.2.",
         "what": "Book 2 page 50 step 23.2 visual: Place the front stud of a dark tan 1x2 inverted curved slope, vertically with the upper stud at the back, under the back left corner of the previous piece."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18421,7 +18421,7 @@
       "what_it_shows": "Book 2 page 50 step 23.2 visual: Place the front stud of a dark tan 1x2 inverted curved slope, vertically with the upper stud at the back, under the back left corner of the previous piece."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18472,7 +18472,7 @@
         "sequence_role": "Book 2 build step 24.",
         "what": "Book 2 page 50 step 24 visual: Place a tan 2x2 inverted curved slope tile, with the upper row of studs at the front, in front of the previous piece so the left sides are even. The front row should extend past the 2x4 plate. Place a"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18525,7 +18525,7 @@
       "what_it_shows": "Book 2 page 50 step 24 visual: Place a tan 2x2 inverted curved slope tile, with the upper row of studs at the front, in front of the previous piece so the left sides are even. The front row should extend past the 2x4 plate. Place a"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18574,7 +18574,7 @@
         "sequence_role": "Book 2 build step 25.",
         "what": "Book 2 page 50 step 25 visual: Place a tan 4x6 plate, vertically, on the platform assembly so the front sides are even."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18627,7 +18627,7 @@
       "what_it_shows": "Book 2 page 50 step 25 visual: Place a tan 4x6 plate, vertically, on the platform assembly so the front sides are even."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18679,7 +18679,7 @@
         "sequence_role": "Book 2 build step 26.",
         "what": "Book 2 page 50 step 26 visual: Keeping it vertical with the curved slope tiles at the front, flip the platform upside down. Place a light gray 1x2 plate with a hole on one side, upside down and vertically with the hole at the back,"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18732,7 +18732,7 @@
       "what_it_shows": "Book 2 page 50 step 26 visual: Keeping it vertical with the curved slope tiles at the front, flip the platform upside down. Place a light gray 1x2 plate with a hole on one side, upside down and vertically with the hole at the back,"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18782,7 +18782,7 @@
         "sequence_role": "Book 2 build step 27.",
         "what": "Book 2 page 51 step 27 visual: Place the back two studs of a yellow 1x3 plate, upside down and vertically, on each of the previous two pieces. This will connect them to a 2x4 plate."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18835,7 +18835,7 @@
       "what_it_shows": "Book 2 page 51 step 27 visual: Place the back two studs of a yellow 1x3 plate, upside down and vertically, on each of the previous two pieces. This will connect them to a 2x4 plate."
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18880,7 +18880,7 @@
         "sequence_role": "Book 2 build step 28.",
         "what": "Book 2 page 51 step 28 visual: Push a light gray 3L pin with a stop ring on one end, horizontally with the stop ring on the right, into the hole on the right side of the assembly. Only push it in 1L so the right side overhangs by 2"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -18933,7 +18933,7 @@
       "what_it_shows": "Book 2 page 51 step 28 visual: Push a light gray 3L pin with a stop ring on one end, horizontally with the stop ring on the right, into the hole on the right side of the assembly. Only push it in 1L so the right side overhangs by 2"
     },
     {
-      "approval_state": "candidate",
+      "approval_state": "approved",
       "assistant_intents": [
         "explain",
         "locate"
@@ -18982,7 +18982,7 @@
         "sequence_role": "Book 2 build step 29.",
         "what": "Book 2 page 51 step 29 visual: Rotate the platform so it’s rightside up and horizontal, with the pin from the previous step at the back on the right. Place a tan 1x4 low lattice fence panel, vertically with the fence on the left, o"
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "session_id": "session-5",
       "source_id": "build-visual-2",
@@ -19122,7 +19122,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 54,
@@ -19222,7 +19222,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 55,
@@ -19321,7 +19321,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 55,
@@ -19420,7 +19420,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 55,
@@ -19520,7 +19520,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 56,
@@ -19639,7 +19639,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 57,
@@ -19739,7 +19739,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 58,
@@ -19838,7 +19838,7 @@
         "sequence_role": "build step",
         "what": "Bag 8 Hub and Sensor Frame build step."
       },
-      "review_state": "needs_review",
+      "review_state": "reviewed",
       "rights_status": "provided",
       "source_id": "build-visual-2",
       "source_page": 59,

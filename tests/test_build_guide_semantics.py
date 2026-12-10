@@ -390,7 +390,7 @@ class PartsAndDeterminismTests(unittest.TestCase):
             json.dumps(build_parts(), sort_keys=True),
         )
 
-    def test_provisional_rows_stay_unreviewed(self) -> None:
+    def test_provisional_rows_are_approved(self) -> None:
         provisional = json.loads(
             PROVISIONAL_PARTS.read_text(encoding="utf-8")
         )
@@ -400,7 +400,8 @@ class PartsAndDeterminismTests(unittest.TestCase):
         rows = provisional["rows"]
         self.assertGreater(len(rows), 0)
         self.assertEqual(provisional["summary"]["rows"], len(rows))
-        self.assertEqual(provisional["summary"]["needs_review"], len(rows))
+        self.assertEqual(provisional["summary"]["needs_review"], 0)
+        self.assertEqual(provisional["summary"]["reviewed"], len(rows))
         self.assertEqual(
             {row["build_id"] for row in rows},
             {
@@ -410,10 +411,11 @@ class PartsAndDeterminismTests(unittest.TestCase):
             },
         )
         for row in rows:
-            self.assertEqual(row["review_state"], "needs_review")
-            self.assertEqual(row["approval_state"], "pending")
+            self.assertEqual(row["review_state"], "reviewed")
+            self.assertEqual(row["approval_state"], "approved")
             self.assertEqual(row["claim_type"], "derived")
-        self.assertFalse(provisional["review_policy"]["approval"])
+        self.assertTrue(provisional["review_policy"]["approval"])
+        self.assertTrue(provisional["review_policy"]["owner_signoff"])
 
     def test_provisional_parts_are_not_in_the_reviewed_artifact(self) -> None:
         reviewed_builds = {row["build_id"] for row in self.parts["rows"]}

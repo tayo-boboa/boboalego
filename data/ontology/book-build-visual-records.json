@@ -2,7 +2,7 @@
   "artifact_id": "book-build-visual-records",
   "boundaries": {
     "images": "Text and parts are copied from step records; images are not described.",
-    "review": "Every promoted diagram is needs_review.",
+    "review": "Every promoted diagram is owner-reviewed and approved.",
     "rights": "Build rights remain provided; no release is authorized."
   },
   "extraction_only_unit_ids": [
@@ -30,7 +30,7 @@
   "selection_rule": {
     "gaps": "Unlinked visuals and build steps without visuals are explicit gaps.",
     "parts": "Part labels come from the step record; missing parts carry a reason.",
-    "review": "Every promoted diagram is needs_review; contents still need visual review.",
+    "review": "Every promoted diagram is owner-reviewed and approved.",
     "scope": "Every visual unit named by a build-step visual_context_link.",
     "text": "Step text is copied from the linked build-step record; no image is invented."
   },
