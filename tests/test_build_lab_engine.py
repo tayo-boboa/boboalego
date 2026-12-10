@@ -772,14 +772,37 @@ class CorpusIndexTests(unittest.TestCase):
             start_session(request(session_number=5)),
             BuildLabAction(
                 "describe_game",
-                text="a game about an animal alarm",
+                text="a game about the bioglow tree",
             ),
         )
         self.assertNotEqual(
-            session.draft.seed_id, "seed-build-animal-alarm-session-3"
+            session.draft.seed_id, "seed-build-bioglow-book-1"
         )
         plan = require_plan(answer_all(session))
         self.assertGreater(len(plan.requirements), 0)
+
+    def test_provisional_parts_make_animal_alarm_composable(self) -> None:
+        session = apply_action(
+            start_session(request(session_number=5)),
+            BuildLabAction(
+                "describe_game",
+                text="a game about an animal alarm",
+            ),
+        )
+        self.assertEqual(session.state, "shaping")
+        self.assertEqual(
+            session.draft.seed_id, "seed-build-animal-alarm-session-3"
+        )
+        assert session.describe is not None
+        self.assertEqual(
+            session.describe["nearest_build_id"], "animal-alarm-session-3"
+        )
+        plan = require_plan(answer_all(session))
+        self.assertIn("Animal Alarm", plan.title)
+        self.assertGreater(len(plan.requirements), 0)
+        self.assertEqual(
+            session.describe["nearest_build_availability"], 1.0
+        )
 
     def test_named_build_with_no_available_parts_uses_generic_frame(self) -> None:
         text = "a game about a classic carousel"

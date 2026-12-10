@@ -1,0 +1,53 @@
+build,set,page,qty,visual_piece,candidate_design_id,candidate_name,candidate_colour,confidence,note,review_state
+Treehouse Camp,45345-1,1,1,programmable hub,67351,"Hub, Programmable, SPIKE 2-Port (Small)",Yellow,exact,"One programmable hub, step 1.",needs_review
+Treehouse Camp,45345-1,1,4,short green mounting pins,3673,Technic Pin without Friction Ridges,Green,probable,Four short hub mounting pins; exact pin variant not distinguishable from the page.,needs_review
+Treehouse Camp,45345-1,2,1,white square 16 x 16 stud plate,91405,Plate 16 x 16,White,exact,Square 16 x 16 stud plate.,needs_review
+Treehouse Camp,45345-1,3,1,long green smooth tile,4162,Tile 1 x 8 with Groove,Green,probable,Long smooth tile; 1 x 8 inferred from length.,needs_review
+Treehouse Camp,45345-1,4,4,tall red 2 x 2 pillars,30145,Brick 2 x 2 x 3,Red,exact,Tall 2 x 2 pillars.,needs_review
+Treehouse Camp,45345-1,5,1,small white square studded plate,41539,Plate 8 x 8,White,exact,Approximately 8 x 8.,needs_review
+Treehouse Camp,45345-1,6,1,long orange Technic beam with side holes,3703,Technic Brick 1 x 16 [15 Pin Holes],Orange,probable,1 x 16 inferred from length.,needs_review
+Treehouse Camp,45345-1,6,2,orange 1 x 4 bricks,3010,Brick 1 x 4,Orange,exact,,needs_review
+Treehouse Camp,45345-1,7,2,long red curved slopes,93273,"Brick Curved 4 x 1 Double, No Studs",Red,probable,Long curved slope profile.,needs_review
+Treehouse Camp,45345-1,7,2,orange 1 x 2 Technic bricks,3700,Technic Brick 1 x 2 [1 Pin Hole],Orange,exact,,needs_review
+Treehouse Camp,45345-1,8,2,orange tall curved slope/support bricks,42022,Brick Curved 6 x 1,Orange,probable,Nearest stocked tall curved brick.,needs_review
+Treehouse Camp,45345-1,9,1,long green smooth tile,4162,Tile 1 x 8 with Groove,Green,probable,Second long green tile.,needs_review
+Treehouse Camp,45345-1,10,1,wired angular motor,68488,"Motor, Small Angular, SPIKE",Blue,exact,White-and-blue wired angular motor.,needs_review
+Treehouse Camp,45345-1,10,1,yellow cross axle marked 3,4519,Technic Axle 3,Yellow,exact,Axle marked 3.,needs_review
+Treehouse Camp,45345-1,10,1,dark friction connector pin,61332,"Technic Pin with Friction Ridges, with Stop",Dark Gray,probable,Stop variant assumed.,needs_review
+Treehouse Camp,45345-1,11,2,dark Technic friction pins,61332,"Technic Pin with Friction Ridges, with Stop",Dark Gray,probable,Two dark friction pins.,needs_review
+Treehouse Camp,45345-1,13,1,small white square studded plate,41539,Plate 8 x 8,White,probable,Second small square plate; size not restated.,needs_review
+Treehouse Camp,45345-1,14,2,long narrow green smooth tiles,2431,Tile 1 x 4 with Groove,Green,probable,Narrow smooth tiles.,needs_review
+Treehouse Camp,45345-1,14,1,broader green rectangular smooth tile,87079,Tile 2 x 4 with Groove,Green,probable,Broader rectangular tile.,needs_review
+Treehouse Camp,45345-1,15,2,blue 1 x 2 bricks,3004,Brick 1 x 2,Blue,exact,,needs_review
+Treehouse Camp,45345-1,16,1,green 2 x 4 brick,3001,Brick 2 x 4,Green,exact,,needs_review
+Treehouse Camp,45345-1,16,1,blue long Technic brick with side holes,3702,Technic Brick 1 x 8 [7 Pin Holes],Blue,probable,Approximately 1 x 8.,needs_review
+Treehouse Camp,45345-1,17,2,blue broad smooth rectangular tiles,87079,Tile 2 x 4 with Groove,Blue,probable,Broad smooth tiles.,needs_review
+Treehouse Camp,45345-1,19,1,small red axle stop,3713,Technic Bush,Red,exact,Axle stop/bushing.,needs_review
+Animal Alarm,45345-1,1,1,programmable hub,67351,"Hub, Programmable, SPIKE 2-Port (Small)",Yellow,exact,"One programmable hub, step 1.",needs_review
+Animal Alarm,45345-1,1,4,short green connector pins,3673,Technic Pin without Friction Ridges,Green,probable,Four short hub pins.,needs_review
+Animal Alarm,45345-1,2,1,white square 16 x 16 stud plate,91405,Plate 16 x 16,White,exact,,needs_review
+Animal Alarm,45345-1,3,2,tall yellow lattice columns,30145,Brick 2 x 2 x 3,Yellow,probable,Studded top and foot; 2 x 2 x 3 assumed.,needs_review
+Animal Alarm,45345-1,4,1,magenta 2 x 4 brick,3001,Brick 2 x 4,Magenta,exact,,needs_review
+Animal Alarm,45345-1,5,2,white square mounting plates with projecting centre pegs,49153,Tile Special 2 x 2 with Top Pin,White,probable,Centre peg read as top-pin tile.,needs_review
+Animal Alarm,45345-1,6,2,red long curved slope bricks,93273,"Brick Curved 4 x 1 Double, No Studs",Red,probable,Long curved profile.,needs_review
+Animal Alarm,45345-1,7,1,long orange Technic brick with top studs and side holes,3703,Technic Brick 1 x 16 [15 Pin Holes],Orange,probable,About 1 x 12; 1 x 16 is the nearest stocked brick.,needs_review
+Animal Alarm,45345-1,8,2,short dark Technic friction pins,61332,"Technic Pin with Friction Ridges, with Stop",Dark Gray,probable,,needs_review
+Animal Alarm,45345-1,9,2,short green connector pins,3673,Technic Pin without Friction Ridges,Green,probable,,needs_review
+Animal Alarm,45345-1,10,1,small white square studded plate,41539,Plate 8 x 8,White,exact,Approximately 8 x 8.,needs_review
+Animal Alarm,45345-1,10,2,blue 1 x 8 Technic bricks,3702,Technic Brick 1 x 8 [7 Pin Holes],Blue,exact,,needs_review
+Animal Alarm,45345-1,12,1,wired colour sensor,37308,"Sensor, Colour, SPIKE",White,exact,Black-and-white wired colour sensor.,needs_review
+Animal Alarm,45345-1,12,2,green connector pins,3673,Technic Pin without Friction Ridges,Green,probable,,needs_review
+Animal Alarm,45345-1,14,1,small white square studded plate,41539,Plate 8 x 8,White,probable,Matches step 10.,needs_review
+Animal Alarm,45345-1,14,2,blue 1 x 8 Technic bricks,3702,Technic Brick 1 x 8 [7 Pin Holes],Blue,exact,,needs_review
+Animal Alarm,45345-1,16,2,red long curved slope bricks,93273,"Brick Curved 4 x 1 Double, No Studs",Red,probable,,needs_review
+Animal Alarm,45345-1,17,2,yellow 1 x 2 Technic bricks with side holes,3700,Technic Brick 1 x 2 [1 Pin Hole],Yellow,exact,,needs_review
+Animal Alarm,45345-1,18,2,light-gray axle/pin connectors with shoulder,65304,Technic Pin Long with Friction Ridges and Stop,Light Gray,probable,Shoulder read as stop collar.,needs_review
+Animal Alarm,45345-1,20,1,wired 3 x 3 light matrix,47592,"Light, Colour Matrix Display, 3 x 3, SPIKE",White,exact,Blue-and-white wired light matrix.,needs_review
+Animal Alarm,45345-1,21,2,blue 2 x 4 bricks,3001,Brick 2 x 4,Blue,exact,,needs_review
+Animal Alarm,45345-1,22,1,blue 1 x 2 brick,3004,Brick 1 x 2,Blue,exact,,needs_review
+Animal Alarm,45345-1,22,2,red 1 x 1 bricks with side attachment,87087,Brick Special 1 x 1 with Stud on 1 Side,Red,probable,Forward-facing side stud.,needs_review
+Animal Alarm,45345-1,23,2,blue wedge/slope bricks,3040b,Brick Sloped 45 2 x 1 with Bottom Pin,Blue,probable,,needs_review
+Animal Alarm,45345-1,24,2,white round printed eyes,98138pr0008,Tile Round 1 x 1 with Offset Black Eye,White,exact,Printed pupil.,needs_review
+Animal Alarm,45345-1,25,1,magenta sloped brick with two exposed studs,3040b,Brick Sloped 45 2 x 1 with Bottom Pin,Magenta,probable,,needs_review
+Animal Alarm,45345-1,26,2,small magenta cone elements,59900,Cone 1 x 1 [Top Groove],Magenta,probable,Small cone.,needs_review
+Animal Alarm,45345-1,27,2,blue small sloped/foot elements,4286,Brick Sloped 33 3 x 1,Blue,probable,Foot read as low slope.,needs_review

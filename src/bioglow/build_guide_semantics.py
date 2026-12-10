@@ -39,9 +39,15 @@ CORPUS_REGISTER = ROOT / "data" / "ontology" / "grades-2-5-corpus-register.json"
 PART_CSVS = tuple(
     sorted((ROOT / "docs" / "research").glob("2026-12-07-parts-extraction-*.csv"))
 )
+PROVISIONAL_CSVS = tuple(
+    sorted((ROOT / "docs" / "research").glob("2026-12-10-parts-extraction-*.csv"))
+)
 REGISTRY_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-registry.json"
 PAGES_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-pages.json"
 PARTS_OUTPUT = ROOT / "data" / "ontology" / "supplement-build-parts.json"
+PROVISIONAL_PARTS_OUTPUT = (
+    ROOT / "data" / "ontology" / "supplement-build-parts-provisional.json"
+)
 SUBSTITUTIONS_OUTPUT = ROOT / "data" / "ontology" / "part-substitutions.json"
 CURRICULUM_AVAILABILITY_OUTPUT = (
     ROOT / "data" / "ontology" / "curriculum-part-availability.json"
@@ -202,9 +208,9 @@ def _family_lookup() -> dict[str, str]:
     return lookup
 
 
-def load_part_rows() -> list[dict[str, str]]:
+def load_csv_rows(paths: tuple[Path, ...]) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
-    for path in PART_CSVS:
+    for path in paths:
         with path.open(encoding="utf-8", newline="") as handle:
             rows.extend(dict(row) for row in csv.DictReader(handle))
     deduped: dict[tuple[str, ...], dict[str, str]] = {}
@@ -212,6 +218,14 @@ def load_part_rows() -> list[dict[str, str]]:
         key = tuple(sorted(row.items()))
         deduped[key] = row
     return list(deduped.values())
+
+
+def load_part_rows() -> list[dict[str, str]]:
+    return load_csv_rows(PART_CSVS)
+
+
+def load_provisional_rows() -> list[dict[str, str]]:
+    return load_csv_rows(PROVISIONAL_CSVS)
 
 
 def _page_range(value: str) -> tuple[int, int] | None:
@@ -989,16 +1003,28 @@ def build_pages() -> dict[str, Any]:
     }
 
 
-def build_parts() -> dict[str, Any]:
-    build_by_name = {
-        spec.candidate_name: spec.build_id
-        for spec in TARGET_SPECS
-        if spec.candidate_name
-    }
+def _build_by_name() -> dict[str, str]:
+    names: dict[str, str] = {}
+    for spec in ALL_SPECS:
+        name = spec.candidate_name or spec.family_title or spec.title
+        names[name] = spec.build_id
+    return names
+
+
+def _parts_document(
+    source_rows: list[dict[str, str]],
+    *,
+    artifact_id: str,
+    default_review_state: str,
+    review_policy: dict[str, Any],
+    boundaries: dict[str, str],
+) -> dict[str, Any]:
+    build_by_name = _build_by_name()
     rows: list[dict[str, Any]] = []
-    for row in _PART_ROWS:
+    for row in source_rows:
         build_name = str(row.get("build") or "")
         band, score = confidence_band(row.get("confidence"))
+        review_state = str(row.get("review_state") or default_review_state)
         rows.append(
             {
                 "build_id": build_by_name.get(build_name),
@@ -1014,9 +1040,11 @@ def build_parts() -> dict[str, Any]:
                 "confidence_score": score,
                 "note": row.get("note"),
                 "claim_type": "derived",
-                "review_state": REVIEW_STATE,
+                "review_state": review_state,
                 "rights_status": RIGHTS_STATUS,
-                "approval_state": APPROVAL_STATE,
+                "approval_state": (
+                    APPROVAL_STATE if review_state == REVIEW_STATE else "pending"
+                ),
                 "publication": PUBLICATION,
             }
         )
@@ -1030,7 +1058,7 @@ def build_parts() -> dict[str, Any]:
     )
     return {
         "schema_version": SCHEMA_VERSION,
-        "artifact_id": "supplement-build-parts",
+        "artifact_id": artifact_id,
         "rows": rows,
         "summary": {
             "rows": len(rows),
@@ -1050,15 +1078,52 @@ def build_parts() -> dict[str, Any]:
                 )
             },
             "rights_approved": len(rows),
+            "reviewed": sum(
+                1 for row in rows if row["review_state"] == REVIEW_STATE
+            ),
+            "needs_review": sum(
+                1 for row in rows if row["review_state"] != REVIEW_STATE
+            ),
         },
-        "review_policy": REVIEW_POLICY,
+        "review_policy": review_policy,
         "publication": PUBLICATION,
-        "boundaries": {
+        "boundaries": boundaries,
+    }
+
+
+def build_parts() -> dict[str, Any]:
+    return _parts_document(
+        _PART_ROWS,
+        artifact_id="supplement-build-parts",
+        default_review_state=REVIEW_STATE,
+        review_policy=REVIEW_POLICY,
+        boundaries={
             "review": "Every candidate row is reviewed and approved.",
             "substitution": "No substitution is automatic; a coach must confirm.",
             "rights": "Every row is rights_status=provided.",
         },
-    }
+    )
+
+
+def build_provisional_parts() -> dict[str, Any]:
+    return _parts_document(
+        load_provisional_rows(),
+        artifact_id="supplement-build-parts-provisional",
+        default_review_state="needs_review",
+        review_policy={
+            **REVIEW_POLICY,
+            "uploader_verified": False,
+            "owner_signoff": False,
+            "approval": False,
+            "review_state": "needs_review",
+            "reason": "Derived from guide prose; awaiting human part-identity review.",
+        },
+        boundaries={
+            "review": "No row is reviewed or approved yet.",
+            "substitution": "No substitution is automatic; a coach must confirm.",
+            "rights": "Every row is rights_status=provided.",
+        },
+    )
 
 
 _PART_ROWS = load_part_rows()
@@ -1431,17 +1496,20 @@ def main() -> int:
     registry = build_registry()
     pages = build_pages()
     parts = build_parts()
+    provisional = build_provisional_parts()
     curriculum = build_curriculum_availability()
     substitutions = build_substitutions()
     write_json(registry, REGISTRY_OUTPUT)
     write_json(pages, PAGES_OUTPUT)
     write_json(parts, PARTS_OUTPUT)
+    write_json(provisional, PROVISIONAL_PARTS_OUTPUT)
     write_json(curriculum, CURRICULUM_AVAILABILITY_OUTPUT)
     write_json(substitutions, SUBSTITUTIONS_OUTPUT)
     print(
         f"wrote {REGISTRY_OUTPUT}: {registry['summary']}\n"
         f"wrote {PAGES_OUTPUT}: {pages['summary']}\n"
         f"wrote {PARTS_OUTPUT}: {parts['summary']}\n"
+        f"wrote {PROVISIONAL_PARTS_OUTPUT}: {provisional['summary']}\n"
         f"wrote {CURRICULUM_AVAILABILITY_OUTPUT}: {curriculum['summary']}\n"
         f"wrote {SUBSTITUTIONS_OUTPUT}: {substitutions['summary']}"
     )

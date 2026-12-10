@@ -305,6 +305,15 @@ verification as the test. This is how a named build such as **Classic Carousel**
 becomes playable without a hand-written composition. If no build is close, the
 generic frame fallback remains.
 
+A guide can also have prose piece lists but no reviewed part rows. That
+extraction is staged in `data/ontology/supplement-build-parts-provisional.json`,
+where every row is tagged `review_state=needs_review` and
+`approval_state=pending`. The Build Lab loader merges those rows so the build
+case can play, but they never enter the reviewed parts artifact or the
+publication manifest. **Animal Alarm** is the first build in this lane: 23
+requirements, all satisfied by stock, while part identity still awaits human
+sign-off.
+
 The fallback order is therefore:
 
 1. an authored composition selected by the synonyms/keywords;

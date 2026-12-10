@@ -113,6 +113,14 @@ child's wording kept as an `Extra`. A small reviewed set of build phrases — su
 as `spot who` for Detecting Motion — also counts as evidence; these are
 build-level aliases, not a general synonym table.
 
+Guide prose can be transcribed into part rows before a human has confirmed the
+part identities. Those rows live in
+`data/ontology/supplement-build-parts-provisional.json` with
+`review_state=needs_review` and `approval_state=pending`. The Build Lab loader
+merges them; the reviewed parts artifact, the acceptance gate, and the
+publication manifest never see them. This lets a build case play from its own
+guide without claiming a review that has not happened.
+
 ### Two typed views
 
 ```text

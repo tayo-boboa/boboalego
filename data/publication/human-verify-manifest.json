@@ -14866,7 +14866,7 @@
       "sha256": "13c4aa61796dcd4b0d070a905b7ab3e8213442643743dd03fa270b22e3e3bc1e"
     },
     {
-      "bytes": 1054426,
+      "bytes": 1054471,
       "child_facing": true,
       "clearance_id": "human-verify-rights-clearance-v1",
       "downloadable": true,
@@ -14875,7 +14875,7 @@
       "redistribution": "allowed",
       "review_state": "reviewed",
       "rights_status": "provided",
-      "sha256": "89ba1ee208edec6f2faf3de760914f2aa69f19b79e1d7f998e82e09cea60ce29"
+      "sha256": "4d8b1091e511e51fb10d14cb8080885c8279935e6ad8ab755d4d34070a83b577"
     },
     {
       "bytes": 49872,
@@ -15851,7 +15851,7 @@
   "rights_status": "provided",
   "schema_version": "1.0",
   "summary": {
-    "bytes": 508795803,
+    "bytes": 508795848,
     "files": 1319,
     "guides": 43,
     "kinds": {
