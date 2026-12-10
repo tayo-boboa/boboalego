@@ -30,6 +30,9 @@ from bioglow.build_lab import (  # noqa: E402
 )
 from bioglow.build_lab.build_case import composition_for_build  # noqa: E402
 from bioglow.build_lab.capabilities import (  # noqa: E402
+    BuildIndex,
+    BuildProfile,
+    Substitution,
     best_build_match,
     build_index,
     capabilities_for_text,
@@ -768,9 +771,9 @@ class CorpusIndexTests(unittest.TestCase):
         plan = require_plan(answer_all(session))
         self.assertEqual(plan.title, "Race Car")
 
-    def test_named_build_outside_the_baseline_inventory_is_not_composed(self) -> None:
-        # Book 1 has part rows, but the tree is built from set 45833, not from
-        # the curriculum baseline stock. Without that set it must not be used.
+    def test_bioglow_tree_plays_from_the_default_inventory(self) -> None:
+        # The default club inventory folds the BIOGLOW set in, so the tree is
+        # playable without the caller supplying the Book 2 snapshot.
         session = apply_action(
             start_session(request(session_number=5)),
             BuildLabAction(
@@ -778,11 +781,22 @@ class CorpusIndexTests(unittest.TestCase):
                 text="a game about the bioglow tree",
             ),
         )
-        self.assertNotEqual(
+        self.assertEqual(
             session.draft.seed_id, "seed-build-bioglow-book-1"
         )
         plan = require_plan(answer_all(session))
-        self.assertGreater(len(plan.requirements), 0)
+        self.assertIn("BIOGLOW", plan.title)
+        self.assertTrue(all(r.missing == 0 for r in plan.requirements))
+        self.assertEqual(
+            plan.inventory_snapshot["unreviewed_tiers"], "set_45833"
+        )
+        self.assertTrue(
+            any(
+                contribution["stock_tier"] == "set_45833"
+                for allocation in plan.allocations
+                for contribution in allocation.contributions
+            )
+        )
 
     def test_bioglow_tree_plays_from_the_book2_inventory(self) -> None:
         session = apply_action(
@@ -1030,6 +1044,49 @@ class CorpusIndexTests(unittest.TestCase):
         self.assertIsNotNone(match)
         assert match is not None
         self.assertEqual(match.build_id, "weightlifter")
+
+
+class SubstituteAvailabilityTests(unittest.TestCase):
+    def _index(self) -> BuildIndex:
+        profile = BuildProfile(
+            build_id="probe",
+            title="Probe Lift",
+            capabilities=frozenset({"lift"}),
+            required_parts=(("3001", 2),),
+            title_tokens=frozenset({"probe", "lift"}),
+            body_tokens=frozenset(),
+            alias_phrases=(),
+        )
+        return BuildIndex(
+            builds=(profile,),
+            idf={},
+            substitutions={
+                "3001": (Substitution("3003", 2, "function_preserving"),)
+            },
+        )
+
+    def _snapshot(self, quantity: int) -> InventorySnapshot:
+        return InventorySnapshot(
+            schema_version="1.0",
+            snapshot_id="probe-book2",
+            source="fixture",
+            tiers={"main_inventory": {}, "set_45833": {"3003": quantity}},
+            unreviewed_tiers=("set_45833",),
+        )
+
+    def test_book2_substitute_is_counted_in_whole_sets(self) -> None:
+        match = rank_builds(
+            "lift", inventory=self._snapshot(4), index=self._index()
+        )[0]
+        self.assertEqual(match.availability, 1.0)
+        self.assertEqual(match.missing_parts, ())
+
+    def test_substitute_stock_below_the_sets_needed_stays_missing(self) -> None:
+        match = rank_builds(
+            "lift", inventory=self._snapshot(2), index=self._index()
+        )[0]
+        self.assertEqual(match.availability, 0.0)
+        self.assertEqual(match.missing_parts, ("3001",))
 
 
 class KitCoverageTests(unittest.TestCase):

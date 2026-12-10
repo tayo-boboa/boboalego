@@ -52,6 +52,7 @@ class InventorySnapshot:
     snapshot_id: str
     source: str
     tiers: Mapping[str, Mapping[str, int]]
+    unreviewed_tiers: tuple[str, ...] = ()
 
     def quantity(self, part_id: str, tier: str) -> int:
         return int(self.tiers.get(tier, {}).get(part_id, 0))

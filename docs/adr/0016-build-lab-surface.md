@@ -109,8 +109,10 @@ corpus grow beyond the hand-written compositions. A build case must still pass
 the usual part resolution and safety checks. Corpus selection also requires the
 build to have part rows and at least half of those parts available after
 substitutions; an incomplete named build falls back to a similar build, with the
-child's wording kept as an `Extra`. A small reviewed set of build phrases — such
-as `spot who` for Detecting Motion — also counts as evidence; these are
+child's wording kept as an `Extra`. Substitute lookup counts stock in every
+snapshot tier, including `set_45833`, so a part missing from the club tiers can
+still resolve through a Book 2 design. A small reviewed set of build phrases —
+such as `spot who` for Detecting Motion — also counts as evidence; these are
 build-level aliases, not a general synonym table.
 
 Guide prose can be transcribed into part rows before a human has confirmed the
@@ -126,11 +128,13 @@ element IDs, while stock and part rows use design IDs. A crosswalk artifact
 (`data/ontology/book2-element-crosswalk.json`) resolves 274 of 277 elements
 against the public Brickset catalogue and rolls them up to 169 designs. The
 object was looked up as public reference data, so every row is
-`review_state=needs_review` and is not published. `inventory_from_book2()`
-turns that roll-up into a stand-alone `set_45833` snapshot. It is deliberately
-not merged with the default baseline, because `main_inventory` already holds a
-partial roll-up of the same set. With that snapshot the Book 1 build case plays;
-with the default baseline it stays unavailable.
+`review_state=needs_review` and is not published. The default environment folds
+that roll-up into the `set_45833` tier of the curriculum snapshot, netting out
+`main_inventory` so the same physical set is never counted twice, and
+`inventory_from_book2()` still exposes the complete set as a stand-alone
+snapshot. Book 1 therefore plays on the default snapshot, and every build's
+substitute check can draw on Book 2 stock. Until a human verifies the crosswalk,
+the tier is reported in the snapshot's `unreviewed_tiers`.
 
 ### Two typed views
 

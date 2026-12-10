@@ -71,7 +71,12 @@ and force every consumer to branch. Experiments therefore join later as a
     "schema_version": "1.0",
     "snapshot_id": "curriculum-baseline-2026-12-07",
     "source": "curriculum_baseline",
-    "tiers": { "main_inventory": {}, "set_45345": {}, "set_45401": {} }
+    "tiers": {
+      "main_inventory": {},
+      "set_45345": {},
+      "set_45401": {},
+      "set_45833": {}
+    }
   },
   "prior_draft": null
 }
@@ -294,7 +299,10 @@ meaningful text overlap before it is used. It also needs its part rows and at
 least half of those parts available after substitutions; an incomplete build is
 skipped in favour of the next eligible build. A named build that is short of
 parts falls back to a similar build, and the child's wording is kept as an
-extra. A small set of reviewed build phrases — for example `spot who` for
+extra. The substitute check sums every inventory tier, so Book 2 stock counts
+both for a direct design and for a substitute, and a substitute is measured in
+whole sets against the required quantity. A small set of reviewed build phrases
+— for example `spot who` for
 Detecting Motion — also counts as evidence. These are build-level aliases, not a
 general synonym table.
 
@@ -317,13 +325,14 @@ sign-off.
 The Book 1 tree uses the BIOGLOW set 45833 itself. Its Book 2 inventory lists
 element IDs, but stock and part rows are keyed by design ID. The crosswalk at
 `data/ontology/book2-element-crosswalk.json` resolves those element IDs against
-the public Brickset catalogue (274 of 277; 169 designs). Two things follow:
-`inventory_from_book2()` exposes the complete set as a `set_45833` snapshot,
-and Book 1's prose labels were transcribed against that crosswalk into
-`needs_review` rows. The snapshot is not merged into the default baseline,
-because `main_inventory` is already a partial roll-up of the same set. Book 1
-therefore plays only when the caller supplies the Book 2 inventory; on the
-default baseline it stays below the availability gate.
+the public Brickset catalogue (274 of 277; 169 designs). The default curriculum
+snapshot folds that roll-up into its `set_45833` tier and nets out the
+`main_inventory` overlap, so the same physical set is counted once. Book 1's
+prose labels were transcribed against the same crosswalk into `needs_review`
+rows. The tree therefore plays on the default snapshot, and every build's
+substitute check can draw on Book 2 stock; `inventory_from_book2()` remains
+available for callers that want the set on its own. While the crosswalk is
+unverified, the snapshot reports `set_45833` in `unreviewed_tiers`.
 
 The fallback order is therefore:
 

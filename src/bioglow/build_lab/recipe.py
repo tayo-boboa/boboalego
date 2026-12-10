@@ -447,6 +447,7 @@ def compose_recipe(
         inventory_snapshot={
             "snapshot_id": inventory.snapshot_id,
             "source": inventory.source,
+            "unreviewed_tiers": ",".join(inventory.unreviewed_tiers),
         },
         review=Review(
             review_state="reviewed",

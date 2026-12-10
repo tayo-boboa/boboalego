@@ -94,8 +94,9 @@ plan by composition. `diagnostics` join the plan's diagnostic list.
 |---|---|---|
 | `schema_version` | string | Snapshot schema. Starts at `1.0`. |
 | `snapshot_id` | string | Stable identifier, stored on the plan. |
-| `source` | `curriculum_baseline` \| `club_stock` \| `fixture` | Where the counts came from. |
-| `tiers` | object | `part_id → integer` maps for `main_inventory`, `set_45345`, and `set_45401`. |
+| `source` | `curriculum_baseline` \| `club_stock` \| `book2_crosswalk` \| `fixture` | Where the counts came from. |
+| `tiers` | object | `part_id → integer` maps for `main_inventory`, `set_45345`, `set_45401`, and `set_45833`. |
+| `unreviewed_tiers` | array of strings | Tiers whose counts are still `needs_review`. |
 
 Rules:
 
@@ -105,6 +106,11 @@ Rules:
   `data/ontology/curriculum-part-availability.json`, mapping `main_quantity`,
   `set_45345_quantity`, and `set_45401_quantity`. A test asserts the default
   snapshot matches the artifact rows.
+- The default snapshot also folds the BIOGLOW Book 2 crosswalk into
+  `set_45833`, netting out `main_inventory` so the same physical set is counted
+  once. `set_45833` is the fourth stock tier, consulted last, and its substitute
+  targets are available to every build. The tier is listed in
+  `unreviewed_tiers` until the crosswalk is human-verified.
 - A club snapshot can replace the default without changing the algorithm.
 - The snapshot itself is retained by the caller under `snapshot_id`; the plan
   stores only the ID and source, plus the resolved allocations.
@@ -153,7 +159,8 @@ The plan gains a top-level `allocations[]`:
 }
 ```
 
-- `contributions` are ordered `main_inventory`, `set_45345`, `set_45401`.
+- `contributions` are ordered `main_inventory`, `set_45345`, `set_45401`,
+  `set_45833`.
 - `allocated` is the sum of the contributions.
 - `missing` is `required - allocated` and is never negative.
 - A candidate's `quantity_available` is its counted remaining stock **before**
@@ -167,7 +174,7 @@ The plan gains a top-level `allocations[]`:
 
 Requirements allocate in **build order**, which is the plan's step order. Within
 one requirement, tiers fill `main_inventory`, then `set_45345`, then
-`set_45401`, in full before the next tier.
+`set_45401`, then `set_45833`, in full before the next tier.
 
 Consumption is keyed by **design ID and stock tier**, not by candidate. A direct
 1 × 8 requirement and a substitute edge that targets the same 1 × 8 draw from the
