@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data" / "ontology"
 PAGES_PATH = DATA / "supplement-build-pages.json"
 PARTS_PATH = DATA / "supplement-build-parts.json"
+PROVISIONAL_PARTS_PATH = DATA / "supplement-build-parts-provisional.json"
 EDGES_PATH = DATA / "part-substitutions.json"
 AVAILABILITY_PATH = DATA / "curriculum-part-availability.json"
 BOOK_PAGES_PATH = ROOT / "data" / "raw" / "student-engineering-book" / "pages.json"
@@ -205,7 +206,18 @@ def load_pages() -> dict[str, Any]:
 
 
 def load_parts() -> dict[str, Any]:
-    return _read(PARTS_PATH)
+    document = _read(PARTS_PATH)
+    if not PROVISIONAL_PARTS_PATH.is_file():
+        return document
+    provisional = _read(PROVISIONAL_PARTS_PATH)
+    rows = list(document.get("rows", []))
+    reviewed = {str(row.get("build_id")) for row in rows}
+    rows.extend(
+        row
+        for row in provisional.get("rows", [])
+        if str(row.get("build_id")) not in reviewed
+    )
+    return {**document, "rows": rows}
 
 
 def load_edges() -> dict[str, Any]:

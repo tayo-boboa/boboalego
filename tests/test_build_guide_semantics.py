@@ -13,6 +13,7 @@ from bioglow.build_guide_semantics import (  # noqa: E402
     build_curriculum_availability,
     build_pages,
     build_parts,
+    build_provisional_parts,
     build_registry,
     build_substitutions,
     confidence_band,
@@ -21,6 +22,9 @@ from bioglow.build_guide_semantics import (  # noqa: E402
 REGISTRY = REPO_ROOT / "data" / "ontology" / "supplement-build-registry.json"
 PAGES = REPO_ROOT / "data" / "ontology" / "supplement-build-pages.json"
 PARTS = REPO_ROOT / "data" / "ontology" / "supplement-build-parts.json"
+PROVISIONAL_PARTS = (
+    REPO_ROOT / "data" / "ontology" / "supplement-build-parts-provisional.json"
+)
 SUBSTITUTIONS = REPO_ROOT / "data" / "ontology" / "part-substitutions.json"
 CURRICULUM = REPO_ROOT / "data" / "ontology" / "curriculum-part-availability.json"
 
@@ -384,6 +388,36 @@ class PartsAndDeterminismTests(unittest.TestCase):
         self.assertEqual(
             json.dumps(build_parts(), sort_keys=True),
             json.dumps(build_parts(), sort_keys=True),
+        )
+
+    def test_provisional_rows_stay_unreviewed(self) -> None:
+        provisional = json.loads(
+            PROVISIONAL_PARTS.read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            provisional["artifact_id"], "supplement-build-parts-provisional"
+        )
+        rows = provisional["rows"]
+        self.assertGreater(len(rows), 0)
+        self.assertEqual(provisional["summary"]["rows"], len(rows))
+        self.assertEqual(provisional["summary"]["needs_review"], len(rows))
+        self.assertEqual(
+            {row["build_id"] for row in rows},
+            {"animal-alarm-session-3", "treehouse-camp-session-4"},
+        )
+        for row in rows:
+            self.assertEqual(row["review_state"], "needs_review")
+            self.assertEqual(row["approval_state"], "pending")
+            self.assertEqual(row["claim_type"], "derived")
+        self.assertFalse(provisional["review_policy"]["approval"])
+
+    def test_provisional_parts_are_not_in_the_reviewed_artifact(self) -> None:
+        reviewed_builds = {row["build_id"] for row in self.parts["rows"]}
+        self.assertNotIn("animal-alarm-session-3", reviewed_builds)
+        self.assertNotIn("treehouse-camp-session-4", reviewed_builds)
+        self.assertEqual(
+            json.dumps(build_provisional_parts(), sort_keys=True),
+            json.dumps(build_provisional_parts(), sort_keys=True),
         )
 
     def test_pages_are_deterministic(self) -> None:
