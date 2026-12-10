@@ -245,7 +245,29 @@ def load_session_4_6_7_ontology() -> dict[str, Any]:
     return _read(SESSION_4_6_7_PATH)
 
 
+def _book2_parts() -> dict[str, int]:
+    """Roll the Book 2 element crosswalk up to design-ID quantities."""
+    crosswalk = load_crosswalk()
+    parts: dict[str, int] = {}
+    for row in crosswalk.get("rows", []):
+        design_id = str(row.get("design_id") or "")
+        if not design_id:
+            continue
+        parts[design_id] = parts.get(design_id, 0) + int(
+            row.get("book2_quantity") or 0
+        )
+    return parts
+
+
 def inventory_from_availability() -> InventorySnapshot:
+    """Default club inventory, including the BIOGLOW Book 1&2 set.
+
+    The curriculum artifact is the primary source. The Book 2 crosswalk adds the
+    designs that only exist in set 45833. ``main_inventory`` is a partial
+    roll-up of that same set, so the overlapping designs are counted once:
+    ``set_45833`` holds only the remainder. Other set tiers are distinct
+    physical sets and are not netted against Book 2.
+    """
     rows = load_availability().get("rows", [])
     tiers: dict[str, dict[str, int]] = {
         "main_inventory": {},
@@ -262,11 +284,19 @@ def inventory_from_availability() -> InventorySnapshot:
             quantity = int(row.get(key, 0))
             if quantity:
                 tiers[tier][part_id] = quantity
+
+    main = tiers["main_inventory"]
+    tiers["set_45833"] = {
+        part_id: quantity - main.get(part_id, 0)
+        for part_id, quantity in _book2_parts().items()
+        if quantity > main.get(part_id, 0)
+    }
     return InventorySnapshot(
         schema_version="1.0",
         snapshot_id="curriculum-baseline-2026-12-07",
         source="curriculum_baseline",
         tiers=tiers,
+        unreviewed_tiers=("set_45833",) if tiers["set_45833"] else (),
     )
 
 
@@ -274,23 +304,16 @@ def inventory_from_book2() -> InventorySnapshot:
     """Complete BIOGLOW Book 1&2 set (45833) as a stand-alone inventory.
 
     The crosswalk resolves Book 2 element IDs to design IDs. This snapshot is
-    separate from the curriculum baseline because ``main_inventory`` already
-    holds a partial roll-up of the same set; adding both would double count.
+    separate from the default baseline, which already folds the same designs
+    into ``set_45833`` without double counting ``main_inventory``.
     """
     crosswalk = load_crosswalk()
-    parts: dict[str, int] = {}
-    for row in crosswalk.get("rows", []):
-        design_id = str(row.get("design_id") or "")
-        if not design_id:
-            continue
-        parts[design_id] = parts.get(design_id, 0) + int(
-            row.get("book2_quantity") or 0
-        )
     return InventorySnapshot(
         schema_version=str(crosswalk.get("schema_version") or "1.0"),
         snapshot_id="book2-crosswalk-45833",
         source="book2_crosswalk",
-        tiers={"set_45833": parts},
+        tiers={"set_45833": _book2_parts()},
+        unreviewed_tiers=("set_45833",),
     )
 
 
@@ -299,14 +322,18 @@ def inventory_subset(parts: tuple[str, ...] | None = None) -> InventorySnapshot:
     if parts is None:
         return snapshot
     wanted = set(parts)
+    tiers = {
+        tier: {part: qty for part, qty in values.items() if part in wanted}
+        for tier, values in snapshot.tiers.items()
+    }
     return InventorySnapshot(
         schema_version=snapshot.schema_version,
         snapshot_id="fixture-" + snapshot.snapshot_id,
         source="fixture",
-        tiers={
-            tier: {part: qty for part, qty in values.items() if part in wanted}
-            for tier, values in snapshot.tiers.items()
-        },
+        tiers=tiers,
+        unreviewed_tiers=tuple(
+            tier for tier in snapshot.unreviewed_tiers if tiers.get(tier)
+        ),
     )
 
 

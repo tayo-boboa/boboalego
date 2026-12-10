@@ -268,6 +268,8 @@ def _direct_candidate(
             if stock["set_45345"]
             else "set_45401"
             if stock["set_45401"]
+            else "set_45833"
+            if stock["set_45833"]
             else "main_inventory"
         ),
         label=spec.label,

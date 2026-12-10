@@ -361,15 +361,18 @@ resolve(requirements, inventory, child_context, choices)
 | `snapshot_id` | string | Stored on the plan for replay. |
 | `source` | `curriculum_baseline` \| `club_stock` \| `book2_crosswalk` \| `fixture` | Where the counts came from. |
 | `tiers` | object | `main_inventory`, `set_45345`, `set_45401`, `set_45833` maps of `part_id → integer`. |
+| `unreviewed_tiers` | array of strings | Tiers whose counts come from data still marked `needs_review`. Empty by default. |
 
-The default snapshot is derived from the reviewed availability artifact. The
-snapshot is colour-blind: quantities are per design ID, never per colour.
-`child_context` is `{ age_band, allergens[] }`.
-
-`set_45833` is the BIOGLOW Book 1&2 set. It is a separate snapshot, not part of
-the default baseline, because `main_inventory` already contains a partial
-roll-up of the same set. Adding both would double count. The snapshot is built
-from the Book 2 element crosswalk, which resolves element IDs to design IDs.
+The default snapshot follows the reviewed availability artifact and also folds
+in the BIOGLOW Book 1&2 set. `set_45833` is derived from the Book 2 element
+crosswalk, which resolves element IDs to design IDs. Because `main_inventory`
+already holds a partial roll-up of the same set, the overlapping designs are
+counted once: `set_45833` stores only the remainder, never a second copy. This
+is why the default snapshot exposes 272 designs without double counting, and
+why the Book 1 tree plays without a caller-supplied snapshot. The `set_45833`
+tier is listed in `unreviewed_tiers` until the crosswalk is human-verified.
+`child_context` is `{ age_band, allergens[] }`. The snapshot is colour-blind:
+quantities are per design ID, never per colour.
 
 ### Candidate fields
 
@@ -392,7 +395,7 @@ counted direct part and differ for a substitute.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `inventory_snapshot` | object | `snapshot_id` and `source`. |
+| `inventory_snapshot` | object | `snapshot_id`, `source`, and the comma-joined `unreviewed_tiers`. |
 | `allocations` | `Allocation[]` | Ordered tier contributions per requirement. |
 
 `Allocation`:

@@ -87,15 +87,30 @@ class CrosswalkTests(unittest.TestCase):
 
 
 class Book2InventoryTests(unittest.TestCase):
-    def test_tier_order_extends_without_touching_the_baseline(self) -> None:
+    def test_tier_order_includes_the_folded_book2_tier(self) -> None:
         self.assertIn("set_45833", TIER_ORDER)
         baseline = inventory_from_availability()
-        self.assertNotIn("set_45833", baseline.tiers)
+        self.assertIn("set_45833", baseline.tiers)
+        self.assertEqual(baseline.unreviewed_tiers, ("set_45833",))
+
+    def test_default_snapshot_folds_book2_without_double_counting(self) -> None:
+        baseline = inventory_from_availability()
+        book2 = inventory_from_book2().tiers["set_45833"]
+        main = baseline.tiers["main_inventory"]
+        folded = baseline.tiers["set_45833"]
+        self.assertEqual(set(folded), set(book2) - set(main))
+        for design_id, quantity in book2.items():
+            self.assertEqual(
+                main.get(design_id, 0) + folded.get(design_id, 0),
+                max(main.get(design_id, 0), quantity),
+                design_id,
+            )
 
     def test_book2_snapshot_is_the_complete_set(self) -> None:
         snapshot = inventory_from_book2()
         self.assertEqual(set(snapshot.tiers), {"set_45833"})
         self.assertEqual(snapshot.source, "book2_crosswalk")
+        self.assertEqual(snapshot.unreviewed_tiers, ("set_45833",))
         parts = snapshot.tiers["set_45833"]
         self.assertEqual(len(parts), 169)
         self.assertEqual(parts["3001"], 50)

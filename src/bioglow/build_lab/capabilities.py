@@ -250,10 +250,19 @@ class BuildMatch:
 
 
 @dataclass(frozen=True)
+class Substitution:
+    """One substitute edge for a required design."""
+
+    part_id: str
+    parts_per_set: int
+    relation: str | None
+
+
+@dataclass(frozen=True)
 class BuildIndex:
     builds: tuple[BuildProfile, ...]
     idf: Mapping[str, float]
-    substitutions: Mapping[str, tuple[str, ...]]
+    substitutions: Mapping[str, tuple[Substitution, ...]]
 
 
 def capabilities_for_text(text: str) -> frozenset[str]:
@@ -546,16 +555,37 @@ def _verification(page: dict[str, Any]) -> list[str]:
     return [str(value) for value in values if value]
 
 
-def _substitutions() -> Mapping[str, tuple[str, ...]]:
-    edges: dict[str, set[str]] = defaultdict(set)
+def _substitutions() -> Mapping[str, tuple[Substitution, ...]]:
+    edges: dict[str, set[Substitution]] = defaultdict(set)
     for edge in edge_list():
         if not isinstance(edge, dict):
             continue
         source = str(edge.get("from_part_id") or "")
         target = str(edge.get("to_part_id") or "")
-        if source and target:
-            edges[source].add(target)
-    return {source: tuple(sorted(targets)) for source, targets in edges.items()}
+        if not source or not target:
+            continue
+        relation = str(edge.get("relation")) if edge.get("relation") else None
+        parts_per_set = int(edge.get("to_quantity") or 1)
+        edges[source].add(
+            Substitution(
+                part_id=target,
+                parts_per_set=max(1, parts_per_set),
+                relation=relation,
+            )
+        )
+    return {
+        source: tuple(
+            sorted(
+                targets,
+                key=lambda item: (
+                    item.part_id,
+                    item.parts_per_set,
+                    item.relation or "",
+                ),
+            )
+        )
+        for source, targets in edges.items()
+    }
 
 
 def _capability_score(
@@ -584,7 +614,7 @@ def _text_score(
 def _parts_available(
     profile: BuildProfile,
     inventory: InventorySnapshot,
-    substitutions: Mapping[str, tuple[str, ...]],
+    substitutions: Mapping[str, tuple[Substitution, ...]],
 ) -> tuple[float, tuple[str, ...]]:
     total = len(profile.required_parts)
     if total == 0:
@@ -595,14 +625,32 @@ def _parts_available(
         if _quantity_in_inventory(part_id, inventory) >= required:
             present += 1
             continue
-        if any(
-            _quantity_in_inventory(substitute, inventory) > 0
-            for substitute in substitutions.get(part_id, ())
+        if _substitute_covers(
+            part_id, required, inventory, substitutions
         ):
             present += 1
             continue
         missing.append(part_id)
     return present / total, tuple(missing)
+
+
+def _substitute_covers(
+    part_id: str,
+    required: int,
+    inventory: InventorySnapshot,
+    substitutions: Mapping[str, tuple[Substitution, ...]],
+) -> bool:
+    """True when one substitute can cover the whole requirement.
+
+    A substitute is counted in whole sets: one set replaces one required part.
+    Stock in any tier counts, so the Book 2 snapshot is consulted alongside the
+    club tiers without special casing.
+    """
+    for substitute in substitutions.get(part_id, ()):
+        stock = _quantity_in_inventory(substitute.part_id, inventory)
+        if stock // substitute.parts_per_set >= required:
+            return True
+    return False
 
 
 def _quantity_in_inventory(
