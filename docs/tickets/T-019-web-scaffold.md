@@ -1,7 +1,7 @@
 # T-019 - Web scaffold
 
 - **Milestone:** M4
-- **Status:** Todo
+- **Status:** Done
 - **GitHub issue:** [#19](https://github.com/tayo-boboa/boboalego/issues/19)
 - **Depends on:** T-002
 - **Spec:** 0005; 0006 §5; 0009 §2
@@ -26,7 +26,7 @@ Create the React/Vite/TypeScript app served by FastAPI.
 
 ## Acceptance
 
-- [ ] One command starts API and web.
-- [ ] Production build is served by FastAPI.
-- [ ] Lint and typecheck pass.
-- [ ] Health endpoint responds.
+- [x] One command starts API and web.
+- [x] Production build is served by FastAPI.
+- [x] Lint and typecheck pass.
+- [x] Health endpoint responds.

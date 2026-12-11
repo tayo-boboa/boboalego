@@ -66,6 +66,9 @@ Four kid-facing surfaces plus a coach surface.
 ### 4.1 Entry
 
 - Enter team code → pick one of the configured avatars.
+- **Visitor mode:** enter the team code, skip avatar selection, and open only
+  session boards, games, and builds. Avatars, profiles, and saved projects stay
+  private to the team. Visitor sessions do not create a member row.
 - Avatars are **coach-managed**, **4 by default**, up to **12**.
 - Each avatar stores: nickname, age band, mode, three interests, colour/icon.
 - Age band selects the default mode:

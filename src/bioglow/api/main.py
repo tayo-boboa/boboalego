@@ -1,0 +1,91 @@
+"""FastAPI application for the BIOGLOW companion.
+
+The API owns the only server process. In development Vite proxies ``/api`` here;
+in production FastAPI also serves the static Vite build from ``web/dist``.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, Response
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from bioglow.api.auth import KidStore
+from bioglow.api.errors import install_error_handlers
+from bioglow.api.routes_coach import router as coach_router
+from bioglow.api.routes_kid import router as kid_router
+from bioglow.config import Settings
+
+SERVICE_NAME = "bioglow-companion"
+SERVICE_VERSION = "0.1.0"
+WEB_DIST = Path(__file__).resolve().parents[3] / "web" / "dist"
+
+
+def _web_state(dist: Path) -> str:
+    return "built" if (dist / "index.html").is_file() else "not built"
+
+
+def create_app(
+    *,
+    web_dist: Path | None = None,
+    kid_store: KidStore | None = None,
+    settings: Settings | None = None,
+) -> FastAPI:
+    """Create the API, optionally pointing static serving at another build."""
+    dist = WEB_DIST if web_dist is None else web_dist
+    app = FastAPI(
+        title="BIOGLOW Companion",
+        description="Local-first club companion for the BIOGLOW season.",
+        version=SERVICE_VERSION,
+    )
+    app.state.settings = settings or Settings.from_env()
+    app.state.kid_store = kid_store
+    install_error_handlers(app)
+    app.include_router(kid_router)
+    app.include_router(coach_router)
+
+    @app.get("/api/health", tags=["system"])
+    @app.get("/health", include_in_schema=False)
+    def health() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "service": SERVICE_NAME,
+            "version": SERVICE_VERSION,
+            "web": _web_state(dist),
+        }
+
+    if not (dist / "index.html").is_file():
+
+        @app.get("/", include_in_schema=False)
+        def web_not_built() -> dict[str, Any]:
+            return {
+                "service": SERVICE_NAME,
+                "status": "ok",
+                "web": "not built",
+                "next": "Run npm run build in web/",
+            }
+
+        return app
+
+    assets = dist / "assets"
+    if assets.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False, response_model=None)
+    def web_app(full_path: str) -> Response:
+        if full_path == "api" or full_path.startswith("api/"):
+            return JSONResponse({"detail": "Not Found"}, status_code=404)
+
+        root = dist.resolve()
+        candidate = (dist / full_path).resolve()
+        if candidate.is_file() and root in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(dist / "index.html")
+
+    return app
+
+
+app = create_app()

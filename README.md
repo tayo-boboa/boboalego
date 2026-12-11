@@ -4,7 +4,7 @@ A local-first learning companion for a four-child FIRST LEGO League Explore **BI
 
 The app ingests the official season materials, generates runnable session plans grounded in the Guide, lets children ask by voice, co-create their own games, and keeps a searchable memory of the projects they build.
 
-**Status:** M1 — ingestion in progress. Text-layer PDF extraction is implemented; decks, workbook, OCR, media, and indexing are next.
+**Status:** M4 — web scaffold in progress. The ingestion, retrieval, and grounded Build Lab layers are usable; the React application is now the active surface.
 
 ## Documents
 
@@ -47,21 +47,44 @@ python scripts/extract_pdf.py
 
 The manifest step uses only the standard library and can run on any Python 3.11+.
 
+## Web app
+
+The React/Vite/TypeScript app lives in `web/`. FastAPI serves it in production and exposes the API in development.
+
+```powershell
+.\scripts\dev.ps1     # start API on :8000 and Vite on :5173
+.\scripts\serve.ps1   # build the web app, then serve everything on :8000
+```
+
+`dev.ps1` proxies `/api` from Vite to FastAPI. `serve.ps1` builds `web/dist` and serves the SPA and health endpoint from one process.
+
+Entry supports a team code and avatar selection, plus a restricted visitor mode. Visitors can open session boards, games, and builds; avatars, profiles, and saved projects remain private to the team.
+
+```powershell
+cd web
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The health endpoint is `GET /api/health` (`GET /health` is also available for probes).
+
 ## Repository layout
 
 ```
 src/bioglow/       application package
+  api/main.py      FastAPI app, health, production static serving
   config.py        environment settings
   manifest.py      source inventory and hashing
   ingest/pdf.py    page-structured PDF extraction
-scripts/           command-line entry points
+scripts/           command-line entry points and dev/serve scripts
 tests/             unit tests
 data/              manifest, Chroma, media (runtime data ignored)
 docs/design/       design record
 docs/spec/         implementation specification
 docs/adr/          architecture decisions
 docs/source/       official FIRST/LEGO materials (not tracked)
-web/               React app (M4)
+web/               React/Vite/TypeScript app (M4)
 ```
 
 ## Safety

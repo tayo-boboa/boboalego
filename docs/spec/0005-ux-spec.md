@@ -30,6 +30,9 @@ Touch targets ≥ 44 px. Body text ≥ 18 px on kiosk, ≥ 16 px on phone.
 
 - Team code field (large, numeric or short phrase).
 - On success: avatar grid, 4 default, up to 12, each with icon, nickname, age band.
+- **Visitor option:** same team code, no avatar selection. Visitors can open
+  session boards, games, and builds; avatars, profiles, and saved projects stay
+  private to the team.
 - Coach gear icon opens the PIN screen.
 - Error: "That code didn't work. Ask your coach."
 - Offline: allow entry if a cached pack exists; show an offline badge.
