@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from pathlib import Path
 from urllib.parse import quote
 
+import httpx
 from fastapi.testclient import TestClient
 
 from bioglow.api.auth import KidStore
 from bioglow.api.main import create_app
+from bioglow.assistant_generator import (
+    GroqCurriculumGenerator,
+    generate_with_fallback,
+)
 from bioglow.build_assistant import (
     answer_build_question,
     build_page_brief,
@@ -209,6 +215,132 @@ def test_build_prompts_change_with_audience() -> None:
     )
 
 
+def test_build_scope_points_to_the_next_page() -> None:
+    brief = _brief("bioglow-book-1", 3)
+
+    reply = answer_build_question(
+        brief, "What is on the next page?", age_mode="builder"
+    )
+
+    assert reply.intent == "scope"
+    assert "page 4" in reply.text
+
+
+def test_build_scope_points_to_a_later_page() -> None:
+    brief = _brief("bioglow-book-1", 3)
+
+    reply = answer_build_question(
+        brief, "When do we add the core walls?", age_mode="builder"
+    )
+
+    assert reply.intent == "scope"
+    assert "page 4" in reply.text
+
+
+def test_build_scope_does_not_invent_a_page() -> None:
+    brief = _brief("bioglow-book-1", 3)
+
+    reply = answer_build_question(
+        brief, "What is a volcano?", age_mode="builder"
+    )
+
+    assert reply.intent == "scope"
+    assert "not on this page" in reply.text.lower()
+
+
+def test_groq_can_answer_a_build_page() -> None:
+    brief = _brief("bioglow-book-1", 3)
+    fallback = answer_build_question(
+        brief, "What do I do first?", age_mode="sprout"
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert "api.groq.com" in str(request.url)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "reply": (
+                                        "Look at the green plate and count "
+                                        "eight studs in from one edge. Where "
+                                        "does the red brick go?"
+                                    ),
+                                    "suggestions": [],
+                                }
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    generator = GroqCurriculumGenerator(
+        "test-key", transport=httpx.MockTransport(handler)
+    )
+    reply = generate_with_fallback(
+        generator,
+        brief,
+        "What do I do first?",
+        audience="student",
+        age_mode="sprout",
+        hint_level=0,
+        fallback=fallback,
+    )
+
+    assert reply.provider == "groq"
+    assert "green plate" in reply.text
+
+
+def test_build_model_receives_conversation_history() -> None:
+    brief = _brief("bioglow-book-1", 3)
+    fallback = answer_build_question(
+        brief, "What do I do first?", age_mode="sprout"
+    )
+    captured: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["body"] = request.read().decode()
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "reply": (
+                                        "Look at the green plate and count "
+                                        "eight studs in from the edge."
+                                    )
+                                }
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    generator = GroqCurriculumGenerator(
+        "test-key", transport=httpx.MockTransport(handler)
+    )
+    generate_with_fallback(
+        generator,
+        brief,
+        "What do I do first?",
+        audience="student",
+        age_mode="sprout",
+        hint_level=0,
+        fallback=fallback,
+        history=({"role": "user", "text": "I opened the SPIKE app"},),
+    )
+
+    assert "I opened the SPIKE app" in captured["body"]
+
+
 def _client(tmp_path: Path) -> TestClient:
     settings = replace(
         Settings.from_env(),
@@ -271,7 +403,10 @@ def test_book2_build_assistance_endpoint(tmp_path: Path) -> None:
     assert response.json()["brief"]["page"] == 3
 
 
-def test_ask_build_endpoint(tmp_path: Path) -> None:
+def test_ask_build_endpoint(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("BIOGLOW_ASSISTANT_PROVIDER", "deterministic")
     client = _member(tmp_path)
 
     response = client.post(
@@ -293,7 +428,10 @@ def test_ask_build_endpoint(tmp_path: Path) -> None:
     assert body["citations"] == []
 
 
-def test_facilitator_build_endpoint_returns_citations(tmp_path: Path) -> None:
+def test_facilitator_build_endpoint_returns_citations(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("BIOGLOW_ASSISTANT_PROVIDER", "deterministic")
     client = _member(tmp_path)
 
     response = client.post(

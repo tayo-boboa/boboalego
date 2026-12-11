@@ -206,19 +206,34 @@ def build_assistance(
 def ask_build(
     payload: BuildAskRequest,
     principal: Annotated[Principal, Depends(require_kid)],
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> dict[str, object]:
     _check_rate(principal)
     brief = _build_brief_or_404(payload.build_id, payload.page)
-    reply = answer_build_question(
+    history = tuple(
+        {"role": turn.role, "text": turn.text} for turn in payload.history
+    )
+    deterministic = answer_build_question(
         brief,
         payload.message,
         audience=payload.audience,
         age_mode=payload.age_mode,
         hint_level=payload.hint_level,
-        history=tuple(
-            {"role": turn.role, "text": turn.text} for turn in payload.history
-        ),
+        history=history,
     )
+    if deterministic.intent == "refusal":
+        reply = deterministic
+    else:
+        reply = generate_with_fallback(
+            build_curriculum_generator(settings),
+            brief,
+            payload.message,
+            audience=payload.audience,
+            age_mode=payload.age_mode,
+            hint_level=payload.hint_level,
+            fallback=deterministic,
+            history=history,
+        )
     return {
         "reply": reply.text,
         "suggestions": list(reply.suggestions),

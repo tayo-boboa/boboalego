@@ -22,6 +22,7 @@ from bioglow.curriculum_assistant import (
     AssistantReply,
     Audience,
     _limit_sentences,
+    _sentence,
     _trim,
 )
 from bioglow.session_catalog import build_detail
@@ -58,6 +59,59 @@ _IDEA_PATTERN = re.compile(
     r"i wonder|imagine|suppose|i noticed|let's try|i want to)\b",
     re.IGNORECASE,
 )
+_SCOPE_STOPWORDS = frozenset(
+    {
+        "what",
+        "when",
+        "where",
+        "who",
+        "why",
+        "how",
+        "does",
+        "doing",
+        "did",
+        "are",
+        "was",
+        "were",
+        "the",
+        "and",
+        "with",
+        "from",
+        "this",
+        "that",
+        "your",
+        "you",
+        "can",
+        "could",
+        "should",
+        "would",
+        "will",
+        "about",
+        "into",
+        "they",
+        "them",
+        "their",
+        "there",
+        "here",
+        "have",
+        "has",
+        "had",
+        "been",
+        "being",
+        "for",
+        "not",
+        "but",
+        "just",
+        "like",
+        "want",
+        "need",
+        "tell",
+        "show",
+        "please",
+        "page",
+        "build",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -89,6 +143,7 @@ class BuildPageBrief:
     safety: tuple[str, ...]
     previous_page: tuple[int, str] | None
     next_page: tuple[int, str] | None
+    later_pages: tuple[tuple[int, str], ...]
     goal: str
     expected: tuple[str, ...]
     hints: tuple[str, ...]
@@ -546,6 +601,14 @@ def build_page_brief(build_id: str, page: int) -> BuildPageBrief | None:
         following = _page(detail, page + 1)
         if following is not None:
             next_page = (page + 1, _page_title(following, None))
+    later_pages = tuple(
+        (
+            int(item.get("page") or 0),
+            _page_title(item, None),
+        )
+        for item in detail.get("pages") or []
+        if int(item.get("page") or 0) > page
+    )[:5]
     record_id = _clean((supplement or {}).get("record_id")) or (
         f"{build_id}#p{page:03d}"
     )
@@ -605,6 +668,7 @@ def build_page_brief(build_id: str, page: int) -> BuildPageBrief | None:
         safety=safety,
         previous_page=previous_page,
         next_page=next_page,
+        later_pages=later_pages,
         goal=_goal(
             build_title,
             page,
@@ -871,6 +935,63 @@ def _reference_reply(brief: BuildPageBrief, age_mode: AgeMode) -> AssistantReply
     )
 
 
+def _scope_reply(
+    brief: BuildPageBrief,
+    message: str,
+    age_mode: AgeMode,
+) -> AssistantReply:
+    lowered = message.lower()
+    if "next page" in lowered and brief.next_page is not None:
+        text = (
+            f"The next page is page {brief.next_page[0]}: "
+            f"{_sentence(brief.next_page[1])} We'll do that next."
+        )
+    else:
+        tokens = {
+            token
+            for token in re.findall(r"[a-z0-9]+", lowered)
+            if len(token) >= 4 and token not in _SCOPE_STOPWORDS
+        }
+        best_score = 0
+        match: tuple[int, str] | None = None
+        for number, title in brief.later_pages:
+            title_lowered = title.lower()
+            score = sum(
+                1
+                for token in tokens
+                if re.search(rf"\b{re.escape(token)}\b", title_lowered)
+            )
+            if score > best_score:
+                best_score = score
+                match = (number, title)
+        if match is not None:
+            label = (
+                match[1].split(":", 1)[0]
+                if ":" in match[1]
+                else match[1]
+            )
+            text = (
+                f"That comes up on page {match[0]}: "
+                f"{_trim(label, 90)} We'll cover it soon."
+            )
+        else:
+            text = (
+                "That's not on this page. This page is about: "
+                f"{_sentence(brief.goal)} We'll keep going with the build."
+            )
+    if age_mode == "sprout":
+        text = _limit_sentences(text, 3)
+    return AssistantReply(
+        text=text,
+        suggestions=("What do I do first?", "Does my build match?", "Give me a hint"),
+        hint_level=0,
+        intent="scope",
+        audience="student",
+        role=brief.page_kind,
+        citations=(),
+    )
+
+
 def _student_reply(
     brief: BuildPageBrief,
     message: str,
@@ -879,6 +1000,8 @@ def _student_reply(
     hint_level: int,
     intent: str,
 ) -> AssistantReply:
+    if intent == "scope":
+        return _scope_reply(brief, message, age_mode)
     if intent == "idea":
         return _idea_reply(brief, message, age_mode)
     if intent == "parts":
@@ -1016,6 +1139,45 @@ def _facilitator_reply(
     )
 
 
+def _question_is_about_page(
+    message: str,
+    brief: BuildPageBrief,
+) -> bool:
+    lowered = message.lower()
+    if any(
+        phrase in lowered
+        for phrase in (
+            "this page",
+            "the page",
+            "what does this page show",
+            "what do i do",
+            "how do i",
+            "what is this",
+            "where do i start",
+        )
+    ):
+        return True
+    tokens = {
+        token
+        for token in re.findall(r"[a-z0-9]+", lowered)
+        if len(token) >= 4 and token not in _SCOPE_STOPWORDS
+    }
+    page_text = " ".join(
+        [
+            brief.page_title,
+            brief.description or "",
+            *brief.instructions,
+            *[piece.label for piece in brief.pieces],
+            *brief.verification,
+            brief.goal,
+        ]
+    ).lower()
+    return any(
+        re.search(rf"\b{re.escape(token)}\b", page_text)
+        for token in tokens
+    )
+
+
 def classify_intent(message: str, brief: BuildPageBrief) -> str:
     text = message.strip().lower()
     if not text or text in {"hi", "hello", "hey", "start", "begin"}:
@@ -1033,6 +1195,18 @@ def classify_intent(message: str, brief: BuildPageBrief) -> str:
         )
     ):
         return "hint"
+    if any(
+        phrase in text
+        for phrase in (
+            "next page",
+            "later page",
+            "after this page",
+            "what page",
+            "which page",
+            "what comes after",
+        )
+    ):
+        return "scope"
     if any(word in text for word in ("safety", "safe", "danger")):
         return "safety"
     if any(
@@ -1052,9 +1226,24 @@ def classify_intent(message: str, brief: BuildPageBrief) -> str:
         return "next"
     if _IDEA_PATTERN.search(text):
         return "idea"
-    if text.endswith("?") or text.startswith(
-        ("what", "why", "how", "when", "where", "who", "can", "does", "do", "is", "are")
-    ):
+    question = text.endswith("?") or text.startswith(
+        (
+            "what",
+            "why",
+            "how",
+            "when",
+            "where",
+            "who",
+            "can",
+            "does",
+            "do",
+            "is",
+            "are",
+        )
+    )
+    if question and not _question_is_about_page(message, brief):
+        return "scope"
+    if question:
         return "explain"
     if brief.page_kind in {"cover", "reference"}:
         return "explain"
