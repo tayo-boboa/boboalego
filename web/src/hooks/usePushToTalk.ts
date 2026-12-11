@@ -48,6 +48,7 @@ export function usePushToTalk({
   const [error, setError] = useState<string | null>(null)
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
   const maxTimerRef = useRef<number | undefined>(undefined)
+  const pressStartRef = useRef<number | null>(null)
   const transcriptRef = useRef(onTranscript)
 
   useEffect(() => {
@@ -73,14 +74,27 @@ export function usePushToTalk({
     }
   }, [])
 
-  const stop = useCallback(() => {
+  const stopNow = useCallback(() => {
     clearMaxTimer()
+    pressStartRef.current = null
     recognitionRef.current?.stop()
     setListening(false)
   }, [clearMaxTimer])
 
+  const stop = useCallback(() => {
+    const started = pressStartRef.current
+    pressStartRef.current = null
+    // A quick tap should turn the mic on, not start and stop instantly.
+    // Holding for longer than this behaves like press-to-talk.
+    if (started !== null && Date.now() - started < 300) {
+      return
+    }
+    stopNow()
+  }, [stopNow])
+
   const cancel = useCallback(() => {
     clearMaxTimer()
+    pressStartRef.current = null
     recognitionRef.current?.abort()
     recognitionRef.current = null
     setListening(false)
@@ -118,10 +132,25 @@ export function usePushToTalk({
     recognition.onerror = (event) => {
       setListening(false)
       clearMaxTimer()
+      const messages: Record<string, string> = {
+        'not-allowed':
+          'Microphone permission is blocked. Allow the mic in your browser, or type your question.',
+        'service-not-allowed':
+          'Voice is blocked by the browser. Type your question instead.',
+        'audio-capture':
+          'I could not find a microphone. Type your question instead.',
+        network:
+          'Voice needs an internet connection. Type your question instead.',
+        'no-speech':
+          'I did not hear anything. Tap the mic and try again, or type your question.',
+      }
+      if (event.error === 'aborted') {
+        setError(null)
+        return
+      }
       setError(
-        event.error === 'not-allowed'
-          ? 'I need microphone permission. Ask a coach or type your question.'
-          : 'I could not hear that. Try again or type your question.',
+        messages[event.error] ??
+          'I could not hear that. Try again or type your question.',
       )
     }
     recognition.onend = () => {
@@ -137,6 +166,7 @@ export function usePushToTalk({
       return
     }
     recognitionRef.current = recognition
+    pressStartRef.current = Date.now()
     setListening(true)
     maxTimerRef.current = window.setTimeout(() => {
       recognition.stop()
@@ -144,5 +174,5 @@ export function usePushToTalk({
     }, maxMs)
   }, [clearMaxTimer, listening, maxMs])
 
-  return { listening, supported, error, start, stop, cancel }
+  return { listening, supported, error, start, stop, stopNow, cancel }
 }

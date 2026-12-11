@@ -629,7 +629,7 @@ export default function GameLab({
           ) : null}
         </div>
         {micError ? (
-          <p className="assistant-mic-note" role="status">
+          <p className="assistant-mic-note" role="alert">
             {micError}
           </p>
         ) : null}

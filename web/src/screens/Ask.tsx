@@ -1,51 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ApiRequestError,
   askQuestion,
   type AskReply,
   type Mode,
 } from '../api'
+import { usePushToTalk } from '../hooks/usePushToTalk'
 
 type AskProps = {
   ageMode: Mode
   onBack: () => void
 }
 
-type SpeechAlternative = { transcript: string }
-type SpeechResult = {
-  isFinal: boolean
-  length: number
-  [index: number]: SpeechAlternative
-}
-type SpeechEvent = {
-  resultIndex: number
-  results: {
-    length: number
-    [index: number]: SpeechResult
-  }
-}
-type SpeechErrorEvent = { error: string }
-type SpeechRecognitionLike = {
-  continuous: boolean
-  interimResults: boolean
-  lang: string
-  start: () => void
-  stop: () => void
-  abort: () => void
-  onresult: ((event: SpeechEvent) => void) | null
-  onerror: ((event: SpeechErrorEvent) => void) | null
-  onend: (() => void) | null
-}
-type SpeechRecognitionCtor = new () => SpeechRecognitionLike
-
-declare global {
-  interface Window {
-    SpeechRecognition?: SpeechRecognitionCtor
-    webkitSpeechRecognition?: SpeechRecognitionCtor
-  }
-}
-
-const MAX_LISTEN_MS = 15_000
 const DEFAULT_SUGGESTIONS = [
   'What is biodiversity?',
   'What is a sensor?',
@@ -64,101 +30,36 @@ export default function Ask({ ageMode, onBack }: AskProps) {
   const [transcript, setTranscript] = useState('')
   const [answer, setAnswer] = useState<AskReply | null>(null)
   const [suggestions, setSuggestions] = useState(DEFAULT_SUGGESTIONS)
-  const [listening, setListening] = useState(false)
   const [voiceUsed, setVoiceUsed] = useState(false)
-  const [voiceSupported, setVoiceSupported] = useState(true)
-  const [voiceError, setVoiceError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
-  const maxTimerRef = useRef<number | undefined>(undefined)
+
+  const {
+    listening,
+    supported: voiceSupported,
+    error: voiceError,
+    start,
+    stop,
+    stopNow,
+    cancel,
+  } = usePushToTalk({
+    onTranscript: (text) => {
+      setTranscript(text)
+      setVoiceUsed(true)
+    },
+  })
 
   useEffect(() => {
-    setVoiceSupported(
-      Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
-    )
     return () => {
-      recognitionRef.current?.abort()
-      if (maxTimerRef.current) {
-        window.clearTimeout(maxTimerRef.current)
-      }
       window.speechSynthesis?.cancel()
     }
   }, [])
 
-  function clearMaxTimer() {
-    if (maxTimerRef.current) {
-      window.clearTimeout(maxTimerRef.current)
-      maxTimerRef.current = undefined
-    }
-  }
-
-  function stopListening() {
-    clearMaxTimer()
-    recognitionRef.current?.stop()
-    setListening(false)
-  }
-
   function cancelListening() {
-    clearMaxTimer()
-    recognitionRef.current?.abort()
-    recognitionRef.current = null
-    setListening(false)
+    cancel()
     setTranscript('')
     setVoiceUsed(false)
-    setVoiceError(null)
-  }
-
-  function startListening() {
-    if (listening || busy) {
-      return
-    }
-    const Ctor = window.SpeechRecognition ?? window.webkitSpeechRecognition
-    if (!Ctor) {
-      setVoiceSupported(false)
-      setVoiceError('Voice is not available in this browser. Type your question instead.')
-      return
-    }
-    setVoiceError(null)
-    setError(null)
-    const recognition = new Ctor()
-    recognition.continuous = false
-    recognition.interimResults = true
-    recognition.lang = 'en-GB'
-    recognition.onresult = (event) => {
-      let text = ''
-      for (let index = event.resultIndex; index < event.results.length; index += 1) {
-        text += event.results[index][0]?.transcript ?? ''
-      }
-      setTranscript(text.trim())
-    }
-    recognition.onerror = (event) => {
-      setListening(false)
-      clearMaxTimer()
-      setVoiceError(
-        event.error === 'not-allowed'
-          ? 'I need microphone permission. Ask a coach or type your question.'
-          : 'I could not hear that. Try again or type your question.',
-      )
-    }
-    recognition.onend = () => {
-      setListening(false)
-      clearMaxTimer()
-    }
-    try {
-      recognition.start()
-    } catch {
-      setVoiceError('I could not start the microphone. Type your question instead.')
-      return
-    }
-    recognitionRef.current = recognition
-    setListening(true)
-    setVoiceUsed(true)
-    maxTimerRef.current = window.setTimeout(() => {
-      recognition.stop()
-      setListening(false)
-    }, MAX_LISTEN_MS)
   }
 
   async function send(text = transcript) {
@@ -200,7 +101,6 @@ export default function Ask({ ageMode, onBack }: AskProps) {
     setAnswer(null)
     setTranscript('')
     setVoiceUsed(false)
-    setVoiceError(null)
     setError(null)
     setExpanded(false)
   }
@@ -224,8 +124,8 @@ export default function Ask({ ageMode, onBack }: AskProps) {
           <p className="eyebrow">Ask</p>
           <h1>Ask BoboaConsul.</h1>
           <p className="lede">
-            Hold the mic and speak, or type a question. Answers come from the
-            club sources. Audio is not saved.
+            Hold or tap the mic and speak, or type a question. Answers come
+            from the club sources. Audio is not saved.
           </p>
         </div>
       </section>
@@ -243,23 +143,34 @@ export default function Ask({ ageMode, onBack }: AskProps) {
                 className={`ask-mic ${listening ? 'is-listening' : ''}`}
                 onPointerDown={(event) => {
                   event.preventDefault()
-                  startListening()
-                }}
-                onPointerUp={stopListening}
-                onPointerLeave={() => {
                   if (listening) {
-                    stopListening()
+                    stopNow()
+                  } else {
+                    start()
                   }
                 }}
-                onPointerCancel={stopListening}
+                onPointerUp={() => {
+                  if (listening) {
+                    stop()
+                  }
+                }}
+                onPointerCancel={stopNow}
                 onContextMenu={(event) => event.preventDefault()}
                 disabled={busy}
-                aria-label="Hold to talk"
+                aria-label={
+                  listening
+                    ? 'Listening. Tap or release to stop.'
+                    : 'Hold or tap to talk'
+                }
               >
                 <span className="ask-mic__icon" aria-hidden="true">
                   🎙️
                 </span>
-                <span>{listening ? 'Listening… release to stop' : 'Hold to talk'}</span>
+                <span>
+                  {listening
+                    ? 'Listening… tap or release to stop'
+                    : 'Hold or tap to talk'}
+                </span>
               </button>
               {listening ? (
                 <button
@@ -297,7 +208,7 @@ export default function Ask({ ageMode, onBack }: AskProps) {
             className="ask-transcript"
             value={transcript}
             onChange={(event) => setTranscript(event.target.value)}
-            placeholder="Type a question, or hold the mic to speak…"
+            placeholder="Type a question, or use the mic to speak…"
             rows={3}
             maxLength={600}
           />

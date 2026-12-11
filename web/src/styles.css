@@ -5766,3 +5766,13 @@ h3,
 .assistant-panel--live .assistant-input--voice {
   grid-template-columns: minmax(0, 1fr) auto auto;
 }
+
+.assistant-mic-note {
+  padding: 6px 9px;
+  border: 1.5px solid #e3a23a;
+  border-radius: 10px;
+  background: #fff7df;
+  color: #7a4300;
+  font-size: 0.74rem;
+  font-weight: 700;
+}

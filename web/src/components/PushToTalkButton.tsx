@@ -16,9 +16,8 @@ export default function PushToTalkButton({
   onListeningChange,
   label = 'Hold to talk',
 }: PushToTalkButtonProps) {
-  const { listening, supported, error, start, stop, cancel } = usePushToTalk({
-    onTranscript,
-  })
+  const { listening, supported, error, start, stop, stopNow, cancel } =
+    usePushToTalk({ onTranscript })
 
   useEffect(() => {
     onListeningChange?.(listening)
@@ -35,26 +34,29 @@ export default function PushToTalkButton({
         className={`assistant-mic ${listening ? 'is-listening' : ''}`}
         onPointerDown={(event) => {
           event.preventDefault()
-          start()
+          if (listening) {
+            stopNow()
+          } else {
+            start()
+          }
         }}
-        onPointerUp={stop}
-        onPointerLeave={() => {
+        onPointerUp={() => {
           if (listening) {
             stop()
           }
         }}
-        onPointerCancel={stop}
+        onPointerCancel={stopNow}
         onContextMenu={(event) => event.preventDefault()}
-        disabled={disabled || !supported}
+        disabled={disabled}
         aria-label={
-          listening ? 'Listening. Release to stop.' : label
+          listening ? 'Listening. Tap or release to stop.' : label
         }
         title={
           supported
             ? listening
-              ? 'Listening… release to stop'
+              ? 'Listening… tap the mic to stop'
               : label
-            : 'Voice is not available in this browser'
+            : 'Voice is not available in this browser. Click to see the message.'
         }
       >
         <span aria-hidden="true">🎙️</span>

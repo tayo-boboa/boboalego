@@ -413,7 +413,7 @@ export default function CurriculumAssistant({
           </form>
 
           {micError ? (
-            <p className="assistant-mic-note" role="status">
+            <p className="assistant-mic-note" role="alert">
               {micError}
             </p>
           ) : null}
