@@ -561,8 +561,11 @@ export default function GameLab({
           <p className="eyebrow">Free-style</p>
           <h1>Game Lab</h1>
           <p className="lede">
-            Describe the game you want. I will parse the action, retrieve real
-            build steps, and put the parts together before we build.
+            Let's explore the game you want together. I will translate your
+            description into the major component parts and the build you need.
+          </p>
+          <p className="game-lab-cheer">
+            Just describe the game in plain English and let's have fun! 🎮✨
           </p>
         </div>
         <div className="screen-actions">
@@ -580,10 +583,10 @@ export default function GameLab({
         <div>
           <p className="eyebrow">Your idea</p>
           <h2 id="idea-title">What should the game do?</h2>
-          <p>
-            Write in your own words. The planner turns your idea into component
-            jobs, sends a focused query for each job, and keeps every part
-            grounded in a reviewed build.
+          <p className="idea-panel__prompt">
+            Write in your own words ✍️ The planner turns your idea into
+            component jobs, sends a focused query for each job, and keeps every
+            part grounded in a reviewed build. 🧱🔍
           </p>
         </div>
         <label className="field" htmlFor="game-idea">

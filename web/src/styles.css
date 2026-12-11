@@ -1133,6 +1133,96 @@ a {
   flex-wrap: wrap;
 }
 
+.season-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 30px);
+  align-items: center;
+  margin-block: 0 34px;
+  padding: clamp(20px, 3.5vw, 34px);
+  border: 2px solid var(--ink);
+  border-radius: var(--card-radius);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 176, 32, 0.32), transparent 18rem),
+    linear-gradient(135deg, #ffffff 0%, var(--leaf-soft) 52%, var(--sky-soft) 100%);
+  box-shadow: var(--shadow-hard);
+}
+
+.season-banner__badge {
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 14vw, 148px);
+  aspect-ratio: 1;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--font-display);
+  text-align: center;
+  transform: rotate(-3deg);
+  box-shadow: 5px 5px 0 rgba(23, 53, 46, 0.18);
+}
+
+.season-banner__badge span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.season-banner__badge strong {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 0.9;
+}
+
+.season-banner__body h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.05;
+}
+
+.season-banner__body > p:not(.eyebrow) {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.season-banner__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.season-banner__pills span {
+  padding: 6px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill-radius);
+  background: #fffef9;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.game-lab-cheer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--pill-radius);
+  background: var(--sun-soft);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 rgba(23, 53, 46, 0.14);
+  transform: rotate(-1deg);
+}
+
 .back-link {
   min-height: 44px;
   margin-bottom: 18px;
@@ -2514,6 +2604,21 @@ a {
   font-size: 0.92rem;
 }
 
+.idea-panel .idea-panel__prompt {
+  max-width: 70ch;
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 6px solid var(--sun);
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--sun-soft), rgba(255, 255, 255, 0));
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
 .idea-input {
   width: 100%;
   min-height: 150px;
@@ -3399,6 +3504,15 @@ h3,
   .screen-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .season-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .season-banner__badge {
+    width: 96px;
+    justify-self: start;
   }
 }
 

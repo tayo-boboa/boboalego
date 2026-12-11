@@ -58,6 +58,31 @@ export default function Sessions({ onOpenSession, onBack }: SessionsProps) {
         </div>
       </section>
 
+      <section className="season-banner" aria-labelledby="season-title">
+        <div className="season-banner__badge" aria-hidden="true">
+          <span>2026/27</span>
+          <strong>10</strong>
+          <span>sessions</span>
+        </div>
+        <div className="season-banner__body">
+          <p className="eyebrow">Session home page · 2026/27</p>
+          <h2 id="season-title">
+            One season. Ten sessions. 40 extra builds. 🚀
+          </h2>
+          <p>
+            The FIRST Inspire BIOGLOW LEGO Competition for 2026/27 is divided
+            into 10 curriculum sessions. Every Session Board brings the slide
+            deck, build board, and engineering notebook together, with
+            interactive AI assistance built in.
+          </p>
+          <div className="season-banner__pills">
+            <span>🌱 10 curriculum sessions</span>
+            <span>🧱 40 supplemental builds</span>
+            <span>🤖 AI help on every board</span>
+          </div>
+        </div>
+      </section>
+
       {error ? (
         <p className="error-banner" role="alert">
           {error}
