@@ -4855,3 +4855,8 @@ h3,
 .plan-approach .plan-approach__flag {
   color: #ffffff;
 }
+
+.plan-approach.is-current:disabled {
+  opacity: 1;
+  cursor: default;
+}

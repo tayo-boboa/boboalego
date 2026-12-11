@@ -244,6 +244,43 @@ def test_alternatives_include_a_different_approach() -> None:
     assert "simple" in strategies
 
 
+def test_bigger_adds_a_path_for_a_one_job_plan() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "bigger"},
+    )
+
+    assert len(plan.components) >= 2
+    assert any(
+        "route" in component.capabilities for component in plan.components
+    )
+
+
+def test_bigger_keeps_the_current_simple_build() -> None:
+    simple = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "simple"},
+    )
+    kept = simple.components[0].build_id
+
+    bigger = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "bigger"},
+        selected_builds={"core": kept},
+    )
+
+    assert bigger.components[0].build_id == kept
+    assert any(
+        "route" in component.capabilities for component in bigger.components
+    )
+
+
 def test_bigger_keeps_the_current_core_and_adds_a_base() -> None:
     plan = _plan(answers={"strategy": "bigger"})
     build_ids = [component.build_id for component in plan.components]

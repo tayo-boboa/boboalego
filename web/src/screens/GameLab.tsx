@@ -339,8 +339,8 @@ export default function GameLab({
         const added = response.plan.components.filter(
           (component) => !previousIds.has(component.component_id),
         )
-        const target = added[0] ?? response.plan.components[0]
-        if (target) {
+        if (added.length > 0) {
+          const target = added[0]
           setExpanded(target.component_id)
           setHighlightId(target.component_id)
           if (highlightTimer.current) {
@@ -355,12 +355,16 @@ export default function GameLab({
               .getElementById(`plan-component-${target.component_id}`)
               ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }, 120)
+          setNotice(
+            `Added ${added
+              .map((component) => component.title)
+              .join(', ')}. We jumped you to the new part.`,
+          )
+        } else {
+          setNotice(
+            `${change.title} is already part of this plan. Choose another approach or keep the current one.`,
+          )
         }
-        setNotice(
-          added.length > 0
-            ? `Added ${added.map((component) => component.title).join(', ')}. We jumped you to the new part.`
-            : `${change.title} is now the current approach. The plan above is updated.`,
-        )
       }
       if (!approved) {
         setStrategy(undefined)
@@ -387,11 +391,16 @@ export default function GameLab({
   }
 
   function chooseApproach(approach: GameAlternativeApproach) {
+    const keepBuilds = { ...selectedBuilds }
+    for (const component of plan?.components ?? []) {
+      keepBuilds[componentKey(component)] = component.build_id
+    }
     setStrategy(approach.strategy)
+    setSelectedBuilds(keepBuilds)
     void runPlan(
       { ...answers, strategy: approach.strategy },
       approach.strategy,
-      selectedBuilds,
+      keepBuilds,
       false,
       { title: approach.title },
     )
@@ -683,12 +692,12 @@ export default function GameLab({
           {plan.alternatives.length > 0 ? (
             <section className="plan-alternatives" aria-labelledby="alternatives-title">
               <div className="section-heading">
-                <p className="eyebrow">Try another way</p>
-                <h3 id="alternatives-title">A different approach is allowed.</h3>
+                <p className="eyebrow">Change the plan</p>
+                <h3 id="alternatives-title">Pick a different build plan.</h3>
               </div>
               <p className="plan-note">
-                Choosing one rebuilds the plan. We jump you to any new part
-                and mark it as new.
+                Choosing one rebuilds the plan. New parts appear above and are
+                marked “New in this plan”.
               </p>
               <div className="plan-alternative-approaches">
                 {plan.alternatives.map((approach) => {
@@ -699,7 +708,7 @@ export default function GameLab({
                       key={approach.approach_id}
                       type="button"
                       onClick={() => chooseApproach(approach)}
-                      disabled={searching}
+                      disabled={searching || current}
                       aria-pressed={current}
                     >
                       <strong>{approach.title}</strong>

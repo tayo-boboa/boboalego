@@ -476,9 +476,9 @@ def _roles_for_capabilities(
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
     if passenger:
         # "Pick up friends" is a ride, not a crane.  Keep the passenger
-        # reading clean so the plan starts from the bus/vehicle guide.
-        passenger_optional = ("support",) if age_band != "sprout" else ()
-        return ("roll",), passenger_optional
+        # reading clean so the plan starts from the bus/vehicle guide. A
+        # bigger version gets a route so the bus has somewhere to go.
+        return ("roll",), ("route",)
     roles: list[str] = []
     for capability in capabilities:
         for role in CAPABILITY_ROLES.get(capability, ()):
@@ -505,6 +505,11 @@ def _roles_for_capabilities(
         # A base is often useful, but it is not a hard requirement.  Showing it
         # as optional lets the child choose the simpler build first.
         optional_roles.append("support")
+    if not optional_roles and "route" not in visible_required:
+        # A one-job plan still needs a visible change when the child asks for
+        # a path and a goal. Without this, "bigger" could return the same
+        # components and look like the button did nothing.
+        optional_roles.append("route")
     return visible_required, tuple(optional_roles)
 
 
@@ -1171,30 +1176,47 @@ def _core_component(
             max_pages=max_pages,
             limit=5,
         )
+    profiles = _profile_capabilities()
     selected = selected_builds.get("core")
     if selected is not None:
         segment = next(
             (item for item in candidates if item.build_id == selected),
             None,
         )
-        if segment is not None:
-            return (
-                _component_from_segment(
-                    segment,
-                    inventory,
-                    child,
-                    role="core",
-                    roles_covered=intent.roles,
-                    query=query,
-                    alternative_segments=tuple(
-                        item for item in candidates if item.build_id != selected
-                    )[:3],
-                    include_household=include_household,
-                    session_number=session_number,
-                ),
-                intent.roles,
+        if segment is None:
+            segment = _segment_for_build(
+                intent.idea,
+                selected,
+                inventory,
+                session_number=session_number,
+                max_pages=max_pages,
             )
-    profiles = _profile_capabilities()
+        if segment is not None:
+            covered = tuple(
+                role
+                for role in intent.roles
+                if ROLE_CAPABILITY[role]
+                in profiles.get(segment.build_id, ())
+            )
+            if covered:
+                return (
+                    _component_from_segment(
+                        segment,
+                        inventory,
+                        child,
+                        role="core",
+                        roles_covered=covered,
+                        query=query,
+                        alternative_segments=tuple(
+                            item
+                            for item in candidates
+                            if item.build_id != selected
+                        )[:3],
+                        include_household=include_household,
+                        session_number=session_number,
+                    ),
+                    covered,
+                )
     # If the child named a reviewed build, honour that name before the
     # generic score.  The build still has to cover one of the parsed roles.
     if intent.explicit_builds:
@@ -1890,6 +1912,15 @@ def build_game_plan(
         else (None, ())
     )
     if strategy == "split":
+        core = None
+        covered = ()
+    if (
+        strategy == "bigger"
+        and "core" not in selected_builds
+        and any(role in selected_builds for role in intent.roles)
+    ):
+        # The child already has a split plan: keep those components and add
+        # the path/goal layer instead of collapsing back to a new core.
         core = None
         covered = ()
     components: list[PlanComponent] = []
