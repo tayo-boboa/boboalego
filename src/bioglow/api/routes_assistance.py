@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
-from time import monotonic
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
@@ -12,6 +10,7 @@ from pydantic import BaseModel, Field
 from bioglow.api.auth import Principal
 from bioglow.api.deps import get_settings, require_kid
 from bioglow.api.errors import ApiError
+from bioglow.api.rate_limit import check_rate
 from bioglow.assistant_generator import (
     build_curriculum_generator,
     generate_with_fallback,
@@ -45,10 +44,6 @@ from bioglow.curriculum_assistant import (
 
 router = APIRouter(prefix="/api", tags=["assistance"])
 
-RATE_LIMIT = 30
-RATE_WINDOW_SECONDS = 60.0
-_HITS: dict[str, list[float]] = defaultdict(list)
-
 
 class HistoryTurn(BaseModel):
     role: Literal["user", "assistant"]
@@ -73,23 +68,6 @@ class BuildAskRequest(BaseModel):
     age_mode: Literal["sprout", "builder"] = "builder"
     hint_level: int = Field(default=0, ge=0, le=3)
     history: list[HistoryTurn] = Field(default_factory=list, max_length=8)
-
-
-def _check_rate(principal: Principal) -> None:
-    now = monotonic()
-    hits = [
-        stamp
-        for stamp in _HITS[principal.session_id]
-        if now - stamp < RATE_WINDOW_SECONDS
-    ]
-    if len(hits) >= RATE_LIMIT:
-        raise ApiError(
-            429,
-            "RATE_LIMITED",
-            "Too many questions at once. Take a breath and try again in a minute.",
-        )
-    hits.append(now)
-    _HITS[principal.session_id] = hits
 
 
 def _brief_or_404(session: int, slide: int) -> SlideBrief:
@@ -138,7 +116,7 @@ def ask_curriculum(
     principal: Annotated[Principal, Depends(require_kid)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> dict[str, object]:
-    _check_rate(principal)
+    check_rate(principal)
     brief = _brief_or_404(payload.session, payload.slide)
     deterministic = answer_curriculum_question(
         brief,
@@ -208,7 +186,7 @@ def ask_build(
     principal: Annotated[Principal, Depends(require_kid)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> dict[str, object]:
-    _check_rate(principal)
+    check_rate(principal)
     brief = _build_brief_or_404(payload.build_id, payload.page)
     history = tuple(
         {"role": turn.role, "text": turn.text} for turn in payload.history

@@ -367,6 +367,25 @@ export async function askCurriculum(payload: {
   })
 }
 
+export type AskReply = {
+  reply: string
+  full_reply: string
+  status: 'answered' | 'candidates' | 'refused'
+  suggestions: string[]
+  safety: string | null
+}
+
+export async function askQuestion(payload: {
+  message: string
+  age_mode: Mode
+  session_number?: number | null
+}): Promise<AskReply> {
+  return request<AskReply>('/api/voice/ask', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 export type GameCandidate = {
   candidate_id: string
   build_id: string

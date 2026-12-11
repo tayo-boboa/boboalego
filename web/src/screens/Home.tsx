@@ -5,6 +5,7 @@ type HomeProps = {
   onSwitch: () => void
   onSessions: () => void
   onGameLab: () => void
+  onAsk: () => void
 }
 
 export default function Home({
@@ -12,6 +13,7 @@ export default function Home({
   onSwitch,
   onSessions,
   onGameLab,
+  onAsk,
 }: HomeProps) {
   const visitor = session.account === 'visitor'
   const name = session.member?.nickname ?? 'visitor'
@@ -97,6 +99,26 @@ export default function Home({
             →
           </span>
         </button>
+
+        <button
+          className="category-card category-card--ask"
+          type="button"
+          onClick={onAsk}
+        >
+          <span className="category-card__emoji" aria-hidden="true">
+            🎙️
+          </span>
+          <span className="category-card__body">
+            <span className="card-kicker">03 · Ask</span>
+            <strong>Ask</strong>
+            <span>
+              Hold the mic or type a question and hear a grounded answer.
+            </span>
+          </span>
+          <span className="category-card__arrow" aria-hidden="true">
+            →
+          </span>
+        </button>
       </section>
 
       {visitor ? (
@@ -116,6 +138,7 @@ export default function Home({
                 <li>Session boards</li>
                 <li>Games</li>
                 <li>Builds</li>
+                <li>Ask</li>
               </ul>
             </div>
             <div>
@@ -135,10 +158,6 @@ export default function Home({
             <h2 id="quick-title">The rest of the club.</h2>
           </div>
           <div className="quick-grid">
-            <article className="quick-card">
-              <span>Ask</span>
-              <p>Questions and voice arrive with T-022.</p>
-            </article>
             <article className="quick-card">
               <span>Our Projects</span>
               <p>Saved team work arrives with the project gallery.</p>

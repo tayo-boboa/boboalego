@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { exitSession, getSession, type Session } from './api'
+import Ask from './screens/Ask'
 import AvatarPicker from './screens/AvatarPicker'
 import BuildBoard from './screens/BuildBoard'
 import BuildLibrary from './screens/BuildLibrary'
@@ -22,6 +23,7 @@ type View =
   | 'build'
   | 'gameLab'
   | 'buildLibrary'
+  | 'ask'
 type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
@@ -175,6 +177,7 @@ function App() {
           onSwitch={() => void switchAccount()}
           onSessions={() => setView('sessions')}
           onGameLab={() => setView('gameLab')}
+          onAsk={() => setView('ask')}
         />
       ) : null}
 
@@ -216,6 +219,10 @@ function App() {
             openBuild(nextBuildId, 'game', 'buildLibrary')
           }
         />
+      ) : null}
+
+      {view === 'ask' && session ? (
+        <Ask ageMode={session.mode} onBack={() => setView('home')} />
       ) : null}
 
       {view === 'build' && session && buildId ? (
