@@ -279,6 +279,9 @@ export default function GameLab({
   const [notice, setNotice] = useState<string | null>(null)
   const [highlightId, setHighlightId] = useState<string | null>(null)
   const [highlightLabel, setHighlightLabel] = useState('New in this plan')
+  const [editingQuestionId, setEditingQuestionId] = useState<string | null>(
+    null,
+  )
   const highlightTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
@@ -296,6 +299,12 @@ export default function GameLab({
   function updateIdea(value: string) {
     setIdea(value)
     localStorage.setItem(IDEA_KEY, value)
+  }
+
+  function scrollToSection(id: string) {
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   async function runPlan(
@@ -367,12 +376,13 @@ export default function GameLab({
           highlightTimer.current = window.setTimeout(() => {
             setHighlightId(null)
           }, 5000)
-          window.setTimeout(() => {
-            document
-              .getElementById(`plan-component-${target.component_id}`)
-              ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }, 120)
         }
+        window.setTimeout(() => {
+          const section = document.getElementById('plan-choices')
+            ? 'plan-choices'
+            : 'plan-question'
+          scrollToSection(section)
+        }, 120)
         if (added.length > 0 && removed.length > 0) {
           setNotice(
             `Added ${added
@@ -410,6 +420,7 @@ export default function GameLab({
   }
 
   function answer(question: GamePlanQuestion, choice: GamePlanChoice) {
+    setEditingQuestionId(null)
     const nextAnswers = {
       ...answers,
       [question.question_id]: choice.value,
@@ -477,11 +488,19 @@ export default function GameLab({
     setExpanded(null)
     setNotice(null)
     setHighlightId(null)
+    setEditingQuestionId(null)
   }
 
   const titleById = new Map(
     (plan?.components ?? []).map((component) => [component.component_id, component.title]),
   )
+  const editingQuestion =
+    editingQuestionId === null
+      ? null
+      : (plan?.questions.find(
+          (question) => question.question_id === editingQuestionId,
+        ) ?? null)
+  const shownQuestion = editingQuestion ?? plan?.next_question ?? null
 
   return (
     <main className="screen-width home-main">
@@ -592,20 +611,6 @@ export default function GameLab({
             </div>
           </header>
 
-          {notice ? (
-            <div className="plan-change" role="status">
-              <span>{notice}</span>
-              <button
-                type="button"
-                className="plan-change__dismiss"
-                onClick={() => setNotice(null)}
-                aria-label="Dismiss plan update"
-              >
-                ×
-              </button>
-            </div>
-          ) : null}
-
           <div className="plan-toolbar">
             <button
               type="button"
@@ -649,9 +654,24 @@ export default function GameLab({
             </div>
           ) : null}
 
+          {notice ? (
+            <div className="plan-change" role="status">
+              <span>{notice}</span>
+              <button
+                type="button"
+                className="plan-change__dismiss"
+                onClick={() => setNotice(null)}
+                aria-label="Dismiss plan update"
+              >
+                ×
+              </button>
+            </div>
+          ) : null}
+
           {plan.answers.strategy ||
           plan.questions.some((question) => question.answer) ? (
             <section
+              id="plan-choices"
               className="plan-choices-summary"
               aria-labelledby="plan-choices-title"
             >
@@ -663,6 +683,16 @@ export default function GameLab({
                 <div>
                   <dt>Build approach</dt>
                   <dd>{strategyLabel(plan.strategy)}</dd>
+                  <button
+                    className="plan-choice-change"
+                    type="button"
+                    onClick={() => {
+                      setEditingQuestionId(null)
+                      scrollToSection('plan-change')
+                    }}
+                  >
+                    Change
+                  </button>
                 </div>
                 {plan.questions
                   .filter(
@@ -673,14 +703,68 @@ export default function GameLab({
                     <div key={question.question_id}>
                       <dt>{question.prompt}</dt>
                       <dd>{question.answer}</dd>
+                      <button
+                        className="plan-choice-change"
+                        type="button"
+                        onClick={() => {
+                          setEditingQuestionId(question.question_id)
+                          scrollToSection('plan-question')
+                        }}
+                      >
+                        Change
+                      </button>
                     </div>
                   ))}
               </dl>
             </section>
           ) : null}
 
+          {shownQuestion ? (
+            <section
+              id="plan-question"
+              className="plan-question"
+              aria-labelledby="plan-question-title"
+            >
+              <p className="eyebrow">
+                {editingQuestion
+                  ? 'Change your answer'
+                  : 'One question at a time'}
+              </p>
+              <h3 id="plan-question-title">{shownQuestion.prompt}</h3>
+              <p>{shownQuestion.why}</p>
+              <div className="plan-choices">
+                {shownQuestion.choices.map((choice) => {
+                  const selected = shownQuestion.answer === choice.value
+                  return (
+                    <button
+                      className={`plan-choice ${selected ? 'is-selected' : ''}`}
+                      key={choice.choice_id}
+                      type="button"
+                      onClick={() => answer(shownQuestion, choice)}
+                      disabled={searching}
+                      aria-pressed={selected}
+                    >
+                      <strong>{choice.label}</strong>
+                      <span>{choice.description}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {editingQuestion ? (
+                <button
+                  className="button button--quiet plan-question__cancel"
+                  type="button"
+                  onClick={() => setEditingQuestionId(null)}
+                >
+                  Keep current answer
+                </button>
+              ) : null}
+            </section>
+          ) : null}
+
           {plan.components.length > 0 ? (
             <section
+              id="plan-change"
               className="plan-alternatives"
               aria-labelledby="alternatives-title"
             >
@@ -770,29 +854,7 @@ export default function GameLab({
             </section>
           ) : null}
 
-          {plan.next_question ? (
-            <section className="plan-question" aria-labelledby="plan-question-title">
-              <p className="eyebrow">One question at a time</p>
-              <h3 id="plan-question-title">{plan.next_question.prompt}</h3>
-              <p>{plan.next_question.why}</p>
-              <div className="plan-choices">
-                {plan.next_question.choices.map((choice) => (
-                  <button
-                    className="plan-choice"
-                    key={choice.choice_id}
-                    type="button"
-                    onClick={() => answer(plan.next_question as GamePlanQuestion, choice)}
-                    disabled={searching}
-                  >
-                    <strong>{choice.label}</strong>
-                    <span>{choice.description}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          <div className="plan-components">
+          <div id="plan-parts" className="plan-components">
             {plan.components.map((component) => (
               <ComponentCard
                 key={component.component_id}
@@ -840,7 +902,7 @@ export default function GameLab({
             </section>
           ) : null}
 
-          <div className="plan-approve">
+          <div id="plan-approve" className="plan-approve">
             {plan.approved ? (
               <>
                 <p className="plan-approved">

@@ -4900,13 +4900,29 @@ h3,
 
 .plan-choices-summary dl > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
   align-items: center;
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #ffffff;
+}
+
+.plan-choice-change {
+  padding: 4px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.plan-choice-change:hover {
+  background: var(--sun-soft);
 }
 
 .plan-choices-summary dt {
@@ -5029,4 +5045,48 @@ h3,
 
 .plan-restart {
   margin-top: 16px;
+}
+
+.plan-choice.is-selected {
+  border-color: var(--leaf);
+  background: var(--leaf-soft);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.plan-choice.is-selected::after {
+  content: "Current answer";
+  justify-self: start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plan-question__cancel {
+  margin-top: 12px;
+}
+
+@media (max-width: 520px) {
+  .plan-choices-summary dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .plan-choices-summary dd,
+  .plan-choice-change {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+#plan-choices,
+#plan-question,
+#plan-change,
+#plan-parts,
+#plan-approve {
+  scroll-margin-top: 24px;
 }
