@@ -162,7 +162,10 @@ export default function Home({
           <div className="quick-grid">
             <article className="quick-card">
               <span>Our Projects</span>
-              <p>Saved team work arrives with the project gallery.</p>
+              <p>
+                Approved projects stay on this laptop and can be recalled in
+                Ask.
+              </p>
             </article>
           </div>
         </section>

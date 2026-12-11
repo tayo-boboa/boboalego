@@ -20,6 +20,7 @@ from bioglow.api.routes_coach import router as coach_router
 from bioglow.api.routes_game_lab import router as game_lab_router
 from bioglow.api.routes_kid import router as kid_router
 from bioglow.api.routes_packs import router as packs_router
+from bioglow.api.routes_projects import router as projects_router
 from bioglow.api.routes_sessions import router as sessions_router
 from bioglow.api.routes_voice import router as voice_router
 from bioglow.config import Settings
@@ -64,6 +65,7 @@ def create_app(
     app.include_router(voice_router)
     app.include_router(game_lab_router)
     app.include_router(packs_router)
+    app.include_router(projects_router)
     if app.state.settings.media_dir.is_dir():
         app.mount(
             "/media",

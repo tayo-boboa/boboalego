@@ -17,11 +17,10 @@ import os
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Literal, Protocol
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import httpx
 
-from bioglow.api.auth import Member
 from bioglow.assistant_generator import (
     GEMINI_DEFAULT_MODEL,
     GROQ_DEFAULT_MODEL,
@@ -31,6 +30,9 @@ from bioglow.build_lab.types import InventorySnapshot
 from bioglow.config import Settings
 from bioglow.context import MAX_CONTEXT_TOKENS, ContextBundle, build_context
 from bioglow.retrieval import Index, RetrievalHit
+
+if TYPE_CHECKING:
+    from bioglow.api.auth import Member
 
 Intent = Literal[
     "session_plan",
@@ -70,6 +72,7 @@ _RULES: tuple[tuple[Intent, int, str], ...] = (
     ),
     ("project_recall", 3, r"\blast (?:time|session|week)\b"),
     ("project_recall", 3, r"\bour (?:project|build|model|game)\b"),
+    ("project_recall", 3, r"\btell me about our\b"),
     ("project_recall", 3, r"\bremember (?:when|what|our)\b"),
     ("project_recall", 2, r"\bprevious (?:session|project|build)\b"),
     ("project_recall", 2, r"\bwhat have we (?:built|made|done)\b"),

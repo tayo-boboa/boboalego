@@ -9,6 +9,7 @@ from fastapi import Depends, Request
 from bioglow.api.auth import KidStore, Principal
 from bioglow.api.errors import ApiError
 from bioglow.config import Settings
+from bioglow.media.memory import ProjectStore
 
 KID_COOKIE = "bioglow_session"
 COACH_COOKIE = "bioglow_coach"
@@ -27,8 +28,44 @@ def get_kid_store(request: Request) -> KidStore:
     return store
 
 
+def get_project_store(
+    request: Request,
+    kid_store: Annotated[KidStore, Depends(get_kid_store)],
+) -> ProjectStore:
+    store: ProjectStore | None = getattr(
+        request.app.state, "project_store", None
+    )
+    if store is None:
+        settings = request.app.state.settings
+        team = kid_store.team_for_code(settings.team_code)
+        names = (
+            tuple(
+                member.nickname
+                for member in kid_store.list_members(team.id)
+            )
+            if team is not None
+            else ()
+        )
+        store = ProjectStore(
+            db_path=settings.data_dir / "projects.sqlite3",
+            media_dir=settings.media_dir,
+            known_names=names,
+        )
+        request.app.state.project_store = store
+    return store
+
+
 def get_session_token(request: Request) -> str | None:
     return request.cookies.get(KID_COOKIE)
+
+
+def require_coach(request: Request) -> None:
+    if request.cookies.get(COACH_COOKIE) != "coach":
+        raise ApiError(
+            403,
+            "FORBIDDEN",
+            "Coach sign-in is required for that action.",
+        )
 
 
 def get_principal(

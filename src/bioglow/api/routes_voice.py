@@ -14,9 +14,10 @@ from pydantic import BaseModel, Field, field_validator
 
 from bioglow.answer_builder import answer_question
 from bioglow.api.auth import Principal
-from bioglow.api.deps import require_kid
+from bioglow.api.deps import get_project_store, require_kid
 from bioglow.api.rate_limit import check_rate
 from bioglow.assistant_safety import redact_reply, screen_message, validate_reply
+from bioglow.media.memory import ProjectStore, project_summary
 from bioglow.orchestrator import RoutedRequest, route_request
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
@@ -266,6 +267,7 @@ def _response(
 def ask(
     payload: AskRequest,
     principal: Annotated[Principal, Depends(require_kid)],
+    store: Annotated[ProjectStore, Depends(get_project_store)],
 ) -> dict[str, object]:
     check_rate(principal)
     decision = screen_message(payload.message, audience="student")
@@ -281,6 +283,23 @@ def ask(
     intent = routed.decision.intent if routed is not None else None
     age_mode = _resolved_age_mode(payload, routed)
     session_number = _resolved_session(payload, routed)
+
+    if (
+        routed is not None
+        and routed.decision.intent == "project_recall"
+        and principal.member is not None
+    ):
+        matches = store.recall(
+            payload.message, session=session_number, limit=1
+        )
+        if matches:
+            record, _score = matches[0]
+            return _response(
+                project_summary(record, age_mode),
+                status="answered",
+                suggestions=TAP_QUESTIONS,
+                intent=intent,
+            )
 
     try:
         result = answer_question(

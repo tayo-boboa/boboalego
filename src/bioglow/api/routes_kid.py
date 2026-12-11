@@ -12,10 +12,12 @@ from bioglow.api.deps import (
     KID_COOKIE,
     get_kid_store,
     get_principal,
+    get_project_store,
     get_session_token,
     require_member,
 )
 from bioglow.api.errors import ApiError
+from bioglow.media.memory import ProjectStore
 
 router = APIRouter(prefix="/api", tags=["kid"])
 
@@ -186,9 +188,14 @@ def profile(
 @router.get("/projects")
 def projects(
     principal: Annotated[Principal, Depends(require_member)],
+    store: Annotated[ProjectStore, Depends(get_project_store)],
 ) -> dict[str, Any]:
-    # Project storage arrives with T-025. The visitor boundary is enforced now.
-    return {"projects": []}
+    del principal
+    return {
+        "projects": [
+            record.to_public() for record in store.list_projects()
+        ]
+    }
 
 
 @router.post("/exit")

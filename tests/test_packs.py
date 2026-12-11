@@ -36,6 +36,7 @@ from bioglow.session_catalog import session_detail  # noqa: E402
 def _settings(tmp_path: Path, *, offline: bool = False) -> Settings:
     return replace(
         Settings.from_env(),
+        data_dir=tmp_path / "data",
         db_path=tmp_path / "auth.sqlite3",
         media_dir=tmp_path / "media",
         team_name="Test Club",

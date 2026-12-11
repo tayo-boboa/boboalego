@@ -10,14 +10,16 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, replace
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from bioglow.api.auth import Member
 from bioglow.build_lab.content import inventory_from_availability
 from bioglow.build_lab.types import InventorySnapshot
 from bioglow.ingest.chunk import count_tokens, truncate_tokens
 from bioglow.retrieval import Index, IndexFilters, RetrievalHit, retrieve
 from bioglow.session_catalog import session_detail
+
+if TYPE_CHECKING:
+    from bioglow.api.auth import Member
 
 # Owner override: the ticket default is 6,000, the current product budget is
 # 10,000. Keep this single constant so callers and tests agree.

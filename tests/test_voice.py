@@ -17,6 +17,7 @@ from bioglow.config import Settings
 def _client(tmp_path: Path) -> TestClient:
     settings = replace(
         Settings.from_env(),
+        data_dir=tmp_path / "data",
         db_path=tmp_path / "auth.sqlite3",
         media_dir=tmp_path / "media",
         team_name="Test Club",

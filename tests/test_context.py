@@ -91,6 +91,7 @@ GOLDEN_INTENTS = (
     ("How do we play our game?", "game_co_creation"),
     ("What did we build last time?", "project_recall"),
     ("Do you remember our project?", "project_recall"),
+    ("Tell me about our treehouse.", "project_recall"),
 )
 
 
