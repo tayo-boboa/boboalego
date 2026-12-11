@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-5-builder",
+  "session": 5,
+  "mode": "builder",
+  "title": "Science Helpers",
+  "content_version": "e66c1b875ce99675",
+  "profile_hash": "a8a73a8f345c",
+  "generated_at": "2026-12-11T21:40:37.917564+00:00",
+  "plan": {
+    "session": 5,
+    "title": "Science Helpers",
+    "objective": "The team will build the lift platform model and use the provided code. The team will talk about how people collaborate to study the rainforest.",
+    "vocabulary": [
+      {
+        "term": "Platform",
+        "definition": "any raised surface used as a place to stand"
+      },
+      {
+        "term": "Protect",
+        "definition": "keep safe from danger"
+      }
+    ],
+    "materials": [
+      "Lift Research Device (pages 13-16)",
+      "Optional: Classic Carousel",
+      "Optional: Gears",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 16, 17"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 5 | Science Helpers",
+          "I can work with my team to build the lift platform model and use the provided code.",
+          "I can work with my team to talk about how people collaborate to study the rainforest.",
+          "Students will build and program a lift to move scientists up and down. Students will learn how people collaborate to study the rainforest."
+        ],
+        "audio_script": "SESSION 5 | Science Helpers I can work with my team to build the lift platform model and use the provided code. I can work with my team to talk about how people collaborate to study the rainforest. Students will build and program a lift to move scientists up and down. Students will learn how people collaborate to study the rainforest."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Use the building instructions in Book 2 and Bag 7 to build the lifting platform.",
+          "Add a scientist to the platform.",
+          "Open the SPIKE app on your team’s device.",
+          "Try the program provided in the box below to activate the lift and raise the scientist.",
+          "Talk with your team about how this model could help a scientist in the rainforest.",
+          "Write your ideas below."
+        ],
+        "audio_script": "Use the building instructions in Book 2 and Bag 7 to build the lifting platform. Add a scientist to the platform. Open the SPIKE app on your team’s device. Try the program provided in the box below to activate the lift and raise the scientist. Talk with your team about how this model could help a scientist in the rainforest. Write your ideas below."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Find or rebuild the tree model from Session 1.",
+          "Change the lifting platform so that it can be used in the rainforest."
+        ],
+        "audio_script": "Find or rebuild the tree model from Session 1. Change the lifting platform so that it can be used in the rainforest."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "What did you learn about coding?",
+          "Share how scientists collaborate and share their knowledge with each other.",
+          "Share Have the team share with the whole room: - Share how they applied coding skills in this session. - Share how scientists collaborate and share their knowledge with each other."
+        ],
+        "audio_script": "Share what you learned. What did you learn about coding? Share how scientists collaborate and share their knowledge with each other. Share Have the team share with the whole room: - Share how they applied coding skills in this session. - Share how scientists collaborate and share their knowledge with each other."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers Keep the tree and the lifting models assembled for use in later sessions. Make sure to charge your LEGO® Education set for the next session. You may wish to play a video or song during clean up time…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers Keep the tree and the lifting models assembled for use in later sessions. Make sure to charge your LEGO® Education set for the next session. You may wish to play a video or song during clean up time…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Offer a picture and one action at a time.",
+      "builder": "Read the step, name the part or block, and ask the team to explain it."
+    },
+    "citations": [
+      "session-5",
+      "slides-5#s01",
+      "slides-5#s02",
+      "slides-5#s03",
+      "slides-5#s04",
+      "slides-5#s05",
+      "slides-5#s06",
+      "slides-5#s07",
+      "slides-5#s08",
+      "slides-5#s09",
+      "slides-5#s10",
+      "slides-5#s11",
+      "slides-5#s12",
+      "slides-5#s13",
+      "activity-5-1",
+      "activity-5-2",
+      "book2:lift-research-device"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-5-builder",
+    "session": 5,
+    "mode": "builder",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 5: Science Helpers",
+        "body": [
+          "The team will build the lift platform model and use the provided code. The team will talk about how people collaborate to study the rainforest.",
+          "Builder mode · 75 minutes",
+          "Materials: Lift Research Device (pages 13-16), Optional: Classic Carousel, Optional: Gears, Engineering Notebook"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will build the lift platform model and use the provided code. The team will talk about how people collaborate to study the rainforest."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Platform: any raised surface used as a place to stand",
+          "Protect: keep safe from danger"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Lift Research Device (pages 13-16)",
+          "Optional: Classic Carousel",
+          "Optional: Gears",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 16, 17"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 5 | Science Helpers",
+          "I can work with my team to build the lift platform model and use the provided code.",
+          "I can work with my team to talk about how people collaborate to study the rainforest.",
+          "Students will build and program a lift to move scientists up and down. Students will learn how people collaborate to study the rainforest."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Use the building instructions in Book 2 and Bag 7 to build the lifting platform.",
+          "Add a scientist to the platform.",
+          "Open the SPIKE app on your team’s device.",
+          "Try the program provided in the box below to activate the lift and raise the scientist."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Find or rebuild the tree model from Session 1.",
+          "Change the lifting platform so that it can be used in the rainforest."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "What did you learn about coding?",
+          "Share how scientists collaborate and share their knowledge with each other.",
+          "Share Have the team share with the whole room: - Share how they applied coding skills in this session. - Share how scientists collaborate and share their knowledge with each other."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers Keep the tree and the lifting models assembled for use in later sessions. Make sure to charge your LEGO® Education set for the next session. You may wish to play a video or song during clean up time…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-5, slides-5#s01, slides-5#s02, slides-5#s03, slides-5#s04, slides-5#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Platform mean?",
+    "What does Protect mean?",
+    "What do we do in Using Bag 2 & 7, build the lifting platform and add a scientist on top?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Lift Research Device",
+      "concept_tie_in": "Science Helpers: The team will build the lift platform model and use the provided code. The team will talk about how people collaborate to study the rainforest.",
+      "materials": [
+        "Lift Research Device (pages 13-16)",
+        "Optional: Classic Carousel",
+        "Optional: Gears",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 16, 17"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "book2:lift-research-device",
+        "session-5"
+      ]
+    },
+    {
+      "title": "Classic Carousel",
+      "concept_tie_in": "Science Helpers: The team will build the lift platform model and use the provided code. The team will talk about how people collaborate to study the rainforest.",
+      "materials": [
+        "Lift Research Device (pages 13-16)",
+        "Optional: Classic Carousel",
+        "Optional: Gears",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 16, 17"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "classic-carousel",
+        "session-5"
+      ]
+    },
+    {
+      "title": "Gears",
+      "concept_tie_in": "Science Helpers: The team will build the lift platform model and use the provided code. The team will talk about how people collaborate to study the rainforest.",
+      "materials": [
+        "Lift Research Device (pages 13-16)",
+        "Optional: Classic Carousel",
+        "Optional: Gears",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 16, 17"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "gears",
+        "session-5"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Platform",
+      "definition": "any raised surface used as a place to stand"
+    },
+    {
+      "term": "Protect",
+      "definition": "keep safe from danger"
+    }
+  ],
+  "citations": [
+    "session-5",
+    "slides-5#s01",
+    "slides-5#s02",
+    "slides-5#s03",
+    "slides-5#s04",
+    "slides-5#s05",
+    "slides-5#s06",
+    "slides-5#s07",
+    "slides-5#s08",
+    "slides-5#s09",
+    "slides-5#s10",
+    "slides-5#s11",
+    "slides-5#s12",
+    "slides-5#s13",
+    "activity-5-1",
+    "activity-5-2",
+    "book2:lift-research-device"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 0,
+    "xl_1024_bytes": 0,
+    "total_bytes": 0,
+    "within_budget": true,
+    "part_images": []
+  }
+}

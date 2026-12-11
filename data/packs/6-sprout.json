@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-6-sprout",
+  "session": 6,
+  "mode": "sprout",
+  "title": "Research Tools",
+  "content_version": "2d93b40fca8ce768",
+  "profile_hash": "0a392b8430e4",
+  "generated_at": "2026-12-11T21:40:37.923383+00:00",
+  "plan": {
+    "session": 6,
+    "title": "Research Tools",
+    "objective": "The team will build tools used by scientists to study animals in the rainforest. The team will add the sensor and hub to the research device model.",
+    "vocabulary": [
+      {
+        "term": "Research",
+        "definition": "a careful study of something in order to find out information about it"
+      },
+      {
+        "term": "Tool",
+        "definition": "any thing that helps to get something done"
+      }
+    ],
+    "materials": [
+      "Hub and Sensor Frame (pages 16-17)",
+      "Optional: Junior Pinball",
+      "Optional: Levers",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 18, 19"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 6 | Research Tools",
+          "I can work with my team to build tools used by scientists to student animals in the rainforest.",
+          "I can work with my team to add the sensor and hub to the research device model.",
+          "Students will learn about the types of tools and technology used in the rainforest to study plants and animals and the jobs of those who use them."
+        ],
+        "audio_script": "SESSION 6 | Research Tools I can work with my team to build tools used by scientists to student animals in the rainforest. I can work with my team to add the sensor and hub to the research device model. Students will learn about the types of tools and technology used in the rainforest to study plants and animals and the jobs of those who use them."
+      },
+      {
+        "phase": "activity",
+        "minutes": 17,
+        "steps": [
+          "Talk to your team about tools used to study the rainforest.",
+          "What tools are needed for animal observation?",
+          "What tools are used to document or study plants?",
+          "Write your ideas below.",
+          "Select a tool to build with your team.",
+          "Use the prototyping pieces in Bag 9-13 to create a tool used in the rainforest.",
+          "Put the tool on the mat."
+        ],
+        "audio_script": "Talk to your team about tools used to study the rainforest. What tools are needed for animal observation? What tools are used to document or study plants? Write your ideas below. Select a tool to build with your team. Use the prototyping pieces in Bag 9-13 to create a tool used in the rainforest. Put the tool on the mat."
+      },
+      {
+        "phase": "activity",
+        "minutes": 17,
+        "steps": [
+          "Use the building instructions in Book 2 and Bag 8 to build the research device.",
+          "Open the SPIKE app on your team’s device.",
+          "Try the program provided in the box below to activate the research device.",
+          "Take turns moving the research device to different places on the mat.",
+          "What does it do?"
+        ],
+        "audio_script": "Use the building instructions in Book 2 and Bag 8 to build the research device. Open the SPIKE app on your team’s device. Try the program provided in the box below to activate the research device. Take turns moving the research device to different places on the mat. What does it do?"
+      },
+      {
+        "phase": "challenge",
+        "minutes": 16,
+        "steps": [
+          "Change the program for the research device so it is activated by a different color.",
+          "What does it do when used on the animals you built?",
+          "Write your ideas below."
+        ],
+        "audio_script": "Change the program for the research device so it is activated by a different color. What does it do when used on the animals you built? Write your ideas below."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "What tools and technology are used in the rainforest?",
+          "What have you learned about biodiversity?",
+          "Share Have the team share with the whole room: - Talk about the tools and technology used to work in the rainforest. - Share what they have learned about biodiversity so far."
+        ],
+        "audio_script": "Share what you learned. What tools and technology are used in the rainforest? What have you learned about biodiversity? Share Have the team share with the whole room: - Talk about the tools and technology used to work in the rainforest. - Share what they have learned about biodiversity so far."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers Keep the research device assembled. Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean up time Link on GoNoodle…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers Keep the research device assembled. Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean up time Link on GoNoodle…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Use short sentences, one action at a time, and point to the picture.",
+      "builder": "Read the step together, name the part, and ask why it works."
+    },
+    "citations": [
+      "session-6",
+      "slides-6#s01",
+      "slides-6#s02",
+      "slides-6#s03",
+      "slides-6#s04",
+      "slides-6#s05",
+      "slides-6#s06",
+      "slides-6#s07",
+      "slides-6#s08",
+      "slides-6#s09",
+      "slides-6#s10",
+      "slides-6#s11",
+      "slides-6#s12",
+      "slides-6#s13",
+      "slides-6#s14",
+      "slides-6#s15",
+      "activity-6-1",
+      "activity-6-2",
+      "activity-6-3",
+      "book2:hub-and-sensor-frame"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-6-sprout",
+    "session": 6,
+    "mode": "sprout",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 6: Research Tools",
+        "body": [
+          "The team will build tools used by scientists to study animals in the rainforest. The team will add the sensor and hub to the research device model.",
+          "Sprout mode · 75 minutes",
+          "Materials: Hub and Sensor Frame (pages 16-17), Optional: Junior Pinball, Optional: Levers, Engineering Notebook"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will build tools used by scientists to study animals in the rainforest. The team will add the sensor and hub to the research device model."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Research: a careful study of something in order to find out information about it",
+          "Tool: any thing that helps to get something done"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Hub and Sensor Frame (pages 16-17)",
+          "Optional: Junior Pinball",
+          "Optional: Levers",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 18, 19"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 6 | Research Tools",
+          "I can work with my team to build tools used by scientists to student animals in the rainforest.",
+          "I can work with my team to add the sensor and hub to the research device model.",
+          "Students will learn about the types of tools and technology used in the rainforest to study plants and animals and the jobs of those who use them."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Talk to your team about tools used to study the rainforest.",
+          "What tools are needed for animal observation?",
+          "What tools are used to document or study plants?"
+        ],
+        "minutes": 17,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Use the building instructions in Book 2 and Bag 8 to build the research device.",
+          "Open the SPIKE app on your team’s device.",
+          "Try the program provided in the box below to activate the research device."
+        ],
+        "minutes": 17,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "challenge",
+        "title": "Challenge",
+        "body": [
+          "Change the program for the research device so it is activated by a different color.",
+          "What does it do when used on the animals you built?",
+          "Write your ideas below."
+        ],
+        "minutes": 16,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "What tools and technology are used in the rainforest?",
+          "What have you learned about biodiversity?",
+          "Share Have the team share with the whole room: - Talk about the tools and technology used to work in the rainforest. - Share what they have learned about biodiversity so far."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers Keep the research device assembled. Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean up time Link on GoNoodle…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 10
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-6, slides-6#s01, slides-6#s02, slides-6#s03, slides-6#s04, slides-6#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 11
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Research mean?",
+    "What does Tool mean?",
+    "What do we do in Talk with your team about tools used to study the rainforest?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Hub and Sensor Frame",
+      "concept_tie_in": "Research Tools: The team will build tools used by scientists to study animals in the rainforest. The team will add the sensor and hub to the research device model.",
+      "materials": [
+        "Hub and Sensor Frame (pages 16-17)",
+        "Optional: Junior Pinball",
+        "Optional: Levers",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 18, 19"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "book2:hub-and-sensor-frame",
+        "session-6"
+      ]
+    },
+    {
+      "title": "Junior Pinball",
+      "concept_tie_in": "Research Tools: The team will build tools used by scientists to study animals in the rainforest. The team will add the sensor and hub to the research device model.",
+      "materials": [
+        "Hub and Sensor Frame (pages 16-17)",
+        "Optional: Junior Pinball",
+        "Optional: Levers",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 18, 19"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "junior-pinball",
+        "session-6"
+      ]
+    },
+    {
+      "title": "Levers",
+      "concept_tie_in": "Research Tools: The team will build tools used by scientists to study animals in the rainforest. The team will add the sensor and hub to the research device model.",
+      "materials": [
+        "Hub and Sensor Frame (pages 16-17)",
+        "Optional: Junior Pinball",
+        "Optional: Levers",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 18, 19"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "levers",
+        "session-6"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Research",
+      "definition": "a careful study of something in order to find out information about it"
+    },
+    {
+      "term": "Tool",
+      "definition": "any thing that helps to get something done"
+    }
+  ],
+  "citations": [
+    "session-6",
+    "slides-6#s01",
+    "slides-6#s02",
+    "slides-6#s03",
+    "slides-6#s04",
+    "slides-6#s05",
+    "slides-6#s06",
+    "slides-6#s07",
+    "slides-6#s08",
+    "slides-6#s09",
+    "slides-6#s10",
+    "slides-6#s11",
+    "slides-6#s12",
+    "slides-6#s13",
+    "slides-6#s14",
+    "slides-6#s15",
+    "activity-6-1",
+    "activity-6-2",
+    "activity-6-3",
+    "book2:hub-and-sensor-frame"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 0,
+    "xl_1024_bytes": 0,
+    "total_bytes": 0,
+    "within_budget": true,
+    "part_images": []
+  }
+}

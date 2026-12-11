@@ -128,7 +128,7 @@ def ask_curriculum(
             {"role": turn.role, "text": turn.text} for turn in payload.history
         ),
     )
-    if deterministic.intent == "refusal":
+    if settings.offline or deterministic.intent == "refusal":
         reply = deterministic
     else:
         reply = generate_with_fallback(
@@ -199,7 +199,7 @@ def ask_build(
         hint_level=payload.hint_level,
         history=history,
     )
-    if deterministic.intent == "refusal":
+    if settings.offline or deterministic.intent == "refusal":
         reply = deterministic
     else:
         reply = generate_with_fallback(

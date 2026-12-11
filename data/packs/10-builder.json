@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-10-builder",
+  "session": 10,
+  "mode": "builder",
+  "title": "Prepare for Your Event",
+  "content_version": "0c5dae3b4bf4c7a4",
+  "profile_hash": "a8a73a8f345c",
+  "generated_at": "2026-12-11T21:40:37.998532+00:00",
+  "plan": {
+    "session": 10,
+    "title": "Prepare for Your Event",
+    "objective": "The team will reflect on their BIOGLOW experience. The team will create a plan and practice what they will share at the festival.",
+    "vocabulary": [],
+    "materials": [
+      "Optional: Go-Cart",
+      "Optional: Grabber",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 26, 27"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 10 | Prepare for Your Event",
+          "I can work with my team to reflect on our BIOGLOWTM experience.",
+          "I can work with my team to create a plan and practice what we will share at the festival.",
+          "Students will work together to prepare for their presentation of team model and team poster for the festival."
+        ],
+        "audio_script": "SESSION 10 | Prepare for Your Event I can work with my team to reflect on our BIOGLOWTM experience. I can work with my team to create a plan and practice what we will share at the festival. Students will work together to prepare for their presentation of team model and team poster for the festival."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Gather your completed team model and team poster.",
+          "Talk about how your team will share what you learned with the reviewers.",
+          "Complete the next page.",
+          "Session Tips",
+          "Go over the reviewing sheet and explain the reviewing process with your team.",
+          "Ask the team the reviewing questions and practice the responses they would give.",
+          "A festival is a critical part of the FIRST® LEGO® League Explore experience. If you are unable to attend, plan a celebration of your own. Class Pack teachers can use the Class Pack Guide to plan their event.",
+          "The team doesn’t need to answer every question on this page. These are meant to help the team feel ready for the event.",
+          "You could have the team practice their presentation by presenting to others before their event.",
+          "Your team could register for an Explore festival or you can run your own. Whichever you decide, be sure to celebrate what the children have learned and accomplished during their Explore experience."
+        ],
+        "audio_script": "Gather your completed team model and team poster. Talk about how your team will share what you learned with the reviewers. Complete the next page. Session Tips Go over the reviewing sheet and explain the reviewing process with your team. Ask the team the reviewing questions and practice the responses they would give. A festival is a critical part of the FIRST® LEGO® League Explore experience. If you are unable to attend, plan a celebration of your own. Class Pack teachers can use the Class Pack Guide to plan their event. The team doesn’t need to answer every question on this page. These are meant to help the team feel ready for the event. You could have the team practice their presentation by presenting to others before their event. Your team could register for an Explore festival or you can run your own. Whichever you decide, be sure to celebrate what the children have learned and accomplished during their Explore experience."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Practice the team poster presentation.",
+          "Practice the team model presentation."
+        ],
+        "audio_script": "Practice the team poster presentation. Practice the team model presentation."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Practice in front of everyone.",
+          "Showing off the team poster & team model.",
+          "Share Have the team share with the whole room: Practice their team poster presentation. Practice their team model presentation."
+        ],
+        "audio_script": "Practice in front of everyone. Showing off the team poster & team model. Share Have the team share with the whole room: Practice their team poster presentation. Practice their team model presentation."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers Make sure the team model and team poster are stored and ready to be transported to the festival. Check that you have the device, charging cord, and fully charged battery for the event. You may wish to…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers Make sure the team model and team poster are stored and ready to be transported to the festival. Check that you have the device, charging cord, and fully charged battery for the event. You may wish to…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Offer a picture and one action at a time.",
+      "builder": "Read the step, name the part or block, and ask the team to explain it."
+    },
+    "citations": [
+      "session-10",
+      "slides-10#s01",
+      "slides-10#s02",
+      "slides-10#s03",
+      "slides-10#s04",
+      "slides-10#s05",
+      "slides-10#s06",
+      "slides-10#s07",
+      "slides-10#s08",
+      "slides-10#s09",
+      "slides-10#s10",
+      "slides-10#s11",
+      "slides-10#s12",
+      "activity-10-1",
+      "activity-10-2"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-10-builder",
+    "session": 10,
+    "mode": "builder",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 10: Prepare for Your Event",
+        "body": [
+          "The team will reflect on their BIOGLOW experience. The team will create a plan and practice what they will share at the festival.",
+          "Builder mode · 75 minutes",
+          "Materials: Optional: Go-Cart, Optional: Grabber, Engineering Notebook, Explore Mat"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will reflect on their BIOGLOW experience. The team will create a plan and practice what they will share at the festival."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Optional: Go-Cart",
+          "Optional: Grabber",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 26, 27"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 10 | Prepare for Your Event",
+          "I can work with my team to reflect on our BIOGLOWTM experience.",
+          "I can work with my team to create a plan and practice what we will share at the festival.",
+          "Students will work together to prepare for their presentation of team model and team poster for the festival."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Gather your completed team model and team poster.",
+          "Talk about how your team will share what you learned with the reviewers.",
+          "Complete the next page.",
+          "Session Tips"
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Practice the team poster presentation.",
+          "Practice the team model presentation."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Practice in front of everyone.",
+          "Showing off the team poster & team model.",
+          "Share Have the team share with the whole room: Practice their team poster presentation. Practice their team model presentation."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers Make sure the team model and team poster are stored and ready to be transported to the festival. Check that you have the device, charging cord, and fully charged battery for the event. You may wish to…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-10, slides-10#s01, slides-10#s02, slides-10#s03, slides-10#s04, slides-10#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 9
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What do we do in Prepare the team model and poster?",
+    "What should we build today?",
+    "How does our model help scientists?"
+  ],
+  "ideas": [
+    {
+      "title": "Go-Cart",
+      "concept_tie_in": "Prepare for Your Event: The team will reflect on their BIOGLOW experience. The team will create a plan and practice what they will share at the festival.",
+      "materials": [
+        "Optional: Go-Cart",
+        "Optional: Grabber",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 26, 27"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "go-cart",
+        "session-10"
+      ]
+    },
+    {
+      "title": "Grabber",
+      "concept_tie_in": "Prepare for Your Event: The team will reflect on their BIOGLOW experience. The team will create a plan and practice what they will share at the festival.",
+      "materials": [
+        "Optional: Go-Cart",
+        "Optional: Grabber",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 26, 27"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "grabber",
+        "session-10"
+      ]
+    },
+    {
+      "title": "Add a moving part to your model",
+      "concept_tie_in": "Prepare for Your Event: The team will reflect on their BIOGLOW experience. The team will create a plan and practice what they will share at the festival.",
+      "materials": [
+        "Optional: Go-Cart",
+        "Optional: Grabber",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 26, 27"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "session-10",
+        "session-10"
+      ]
+    }
+  ],
+  "vocabulary_card": [],
+  "citations": [
+    "session-10",
+    "slides-10#s01",
+    "slides-10#s02",
+    "slides-10#s03",
+    "slides-10#s04",
+    "slides-10#s05",
+    "slides-10#s06",
+    "slides-10#s07",
+    "slides-10#s08",
+    "slides-10#s09",
+    "slides-10#s10",
+    "slides-10#s11",
+    "slides-10#s12",
+    "activity-10-1",
+    "activity-10-2"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 0,
+    "xl_1024_bytes": 0,
+    "total_bytes": 0,
+    "within_budget": true,
+    "part_images": []
+  }
+}

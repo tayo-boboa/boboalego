@@ -13,6 +13,25 @@ import Sessions from './screens/Sessions'
 import './styles.css'
 
 type HealthState = 'loading' | 'online' | 'offline'
+
+async function checkHealth(): Promise<HealthState> {
+  const controller = new AbortController()
+  const timer = window.setTimeout(() => controller.abort(), 1000)
+  try {
+    const response = await fetch('/api/health', {
+      signal: controller.signal,
+    })
+    if (!response.ok) {
+      return 'offline'
+    }
+    const body = (await response.json()) as { offline?: boolean }
+    return body.offline ? 'offline' : 'online'
+  } catch {
+    return 'offline'
+  } finally {
+    window.clearTimeout(timer)
+  }
+}
 type View =
   | 'loading'
   | 'entry'
@@ -60,23 +79,11 @@ function App() {
   useEffect(() => {
     let cancelled = false
 
-    fetch('/api/health')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Health check failed')
-        }
-        return response.json()
-      })
-      .then(() => {
-        if (!cancelled) {
-          setHealthState('online')
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setHealthState('offline')
-        }
-      })
+    void checkHealth().then((state) => {
+      if (!cancelled) {
+        setHealthState(state)
+      }
+    })
 
     getSession()
       .then((restored) => {
@@ -124,11 +131,16 @@ function App() {
     setView('build')
   }
 
+  function retryHealth() {
+    setHealthState('loading')
+    void checkHealth().then(setHealthState)
+  }
+
   const statusLabel =
     healthState === 'online'
       ? 'API connected'
       : healthState === 'offline'
-        ? 'API offline'
+        ? 'Offline mode'
         : 'Checking API'
 
   return (
@@ -150,6 +162,22 @@ function App() {
           {statusLabel}
         </div>
       </header>
+
+      {healthState === 'offline' ? (
+        <div className="offline-banner site-width" role="status">
+          <span>
+            Offline mode — using saved session packs. Answers come from club
+            sources only.
+          </span>
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={retryHealth}
+          >
+            Retry
+          </button>
+        </div>
+      ) : null}
 
       {view === 'loading' ? (
         <main className="site-width auth-main">

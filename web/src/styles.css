@@ -202,6 +202,29 @@ a {
   box-shadow: 0 0 0 4px rgba(182, 75, 67, 0.1);
 }
 
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--card-radius);
+  background: var(--sun-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 rgba(23, 53, 46, 0.14);
+}
+
+@media (max-width: 560px) {
+  .offline-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);

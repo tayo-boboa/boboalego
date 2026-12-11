@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-8-sprout",
+  "session": 8,
+  "mode": "sprout",
+  "title": "Team Model",
+  "content_version": "e095a45eaca2b021",
+  "profile_hash": "0a392b8430e4",
+  "generated_at": "2026-12-11T21:40:37.973455+00:00",
+  "plan": {
+    "session": 8,
+    "title": "Team Model",
+    "objective": "The team will draw their team model and label the different parts. The team will create a team model to share what they learned about biodiversity throughout the sessions.",
+    "vocabulary": [
+      {
+        "term": "Model",
+        "definition": "construction used to help represent something"
+      },
+      {
+        "term": "Design",
+        "definition": "to think up and plan out in the mind"
+      },
+      {
+        "term": "Label",
+        "definition": "to name or describe with"
+      }
+    ],
+    "materials": [
+      "Optional: Twirling Teacups",
+      "Optional: Wheels and Axles",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 22, 23"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 8 | Team Model",
+          "I can work with my team to draw our team model and label different parts.",
+          "I can work with my team to create a team model to share what we learned about biodiversity.",
+          "Students will work together to build their team model and prepare to share what they have learned with the reviewers at their festival."
+        ],
+        "audio_script": "SESSION 8 | Team Model I can work with my team to draw our team model and label different parts. I can work with my team to create a team model to share what we learned about biodiversity. Students will work together to build their team model and prepare to share what they have learned with the reviewers at their festival."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Talk to your team about what you have learned about biodiversity.",
+          "Check the required parts of the team model on the next page.",
+          "Draw your ideas for your team model below.",
+          "Label the different parts."
+        ],
+        "audio_script": "Talk to your team about what you have learned about biodiversity. Check the required parts of the team model on the next page. Draw your ideas for your team model below. Label the different parts."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Create your team model together on the Explore mat.",
+          "Talk about the different parts of your model."
+        ],
+        "audio_script": "Create your team model together on the Explore mat. Talk about the different parts of your model."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "Demonstrate the moving part of your model.",
+          "Can you point to each part of the team model and explain it?",
+          "Share Have the team share with the whole room: - Review the list of required parts and identify them on the team model. - Demonstrate and explain their team model."
+        ],
+        "audio_script": "Share what you learned. Demonstrate the moving part of your model. Can you point to each part of the team model and explain it? Share Have the team share with the whole room: - Review the list of required parts and identify them on the team model. - Demonstrate and explain their team model."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers - The team model should stay assembled for the festival. - Organize unused pieces of the SPIKE™ Essential set and Explore Set and return them to storage. You may wish to play a video or song during…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers - The team model should stay assembled for the festival. - Organize unused pieces of the SPIKE™ Essential set and Explore Set and return them to storage. You may wish to play a video or song during…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Use short sentences, one action at a time, and point to the picture.",
+      "builder": "Read the step together, name the part, and ask why it works."
+    },
+    "citations": [
+      "session-8",
+      "slides-8#s01",
+      "slides-8#s02",
+      "slides-8#s03",
+      "slides-8#s04",
+      "slides-8#s05",
+      "slides-8#s06",
+      "slides-8#s07",
+      "slides-8#s08",
+      "slides-8#s09",
+      "slides-8#s10",
+      "slides-8#s11",
+      "slides-8#s12",
+      "slides-8#s13",
+      "activity-8-1",
+      "activity-8-2"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-8-sprout",
+    "session": 8,
+    "mode": "sprout",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 8: Team Model",
+        "body": [
+          "The team will draw their team model and label the different parts. The team will create a team model to share what they learned about biodiversity throughout the sessions.",
+          "Sprout mode · 75 minutes",
+          "Materials: Optional: Twirling Teacups, Optional: Wheels and Axles, Engineering Notebook, Explore Mat"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will draw their team model and label the different parts. The team will create a team model to share what they learned about biodiversity throughout the sessions."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Model: construction used to help represent something",
+          "Design: to think up and plan out in the mind",
+          "Label: to name or describe with"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Optional: Twirling Teacups",
+          "Optional: Wheels and Axles",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 22, 23"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 8 | Team Model",
+          "I can work with my team to draw our team model and label different parts.",
+          "I can work with my team to create a team model to share what we learned about biodiversity.",
+          "Students will work together to build their team model and prepare to share what they have learned with the reviewers at their festival."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Talk to your team about what you have learned about biodiversity.",
+          "Check the required parts of the team model on the next page.",
+          "Draw your ideas for your team model below."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Create your team model together on the Explore mat.",
+          "Talk about the different parts of your model."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "Demonstrate the moving part of your model.",
+          "Can you point to each part of the team model and explain it?",
+          "Share Have the team share with the whole room: - Review the list of required parts and identify them on the team model. - Demonstrate and explain their team model."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers - The team model should stay assembled for the festival. - Organize unused pieces of the SPIKE™ Essential set and Explore Set and return them to storage. You may wish to play a video or song during…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-8, slides-8#s01, slides-8#s02, slides-8#s03, slides-8#s04, slides-8#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Model mean?",
+    "What does Design mean?",
+    "What do we do in Review the requirements for the team model?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Twirling Teacups",
+      "concept_tie_in": "Team Model: The team will draw their team model and label the different parts. The team will create a team model to share what they learned about biodiversity throughout the sessions.",
+      "materials": [
+        "Optional: Twirling Teacups",
+        "Optional: Wheels and Axles",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 22, 23"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "twirling-teacups",
+        "session-8"
+      ]
+    },
+    {
+      "title": "Wheels and Axles",
+      "concept_tie_in": "Team Model: The team will draw their team model and label the different parts. The team will create a team model to share what they learned about biodiversity throughout the sessions.",
+      "materials": [
+        "Optional: Twirling Teacups",
+        "Optional: Wheels and Axles",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 22, 23"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "wheels-and-axles",
+        "session-8"
+      ]
+    },
+    {
+      "title": "Add a moving part to your model",
+      "concept_tie_in": "Team Model: The team will draw their team model and label the different parts. The team will create a team model to share what they learned about biodiversity throughout the sessions.",
+      "materials": [
+        "Optional: Twirling Teacups",
+        "Optional: Wheels and Axles",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 22, 23"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "session-8",
+        "session-8"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Model",
+      "definition": "construction used to help represent something"
+    },
+    {
+      "term": "Design",
+      "definition": "to think up and plan out in the mind"
+    },
+    {
+      "term": "Label",
+      "definition": "to name or describe with"
+    }
+  ],
+  "citations": [
+    "session-8",
+    "slides-8#s01",
+    "slides-8#s02",
+    "slides-8#s03",
+    "slides-8#s04",
+    "slides-8#s05",
+    "slides-8#s06",
+    "slides-8#s07",
+    "slides-8#s08",
+    "slides-8#s09",
+    "slides-8#s10",
+    "slides-8#s11",
+    "slides-8#s12",
+    "slides-8#s13",
+    "activity-8-1",
+    "activity-8-2"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 0,
+    "xl_1024_bytes": 0,
+    "total_bytes": 0,
+    "within_budget": true,
+    "part_images": []
+  }
+}

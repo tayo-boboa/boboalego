@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-4-sprout",
+  "session": 4,
+  "mode": "sprout",
+  "title": "Treehouse Camp",
+  "content_version": "c436248ba5eba5bc",
+  "profile_hash": "0a392b8430e4",
+  "generated_at": "2026-12-11T21:40:37.879526+00:00",
+  "plan": {
+    "session": 4,
+    "title": "Treehouse Camp",
+    "objective": "The team will build the LEGO model from the lesson and explore motor-coding blocks. The team will discuss how scientists can observe and learn about wildlife from treehouses.",
+    "vocabulary": [
+      {
+        "term": "Motor",
+        "definition": "a device that creates movement"
+      },
+      {
+        "term": "Observe",
+        "definition": "to look closely at something"
+      },
+      {
+        "term": "Treehouse",
+        "definition": "a shelter built high up in the branches of a tree"
+      }
+    ],
+    "materials": [
+      "Treehouse Camp — Session 4 (pages 1-21)",
+      "Optional: Avoid the Edge",
+      "Optional: Big Bus",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 14, 15"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 4 | Treehouse Camp",
+          "I can work with my team to build the LEGO® model from the lesson and explore motor-coding blocks.",
+          "I can work with my team to discuss how scientists can observe and learn about wildlife from treehouses.",
+          "Students will learn about motors, build a model and write code to show how treehouses can be used to observe wildlife."
+        ],
+        "audio_script": "SESSION 4 | Treehouse Camp I can work with my team to build the LEGO® model from the lesson and explore motor-coding blocks. I can work with my team to discuss how scientists can observe and learn about wildlife from treehouses. Students will learn about motors, build a model and write code to show how treehouses can be used to observe wildlife."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Open the SPIKE app on your team’s device.",
+          "Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp",
+          "Change the program so the treehouse roof can open slowly.",
+          "Talk with your team about how this model could help a scientist in the rainforest.",
+          "Write your ideas below."
+        ],
+        "audio_script": "Open the SPIKE app on your team’s device. Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp Change the program so the treehouse roof can open slowly. Talk with your team about how this model could help a scientist in the rainforest. Write your ideas below."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Use the SPIKE Essential set to change the Treehouse Camp model so that it can blend into the rainforest.",
+          "Place the model on the Explore Mat."
+        ],
+        "audio_script": "Use the SPIKE Essential set to change the Treehouse Camp model so that it can blend into the rainforest. Place the model on the Explore Mat."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "What did you learn about motors?",
+          "What did you learn about coding",
+          "motors?"
+        ],
+        "audio_script": "Share what you learned. What did you learn about motors? What did you learn about coding motors?"
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Use short sentences, one action at a time, and point to the picture.",
+      "builder": "Read the step together, name the part, and ask why it works."
+    },
+    "citations": [
+      "session-4",
+      "slides-4#s01",
+      "slides-4#s02",
+      "slides-4#s03",
+      "slides-4#s04",
+      "slides-4#s05",
+      "slides-4#s06",
+      "slides-4#s07",
+      "slides-4#s08",
+      "slides-4#s09",
+      "slides-4#s10",
+      "slides-4#s11",
+      "slides-4#s12",
+      "slides-4#s13",
+      "activity-4-1",
+      "activity-4-2",
+      "treehouse-camp-session-4"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-4-sprout",
+    "session": 4,
+    "mode": "sprout",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 4: Treehouse Camp",
+        "body": [
+          "The team will build the LEGO model from the lesson and explore motor-coding blocks. The team will discuss how scientists can observe and learn about wildlife from treehouses.",
+          "Sprout mode · 75 minutes",
+          "Materials: Treehouse Camp — Session 4 (pages 1-21), Optional: Avoid the Edge, Optional: Big Bus, Engineering Notebook"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will build the LEGO model from the lesson and explore motor-coding blocks. The team will discuss how scientists can observe and learn about wildlife from treehouses."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Motor: a device that creates movement",
+          "Observe: to look closely at something",
+          "Treehouse: a shelter built high up in the branches of a tree"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Treehouse Camp — Session 4 (pages 1-21)",
+          "Optional: Avoid the Edge",
+          "Optional: Big Bus",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 14, 15"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 4 | Treehouse Camp",
+          "I can work with my team to build the LEGO® model from the lesson and explore motor-coding blocks.",
+          "I can work with my team to discuss how scientists can observe and learn about wildlife from treehouses.",
+          "Students will learn about motors, build a model and write code to show how treehouses can be used to observe wildlife."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Open the SPIKE app on your team’s device.",
+          "Complete Coding Lesson 2 in the FIRST LEGO League Explore Unit – Treehouse Camp",
+          "Change the program so the treehouse roof can open slowly."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Use the SPIKE Essential set to change the Treehouse Camp model so that it can blend into the rainforest.",
+          "Place the model on the Explore Mat."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "What did you learn about motors?",
+          "What did you learn about coding",
+          "motors?"
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-4, slides-4#s01, slides-4#s02, slides-4#s03, slides-4#s04, slides-4#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Motor mean?",
+    "What does Observe mean?",
+    "What do we do in In the SPIKE App, complete the Treehouse Camp lesson?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Treehouse Camp — Session 4",
+      "concept_tie_in": "Treehouse Camp: The team will build the LEGO model from the lesson and explore motor-coding blocks. The team will discuss how scientists can observe and learn about wildlife from treehouses.",
+      "materials": [
+        "Treehouse Camp — Session 4 (pages 1-21)",
+        "Optional: Avoid the Edge",
+        "Optional: Big Bus",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 14, 15"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "treehouse-camp-session-4",
+        "session-4"
+      ]
+    },
+    {
+      "title": "Avoid the Edge",
+      "concept_tie_in": "Treehouse Camp: The team will build the LEGO model from the lesson and explore motor-coding blocks. The team will discuss how scientists can observe and learn about wildlife from treehouses.",
+      "materials": [
+        "Treehouse Camp — Session 4 (pages 1-21)",
+        "Optional: Avoid the Edge",
+        "Optional: Big Bus",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 14, 15"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "avoid-the-edge",
+        "session-4"
+      ]
+    },
+    {
+      "title": "Big Bus",
+      "concept_tie_in": "Treehouse Camp: The team will build the LEGO model from the lesson and explore motor-coding blocks. The team will discuss how scientists can observe and learn about wildlife from treehouses.",
+      "materials": [
+        "Treehouse Camp — Session 4 (pages 1-21)",
+        "Optional: Avoid the Edge",
+        "Optional: Big Bus",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 14, 15"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "big-bus",
+        "session-4"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Motor",
+      "definition": "a device that creates movement"
+    },
+    {
+      "term": "Observe",
+      "definition": "to look closely at something"
+    },
+    {
+      "term": "Treehouse",
+      "definition": "a shelter built high up in the branches of a tree"
+    }
+  ],
+  "citations": [
+    "session-4",
+    "slides-4#s01",
+    "slides-4#s02",
+    "slides-4#s03",
+    "slides-4#s04",
+    "slides-4#s05",
+    "slides-4#s06",
+    "slides-4#s07",
+    "slides-4#s08",
+    "slides-4#s09",
+    "slides-4#s10",
+    "slides-4#s11",
+    "slides-4#s12",
+    "slides-4#s13",
+    "activity-4-1",
+    "activity-4-2",
+    "treehouse-camp-session-4"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 1058285,
+    "xl_1024_bytes": 0,
+    "total_bytes": 1058285,
+    "within_budget": true,
+    "part_images": [
+      {
+        "part_id": "2431",
+        "name": "Tile 1 x 4 with Groove",
+        "color": "green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211356.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3001",
+        "name": "Brick 2 x 4",
+        "color": "green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/4106356.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3004",
+        "name": "Brick 1 x 2",
+        "color": "blue",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/300423.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3673",
+        "name": "Technic Pin without Friction Ridges",
+        "color": "green",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211807.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "41539",
+        "name": "Plate 8 x 8",
+        "color": "white",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4624223.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4162",
+        "name": "Tile 1 x 8 with Groove",
+        "color": "green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4296081.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4519",
+        "name": "Technic Axle 3",
+        "color": "yellow",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6130007.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "61332",
+        "name": "Technic Pin with Friction Ridges, with Stop",
+        "color": "dark_gray",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6279875.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "93273",
+        "name": "Brick Curved 4 x 1 Double, No Studs",
+        "color": "red",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4633914.png",
+        "xl_1024": null
+      }
+    ]
+  }
+}

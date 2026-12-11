@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-1-builder",
+  "session": 1,
+  "mode": "builder",
+  "title": "Canopy Connections",
+  "content_version": "1bb0699e8d936b3f",
+  "profile_hash": "a8a73a8f345c",
+  "generated_at": "2026-12-11T21:40:37.781533+00:00",
+  "plan": {
+    "session": 1,
+    "title": "Canopy Connections",
+    "objective": "The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity. The team will build the tree model from the Explore Set.",
+    "vocabulary": [
+      {
+        "term": "Biodiversity",
+        "definition": "the many different types of plant and animal life on Earth"
+      },
+      {
+        "term": "Canopy",
+        "definition": "a giant, leafy room that covers a forest"
+      },
+      {
+        "term": "Habitat",
+        "definition": "a plant or animal's natural home"
+      }
+    ],
+    "materials": [
+      "BIOGLOW Book 1 — Tree (pages 1-64)",
+      "Optional: High-Tech Playground",
+      "Optional: Literary Randomizer",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 8, 9"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 1 | Canopy Connections",
+          "I can work with my team using discovery to explore the BIOGLOWTM theme and share what I know about biodiversity.",
+          "I can work with my team to build the tree model.",
+          "I can work with my team to share about what we built."
+        ],
+        "audio_script": "SESSION 1 | Canopy Connections I can work with my team using discovery to explore the BIOGLOWTM theme and share what I know about biodiversity. I can work with my team to build the tree model. I can work with my team to share about what we built."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing.",
+          "Share what you know about the rainforest and biodiversity with your team.",
+          "Write or draw what your team shared.",
+          "List your team goals on page 6."
+        ],
+        "audio_script": "Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and biodiversity with your team. Write or draw what your team shared. List your team goals on page 6."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Build the tree model from the Explore Set using Book 1 and Bags 1-3.",
+          "Talk to your team about the different layers of the tree you build. What animals live on the forest floor? What animals live in the canopy?"
+        ],
+        "audio_script": "Build the tree model from the Explore Set using Book 1 and Bags 1-3. Talk to your team about the different layers of the tree you build. What animals live on the forest floor? What animals live in the canopy?"
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you know about animals in rainforests with your team.",
+          "Write or draw what your team shared in your Engineering Notebook on page 8.",
+          "Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and biodiversity with…",
+          "Share what you built."
+        ],
+        "audio_script": "Share what you know about animals in rainforests with your team. Write or draw what your team shared in your Engineering Notebook on page 8. Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and biodiversity with… Share what you built."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers • Keep the tree model assembled for use in future sessions! You may wish to play a video or song during clean up time Link on GoNoodle:. https://family.gonoodle.com/activities/clean-up Link on YouTube…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers • Keep the tree model assembled for use in future sessions! You may wish to play a video or song during clean up time Link on GoNoodle:. https://family.gonoodle.com/activities/clean-up Link on YouTube…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Offer a picture and one action at a time.",
+      "builder": "Read the step, name the part or block, and ask the team to explain it."
+    },
+    "citations": [
+      "session-1",
+      "slides-1#s01",
+      "slides-1#s02",
+      "slides-1#s03",
+      "slides-1#s04",
+      "slides-1#s05",
+      "slides-1#s06",
+      "slides-1#s07",
+      "slides-1#s08",
+      "slides-1#s09",
+      "slides-1#s10",
+      "slides-1#s11",
+      "slides-1#s12",
+      "slides-1#s13",
+      "slides-1#s14",
+      "activity-1-1",
+      "activity-1-2",
+      "bioglow-book-1"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-1-builder",
+    "session": 1,
+    "mode": "builder",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 1: Canopy Connections",
+        "body": [
+          "The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity. The team will build the tree model from the Explore Set.",
+          "Builder mode · 75 minutes",
+          "Materials: BIOGLOW Book 1 — Tree (pages 1-64), Optional: High-Tech Playground, Optional: Literary Randomizer, Engineering Notebook"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity. The team will build the tree model from the Explore Set."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Biodiversity: the many different types of plant and animal life on Earth",
+          "Canopy: a giant, leafy room that covers a forest",
+          "Habitat: a plant or animal's natural home"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "BIOGLOW Book 1 — Tree (pages 1-64)",
+          "Optional: High-Tech Playground",
+          "Optional: Literary Randomizer",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 8, 9"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 1 | Canopy Connections",
+          "I can work with my team using discovery to explore the BIOGLOWTM theme and share what I know about biodiversity.",
+          "I can work with my team to build the tree model.",
+          "I can work with my team to share about what we built."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing.",
+          "Share what you know about the rainforest and biodiversity with your team.",
+          "Write or draw what your team shared.",
+          "List your team goals on page 6."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Build the tree model from the Explore Set using Book 1 and Bags 1-3.",
+          "Talk to your team about the different layers of the tree you build. What animals live on the forest floor? What animals live in the canopy?"
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you know about animals in rainforests with your team.",
+          "Write or draw what your team shared in your Engineering Notebook on page 8.",
+          "Activity 1 Tasks Look at the Explore story on page 4. Look closely at each picture and think about what the characters/animals might be thinking or doing. Share what you know about the rainforest and biodiversity with…",
+          "Share what you built."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers • Keep the tree model assembled for use in future sessions! You may wish to play a video or song during clean up time Link on GoNoodle:. https://family.gonoodle.com/activities/clean-up Link on YouTube…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-1, slides-1#s01, slides-1#s02, slides-1#s03, slides-1#s04, slides-1#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Biodiversity mean?",
+    "What does Canopy mean?",
+    "What do we do in Look at the Explore Story on page 4?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "BIOGLOW Book 1 — Tree",
+      "concept_tie_in": "Canopy Connections: The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity. The team will build the tree model from the Explore Set.",
+      "materials": [
+        "BIOGLOW Book 1 — Tree (pages 1-64)",
+        "Optional: High-Tech Playground",
+        "Optional: Literary Randomizer",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 8, 9"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "bioglow-book-1",
+        "session-1"
+      ]
+    },
+    {
+      "title": "High-Tech Playground",
+      "concept_tie_in": "Canopy Connections: The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity. The team will build the tree model from the Explore Set.",
+      "materials": [
+        "BIOGLOW Book 1 — Tree (pages 1-64)",
+        "Optional: High-Tech Playground",
+        "Optional: Literary Randomizer",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 8, 9"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "high-tech-playground",
+        "session-1"
+      ]
+    },
+    {
+      "title": "Literary Randomizer",
+      "concept_tie_in": "Canopy Connections: The team will use discovery to explore the BIOGLOW theme and share what they know about biodiversity. The team will build the tree model from the Explore Set.",
+      "materials": [
+        "BIOGLOW Book 1 — Tree (pages 1-64)",
+        "Optional: High-Tech Playground",
+        "Optional: Literary Randomizer",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 8, 9"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "literary-randomizer",
+        "session-1"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Biodiversity",
+      "definition": "the many different types of plant and animal life on Earth"
+    },
+    {
+      "term": "Canopy",
+      "definition": "a giant, leafy room that covers a forest"
+    },
+    {
+      "term": "Habitat",
+      "definition": "a plant or animal's natural home"
+    }
+  ],
+  "citations": [
+    "session-1",
+    "slides-1#s01",
+    "slides-1#s02",
+    "slides-1#s03",
+    "slides-1#s04",
+    "slides-1#s05",
+    "slides-1#s06",
+    "slides-1#s07",
+    "slides-1#s08",
+    "slides-1#s09",
+    "slides-1#s10",
+    "slides-1#s11",
+    "slides-1#s12",
+    "slides-1#s13",
+    "slides-1#s14",
+    "activity-1-1",
+    "activity-1-2",
+    "bioglow-book-1"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 7120989,
+    "xl_1024_bytes": 0,
+    "total_bytes": 7120989,
+    "within_budget": true,
+    "part_images": [
+      {
+        "part_id": "11211",
+        "name": "green 1 × 2 modified brick with side studs",
+        "color": "dark_green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6129807.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "11477",
+        "name": "dark-green small curved cover tile",
+        "color": "earth_green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6055225.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "13251",
+        "name": "dark-brown short rounded cap",
+        "color": "dark_brown",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6451126.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "13548",
+        "name": "reddish-brown short faceted corner slope",
+        "color": "reddish_brown",
+        "quantity": 7,
+        "large_512": "/media/build/parts/_large_variants/large_512/6266770.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "14395",
+        "name": "tan stepped curved arch support",
+        "color": "brick_yellow",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6075057.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "14395",
+        "name": "reddish-brown stepped curved branch support",
+        "color": "reddish_brown",
+        "quantity": 8,
+        "large_512": "/media/build/parts/_large_variants/large_512/6044725.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "15070",
+        "name": "green small modified tab/connector",
+        "color": "bright_green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6446106.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "15254",
+        "name": "reddish-brown wide arch brick",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6177998.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "18646",
+        "name": "reddish-brown semicircular studded rim plate",
+        "color": "reddish_brown",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6430291.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "18653",
+        "name": "green tall curved slope/root accent",
+        "color": "dark_green",
+        "quantity": 5,
+        "large_512": "/media/build/parts/_large_variants/large_512/6512253.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "19121",
+        "name": "reddish-brown decorative lattice/arched panel",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6431676.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "2417",
+        "name": "green large branching foliage plate",
+        "color": "bright_green",
+        "quantity": 8,
+        "large_512": "/media/build/parts/_large_variants/large_512/6266964.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "2417",
+        "name": "lime-green large branching foliage plate",
+        "color": "bright_yellowish_green",
+        "quantity": 8,
+        "large_512": "/media/build/parts/_large_variants/large_512/6328137.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "2423",
+        "name": "dark-green short branching plant sprig",
+        "color": "earth_green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6586465.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "2449",
+        "name": "reddish-brown tall tapered bark filler",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4264755.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "25269",
+        "name": "brown small tapered/curved cap",
+        "color": "reddish_brown",
+        "quantity": 5,
+        "large_512": "/media/build/parts/_large_variants/large_512/6149677.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "25269",
+        "name": "lighter brown small curved end cap",
+        "color": "medium_nougat",
+        "quantity": 5,
+        "large_512": "/media/build/parts/_large_variants/large_512/6248536.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "27925",
+        "name": "lighter brown curved smooth tile",
+        "color": "dark_orange",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/6340042.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "29119",
+        "name": "dark-brown tapered wedge, one handed orientation",
+        "color": "dark_brown",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6258950.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "29120",
+        "name": "dark-brown tapered wedge, mirrored orientation",
+        "color": "dark_brown",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6258952.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3001",
+        "name": "lighter reddish-brown 2 × 4 brick",
+        "color": "dark_orange",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6487946.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3002",
+        "name": "yellow 2 × 3 brick",
+        "color": "bright_yellow",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/300224.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3003",
+        "name": "red 2 × 2 brick",
+        "color": "bright_red",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/300321.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3003",
+        "name": "reddish-brown 2 × 2 brick",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211210.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3004",
+        "name": "dark-brown 1 × 2 brick",
+        "color": "dark_brown",
+        "quantity": 7,
+        "large_512": "/media/build/parts/_large_variants/large_512/6058257.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3004",
+        "name": "blue 1 × 2 brick",
+        "color": "bright_blue",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/300423.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3008",
+        "name": "reddish-brown long narrow brick",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4263776.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3009",
+        "name": "reddish-brown 1 × 6 brick",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211193.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "30137",
+        "name": "lighter brown rounded/log-profile brick",
+        "color": "medium_nougat",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4651232.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3021",
+        "name": "green 2 × 3 plate",
+        "color": "dark_green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/302128.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3022",
+        "name": "reddish-brown 2 × 2 plate",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4216695.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3062",
+        "name": "green 1 × 1 round brick",
+        "color": "dark_green",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/306228.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3069",
+        "name": "green 1 × 2 smooth tile",
+        "color": "dark_green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/306928.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3245",
+        "name": "black tall two-stud-wide support brick",
+        "color": "black",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/4618852.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "32952",
+        "name": "lime-green tall modified brick with two side studs",
+        "color": "bright_yellowish_green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6548899.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "33183",
+        "name": "green forked stem",
+        "color": "bright_green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/4119479.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3460",
+        "name": "dark-brown long narrow plate",
+        "color": "dark_brown",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/4519946.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "35402",
+        "name": "reddish-brown curved shell/rim segment",
+        "color": "reddish_brown",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6430292.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "35480",
+        "name": "green rounded 1 × 2 plate",
+        "color": "dark_green",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6210271.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3565",
+        "name": "dark-green long broad pointed leaf",
+        "color": "earth_green",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6510113.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3622",
+        "name": "tan 1 × 3 brick",
+        "color": "brick_yellow",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/4162465.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3623",
+        "name": "green 1 × 3 plate",
+        "color": "bright_green",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/6462578.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3623",
+        "name": "lime-green 1 × 3 plate",
+        "color": "bright_yellowish_green",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/4210210.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3666",
+        "name": "reddish-brown long narrow plate",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4221590.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3678",
+        "name": "reddish-brown tall faceted slope",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211320.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3710",
+        "name": "green 1 × 4 plate",
+        "color": "dark_green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/371028.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3795",
+        "name": "green 2 × 6 plate",
+        "color": "dark_green",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/379528.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4162",
+        "name": "green long smooth tile",
+        "color": "dark_green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4296081.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4294",
+        "name": "reddish-brown long curved root/buttress piece",
+        "color": "reddish_brown",
+        "quantity": 8,
+        "large_512": "/media/build/parts/_large_variants/large_512/6470193.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "44237",
+        "name": "dark-green 2 × 6 brick",
+        "color": "earth_green",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/6215657.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "5907",
+        "name": "reddish-brown short curved slope",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6551997.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "60373",
+        "name": "reddish-brown molded curved trunk-wall section with side ledges",
+        "color": "reddish_brown",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/6276850.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "68568",
+        "name": "reddish-brown curved studded plate",
+        "color": "reddish_brown",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/6361038.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "78594",
+        "name": "reddish-brown tall curved vertical bark column",
+        "color": "reddish_brown",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6582498.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "78666",
+        "name": "tan small curved root slope",
+        "color": "brick_yellow",
+        "quantity": 5,
+        "large_512": "/media/build/parts/_large_variants/large_512/6383295.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "87087",
+        "name": "green modified 1 × 1 brick with side stud",
+        "color": "bright_green",
+        "quantity": 5,
+        "large_512": "/media/build/parts/_large_variants/large_512/6385644.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "91405",
+        "name": "green large square studded plate",
+        "color": "dark_green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6397826.png",
+        "xl_1024": null
+      }
+    ]
+  }
+}

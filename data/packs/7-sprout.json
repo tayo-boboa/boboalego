@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-7-sprout",
+  "session": 7,
+  "mode": "sprout",
+  "title": "Dream Treehouse",
+  "content_version": "ed252a3c46cb31da",
+  "profile_hash": "0a392b8430e4",
+  "generated_at": "2026-12-11T21:40:37.936925+00:00",
+  "plan": {
+    "session": 7,
+    "title": "Dream Treehouse",
+    "objective": "The team will learn about jobs that study biodiversity. The team will design a treehouse where scientists can conduct their work.",
+    "vocabulary": [
+      {
+        "term": "Ecosystem",
+        "definition": "a community of living things, together with their environment"
+      },
+      {
+        "term": "Nature",
+        "definition": "living things in their natural state"
+      }
+    ],
+    "materials": [
+      "Treehouse Camp — Session 4 (pages 1-21)",
+      "Optional: Pulleys",
+      "Optional: The Fast Lane",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 20, 21"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 7 | Dream Treehouse",
+          "I can work with my team to learn about jobs related to biodiversity.",
+          "I can work with my team to design a treehouse where scientists can conduct their work.",
+          "Students will learn about the different jobs in biodiversity and what kind of training and tools they need. Students will build a treehouse for these scientists."
+        ],
+        "audio_script": "SESSION 7 | Dream Treehouse I can work with my team to learn about jobs related to biodiversity. I can work with my team to design a treehouse where scientists can conduct their work. Students will learn about the different jobs in biodiversity and what kind of training and tools they need. Students will build a treehouse for these scientists."
+      },
+      {
+        "phase": "activity",
+        "minutes": 17,
+        "steps": [
+          "Read about the jobs on page 5, 28 and 29.",
+          "Design a treehouse where a wildlife biologist can safely watch animals.",
+          "Choose an animal to study.",
+          "What tools does the scientist need?",
+          "Write or draw your ideas below.",
+          "Use the prototyping pieces to build the treehouse your team designed."
+        ],
+        "audio_script": "Read about the jobs on page 5, 28 and 29. Design a treehouse where a wildlife biologist can safely watch animals. Choose an animal to study. What tools does the scientist need? Write or draw your ideas below. Use the prototyping pieces to build the treehouse your team designed."
+      },
+      {
+        "phase": "activity",
+        "minutes": 17,
+        "steps": [
+          "Talk about the tools you learned used to study animals.",
+          "Record your ideas below.",
+          "Use the prototyping pieces to build a tool or technology for the treehouse."
+        ],
+        "audio_script": "Talk about the tools you learned used to study animals. Record your ideas below. Use the prototyping pieces to build a tool or technology for the treehouse."
+      },
+      {
+        "phase": "challenge",
+        "minutes": 16,
+        "steps": [
+          "Add a plant scientist or botanist to the treehouse.",
+          "Change the treehouse so that it has tools to study plants.",
+          "Share what you built with your team."
+        ],
+        "audio_script": "Add a plant scientist or botanist to the treehouse. Change the treehouse so that it has tools to study plants. Share what you built with your team."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "What did you learn about biodiversity jobs?",
+          "What jobs and technology are used to study biodiversity in the rainforest?",
+          "Share Have the team share with the whole room: - Share what they learned about the jobs in their Engineering Notebook. - Talk about the jobs and technology used to study biodiversity."
+        ],
+        "audio_script": "Share what you learned. What did you learn about biodiversity jobs? What jobs and technology are used to study biodiversity in the rainforest? Share Have the team share with the whole room: - Share what they learned about the jobs in their Engineering Notebook. - Talk about the jobs and technology used to study biodiversity."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers Everything built in this session should be taken apart and returned to storage. Store the SPIKE™ Essential set and the Explore Set separately. You may wish to play a video or song during clean up time…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers Everything built in this session should be taken apart and returned to storage. Store the SPIKE™ Essential set and the Explore Set separately. You may wish to play a video or song during clean up time…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Use short sentences, one action at a time, and point to the picture.",
+      "builder": "Read the step together, name the part, and ask why it works."
+    },
+    "citations": [
+      "session-7",
+      "slides-7#s01",
+      "slides-7#s02",
+      "slides-7#s03",
+      "slides-7#s04",
+      "slides-7#s05",
+      "slides-7#s06",
+      "slides-7#s07",
+      "slides-7#s08",
+      "slides-7#s09",
+      "slides-7#s10",
+      "slides-7#s11",
+      "slides-7#s12",
+      "slides-7#s13",
+      "slides-7#s14",
+      "slides-7#s15",
+      "slides-7#s16",
+      "slides-7#s17",
+      "slides-7#s18",
+      "activity-7-1",
+      "activity-7-2",
+      "activity-7-3",
+      "treehouse-camp-session-4"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-7-sprout",
+    "session": 7,
+    "mode": "sprout",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 7: Dream Treehouse",
+        "body": [
+          "The team will learn about jobs that study biodiversity. The team will design a treehouse where scientists can conduct their work.",
+          "Sprout mode · 75 minutes",
+          "Materials: Treehouse Camp — Session 4 (pages 1-21), Optional: Pulleys, Optional: The Fast Lane, Engineering Notebook"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will learn about jobs that study biodiversity. The team will design a treehouse where scientists can conduct their work."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Ecosystem: a community of living things, together with their environment",
+          "Nature: living things in their natural state"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Treehouse Camp — Session 4 (pages 1-21)",
+          "Optional: Pulleys",
+          "Optional: The Fast Lane",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 20, 21"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 7 | Dream Treehouse",
+          "I can work with my team to learn about jobs related to biodiversity.",
+          "I can work with my team to design a treehouse where scientists can conduct their work.",
+          "Students will learn about the different jobs in biodiversity and what kind of training and tools they need. Students will build a treehouse for these scientists."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Read about the jobs on page 5, 28 and 29.",
+          "Design a treehouse where a wildlife biologist can safely watch animals.",
+          "Choose an animal to study."
+        ],
+        "minutes": 17,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Talk about the tools you learned used to study animals.",
+          "Record your ideas below.",
+          "Use the prototyping pieces to build a tool or technology for the treehouse."
+        ],
+        "minutes": 17,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "challenge",
+        "title": "Challenge",
+        "body": [
+          "Add a plant scientist or botanist to the treehouse.",
+          "Change the treehouse so that it has tools to study plants.",
+          "Share what you built with your team."
+        ],
+        "minutes": 16,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "What did you learn about biodiversity jobs?",
+          "What jobs and technology are used to study biodiversity in the rainforest?",
+          "Share Have the team share with the whole room: - Share what they learned about the jobs in their Engineering Notebook. - Talk about the jobs and technology used to study biodiversity."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers Everything built in this session should be taken apart and returned to storage. Store the SPIKE™ Essential set and the Explore Set separately. You may wish to play a video or song during clean up time…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 10
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-7, slides-7#s01, slides-7#s02, slides-7#s03, slides-7#s04, slides-7#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 11
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Ecosystem mean?",
+    "What does Nature mean?",
+    "What do we do in Explore the biodiversity jobs on pages 5, 28, and 29?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Treehouse Camp — Session 4",
+      "concept_tie_in": "Dream Treehouse: The team will learn about jobs that study biodiversity. The team will design a treehouse where scientists can conduct their work.",
+      "materials": [
+        "Treehouse Camp — Session 4 (pages 1-21)",
+        "Optional: Pulleys",
+        "Optional: The Fast Lane",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 20, 21"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "treehouse-camp-session-4",
+        "session-7"
+      ]
+    },
+    {
+      "title": "Pulleys",
+      "concept_tie_in": "Dream Treehouse: The team will learn about jobs that study biodiversity. The team will design a treehouse where scientists can conduct their work.",
+      "materials": [
+        "Treehouse Camp — Session 4 (pages 1-21)",
+        "Optional: Pulleys",
+        "Optional: The Fast Lane",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 20, 21"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "pulleys",
+        "session-7"
+      ]
+    },
+    {
+      "title": "The Fast Lane",
+      "concept_tie_in": "Dream Treehouse: The team will learn about jobs that study biodiversity. The team will design a treehouse where scientists can conduct their work.",
+      "materials": [
+        "Treehouse Camp — Session 4 (pages 1-21)",
+        "Optional: Pulleys",
+        "Optional: The Fast Lane",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 20, 21"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "fast-lane",
+        "session-7"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Ecosystem",
+      "definition": "a community of living things, together with their environment"
+    },
+    {
+      "term": "Nature",
+      "definition": "living things in their natural state"
+    }
+  ],
+  "citations": [
+    "session-7",
+    "slides-7#s01",
+    "slides-7#s02",
+    "slides-7#s03",
+    "slides-7#s04",
+    "slides-7#s05",
+    "slides-7#s06",
+    "slides-7#s07",
+    "slides-7#s08",
+    "slides-7#s09",
+    "slides-7#s10",
+    "slides-7#s11",
+    "slides-7#s12",
+    "slides-7#s13",
+    "slides-7#s14",
+    "slides-7#s15",
+    "slides-7#s16",
+    "slides-7#s17",
+    "slides-7#s18",
+    "activity-7-1",
+    "activity-7-2",
+    "activity-7-3",
+    "treehouse-camp-session-4"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 1058285,
+    "xl_1024_bytes": 0,
+    "total_bytes": 1058285,
+    "within_budget": true,
+    "part_images": [
+      {
+        "part_id": "2431",
+        "name": "Tile 1 x 4 with Groove",
+        "color": "green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211356.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3001",
+        "name": "Brick 2 x 4",
+        "color": "green",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/4106356.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3004",
+        "name": "Brick 1 x 2",
+        "color": "blue",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/300423.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3673",
+        "name": "Technic Pin without Friction Ridges",
+        "color": "green",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211807.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "41539",
+        "name": "Plate 8 x 8",
+        "color": "white",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4624223.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4162",
+        "name": "Tile 1 x 8 with Groove",
+        "color": "green",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4296081.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4519",
+        "name": "Technic Axle 3",
+        "color": "yellow",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/6130007.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "61332",
+        "name": "Technic Pin with Friction Ridges, with Stop",
+        "color": "dark_gray",
+        "quantity": 3,
+        "large_512": "/media/build/parts/_large_variants/large_512/6279875.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "93273",
+        "name": "Brick Curved 4 x 1 Double, No Studs",
+        "color": "red",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4633914.png",
+        "xl_1024": null
+      }
+    ]
+  }
+}

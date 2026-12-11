@@ -57,6 +57,13 @@ def _env_float(key: str, default: float) -> float:
     return float(raw)
 
 
+def _env_bool(key: str, default: bool) -> bool:
+    raw = os.environ.get(key)
+    if raw is None or raw.strip() == "":
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class Settings:
     root: Path
@@ -75,6 +82,7 @@ class Settings:
     openrouter_api_key: str | None
     monthly_cap_usd: float
     chat_retention_days: int
+    offline: bool = False
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -102,6 +110,7 @@ class Settings:
             openrouter_api_key=os.environ.get("OPENROUTER_API_KEY") or None,
             monthly_cap_usd=_env_float("BIOGLOW_MONTHLY_CAP_USD", 15.0),
             chat_retention_days=_env_int("BIOGLOW_CHAT_RETENTION_DAYS", 30),
+            offline=_env_bool("BIOGLOW_OFFLINE", False),
         )
 
     def ensure_dirs(self) -> None:

@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-2-sprout",
+  "session": 2,
+  "mode": "sprout",
+  "title": "Creature Creators",
+  "content_version": "3b89250006e01f2e",
+  "profile_hash": "0a392b8430e4",
+  "generated_at": "2026-12-11T21:40:37.812895+00:00",
+  "plan": {
+    "session": 2,
+    "title": "Creature Creators",
+    "objective": "The team will build the animals from the Explore set. The team will create new animals.",
+    "vocabulary": [
+      {
+        "term": "Camouflage",
+        "definition": "a special way that animals use their colors, patterns, or body shapes to blend right into their surroundings"
+      },
+      {
+        "term": "Behaviors",
+        "definition": "the way an animal or plant acts or behaves"
+      }
+    ],
+    "materials": [
+      "Black and White Flying Creature (pages 3-6)",
+      "Colorful Flying Creature (pages 6-9)",
+      "Amphibious Creature (pages 9-12)",
+      "Optional: Winning Goal",
+      "Optional: Big Little Helper",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 7, 10, 11"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 2 | Creature Creators",
+          "I can work with my team to build the animals from the Explore Set.",
+          "I can work with my team to create new animals.",
+          "Students will build the different animal models and learn about their different body parts and where they live in the rainforest."
+        ],
+        "audio_script": "SESSION 2 | Creature Creators I can work with my team to build the animals from the Explore Set. I can work with my team to create new animals. Students will build the different animal models and learn about their different body parts and where they live in the rainforest."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Use book 2 and bags 4-6 to build the animals in the Explore Set.",
+          "Talk to your team about the animals you built.",
+          "Can you describe them?",
+          "What makes them different from each other?",
+          "Talk to your team about where these animals live in the rainforest.",
+          "Label the parts of the animals below in your Engineering Notebook."
+        ],
+        "audio_script": "Use book 2 and bags 4-6 to build the animals in the Explore Set. Talk to your team about the animals you built. Can you describe them? What makes them different from each other? Talk to your team about where these animals live in the rainforest. Label the parts of the animals below in your Engineering Notebook."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Place the Explore mat on a flat surface.",
+          "Look at the mat and decide with your team where each of the animals might live.",
+          "Tell a story with your team about one of the animals."
+        ],
+        "audio_script": "Place the Explore mat on a flat surface. Look at the mat and decide with your team where each of the animals might live. Tell a story with your team about one of the animals."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "What was different about each animal?",
+          "Why do they live in different places?",
+          "Share Have the team share with the whole room: Talk about the animals. Share what they learned the different parts of animals and where they live in their Engineering Notebooks."
+        ],
+        "audio_script": "Share what you learned. What was different about each animal? Why do they live in different places? Share Have the team share with the whole room: Talk about the animals. Share what they learned the different parts of animals and where they live in their Engineering Notebooks."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers • Fold the mat and store it to keep it from being damaged. • The animal models can be restored to their original design or kept in their new form Charge your LEGO Education set for the next session…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers • Fold the mat and store it to keep it from being damaged. • The animal models can be restored to their original design or kept in their new form Charge your LEGO Education set for the next session…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Use short sentences, one action at a time, and point to the picture.",
+      "builder": "Read the step together, name the part, and ask why it works."
+    },
+    "citations": [
+      "session-2",
+      "slides-2#s01",
+      "slides-2#s02",
+      "slides-2#s03",
+      "slides-2#s04",
+      "slides-2#s05",
+      "slides-2#s06",
+      "slides-2#s07",
+      "slides-2#s08",
+      "slides-2#s09",
+      "slides-2#s10",
+      "slides-2#s11",
+      "slides-2#s12",
+      "slides-2#s13",
+      "slides-2#s14",
+      "activity-2-1",
+      "activity-2-2",
+      "book2:black-and-white-flying-creature",
+      "book2:colorful-flying-creature",
+      "book2:amphibious-creature"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-2-sprout",
+    "session": 2,
+    "mode": "sprout",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 2: Creature Creators",
+        "body": [
+          "The team will build the animals from the Explore set. The team will create new animals.",
+          "Sprout mode · 75 minutes",
+          "Materials: Black and White Flying Creature (pages 3-6), Colorful Flying Creature (pages 6-9), Amphibious Creature (pages 9-12), Optional: Winning Goal"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will build the animals from the Explore set. The team will create new animals."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Camouflage: a special way that animals use their colors, patterns, or body shapes to blend right into their surroundings",
+          "Behaviors: the way an animal or plant acts or behaves"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Black and White Flying Creature (pages 3-6)",
+          "Colorful Flying Creature (pages 6-9)",
+          "Amphibious Creature (pages 9-12)",
+          "Optional: Winning Goal",
+          "Optional: Big Little Helper",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 7, 10, 11"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 2 | Creature Creators",
+          "I can work with my team to build the animals from the Explore Set.",
+          "I can work with my team to create new animals.",
+          "Students will build the different animal models and learn about their different body parts and where they live in the rainforest."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Use book 2 and bags 4-6 to build the animals in the Explore Set.",
+          "Talk to your team about the animals you built.",
+          "Can you describe them?"
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Place the Explore mat on a flat surface.",
+          "Look at the mat and decide with your team where each of the animals might live.",
+          "Tell a story with your team about one of the animals."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "What was different about each animal?",
+          "Why do they live in different places?",
+          "Share Have the team share with the whole room: Talk about the animals. Share what they learned the different parts of animals and where they live in their Engineering Notebooks."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers • Fold the mat and store it to keep it from being damaged. • The animal models can be restored to their original design or kept in their new form Charge your LEGO Education set for the next session…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-2, slides-2#s01, slides-2#s02, slides-2#s03, slides-2#s04, slides-2#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Camouflage mean?",
+    "What does Behaviors mean?",
+    "What do we do in Divide up into groups of two. Using Bags 4-6 and Book 2, build the animals?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Black and White Flying Creature",
+      "concept_tie_in": "Creature Creators: The team will build the animals from the Explore set. The team will create new animals.",
+      "materials": [
+        "Black and White Flying Creature (pages 3-6)",
+        "Colorful Flying Creature (pages 6-9)",
+        "Amphibious Creature (pages 9-12)",
+        "Optional: Winning Goal",
+        "Optional: Big Little Helper",
+        "Engineering Notebook"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "book2:black-and-white-flying-creature",
+        "session-2"
+      ]
+    },
+    {
+      "title": "Colorful Flying Creature",
+      "concept_tie_in": "Creature Creators: The team will build the animals from the Explore set. The team will create new animals.",
+      "materials": [
+        "Black and White Flying Creature (pages 3-6)",
+        "Colorful Flying Creature (pages 6-9)",
+        "Amphibious Creature (pages 9-12)",
+        "Optional: Winning Goal",
+        "Optional: Big Little Helper",
+        "Engineering Notebook"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "book2:colorful-flying-creature",
+        "session-2"
+      ]
+    },
+    {
+      "title": "Amphibious Creature",
+      "concept_tie_in": "Creature Creators: The team will build the animals from the Explore set. The team will create new animals.",
+      "materials": [
+        "Black and White Flying Creature (pages 3-6)",
+        "Colorful Flying Creature (pages 6-9)",
+        "Amphibious Creature (pages 9-12)",
+        "Optional: Winning Goal",
+        "Optional: Big Little Helper",
+        "Engineering Notebook"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "easy",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "book2:amphibious-creature",
+        "session-2"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Camouflage",
+      "definition": "a special way that animals use their colors, patterns, or body shapes to blend right into their surroundings"
+    },
+    {
+      "term": "Behaviors",
+      "definition": "the way an animal or plant acts or behaves"
+    }
+  ],
+  "citations": [
+    "session-2",
+    "slides-2#s01",
+    "slides-2#s02",
+    "slides-2#s03",
+    "slides-2#s04",
+    "slides-2#s05",
+    "slides-2#s06",
+    "slides-2#s07",
+    "slides-2#s08",
+    "slides-2#s09",
+    "slides-2#s10",
+    "slides-2#s11",
+    "slides-2#s12",
+    "slides-2#s13",
+    "slides-2#s14",
+    "activity-2-1",
+    "activity-2-2",
+    "book2:black-and-white-flying-creature",
+    "book2:colorful-flying-creature",
+    "book2:amphibious-creature"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 0,
+    "xl_1024_bytes": 0,
+    "total_bytes": 0,
+    "within_budget": true,
+    "part_images": []
+  }
+}

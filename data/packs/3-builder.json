@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-3-builder",
+  "session": 3,
+  "mode": "builder",
+  "title": "Animal Alarm",
+  "content_version": "4800818880b0b4a8",
+  "profile_hash": "a8a73a8f345c",
+  "generated_at": "2026-12-11T21:40:37.851984+00:00",
+  "plan": {
+    "session": 3,
+    "title": "Animal Alarm",
+    "objective": "The team will build the LEGO model from the lesson and explore sensor blocks. The team will learn about how biologists detect animals in the rainforest.",
+    "vocabulary": [
+      {
+        "term": "Detect",
+        "definition": "to notice, discover, or find something that is hidden or hard to see"
+      },
+      {
+        "term": "Program",
+        "definition": "to direct the thinking or behavior of"
+      },
+      {
+        "term": "Sensor",
+        "definition": "a special tool or device that detects changes like light, temperature, or movement"
+      }
+    ],
+    "materials": [
+      "Animal Alarm — Session 3 (pages 1-28)",
+      "Optional: Good Morning Machine",
+      "Optional: Gravity Car Derby",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 12, 13"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 3 | Animal Alarm",
+          "I can work with my team to build the LEGO® model from the lesson and explore sensor blocks.",
+          "I can work with my team to learn about how biologists detect animals in the rainforest.",
+          "Students will build a model that could be used by biologists to detect animals in the rainforest and write code to test it."
+        ],
+        "audio_script": "SESSION 3 | Animal Alarm I can work with my team to build the LEGO® model from the lesson and explore sensor blocks. I can work with my team to learn about how biologists detect animals in the rainforest. Students will build a model that could be used by biologists to detect animals in the rainforest and write code to test it."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Open the SPIKE App on your team’s device.",
+          "Complete Coding Lesson 1 in the FIRST®LEGO® League Explore Unit – Animal Alarm.",
+          "Change the program so the color changes when one of the animals from the Explore Set moves in front of the sensor.",
+          "Write your ideas below."
+        ],
+        "audio_script": "Open the SPIKE App on your team’s device. Complete Coding Lesson 1 in the FIRST®LEGO® League Explore Unit – Animal Alarm. Change the program so the color changes when one of the animals from the Explore Set moves in front of the sensor. Write your ideas below."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Try the other sound blocks for the Animal Alarm.",
+          "Record a new animal sound using the microphone icon",
+          "Change the program so our new sound plays when the animals moves by the sensor."
+        ],
+        "audio_script": "Try the other sound blocks for the Animal Alarm. Record a new animal sound using the microphone icon Change the program so our new sound plays when the animals moves by the sensor."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "Share what you learned.",
+          "What coding blocks did you learn?",
+          "What sounds do these animals make?",
+          "Share Have the team share with the whole room: Share the motor-coding skills they learned. Talk about the sounds each animals makes."
+        ],
+        "audio_script": "Share what you learned. What coding blocks did you learn? What sounds do these animals make? Share Have the team share with the whole room: Share the motor-coding skills they learned. Talk about the sounds each animals makes."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Offer a picture and one action at a time.",
+      "builder": "Read the step, name the part or block, and ask the team to explain it."
+    },
+    "citations": [
+      "session-3",
+      "slides-3#s01",
+      "slides-3#s02",
+      "slides-3#s03",
+      "slides-3#s04",
+      "slides-3#s05",
+      "slides-3#s06",
+      "slides-3#s07",
+      "slides-3#s08",
+      "slides-3#s09",
+      "slides-3#s10",
+      "slides-3#s11",
+      "slides-3#s12",
+      "slides-3#s13",
+      "activity-3-1",
+      "activity-3-2",
+      "animal-alarm-session-3"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-3-builder",
+    "session": 3,
+    "mode": "builder",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 3: Animal Alarm",
+        "body": [
+          "The team will build the LEGO model from the lesson and explore sensor blocks. The team will learn about how biologists detect animals in the rainforest.",
+          "Builder mode · 75 minutes",
+          "Materials: Animal Alarm — Session 3 (pages 1-28), Optional: Good Morning Machine, Optional: Gravity Car Derby, Engineering Notebook"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will build the LEGO model from the lesson and explore sensor blocks. The team will learn about how biologists detect animals in the rainforest."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Detect: to notice, discover, or find something that is hidden or hard to see",
+          "Program: to direct the thinking or behavior of",
+          "Sensor: a special tool or device that detects changes like light, temperature, or movement"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Animal Alarm — Session 3 (pages 1-28)",
+          "Optional: Good Morning Machine",
+          "Optional: Gravity Car Derby",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 12, 13"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 3 | Animal Alarm",
+          "I can work with my team to build the LEGO® model from the lesson and explore sensor blocks.",
+          "I can work with my team to learn about how biologists detect animals in the rainforest.",
+          "Students will build a model that could be used by biologists to detect animals in the rainforest and write code to test it."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Open the SPIKE App on your team’s device.",
+          "Complete Coding Lesson 1 in the FIRST®LEGO® League Explore Unit – Animal Alarm.",
+          "Change the program so the color changes when one of the animals from the Explore Set moves in front of the sensor.",
+          "Write your ideas below."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Try the other sound blocks for the Animal Alarm.",
+          "Record a new animal sound using the microphone icon",
+          "Change the program so our new sound plays when the animals moves by the sensor."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "Share what you learned.",
+          "What coding blocks did you learn?",
+          "What sounds do these animals make?",
+          "Share Have the team share with the whole room: Share the motor-coding skills they learned. Talk about the sounds each animals makes."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers - Everything built in this session should be taken apart and returned to storage. - Make sure to charge your LEGO Education set for the next session. You may wish to play a video or song during clean…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-3, slides-3#s01, slides-3#s02, slides-3#s03, slides-3#s04, slides-3#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Detect mean?",
+    "What does Program mean?",
+    "What do we do in In the SPIKE App, complete the Animal Alarm lesson?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Animal Alarm — Session 3",
+      "concept_tie_in": "Animal Alarm: The team will build the LEGO model from the lesson and explore sensor blocks. The team will learn about how biologists detect animals in the rainforest.",
+      "materials": [
+        "Animal Alarm — Session 3 (pages 1-28)",
+        "Optional: Good Morning Machine",
+        "Optional: Gravity Car Derby",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 12, 13"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "guide",
+      "citations": [
+        "animal-alarm-session-3",
+        "session-3"
+      ]
+    },
+    {
+      "title": "Good Morning Machine",
+      "concept_tie_in": "Animal Alarm: The team will build the LEGO model from the lesson and explore sensor blocks. The team will learn about how biologists detect animals in the rainforest.",
+      "materials": [
+        "Animal Alarm — Session 3 (pages 1-28)",
+        "Optional: Good Morning Machine",
+        "Optional: Gravity Car Derby",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 12, 13"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "good-morning-machine",
+        "session-3"
+      ]
+    },
+    {
+      "title": "Gravity Car Derby",
+      "concept_tie_in": "Animal Alarm: The team will build the LEGO model from the lesson and explore sensor blocks. The team will learn about how biologists detect animals in the rainforest.",
+      "materials": [
+        "Animal Alarm — Session 3 (pages 1-28)",
+        "Optional: Good Morning Machine",
+        "Optional: Gravity Car Derby",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 12, 13"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "gravity-car-derby",
+        "session-3"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Detect",
+      "definition": "to notice, discover, or find something that is hidden or hard to see"
+    },
+    {
+      "term": "Program",
+      "definition": "to direct the thinking or behavior of"
+    },
+    {
+      "term": "Sensor",
+      "definition": "a special tool or device that detects changes like light, temperature, or movement"
+    }
+  ],
+  "citations": [
+    "session-3",
+    "slides-3#s01",
+    "slides-3#s02",
+    "slides-3#s03",
+    "slides-3#s04",
+    "slides-3#s05",
+    "slides-3#s06",
+    "slides-3#s07",
+    "slides-3#s08",
+    "slides-3#s09",
+    "slides-3#s10",
+    "slides-3#s11",
+    "slides-3#s12",
+    "slides-3#s13",
+    "activity-3-1",
+    "activity-3-2",
+    "animal-alarm-session-3"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 1136206,
+    "xl_1024_bytes": 0,
+    "total_bytes": 1136206,
+    "within_budget": true,
+    "part_images": [
+      {
+        "part_id": "3001",
+        "name": "Brick 2 x 4",
+        "color": "magenta",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/4106356.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3004",
+        "name": "Brick 1 x 2",
+        "color": "blue",
+        "quantity": 1,
+        "large_512": "/media/build/parts/_large_variants/large_512/300423.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3673",
+        "name": "Technic Pin without Friction Ridges",
+        "color": "green",
+        "quantity": 8,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211807.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "3700",
+        "name": "Technic Brick 1 x 2 [1 Pin Hole]",
+        "color": "yellow",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4211252.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "41539",
+        "name": "Plate 8 x 8",
+        "color": "white",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4624223.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "4286",
+        "name": "Brick Sloped 33 3 x 1",
+        "color": "blue",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/4107637.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "61332",
+        "name": "Technic Pin with Friction Ridges, with Stop",
+        "color": "dark_gray",
+        "quantity": 2,
+        "large_512": "/media/build/parts/_large_variants/large_512/6279875.png",
+        "xl_1024": null
+      },
+      {
+        "part_id": "93273",
+        "name": "Brick Curved 4 x 1 Double, No Studs",
+        "color": "red",
+        "quantity": 4,
+        "large_512": "/media/build/parts/_large_variants/large_512/4633914.png",
+        "xl_1024": null
+      }
+    ]
+  }
+}

@@ -34,7 +34,7 @@ export default function Entry({ healthState, onSession }: EntryProps) {
     healthState === 'online'
       ? 'API connected'
       : healthState === 'offline'
-        ? 'API offline'
+        ? 'Offline mode'
         : 'Checking API'
 
   async function submit(visitor: boolean) {

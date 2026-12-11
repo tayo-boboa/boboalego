@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "session-9-builder",
+  "session": 9,
+  "mode": "builder",
+  "title": "Team Poster",
+  "content_version": "8b7468fd44fb25f4",
+  "profile_hash": "a8a73a8f345c",
+  "generated_at": "2026-12-11T21:40:37.988485+00:00",
+  "plan": {
+    "session": 9,
+    "title": "Team Poster",
+    "objective": "The team will create a plan for what they will include on their team poster. The team will design and create their team poster.",
+    "vocabulary": [
+      {
+        "term": "Draft",
+        "definition": "to put into written form"
+      },
+      {
+        "term": "Team Journey",
+        "definition": "experience through FIRST LEGO League Explore"
+      }
+    ],
+    "materials": [
+      "Optional: Cooling Fan",
+      "Optional: Crazy Floors",
+      "Engineering Notebook",
+      "Explore Mat",
+      "Engineering Notebook pages 24, 25"
+    ],
+    "timeline": [
+      {
+        "phase": "intro",
+        "minutes": 10,
+        "steps": [
+          "SESSION 9 | Team Poster",
+          "I can work with my team to create a plan for what they will include on their team poster.",
+          "I can work with my team to design and create their team poster.",
+          "I can work with my team to practice presenting their poster."
+        ],
+        "audio_script": "SESSION 9 | Team Poster I can work with my team to create a plan for what they will include on their team poster. I can work with my team to design and create their team poster. I can work with my team to practice presenting their poster."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Talk to your team about what you will include on your team poster.",
+          "Use the next page to draft your ideas."
+        ],
+        "audio_script": "Talk to your team about what you will include on your team poster. Use the next page to draft your ideas."
+      },
+      {
+        "phase": "activity",
+        "minutes": 25,
+        "steps": [
+          "Decide how your team will create the poster and determine what supplies you will need.",
+          "Gather your poster board and supplies.",
+          "Create your team poster. The whole team should help create it."
+        ],
+        "audio_script": "Decide how your team will create the poster and determine what supplies you will need. Gather your poster board and supplies. Create your team poster. The whole team should help create it."
+      },
+      {
+        "phase": "share",
+        "minutes": 10,
+        "steps": [
+          "What did you learn that you want to share?",
+          "Think about your team’s journey.",
+          "Write or draw your ideas on page 25 of your Engineering Notebook.",
+          "Talk with your team about what to include on your poster."
+        ],
+        "audio_script": "What did you learn that you want to share? Think about your team’s journey. Write or draw your ideas on page 25 of your Engineering Notebook. Talk with your team about what to include on your poster."
+      },
+      {
+        "phase": "cleanup",
+        "minutes": 5,
+        "steps": [
+          "Clean Up",
+          "Cleanup Pointers Find a safe place to store the poster. You may need extra time at the end of each session to clean up the art supplies. You may wish to play a video or song during clean up time Link on GoNoodle…"
+        ],
+        "audio_script": "Clean Up Cleanup Pointers Find a safe place to store the poster. You may need extra time at the end of each session to clean up the art supplies. You may wish to play a video or song during clean up time Link on GoNoodle…"
+      }
+    ],
+    "differentiation": {
+      "sprout": "Offer a picture and one action at a time.",
+      "builder": "Read the step, name the part or block, and ask the team to explain it."
+    },
+    "citations": [
+      "session-9",
+      "slides-9#s01",
+      "slides-9#s02",
+      "slides-9#s03",
+      "slides-9#s04",
+      "slides-9#s05",
+      "slides-9#s06",
+      "slides-9#s07",
+      "slides-9#s08",
+      "slides-9#s09",
+      "slides-9#s10",
+      "slides-9#s11",
+      "slides-9#s12",
+      "activity-9-1",
+      "activity-9-2"
+    ]
+  },
+  "deck": {
+    "deck_id": "session-9-builder",
+    "session": 9,
+    "mode": "builder",
+    "total_minutes": 75,
+    "slides": [
+      {
+        "kind": "title",
+        "title": "Session 9: Team Poster",
+        "body": [
+          "The team will create a plan for what they will include on their team poster. The team will design and create their team poster.",
+          "Builder mode · 75 minutes",
+          "Materials: Optional: Cooling Fan, Optional: Crazy Floors, Engineering Notebook, Explore Mat"
+        ],
+        "minutes": null,
+        "audience": "all",
+        "number": 1
+      },
+      {
+        "kind": "objective",
+        "title": "Today's goal",
+        "body": [
+          "The team will create a plan for what they will include on their team poster. The team will design and create their team poster."
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 2
+      },
+      {
+        "kind": "vocabulary",
+        "title": "Words to know",
+        "body": [
+          "Draft: to put into written form",
+          "Team Journey: experience through FIRST LEGO League Explore"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 3
+      },
+      {
+        "kind": "materials",
+        "title": "Materials",
+        "body": [
+          "Optional: Cooling Fan",
+          "Optional: Crazy Floors",
+          "Engineering Notebook",
+          "Explore Mat",
+          "Engineering Notebook pages 24, 25"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 4
+      },
+      {
+        "kind": "intro",
+        "title": "Welcome and warm-up",
+        "body": [
+          "SESSION 9 | Team Poster",
+          "I can work with my team to create a plan for what they will include on their team poster.",
+          "I can work with my team to design and create their team poster.",
+          "I can work with my team to practice presenting their poster."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 5
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 1",
+        "body": [
+          "Talk to your team about what you will include on your team poster.",
+          "Use the next page to draft your ideas."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 6
+      },
+      {
+        "kind": "activity",
+        "title": "Activity 2",
+        "body": [
+          "Decide how your team will create the poster and determine what supplies you will need.",
+          "Gather your poster board and supplies.",
+          "Create your team poster. The whole team should help create it."
+        ],
+        "minutes": 25,
+        "audience": "all",
+        "number": 7
+      },
+      {
+        "kind": "share",
+        "title": "Share and reflect",
+        "body": [
+          "What did you learn that you want to share?",
+          "Think about your team’s journey.",
+          "Write or draw your ideas on page 25 of your Engineering Notebook.",
+          "Talk with your team about what to include on your poster."
+        ],
+        "minutes": 10,
+        "audience": "all",
+        "number": 8
+      },
+      {
+        "kind": "cleanup",
+        "title": "Clean up",
+        "body": [
+          "Clean Up",
+          "Cleanup Pointers Find a safe place to store the poster. You may need extra time at the end of each session to clean up the art supplies. You may wish to play a video or song during clean up time Link on GoNoodle…"
+        ],
+        "minutes": 5,
+        "audience": "all",
+        "number": 9
+      },
+      {
+        "kind": "coach_note",
+        "title": "Coach note",
+        "body": [
+          "Total: 75 minutes",
+          "Citations: session-9, slides-9#s01, slides-9#s02, slides-9#s03, slides-9#s04, slides-9#s05"
+        ],
+        "minutes": null,
+        "audience": "coach",
+        "number": 10
+      }
+    ]
+  },
+  "suggested_questions": [
+    "What does Draft mean?",
+    "What does Team Journey mean?",
+    "What do we do in What did you learn that you want to share?",
+    "What should we build today?"
+  ],
+  "ideas": [
+    {
+      "title": "Cooling Fan",
+      "concept_tie_in": "Team Poster: The team will create a plan for what they will include on their team poster. The team will design and create their team poster.",
+      "materials": [
+        "Optional: Cooling Fan",
+        "Optional: Crazy Floors",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 24, 25"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "cooling-fan",
+        "session-9"
+      ]
+    },
+    {
+      "title": "Crazy Floors",
+      "concept_tie_in": "Team Poster: The team will create a plan for what they will include on their team poster. The team will design and create their team poster.",
+      "materials": [
+        "Optional: Cooling Fan",
+        "Optional: Crazy Floors",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 24, 25"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "crazy-floors",
+        "session-9"
+      ]
+    },
+    {
+      "title": "Add a moving part to your model",
+      "concept_tie_in": "Team Poster: The team will create a plan for what they will include on their team poster. The team will design and create their team poster.",
+      "materials": [
+        "Optional: Cooling Fan",
+        "Optional: Crazy Floors",
+        "Engineering Notebook",
+        "Explore Mat",
+        "Engineering Notebook pages 24, 25"
+      ],
+      "steps": [
+        "Choose the pieces you need from the team inventory.",
+        "Build the idea with your team.",
+        "Test it and change one part."
+      ],
+      "difficulty": "medium",
+      "minutes": 20,
+      "label": "extra",
+      "citations": [
+        "session-9",
+        "session-9"
+      ]
+    }
+  ],
+  "vocabulary_card": [
+    {
+      "term": "Draft",
+      "definition": "to put into written form"
+    },
+    {
+      "term": "Team Journey",
+      "definition": "experience through FIRST LEGO League Explore"
+    }
+  ],
+  "citations": [
+    "session-9",
+    "slides-9#s01",
+    "slides-9#s02",
+    "slides-9#s03",
+    "slides-9#s04",
+    "slides-9#s05",
+    "slides-9#s06",
+    "slides-9#s07",
+    "slides-9#s08",
+    "slides-9#s09",
+    "slides-9#s10",
+    "slides-9#s11",
+    "slides-9#s12",
+    "activity-9-1",
+    "activity-9-2"
+  ],
+  "assets": {
+    "image_variant": "large_512",
+    "xl_1024_included": false,
+    "large_512_bytes": 0,
+    "xl_1024_bytes": 0,
+    "total_bytes": 0,
+    "within_budget": true,
+    "part_images": []
+  }
+}
