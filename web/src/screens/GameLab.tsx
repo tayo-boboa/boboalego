@@ -475,10 +475,23 @@ export default function GameLab({
     for (const component of plan?.components ?? []) {
       keepBuilds[componentKey(component)] = component.build_id
     }
+    const nextAnswers: Record<string, string> = {
+      ...answers,
+      strategy: approach.strategy,
+    }
+    if (
+      approach.strategy === 'bigger' &&
+      nextAnswers.goal !== 'target' &&
+      nextAnswers.goal !== 'finish line'
+    ) {
+      // "Add a path and a goal" should actually ask for a path. If the
+      // current goal is "side by side" or unset, use a finish line.
+      nextAnswers.goal = 'finish line'
+    }
     setStrategy(approach.strategy)
     setSelectedBuilds(keepBuilds)
     void runPlan(
-      { ...answers, strategy: approach.strategy },
+      nextAnswers,
       approach.strategy,
       keepBuilds,
       false,
@@ -699,7 +712,9 @@ export default function GameLab({
                 <span>Active choices apply to this plan.</span>
               </div>
               <dl>
-                <div>
+                <div
+                  className={`plan-choice-row plan-choice-row--approach plan-choice-row--${plan.strategy}`}
+                >
                   <dt>
                     Build approach
                     <span className="plan-choice-state">Active</span>
@@ -724,7 +739,10 @@ export default function GameLab({
                   .map((question) => {
                     const active = questionApplies(plan, question.kind)
                     return (
-                      <div key={question.question_id}>
+                      <div
+                        className={`plan-choice-row ${active ? 'is-active' : 'is-inactive'}`}
+                        key={question.question_id}
+                      >
                         <dt>
                           {question.prompt}
                           <span

@@ -258,6 +258,61 @@ def test_bigger_adds_a_path_for_a_one_job_plan() -> None:
     )
 
 
+def test_bigger_finish_line_adds_a_path() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "bigger", "goal": "finish line"},
+    )
+
+    assert any(
+        "route" in component.capabilities for component in plan.components
+    )
+
+
+def test_bigger_target_adds_a_target_component() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "bigger", "goal": "target"},
+    )
+
+    assert any(
+        "aim" in component.capabilities for component in plan.components
+    )
+
+
+def test_bigger_side_by_side_does_not_add_a_path() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "bigger", "goal": "side by side"},
+    )
+
+    assert not any(
+        component.capabilities
+        and {"route", "aim"}.intersection(component.capabilities)
+        for component in plan.components
+    )
+
+
+def test_simple_finish_line_keeps_one_build() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "simple", "goal": "finish line"},
+    )
+
+    assert len(plan.components) == 1
+    assert not any(
+        "route" in component.capabilities for component in plan.components
+    )
+
+
 def test_selected_build_swaps_the_core_component() -> None:
     plan = build_game_plan(
         "a game that rolls a car down a ramp",

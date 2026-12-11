@@ -1563,33 +1563,51 @@ def _goal_question(intent: GameIntent, answer: str | None) -> PlanQuestion:
                 "goal-lift",
                 "Lift it up and put it down",
                 "lift and put down",
-                "A lift game with no travel.",
+                "No path. The bigger approach keeps one build.",
             ),
             PlanChoice(
                 "goal-line",
                 "Carry it to a finish line",
                 "finish line",
-                "Adds a path and a clear goal.",
+                "The bigger approach adds a path.",
             ),
             PlanChoice(
                 "goal-target",
                 "Drop it in a target",
                 "target",
-                "Adds a target and a score.",
+                "The bigger approach adds a target.",
             ),
             PlanChoice(
                 "goal-side",
                 "Keep the parts side by side",
                 "side by side",
-                "The simplest first test.",
+                "No path. The simplest first test.",
             ),
         ),
         why=(
-            "A finish line or target turns the mechanism into a game; the "
-            "child should pick the goal."
+            "A finish line or target adds a path or target in the bigger "
+            "approach. Simple first try keeps one build."
         ),
         answer=answer,
     )
+
+
+def _goal_extra_roles(
+    intent: GameIntent,
+    goal: str | None,
+) -> tuple[str, ...]:
+    """Optional components that the chosen play goal adds to a bigger plan."""
+    if goal == "finish line":
+        return ("route",)
+    if goal == "target":
+        return ("aim",)
+    if goal in {"lift and put down", "side by side"}:
+        # These goals do not need a path or target. Keep a base if one is
+        # already the plan's optional add-on.
+        return tuple(
+            role for role in intent.optional_roles if role == "support"
+        )
+    return intent.optional_roles
 
 
 def _questions(
@@ -1722,8 +1740,8 @@ def _alternatives(
                 approach_id="approach-bigger",
                 title="Add a path and a goal",
                 summary=(
-                    "Keep the current build and add a route or a base so the "
-                    "mechanism becomes a full game with a start and a finish."
+                    "Keep the current build and add the path or target the "
+                    "goal needs. An unset goal becomes a finish line."
                 ),
                 strategy="bigger",
                 when_to_use=(
@@ -1971,7 +1989,7 @@ def build_game_plan(
                 components.append(component)
                 used.add(component.build_id)
         if strategy == "bigger":
-            for role in intent.optional_roles:
+            for role in _goal_extra_roles(intent, answers.get("goal")):
                 if role in covered or any(
                     role in component.capabilities for component in components
                 ):

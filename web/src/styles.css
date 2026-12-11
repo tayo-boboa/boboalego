@@ -5108,3 +5108,59 @@ h3,
   opacity: 0.45;
   cursor: default;
 }
+
+/* Whole-row state colour in Your choices */
+
+.plan-choice-row {
+  position: relative;
+  overflow: hidden;
+  padding-left: 15px !important;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.plan-choice-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  border-radius: 10px 0 0 10px;
+  background: var(--row-accent, transparent);
+}
+
+.plan-choice-row--core {
+  --row-accent: var(--leaf);
+  background: #f1fbf5 !important;
+  border-color: #cbe8d7 !important;
+}
+
+.plan-choice-row--split {
+  --row-accent: var(--sky);
+  background: #eefaff !important;
+  border-color: #c9e9f7 !important;
+}
+
+.plan-choice-row--simple {
+  --row-accent: var(--sun);
+  background: #fff8e5 !important;
+  border-color: #efddb0 !important;
+}
+
+.plan-choice-row--bigger {
+  --row-accent: var(--grape);
+  background: #f5f0ff !important;
+  border-color: #ddd1f7 !important;
+}
+
+.plan-choice-row.is-active {
+  --row-accent: var(--leaf);
+  background: #f4fbf1 !important;
+  border-color: #cbe8d7 !important;
+}
+
+.plan-choice-row.is-inactive {
+  --row-accent: #b9b3a5;
+  background: #f5f3ed !important;
+  border-color: #e1dccf !important;
+}
