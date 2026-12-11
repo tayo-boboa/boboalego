@@ -68,10 +68,12 @@ export default function Home({
           </span>
           <span className="category-card__body">
             <span className="card-kicker">01 · Curriculum</span>
-            <strong>Sessions</strong>
+            <strong className="category-card__title--long">
+              BIOGLOW Curriculum 2026/27
+            </strong>
             <span>
-              Ten boards with slides, builds, notebook pages, and projector
-              mode.
+              10 sessions of slide decks, build boards, and Voice AI
+              assistance — or improvise your own build.
             </span>
           </span>
           <span className="category-card__arrow" aria-hidden="true">

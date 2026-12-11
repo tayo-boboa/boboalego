@@ -1366,6 +1366,12 @@ a {
   letter-spacing: -0.05em;
 }
 
+.category-card__body strong.category-card__title--long {
+  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
 .category-card__body > span:last-child {
   max-width: 34ch;
   font-size: 0.95rem;
