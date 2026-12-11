@@ -1953,7 +1953,7 @@ def build_game_plan(
                 inventory,
                 session_number=session_number,
                 max_pages=max_pages,
-                limit=1,
+                limit=4,
             )
             if fallback:
                 core = _component_from_segment(
@@ -1963,7 +1963,7 @@ def build_game_plan(
                     role="core",
                     roles_covered=intent.roles or ("support",),
                     query=None,
-                    alternative_segments=(),
+                    alternative_segments=fallback[1:4],
                     include_household=include_household,
                     session_number=session_number,
                 )

@@ -849,8 +849,17 @@ export default function GameLab({
                 approach, or start a new game idea.
               </p>
 
-              <div className="plan-swaps">
-                <h4>Swap a component</h4>
+              <div
+                className={`plan-swaps ${plan.strategy === 'simple' ? 'plan-swaps--simple' : ''}`}
+              >
+                <div className="plan-swaps__head">
+                  <h4>Swap a component</h4>
+                  <span>
+                    {plan.strategy === 'simple'
+                      ? 'Simple plan: swap this build'
+                      : 'Different build, same job'}
+                  </span>
+                </div>
                 {plan.components.map((component) => (
                   <div className="plan-swap" key={component.component_id}>
                     <div className="plan-swap__head">

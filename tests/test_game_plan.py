@@ -299,6 +299,18 @@ def test_bigger_side_by_side_does_not_add_a_path() -> None:
     )
 
 
+def test_simple_plan_offers_component_swaps() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        answers={"strategy": "simple"},
+    )
+
+    assert plan.components
+    assert plan.components[0].alternatives
+
+
 def test_simple_finish_line_keeps_one_build() -> None:
     plan = build_game_plan(
         "a game that rolls a car down a ramp",
