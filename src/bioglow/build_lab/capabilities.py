@@ -970,7 +970,23 @@ PASSENGER_NOUNS: frozenset[str] = frozenset(
     }
 )
 
-_PICKUP_TOKENS = frozenset({"pick", "pickup", "collect", "drop"})
+_PICKUP_TOKENS = frozenset(
+    {
+        "pick",
+        "picks",
+        "picking",
+        "picked",
+        "pickup",
+        "collect",
+        "collects",
+        "collecting",
+        "collected",
+        "drop",
+        "drops",
+        "dropping",
+        "dropped",
+    }
+)
 
 
 def is_passenger_pickup(text: str) -> bool:

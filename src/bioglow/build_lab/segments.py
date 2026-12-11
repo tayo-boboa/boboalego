@@ -383,6 +383,7 @@ def rank_segments(
     session_number: int = 5,
     max_pages: int | None | Literal["auto"] = "auto",
     limit: int = 6,
+    capabilities: frozenset[str] | None = None,
 ) -> tuple[SegmentMatch, ...]:
     """Rank the closest reviewed build segments, best first.
 
@@ -397,8 +398,11 @@ def rank_segments(
     query_tokens = frozenset(
         token for token in tokens(text) if token not in _STOPWORDS
     )
-    query_capabilities = capabilities_for_text(text) | capabilities_for_family(
-        text, inventory=inventory
+    query_capabilities = (
+        capabilities
+        if capabilities is not None
+        else capabilities_for_text(text)
+        | capabilities_for_family(text, inventory=inventory)
     )
     ranked = rank_builds(
         text,

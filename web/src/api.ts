@@ -389,3 +389,179 @@ export async function describeGameIdea(
   )
   return body.candidates
 }
+
+export type GameStrategy = 'core' | 'split' | 'simple' | 'bigger'
+export type GameReviewState =
+  | 'grounded'
+  | 'needs_coach_review'
+  | 'needs_clarification'
+  | 'approved'
+export type GamePartState = 'ready' | 'check' | 'missing' | 'household'
+
+export type GameRetrievalQuery = {
+  query_id: string
+  role: string
+  capability: string
+  text: string
+  why: string
+  expected_builds: string[]
+}
+
+export type GameIntent = {
+  idea: string
+  normalised: string
+  capabilities: string[]
+  families: string[]
+  roles: string[]
+  optional_roles: string[]
+  queries: GameRetrievalQuery[]
+  explicit_builds: string[]
+  load: string | null
+  transport: boolean
+  passenger: boolean
+  notes: string[]
+}
+
+export type GamePart = {
+  part_id: string | null
+  name: string
+  quantity: number
+  color: string | null
+  state: GamePartState
+  chosen_label: string
+  household_id: string | null
+  household_label: string | null
+  alternatives: string[]
+}
+
+export type GameStep = {
+  step_id: string
+  order: number
+  instruction: string
+  verification: string
+  pages: number[]
+  source: 'build' | 'integration'
+  review_state: 'grounded' | 'needs_coach_review'
+}
+
+export type GameHouseholdConversion = {
+  household_id: string
+  label: string
+  for_part: string
+  needed: boolean
+  steps: string[]
+  tools: string[]
+  age_floor: string
+  hazards: string[]
+  limits: string[]
+  cleanup: string[]
+  review_state: 'authored' | 'needs_review'
+}
+
+export type GameBuildAlternative = {
+  build_id: string
+  title: string
+  pages: number[]
+  score: number
+  missing_parts: number
+  why: string
+}
+
+export type GameComponent = {
+  component_id: string
+  role: string
+  role_label: string
+  capabilities: string[]
+  build_id: string
+  title: string
+  pages: number[]
+  score: number
+  why: string
+  steps: GameStep[]
+  parts: GamePart[]
+  household: GameHouseholdConversion[]
+  safety: string[]
+  tools: string[]
+  alternatives: GameBuildAlternative[]
+  review_state: 'grounded' | 'needs_coach_review'
+}
+
+export type GameIntegrationStep = {
+  step_id: string
+  instruction: string
+  verification: string
+  connects: string[]
+  why: string
+  review_state: 'needs_coach_review'
+}
+
+export type GamePlanChoice = {
+  choice_id: string
+  label: string
+  value: string
+  description: string
+}
+
+export type GamePlanQuestion = {
+  question_id: string
+  kind: string
+  prompt: string
+  choices: GamePlanChoice[]
+  why: string
+  answer: string | null
+}
+
+export type GameAlternativeApproach = {
+  approach_id: string
+  title: string
+  summary: string
+  strategy: GameStrategy
+  when_to_use: string
+}
+
+export type GameBuildPlan = {
+  schema_version: string
+  plan_id: string
+  plan_version: number
+  idea: string
+  title: string
+  summary: string
+  goal: string
+  age_band: Mode
+  strategy: GameStrategy
+  intent: GameIntent
+  components: GameComponent[]
+  integration_steps: GameIntegrationStep[]
+  questions: GamePlanQuestion[]
+  next_question: GamePlanQuestion | null
+  alternatives: GameAlternativeApproach[]
+  household: GameHouseholdConversion[]
+  safety: string[]
+  caveats: string[]
+  reasoning: string[]
+  answers: Record<string, string>
+  review_state: GameReviewState
+  can_approve: boolean
+  approved: boolean
+  citations: string[]
+}
+
+export type GamePlanResponse = {
+  plan: GameBuildPlan
+  reply: string
+  next_question: GamePlanQuestion | null
+}
+
+export async function planGame(payload: {
+  text: string
+  answers?: Record<string, string>
+  strategy?: GameStrategy
+  selected_builds?: Record<string, string>
+  include_household?: boolean
+  approved?: boolean
+}): Promise<GamePlanResponse> {
+  return request<GamePlanResponse>('/api/game-lab/plan', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}

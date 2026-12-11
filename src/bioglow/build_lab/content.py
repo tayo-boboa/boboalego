@@ -174,6 +174,10 @@ class HouseholdRecord:
     image_uri: str | None
     limits: tuple[str, ...]
     cleanup: tuple[str, ...]
+    # Authored steps for turning the household item into the part the build
+    # needs. The recipe text is the one-line summary; these are the concrete
+    # moves a child or coach can follow.
+    conversion_steps: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -234,10 +238,12 @@ def _read(path: Path) -> dict[str, Any]:
     return raw
 
 
+@cache
 def load_pages() -> dict[str, Any]:
     return _read(PAGES_PATH)
 
 
+@cache
 def load_parts() -> dict[str, Any]:
     document = _read(PARTS_PATH)
     if not PROVISIONAL_PARTS_PATH.is_file():
@@ -253,30 +259,37 @@ def load_parts() -> dict[str, Any]:
     return {**document, "rows": rows}
 
 
+@cache
 def load_edges() -> dict[str, Any]:
     return _read(EDGES_PATH)
 
 
+@cache
 def load_availability() -> dict[str, Any]:
     return _read(AVAILABILITY_PATH)
 
 
+@cache
 def load_crosswalk() -> dict[str, Any]:
     return _read(CROSSWALK_PATH)
 
 
+@cache
 def load_book_pages() -> dict[str, Any]:
     return _read(BOOK_PAGES_PATH)
 
 
+@cache
 def load_session_8_ontology() -> dict[str, Any]:
     return _read(SESSION_8_PATH)
 
 
+@cache
 def load_session_4_6_7_ontology() -> dict[str, Any]:
     return _read(SESSION_4_6_7_PATH)
 
 
+@cache
 def _book2_parts() -> dict[str, int]:
     """Roll the Book 2 element crosswalk up to design-ID quantities."""
     crosswalk = load_crosswalk()
@@ -444,6 +457,11 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             image_uri=None,
             limits=("does not click", "rolls on a flat surface"),
             cleanup=("Recycle the cap.",),
+            conversion_steps=(
+                "Wash the cap with soapy water and dry it.",
+                "Check the cap has no sharp edge and is too big to swallow.",
+                "Place the cap flat side down where the build needs a round token.",
+            ),
         ),
         HouseholdRecord(
             household_id="hh-cardboard-sheet",
@@ -461,6 +479,11 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             image_uri=None,
             limits=("does not hold a stud", "not for load-bearing steps"),
             cleanup=("Recycle the sheet.",),
+            conversion_steps=(
+                "Ask a coach to cut the cardboard to the size of the build base.",
+                "Tape or fold the edges if the sheet is floppy.",
+                "Place the sheet flat under the build so the studs stay level.",
+            ),
         ),
         HouseholdRecord(
             household_id="hh-straw",
@@ -478,6 +501,11 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             image_uri=None,
             limits=("does not connect",),
             cleanup=("Recycle the straw.",),
+            conversion_steps=(
+                "Ask a coach to cut the straw to the length you need.",
+                "Pinch or sand the cut end so it is not sharp.",
+                "Lay the straw along the path as a wall or track.",
+            ),
         ),
         HouseholdRecord(
             household_id="hh-clay",
@@ -495,6 +523,11 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             image_uri=None,
             limits=("does not click",),
             cleanup=("Seal it after use.",),
+            conversion_steps=(
+                "Wash your hands before you touch the clay.",
+                "Knead the clay until it is soft and easy to shape.",
+                "Shape the base or character, then press it gently onto the build.",
+            ),
         ),
         HouseholdRecord(
             household_id="hh-toy-car",
@@ -515,6 +548,11 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             image_uri=None,
             limits=("must fit on the lift hook",),
             cleanup=("Untie the string and put the car away.",),
+            conversion_steps=(
+                "Tie a loop of string around the toy car.",
+                "Check the loop is tight and the car hangs level.",
+                "Hook the loop on the lift and test with a small pull.",
+            ),
         ),
         HouseholdRecord(
             household_id="hh-fabric-scrap",
@@ -532,6 +570,11 @@ def household_records() -> tuple[HouseholdRecord, ...]:
             image_uri="media/household/fabric-scrap.jpg",
             limits=("does not click",),
             cleanup=("Shake it out.",),
+            conversion_steps=(
+                "Shake out the fabric and check for loose threads.",
+                "Ask a coach to cut it to the size of the scene base.",
+                "Lay the fabric flat under the build.",
+            ),
         ),
     )
 
