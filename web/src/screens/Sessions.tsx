@@ -49,7 +49,7 @@ export default function Sessions({ onOpenSession, onBack }: SessionsProps) {
           <button className="back-link" type="button" onClick={onBack}>
             ← Home
           </button>
-          <p className="eyebrow">Curriculum</p>
+          <p className="eyebrow">Session page</p>
           <h1>Sessions</h1>
           <p className="lede">
             Ten session boards, each with the slide deck, build board, and
@@ -65,15 +65,20 @@ export default function Sessions({ onOpenSession, onBack }: SessionsProps) {
           <span>sessions</span>
         </div>
         <div className="season-banner__body">
-          <p className="eyebrow">Session home page · 2026/27</p>
+          <p className="eyebrow">Session page · 2026/27</p>
           <h2 id="season-title">
             One season. Ten sessions. 40 extra builds. 🚀
           </h2>
           <p>
-            The FIRST Inspire BIOGLOW LEGO Competition for 2026/27 is divided
-            into 10 curriculum sessions. Every Session Board brings the slide
-            deck, build board, and engineering notebook together, with
-            interactive AI assistance built in.
+            The BIOGLOW Competition for 2026/27 is divided into 10 curriculum
+            sessions. Have an exciting time using the Interactive AI Assistance
+            Integration for Session Boards with Decks, Build Boards, and
+            Engineering Notebook pages from the curriculum.
+          </p>
+          <p className="season-banner__home">
+            <strong>Session Home Page:</strong> Curriculum to cover the FIRST
+            Inspire BIOGLOW LEGO Competition, with an additional 40 supplemental
+            builds.
           </p>
           <div className="season-banner__pills">
             <span>🌱 10 curriculum sessions</span>

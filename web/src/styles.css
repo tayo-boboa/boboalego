@@ -1189,6 +1189,18 @@ a {
   font-size: 0.96rem;
 }
 
+.season-banner__body > p.season-banner__home {
+  max-width: 72ch;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--berry);
+  border-radius: 8px;
+  background: #fffef9;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
 .season-banner__pills {
   display: flex;
   flex-wrap: wrap;
