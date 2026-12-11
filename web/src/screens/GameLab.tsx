@@ -770,6 +770,28 @@ export default function GameLab({
             </section>
           ) : null}
 
+          {plan.next_question ? (
+            <section className="plan-question" aria-labelledby="plan-question-title">
+              <p className="eyebrow">One question at a time</p>
+              <h3 id="plan-question-title">{plan.next_question.prompt}</h3>
+              <p>{plan.next_question.why}</p>
+              <div className="plan-choices">
+                {plan.next_question.choices.map((choice) => (
+                  <button
+                    className="plan-choice"
+                    key={choice.choice_id}
+                    type="button"
+                    onClick={() => answer(plan.next_question as GamePlanQuestion, choice)}
+                    disabled={searching}
+                  >
+                    <strong>{choice.label}</strong>
+                    <span>{choice.description}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           <div className="plan-components">
             {plan.components.map((component) => (
               <ComponentCard
@@ -813,28 +835,6 @@ export default function GameLab({
                     </div>
                     <p className="plan-step-why">{step.why}</p>
                   </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {plan.next_question ? (
-            <section className="plan-question" aria-labelledby="plan-question-title">
-              <p className="eyebrow">One question at a time</p>
-              <h3 id="plan-question-title">{plan.next_question.prompt}</h3>
-              <p>{plan.next_question.why}</p>
-              <div className="plan-choices">
-                {plan.next_question.choices.map((choice) => (
-                  <button
-                    className="plan-choice"
-                    key={choice.choice_id}
-                    type="button"
-                    onClick={() => answer(plan.next_question as GamePlanQuestion, choice)}
-                    disabled={searching}
-                  >
-                    <strong>{choice.label}</strong>
-                    <span>{choice.description}</span>
-                  </button>
                 ))}
               </div>
             </section>
