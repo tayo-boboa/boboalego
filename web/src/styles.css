@@ -5090,3 +5090,21 @@ h3,
 #plan-approve {
   scroll-margin-top: 24px;
 }
+
+.plan-choice-state {
+  display: block;
+  margin-top: 2px;
+  color: var(--leaf-strong);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.plan-choice-state.is-inactive {
+  color: var(--muted);
+}
+
+.plan-choice-change:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

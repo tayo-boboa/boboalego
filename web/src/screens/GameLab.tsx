@@ -70,6 +70,25 @@ function componentKey(component: GameComponent): string {
   return component.role === 'core' ? 'core' : component.role
 }
 
+function questionApplies(plan: GameBuildPlan, kind: string): boolean {
+  const roles = new Set(
+    plan.components.flatMap((component) => component.capabilities),
+  )
+  if (kind === 'load') {
+    return roles.has('lift') || roles.has('hold')
+  }
+  if (kind === 'goal') {
+    return roles.has('roll') || roles.has('route') || roles.has('aim')
+  }
+  if (kind === 'household') {
+    return plan.household.some((conversion) => conversion.needed)
+  }
+  if (kind === 'connection') {
+    return plan.integration_steps.length > 0
+  }
+  return true
+}
+
 function PlanPartRow({ part }: { part: GamePart }) {
   return (
     <li className={`plan-part plan-part--${part.state}`}>
@@ -677,11 +696,14 @@ export default function GameLab({
             >
               <div className="plan-choices-summary__head">
                 <h3 id="plan-choices-title">Your choices</h3>
-                <span>These choices shape this plan.</span>
+                <span>Active choices apply to this plan.</span>
               </div>
               <dl>
                 <div>
-                  <dt>Build approach</dt>
+                  <dt>
+                    Build approach
+                    <span className="plan-choice-state">Active</span>
+                  </dt>
                   <dd>{strategyLabel(plan.strategy)}</dd>
                   <button
                     className="plan-choice-change"
@@ -699,22 +721,35 @@ export default function GameLab({
                     (question) =>
                       question.answer && question.kind !== 'strategy',
                   )
-                  .map((question) => (
-                    <div key={question.question_id}>
-                      <dt>{question.prompt}</dt>
-                      <dd>{question.answer}</dd>
-                      <button
-                        className="plan-choice-change"
-                        type="button"
-                        onClick={() => {
-                          setEditingQuestionId(question.question_id)
-                          scrollToSection('plan-question')
-                        }}
-                      >
-                        Change
-                      </button>
-                    </div>
-                  ))}
+                  .map((question) => {
+                    const active = questionApplies(plan, question.kind)
+                    return (
+                      <div key={question.question_id}>
+                        <dt>
+                          {question.prompt}
+                          <span
+                            className={`plan-choice-state ${active ? '' : 'is-inactive'}`}
+                          >
+                            {active
+                              ? 'Active for this plan'
+                              : 'Not used by this plan'}
+                          </span>
+                        </dt>
+                        <dd>{question.answer}</dd>
+                        <button
+                          className="plan-choice-change"
+                          type="button"
+                          onClick={() => {
+                            setEditingQuestionId(question.question_id)
+                            scrollToSection('plan-question')
+                          }}
+                          disabled={!active}
+                        >
+                          Change
+                        </button>
+                      </div>
+                    )
+                  })}
               </dl>
             </section>
           ) : null}
