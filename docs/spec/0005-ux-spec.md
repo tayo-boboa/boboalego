@@ -19,10 +19,12 @@
 | Surface | Viewport | Layout |
 |---|---|---|
 | Kiosk laptop | 1280×800+ | Two-column where useful; projector toggle |
-| Tablet | 768–1024 | Single column, larger cards |
+| 13" laptop (optimal) | 1280–1440×800–900 | Two-column session/build board |
+| iPad 10–11" (minimum) | 820–1180×820–1180 | Single column; stack build image and steps |
 | Phone | 360–430 | Single column, sticky mic |
 
-Touch targets ≥ 44 px. Body text ≥ 18 px on kiosk, ≥ 16 px on phone.
+Touch targets ≥ 44 px. Body text ≥ 18 px on tablet/laptop, ≥ 16 px on phone.
+The app must not require horizontal scrolling at 820 px wide.
 
 ## 3. Entry
 

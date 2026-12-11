@@ -1,12 +1,25 @@
 import { useEffect, useState } from 'react'
 import { exitSession, getSession, type Session } from './api'
 import AvatarPicker from './screens/AvatarPicker'
+import BuildBoard from './screens/BuildBoard'
 import Entry from './screens/Entry'
+import GameLab from './screens/GameLab'
 import Home from './screens/Home'
+import SessionBoard from './screens/SessionBoard'
+import Sessions from './screens/Sessions'
 import './styles.css'
 
 type HealthState = 'loading' | 'online' | 'offline'
-type View = 'loading' | 'entry' | 'avatars' | 'home'
+type View =
+  | 'loading'
+  | 'entry'
+  | 'avatars'
+  | 'home'
+  | 'sessions'
+  | 'session'
+  | 'build'
+  | 'gameLab'
+type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
   return (
@@ -34,6 +47,10 @@ function App() {
   const [view, setView] = useState<View>('loading')
   const [session, setSession] = useState<Session | null>(null)
   const [healthState, setHealthState] = useState<HealthState>('loading')
+  const [sessionNumber, setSessionNumber] = useState<number | null>(null)
+  const [buildId, setBuildId] = useState<string | null>(null)
+  const [buildMode, setBuildMode] = useState<BuildMode>('curriculum')
+  const [buildReturnView, setBuildReturnView] = useState<View>('session')
 
   useEffect(() => {
     let cancelled = false
@@ -85,8 +102,21 @@ function App() {
       await exitSession()
     } finally {
       setSession(null)
+      setSessionNumber(null)
+      setBuildId(null)
       setView('entry')
     }
+  }
+
+  function openBuild(
+    nextBuildId: string,
+    mode: BuildMode,
+    returnView: View,
+  ) {
+    setBuildId(nextBuildId)
+    setBuildMode(mode)
+    setBuildReturnView(returnView)
+    setView('build')
   }
 
   const statusLabel =
@@ -137,7 +167,49 @@ function App() {
       ) : null}
 
       {view === 'home' && session ? (
-        <Home session={session} onSwitch={() => void switchAccount()} />
+        <Home
+          session={session}
+          onSwitch={() => void switchAccount()}
+          onSessions={() => setView('sessions')}
+          onGameLab={() => setView('gameLab')}
+        />
+      ) : null}
+
+      {view === 'sessions' && session ? (
+        <Sessions
+          onOpenSession={(number) => {
+            setSessionNumber(number)
+            setView('session')
+          }}
+          onBack={() => setView('home')}
+        />
+      ) : null}
+
+      {view === 'session' && session && sessionNumber !== null ? (
+        <SessionBoard
+          sessionNumber={sessionNumber}
+          onBack={() => setView('sessions')}
+          onOpenBuild={(nextBuildId, mode) =>
+            openBuild(nextBuildId, mode, 'session')
+          }
+        />
+      ) : null}
+
+      {view === 'gameLab' && session ? (
+        <GameLab
+          onBack={() => setView('home')}
+          onOpenBuild={(nextBuildId, mode) =>
+            openBuild(nextBuildId, mode, 'gameLab')
+          }
+        />
+      ) : null}
+
+      {view === 'build' && session && buildId ? (
+        <BuildBoard
+          buildId={buildId}
+          mode={buildMode}
+          onBack={() => setView(buildReturnView)}
+        />
       ) : null}
 
       <footer className="footer site-width">

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "approval_state": "pending",
+  "review_state": "needs_review",
+  "note": "Four additional fun builds per session, ordered by complexity. Editorial mapping proposed from the reviewed supplemental build registry.",
+  "sessions": {
+    "1": [
+      "high-tech-playground",
+      "literary-randomizer",
+      "trash-monster-machine",
+      "weightlifter"
+    ],
+    "2": [
+      "winning-goal",
+      "big-little-helper",
+      "bobsled",
+      "free-throw"
+    ],
+    "3": [
+      "good-morning-machine",
+      "gravity-car-derby",
+      "race-car",
+      "a-maze-ing"
+    ],
+    "4": [
+      "avoid-the-edge",
+      "big-bus",
+      "bowling-fun",
+      "cable-car"
+    ],
+    "5": [
+      "classic-carousel",
+      "gears",
+      "high-stick-hockey",
+      "hovering-helicopter"
+    ],
+    "6": [
+      "junior-pinball",
+      "levers",
+      "merry-go-round",
+      "mini-mini-golf"
+    ],
+    "7": [
+      "pulleys",
+      "fast-lane",
+      "perfect-swing",
+      "spinning-ferris-wheel"
+    ],
+    "8": [
+      "twirling-teacups",
+      "wheels-and-axles",
+      "car-launcher",
+      "catapult"
+    ],
+    "9": [
+      "cooling-fan",
+      "crazy-floors",
+      "detecting-motion",
+      "flashing-snail"
+    ],
+    "10": [
+      "go-cart",
+      "grabber",
+      "animal-alarm-session-3",
+      "bioglow-book-1"
+    ]
+  }
+}

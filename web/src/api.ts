@@ -130,3 +130,133 @@ export function modeLabel(mode: Mode): string {
 export function ageLabel(ageBand: AgeBand): string {
   return ageBand === '5-7' ? 'Ages 5–7' : 'Ages 8–12'
 }
+
+export type Slide = {
+  number: number
+  kind: string
+  title: string
+  bullets: string[]
+  notes: string
+  images: { url: string; alt: string }[]
+  image_url?: string | null
+  notebook_pages: number[]
+  activity_id: string | null
+  build_relevant?: boolean
+}
+
+export type BuildRef = {
+  build_id: string
+  title: string
+  role: 'guided' | 'reused' | 'related' | 'supplement' | 'book2'
+  kind: 'guide' | 'book2'
+  group: string | null
+  page_start?: number
+  page_end?: number
+  page_count?: number
+}
+
+export type SessionSummary = {
+  number: number
+  session_id: string
+  title: string
+  outcomes: string[]
+  slide_count: number
+  builds: BuildRef[]
+  supplement_count: number
+}
+
+export type SessionDetail = SessionSummary & {
+  slides: Slide[]
+  activities: {
+    unit_id: string
+    title: string
+    tasks: string[]
+    outcomes: string[]
+    review_state: string
+    slide: number | null
+  }[]
+  supplemental_builds: BuildRef[]
+  notebook_pages: number[]
+}
+
+export type BuildPage = {
+  page: number
+  title: string
+  kind?: string
+  image_url: string | null
+  fallback_url?: string | null
+  illustration_url?: string | null
+}
+
+export type BuildPart = {
+  part_id: string
+  name: string
+  color: string | null
+  quantity: number
+  pages: number[]
+  confidence_band: string
+}
+
+export type BuildDetail = {
+  build_id: string
+  title: string
+  source: string
+  illustration_url?: string | null
+  pages: BuildPage[]
+  steps?: { step_id: string; step_number: number; pages: number[] }[]
+  parts: BuildPart[]
+  parts_note: string | null
+}
+
+export type NotebookPage = {
+  page: number
+  title: string
+  text: string
+  image_url: string
+}
+
+export async function getSessions(): Promise<SessionSummary[]> {
+  const body = await request<{ sessions: SessionSummary[] }>('/api/sessions')
+  return body.sessions
+}
+
+export async function getSessionDetail(number: number): Promise<SessionDetail> {
+  return request<SessionDetail>(`/api/sessions/${number}`)
+}
+
+export async function getBuilds(): Promise<BuildRef[]> {
+  const body = await request<{ builds: BuildRef[] }>('/api/builds')
+  return body.builds
+}
+
+export async function getBuild(buildId: string): Promise<BuildDetail> {
+  return request<BuildDetail>(`/api/builds/${encodeURIComponent(buildId)}`)
+}
+
+export async function getNotebookPage(page: number): Promise<NotebookPage> {
+  return request<NotebookPage>(`/api/notebook/${page}`)
+}
+
+export type GameCandidate = {
+  candidate_id: string
+  build_id: string
+  title: string
+  pages: number[]
+  matched_capabilities: string[]
+  matched_families: string[]
+  steps: number
+  parts: { part_id: string; name: string; quantity: number; color: string | null }[]
+}
+
+export async function describeGameIdea(
+  text: string,
+): Promise<GameCandidate[]> {
+  const body = await request<{ candidates: GameCandidate[] }>(
+    '/api/game-lab/describe',
+    {
+      method: 'POST',
+      body: JSON.stringify({ text }),
+    },
+  )
+  return body.candidates
+}

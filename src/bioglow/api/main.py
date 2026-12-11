@@ -16,7 +16,9 @@ from fastapi.staticfiles import StaticFiles
 from bioglow.api.auth import KidStore
 from bioglow.api.errors import install_error_handlers
 from bioglow.api.routes_coach import router as coach_router
+from bioglow.api.routes_game_lab import router as game_lab_router
 from bioglow.api.routes_kid import router as kid_router
+from bioglow.api.routes_sessions import router as sessions_router
 from bioglow.config import Settings
 
 SERVICE_NAME = "bioglow-companion"
@@ -46,6 +48,14 @@ def create_app(
     install_error_handlers(app)
     app.include_router(kid_router)
     app.include_router(coach_router)
+    app.include_router(sessions_router)
+    app.include_router(game_lab_router)
+    if app.state.settings.media_dir.is_dir():
+        app.mount(
+            "/media",
+            StaticFiles(directory=app.state.settings.media_dir),
+            name="media",
+        )
 
     @app.get("/api/health", tags=["system"])
     @app.get("/health", include_in_schema=False)

@@ -42,3 +42,10 @@ Thumbs.db
 
 # Uploaded part upscales (native PDF rasters are canonical)
 docs/source/First-Inspires/First-Inspires/Session Material/Lego-part-images/
+
+# Regenerable phase-strip GIF sources. The complete served set lives in
+# web/public/media/illustrations-animation-assemble/; regenerate it with
+# scripts/render_assemble_gifs.py when the originals are present locally.
+web/public/media/illustrations-animation/Biglow-book1-aninmation/
+web/public/media/illustrations-animation/Biglow-book2-animation/
+web/public/media/illustrations-animation/treehouse-animation/

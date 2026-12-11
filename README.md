@@ -56,9 +56,40 @@ The React/Vite/TypeScript app lives in `web/`. FastAPI serves it in production a
 .\scripts\serve.ps1   # build the web app, then serve everything on :8000
 ```
 
+From Git Bash, invoke the PowerShell scripts explicitly:
+
+```bash
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/serve.ps1
+```
+
 `dev.ps1` proxies `/api` from Vite to FastAPI. `serve.ps1` builds `web/dist` and serves the SPA and health endpoint from one process.
 
 Entry supports a team code and avatar selection, plus a restricted visitor mode. Visitors can open session boards, games, and builds; avatars, profiles, and saved projects remain private to the team.
+
+Build illustrations live in `web/public/media/illustrations-animation/`. The build board shows an Illustration tab for the current page and falls back to the rendered PDF page otherwise.
+
+Phase-strip build GIFs cycle PREPARE → ASSEMBLE → VERIFY. Re-export them with
+ASSEMBLE active so the animation always plays under the assembly step:
+
+```powershell
+python scripts/render_assemble_gifs.py
+```
+
+This writes a complete served set to
+`web/public/media/illustrations-animation-assemble/`: phase-strip GIFs keep only
+their ASSEMBLE-active frames, and GIFs without a tab strip are copied unchanged.
+The API prefers this folder and falls back to the original folders. The three
+original phase-strip folders are gitignored because they only regenerate this
+export; they must be present locally to re-run the script.
+
+Full session slide renders come from the PPTX decks through LibreOffice:
+
+```powershell
+python scripts/render_deck_slides.py --dpi 150
+```
+
+This writes PDFs to `data/media/deck-pdfs/` and page PNGs to `data/media/deck-slides/`.
 
 ```powershell
 cd web
