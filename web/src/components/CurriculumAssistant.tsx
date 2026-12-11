@@ -12,6 +12,7 @@ import {
   type CurriculumBrief,
   type Mode,
 } from '../api'
+import PushToTalkButton from './PushToTalkButton'
 
 type Audience = 'student' | 'facilitator'
 
@@ -94,6 +95,8 @@ export default function CurriculumAssistant({
   const [hintLevel, setHintLevel] = useState(0)
   const [provider, setProvider] = useState('guide')
   const [reload, setReload] = useState(0)
+  const [micError, setMicError] = useState<string | null>(null)
+  const [listening, setListening] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
   const nextId = useRef(1)
 
@@ -374,28 +377,46 @@ export default function CurriculumAssistant({
             ))}
           </div>
 
-          <form className="assistant-input" onSubmit={onSubmit}>
+          <form
+            className="assistant-input assistant-input--voice"
+            onSubmit={onSubmit}
+          >
             <input
               className="input"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder={
-                audience === 'facilitator'
-                  ? 'Ask for a move or a listen-for'
-                  : 'Ask about this slide'
+                listening
+                  ? 'Listening… release the mic when you finish'
+                  : audience === 'facilitator'
+                    ? 'Ask for a move or a listen-for'
+                    : 'Ask or hold the mic'
               }
               aria-label="Ask about this slide"
               disabled={busy || loading}
               maxLength={600}
             />
+            <PushToTalkButton
+              onTranscript={setInput}
+              onError={setMicError}
+              onListeningChange={setListening}
+              disabled={busy || loading}
+              label="Hold to ask about this slide"
+            />
             <button
               className="button button--primary"
               type="submit"
-              disabled={busy || loading || !input.trim()}
+              disabled={busy || loading || listening || !input.trim()}
             >
               Send
             </button>
           </form>
+
+          {micError ? (
+            <p className="assistant-mic-note" role="status">
+              {micError}
+            </p>
+          ) : null}
 
           <p className="assistant-note">
             {audience === 'facilitator'

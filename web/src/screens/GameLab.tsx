@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import PushToTalkButton from '../components/PushToTalkButton'
 import {
   ApiRequestError,
   planGame,
@@ -302,6 +303,8 @@ export default function GameLab({
     null,
   )
   const [changeSectionHighlight, setChangeSectionHighlight] = useState(false)
+  const [micError, setMicError] = useState<string | null>(null)
+  const [listening, setListening] = useState(false)
   const highlightTimer = useRef<number | undefined>(undefined)
   const changeSectionTimer = useRef<number | undefined>(undefined)
 
@@ -599,7 +602,7 @@ export default function GameLab({
             className="button button--primary"
             type="button"
             onClick={() => void runPlan()}
-            disabled={searching}
+            disabled={searching || listening}
           >
             {searching
               ? 'Planning…'
@@ -607,6 +610,13 @@ export default function GameLab({
                 ? 'Update my plan'
                 : 'Plan my game'}
           </button>
+          <PushToTalkButton
+            onTranscript={updateIdea}
+            onError={setMicError}
+            onListeningChange={setListening}
+            disabled={searching}
+            label="Hold to describe your game"
+          />
           {plan ? (
             <button
               className="button button--quiet"
@@ -618,6 +628,11 @@ export default function GameLab({
             </button>
           ) : null}
         </div>
+        {micError ? (
+          <p className="assistant-mic-note" role="status">
+            {micError}
+          </p>
+        ) : null}
       </section>
 
       {error ? (
