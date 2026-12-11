@@ -679,76 +679,6 @@ export default function GameLab({
             </section>
           ) : null}
 
-          <div className="plan-components">
-            {plan.components.map((component) => (
-              <ComponentCard
-                key={component.component_id}
-                component={component}
-                expanded={expanded === component.component_id}
-                highlighted={highlightId === component.component_id}
-                highlightLabel={highlightLabel}
-                onToggle={() =>
-                  setExpanded((value) =>
-                    value === component.component_id
-                      ? null
-                      : component.component_id,
-                  )
-                }
-                onPickAlternative={pickAlternative}
-              />
-            ))}
-          </div>
-
-          {plan.integration_steps.length > 0 ? (
-            <section className="plan-integration" aria-labelledby="joins-title">
-              <div className="section-heading">
-                <p className="eyebrow">Joins to test</p>
-                <h3 id="joins-title">The guides do not show these joins.</h3>
-              </div>
-              <p className="plan-note">
-                These are proposals, not build-guide steps. Try them slowly and
-                ask a coach to check the balance before play.
-              </p>
-              <div className="plan-integration-list">
-                {plan.integration_steps.map((step) => (
-                  <article className="plan-integration-step" key={step.step_id}>
-                    <span className="plan-step-badge">Coach check</span>
-                    <p>{step.instruction}</p>
-                    <small>Check: {step.verification}</small>
-                    <div className="plan-connect-row">
-                      {step.connects.map((id) => (
-                        <span key={id}>{titleById.get(id) ?? id}</span>
-                      ))}
-                    </div>
-                    <p className="plan-step-why">{step.why}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {plan.next_question ? (
-            <section className="plan-question" aria-labelledby="plan-question-title">
-              <p className="eyebrow">One question at a time</p>
-              <h3 id="plan-question-title">{plan.next_question.prompt}</h3>
-              <p>{plan.next_question.why}</p>
-              <div className="plan-choices">
-                {plan.next_question.choices.map((choice) => (
-                  <button
-                    className="plan-choice"
-                    key={choice.choice_id}
-                    type="button"
-                    onClick={() => answer(plan.next_question as GamePlanQuestion, choice)}
-                    disabled={searching}
-                  >
-                    <strong>{choice.label}</strong>
-                    <span>{choice.description}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
           {plan.components.length > 0 ? (
             <section
               className="plan-alternatives"
@@ -836,6 +766,76 @@ export default function GameLab({
                 >
                   Start a new game idea
                 </button>
+              </div>
+            </section>
+          ) : null}
+
+          <div className="plan-components">
+            {plan.components.map((component) => (
+              <ComponentCard
+                key={component.component_id}
+                component={component}
+                expanded={expanded === component.component_id}
+                highlighted={highlightId === component.component_id}
+                highlightLabel={highlightLabel}
+                onToggle={() =>
+                  setExpanded((value) =>
+                    value === component.component_id
+                      ? null
+                      : component.component_id,
+                  )
+                }
+                onPickAlternative={pickAlternative}
+              />
+            ))}
+          </div>
+
+          {plan.integration_steps.length > 0 ? (
+            <section className="plan-integration" aria-labelledby="joins-title">
+              <div className="section-heading">
+                <p className="eyebrow">Joins to test</p>
+                <h3 id="joins-title">The guides do not show these joins.</h3>
+              </div>
+              <p className="plan-note">
+                These are proposals, not build-guide steps. Try them slowly and
+                ask a coach to check the balance before play.
+              </p>
+              <div className="plan-integration-list">
+                {plan.integration_steps.map((step) => (
+                  <article className="plan-integration-step" key={step.step_id}>
+                    <span className="plan-step-badge">Coach check</span>
+                    <p>{step.instruction}</p>
+                    <small>Check: {step.verification}</small>
+                    <div className="plan-connect-row">
+                      {step.connects.map((id) => (
+                        <span key={id}>{titleById.get(id) ?? id}</span>
+                      ))}
+                    </div>
+                    <p className="plan-step-why">{step.why}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {plan.next_question ? (
+            <section className="plan-question" aria-labelledby="plan-question-title">
+              <p className="eyebrow">One question at a time</p>
+              <h3 id="plan-question-title">{plan.next_question.prompt}</h3>
+              <p>{plan.next_question.why}</p>
+              <div className="plan-choices">
+                {plan.next_question.choices.map((choice) => (
+                  <button
+                    className="plan-choice"
+                    key={choice.choice_id}
+                    type="button"
+                    onClick={() => answer(plan.next_question as GamePlanQuestion, choice)}
+                    disabled={searching}
+                  >
+                    <strong>{choice.label}</strong>
+                    <span>{choice.description}</span>
+                  </button>
+                ))}
               </div>
             </section>
           ) : null}
