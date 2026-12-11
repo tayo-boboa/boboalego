@@ -5309,3 +5309,102 @@ h3,
   font-weight: 600;
   line-height: 1.45;
 }
+
+/* Stronger Change the plan heading and centred approval moment */
+
+.plan-change-heading {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.plan-change-heading h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.plan-change-heading h3::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 6px;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--leaf),
+    var(--sun),
+    var(--berry),
+    var(--sky),
+    var(--grape)
+  );
+}
+
+.plan-change-heading .plan-note {
+  max-width: 72ch;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.plan-approve {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(24px, 4vw, 38px);
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 176, 32, 0.18), transparent 16rem),
+    radial-gradient(circle at 0 100%, rgba(40, 169, 216, 0.14), transparent 18rem),
+    linear-gradient(135deg, #fffdf6, #fff2d8 48%, #eef9ff);
+  overflow: hidden;
+}
+
+.plan-approve::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--leaf) 0 30px,
+    var(--sun) 30px 60px,
+    var(--berry) 60px 90px,
+    var(--sky) 90px 120px,
+    var(--grape) 120px 150px
+  );
+}
+
+.plan-approve > * {
+  position: relative;
+  z-index: 1;
+}
+
+.plan-approve .button--primary {
+  padding: 12px 30px;
+  border-width: 2px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.plan-approve p {
+  max-width: 60ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.plan-approved {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+}
+
+.plan-open-buttons {
+  justify-content: center;
+}

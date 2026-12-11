@@ -840,14 +840,13 @@ export default function GameLab({
                   Plan updated
                 </span>
               ) : null}
-              <div className="section-heading">
-                <p className="eyebrow">Change the plan</p>
-                <h3 id="alternatives-title">Swap a build or add a layer.</h3>
+              <div className="plan-change-heading">
+                <h3 id="alternatives-title">Change the plan</h3>
+                <p className="plan-note">
+                  Pick another reviewed Build for a component, choose a bigger
+                  approach, or start a new game idea.
+                </p>
               </div>
-              <p className="plan-note">
-                Pick another reviewed build for a component, choose a bigger
-                approach, or start a new game idea.
-              </p>
 
               <div
                 className={`plan-swaps ${
@@ -998,7 +997,7 @@ export default function GameLab({
             {plan.approved ? (
               <>
                 <p className="plan-approved">
-                  Approved. Open a component build board when you are ready.
+                  Approved. Open a component Build Board when you are ready.
                 </p>
                 <div className="plan-open-buttons">
                   {plan.components.map((component) => (
@@ -1008,7 +1007,7 @@ export default function GameLab({
                       type="button"
                       onClick={() => onOpenBuild(component.build_id, 'game')}
                     >
-                      Open {component.title} build board →
+                      Open {component.title} Build Board →
                     </button>
                   ))}
                 </div>
@@ -1021,7 +1020,7 @@ export default function GameLab({
                   onClick={approve}
                   disabled={!plan.can_approve || searching}
                 >
-                  {searching ? 'Approving…' : 'Approve and build'}
+                  {searching ? 'Approving…' : 'Approve and Build'}
                 </button>
                 <p>
                   {plan.can_approve
