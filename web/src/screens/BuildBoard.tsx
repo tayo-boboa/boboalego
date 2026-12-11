@@ -3,19 +3,22 @@ import {
   ApiRequestError,
   getBuild,
   type BuildDetail,
+  type Mode,
 } from '../api'
-import AssistantPanel from '../components/AssistantPanel'
+import BuildAssistant from '../components/BuildAssistant'
 import PageReader from '../components/PageReader'
 
 type BuildBoardProps = {
   buildId: string
   mode: 'curriculum' | 'game'
+  ageMode: Mode
   onBack: () => void
 }
 
 export default function BuildBoard({
   buildId,
   mode,
+  ageMode,
   onBack,
 }: BuildBoardProps) {
   const [build, setBuild] = useState<BuildDetail | null>(null)
@@ -148,13 +151,10 @@ export default function BuildBoard({
             </section>
 
             <aside className="session-sidebar" aria-label="Assistance">
-              <AssistantPanel
-                context={`${build.title} · Page ${page.page}`}
-                prompts={[
-                  'What does this page show?',
-                  'Which parts do I need?',
-                  'What should I check before I build?',
-                ]}
+              <BuildAssistant
+                buildId={buildId}
+                page={page.page}
+                ageMode={ageMode}
               />
             </aside>
           </div>

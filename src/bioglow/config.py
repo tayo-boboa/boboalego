@@ -71,6 +71,8 @@ class Settings:
     llm_provider: str
     openai_api_key: str | None
     gemini_api_key: str | None
+    groq_api_key: str | None
+    openrouter_api_key: str | None
     monthly_cap_usd: float
     chat_retention_days: int
 
@@ -96,6 +98,8 @@ class Settings:
             llm_provider=_env_str("BIOGLOW_LLM_PROVIDER", "openai"),
             openai_api_key=os.environ.get("OPENAI_API_KEY") or None,
             gemini_api_key=os.environ.get("GEMINI_API_KEY") or None,
+            groq_api_key=os.environ.get("GROQ_API_KEY") or None,
+            openrouter_api_key=os.environ.get("OPENROUTER_API_KEY") or None,
             monthly_cap_usd=_env_float("BIOGLOW_MONTHLY_CAP_USD", 15.0),
             chat_retention_days=_env_int("BIOGLOW_CHAT_RETENTION_DAYS", 30),
         )

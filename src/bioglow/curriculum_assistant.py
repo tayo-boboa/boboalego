@@ -48,6 +48,63 @@ _QUESTION_STARTERS = (
     "would",
     "could",
 )
+_QUESTION_WORD_PATTERN = re.compile(
+    r"\b(?:what|why|how|when|where|who|which)\b",
+    re.IGNORECASE,
+)
+_SCOPE_STOPWORDS = frozenset(
+    {
+        "what",
+        "when",
+        "where",
+        "who",
+        "why",
+        "how",
+        "does",
+        "doing",
+        "did",
+        "are",
+        "was",
+        "were",
+        "the",
+        "and",
+        "with",
+        "from",
+        "this",
+        "that",
+        "your",
+        "you",
+        "can",
+        "could",
+        "should",
+        "would",
+        "will",
+        "about",
+        "into",
+        "they",
+        "them",
+        "their",
+        "there",
+        "here",
+        "have",
+        "has",
+        "had",
+        "been",
+        "being",
+        "for",
+        "not",
+        "but",
+        "just",
+        "like",
+        "want",
+        "need",
+        "tell",
+        "show",
+        "please",
+        "today",
+        "lesson",
+    }
+)
 _VOCABULARY_PATTERN = re.compile(
     r"^(?P<term>[A-Za-z][A-Za-z \-']{1,39}):\s*(?P<definition>.{10,})$"
 )
@@ -92,7 +149,9 @@ _IDEA_FOLLOW_UPS = {
     "vocabulary": "Can you use one of today's words to explain it?",
     "cleanup": "How could that idea help your team clean up faster?",
     "activity": "What would you try first? How would you know it worked?",
-    "opener": "What would you try first? How would you know it worked?",
+    "opener": "What would you try first in the lesson?",
+    "title": "What would you try first in the lesson?",
+    "recap": "What would you try first today?",
 }
 
 
@@ -121,6 +180,13 @@ class SlideBrief:
     session_number: int
     session_title: str
     session_outcomes: tuple[str, ...]
+    session_build_title: str | None
+    session_build_slide: int | None
+    session_activity_title: str | None
+    session_activity_slide: int | None
+    session_next_activity_title: str | None
+    session_next_activity_slide: int | None
+    later_slides: tuple[tuple[int, str], ...]
     slide_number: int
     slide_kind: str
     role: str
@@ -571,6 +637,301 @@ def _expected(
     return tuple(dict.fromkeys((*specific, *defaults.get(role, defaults["activity"]))))
 
 
+def _short_outcome(text: str) -> str:
+    value = re.sub(
+        r"^The team will\s+", "", _clean(text), flags=re.IGNORECASE
+    )
+    value = re.sub(r"\bthey\b", "you", value, flags=re.IGNORECASE)
+    value = re.sub(r"\btheir\b", "your", value, flags=re.IGNORECASE)
+    value = re.sub(r"\bthem\b", "you", value, flags=re.IGNORECASE)
+    return value.rstrip(".")
+
+
+def _friendly_build(title: str | None) -> str | None:
+    if not title:
+        return None
+    value = _clean(title)
+    lowered = value.lower()
+    if "tree" in lowered and "book" in lowered:
+        return "the tree model"
+    if "animal alarm" in lowered:
+        return "the Animal Alarm model"
+    if "treehouse" in lowered:
+        return "the Treehouse Camp model"
+    if "lift" in lowered:
+        return "the lift model"
+    if "hub" in lowered or "sensor" in lowered:
+        return "the research device"
+    return value
+
+
+def _friendly_activity(title: str | None) -> str | None:
+    if not title:
+        return None
+    return re.sub(
+        r"^Activity\s*\d+\s*:\s*",
+        "",
+        _clean(title),
+        flags=re.IGNORECASE,
+    )
+
+
+def _overview_text(
+    brief: SlideBrief,
+    age_mode: AgeMode,
+    *,
+    greeting: bool,
+    next_step: bool = False,
+) -> str:
+    goal = _sentence(brief.goal)
+    outcomes = [
+        outcome
+        for outcome in (
+            _short_outcome(value) for value in brief.session_outcomes[:2]
+        )
+        if outcome
+    ]
+    build = _friendly_build(brief.session_build_title)
+    activity = _friendly_activity(brief.session_activity_title)
+    if next_step:
+        parts = [goal]
+        if activity:
+            slide = brief.session_activity_slide
+            slide_label = f" on slide {slide}" if slide else ""
+            parts.append(
+                f"Tap Next to open the first activity{slide_label}: "
+                f"{_sentence(activity)}"
+            )
+        elif build:
+            parts.append(f"Tap Next to open the build: {_sentence(build)}")
+        else:
+            parts.append("Tap Next when you are ready.")
+        return " ".join(parts)
+    if age_mode == "sprout":
+        lead = "Hi! " if greeting else ""
+        text = f"{lead}{goal}"
+        if build:
+            text += f" You'll build {_sentence(build)}"
+        elif outcomes:
+            text += f" You'll {outcomes[0]}."
+        if activity:
+            text += f" First up: {_sentence(activity)}"
+        return text
+    lead = "Hi! " if greeting else ""
+    parts = [f"{lead}{goal}"]
+    if outcomes:
+        parts.append(f"Your team will {outcomes[0]}.")
+        if len(outcomes) > 1:
+            parts.append(f"Then you'll {outcomes[1]}.")
+    if build and "build" not in " ".join(outcomes).lower():
+        parts.append(f"The build is {_sentence(build)}")
+    if activity:
+        parts.append(f"First up: {_sentence(activity)}")
+    parts.append("Tap Next when you are ready, or ask me what is first.")
+    return " ".join(parts)
+
+
+def _overview_reply(
+    brief: SlideBrief,
+    age_mode: AgeMode,
+    *,
+    next_step: bool = False,
+) -> AssistantReply:
+    text = _overview_text(
+        brief, age_mode, greeting=False, next_step=next_step
+    )
+    if age_mode == "sprout":
+        text = _limit_sentences(text, 3)
+    return AssistantReply(
+        text=text,
+        suggestions=(
+            "What are we doing today?",
+            "What do we build?",
+            "What's first?",
+        ),
+        hint_level=0,
+        intent="overview",
+        audience="student",
+        role=brief.role,
+        citations=(),
+    )
+
+
+def _start_reply(
+    brief: SlideBrief,
+    message: str,
+    age_mode: AgeMode,
+) -> AssistantReply:
+    lowered = message.lower()
+    activity = _friendly_activity(brief.session_activity_title)
+    slide = brief.session_activity_slide
+    build = _friendly_build(brief.session_build_title)
+    slide_label = f"slide {slide}" if slide else "the first activity slide"
+    if any(
+        phrase in lowered
+        for phrase in ("from there", "after that", "then what", "what next")
+    ):
+        next_activity = _friendly_activity(
+            brief.session_next_activity_title
+        )
+        next_slide = brief.session_next_activity_slide
+        if next_activity and next_slide:
+            text = (
+                f"After Activity 1, the next activity is on slide {next_slide}. "
+                "Follow the lesson steps there."
+            )
+        elif build:
+            text = f"After the lesson, keep building {_sentence(build)}"
+        else:
+            text = "After that, follow the next step in the lesson."
+        if build:
+            text += f" Keep building {_sentence(build)}"
+    else:
+        if activity:
+            text = (
+                f"Tap Next to open Activity 1 on {slide_label}: "
+                f"{_sentence(activity)}"
+            )
+        else:
+            text = "Tap Next to open the first activity."
+        if build:
+            text += f" Then you'll build {_sentence(build)}"
+    if age_mode == "sprout":
+        text = _limit_sentences(text, 3)
+    return AssistantReply(
+        text=text,
+        suggestions=("What's first?", "What do we build?", "Give me a hint"),
+        hint_level=0,
+        intent="next",
+        audience="student",
+        role=brief.role,
+        citations=(),
+    )
+
+
+def _plan_reply(
+    brief: SlideBrief,
+    message: str,
+    age_mode: AgeMode,
+) -> AssistantReply:
+    lowered = message.lower()
+    slide = brief.session_activity_slide
+    build = _friendly_build(brief.session_build_title)
+    slide_label = f"slide {slide}" if slide else "the first activity slide"
+    if any(word in lowered for word in ("sensor", "detect", "notice")):
+        text = (
+            f"Good plan. The sensor activity is in Activity 1 on {slide_label}. "
+            "Tap Next to test what it notices."
+        )
+    elif any(word in lowered for word in ("part", "piece", "lego", "collect")):
+        text = (
+            "You don't need the parts list yet. "
+            "Tap Next; the lesson will show you the pieces."
+        )
+    elif any(word in lowered for word in ("spike", "app", "open", "lesson")):
+        text = (
+            "Yes—open the SPIKE App and start the lesson. "
+            f"Tap Next to go to {slide_label}."
+        )
+    elif any(word in lowered for word in ("biologist", "rainforest", "learn")):
+        text = (
+            "Nice goal. Tap Next to start the lesson; the biologist and "
+            "rainforest ideas come up as you build."
+        )
+    else:
+        text = f"Good plan. Tap Next to open Activity 1 on {slide_label}."
+    if build:
+        text += f" Then you'll build {_sentence(build)}"
+    if age_mode == "sprout":
+        text = _limit_sentences(text, 3)
+    return AssistantReply(
+        text=text,
+        suggestions=("What's first?", "What do we build?", "Give me a hint"),
+        hint_level=0,
+        intent="plan",
+        audience="student",
+        role=brief.role,
+        citations=(),
+    )
+
+
+def _is_overview_question(message: str) -> bool:
+    lowered = message.lower()
+    return any(
+        phrase in lowered
+        for phrase in (
+            "what are we doing",
+            "what are we learning",
+            "what is this session",
+            "what's this session",
+            "what is today",
+            "what's today",
+            "today's session",
+        )
+    )
+
+
+def _scope_reply(
+    brief: SlideBrief,
+    message: str,
+    age_mode: AgeMode,
+) -> AssistantReply:
+    lowered = message.lower()
+    build = _friendly_build(brief.session_build_title)
+    if (
+        any(word in lowered for word in ("part", "piece", "brick"))
+        and brief.session_build_slide
+    ):
+        build_text = f" when you build {_sentence(build)}" if build else ""
+        text = (
+            f"The parts come up on slide {brief.session_build_slide}{build_text}"
+        )
+    else:
+        tokens = {
+            token
+            for token in re.findall(r"[a-z0-9]+", lowered)
+            if len(token) >= 4 and token not in _SCOPE_STOPWORDS
+        }
+        best_score = 0
+        match: tuple[int, str] | None = None
+        for number, title in brief.later_slides:
+            title_lowered = title.lower()
+            score = sum(
+                1
+                for token in tokens
+                if re.search(rf"\b{re.escape(token)}\b", title_lowered)
+            )
+            if score > best_score:
+                best_score = score
+                match = (number, title)
+        if match is not None:
+            label = (
+                match[1].split(":", 1)[0]
+                if ":" in match[1]
+                else match[1]
+            )
+            text = (
+                f"That comes up on slide {match[0]}: "
+                f"{_trim(label, 90)} We'll cover it soon."
+            )
+        else:
+            text = (
+                "That's not on this slide. This slide is about: "
+                f"{_sentence(brief.goal)} We'll keep going with the lesson."
+            )
+    if age_mode == "sprout":
+        text = _limit_sentences(text, 3)
+    return AssistantReply(
+        text=text,
+        suggestions=("What's first?", "What do we build?", "Give me a hint"),
+        hint_level=0,
+        intent="scope",
+        audience="student",
+        role=brief.role,
+        citations=(),
+    )
+
+
 def _first_note_fact(notes: tuple[str, ...]) -> str | None:
     skip = (
         "session tips",
@@ -747,6 +1108,22 @@ def _hints(
         level_three = (
             f"A strong answer includes: {expected} "
             "Try saying it in your own words."
+        )
+    if role in {"title", "opener"} and brief.session_outcomes:
+        outcome = _short_outcome(brief.session_outcomes[0])
+        level_one = (
+            "Look at the session goal. What is one thing you will build "
+            "or learn today?"
+        )
+        level_two = (
+            f"The session goal says your team will {outcome}. "
+            "Which word sounds most important?"
+        )
+        build = _friendly_build(brief.session_build_title)
+        if build:
+            level_two += f" The build is {_sentence(build)}"
+        level_three = (
+            f"A strong answer mentions: your team will {outcome}."
         )
     return tuple(dict.fromkeys((level_one, level_two, level_three)))
 
@@ -1030,10 +1407,57 @@ def build_slide_brief(
             ]
         )
     )
+    builds = session.get("builds") or []
+    activities = session.get("activities") or []
+    first_activity = activities[0] if activities else None
+    next_activity = activities[1] if len(activities) > 1 else None
+    build_slide = next(
+        (
+            int(item.get("number") or 0)
+            for item in session.get("slides") or []
+            if item.get("build_relevant")
+        ),
+        None,
+    )
+    activity_slide = (
+        int(first_activity.get("slide") or 0)
+        if first_activity is not None
+        else 0
+    )
+    next_activity_slide = (
+        int(next_activity.get("slide") or 0)
+        if next_activity is not None
+        else 0
+    )
+    later_slides = tuple(
+        (
+            int(item.get("number") or 0),
+            _clean(item.get("title")),
+        )
+        for item in session.get("slides") or []
+        if int(item.get("number") or 0) > slide_number
+    )[:8]
     brief = SlideBrief(
         session_number=session_number,
         session_title=_clean(session.get("title")),
         session_outcomes=session_outcomes,
+        session_build_title=(
+            _clean(builds[0].get("title")) if builds else None
+        ),
+        session_build_slide=build_slide,
+        session_activity_title=(
+            _clean(first_activity.get("title"))
+            if first_activity is not None
+            else None
+        ),
+        session_activity_slide=activity_slide or None,
+        session_next_activity_title=(
+            _clean(next_activity.get("title"))
+            if next_activity is not None
+            else None
+        ),
+        session_next_activity_slide=next_activity_slide or None,
+        later_slides=later_slides,
         slide_number=slide_number,
         slide_kind=_clean(slide.get("kind")),
         role=role,
@@ -1070,6 +1494,13 @@ def build_slide_brief(
         session_number=brief.session_number,
         session_title=brief.session_title,
         session_outcomes=brief.session_outcomes,
+        session_build_title=brief.session_build_title,
+        session_build_slide=brief.session_build_slide,
+        session_activity_title=brief.session_activity_title,
+        session_activity_slide=brief.session_activity_slide,
+        session_next_activity_title=brief.session_next_activity_title,
+        session_next_activity_slide=brief.session_next_activity_slide,
+        later_slides=brief.later_slides,
         slide_number=brief.slide_number,
         slide_kind=brief.slide_kind,
         role=brief.role,
@@ -1098,7 +1529,11 @@ def build_slide_brief(
 
 def _is_question(text: str) -> bool:
     lowered = text.strip().lower()
-    return "?" in lowered or lowered.startswith(_QUESTION_STARTERS)
+    return (
+        "?" in lowered
+        or lowered.startswith(_QUESTION_STARTERS)
+        or bool(_QUESTION_WORD_PATTERN.search(lowered))
+    )
 
 
 def _looks_like_idea(text: str, role: str) -> bool:
@@ -1111,7 +1546,7 @@ def _looks_like_idea(text: str, role: str) -> bool:
         return False
     if _is_question(lowered):
         return False
-    return len(lowered.split()) >= 3
+    return len(lowered.split()) >= 1
 
 
 def classify_intent(message: str, brief: SlideBrief) -> str:
@@ -1137,35 +1572,65 @@ def classify_intent(message: str, brief: SlideBrief) -> str:
         for phrase in ("ask me a question", "ask me something")
     ):
         return "discussion"
-    if any(word in text for word in ("clean up", "cleanup", "tidy")):
+    if _is_question(text) and any(
+        word in text for word in ("clean up", "cleanup", "tidy")
+    ):
         return "cleanup"
     if any(
         phrase in text
         for phrase in ("is this right", "did i", "does this count", "check my")
     ):
         return "check"
-    if any(word in text for word in ("parts", "pieces", "bag")):
+    if _is_question(text) and any(
+        word in text for word in ("parts", "pieces", "piece", "bricks", "lego")
+    ):
         return "parts"
-    if any(word in text for word in ("notebook", "write", "draw")):
+    if _is_question(text) and any(
+        word in text for word in ("notebook", "write", "draw")
+    ):
         return "notebook"
-    if any(word in text for word in ("job", "career", "biologist", "scientist")):
+    if _is_question(text) and any(
+        word in text for word in ("job", "career", "biologist", "scientist")
+    ):
         return "career"
-    if any(
+    if _is_question(text) and any(
         phrase in text
         for phrase in ("share", "present", "tell my team", "explain to")
     ):
         return "share"
     if any(
         phrase in text
-        for phrase in ("first", "next", "what do i do", "how do i start")
+        for phrase in (
+            "first",
+            "next",
+            "what do i do",
+            "how do i start",
+            "how should i start",
+            "where do i start",
+            "where do i go",
+            "where should i",
+            "from there",
+            "after that",
+            "then what",
+            "what next",
+            "get started",
+            "start the lesson",
+            "open the lesson",
+            "open spike",
+            "open the app",
+        )
     ):
         return "next"
     if text.startswith(("ask me", "tell me", "show me", "give me")):
         return "explain"
+    if _IDEA_PATTERN.search(text):
+        return "idea"
     if _looks_like_idea(message, brief.role):
         return "idea"
     if _is_question(text):
         return "explain"
+    if brief.role in {"title", "opener", "recap"} and len(text.split()) >= 3:
+        return "plan"
     return "explain"
 
 
@@ -1211,19 +1676,91 @@ def _limit_sentences(text: str, limit: int) -> str:
     return " ".join(parts[:limit])
 
 
+def _discussion_idea_follow_up(message: str) -> str:
+    lowered = message.lower()
+    if any(word in lowered for word in ("plant", "eat", "food")):
+        return "What else would it need to stay healthy?"
+    if any(
+        fragment in lowered
+        for fragment in ("monk", "monek", "animal", "climb")
+    ):
+        return "Where would it hide in the tree—up in the canopy or lower down?"
+    if "canopy" in lowered:
+        return "What would it find up in the canopy?"
+    if "rainforest" in lowered:
+        return "What is one sound or color you would notice there?"
+    if "tree" in lowered:
+        return "Which layer of the tree would it use, and why?"
+    return "What is one more detail you noticed?"
+
+
 def _idea_reply(
     brief: SlideBrief,
     message: str,
     age_mode: AgeMode,
 ) -> AssistantReply:
-    follow_up = _IDEA_FOLLOW_UPS.get(
-        brief.role, _IDEA_FOLLOW_UPS["activity"]
-    )
+    normalized = message.strip().lower().rstrip("!")
+    if normalized in {
+        "i have an idea",
+        "i've got an idea",
+        "i got an idea",
+        "i have a idea",
+    }:
+        text = (
+            "Ooh, tell me your idea! What would you try?"
+            if age_mode == "sprout"
+            else (
+                "Ooh, I want to hear it! What is your idea, and what would "
+                "you try first?"
+            )
+        )
+        return AssistantReply(
+            text=text,
+            suggestions=("What if we...", "We could...", "I noticed..."),
+            hint_level=0,
+            intent="idea",
+            audience="student",
+            role=brief.role,
+            citations=(),
+        )
+    lowered = message.lower()
+    if brief.role in {"title", "opener"}:
+        if "sound" in lowered or "alarm" in lowered:
+            follow_up = "What sound would you choose, and when should it play?"
+        elif "sensor" in lowered or "notice" in lowered:
+            follow_up = (
+                "What would the sensor notice first when you get closer?"
+            )
+        elif "detect" in lowered or "animal" in lowered:
+            follow_up = "Which animal would it detect, and how?"
+        elif "model" in lowered:
+            follow_up = "What part of the model would do that?"
+        else:
+            follow_up = _IDEA_FOLLOW_UPS["title"]
+    elif brief.role in {"discussion", "share", "notebook", "activity"}:
+        follow_up = _discussion_idea_follow_up(message)
+    else:
+        follow_up = _IDEA_FOLLOW_UPS.get(
+            brief.role, _IDEA_FOLLOW_UPS["activity"]
+        )
     idea = _trim(message)
-    opener = "Ooh, I love that idea!"
+    openers = (
+        "Nice thinking!",
+        "I like that!",
+        "Good observation!",
+        "That's a great idea!",
+        "Ooh, I love that idea!",
+    )
+    opener = openers[(len(message) + brief.slide_number) % len(openers)]
+    short = len(message.split()) <= 2
     if age_mode == "sprout":
         first_question = re.split(r"(?<=[?])\s+", follow_up)[0]
-        text = f"{opener} You said “{idea}”. {first_question}"
+        if short:
+            text = f"{opener} {first_question}"
+        else:
+            text = f"{opener} You said “{idea}”. {first_question}"
+    elif short:
+        text = f"{opener} {follow_up}"
     else:
         text = f"{opener} You said: “{idea}”. {follow_up}"
     return AssistantReply(
@@ -1611,16 +2148,6 @@ def _student_reply(
 ) -> AssistantReply:
     if intent == "idea":
         return _idea_reply(brief, message, age_mode)
-    if intent == "parts":
-        return _parts_reply(brief, age_mode)
-    if intent == "notebook":
-        return _notebook_reply(brief)
-    if intent == "career":
-        return _career_reply(brief)
-    if intent == "share":
-        return _share_reply(brief, age_mode)
-    if intent == "cleanup":
-        return _cleanup_reply(brief)
     if intent == "hint":
         level = max(0, min(hint_level, len(brief.hints) - 1))
         text = brief.hints[level]
@@ -1643,6 +2170,24 @@ def _student_reply(
             role=brief.role,
             citations=(),
         )
+    if brief.role in {"title", "opener"}:
+        if intent == "next":
+            return _start_reply(brief, message, age_mode)
+        if intent == "plan":
+            return _plan_reply(brief, message, age_mode)
+        if _is_overview_question(message):
+            return _overview_reply(brief, age_mode, next_step=False)
+        return _scope_reply(brief, message, age_mode)
+    if intent == "parts":
+        return _parts_reply(brief, age_mode)
+    if intent == "notebook":
+        return _notebook_reply(brief)
+    if intent == "career":
+        return _career_reply(brief)
+    if intent == "share":
+        return _share_reply(brief, age_mode)
+    if intent == "cleanup":
+        return _cleanup_reply(brief)
     if intent == "check":
         text = (
             f"Let's check together. A strong answer on this slide includes: "
@@ -1810,6 +2355,19 @@ def suggested_prompts(brief: SlideBrief, *, audience: Audience) -> tuple[str, ..
             "What should I listen for?",
         )
     prompts = {
+        "title": (
+            "What are we doing today?",
+            "What do we build?",
+            "What's first?",
+            "Give me a hint",
+        ),
+        "opener": (
+            "What are we doing today?",
+            "What do we build?",
+            "What's first?",
+            "Give me a hint",
+        ),
+        "recap": ("What did we do last time?", "Give me a hint", "I have an idea!"),
         "build": (
             "What do I do first?",
             "What parts do I need?",
@@ -1877,6 +2435,8 @@ def starter_message(
             f"Facilitator view. {brief.goal} "
             "Pick a prompt below for moves, scaffolds, and stretches."
         )
+    if brief.role in {"title", "opener"}:
+        return _overview_text(brief, age_mode, greeting=True)
     if age_mode == "sprout":
         return f"Hi! {brief.goal} What would you like to try?"
     return (

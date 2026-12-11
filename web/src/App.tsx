@@ -128,11 +128,7 @@ function App() {
         : 'Checking API'
 
   const showFunCameo =
-    view === 'home' ||
-    view === 'sessions' ||
-    view === 'session' ||
-    view === 'build' ||
-    view === 'gameLab'
+    view === 'home' || view === 'sessions' || view === 'gameLab'
 
   return (
     <div className="site-shell">
@@ -228,6 +224,7 @@ function App() {
         <BuildBoard
           buildId={buildId}
           mode={buildMode}
+          ageMode={session.mode}
           onBack={() => setView(buildReturnView)}
         />
       ) : null}

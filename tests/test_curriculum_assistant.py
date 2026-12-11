@@ -13,7 +13,12 @@ from fastapi.testclient import TestClient
 from bioglow.api.auth import KidStore
 from bioglow.api.main import create_app
 from bioglow.assistant_generator import (
+    FallbackCurriculumGenerator,
     GeminiCurriculumGenerator,
+    GeneratedReply,
+    GroqCurriculumGenerator,
+    OpenRouterCurriculumGenerator,
+    build_curriculum_generator,
     generate_with_fallback,
 )
 from bioglow.assistant_safety import screen_message, validate_reply
@@ -22,6 +27,7 @@ from bioglow.curriculum_assistant import (
     answer_curriculum_question,
     build_slide_brief,
     public_brief,
+    starter_message,
     suggested_prompts,
 )
 
@@ -71,6 +77,220 @@ def test_book2_build_points_to_the_build_pages_for_parts() -> None:
     reply = answer_curriculum_question(brief, "What parts do I need?")
     assert "Book 2 pages" in reply.text
     assert "first page" in reply.text
+
+
+def test_title_slide_gives_a_session_overview() -> None:
+    brief = _brief(3, 1)
+
+    reply = answer_curriculum_question(
+        brief, "What are we doing today?", age_mode="builder"
+    )
+
+    assert reply.intent == "overview"
+    assert "Animal Alarm" in reply.text
+    assert "sensor blocks" in reply.text
+    assert "SPIKE App" in reply.text
+    assert "Next" in reply.text
+
+
+def test_title_slide_sprout_overview_is_short_and_specific() -> None:
+    brief = _brief(3, 1)
+
+    reply = answer_curriculum_question(
+        brief, "What are we doing today?", age_mode="sprout"
+    )
+
+    assert "Animal Alarm model" in reply.text
+    assert "SPIKE App" in reply.text
+    assert len(reply.text.split(". ")) <= 4
+
+
+def test_title_slide_statements_become_concrete_plans() -> None:
+    brief = _brief(3, 1)
+
+    sensor = answer_curriculum_question(
+        brief, "it can notice me getting closer", age_mode="sprout"
+    )
+    animal = answer_curriculum_question(
+        brief, "a model to detect animal", age_mode="sprout"
+    )
+
+    assert sensor.intent == "plan"
+    assert "sensor" in sensor.text.lower()
+    assert "slide 6" in sensor.text
+    assert animal.intent == "plan"
+    assert "love that idea" not in animal.text.lower()
+    assert "slide 6" in animal.text
+
+
+def test_title_slide_directions_do_not_repeat_the_overview() -> None:
+    brief = _brief(3, 1)
+
+    start = answer_curriculum_question(
+        brief, "how should I start", age_mode="sprout"
+    )
+    next_step = answer_curriculum_question(
+        brief, "but where do i go from there", age_mode="sprout"
+    )
+
+    assert start.intent == "next"
+    assert "Tap Next" in start.text
+    assert "slide 6" in start.text
+    assert next_step.intent == "next"
+    assert "slide 9" in next_step.text
+    assert "love that idea" not in next_step.text.lower()
+
+
+def test_title_slide_plans_do_not_sound_like_ideas() -> None:
+    brief = _brief(3, 1)
+
+    parts = answer_curriculum_question(
+        brief, "try and collect all the lego parts needed", age_mode="sprout"
+    )
+    app = answer_curriculum_question(
+        brief,
+        "make sure I can open the spikeapp and get ready for the build",
+        age_mode="sprout",
+    )
+    learn = answer_curriculum_question(
+        brief,
+        "try and learn about the bilogist and rainforest",
+        age_mode="sprout",
+    )
+
+    for reply in (parts, app, learn):
+        assert reply.intent == "plan"
+        assert "love that idea" not in reply.text.lower()
+    assert "parts list" in parts.text.lower()
+    assert "SPIKE App" in app.text
+    assert "rainforest" in learn.text.lower()
+
+
+def test_title_slide_explicit_idea_is_acknowledged() -> None:
+    brief = _brief(3, 1)
+
+    reply = answer_curriculum_question(
+        brief, "what if the alarm plays a monkey sound?", age_mode="sprout"
+    )
+
+    assert reply.intent == "idea"
+    assert "sound" in reply.text.lower()
+
+
+def test_title_slide_first_step_opens_the_first_activity() -> None:
+    brief = _brief(3, 1)
+
+    reply = answer_curriculum_question(
+        brief, "What's first?", age_mode="builder"
+    )
+
+    assert reply.intent == "next"
+    assert "Tap Next" in reply.text
+    assert "slide 6" in reply.text
+    assert "In the SPIKE App" in reply.text
+
+
+def test_title_slide_scope_points_to_the_later_slide() -> None:
+    brief = _brief(2, 1)
+
+    camouflage = answer_curriculum_question(
+        brief, "What is camouflage?", age_mode="sprout"
+    )
+    building = answer_curriculum_question(
+        brief, "How do we build the animal?", age_mode="sprout"
+    )
+    parts = answer_curriculum_question(
+        brief, "What parts do I need?", age_mode="sprout"
+    )
+
+    assert camouflage.intent == "scope"
+    assert "slide 3" in camouflage.text
+    assert building.intent == "scope"
+    assert "slide 6" in building.text
+    assert parts.intent == "scope"
+    assert "slide 6" in parts.text
+
+
+def test_title_slide_scope_does_not_invent_a_match() -> None:
+    brief = _brief(2, 1)
+
+    reply = answer_curriculum_question(
+        brief, "What is a volcano?", age_mode="sprout"
+    )
+
+    assert reply.intent == "scope"
+    assert "not on this slide" in reply.text.lower()
+    assert "slide 2" not in reply.text
+
+
+def test_title_slide_hints_use_the_session_outcome() -> None:
+    brief = _brief(3, 1)
+
+    assert "sensor blocks" in brief.hints[1]
+    assert "Animal Alarm model" in brief.hints[1]
+
+
+def test_title_slide_starter_is_a_session_overview() -> None:
+    brief = _brief(3, 1)
+
+    starter = starter_message(
+        brief, audience="student", age_mode="builder"
+    )
+
+    assert "Your team will" in starter
+    assert "sensor blocks" in starter
+    assert "First up" in starter
+
+
+def test_discussion_one_word_answer_gets_a_content_follow_up() -> None:
+    brief = _brief(1, 7)
+    reply = answer_curriculum_question(brief, "moneky", age_mode="builder")
+
+    assert reply.intent == "idea"
+    assert "where would it hide" in reply.text.lower()
+
+
+def test_natural_discussion_reply_is_not_rejected_for_drift() -> None:
+    brief = _brief(1, 7)
+    fallback = answer_curriculum_question(
+        brief, "yes, it climbs the tree and eat plants", age_mode="builder"
+    )
+
+    class NaturalGenerator:
+        def generate(
+            self,
+            brief,
+            message,
+            *,
+            audience,
+            age_mode,
+            hint_level,
+            fallback,
+            history=(),
+            deadline=None,
+        ) -> GeneratedReply:
+            return GeneratedReply(
+                text=(
+                    "A monkey climbs and eats plants, so it would find food "
+                    "and safety in the canopy. What else would it need?"
+                ),
+                suggestions=(),
+                provider="natural",
+                model="stub",
+            )
+
+    reply = generate_with_fallback(
+        NaturalGenerator(),
+        brief,
+        "yes, it climbs the tree and eat plants",
+        audience="student",
+        age_mode="builder",
+        hint_level=0,
+        fallback=fallback,
+    )
+
+    assert reply.provider == "natural"
+    assert "canopy" in reply.text
 
 
 def test_discussion_slide_has_guiding_question_and_moves() -> None:
@@ -126,7 +346,6 @@ def test_idea_is_acknowledged_and_followed_up() -> None:
     )
 
     assert reply.intent == "idea"
-    assert "love that idea" in reply.text.lower()
     assert "monkey" in reply.text.lower()
     assert "?" in reply.text
 
@@ -141,13 +360,13 @@ def test_ask_me_a_question_is_a_discussion_prompt_not_an_idea() -> None:
     assert "?" in reply.text
 
 
-def test_i_have_an_idea_is_acknowledged_on_a_build_slide() -> None:
+def test_i_have_an_idea_asks_the_child_to_share_it() -> None:
     brief = _brief(1, 8)
 
     reply = answer_curriculum_question(brief, "I have an idea!")
 
     assert reply.intent == "idea"
-    assert "love that idea" in reply.text.lower()
+    assert "want to hear it" in reply.text.lower()
 
 
 def test_student_hides_citations_and_facilitator_shows_them() -> None:
@@ -375,6 +594,241 @@ def test_generator_invented_number_falls_back_to_the_guide() -> None:
     )
 
     assert reply.provider == "guide"
+
+
+def test_groq_generator_parses_a_chat_completion() -> None:
+    brief = _brief(1, 5)
+    fallback = answer_curriculum_question(brief, "What do I see?")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert "api.groq.com" in str(request.url)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "reply": (
+                                        "Look at the Explore Story on page 4. "
+                                        "What do you notice?"
+                                    ),
+                                    "suggestions": ["What else?"],
+                                }
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    generator = GroqCurriculumGenerator(
+        "test-key", transport=httpx.MockTransport(handler)
+    )
+    generated = generator.generate(
+        brief,
+        "What do I see?",
+        audience="student",
+        age_mode="builder",
+        hint_level=0,
+        fallback=fallback,
+    )
+
+    assert generated.provider == "groq"
+    assert "Explore Story" in generated.text
+
+
+def test_auto_provider_prefers_groq_then_openrouter(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("BIOGLOW_ASSISTANT_PROVIDER", raising=False)
+    monkeypatch.delenv("BIOGLOW_ASSISTANT_MODEL", raising=False)
+    settings = replace(
+        Settings.from_env(),
+        groq_api_key="groq-key",
+        openrouter_api_key="openrouter-key",
+        openai_api_key=None,
+        gemini_api_key=None,
+    )
+
+    generator = build_curriculum_generator(settings)
+
+    assert isinstance(generator, FallbackCurriculumGenerator)
+    assert isinstance(generator.generators[0], GroqCurriculumGenerator)
+    assert isinstance(generator.generators[1], OpenRouterCurriculumGenerator)
+
+
+def test_provider_can_be_forced_to_openrouter(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("BIOGLOW_ASSISTANT_PROVIDER", "openrouter")
+    settings = replace(
+        Settings.from_env(),
+        groq_api_key="groq-key",
+        openrouter_api_key="openrouter-key",
+    )
+
+    generator = build_curriculum_generator(settings)
+
+    assert isinstance(generator, OpenRouterCurriculumGenerator)
+
+
+def test_deterministic_provider_returns_none(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("BIOGLOW_ASSISTANT_PROVIDER", "deterministic")
+
+    assert build_curriculum_generator(Settings.from_env()) is None
+
+
+def test_generator_strips_markdown_from_the_reply() -> None:
+    brief = _brief(1, 5)
+    fallback = answer_curriculum_question(brief, "What do I see?")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "reply": (
+                                                "**Look** at the Explore Story "
+                                                "on page 4. What do you notice?"
+                                            )
+                                        }
+                                    )
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+
+    generator = GeminiCurriculumGenerator(
+        "test-key", transport=httpx.MockTransport(handler)
+    )
+    generated = generator.generate(
+        brief,
+        "What do I see?",
+        audience="student",
+        age_mode="builder",
+        hint_level=0,
+        fallback=fallback,
+    )
+
+    assert "**" not in generated.text
+    assert generated.text.startswith("Look")
+
+
+def test_fallback_tries_the_next_provider_when_the_first_drifts() -> None:
+    brief = _brief(3, 1)
+    fallback = answer_curriculum_question(
+        brief, "how should I start", age_mode="builder"
+    )
+
+    class StubGenerator:
+        def __init__(self, text: str, provider: str) -> None:
+            self.text = text
+            self.provider = provider
+
+        def generate(
+            self,
+            brief,
+            message,
+            *,
+            audience,
+            age_mode,
+            hint_level,
+            fallback,
+            history=(),
+            deadline=None,
+        ) -> GeneratedReply:
+            return GeneratedReply(
+                text=self.text,
+                suggestions=(),
+                provider=self.provider,
+                model="stub",
+            )
+
+    composite = FallbackCurriculumGenerator(
+        [
+            StubGenerator(
+                "What do you think you should do?",
+                "first",
+            ),
+            StubGenerator(
+                "Tap Next to open Activity 1 on slide 6.",
+                "second",
+            ),
+        ]
+    )
+    reply = generate_with_fallback(
+        composite,
+        brief,
+        "how should I start",
+        audience="student",
+        age_mode="builder",
+        hint_level=0,
+        fallback=fallback,
+    )
+
+    assert reply.provider == "second"
+
+
+def test_generator_drift_falls_back_to_the_guide() -> None:
+    brief = _brief(3, 1)
+    fallback = answer_curriculum_question(
+        brief, "how should I start", age_mode="builder"
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "reply": (
+                                                "What do you think you should "
+                                                "do?"
+                                            )
+                                        }
+                                    )
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+
+    generator = GeminiCurriculumGenerator(
+        "test-key", transport=httpx.MockTransport(handler)
+    )
+    reply = generate_with_fallback(
+        generator,
+        brief,
+        "how should I start",
+        audience="student",
+        age_mode="builder",
+        hint_level=0,
+        fallback=fallback,
+    )
+
+    assert reply.provider == "guide"
+    assert "tap next" in reply.text.lower()
+    assert "slide 6" in reply.text
 
 
 def test_generator_failure_falls_back_to_the_guide() -> None:

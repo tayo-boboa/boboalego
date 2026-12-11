@@ -36,6 +36,22 @@ function errorMessage(error: unknown): string {
   return 'The slide helper could not answer. Ask your coach or try again.'
 }
 
+function providerLabel(provider: string): string {
+  if (provider === 'groq') {
+    return 'Groq'
+  }
+  if (provider === 'openrouter') {
+    return 'OpenRouter'
+  }
+  if (provider === 'gemini') {
+    return 'Gemini'
+  }
+  if (provider === 'openai') {
+    return 'OpenAI'
+  }
+  return 'Grounded guide'
+}
+
 function citationLabel(value: string): string {
   const slide = value.match(/^slides-(\d+)#s(\d+)$/)
   if (slide) {
@@ -76,6 +92,7 @@ export default function CurriculumAssistant({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [hintLevel, setHintLevel] = useState(0)
+  const [provider, setProvider] = useState('guide')
   const [reload, setReload] = useState(0)
   const endRef = useRef<HTMLDivElement>(null)
   const nextId = useRef(1)
@@ -95,6 +112,7 @@ export default function CurriculumAssistant({
     setSuggestions([])
     setMessages([])
     setHintLevel(0)
+    setProvider('guide')
     nextId.current = 1
     getSlideAssistance(sessionNumber, slideNumber, audience, ageMode)
       .then((data) => {
@@ -179,7 +197,10 @@ export default function CurriculumAssistant({
         citations: reply.citations,
       })
       setSuggestions(reply.suggestions)
-      setHintLevel(reply.hint_level)
+      setProvider(reply.provider)
+      if (reply.intent === 'hint') {
+        setHintLevel(reply.hint_level)
+      }
     } catch (caught) {
       setError(errorMessage(caught))
       addMessage({
@@ -378,8 +399,8 @@ export default function CurriculumAssistant({
 
           <p className="assistant-note">
             {audience === 'facilitator'
-              ? 'Facilitator view · grounded in this slide’s notes, intent, and activity tasks.'
-              : 'Grounded in this slide’s notes and activity. No links, no personal details.'}
+              ? `Engine: ${providerLabel(provider)} · facilitator view follows the current slide and its notes.`
+              : 'Ask about this slide. If it’s coming later, I’ll tell you.'}
           </p>
         </>
       ) : null}

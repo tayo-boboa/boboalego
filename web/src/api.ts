@@ -276,6 +276,69 @@ export type ChatTurn = {
   text: string
 }
 
+export type BuildBrief = {
+  build_id: string
+  build_title: string
+  page: number
+  page_count: number
+  page_title: string
+  page_kind: string
+  role_label: string
+  step_number: number | null
+  goal: string
+  expected: string[]
+  pieces: { label: string; quantity: string | null }[]
+  safety: string[]
+  hint_count: number
+  has_description: boolean
+}
+
+export type BuildAssistance = {
+  brief: BuildBrief
+  suggestions: string[]
+  starter: string
+}
+
+export type BuildReply = {
+  reply: string
+  suggestions: string[]
+  hint_level: number
+  intent: string
+  role: string
+  role_label: string
+  audience: 'student' | 'facilitator'
+  provider: string
+  citations: string[]
+  safety: string | null
+}
+
+export async function getBuildAssistance(
+  buildId: string,
+  page: number,
+  audience: 'student' | 'facilitator',
+  ageMode: Mode,
+): Promise<BuildAssistance> {
+  const query = new URLSearchParams({ audience, age_mode: ageMode })
+  return request<BuildAssistance>(
+    `/api/builds/${encodeURIComponent(buildId)}/pages/${page}/assistance?${query}`,
+  )
+}
+
+export async function askBuild(payload: {
+  build_id: string
+  page: number
+  message: string
+  audience: 'student' | 'facilitator'
+  age_mode: Mode
+  hint_level: number
+  history: ChatTurn[]
+}): Promise<BuildReply> {
+  return request<BuildReply>('/api/assistance/build', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 export async function getSlideAssistance(
   session: number,
   slide: number,

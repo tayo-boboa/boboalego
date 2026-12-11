@@ -74,14 +74,29 @@ The session sidebar is a grounded slide helper. It reads the human-authored slid
 - **Guide me** is the student view. It gives a three-step hint ladder, checks understanding, explains vocabulary, points to the right notebook page, lists build parts, and acknowledges a child's own idea with a specific follow-up.
 - **Facilitator** is the coach view. It returns three concrete moves, a "listen for", a scaffold for a stuck child, and a stretch question. It also shows friendly grounding labels.
 - The helper refuses links, personal details, unsafe content, prompt injection, and off-topic requests. Child replies hide citations; the facilitator view shows them.
-- The deterministic guide is always available offline. If `OPENAI_API_KEY` or `GEMINI_API_KEY` is set, the API can rephrase the same brief through the provider adapter and falls back to the guide on any error. Set `BIOGLOW_ASSISTANT_PROVIDER=deterministic` to force offline mode, or `BIOGLOW_ASSISTANT_MODEL` to override the model (the Gemini default is `gemini-3.1-flash-lite`).
+- The deterministic guide is always available offline. If a provider key is configured, the API can rephrase the same brief through the provider adapter. Auto mode prefers the free providers first: **Groq → OpenRouter → OpenAI → Gemini**. Every generated reply is checked against the grounded fallback; if it drifts, invents a number, leaks a link, or times out, the guide answers instead.
+- Set `BIOGLOW_ASSISTANT_PROVIDER` to `groq`, `openrouter`, `openai`, `gemini`, `auto`, or `deterministic`. Model overrides use `BIOGLOW_GROQ_MODEL`, `BIOGLOW_OPENROUTER_MODEL`, `BIOGLOW_OPENAI_MODEL`, or `BIOGLOW_GEMINI_MODEL`.
+- Defaults: Groq `qwen/qwen3.8-27b`, OpenRouter `openrouter/free`, Gemini `gemini-flash-lite-latest`.
+- OpenRouter paid models require **account credits**. A key-level limit is only a spending cap, not a prepaid balance: a key can show `limit: 100` and `limit_remaining: 100` while `total_credits` is `0`. In that state paid models return `402 Insufficient credits`; the helper uses `openrouter/free` or the next provider. Add credits at `openrouter.ai/settings/credits` and set `BIOGLOW_OPENROUTER_MODEL` (for example `google/gemini-3.5-flash-lite`) to use a paid model.
+- **Active configuration until OpenRouter account credits are available:** free providers only — Groq free → OpenRouter `:free` → Gemini → grounded guide. Do not set a paid `BIOGLOW_OPENROUTER_MODEL` yet.
+- The panel shows which engine answered: `Groq`, `OpenRouter`, `Gemini`, `OpenAI`, or `Grounded guide`.
 
 Endpoints:
 
 ```
 GET  /api/sessions/{session}/slides/{slide}/assistance?audience=student|facilitator
 POST /api/assistance/curriculum
+GET  /api/builds/{build_id}/pages/{page}/assistance?audience=student|facilitator
+POST /api/assistance/build
 ```
+
+### Build assistance
+
+The build board sidebar is now live as well. It reads the human build-page records first: image orientation, visible landmarks, pieces needed, step instructions, assembly check, safety notes, and coach checks. For Book 2 pages without a human page description, it falls back to the human step text and parts.
+
+- **Guide me** gives a page-specific hint ladder, the pieces on the page, a safety callout when the page has one, an assembly check, and a specific acknowledgment of a child's own modification idea.
+- **Facilitator** gives a page plan, watch-fors, a listen-for, differentiation, a stretch, coach checks, and friendly grounding labels.
+- The helper stays on the current page, resets when the page changes, and keeps the parts drawer underneath.
 
 Build illustrations live in `web/public/media/illustrations-animation/`. The build board shows an Illustration tab for the current page and falls back to the rendered PDF page otherwise.
 
