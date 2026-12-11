@@ -58,6 +58,15 @@ def count_tokens(text: str) -> int:
     return len(_tokenizer().encode(text, add_special_tokens=False).ids)
 
 
+def truncate_tokens(text: str, max_tokens: int) -> str:
+    """Trim text to at most ``max_tokens`` using the embedding tokenizer."""
+    tokenizer = _tokenizer()
+    encoded = tokenizer.encode(text, add_special_tokens=False)
+    if len(encoded.ids) <= max_tokens:
+        return text
+    return tokenizer.decode(encoded.ids[:max_tokens]).rstrip()
+
+
 def normalize_text(text: str) -> str:
     return " ".join(text.split())
 
