@@ -1206,11 +1206,22 @@ a {
   font-weight: 800;
 }
 
+.game-lab-invite {
+  max-width: 860px;
+  margin: -6px auto 28px;
+  text-align: center;
+}
+
+.game-lab-invite .lede {
+  max-width: none;
+  margin: 0 auto;
+}
+
 .game-lab-cheer {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 12px 0 0;
+  margin: 12px auto 0;
   padding: 8px 14px;
   border: 2px solid var(--ink);
   border-radius: var(--pill-radius);
@@ -4453,15 +4464,74 @@ h3,
 /* Game Lab library hand-off */
 
 .game-lab-library {
+  --footer-stripe-h: repeating-linear-gradient(
+    90deg,
+    var(--berry) 0 26px,
+    transparent 26px 34px,
+    var(--sun) 34px 60px,
+    transparent 60px 68px,
+    var(--leaf) 68px 94px,
+    transparent 94px 102px,
+    var(--sky) 102px 128px,
+    transparent 128px 136px,
+    var(--grape) 136px 162px,
+    transparent 162px 170px
+  );
+  --footer-stripe-v: repeating-linear-gradient(
+    180deg,
+    var(--berry) 0 26px,
+    transparent 26px 34px,
+    var(--sun) 34px 60px,
+    transparent 60px 68px,
+    var(--leaf) 68px 94px,
+    transparent 94px 102px,
+    var(--sky) 102px 128px,
+    transparent 128px 136px,
+    var(--grape) 136px 162px,
+    transparent 162px 170px
+  );
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   margin-block: 8px 40px;
   padding: 18px 22px;
-  border: 2px dashed var(--ink);
+  border: 2px solid transparent;
   border-radius: var(--card-radius);
-  background: #fffdf4;
+  background-color: transparent;
+  background-image:
+    linear-gradient(#fffdf4, #fffdf4),
+    var(--footer-stripe-h),
+    var(--footer-stripe-h),
+    var(--footer-stripe-v),
+    var(--footer-stripe-v);
+  background-origin: padding-box, border-box, border-box, border-box, border-box;
+  background-clip: padding-box, border-box, border-box, border-box, border-box;
+  background-position: 0 0, top left, bottom left, top left, top right;
+  background-size: auto, 100% 2px, 100% 2px, 2px 100%, 2px 100%;
+  background-repeat: no-repeat;
+}
+
+.game-lab-library .button--quiet {
+  border-color: var(--ink);
+  background: linear-gradient(
+    135deg,
+    var(--leaf-soft),
+    var(--sun-soft) 48%,
+    var(--sky-soft)
+  );
+  color: var(--ink);
+}
+
+.game-lab-library .button--quiet:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: linear-gradient(
+    135deg,
+    var(--leaf),
+    var(--sun) 48%,
+    var(--sky)
+  );
+  color: #fffdf8;
 }
 
 .game-lab-library h2 {

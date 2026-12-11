@@ -558,15 +558,7 @@ export default function GameLab({
           <button className="back-link" type="button" onClick={onBack}>
             ← Home
           </button>
-          <p className="eyebrow">Free-style</p>
           <h1>Game Lab</h1>
-          <p className="lede">
-            Let's explore the game you want together. I will translate your
-            description into the major component parts and the build you need.
-          </p>
-          <p className="game-lab-cheer">
-            Just describe the game in plain English and let's have fun! 🎮✨
-          </p>
         </div>
         <div className="screen-actions">
           <button
@@ -577,6 +569,16 @@ export default function GameLab({
             Browse build library →
           </button>
         </div>
+      </section>
+
+      <section className="game-lab-invite" aria-label="Game Lab invitation">
+        <p className="lede">
+          Let's explore the game you want together. I will translate your
+          description into the major component parts and the build you need.
+        </p>
+        <p className="game-lab-cheer">
+          Just describe the game in plain English and let's have fun! 🎮✨
+        </p>
       </section>
 
       <section className="idea-panel" aria-labelledby="idea-title">
