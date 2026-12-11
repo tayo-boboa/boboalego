@@ -1010,7 +1010,7 @@ def _plan_steps(
                 source="build",
                 review_state="grounded",
                 image_url=(
-                    f"/api/builds/{encoded}/pages/{page}/image?dpi=180"
+                    f"/api/builds/{encoded}/pages/{page}/image?dpi=72"
                     if encoded and page is not None
                     else None
                 ),
