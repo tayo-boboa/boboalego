@@ -51,10 +51,6 @@ export default function Sessions({ onOpenSession, onBack }: SessionsProps) {
           </button>
           <p className="eyebrow">Session page</p>
           <h1>Sessions</h1>
-          <p className="lede">
-            Ten session boards, each with the slide deck, build board, and
-            engineering notebook pages from the curriculum.
-          </p>
         </div>
       </section>
 
