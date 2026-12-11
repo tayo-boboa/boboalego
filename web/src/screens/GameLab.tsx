@@ -423,6 +423,23 @@ export default function GameLab({
     void runPlan(nextAnswers, strategy)
   }
 
+  function swapComponent(component: GameComponent, buildId: string) {
+    const keepBuilds = { ...selectedBuilds }
+    for (const item of plan?.components ?? []) {
+      keepBuilds[componentKey(item)] = item.build_id
+    }
+    keepBuilds[componentKey(component)] = buildId
+    setSelectedBuilds(keepBuilds)
+    void runPlan(answers, strategy, keepBuilds, false, {
+      title: `Swap for ${buildId}`,
+    })
+  }
+
+  function startNewIdea() {
+    reset()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   function chooseApproach(approach: GameAlternativeApproach) {
     const keepBuilds = { ...selectedBuilds }
     for (const component of plan?.components ?? []) {
@@ -732,16 +749,59 @@ export default function GameLab({
             </section>
           ) : null}
 
-          {plan.alternatives.length > 0 ? (
-            <section className="plan-alternatives" aria-labelledby="alternatives-title">
+          {plan.components.length > 0 ? (
+            <section
+              className="plan-alternatives"
+              aria-labelledby="alternatives-title"
+            >
               <div className="section-heading">
                 <p className="eyebrow">Change the plan</p>
-                <h3 id="alternatives-title">Pick a different build plan.</h3>
+                <h3 id="alternatives-title">Swap a build or add a layer.</h3>
               </div>
               <p className="plan-note">
-                Choosing one rebuilds the plan. New parts appear above and are
-                marked “New in this plan”.
+                Pick another reviewed build for a component, choose a bigger
+                approach, or start a new game idea.
               </p>
+
+              <div className="plan-swaps">
+                <h4>Swap a component</h4>
+                {plan.components.map((component) => (
+                  <div className="plan-swap" key={component.component_id}>
+                    <div className="plan-swap__head">
+                      <strong>{component.title}</strong>
+                      <span>{component.role_label}</span>
+                    </div>
+                    {component.alternatives.length > 0 ? (
+                      <div className="plan-swap__options">
+                        {component.alternatives.map((alternative) => (
+                          <button
+                            className="plan-swap__option"
+                            key={alternative.build_id}
+                            type="button"
+                            onClick={() =>
+                              swapComponent(component, alternative.build_id)
+                            }
+                            disabled={searching}
+                          >
+                            {alternative.title}
+                            <small>
+                              {alternative.missing_parts} missing
+                            </small>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="plan-swap__empty">
+                        No other reviewed build for this job.
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="plan-approach-heading">
+                <h4>Or change the whole approach</h4>
+              </div>
               <div className="plan-alternative-approaches">
                 {plan.alternatives.map((approach) => {
                   const current = approach.strategy === plan.strategy
@@ -765,6 +825,17 @@ export default function GameLab({
                     </button>
                   )
                 })}
+              </div>
+
+              <div className="plan-restart">
+                <button
+                  className="button button--quiet"
+                  type="button"
+                  onClick={startNewIdea}
+                  disabled={searching}
+                >
+                  Start a new game idea
+                </button>
               </div>
             </section>
           ) : null}

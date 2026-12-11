@@ -258,6 +258,19 @@ def test_bigger_adds_a_path_for_a_one_job_plan() -> None:
     )
 
 
+def test_selected_build_swaps_the_core_component() -> None:
+    plan = build_game_plan(
+        "a game that rolls a car down a ramp",
+        inventory=inventory_from_availability(),
+        child=LearnerProfile(kind="child", age_band="builder"),
+        selected_builds={"core": "go-cart"},
+    )
+
+    assert [component.build_id for component in plan.components] == [
+        "go-cart"
+    ]
+
+
 def test_bigger_keeps_the_current_simple_build() -> None:
     simple = build_game_plan(
         "a game that rolls a car down a ramp",
