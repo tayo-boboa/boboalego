@@ -121,6 +121,13 @@ def test_ask_rejects_blank_question(tmp_path: Path) -> None:
     assert response.status_code == 422
 
 
+def test_ask_keeps_the_full_sensor_definition(tmp_path: Path) -> None:
+    body = _ask(_member(tmp_path), "What is a sensor?")
+
+    assert body["status"] == "answered"
+    assert "temperature, or movement" in body["reply"]
+
+
 def test_ask_routes_intent_and_uses_the_message_session(
     tmp_path: Path, monkeypatch
 ) -> None:

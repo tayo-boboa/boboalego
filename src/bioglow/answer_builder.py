@@ -12,8 +12,9 @@ import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from bioglow.human_verify_clearance import REVIEW_STATE, RIGHTS_STATUS
 from bioglow.retrieval import Index, IndexFilters
@@ -36,6 +37,7 @@ PART_CANDIDATES = ROOT / "data" / "ontology" / "part-image-candidates.json"
 PART_SUBSTITUTIONS = ROOT / "data" / "ontology" / "part-substitutions.json"
 SUPPLEMENT_PARTS = ROOT / "data" / "ontology" / "supplement-build-parts.json"
 SUPPLEMENT_CHUNKS = ROOT / "data" / "chunks" / "supplement-corpus.jsonl"
+CHUNKS_DIR = ROOT / "data" / "chunks"
 ANSWER_THRESHOLD = 0.80
 CANDIDATE_THRESHOLD = 0.45
 MAX_CLAIM_TEXT = 360
@@ -361,13 +363,19 @@ def _load_supplement_chunks() -> tuple[dict[str, Any], ...]:
 def _load_substitutions() -> dict[str, Any] | None:
     if not PART_SUBSTITUTIONS.is_file():
         return None
-    return json.loads(PART_SUBSTITUTIONS.read_text(encoding="utf-8"))
+    return cast(
+        dict[str, Any],
+        json.loads(PART_SUBSTITUTIONS.read_text(encoding="utf-8")),
+    )
 
 
 def _load_supplement_parts() -> dict[str, Any] | None:
     if not SUPPLEMENT_PARTS.is_file():
         return None
-    return json.loads(SUPPLEMENT_PARTS.read_text(encoding="utf-8"))
+    return cast(
+        dict[str, Any],
+        json.loads(SUPPLEMENT_PARTS.read_text(encoding="utf-8")),
+    )
 
 
 def load_answer_bundle() -> AnswerBundle:
@@ -385,7 +393,7 @@ def _step_info(bundle: AnswerBundle, step_id: str) -> dict[str, Any]:
     for key in ("steps", "planned_steps"):
         info = (bundle.outline.build_map.get(key) or {}).get(step_id)
         if info:
-            return info
+            return cast(dict[str, Any], info)
     return {}
 
 
@@ -486,15 +494,17 @@ def _nearest_units(
             )
     candidates.sort(key=lambda item: (-item[0], item[1]))
     nearest: list[Candidate] = []
-    for score, unit_id, session_id, label in candidates[:limit]:
+    for score, unit_id, claim_session, label in candidates[:limit]:
         nearest.append(
             Candidate(
                 label=f"{label} (`{unit_id}`)",
                 citations=(unit_id,),
                 confidence=round(min(score, 1.0), 3),
-                session_id=session_id,
+                session_id=claim_session,
                 cross_session=bool(
-                    requested_session and session_id != requested_session
+                    requested_session
+                    and claim_session
+                    and claim_session != requested_session
                 ),
             )
         )
@@ -1047,6 +1057,27 @@ def _child_visible(text: str) -> str:
     return " ".join(text.split())
 
 
+@cache
+def _chunk_text(chunk_id: str) -> str:
+    """Return the full stored text for a locator chunk ID.
+
+    The ontology's ``pedagogical_intent.what`` is capped at 200 characters,
+    which can cut a vocabulary definition mid-word. The chunk files keep the
+    full source text, so prefer that for answer claims.
+    """
+    doc_id = chunk_id.split("#", 1)[0]
+    path = CHUNKS_DIR / f"{doc_id}.jsonl"
+    if not path.is_file():
+        return ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        record = json.loads(line)
+        if str(record.get("chunk_id") or "") == chunk_id:
+            return str(record.get("text") or "")
+    return ""
+
+
 def _generic_claims(
     bundle: AnswerBundle,
     query: str,
@@ -1057,7 +1088,9 @@ def _generic_claims(
     index: Index | None,
 ) -> tuple[tuple[Claim, ...], tuple[Candidate, ...], float]:
     wanted = query_tokens(query)
-    scored: list[tuple[float, str, str, str, str | None, bool, str, str]] = []
+    scored: list[
+        tuple[float, str, str, str, str | None, bool, str, str, str]
+    ] = []
     if index is not None:
         filters = IndexFilters(approved=True)
         hits = index.hybrid_search(query, filters=filters, final_limit=16, max_per_doc=3)
@@ -1085,10 +1118,16 @@ def _generic_claims(
             text_tokens = tokens(hit.text)
             overlap = wanted & text_tokens
             confidence = len(overlap) / len(wanted) if wanted else 0.0
-            label = str(hit.text or metadata.get("title") or hit.chunk_id)[:160]
+            full_text = str(
+                hit.text or metadata.get("title") or hit.chunk_id
+            )
+            label = full_text[:160]
             if audience == "child":
+                full_text = _child_visible(full_text)
                 label = _child_visible(label)[:160]
             else:
+                if supplemental:
+                    full_text = f"Supplement: {full_text}"
                 label = (
                     f"{'Supplement: ' if supplemental else ''}{label}"[:160]
                 )
@@ -1102,6 +1141,7 @@ def _generic_claims(
                     supplemental,
                     review,
                     rights,
+                    full_text,
                 )
             )
     else:
@@ -1109,11 +1149,21 @@ def _generic_claims(
             if session_id and unit_session != session_id:
                 continue
             for unit in units:
+                locator = unit.locator.get("chunk_id")
+                chunk_text = _chunk_text(str(locator)) if locator else ""
+                what = (
+                    unit.pedagogical_intent.what
+                    if unit.pedagogical_intent
+                    else ""
+                )
                 text = " ".join(
                     [
                         str(unit.title or ""),
-                        unit.pedagogical_intent.what if unit.pedagogical_intent else "",
-                        " ".join(str(task.get("text") or "") for task in unit.tasks),
+                        chunk_text or what,
+                        " ".join(
+                            str(task.get("text") or "")
+                            for task in unit.tasks
+                        ),
                         str(unit.what_it_shows or ""),
                     ]
                 )
@@ -1130,6 +1180,7 @@ def _generic_claims(
                         False,
                         str(unit.review_state or ""),
                         str(unit.rights_status or ""),
+                        text,
                     )
                 )
     scored.sort(key=lambda item: (item[5], -item[0], item[1]))
@@ -1147,6 +1198,7 @@ def _generic_claims(
         supplemental,
         review,
         rights,
+        claim_text,
     ) in scored:
         if confidence < CANDIDATE_THRESHOLD:
             continue
@@ -1168,7 +1220,7 @@ def _generic_claims(
         if top >= ANSWER_THRESHOLD and confidence >= ANSWER_THRESHOLD - 0.05:
             claims.append(
                 _claim(
-                    candidate.label,
+                    claim_text,
                     citations,
                     review_state=review or "source_stated",
                     rights_status=rights or "provided",
