@@ -102,6 +102,45 @@ def test_plan_parts_are_reviewed_catalog_ids() -> None:
                 assert part.part_id in known
 
 
+def test_plan_parts_carry_small_reviewed_image_urls() -> None:
+    plan = _plan()
+    images = [
+        part.image_url
+        for component in plan.components
+        for part in component.parts
+        if part.image_url
+    ]
+
+    assert images
+    assert all(url.startswith("/media/") for url in images)
+    assert all(
+        url.endswith((".png", ".jpg", ".jpeg")) for url in images
+    )
+
+
+def test_plan_steps_carry_page_image_urls() -> None:
+    plan = _plan()
+    steps = [
+        step
+        for component in plan.components
+        for step in component.steps
+        if step.image_url
+    ]
+
+    assert steps
+    assert all(
+        "/pages/" in (step.image_url or "") for step in steps
+    )
+
+
+def test_build_board_parts_carry_image_urls() -> None:
+    from bioglow.session_catalog import build_detail
+
+    detail = build_detail("levers")
+    assert detail is not None
+    assert any(part.get("image_url") for part in detail["parts"])
+
+
 def test_household_conversion_has_real_steps() -> None:
     records = household_records()
 

@@ -33,7 +33,24 @@ function errorMessage(error: unknown): string {
   if (error instanceof ApiRequestError) {
     return error.message
   }
-  return 'The build helper could not answer. Ask your coach or try again.'
+  return 'The build helper lost the connection for a moment. Try again.'
+}
+
+type BuildAskPayload = Parameters<typeof askBuild>[0]
+
+async function askBuildWithRetry(payload: BuildAskPayload) {
+  try {
+    return await askBuild(payload)
+  } catch (first) {
+    // A provider timeout or a dropped local request is usually transient.
+    // Retry once before showing the child a failure message.
+    await new Promise((resolve) => window.setTimeout(resolve, 700))
+    try {
+      return await askBuild(payload)
+    } catch {
+      throw first
+    }
+  }
 }
 
 function providerLabel(provider: string): string {
@@ -179,7 +196,7 @@ export default function BuildAssistant({
     history.push({ role: 'user', text: message })
     const trimmedHistory = history.slice(-8)
     try {
-      const reply = await askBuild({
+      const reply = await askBuildWithRetry({
         build_id: buildId,
         page,
         message,
@@ -203,7 +220,7 @@ export default function BuildAssistant({
       setError(errorMessage(caught))
       addMessage({
         role: 'assistant',
-        text: 'I could not reach the build helper. Ask your coach or try again.',
+        text: 'I lost the build helper for a moment. Try that question again — your page is still here.',
       })
     } finally {
       setBusy(false)

@@ -19,6 +19,7 @@ from bioglow.build_lab.blueprint import DESIGN_ID
 from bioglow.build_lab.content import part_rows
 from bioglow.build_lab.recipe import row_pages, row_quantity
 from bioglow.config import REPO_ROOT
+from bioglow.part_image_index import resolve_part_image
 
 DATA = REPO_ROOT / "data"
 ONTOLOGY = DATA / "ontology"
@@ -623,6 +624,9 @@ def _parts(build_id: str) -> list[dict[str, Any]]:
     for entry in sorted(aggregated.values(), key=lambda item: item["part_id"]):
         if int(entry["quantity"]) <= 0:
             continue
+        image = resolve_part_image(
+            entry["part_id"], entry["color"], build_id=build_id
+        )
         result.append(
             {
                 "part_id": entry["part_id"],
@@ -631,6 +635,9 @@ def _parts(build_id: str) -> list[dict[str, Any]]:
                 "quantity": int(entry["quantity"]),
                 "pages": sorted(entry["pages"]),
                 "confidence_band": entry["confidence_band"],
+                "image_url": (
+                    image.image_url if image is not None else None
+                ),
             }
         )
     return result

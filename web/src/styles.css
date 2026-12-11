@@ -2401,12 +2401,26 @@ a {
 
 .parts-list li {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-columns: 28px 64px minmax(0, 1fr) auto;
   gap: 8px;
-  align-items: baseline;
+  align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.82rem;
+}
+
+.part-thumb {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.part-thumb--empty {
+  display: block;
+  background: #f4f1e8;
 }
 
 .part-id {
@@ -3706,7 +3720,7 @@ h3,
 
 .plan-part {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-columns: 34px 78px minmax(0, 1fr);
   gap: 4px 8px;
   align-items: center;
   padding: 7px 9px;
@@ -3714,6 +3728,20 @@ h3,
   border-radius: 10px;
   background: #fffef9;
   font-size: 0.8rem;
+}
+
+.plan-part__image {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+}
+
+.plan-part__image--empty {
+  display: block;
+  background: #f4f1e8;
 }
 
 .plan-part__state {
@@ -3743,7 +3771,7 @@ h3,
 }
 
 .plan-part__swap {
-  grid-column: 2;
+  grid-column: 3;
   color: var(--leaf);
   font-size: 0.7rem;
   font-weight: 800;
@@ -3755,11 +3783,29 @@ h3,
 
 .plan-steps li {
   position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
   padding: 8px 10px 8px 34px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fffef9;
   font-size: 0.8rem;
+}
+
+.plan-step__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-step__image {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
 }
 
 .plan-steps li::before {

@@ -17,6 +17,7 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal
+from urllib.parse import quote
 
 from bioglow.build_lab.blueprint import blueprint_draft, compose_blueprint
 from bioglow.build_lab.capabilities import (
@@ -51,6 +52,7 @@ from bioglow.build_lab.types import (
     Requirement,
 )
 from bioglow.build_lab.words import normalise, singular, tokens
+from bioglow.part_image_index import resolve_part_image
 
 PlanStrategy = Literal["core", "split", "simple", "bigger"]
 ReviewState = Literal[
@@ -285,6 +287,8 @@ class PlanPart:
     household_id: str | None
     household_label: str | None
     alternatives: tuple[str, ...]
+    image_url: str | None = None
+    image_source: str | None = None
 
 
 @dataclass(frozen=True)
@@ -296,6 +300,7 @@ class PlanStep:
     pages: tuple[int, ...]
     source: Literal["build", "integration"]
     review_state: Literal["grounded", "needs_coach_review"]
+    image_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -720,7 +725,7 @@ def _component_from_segment(
         child,
         draft=blueprint_draft(segment.blueprint, inventory),
     )
-    parts = _plan_parts(plan)
+    parts = _plan_parts(plan, build_id=segment.build_id)
     household = (
         _plan_household(plan, age_band=child.effective_age_band)
         if include_household
@@ -758,7 +763,7 @@ def _component_from_segment(
             f"pages {', '.join(str(page) for page in segment.pages)}."
             + (f" Query: {query.text}." if query is not None else "")
         ),
-        steps=_plan_steps(plan),
+        steps=_plan_steps(plan, build_id=segment.build_id),
         parts=parts,
         household=household,
         safety=safety,
@@ -795,7 +800,11 @@ def _chosen(requirement: Requirement) -> Candidate | None:
     )
 
 
-def _plan_parts(plan: BuildPlan) -> tuple[PlanPart, ...]:
+def _plan_parts(
+    plan: BuildPlan,
+    *,
+    build_id: str | None = None,
+) -> tuple[PlanPart, ...]:
     parts: list[PlanPart] = []
     for requirement in plan.requirements:
         chosen = _chosen(requirement)
@@ -827,6 +836,14 @@ def _plan_parts(plan: BuildPlan) -> tuple[PlanPart, ...]:
             if candidate.candidate_id != requirement.chosen_candidate_id
             and candidate.blocked_reason is None
         )[:4]
+        image_part_id = (
+            chosen.part_id
+            if chosen is not None and chosen.part_id is not None
+            else requirement.part_id
+        )
+        image = resolve_part_image(
+            image_part_id, requirement.color, build_id=build_id
+        )
         parts.append(
             PlanPart(
                 part_id=requirement.part_id,
@@ -856,6 +873,8 @@ def _plan_parts(plan: BuildPlan) -> tuple[PlanPart, ...]:
                     )
                 ),
                 alternatives=alternatives,
+                image_url=image.image_url if image is not None else None,
+                image_source=image.source if image is not None else None,
             )
         )
     return tuple(parts)
@@ -962,19 +981,42 @@ def _plan_safety(plan: BuildPlan) -> tuple[tuple[str, ...], tuple[str, ...]]:
     )
 
 
-def _plan_steps(plan: BuildPlan) -> tuple[PlanStep, ...]:
-    return tuple(
-        PlanStep(
-            step_id=step.step_id,
-            order=step.order,
-            instruction=step.instruction,
-            verification=step.verification,
-            pages=step.source_pages,
-            source="build",
-            review_state="grounded",
+def _step_page(step_id: str) -> int | None:
+    match = re.search(r"#p(\d+)", step_id)
+    return int(match.group(1)) if match else None
+
+
+def _plan_steps(
+    plan: BuildPlan,
+    *,
+    build_id: str | None = None,
+) -> tuple[PlanStep, ...]:
+    encoded = quote(build_id, safe="") if build_id else None
+    rows: list[PlanStep] = []
+    for step in plan.steps:
+        page = (
+            step.source_pages[0]
+            if step.source_pages
+            else _step_page(step.step_id)
         )
-        for step in plan.steps
-    )
+        pages = step.source_pages or ((page,) if page is not None else ())
+        rows.append(
+            PlanStep(
+                step_id=step.step_id,
+                order=step.order,
+                instruction=step.instruction,
+                verification=step.verification,
+                pages=pages,
+                source="build",
+                review_state="grounded",
+                image_url=(
+                    f"/api/builds/{encoded}/pages/{page}/image?dpi=180"
+                    if encoded and page is not None
+                    else None
+                ),
+            )
+        )
+    return tuple(rows)
 
 
 def _retrieval_components(

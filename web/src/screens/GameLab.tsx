@@ -74,6 +74,16 @@ function componentKey(component: GameComponent): string {
 function PlanPartRow({ part }: { part: GamePart }) {
   return (
     <li className={`plan-part plan-part--${part.state}`}>
+      {part.image_url ? (
+        <img
+          className="plan-part__image"
+          src={part.image_url}
+          alt=""
+          loading="lazy"
+        />
+      ) : (
+        <span className="plan-part__image plan-part__image--empty" />
+      )}
       <span className="plan-part__state">{partStateLabel(part.state)}</span>
       <span>
         {part.quantity > 1 ? `${part.quantity}× ` : ''}
@@ -184,8 +194,18 @@ function ComponentCard({
               <ol className="plan-steps">
                 {component.steps.map((step) => (
                   <li key={step.step_id}>
-                    <span>{step.instruction}</span>
-                    <small>Check: {step.verification}</small>
+                    <div className="plan-step__body">
+                      <span>{step.instruction}</span>
+                      <small>Check: {step.verification}</small>
+                    </div>
+                    {step.image_url ? (
+                      <img
+                        className="plan-step__image"
+                        src={step.image_url}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ) : null}
                   </li>
                 ))}
               </ol>
@@ -297,6 +317,12 @@ export default function GameLab({ onBack, onOpenBuild }: GameLabProps) {
       setPlan(response.plan)
       setReply(response.reply)
       setAnswers(response.plan.answers)
+      setExpanded(
+        (current) =>
+          current ??
+          response.plan.components[0]?.component_id ??
+          null,
+      )
       if (!approved) {
         setStrategy(undefined)
       }

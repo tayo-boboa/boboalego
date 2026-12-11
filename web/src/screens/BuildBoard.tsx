@@ -171,6 +171,16 @@ export default function BuildBoard({
               <ul className="parts-list">
                 {build.parts.map((part) => (
                   <li key={`${part.part_id}-${part.color}`}>
+                    {part.image_url ? (
+                      <img
+                        className="part-thumb"
+                        src={part.image_url}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="part-thumb part-thumb--empty" />
+                    )}
                     <span className="part-id">{part.part_id}</span>
                     <span className="part-name">
                       {part.name}

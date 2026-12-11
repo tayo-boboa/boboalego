@@ -195,6 +195,7 @@ export type BuildPart = {
   quantity: number
   pages: number[]
   confidence_band: string
+  image_url?: string | null
 }
 
 export type BuildDetail = {
@@ -432,6 +433,8 @@ export type GamePart = {
   household_id: string | null
   household_label: string | null
   alternatives: string[]
+  image_url: string | null
+  image_source: string | null
 }
 
 export type GameStep = {
@@ -442,6 +445,7 @@ export type GameStep = {
   pages: number[]
   source: 'build' | 'integration'
   review_state: 'grounded' | 'needs_coach_review'
+  image_url: string | null
 }
 
 export type GameHouseholdConversion = {
