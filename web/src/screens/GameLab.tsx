@@ -856,7 +856,7 @@ export default function GameLab({
                   <h4>Swap a component</h4>
                   <span>
                     {plan.strategy === 'simple'
-                      ? 'Simple plan: swap this build'
+                      ? 'Simple plan: you can swap a component'
                       : 'Different build, same job'}
                   </span>
                 </div>
