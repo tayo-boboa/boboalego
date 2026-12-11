@@ -301,7 +301,9 @@ export default function GameLab({
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(
     null,
   )
+  const [changeSectionHighlight, setChangeSectionHighlight] = useState(false)
   const highlightTimer = useRef<number | undefined>(undefined)
+  const changeSectionTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     setIdea(localStorage.getItem(IDEA_KEY) ?? '')
@@ -311,6 +313,9 @@ export default function GameLab({
     return () => {
       if (highlightTimer.current) {
         window.clearTimeout(highlightTimer.current)
+      }
+      if (changeSectionTimer.current) {
+        window.clearTimeout(changeSectionTimer.current)
       }
     }
   }, [])
@@ -372,6 +377,14 @@ export default function GameLab({
           null,
       )
       if (change) {
+        setChangeSectionHighlight(true)
+        if (changeSectionTimer.current) {
+          window.clearTimeout(changeSectionTimer.current)
+        }
+        changeSectionTimer.current = window.setTimeout(
+          () => setChangeSectionHighlight(false),
+          5000,
+        )
         const nextIds = new Set(
           response.plan.components.map((component) => component.component_id),
         )
@@ -521,6 +534,7 @@ export default function GameLab({
     setNotice(null)
     setHighlightId(null)
     setEditingQuestionId(null)
+    setChangeSectionHighlight(false)
   }
 
   const titleById = new Map(
@@ -818,9 +832,14 @@ export default function GameLab({
           {plan.components.length > 0 ? (
             <section
               id="plan-change"
-              className="plan-alternatives"
+              className={`plan-alternatives ${changeSectionHighlight ? 'is-updated' : ''}`}
               aria-labelledby="alternatives-title"
             >
+              {changeSectionHighlight ? (
+                <span className="plan-change-section__badge">
+                  Plan updated
+                </span>
+              ) : null}
               <div className="section-heading">
                 <p className="eyebrow">Change the plan</p>
                 <h3 id="alternatives-title">Swap a build or add a layer.</h3>

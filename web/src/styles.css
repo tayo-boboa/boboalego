@@ -5164,3 +5164,35 @@ h3,
   background: #f5f3ed !important;
   border-color: #e1dccf !important;
 }
+
+.plan-alternatives {
+  position: relative;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.plan-alternatives.is-updated {
+  background: #fff9e7 !important;
+  border-color: var(--ink) !important;
+  box-shadow:
+    0 0 0 5px var(--sun-soft),
+    var(--shadow-hard) !important;
+}
+
+.plan-change-section__badge {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  right: 18px;
+  padding: 4px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
