@@ -1694,16 +1694,14 @@ def _alternatives(
             when_to_use="Use this when the child wants a quick first win.",
         )
     )
-    if strategy != "bigger" and (
-        "roll" not in intent.roles or "route" not in intent.roles
-    ):
+    if "roll" not in intent.roles or "route" not in intent.roles:
         rows.append(
             AlternativeApproach(
                 approach_id="approach-bigger",
                 title="Add a path and a goal",
                 summary=(
-                    "Add a route or a target so the mechanism becomes a full "
-                    "game with a start and a finish."
+                    "Keep the current build and add a route or a base so the "
+                    "mechanism becomes a full game with a start and a finish."
                 ),
                 strategy="bigger",
                 when_to_use=(
@@ -1712,11 +1710,7 @@ def _alternatives(
                 ),
             )
         )
-    return tuple(
-        row
-        for row in rows
-        if not (row.strategy == strategy and row.approach_id != "approach-simple")
-    )
+    return tuple(rows)
 
 
 def _review_state(
@@ -1892,7 +1886,7 @@ def build_game_plan(
             selected_builds=selected_builds,
             include_household=include_household,
         )
-        if strategy in {"core", "split", "simple"}
+        if strategy in {"core", "split", "simple", "bigger"}
         else (None, ())
     )
     if strategy == "split":

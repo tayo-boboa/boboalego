@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ApiRequestError,
   planGame,
@@ -140,11 +140,13 @@ function HouseholdCard({
 function ComponentCard({
   component,
   expanded,
+  highlighted,
   onToggle,
   onPickAlternative,
 }: {
   component: GameComponent
   expanded: boolean
+  highlighted: boolean
   onToggle: () => void
   onPickAlternative: (component: GameComponent, buildId: string) => void
 }) {
@@ -152,7 +154,8 @@ function ComponentCard({
   const missing = component.parts.filter((part) => part.state === 'missing').length
   return (
     <article
-      className={`plan-component ${expanded ? 'is-open' : ''} plan-component--${component.review_state}`}
+      id={`plan-component-${component.component_id}`}
+      className={`plan-component ${expanded ? 'is-open' : ''} ${highlighted ? 'is-highlighted' : ''} plan-component--${component.review_state}`}
     >
       <button
         type="button"
@@ -268,9 +271,20 @@ export default function GameLab({
   const [error, setError] = useState<string | null>(null)
   const [showThinking, setShowThinking] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [highlightId, setHighlightId] = useState<string | null>(null)
+  const highlightTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     setIdea(localStorage.getItem(IDEA_KEY) ?? '')
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimer.current) {
+        window.clearTimeout(highlightTimer.current)
+      }
+    }
   }, [])
 
   function updateIdea(value: string) {
@@ -283,6 +297,7 @@ export default function GameLab({
     nextStrategy: GameStrategy | undefined = strategy,
     nextSelected: Record<string, string> = selectedBuilds,
     approved = false,
+    change?: { title: string },
   ) {
     if (!idea.trim()) {
       setError('Describe the game first.')
@@ -290,6 +305,10 @@ export default function GameLab({
     }
     setSearching(true)
     setError(null)
+    setNotice(null)
+    const previousIds = new Set(
+      (plan?.components ?? []).map((component) => component.component_id),
+    )
     const ideaChanged = plan !== null && plan.idea.trim() !== idea.trim()
     const usedAnswers = ideaChanged ? {} : nextAnswers
     const usedSelected = ideaChanged ? {} : nextSelected
@@ -316,6 +335,33 @@ export default function GameLab({
           response.plan.components[0]?.component_id ??
           null,
       )
+      if (change) {
+        const added = response.plan.components.filter(
+          (component) => !previousIds.has(component.component_id),
+        )
+        const target = added[0] ?? response.plan.components[0]
+        if (target) {
+          setExpanded(target.component_id)
+          setHighlightId(target.component_id)
+          if (highlightTimer.current) {
+            window.clearTimeout(highlightTimer.current)
+          }
+          highlightTimer.current = window.setTimeout(
+            () => setHighlightId(null),
+            5000,
+          )
+          window.setTimeout(() => {
+            document
+              .getElementById(`plan-component-${target.component_id}`)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }, 120)
+        }
+        setNotice(
+          added.length > 0
+            ? `Added ${added.map((component) => component.title).join(', ')}. We jumped you to the new part.`
+            : `${change.title} is now the current approach. The plan above is updated.`,
+        )
+      }
       if (!approved) {
         setStrategy(undefined)
       }
@@ -345,6 +391,9 @@ export default function GameLab({
     void runPlan(
       { ...answers, strategy: approach.strategy },
       approach.strategy,
+      selectedBuilds,
+      false,
+      { title: approach.title },
     )
   }
 
@@ -482,6 +531,20 @@ export default function GameLab({
             </div>
           </header>
 
+          {notice ? (
+            <div className="plan-change" role="status">
+              <span>{notice}</span>
+              <button
+                type="button"
+                className="plan-change__dismiss"
+                onClick={() => setNotice(null)}
+                aria-label="Dismiss plan update"
+              >
+                ×
+              </button>
+            </div>
+          ) : null}
+
           <div className="plan-toolbar">
             <button
               type="button"
@@ -531,6 +594,7 @@ export default function GameLab({
                 key={component.component_id}
                 component={component}
                 expanded={expanded === component.component_id}
+                highlighted={highlightId === component.component_id}
                 onToggle={() =>
                   setExpanded((value) =>
                     value === component.component_id
@@ -597,8 +661,15 @@ export default function GameLab({
             <details className="plan-answers">
               <summary>Your choices</summary>
               <ul>
+                <li>
+                  <span>Build approach</span>
+                  <strong>{strategyLabel(plan.strategy)}</strong>
+                </li>
                 {plan.questions
-                  .filter((question) => question.answer)
+                  .filter(
+                    (question) =>
+                      question.answer && question.kind !== 'strategy',
+                  )
                   .map((question) => (
                     <li key={question.question_id}>
                       <span>{question.prompt}</span>
@@ -615,20 +686,33 @@ export default function GameLab({
                 <p className="eyebrow">Try another way</p>
                 <h3 id="alternatives-title">A different approach is allowed.</h3>
               </div>
+              <p className="plan-note">
+                Choosing one rebuilds the plan. We jump you to any new part
+                and mark it as new.
+              </p>
               <div className="plan-alternative-approaches">
-                {plan.alternatives.map((approach) => (
-                  <button
-                    className="plan-approach"
-                    key={approach.approach_id}
-                    type="button"
-                    onClick={() => chooseApproach(approach)}
-                    disabled={searching || approach.strategy === plan.strategy}
-                  >
-                    <strong>{approach.title}</strong>
-                    <span>{approach.summary}</span>
-                    <small>{approach.when_to_use}</small>
-                  </button>
-                ))}
+                {plan.alternatives.map((approach) => {
+                  const current = approach.strategy === plan.strategy
+                  return (
+                    <button
+                      className={`plan-approach ${current ? 'is-current' : ''}`}
+                      key={approach.approach_id}
+                      type="button"
+                      onClick={() => chooseApproach(approach)}
+                      disabled={searching}
+                      aria-pressed={current}
+                    >
+                      <strong>{approach.title}</strong>
+                      {current ? (
+                        <span className="plan-approach__flag">
+                          Current plan
+                        </span>
+                      ) : null}
+                      <span>{approach.summary}</span>
+                      <small>{approach.when_to_use}</small>
+                    </button>
+                  )
+                })}
               </div>
             </section>
           ) : null}

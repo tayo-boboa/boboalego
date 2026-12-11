@@ -244,6 +244,18 @@ def test_alternatives_include_a_different_approach() -> None:
     assert "simple" in strategies
 
 
+def test_bigger_keeps_the_current_core_and_adds_a_base() -> None:
+    plan = _plan(answers={"strategy": "bigger"})
+    build_ids = [component.build_id for component in plan.components]
+
+    assert "weightlifter" in build_ids
+    assert "wheels-and-axles" in build_ids
+    assert "treehouse-camp-session-4" in build_ids
+    assert any(
+        approach.strategy == "bigger" for approach in plan.alternatives
+    )
+
+
 def test_game_plan_endpoint(tmp_path: Path) -> None:
     settings = replace(
         Settings.from_env(),

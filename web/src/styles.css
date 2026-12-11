@@ -4772,3 +4772,86 @@ h3,
     grid-row: auto;
   }
 }
+
+/* Plan update and approach feedback */
+
+.plan-change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--leaf-soft);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 rgba(23, 53, 46, 0.16);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.plan-change__dismiss {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.plan-approach.is-current {
+  border-color: var(--leaf);
+  background: var(--leaf-soft);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.plan-approach__flag {
+  justify-self: start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plan-component {
+  position: relative;
+  scroll-margin-block: 24px;
+}
+
+.plan-component.is-highlighted {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 5px var(--sun-soft),
+    var(--shadow-hard);
+}
+
+.plan-component.is-highlighted::before {
+  content: "New in this plan";
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: 18px;
+  padding: 4px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plan-approach .plan-approach__flag {
+  color: #ffffff;
+}
