@@ -53,28 +53,51 @@ export class ApiRequestError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
-    ...init,
-    credentials: 'same-origin',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
-  })
-  const body = (await response.json().catch(() => null)) as
-    | T
-    | ErrorBody
-    | null
-  if (!response.ok) {
-    const error = (body as ErrorBody | null)?.error
-    throw new ApiRequestError(
-      response.status,
-      error?.code ?? 'UNKNOWN',
-      error?.message ?? 'Something went wrong. Ask your coach.',
-    )
+async function request<T>(
+  path: string,
+  init?: RequestInit,
+  timeoutMs = 15000,
+): Promise<T> {
+  const controller = new AbortController()
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    const response = await fetch(path, {
+      ...init,
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(init?.headers ?? {}),
+      },
+      signal: init?.signal ?? controller.signal,
+    })
+    const body = (await response.json().catch(() => null)) as
+      | T
+      | ErrorBody
+      | null
+    if (!response.ok) {
+      const error = (body as ErrorBody | null)?.error
+      throw new ApiRequestError(
+        response.status,
+        error?.code ?? 'UNKNOWN',
+        error?.message ?? 'Something went wrong. Ask your coach.',
+      )
+    }
+    return body as T
+  } catch (caught) {
+    if (
+      caught instanceof DOMException &&
+      caught.name === 'AbortError'
+    ) {
+      throw new ApiRequestError(
+        0,
+        'TIMEOUT',
+        'That took too long. Ask your coach or try again.',
+      )
+    }
+    throw caught
+  } finally {
+    window.clearTimeout(timer)
   }
-  return body as T
 }
 
 export async function enterTeam(
@@ -361,10 +384,14 @@ export async function askCurriculum(payload: {
   hint_level: number
   history: ChatTurn[]
 }): Promise<CurriculumReply> {
-  return request<CurriculumReply>('/api/assistance/curriculum', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  })
+  return request<CurriculumReply>(
+    '/api/assistance/curriculum',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+    10000,
+  )
 }
 
 export type AskReply = {
