@@ -5264,3 +5264,48 @@ h3,
 .plan-swaps--simple .plan-swaps__head span {
   color: var(--berry);
 }
+
+/* Swap is a simple-plan action; other plans change the whole approach */
+
+.plan-swaps {
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-top: 8px solid var(--line);
+  border-radius: var(--card-radius);
+  background: #fbfaf5;
+  box-shadow: none;
+}
+
+.plan-swaps--simple {
+  border-color: var(--ink);
+  border-top-color: var(--sky);
+  background:
+    radial-gradient(circle at 100% 0, rgba(40, 169, 216, 0.16), transparent 14rem),
+    linear-gradient(135deg, #edfaff, #f8fdff);
+  box-shadow: 4px 4px 0 rgba(23, 53, 46, 0.14);
+}
+
+.plan-swaps--simple .plan-swaps__head span {
+  color: var(--berry);
+}
+
+.plan-swaps--locked {
+  border-top-color: #d8d1c2;
+  background: #f6f4ee;
+}
+
+.plan-swaps--locked .plan-swaps__head h4 {
+  color: var(--muted);
+}
+
+.plan-swaps--locked .plan-swaps__head span {
+  color: var(--muted);
+}
+
+.plan-swaps__locked {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
