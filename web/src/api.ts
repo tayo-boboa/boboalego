@@ -237,6 +237,72 @@ export async function getNotebookPage(page: number): Promise<NotebookPage> {
   return request<NotebookPage>(`/api/notebook/${page}`)
 }
 
+export type CurriculumBrief = {
+  session: number
+  session_title: string
+  slide: number
+  slide_title: string
+  role: string
+  role_label: string
+  goal: string
+  expected: string[]
+  notebook_pages: number[]
+  build_title: string | null
+  vocabulary: { term: string; definition: string }[]
+  hint_count: number
+}
+
+export type CurriculumAssistance = {
+  brief: CurriculumBrief
+  suggestions: string[]
+  starter: string
+}
+
+export type CurriculumReply = {
+  reply: string
+  suggestions: string[]
+  hint_level: number
+  intent: string
+  role: string
+  role_label: string
+  audience: 'student' | 'facilitator'
+  provider: string
+  citations: string[]
+  safety: string | null
+}
+
+export type ChatTurn = {
+  role: 'user' | 'assistant'
+  text: string
+}
+
+export async function getSlideAssistance(
+  session: number,
+  slide: number,
+  audience: 'student' | 'facilitator',
+  ageMode: Mode,
+): Promise<CurriculumAssistance> {
+  const query = new URLSearchParams({ audience, age_mode: ageMode })
+  return request<CurriculumAssistance>(
+    `/api/sessions/${session}/slides/${slide}/assistance?${query}`,
+  )
+}
+
+export async function askCurriculum(payload: {
+  session: number
+  slide: number
+  message: string
+  audience: 'student' | 'facilitator'
+  age_mode: Mode
+  hint_level: number
+  history: ChatTurn[]
+}): Promise<CurriculumReply> {
+  return request<CurriculumReply>('/api/assistance/curriculum', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 export type GameCandidate = {
   candidate_id: string
   build_id: string

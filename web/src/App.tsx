@@ -207,6 +207,7 @@ function App() {
       {view === 'session' && session && sessionNumber !== null ? (
         <SessionBoard
           sessionNumber={sessionNumber}
+          ageMode={session.mode}
           onBack={() => setView('sessions')}
           onOpenBuild={(nextBuildId, mode) =>
             openBuild(nextBuildId, mode, 'session')

@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from bioglow.api.auth import KidStore
 from bioglow.api.errors import install_error_handlers
+from bioglow.api.routes_assistance import router as assistance_router
 from bioglow.api.routes_coach import router as coach_router
 from bioglow.api.routes_game_lab import router as game_lab_router
 from bioglow.api.routes_kid import router as kid_router
@@ -56,6 +57,7 @@ def create_app(
     app.include_router(kid_router)
     app.include_router(coach_router)
     app.include_router(sessions_router)
+    app.include_router(assistance_router)
     app.include_router(game_lab_router)
     if app.state.settings.media_dir.is_dir():
         app.mount(

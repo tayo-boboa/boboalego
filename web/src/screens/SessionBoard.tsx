@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import {
   ApiRequestError,
   getSessionDetail,
+  type Mode,
   type SessionDetail,
 } from '../api'
-import AssistantPanel from '../components/AssistantPanel'
+import CurriculumAssistant from '../components/CurriculumAssistant'
 import Notebook from '../components/Notebook'
 import Slide from '../components/Slide'
 import Projector from './Projector'
@@ -12,6 +13,7 @@ import { slideEmoji } from '../slideEmoji'
 
 type SessionBoardProps = {
   sessionNumber: number
+  ageMode: Mode
   onBack: () => void
   onOpenBuild: (buildId: string, mode: 'curriculum' | 'game') => void
 }
@@ -26,6 +28,7 @@ function formatTime(total: number): string {
 
 export default function SessionBoard({
   sessionNumber,
+  ageMode,
   onBack,
   onOpenBuild,
 }: SessionBoardProps) {
@@ -90,11 +93,6 @@ export default function SessionBoard({
   const buildForSlide = detail?.builds[0] ?? null
   const slideBuild =
     current?.build_relevant && buildForSlide ? buildForSlide : null
-  const prompts = [
-    'What do I do first?',
-    'What parts do I need?',
-    'What should I write in my notebook?',
-  ]
 
   function readCurrent() {
     if (!current || !window.speechSynthesis) {
@@ -228,11 +226,10 @@ export default function SessionBoard({
               </section>
 
               <aside className="session-sidebar" aria-label="Assistance">
-                <AssistantPanel
-                  context={`Session ${sessionNumber} · Slide ${index + 1} · ${
-                    buildForSlide?.title ?? 'No guided build'
-                  }`}
-                  prompts={prompts}
+                <CurriculumAssistant
+                  sessionNumber={sessionNumber}
+                  slideNumber={current?.number ?? 1}
+                  ageMode={ageMode}
                 />
               </aside>
             </div>
@@ -262,11 +259,10 @@ export default function SessionBoard({
                 ))}
               </section>
               <aside className="session-sidebar" aria-label="Assistance">
-                <AssistantPanel
-                  context={`Session ${sessionNumber} · Board · ${
-                    buildForSlide?.title ?? 'No guided build'
-                  }`}
-                  prompts={prompts}
+                <CurriculumAssistant
+                  sessionNumber={sessionNumber}
+                  slideNumber={current?.number ?? 1}
+                  ageMode={ageMode}
                 />
               </aside>
             </div>

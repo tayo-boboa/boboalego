@@ -14,12 +14,12 @@ export default function AssistantPanel({
           <p className="eyebrow">Assistance</p>
           <h2 id="assistant-title">
             <span className="assistant-emoji" aria-hidden="true">
-              🦉
+              🧱
             </span>{' '}
-            Ask about this slide
+            Build helper is next
           </h2>
         </div>
-        <span className="count-pill">Reserved</span>
+        <span className="count-pill">Next</span>
       </div>
       <p className="assistant-context">{context}</p>
       <div className="assistant-chips" aria-label="Suggested questions">
@@ -32,17 +32,17 @@ export default function AssistantPanel({
       <div className="assistant-input">
         <input
           className="input"
-          placeholder="Ask arrives with T-022"
+          placeholder="Build helper arrives next"
           disabled
-          aria-label="Ask about this slide"
+          aria-label="Ask about this build page"
         />
         <button className="button button--primary" type="button" disabled>
           Send
         </button>
       </div>
       <p className="assistant-note">
-        This space is reserved so the slide, build, and notebook do not jump
-        when the assistant is connected.
+        The slide helper is live on session boards. Build-page assistance is the
+        next piece, so keep using the parts drawer and page reader here.
       </p>
     </section>
   )

@@ -67,6 +67,22 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/serve.ps1
 
 Entry supports a team code and avatar selection, plus a restricted visitor mode. Visitors can open session boards, games, and builds; avatars, profiles, and saved projects remain private to the team.
 
+### Curriculum assistance
+
+The session sidebar is a grounded slide helper. It reads the human-authored slide notes, the ontology `pedagogical_intent` (`what`, `how`, `learner_action`), activity tasks, outcomes, notebook references, visual notes, and build evidence. It never invents facts outside that brief.
+
+- **Guide me** is the student view. It gives a three-step hint ladder, checks understanding, explains vocabulary, points to the right notebook page, lists build parts, and acknowledges a child's own idea with a specific follow-up.
+- **Facilitator** is the coach view. It returns three concrete moves, a "listen for", a scaffold for a stuck child, and a stretch question. It also shows friendly grounding labels.
+- The helper refuses links, personal details, unsafe content, prompt injection, and off-topic requests. Child replies hide citations; the facilitator view shows them.
+- The deterministic guide is always available offline. If `OPENAI_API_KEY` or `GEMINI_API_KEY` is set, the API can rephrase the same brief through the provider adapter and falls back to the guide on any error. Set `BIOGLOW_ASSISTANT_PROVIDER=deterministic` to force offline mode, or `BIOGLOW_ASSISTANT_MODEL` to override the model (the Gemini default is `gemini-3.1-flash-lite`).
+
+Endpoints:
+
+```
+GET  /api/sessions/{session}/slides/{slide}/assistance?audience=student|facilitator
+POST /api/assistance/curriculum
+```
+
 Build illustrations live in `web/public/media/illustrations-animation/`. The build board shows an Illustration tab for the current page and falls back to the rendered PDF page otherwise.
 
 Phase-strip build GIFs cycle PREPARE → ASSEMBLE → VERIFY. Re-export them with
