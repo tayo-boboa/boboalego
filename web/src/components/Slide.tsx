@@ -1,4 +1,5 @@
 import type { BuildRef, Slide as SlideData } from '../api'
+import { slideEmoji } from '../slideEmoji'
 
 type SlideProps = {
   slide: SlideData
@@ -21,7 +22,9 @@ export default function Slide({
       aria-labelledby={`slide-title-${slide.number}`}
     >
       <div className="slide-meta">
-        <span className="slide-kind">{slide.kind.replaceAll('_', ' ')}</span>
+        <span className="slide-kind">
+          {slideEmoji(slide.kind)} {slide.kind.replaceAll('_', ' ')}
+        </span>
         <span>Slide {slide.number}</span>
       </div>
       <h2 id={`slide-title-${slide.number}`}>{slide.title}</h2>

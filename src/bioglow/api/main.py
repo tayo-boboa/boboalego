@@ -24,6 +24,13 @@ from bioglow.config import Settings
 SERVICE_NAME = "bioglow-companion"
 SERVICE_VERSION = "0.1.0"
 WEB_DIST = Path(__file__).resolve().parents[3] / "web" / "dist"
+FUN_MEDIA = (
+    Path(__file__).resolve().parents[3]
+    / "web"
+    / "public"
+    / "media"
+    / "fun"
+)
 
 
 def _web_state(dist: Path) -> str:
@@ -56,6 +63,9 @@ def create_app(
             StaticFiles(directory=app.state.settings.media_dir),
             name="media",
         )
+    fun_dir = FUN_MEDIA if FUN_MEDIA.is_dir() else dist / "media" / "fun"
+    if fun_dir.is_dir():
+        app.mount("/fun", StaticFiles(directory=fun_dir), name="fun")
 
     @app.get("/api/health", tags=["system"])
     @app.get("/health", include_in_schema=False)

@@ -7,6 +7,7 @@ import GameLab from './screens/GameLab'
 import Home from './screens/Home'
 import SessionBoard from './screens/SessionBoard'
 import Sessions from './screens/Sessions'
+import FunCameo from './components/FunCameo'
 import './styles.css'
 
 type HealthState = 'loading' | 'online' | 'offline'
@@ -27,7 +28,7 @@ function LeafMark() {
       className="brand-mark"
       viewBox="0 0 64 64"
       role="img"
-      aria-label="BIOGLOW leaf"
+      aria-label="Boboa-Lego leaf"
     >
       <rect width="64" height="64" rx="16" fill="currentColor" />
       <path
@@ -126,14 +127,32 @@ function App() {
         ? 'API offline'
         : 'Checking API'
 
+  const showFunCameo =
+    view === 'home' ||
+    view === 'sessions' ||
+    view === 'session' ||
+    view === 'build' ||
+    view === 'gameLab'
+
   return (
     <div className="site-shell">
       <header className="topbar site-width">
-        <a className="brand" href="/" aria-label="BIOGLOW Companion home">
+        <a className="brand" href="/" aria-label="Boboa-Lego home">
           <LeafMark />
           <span className="brand-copy">
-            <strong>BIOGLOW</strong>
-            <span>Companion</span>
+            <strong className="brand-name">
+              <span className="sr-only">Boboa-Lego</span>
+              <span aria-hidden="true">
+                Boboa-
+                <span className="brand-lego">
+                  <span>L</span>
+                  <span>e</span>
+                  <span>g</span>
+                  <span>o</span>
+                </span>
+              </span>
+            </strong>
+            <span>Club companion</span>
           </span>
         </a>
         <div
@@ -214,8 +233,10 @@ function App() {
 
       <footer className="footer site-width">
         <span>Local-first · Built for grades 2–7</span>
-        <span>BIOGLOW Companion v0.1</span>
+        <span>Boboa-Lego v0.1</span>
       </footer>
+
+      {showFunCameo ? <FunCameo /> : null}
     </div>
   )
 }

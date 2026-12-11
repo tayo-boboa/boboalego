@@ -61,9 +61,11 @@ export default function Home({
           type="button"
           onClick={onSessions}
         >
-          <span className="category-card__number">01</span>
+          <span className="category-card__emoji" aria-hidden="true">
+            🌳
+          </span>
           <span className="category-card__body">
-            <span className="card-kicker">Curriculum</span>
+            <span className="card-kicker">01 · Curriculum</span>
             <strong>Sessions</strong>
             <span>
               Ten boards with slides, builds, notebook pages, and projector
@@ -80,9 +82,11 @@ export default function Home({
           type="button"
           onClick={onGameLab}
         >
-          <span className="category-card__number">02</span>
+          <span className="category-card__emoji" aria-hidden="true">
+            🎮
+          </span>
           <span className="category-card__body">
-            <span className="card-kicker">Free-style</span>
+            <span className="card-kicker">02 · Free-style</span>
             <strong>Game Lab</strong>
             <span>
               Describe a game, choose a build, and open the same build board

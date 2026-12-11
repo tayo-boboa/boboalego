@@ -12,7 +12,12 @@ export default function AssistantPanel({
       <div className="assistant-panel__top">
         <div>
           <p className="eyebrow">Assistance</p>
-          <h2 id="assistant-title">Ask about this slide</h2>
+          <h2 id="assistant-title">
+            <span className="assistant-emoji" aria-hidden="true">
+              🦉
+            </span>{' '}
+            Ask about this slide
+          </h2>
         </div>
         <span className="count-pill">Reserved</span>
       </div>

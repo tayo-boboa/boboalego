@@ -162,7 +162,7 @@ export default function BuildBoard({
           <details className="parts-drawer">
             <summary>
               <span>
-                <span className="card-kicker">Parts</span>
+                <span className="card-kicker">🧱 Parts</span>
                 <strong>For this build</strong>
               </span>
               <span className="count-pill">{build.parts.length} parts</span>

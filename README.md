@@ -1,6 +1,6 @@
-# BIOGLOW Companion
+# Boboa-Lego
 
-A local-first learning companion for a four-child FIRST LEGO League Explore **BIOGLOW** club.
+A local-first learning companion for the four-child **Boboa-Lego** FIRST LEGO League Explore club.
 
 The app ingests the official season materials, generates runnable session plans grounded in the Guide, lets children ask by voice, co-create their own games, and keeps a searchable memory of the projects they build.
 
@@ -82,6 +82,16 @@ their ASSEMBLE-active frames, and GIFs without a tab strip are copied unchanged.
 The API prefers this folder and falls back to the original folders. The three
 original phase-strip folders are gitignored because they only regenerate this
 export; they must be present locally to re-run the script.
+
+Playful cameo GIFs live in `web/public/media/fun/` and are served at
+`/fun/<name>.gif`. Regenerate them with:
+
+```powershell
+python scripts/render_fun_gifs.py
+```
+
+The UI self-hosts its display and body fonts from `web/public/fonts/` so it works
+offline.
 
 Full session slide renders come from the PPTX decks through LibreOffice:
 

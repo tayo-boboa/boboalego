@@ -8,6 +8,7 @@ import AssistantPanel from '../components/AssistantPanel'
 import Notebook from '../components/Notebook'
 import Slide from '../components/Slide'
 import Projector from './Projector'
+import { slideEmoji } from '../slideEmoji'
 
 type SessionBoardProps = {
   sessionNumber: number
@@ -249,7 +250,10 @@ export default function SessionBoard({
                     }}
                   >
                     <span className="slide-tile__top">
-                      <span>{slide.kind.replaceAll('_', ' ')}</span>
+                      <span>
+                        {slideEmoji(slide.kind)}{' '}
+                        {slide.kind.replaceAll('_', ' ')}
+                      </span>
                       <span>{slide.number}</span>
                     </span>
                     <strong>{slide.title}</strong>
@@ -276,7 +280,7 @@ export default function SessionBoard({
             <details className="supplement-drawer">
               <summary>
                 <span>
-                  <span className="card-kicker">Additional Fun Build</span>
+                  <span className="card-kicker">🎁 Additional Fun Build</span>
                   <strong>Four extra builds for this session</strong>
                 </span>
                 <span className="count-pill">

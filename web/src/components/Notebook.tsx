@@ -54,7 +54,12 @@ export default function Notebook({ sessionNumber, page }: NotebookProps) {
     <section className="notebook-panel" aria-labelledby="notebook-title">
       <div className="notebook-copy">
         <p className="eyebrow">Engineering notebook</p>
-        <h2 id="notebook-title">Page {page}</h2>
+        <h2 id="notebook-title">
+          <span className="notebook-emoji" aria-hidden="true">
+            ✏️
+          </span>{' '}
+          Page {page}
+        </h2>
         <p className="lede">
           Look at the page, then type your own notes on the ruled lines. Your
           draft stays on this device.

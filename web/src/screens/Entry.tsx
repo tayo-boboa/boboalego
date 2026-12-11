@@ -82,7 +82,7 @@ export default function Entry({ healthState, onSession }: EntryProps) {
         <div className="auth-copy">
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            BIOGLOW club companion
+            Boboa-Lego club companion
           </p>
           <h1 id="entry-title">
             One calm place for <span>building</span>, asking, and remembering.

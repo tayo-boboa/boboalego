@@ -19,6 +19,7 @@ ILLUSTRATION_DIR = (
 ASSEMBLE_ILLUSTRATION_DIR = (
     REPO_ROOT / "web" / "public" / "media" / "illustrations-animation-assemble"
 )
+FUN_MEDIA_DIR = REPO_ROOT / "web" / "public" / "media" / "fun"
 DECK_SLIDES_DIR = REPO_ROOT / "data" / "media" / "deck-slides"
 
 
@@ -223,6 +224,20 @@ def test_non_tab_illustration_is_copied_into_export() -> None:
     assert path is not None
     assert ASSEMBLE_ILLUSTRATION_ROOT in path.parents
     assert (ILLUSTRATION_DIR / path.relative_to(ASSEMBLE_ILLUSTRATION_ROOT)).is_file()
+
+
+@pytest.mark.skipif(
+    not FUN_MEDIA_DIR.is_dir(),
+    reason="fun cameo GIFs are not present",
+)
+def test_fun_cameo_gif_is_served(tmp_path: Path) -> None:
+    client = _member(tmp_path)
+
+    response = client.get("/fun/sprout-bounce.gif")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/gif"
+    assert len(response.content) > 1000
 
 
 @pytest.mark.skipif(

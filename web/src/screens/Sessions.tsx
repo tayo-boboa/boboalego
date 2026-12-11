@@ -10,6 +10,12 @@ type SessionsProps = {
   onBack: () => void
 }
 
+const SESSION_EMOJI = ['🌱', '🦜', '🐒', '🐸', '🦋', '🐍', '🌺', '🦎', '🍃', '🌳']
+
+function emojiFor(number: number): string {
+  return SESSION_EMOJI[(number - 1) % SESSION_EMOJI.length]
+}
+
 export default function Sessions({ onOpenSession, onBack }: SessionsProps) {
   const [sessions, setSessions] = useState<SessionSummary[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -70,10 +76,16 @@ export default function Sessions({ onOpenSession, onBack }: SessionsProps) {
             className="session-card"
             key={session.session_id}
             type="button"
+            data-emoji={emojiFor(session.number)}
             onClick={() => onOpenSession(session.number)}
           >
-            <span className="session-card__number">
-              {String(session.number).padStart(2, '0')}
+            <span className="session-card__badge" aria-hidden="true">
+              <span className="session-card__emoji">
+                {emojiFor(session.number)}
+              </span>
+              <span className="session-card__number">
+                {String(session.number).padStart(2, '0')}
+              </span>
             </span>
             <span className="session-card__body">
               <strong>{session.title}</strong>
