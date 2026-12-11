@@ -4835,8 +4835,7 @@ h3,
     var(--shadow-hard);
 }
 
-.plan-component.is-highlighted::before {
-  content: "New in this plan";
+.plan-component__new-badge {
   position: absolute;
   z-index: 2;
   top: -13px;
@@ -4859,4 +4858,83 @@ h3,
 .plan-approach.is-current:disabled {
   opacity: 1;
   cursor: default;
+}
+
+/* Visible plan choices, placed before the component parts */
+
+.plan-choices-summary {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+  border-radius: var(--card-radius);
+  background: #fffdf4;
+  box-shadow: var(--shadow-hard);
+}
+
+.plan-choices-summary__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.plan-choices-summary h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.plan-choices-summary__head span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.plan-choices-summary dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.plan-choices-summary dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.plan-choices-summary dt {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.plan-choices-summary dd {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--leaf-soft);
+  color: var(--leaf-strong);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .plan-choices-summary dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .plan-choices-summary dd {
+    justify-self: start;
+    text-align: left;
+  }
 }

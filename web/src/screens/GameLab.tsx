@@ -141,12 +141,14 @@ function ComponentCard({
   component,
   expanded,
   highlighted,
+  highlightLabel,
   onToggle,
   onPickAlternative,
 }: {
   component: GameComponent
   expanded: boolean
   highlighted: boolean
+  highlightLabel: string
   onToggle: () => void
   onPickAlternative: (component: GameComponent, buildId: string) => void
 }) {
@@ -157,6 +159,9 @@ function ComponentCard({
       id={`plan-component-${component.component_id}`}
       className={`plan-component ${expanded ? 'is-open' : ''} ${highlighted ? 'is-highlighted' : ''} plan-component--${component.review_state}`}
     >
+      {highlighted ? (
+        <span className="plan-component__new-badge">{highlightLabel}</span>
+      ) : null}
       <button
         type="button"
         className="plan-component__head"
@@ -273,6 +278,7 @@ export default function GameLab({
   const [expanded, setExpanded] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [highlightId, setHighlightId] = useState<string | null>(null)
+  const [highlightLabel, setHighlightLabel] = useState('New in this plan')
   const highlightTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
@@ -306,8 +312,10 @@ export default function GameLab({
     setSearching(true)
     setError(null)
     setNotice(null)
+    setHighlightId(null)
+    const previousComponents = plan?.components ?? []
     const previousIds = new Set(
-      (plan?.components ?? []).map((component) => component.component_id),
+      previousComponents.map((component) => component.component_id),
     )
     const ideaChanged = plan !== null && plan.idea.trim() !== idea.trim()
     const usedAnswers = ideaChanged ? {} : nextAnswers
@@ -336,33 +344,58 @@ export default function GameLab({
           null,
       )
       if (change) {
+        const nextIds = new Set(
+          response.plan.components.map((component) => component.component_id),
+        )
         const added = response.plan.components.filter(
           (component) => !previousIds.has(component.component_id),
         )
-        if (added.length > 0) {
-          const target = added[0]
+        const removed = previousComponents.filter(
+          (component) => !nextIds.has(component.component_id),
+        )
+        const target =
+          added[0] ?? response.plan.components[0] ?? null
+        if (target) {
           setExpanded(target.component_id)
           setHighlightId(target.component_id)
+          setHighlightLabel(
+            added.length > 0 ? 'New in this plan' : 'Plan updated',
+          )
           if (highlightTimer.current) {
             window.clearTimeout(highlightTimer.current)
           }
-          highlightTimer.current = window.setTimeout(
-            () => setHighlightId(null),
-            5000,
-          )
+          highlightTimer.current = window.setTimeout(() => {
+            setHighlightId(null)
+          }, 5000)
           window.setTimeout(() => {
             document
               .getElementById(`plan-component-${target.component_id}`)
               ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }, 120)
+        }
+        if (added.length > 0 && removed.length > 0) {
+          setNotice(
+            `Added ${added
+              .map((component) => component.title)
+              .join(', ')} and removed ${removed
+              .map((component) => component.title)
+              .join(', ')}.`,
+          )
+        } else if (added.length > 0) {
           setNotice(
             `Added ${added
               .map((component) => component.title)
               .join(', ')}. We jumped you to the new part.`,
           )
+        } else if (removed.length > 0) {
+          setNotice(
+            `Removed ${removed
+              .map((component) => component.title)
+              .join(', ')}. The plan above is simpler now.`,
+          )
         } else {
           setNotice(
-            `${change.title} is already part of this plan. Choose another approach or keep the current one.`,
+            `Switched to ${change.title}. The plan above is updated.`,
           )
         }
       }
@@ -425,6 +458,8 @@ export default function GameLab({
     setStrategy(undefined)
     setError(null)
     setExpanded(null)
+    setNotice(null)
+    setHighlightId(null)
   }
 
   const titleById = new Map(
@@ -597,6 +632,36 @@ export default function GameLab({
             </div>
           ) : null}
 
+          {plan.answers.strategy ||
+          plan.questions.some((question) => question.answer) ? (
+            <section
+              className="plan-choices-summary"
+              aria-labelledby="plan-choices-title"
+            >
+              <div className="plan-choices-summary__head">
+                <h3 id="plan-choices-title">Your choices</h3>
+                <span>These choices shape this plan.</span>
+              </div>
+              <dl>
+                <div>
+                  <dt>Build approach</dt>
+                  <dd>{strategyLabel(plan.strategy)}</dd>
+                </div>
+                {plan.questions
+                  .filter(
+                    (question) =>
+                      question.answer && question.kind !== 'strategy',
+                  )
+                  .map((question) => (
+                    <div key={question.question_id}>
+                      <dt>{question.prompt}</dt>
+                      <dd>{question.answer}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </section>
+          ) : null}
+
           <div className="plan-components">
             {plan.components.map((component) => (
               <ComponentCard
@@ -604,6 +669,7 @@ export default function GameLab({
                 component={component}
                 expanded={expanded === component.component_id}
                 highlighted={highlightId === component.component_id}
+                highlightLabel={highlightLabel}
                 onToggle={() =>
                   setExpanded((value) =>
                     value === component.component_id
@@ -664,29 +730,6 @@ export default function GameLab({
                 ))}
               </div>
             </section>
-          ) : null}
-
-          {plan.questions.filter((question) => question.answer).length > 0 ? (
-            <details className="plan-answers">
-              <summary>Your choices</summary>
-              <ul>
-                <li>
-                  <span>Build approach</span>
-                  <strong>{strategyLabel(plan.strategy)}</strong>
-                </li>
-                {plan.questions
-                  .filter(
-                    (question) =>
-                      question.answer && question.kind !== 'strategy',
-                  )
-                  .map((question) => (
-                    <li key={question.question_id}>
-                      <span>{question.prompt}</span>
-                      <strong>{question.answer}</strong>
-                    </li>
-                  ))}
-              </ul>
-            </details>
           ) : null}
 
           {plan.alternatives.length > 0 ? (
