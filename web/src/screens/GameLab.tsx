@@ -850,48 +850,59 @@ export default function GameLab({
               </p>
 
               <div
-                className={`plan-swaps ${plan.strategy === 'simple' ? 'plan-swaps--simple' : ''}`}
+                className={`plan-swaps ${
+                  plan.strategy === 'simple'
+                    ? 'plan-swaps--simple'
+                    : 'plan-swaps--locked'
+                }`}
               >
                 <div className="plan-swaps__head">
                   <h4>Swap a component</h4>
                   <span>
                     {plan.strategy === 'simple'
                       ? 'Simple plan: you can swap a component'
-                      : 'Different build, same job'}
+                      : "Other Build Plan: you can't swap a component"}
                   </span>
                 </div>
-                {plan.components.map((component) => (
-                  <div className="plan-swap" key={component.component_id}>
-                    <div className="plan-swap__head">
-                      <strong>{component.title}</strong>
-                      <span>{component.role_label}</span>
-                    </div>
-                    {component.alternatives.length > 0 ? (
-                      <div className="plan-swap__options">
-                        {component.alternatives.map((alternative) => (
-                          <button
-                            className="plan-swap__option"
-                            key={alternative.build_id}
-                            type="button"
-                            onClick={() =>
-                              swapComponent(component, alternative.build_id)
-                            }
-                            disabled={searching}
-                          >
-                            {alternative.title}
-                            <small>
-                              {alternative.missing_parts} missing
-                            </small>
-                          </button>
-                        ))}
+                {plan.strategy === 'simple' ? (
+                  plan.components.map((component) => (
+                    <div className="plan-swap" key={component.component_id}>
+                      <div className="plan-swap__head">
+                        <strong>{component.title}</strong>
+                        <span>{component.role_label}</span>
                       </div>
-                    ) : (
-                      <p className="plan-swap__empty">
-                        No other reviewed build for this job.
-                      </p>
-                    )}
-                  </div>
-                ))}
+                      {component.alternatives.length > 0 ? (
+                        <div className="plan-swap__options">
+                          {component.alternatives.map((alternative) => (
+                            <button
+                              className="plan-swap__option"
+                              key={alternative.build_id}
+                              type="button"
+                              onClick={() =>
+                                swapComponent(component, alternative.build_id)
+                              }
+                              disabled={searching}
+                            >
+                              {alternative.title}
+                              <small>
+                                {alternative.missing_parts} missing
+                              </small>
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="plan-swap__empty">
+                          No other reviewed build for this job.
+                        </p>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <p className="plan-swaps__locked">
+                    Use “Or change the whole approach” below to rebuild this
+                    plan.
+                  </p>
+                )}
               </div>
 
               <div className="plan-approach-heading">
