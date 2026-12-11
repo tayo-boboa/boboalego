@@ -50,6 +50,10 @@ Route requests and assemble child-scoped context.
   material detail, and finally profile until the rendered bundle fits.
 - `route_request()` joins the intent decision to the scoped context so callers
   cannot assemble a context for a different child.
+- `/api/voice/ask` now routes through `route_request()`, uses the active member
+  and team, passes the routed session to `answer_question()`, derives the age
+  mode from the child profile when the client omits it, and returns the routed
+  `intent` for observability.
 - `tests/test_context.py` covers the golden intents, unknown-to-question
   fallback, rule/model ambiguity, session extraction, cross-child isolation,
   visitor privacy, profile personalization, the 10,000-token budget, a 200-token

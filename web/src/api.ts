@@ -373,6 +373,7 @@ export type AskReply = {
   status: 'answered' | 'candidates' | 'refused'
   suggestions: string[]
   safety: string | null
+  intent: string | null
 }
 
 export async function askQuestion(payload: {

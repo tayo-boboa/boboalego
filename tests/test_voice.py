@@ -119,3 +119,86 @@ def test_ask_rejects_blank_question(tmp_path: Path) -> None:
     )
 
     assert response.status_code == 422
+
+
+def test_ask_routes_intent_and_uses_the_message_session(
+    tmp_path: Path, monkeypatch
+) -> None:
+    captured: dict[str, object] = {}
+
+    def fake_answer(*_args: object, **kwargs: object) -> AnswerResult:
+        captured.update(kwargs)
+        return AnswerResult(
+            query="test",
+            audience="child",
+            status="answered",
+            confidence=1.0,
+            claims=(),
+            candidates=(),
+            nearest_units=(),
+            coach_text="",
+            child_text="A habitat is a home.",
+            internal_record={},
+        )
+
+    monkeypatch.setattr(routes_voice, "answer_question", fake_answer)
+    body = _ask(_member(tmp_path), "What is a habitat in session 5?")
+
+    assert body["intent"] == "question"
+    assert captured["session_number"] == 5
+
+
+def test_ask_routes_with_the_active_member_and_team(
+    tmp_path: Path, monkeypatch
+) -> None:
+    captured: dict[str, object] = {}
+    real_route = routes_voice.route_request
+
+    def spy(**kwargs: object):
+        captured.update(kwargs)
+        return real_route(**kwargs)
+
+    monkeypatch.setattr(routes_voice, "route_request", spy)
+    body = _ask(_member(tmp_path), "What is biodiversity?")
+
+    assert body["intent"] == "question"
+    routed_member = captured["member"]
+    assert routed_member.nickname == "Ava"
+    assert captured["team_id"] == routed_member.team_id
+
+
+def test_ask_uses_the_profile_age_mode_when_omitted(
+    tmp_path: Path, monkeypatch
+) -> None:
+    seen: list[str] = []
+
+    def fake_answer(*_args: object, **_kwargs: object) -> AnswerResult:
+        return AnswerResult(
+            query="test",
+            audience="child",
+            status="answered",
+            confidence=1.0,
+            claims=(),
+            candidates=(),
+            nearest_units=(),
+            coach_text="",
+            child_text="A habitat is a home.",
+            internal_record={},
+        )
+
+    def fake_best(
+        _result: object, _message: str, age_mode: str, **_kwargs: object
+    ) -> str:
+        seen.append(age_mode)
+        return "A habitat is a home."
+
+    monkeypatch.setattr(routes_voice, "answer_question", fake_answer)
+    monkeypatch.setattr(routes_voice, "_best_answer", fake_best)
+
+    body = _member(tmp_path).post(
+        "/api/voice/ask",
+        json={"message": "What is a habitat?"},
+    ).json()
+
+    assert body["status"] == "answered"
+    assert seen == ["sprout", "sprout"]

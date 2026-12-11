@@ -17,6 +17,7 @@ from bioglow.api.auth import Principal
 from bioglow.api.deps import require_kid
 from bioglow.api.rate_limit import check_rate
 from bioglow.assistant_safety import redact_reply, screen_message, validate_reply
+from bioglow.orchestrator import RoutedRequest, route_request
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
 
@@ -69,7 +70,7 @@ _STOPWORDS = frozenset(
 
 class AskRequest(BaseModel):
     message: str = Field(min_length=1, max_length=600)
-    age_mode: AgeMode = "builder"
+    age_mode: AgeMode | None = None
     session_number: int | None = Field(default=None, ge=1, le=10)
 
     @field_validator("message")
@@ -196,6 +197,48 @@ def _candidate_label(label: str) -> str:
     return value[:87].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
 
 
+def _route(
+    payload: AskRequest, principal: Principal
+) -> RoutedRequest | None:
+    """Route and build child-scoped context; never break the ask screen."""
+    try:
+        return route_request(
+            message=payload.message,
+            member=principal.member,
+            team_id=principal.team.id,
+            session_number=payload.session_number,
+        )
+    except Exception:  # noqa: BLE001 - a routed miss beats a broken screen
+        return None
+
+
+def _resolved_session(
+    payload: AskRequest, routed: RoutedRequest | None
+) -> int | None:
+    if payload.session_number is not None:
+        return payload.session_number
+    if routed is None:
+        return None
+    if routed.decision.session_number is not None:
+        return routed.decision.session_number
+    session = routed.context.session
+    if session is None:
+        return None
+    number = session.get("number")
+    return number if isinstance(number, int) else None
+
+
+def _resolved_age_mode(
+    payload: AskRequest, routed: RoutedRequest | None
+) -> AgeMode:
+    if payload.age_mode is not None:
+        return payload.age_mode
+    profile = routed.context.profile if routed is not None else None
+    if profile is not None and profile.age_band == "5-7":
+        return "sprout"
+    return "builder"
+
+
 def _response(
     text: str,
     *,
@@ -203,6 +246,7 @@ def _response(
     suggestions: tuple[str, ...],
     safety: str | None = None,
     full_text: str | None = None,
+    intent: str | None = None,
 ) -> dict[str, object]:
     reply = _safe(text)
     full_reply = _safe(_cap(full_text or text, 1200))
@@ -214,6 +258,7 @@ def _response(
         "status": status,
         "suggestions": list(suggestions),
         "safety": safety,
+        "intent": intent,
     }
 
 
@@ -232,32 +277,39 @@ def ask(
             safety=decision.category,
         )
 
+    routed = _route(payload, principal)
+    intent = routed.decision.intent if routed is not None else None
+    age_mode = _resolved_age_mode(payload, routed)
+    session_number = _resolved_session(payload, routed)
+
     try:
         result = answer_question(
             payload.message,
             audience="child",
-            session_number=payload.session_number,
+            session_number=session_number,
         )
     except Exception:  # noqa: BLE001 - a grounded refusal beats a broken screen
         return _response(
             FALLBACK,
             status="refused",
             suggestions=TAP_QUESTIONS,
+            intent=intent,
         )
 
     if result.status == "answered":
-        best = _best_answer(result, payload.message, payload.age_mode)
+        best = _best_answer(result, payload.message, age_mode)
         full = _best_answer(
             result,
             payload.message,
-            payload.age_mode,
+            age_mode,
             limit=6,
         )
         return _response(
-            _cap(best, 520) or _preview(full, payload.age_mode),
+            _cap(best, 520) or _preview(full, age_mode),
             full_text=full or best,
             status="answered",
             suggestions=TAP_QUESTIONS,
+            intent=intent,
         )
 
     if result.status == "candidates" and result.candidates:
@@ -269,10 +321,12 @@ def ask(
             CANDIDATE_PROMPT,
             status="candidates",
             suggestions=choices,
+            intent=intent,
         )
 
     return _response(
         FALLBACK,
         status="refused",
         suggestions=TAP_QUESTIONS,
+        intent=intent,
     )
