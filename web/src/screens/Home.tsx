@@ -132,7 +132,7 @@ export default function Home({
         <section className="quick-panel" aria-labelledby="quick-title">
           <div>
             <p className="eyebrow">Also ready</p>
-            <h2 id="quick-title">The rest of the companion.</h2>
+            <h2 id="quick-title">The rest of the club.</h2>
           </div>
           <div className="quick-grid">
             <article className="quick-card">

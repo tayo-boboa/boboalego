@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   ApiRequestError,
-  getBuilds,
   planGame,
-  type BuildRef,
   type GameAlternativeApproach,
   type GameBuildPlan,
   type GameComponent,
@@ -16,6 +14,7 @@ import {
 
 type GameLabProps = {
   onBack: () => void
+  onOpenLibrary: () => void
   onOpenBuild: (buildId: string, mode: 'curriculum' | 'game') => void
 }
 
@@ -254,8 +253,11 @@ function ComponentCard({
   )
 }
 
-export default function GameLab({ onBack, onOpenBuild }: GameLabProps) {
-  const [builds, setBuilds] = useState<BuildRef[]>([])
+export default function GameLab({
+  onBack,
+  onOpenLibrary,
+  onOpenBuild,
+}: GameLabProps) {
   const [idea, setIdea] = useState('')
   const [plan, setPlan] = useState<GameBuildPlan | null>(null)
   const [reply, setReply] = useState('')
@@ -269,15 +271,6 @@ export default function GameLab({ onBack, onOpenBuild }: GameLabProps) {
 
   useEffect(() => {
     setIdea(localStorage.getItem(IDEA_KEY) ?? '')
-    getBuilds()
-      .then(setBuilds)
-      .catch((caught) => {
-        setError(
-          caught instanceof ApiRequestError
-            ? caught.message
-            : 'Builds could not load.',
-        )
-      })
   }, [])
 
   function updateIdea(value: string) {
@@ -393,6 +386,15 @@ export default function GameLab({ onBack, onOpenBuild }: GameLabProps) {
             Describe the game you want. I will parse the action, retrieve real
             build steps, and put the parts together before we build.
           </p>
+        </div>
+        <div className="screen-actions">
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={onOpenLibrary}
+          >
+            Browse build library →
+          </button>
         </div>
       </section>
 
@@ -631,25 +633,6 @@ export default function GameLab({ onBack, onOpenBuild }: GameLabProps) {
             </section>
           ) : null}
 
-          <section className="plan-notes">
-            <div>
-              <h3>Safety</h3>
-              <ul>
-                {plan.safety.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3>Keep in mind</h3>
-              <ul>
-                {plan.caveats.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
           <div className="plan-approve">
             {plan.approved ? (
               <>
@@ -687,34 +670,50 @@ export default function GameLab({ onBack, onOpenBuild }: GameLabProps) {
               </>
             )}
           </div>
+
+          <section className="plan-notes" aria-labelledby="plan-notes-title">
+            <div>
+              <h3 id="plan-notes-title">Safety</h3>
+              <ul>
+                {plan.safety.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Keep in mind</h3>
+              <ul>
+                {plan.caveats.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
         </section>
       ) : null}
 
-      <section className="areas" aria-labelledby="game-builds-title">
-        <div className="section-heading">
-          <p className="eyebrow">Build boards</p>
-          <h2 id="game-builds-title">
-            {plan ? 'Or open a real build directly.' : 'Choose a real build.'}
-          </h2>
-        </div>
-        <div className="game-build-grid">
-          {builds.map((build) => (
-            <button
-              className="game-build-card"
-              key={build.build_id}
-              type="button"
-              onClick={() => onOpenBuild(build.build_id, 'game')}
-            >
-              <span className="game-build-card__top">
-                <span>{build.group ?? build.role}</span>
-                <span>{build.page_count ?? ''}</span>
-              </span>
-              <strong>{build.title}</strong>
-              <span>Open build board →</span>
-            </button>
-          ))}
-        </div>
-      </section>
+      {plan ? null : (
+        <section
+          className="game-lab-library"
+          aria-labelledby="library-link-title"
+        >
+          <div>
+            <p className="eyebrow">Build library</p>
+            <h2 id="library-link-title">Need a different model?</h2>
+            <p>
+              Supplemental build boards are on their own page so the Game Lab
+              stays focused on your plan.
+            </p>
+          </div>
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={onOpenLibrary}
+          >
+            Open build library →
+          </button>
+        </section>
+      )}
     </main>
   )
 }

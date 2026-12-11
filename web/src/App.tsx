@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { exitSession, getSession, type Session } from './api'
 import AvatarPicker from './screens/AvatarPicker'
 import BuildBoard from './screens/BuildBoard'
+import BuildLibrary from './screens/BuildLibrary'
 import Entry from './screens/Entry'
+import FooterDancer from './components/FooterDancer'
 import GameLab from './screens/GameLab'
 import Home from './screens/Home'
 import SessionBoard from './screens/SessionBoard'
 import Sessions from './screens/Sessions'
-import FunCameo from './components/FunCameo'
 import './styles.css'
 
 type HealthState = 'loading' | 'online' | 'offline'
@@ -20,6 +21,7 @@ type View =
   | 'session'
   | 'build'
   | 'gameLab'
+  | 'buildLibrary'
 type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
@@ -28,7 +30,7 @@ function LeafMark() {
       className="brand-mark"
       viewBox="0 0 64 64"
       role="img"
-      aria-label="Boboa-Lego leaf"
+      aria-label="BoboaConsul leaf"
     >
       <rect width="64" height="64" rx="16" fill="currentColor" />
       <path
@@ -127,28 +129,14 @@ function App() {
         ? 'API offline'
         : 'Checking API'
 
-  const showFunCameo =
-    view === 'home' || view === 'sessions' || view === 'gameLab'
-
   return (
     <div className="site-shell">
       <header className="topbar site-width">
-        <a className="brand" href="/" aria-label="Boboa-Lego home">
+        <a className="brand" href="/" aria-label="BoboaConsul home">
           <LeafMark />
           <span className="brand-copy">
-            <strong className="brand-name">
-              <span className="sr-only">Boboa-Lego</span>
-              <span aria-hidden="true">
-                Boboa-
-                <span className="brand-lego">
-                  <span>L</span>
-                  <span>e</span>
-                  <span>g</span>
-                  <span>o</span>
-                </span>
-              </span>
-            </strong>
-            <span>Club companion</span>
+            <strong className="brand-name">BoboaConsul</strong>
+            <span className="brand-club">NorthHag Lego Club</span>
           </span>
         </a>
         <div
@@ -164,7 +152,7 @@ function App() {
       {view === 'loading' ? (
         <main className="site-width auth-main">
           <p className="loading-card" role="status">
-            Starting the companion…
+            Starting BoboaConsul…
           </p>
         </main>
       ) : null}
@@ -214,8 +202,18 @@ function App() {
       {view === 'gameLab' && session ? (
         <GameLab
           onBack={() => setView('home')}
+          onOpenLibrary={() => setView('buildLibrary')}
           onOpenBuild={(nextBuildId, mode) =>
             openBuild(nextBuildId, mode, 'gameLab')
+          }
+        />
+      ) : null}
+
+      {view === 'buildLibrary' && session ? (
+        <BuildLibrary
+          onBack={() => setView('gameLab')}
+          onOpenBuild={(nextBuildId) =>
+            openBuild(nextBuildId, 'game', 'buildLibrary')
           }
         />
       ) : null}
@@ -230,11 +228,15 @@ function App() {
       ) : null}
 
       <footer className="footer site-width">
-        <span>Local-first · Built for grades 2–7</span>
-        <span>Boboa-Lego v0.1</span>
+        <div className="footer-brand">
+          <strong>BoboaConsul</strong>
+          <span className="footer-club">NorthHag Lego Club</span>
+        </div>
+        <p className="footer-note">
+          Local-first · Built for grades 2–7 · BoboaConsul v0.1
+        </p>
+        <FooterDancer />
       </footer>
-
-      {showFunCameo ? <FunCameo /> : null}
     </div>
   )
 }
