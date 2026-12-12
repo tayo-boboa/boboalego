@@ -442,8 +442,22 @@ class AssistanceRuntime:
 
     def health(self) -> dict[str, object]:
         with self._lock:
+            if not self.enabled:
+                return {
+                    "enabled": False,
+                    "healthy": True,
+                    "content_mode": self.content_mode,
+                    "queued": 0,
+                    "written": 0,
+                    "dropped": 0,
+                    "write_errors": 0,
+                    "redaction_errors": 0,
+                    "last_error_class": None,
+                    "registry_ok": self._registry_ok,
+                    "content_ok": self._content_ok,
+                }
             return {
-                "enabled": self.enabled,
+                "enabled": True,
                 "healthy": bool(
                     self._healthy and not self._circuit_open
                 ),
@@ -457,6 +471,27 @@ class AssistanceRuntime:
                 "registry_ok": self._registry_ok,
                 "content_ok": self._content_ok,
             }
+
+    def configure(self, *, enabled: bool, content_mode: str) -> None:
+        """Apply a coach setting at runtime (ADR-0021)."""
+        if content_mode not in CONTENT_MODES:
+            content_mode = "none"
+        with self._lock:
+            was_enabled = self.enabled
+            self.content_mode = content_mode
+        if enabled:
+            with self._lock:
+                self.enabled = True
+                if not was_enabled:
+                    # Off then on is the documented circuit reset.
+                    self._circuit_open = False
+            if not self._running:
+                self.start()
+        else:
+            if self._running:
+                self.stop()
+            with self._lock:
+                self.enabled = False
 
     def begin(
         self,
@@ -508,6 +543,8 @@ class AssistanceRuntime:
     def sweep(self, retention_days: int) -> int:
         """Delete runs older than the retention window (ADR-0019)."""
         if retention_days <= 0:
+            return 0
+        if not self.db_path.exists():
             return 0
         cutoff_ms = int(
             (time.time() - retention_days * 86400) * 1000

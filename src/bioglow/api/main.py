@@ -6,6 +6,7 @@ in production FastAPI also serves the static Vite build from ``web/dist``.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -25,6 +26,7 @@ from bioglow.api.routes_packs import router as packs_router
 from bioglow.api.routes_projects import router as projects_router
 from bioglow.api.routes_sessions import router as sessions_router
 from bioglow.api.routes_voice import router as voice_router
+from bioglow.app_settings import read_capture_state
 from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.config import Settings
 from bioglow.packs import pack_status
@@ -45,6 +47,18 @@ def _web_state(dist: Path) -> str:
     return "built" if (dist / "index.html").is_file() else "not built"
 
 
+SECONDS_PER_DAY = 24 * 60 * 60
+
+
+async def _daily_sweep(
+    runtime: AssistanceRuntime, retention_days: int
+) -> None:
+    while True:
+        await asyncio.sleep(SECONDS_PER_DAY)
+        if runtime.active:
+            runtime.sweep(retention_days)
+
+
 def create_app(
     *,
     web_dist: Path | None = None,
@@ -58,11 +72,18 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-        if runtime.enabled and runtime.start():
-            runtime.sweep(settings.chat_retention_days)
+        state = read_capture_state(settings)
+        runtime.configure(
+            enabled=state.enabled, content_mode=state.content_mode
+        )
+        runtime.sweep(settings.chat_retention_days)
+        sweeper = asyncio.create_task(
+            _daily_sweep(runtime, settings.chat_retention_days)
+        )
         try:
             yield
         finally:
+            sweeper.cancel()
             runtime.stop()
 
     app = FastAPI(

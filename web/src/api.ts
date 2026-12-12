@@ -142,6 +142,50 @@ export async function coachLogin(pin: string): Promise<void> {
   })
 }
 
+export type CaptureHealth = {
+  enabled: boolean
+  healthy: boolean
+  content_mode: 'none' | 'redacted'
+  queued: number
+  written: number
+  dropped: number
+  write_errors: number
+  redaction_errors: number
+  last_error_class: string | null
+  registry_ok: boolean
+  content_ok: boolean
+}
+
+export type AssistanceTraceState = {
+  enabled: boolean
+  enabled_source: 'env' | 'coach'
+  content_mode: 'none' | 'redacted'
+  content_source: 'env' | 'coach'
+  env: { enabled: boolean; content_mode: 'none' | 'redacted' }
+  settings_ok: boolean
+  capture: CaptureHealth
+  retention_days: number
+}
+
+export async function getAssistanceTrace(): Promise<AssistanceTraceState> {
+  return request<AssistanceTraceState>('/api/coach/assistance-trace')
+}
+
+export async function saveAssistanceTrace(
+  update: Partial<Pick<AssistanceTraceState, 'enabled' | 'content_mode'>>,
+): Promise<AssistanceTraceState> {
+  return request<AssistanceTraceState>('/api/coach/assistance-trace', {
+    method: 'PUT',
+    body: JSON.stringify(update),
+  })
+}
+
+export async function resetAssistanceTrace(): Promise<AssistanceTraceState> {
+  return request<AssistanceTraceState>('/api/coach/assistance-trace', {
+    method: 'DELETE',
+  })
+}
+
 export async function exitSession(): Promise<void> {
   await request<{ status: string }>('/api/exit', { method: 'POST' })
 }

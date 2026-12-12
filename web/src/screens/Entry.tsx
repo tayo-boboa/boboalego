@@ -3,6 +3,10 @@ import {
   ApiRequestError,
   coachLogin,
   enterTeam,
+  getAssistanceTrace,
+  resetAssistanceTrace,
+  saveAssistanceTrace,
+  type AssistanceTraceState,
   type Session,
 } from '../api'
 
@@ -29,6 +33,14 @@ export default function Entry({ healthState, onSession }: EntryProps) {
   const [coachError, setCoachError] = useState<string | null>(null)
   const [coachMessage, setCoachMessage] = useState<string | null>(null)
   const [coachBusy, setCoachBusy] = useState(false)
+  const [trace, setTrace] = useState<AssistanceTraceState | null>(null)
+  const [traceDraft, setTraceDraft] = useState<{
+    enabled: boolean
+    content_mode: 'none' | 'redacted'
+  }>({ enabled: false, content_mode: 'none' })
+  const [traceBusy, setTraceBusy] = useState(false)
+  const [traceError, setTraceError] = useState<string | null>(null)
+  const [traceMessage, setTraceMessage] = useState<string | null>(null)
 
   const statusLabel =
     healthState === 'online'
@@ -68,11 +80,57 @@ export default function Entry({ healthState, onSession }: EntryProps) {
     try {
       await coachLogin(pin)
       setPin('')
-      setCoachMessage('Coach access granted. The dashboard arrives next.')
+      const state = await getAssistanceTrace()
+      setTrace(state)
+      setTraceDraft({
+        enabled: state.enabled,
+        content_mode: state.content_mode,
+      })
+      setCoachMessage(null)
     } catch (caught) {
       setCoachError(errorMessage(caught))
     } finally {
       setCoachBusy(false)
+    }
+  }
+
+  async function onTraceSave() {
+    setTraceBusy(true)
+    setTraceError(null)
+    setTraceMessage(null)
+    try {
+      const state = await saveAssistanceTrace(traceDraft)
+      setTrace(state)
+      setTraceDraft({
+        enabled: state.enabled,
+        content_mode: state.content_mode,
+      })
+      setTraceMessage(state.capture.healthy
+        ? 'Saved. Capture applies right away.'
+        : 'Saved, but capture is unhealthy. Check the error below.')
+    } catch (caught) {
+      setTraceError(errorMessage(caught))
+    } finally {
+      setTraceBusy(false)
+    }
+  }
+
+  async function onTraceDefaults() {
+    setTraceBusy(true)
+    setTraceError(null)
+    setTraceMessage(null)
+    try {
+      const state = await resetAssistanceTrace()
+      setTrace(state)
+      setTraceDraft({
+        enabled: state.enabled,
+        content_mode: state.content_mode,
+      })
+      setTraceMessage('The environment defaults are back in place.')
+    } catch (caught) {
+      setTraceError(errorMessage(caught))
+    } finally {
+      setTraceBusy(false)
     }
   }
 
@@ -109,6 +167,8 @@ export default function Entry({ healthState, onSession }: EntryProps) {
                 setCoachOpen(true)
                 setCoachError(null)
                 setCoachMessage(null)
+                setTraceError(null)
+                setTraceMessage(null)
               }}
               aria-label="Coach sign in"
             >
@@ -203,41 +263,173 @@ export default function Entry({ healthState, onSession }: EntryProps) {
                 ×
               </button>
             </div>
-            <h2 id="coach-title">Coach sign in</h2>
-            <p className="entry-help">
-              The PIN is separate from the team code.
-            </p>
-            <form onSubmit={onCoachSubmit} className="entry-form">
-              <label className="field">
-                <span>Coach PIN</span>
-                <input
-                  className="input"
-                  value={pin}
-                  onChange={(event) => setPin(event.target.value)}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  type="password"
-                  autoFocus
-                />
-              </label>
-              {coachError ? (
-                <p className="error-banner" role="alert">
-                  {coachError}
+            <h2 id="coach-title">
+              {trace ? 'Evaluation capture' : 'Coach sign in'}
+            </h2>
+            {trace ? (
+              <div className="capture-panel">
+                <p className="entry-help">
+                  Runs are stored on this laptop only. Off is the default:
+                  nothing is recorded until a coach turns it on.
                 </p>
-              ) : null}
-              {coachMessage ? (
-                <p className="success-banner" role="status">
-                  {coachMessage}
+
+                <label className="capture-row">
+                  <input
+                    type="checkbox"
+                    checked={traceDraft.enabled}
+                    onChange={(event) =>
+                      setTraceDraft((draft) => ({
+                        ...draft,
+                        enabled: event.target.checked,
+                        content_mode: event.target.checked
+                          ? draft.content_mode
+                          : 'none',
+                      }))
+                    }
+                  />
+                  <span>
+                    <strong>Capture assistance runs</strong>
+                    <span className="capture-meta">
+                      {trace.enabled_source === 'coach'
+                        ? 'Set by coach'
+                        : 'Default from environment'}
+                    </span>
+                  </span>
+                </label>
+
+                <label className="capture-row">
+                  <input
+                    type="checkbox"
+                    checked={traceDraft.content_mode === 'redacted'}
+                    disabled={!traceDraft.enabled}
+                    onChange={(event) =>
+                      setTraceDraft((draft) => ({
+                        ...draft,
+                        content_mode: event.target.checked
+                          ? 'redacted'
+                          : 'none',
+                      }))
+                    }
+                  />
+                  <span>
+                    <strong>Also store redacted answer text</strong>
+                    <span className="capture-meta">
+                      {trace.content_source === 'coach'
+                        ? 'Set by coach'
+                        : 'Default from environment'}
+                      {' · redaction reduces risk, not a guarantee'}
+                    </span>
+                  </span>
+                </label>
+
+                {!trace.settings_ok ? (
+                  <p className="error-banner" role="alert">
+                    A stored or environment setting is invalid. The safe
+                    default is in use; save to replace it.
+                  </p>
+                ) : null}
+
+                <dl className="capture-health">
+                  <div>
+                    <dt>State</dt>
+                    <dd>
+                      {trace.capture.enabled
+                        ? trace.capture.healthy
+                          ? 'On and healthy'
+                          : 'On, writer unhealthy'
+                        : 'Off'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Written</dt>
+                    <dd>{trace.capture.written}</dd>
+                  </div>
+                  <div>
+                    <dt>Dropped</dt>
+                    <dd>{trace.capture.dropped}</dd>
+                  </div>
+                  <div>
+                    <dt>Write errors</dt>
+                    <dd>{trace.capture.write_errors}</dd>
+                  </div>
+                  <div>
+                    <dt>Last error</dt>
+                    <dd>{trace.capture.last_error_class ?? 'none'}</dd>
+                  </div>
+                  <div>
+                    <dt>Retention</dt>
+                    <dd>{trace.retention_days} days</dd>
+                  </div>
+                </dl>
+
+                {traceError ? (
+                  <p className="error-banner" role="alert">
+                    {traceError}
+                  </p>
+                ) : null}
+                {traceMessage ? (
+                  <p className="success-banner" role="status">
+                    {traceMessage}
+                  </p>
+                ) : null}
+
+                <div className="capture-actions">
+                  <button
+                    className="button button--primary"
+                    type="button"
+                    disabled={traceBusy}
+                    onClick={() => void onTraceSave()}
+                  >
+                    {traceBusy ? 'Saving…' : 'Save'}
+                  </button>
+                  <button
+                    className="button button--ghost"
+                    type="button"
+                    disabled={traceBusy}
+                    onClick={() => void onTraceDefaults()}
+                  >
+                    Use defaults
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="entry-help">
+                  The PIN is separate from the team code.
                 </p>
-              ) : null}
-              <button
-                className="button button--primary button--wide"
-                type="submit"
-                disabled={coachBusy}
-              >
-                {coachBusy ? 'Checking PIN…' : 'Open coach access'}
-              </button>
-            </form>
+                <form onSubmit={onCoachSubmit} className="entry-form">
+                  <label className="field">
+                    <span>Coach PIN</span>
+                    <input
+                      className="input"
+                      value={pin}
+                      onChange={(event) => setPin(event.target.value)}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      type="password"
+                      autoFocus
+                    />
+                  </label>
+                  {coachError ? (
+                    <p className="error-banner" role="alert">
+                      {coachError}
+                    </p>
+                  ) : null}
+                  {coachMessage ? (
+                    <p className="success-banner" role="status">
+                      {coachMessage}
+                    </p>
+                  ) : null}
+                  <button
+                    className="button button--primary button--wide"
+                    type="submit"
+                    disabled={coachBusy}
+                  >
+                    {coachBusy ? 'Checking PIN…' : 'Open coach access'}
+                  </button>
+                </form>
+              </>
+            )}
           </section>
         </div>
       ) : null}
