@@ -206,6 +206,26 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Session pack**: A pre-generated, cached plan and supporting answers for one session, usable offline.
 
+## Assistance evaluation
+
+**Assistance harness**: A user-facing assistance surface with a stable identity and one or more phases, such as the slide helper, build helper, Ask, project recall, or Game Lab. It is the unit that traces and feedback are attributed to.
+
+**Harness phase**: A distinct behavior within an assistance harness, such as a starter message versus a chat reply, or a Game Lab describe, plan, or intent step. A phase versions independently.
+
+**Harness registry**: The checked-in list of assistance harnesses, their phases, routes, component definitions, and lifecycle status. It is the authority for harness identity.
+
+**Harness manifest**: The named component versions that define one harness phase's behavior: prompt, deterministic rules, provider policy, safety policy, and response shaping.
+
+**Harness version**: The content hash of a harness phase's manifest. It identifies behavior, not the application build or the curriculum content.
+
+**Content version**: The identity of the curriculum or retrieval content a run used. It is kept separate from the harness version so behavior and data can be compared independently.
+
+**Code revision**: The application revision a run executed. It is kept separate from the harness version so unrelated code changes do not change harness identity.
+
+**Policy override**: A runtime setting that changes a harness's declared defaults, such as a provider or model override. It is recorded with the run rather than folded into the harness version.
+
+**Assistance run**: One request through one assistance harness phase, from input to final response. It is the unit a trace and a thumbs response attach to.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
