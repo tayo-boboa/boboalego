@@ -9,6 +9,7 @@ from fastapi import Depends, Request
 from bioglow.api.auth import KidStore, Principal
 from bioglow.api.errors import ApiError
 from bioglow.assistance_trace import AssistanceRuntime
+from bioglow.coach_auth import CoachAuth
 from bioglow.config import Settings
 from bioglow.media.memory import ProjectStore
 
@@ -70,12 +71,32 @@ def get_session_token(request: Request) -> str | None:
     return request.cookies.get(KID_COOKIE)
 
 
+def get_coach_auth(request: Request) -> CoachAuth:
+    auth: CoachAuth | None = getattr(
+        request.app.state, "coach_auth", None
+    )
+    if auth is None:
+        settings = request.app.state.settings
+        auth = CoachAuth(
+            settings.db_path, settings.data_dir / "coach-auth.key"
+        )
+        request.app.state.coach_auth = auth
+    return auth
+
+
 def require_coach(request: Request) -> None:
-    if request.cookies.get(COACH_COOKIE) != "coach":
+    token = request.cookies.get(COACH_COOKIE)
+    if token is None:
         raise ApiError(
             403,
             "FORBIDDEN",
             "Coach sign-in is required for that action.",
+        )
+    if not get_coach_auth(request).verify_token(token):
+        raise ApiError(
+            403,
+            "COACH_EXPIRED",
+            "Your coach sign-in expired. Enter the PIN again.",
         )
 
 

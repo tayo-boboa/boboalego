@@ -218,11 +218,10 @@ class KidStore:
                     ),
                 )
             else:
+                # The environment code only seeds a new team. Once a coach
+                # rotates the code, the stored hash is authoritative and a
+                # restart must not silently restore the old code.
                 team_id = str(row["id"])
-                connection.execute(
-                    "UPDATE teams SET code_hash = ?, updated_at = ? WHERE id = ?",
-                    (hash_secret(self.team_code), now, team_id),
-                )
             count = connection.execute(
                 "SELECT COUNT(*) FROM members WHERE team_id = ?", (team_id,)
             ).fetchone()[0]
@@ -292,6 +291,25 @@ class KidStore:
                 if verify_secret(code.strip(), str(row["code_hash"])):
                     return Team(id=str(row["id"]), name=str(row["name"]))
         return None
+
+    def set_team_code(self, team_name: str, code: str) -> bool:
+        """Rotate the team entry code and sign out every kid session."""
+        now = datetime.now(UTC).isoformat()
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT id FROM teams WHERE name = ?", (team_name,)
+            ).fetchone()
+            if row is None:
+                return False
+            team_id = str(row["id"])
+            connection.execute(
+                "UPDATE teams SET code_hash = ?, updated_at = ? WHERE id = ?",
+                (hash_secret(code), now, team_id),
+            )
+            connection.execute(
+                "DELETE FROM kid_sessions WHERE team_id = ?", (team_id,)
+            )
+        return True
 
     def list_members(self, team_id: str) -> tuple[Member, ...]:
         with self._connect() as connection:

@@ -27,6 +27,26 @@ BIOGLOW_ASSISTANCE_TRACE_CONTENT=none
 
 Delete the keys in the DB (or use **Use defaults**) to restore these. Off stops writes, removes request IDs and thumbs, and keeps existing traces.
 
+## Coach access and sign-in codes
+
+The coach PIN is `BIOGLOW_COACH_PIN`, default **`coach-me`**. The team code is `BIOGLOW_TEAM_CODE`, default `change-me`. Both are weak defaults: change them before a club session.
+
+Only a coach can change either code. Open the coach panel, sign in, and use **Sign-in codes** below the capture panel:
+
+1. Enter the **current coach PIN**.
+2. Optionally set a **new team code** and/or a **new coach PIN**.
+3. Choose **Change codes**.
+
+Effects:
+
+- A **team code** change signs out every child session; children must enter the new code. The stored hash is authoritative, so restarting with the old `.env` value does not undo it.
+- A **coach PIN** change signs out every other coach browser and keeps this one signed in. A warning appears while the weak default PIN is still in use.
+- The new coach PIN is stored as a PBKDF2 hash in the auth database, never in plain text. The environment PIN stays the default until a coach sets one.
+- Session cookies are HMAC-signed, expire after 2 hours, and are `HttpOnly` + `SameSite=Strict`. The old fixed `bioglow_coach=coach` cookie no longer works.
+- `data/coach-auth.key` is the local signing key (mode `0600`, gitignored). Deleting it silently signs out every coach; that is the recovery path if a laptop is lost.
+
+Forgotten coach PIN: set `BIOGLOW_COACH_PIN` in `.env`, delete the `coach_pin_hash` row from the auth database (`app_settings`), restart, then sign in with the env value. Five wrong PINs lock sign-in for about a minute.
+
 ## Daily review (about 10 minutes)
 
 1. Coach modal → **Open evaluation**.
@@ -86,6 +106,8 @@ Deletion works while capture is off. There is no undo and no tombstone.
 | `schema` | The store is newer than the code. Update the app; never migrate inside a request. |
 | Feedback returns 503 | The store is busy; retry. The child UI reverts the thumb. |
 | Inspector 503 | SQLite is locked; wait and refresh. |
+| Coach panel returns 403 `COACH_EXPIRED` | The 2-hour coach token expired or the PIN changed. Enter the PIN again. |
+| Coach sign-in returns 429 | Five wrong PINs inside a minute. Wait for the message's countdown, then retry. |
 | `settings_ok=false` | A stored or environment value is invalid. Save a valid value or **Use defaults**. |
 
 ## Rollback

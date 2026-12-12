@@ -142,6 +142,32 @@ export async function coachLogin(pin: string): Promise<void> {
   })
 }
 
+export type CoachCredentials = {
+  coach_pin_source: 'env' | 'coach'
+  team_code_source: 'env' | 'coach'
+  uses_default_pin: boolean
+  token_ttl_seconds: number
+}
+
+export type CoachCredentialUpdate = {
+  current_pin: string
+  team_code?: string
+  coach_pin?: string
+}
+
+export async function getCoachCredentials(): Promise<CoachCredentials> {
+  return request<CoachCredentials>('/api/coach/credentials')
+}
+
+export async function saveCoachCredentials(
+  update: CoachCredentialUpdate,
+): Promise<CoachCredentials & { changed: Record<string, boolean> }> {
+  return request<CoachCredentials & { changed: Record<string, boolean> }>(
+    '/api/coach/credentials',
+    { method: 'PUT', body: JSON.stringify(update) },
+  )
+}
+
 export type CaptureHealth = {
   enabled: boolean
   healthy: boolean

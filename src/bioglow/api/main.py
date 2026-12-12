@@ -28,6 +28,7 @@ from bioglow.api.routes_sessions import router as sessions_router
 from bioglow.api.routes_voice import router as voice_router
 from bioglow.app_settings import read_capture_state
 from bioglow.assistance_trace import AssistanceRuntime
+from bioglow.coach_auth import CoachAuth
 from bioglow.config import Settings
 from bioglow.packs import pack_status
 
@@ -94,6 +95,9 @@ def create_app(
     )
     app.state.settings = settings
     app.state.assistance_runtime = runtime
+    app.state.coach_auth = CoachAuth(
+        settings.db_path, settings.data_dir / "coach-auth.key"
+    )
     app.state.kid_store = kid_store
     install_error_handlers(app)
     app.include_router(kid_router)

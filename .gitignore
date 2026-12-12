@@ -33,6 +33,8 @@ data/*.sqlite3-shm
 data/*.sqlite3-wal
 # HMAC salt for trace identity keys; local secret, never committed
 data/trace-salt.bin
+# Coach token signing key
+data/*.key
 data/*.db
 data/*.db-shm
 data/*.db-wal

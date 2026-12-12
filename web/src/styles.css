@@ -6650,3 +6650,30 @@ h3,
   background: var(--berry-soft);
   color: #8d1b2f;
 }
+
+/* Coach credential rotation */
+.modal-card {
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.credentials-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line);
+}
+
+.credentials-panel h3 {
+  font-size: 1rem;
+}
+
+.credentials-panel .capture-meta {
+  margin: 0;
+}
+
+.credentials-panel .error-banner,
+.credentials-panel .success-banner {
+  margin: 0;
+}

@@ -4,9 +4,12 @@ import {
   coachLogin,
   enterTeam,
   getAssistanceTrace,
+  getCoachCredentials,
   resetAssistanceTrace,
   saveAssistanceTrace,
+  saveCoachCredentials,
   type AssistanceTraceState,
+  type CoachCredentials,
   type Session,
 } from '../api'
 
@@ -46,6 +49,15 @@ export default function Entry({
   const [traceBusy, setTraceBusy] = useState(false)
   const [traceError, setTraceError] = useState<string | null>(null)
   const [traceMessage, setTraceMessage] = useState<string | null>(null)
+  const [credentials, setCredentials] = useState<CoachCredentials | null>(null)
+  const [credDraft, setCredDraft] = useState({
+    current_pin: '',
+    team_code: '',
+    coach_pin: '',
+  })
+  const [credBusy, setCredBusy] = useState(false)
+  const [credError, setCredError] = useState<string | null>(null)
+  const [credMessage, setCredMessage] = useState<string | null>(null)
 
   const statusLabel =
     healthState === 'online'
@@ -85,17 +97,60 @@ export default function Entry({
     try {
       await coachLogin(pin)
       setPin('')
-      const state = await getAssistanceTrace()
+      const [state, creds] = await Promise.all([
+        getAssistanceTrace(),
+        getCoachCredentials(),
+      ])
       setTrace(state)
       setTraceDraft({
         enabled: state.enabled,
         content_mode: state.content_mode,
       })
+      setCredentials(creds)
+      setCredDraft({ current_pin: '', team_code: '', coach_pin: '' })
+      setCredError(null)
+      setCredMessage(null)
       setCoachMessage(null)
     } catch (caught) {
       setCoachError(errorMessage(caught))
     } finally {
       setCoachBusy(false)
+    }
+  }
+
+  async function onCredentialsSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setCredError(null)
+    setCredMessage(null)
+    if (!credDraft.current_pin) {
+      setCredError('Enter the current coach PIN to confirm the change.')
+      return
+    }
+    if (!credDraft.team_code.trim() && !credDraft.coach_pin) {
+      setCredError('Give a new team code, a new coach PIN, or both.')
+      return
+    }
+    setCredBusy(true)
+    try {
+      const state = await saveCoachCredentials({
+        current_pin: credDraft.current_pin,
+        team_code: credDraft.team_code.trim() || undefined,
+        coach_pin: credDraft.coach_pin || undefined,
+      })
+      setCredentials(state)
+      setCredDraft({ current_pin: '', team_code: '', coach_pin: '' })
+      const parts: string[] = []
+      if (state.changed.team_code) {
+        parts.push('team code changed (children must enter the new code)')
+      }
+      if (state.changed.coach_pin) {
+        parts.push('coach PIN changed (other coach sessions were signed out)')
+      }
+      setCredMessage(`Saved: ${parts.join('; ')}.`)
+    } catch (caught) {
+      setCredError(errorMessage(caught))
+    } finally {
+      setCredBusy(false)
     }
   }
 
@@ -405,6 +460,106 @@ export default function Entry({
                     </button>
                   ) : null}
                 </div>
+
+                {credentials ? (
+                  <form
+                    className="credentials-panel"
+                    onSubmit={onCredentialsSave}
+                  >
+                    <h3>Sign-in codes</h3>
+                    {credentials.uses_default_pin ? (
+                      <p className="error-banner" role="alert">
+                        You are still using the default coach PIN. Change it
+                        before the laptop goes to a session.
+                      </p>
+                    ) : null}
+                    <p className="capture-meta">
+                      Coach PIN:{' '}
+                      {credentials.coach_pin_source === 'coach'
+                        ? 'set by coach'
+                        : 'default from environment'}
+                      {' · '}
+                      Team code:{' '}
+                      {credentials.team_code_source === 'coach'
+                        ? 'set by coach'
+                        : 'default from environment'}
+                    </p>
+                    <label className="field">
+                      <span>Current coach PIN</span>
+                      <input
+                        className="input"
+                        value={credDraft.current_pin}
+                        onChange={(event) =>
+                          setCredDraft((draft) => ({
+                            ...draft,
+                            current_pin: event.target.value,
+                          }))
+                        }
+                        autoComplete="current-password"
+                        type="password"
+                        required
+                      />
+                    </label>
+                    <label className="field">
+                      <span>New team code (leave blank to keep)</span>
+                      <input
+                        className="input"
+                        value={credDraft.team_code}
+                        onChange={(event) =>
+                          setCredDraft((draft) => ({
+                            ...draft,
+                            team_code: event.target.value,
+                          }))
+                        }
+                        autoComplete="off"
+                        minLength={6}
+                        maxLength={32}
+                        placeholder="6–32 characters, no spaces"
+                      />
+                    </label>
+                    <label className="field">
+                      <span>New coach PIN (leave blank to keep)</span>
+                      <input
+                        className="input"
+                        value={credDraft.coach_pin}
+                        onChange={(event) =>
+                          setCredDraft((draft) => ({
+                            ...draft,
+                            coach_pin: event.target.value,
+                          }))
+                        }
+                        autoComplete="new-password"
+                        minLength={6}
+                        maxLength={32}
+                        placeholder="6–32 characters"
+                      />
+                    </label>
+                    <p className="capture-meta">
+                      Children sign in with the team code only. Changing it
+                      signs out every child session. Changing the coach PIN
+                      signs out other coach browsers.
+                    </p>
+                    {credError ? (
+                      <p className="error-banner" role="alert">
+                        {credError}
+                      </p>
+                    ) : null}
+                    {credMessage ? (
+                      <p className="success-banner" role="status">
+                        {credMessage}
+                      </p>
+                    ) : null}
+                    <div className="capture-actions">
+                      <button
+                        className="button button--primary"
+                        type="submit"
+                        disabled={credBusy}
+                      >
+                        {credBusy ? 'Saving…' : 'Change codes'}
+                      </button>
+                    </div>
+                  </form>
+                ) : null}
               </div>
             ) : (
               <>
@@ -418,7 +573,6 @@ export default function Entry({
                       className="input"
                       value={pin}
                       onChange={(event) => setPin(event.target.value)}
-                      inputMode="numeric"
                       autoComplete="off"
                       type="password"
                       autoFocus

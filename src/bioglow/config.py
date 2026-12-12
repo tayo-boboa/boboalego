@@ -104,7 +104,7 @@ class Settings:
             db_path=_resolve_path(_env_str("BIOGLOW_DB_PATH", "data/bioglow.sqlite3")),
             team_name=_env_str("BIOGLOW_TEAM_NAME", "Boboa LEGO Club"),
             team_code=_env_str("BIOGLOW_TEAM_CODE", "change-me"),
-            coach_pin=_env_str("BIOGLOW_COACH_PIN", "change-me"),
+            coach_pin=_env_str("BIOGLOW_COACH_PIN", "coach-me"),
             llm_provider=_env_str("BIOGLOW_LLM_PROVIDER", "openai"),
             openai_api_key=os.environ.get("OPENAI_API_KEY") or None,
             gemini_api_key=os.environ.get("GEMINI_API_KEY") or None,

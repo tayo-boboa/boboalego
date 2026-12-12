@@ -7,15 +7,17 @@ unfinished admin surface.
 
 from __future__ import annotations
 
-import hmac
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, Field
 
+from bioglow.api.auth import KidStore
 from bioglow.api.deps import (
     COACH_COOKIE,
     get_assistance_runtime,
+    get_coach_auth,
+    get_kid_store,
     get_settings,
     require_coach,
 )
@@ -33,6 +35,15 @@ from bioglow.assistance_export import (
     build_dataset,
 )
 from bioglow.assistance_trace import AssistanceRuntime
+from bioglow.coach_auth import (
+    CoachAuth,
+    CoachAuthError,
+    credential_state,
+    hash_new_pin,
+    validate_coach_pin,
+    validate_team_code,
+    verify_coach_pin,
+)
 from bioglow.coach_traces import (
     REASONS,
     REVIEW_STATES,
@@ -58,25 +69,49 @@ class CoachLoginRequest(BaseModel):
     pin: str = Field(min_length=1, max_length=32)
 
 
-@router.post("/login")
-def login(
-    payload: CoachLoginRequest,
-    request: Request,
-    response: Response,
-    settings: Annotated[Settings, Depends(get_settings)],
-) -> dict[str, str]:
-    if not hmac.compare_digest(payload.pin, settings.coach_pin):
-        raise ApiError(401, "UNAUTHORIZED", "That PIN didn't work.")
+def _issue_token_cookie(
+    response: Response, request: Request, auth: CoachAuth
+) -> None:
+    try:
+        token = auth.issue_token()
+    except CoachAuthError as error:
+        raise ApiError(
+            503,
+            "COACH_AUTH_UNAVAILABLE",
+            "Coach sign-in is unavailable. Check the data folder.",
+        ) from error
     response.set_cookie(
         COACH_COOKIE,
-        "coach",
+        token,
         max_age=COACH_MAX_AGE,
         httponly=True,
         samesite="strict",
         secure=request.url.scheme == "https",
         path="/",
     )
-    return {"account": "coach"}
+
+
+@router.post("/login")
+def login(
+    payload: CoachLoginRequest,
+    request: Request,
+    response: Response,
+    settings: Annotated[Settings, Depends(get_settings)],
+    auth: Annotated[CoachAuth, Depends(get_coach_auth)],
+) -> dict[str, object]:
+    locked = auth.locked_for()
+    if locked:
+        raise ApiError(
+            429,
+            "COACH_LOCKED",
+            f"Too many attempts. Try again in {locked} seconds.",
+        )
+    if not verify_coach_pin(settings, auth, payload.pin):
+        auth.record_failure()
+        raise ApiError(401, "UNAUTHORIZED", "That PIN didn't work.")
+    auth.reset_failures()
+    _issue_token_cookie(response, request, auth)
+    return {"account": "coach", "expires_in": COACH_MAX_AGE}
 
 
 @router.post("/logout")
@@ -89,6 +124,113 @@ def logout(request: Request, response: Response) -> dict[str, str]:
         secure=request.url.scheme == "https",
     )
     return {"status": "ok"}
+
+
+class CredentialsUpdate(BaseModel):
+    current_pin: str = Field(min_length=1, max_length=64)
+    team_code: str | None = Field(default=None, max_length=64)
+    coach_pin: str | None = Field(default=None, max_length=64)
+
+
+@router.get("/credentials")
+def get_credentials(
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    auth: Annotated[CoachAuth, Depends(get_coach_auth)],
+) -> dict[str, object]:
+    return credential_state(settings, auth)
+
+
+@router.put("/credentials")
+def put_credentials(
+    payload: CredentialsUpdate,
+    request: Request,
+    response: Response,
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    auth: Annotated[CoachAuth, Depends(get_coach_auth)],
+    kid_store: Annotated[KidStore, Depends(get_kid_store)],
+) -> dict[str, object]:
+    """Coach-only rotation of the team code and the coach PIN.
+
+    Re-authenticates with the current PIN even though the caller already holds
+    a valid coach token, so a borrowed browser cannot silently change the PIN.
+    """
+    if payload.team_code is None and payload.coach_pin is None:
+        raise ApiError(
+            422, "NOTHING_TO_CHANGE", "Give a new team code or coach PIN."
+        )
+    if not verify_coach_pin(settings, auth, payload.current_pin):
+        raise ApiError(
+            401, "UNAUTHORIZED", "The current coach PIN did not match."
+        )
+
+    # Validate both inputs before writing either, so a rejected PIN cannot
+    # leave a rotated team code behind.
+    code: str | None = None
+    if payload.team_code is not None:
+        try:
+            code = validate_team_code(
+                payload.team_code,
+                current=(
+                    None
+                    if auth.team_code_rotated()
+                    else settings.team_code
+                ),
+            )
+        except ValueError as error:
+            raise ApiError(422, "INVALID_TEAM_CODE", str(error)) from error
+    pin: str | None = None
+    if payload.coach_pin is not None:
+        try:
+            pin = validate_coach_pin(
+                payload.coach_pin, current=payload.current_pin
+            )
+        except ValueError as error:
+            raise ApiError(422, "INVALID_COACH_PIN", str(error)) from error
+
+    changes: dict[str, bool] = {}
+    if code is not None:
+        try:
+            rotated = kid_store.set_team_code(settings.team_name, code)
+        except Exception as error:  # noqa: BLE001 - surface as a clean 503
+            raise ApiError(
+                503,
+                "TEAM_CODE_UNAVAILABLE",
+                "The team code could not be changed.",
+            ) from error
+        if not rotated:
+            raise ApiError(
+                409,
+                "TEAM_NOT_FOUND",
+                "This team is not in the local store yet.",
+            )
+        try:
+            auth.mark_team_code_rotated()
+        except CoachAuthError as error:
+            raise ApiError(
+                503,
+                "COACH_AUTH_UNAVAILABLE",
+                "The team code changed but its marker did not save.",
+            ) from error
+        changes["team_code"] = True
+
+    if pin is not None:
+        try:
+            auth.set_pin_hash(hash_new_pin(pin))
+            auth.bump_epoch()
+        except CoachAuthError as error:
+            raise ApiError(
+                503,
+                "COACH_AUTH_UNAVAILABLE",
+                "The coach PIN could not be saved.",
+            ) from error
+        changes["coach_pin"] = True
+        # Changing the PIN bumps the token epoch; reissue so this coach
+        # stays signed in while every other coach token dies.
+        _issue_token_cookie(response, request, auth)
+
+    return {**credential_state(settings, auth), "changed": changes}
 
 
 class AssistanceTraceUpdate(BaseModel):
