@@ -278,6 +278,16 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Retention window**: The `chat_retention_days` period enforced both by the sweep and by inspector queries, so old traces cannot be shown even if the sweep lags.
 
+**Assistance dataset**: A versioned, hashed JSONL snapshot of deduplicated run fingerprints, their feedback, and their labels, plus a manifest.
+
+**Dataset manifest**: The self-describing header of an export: versions, filters, window, counts, partitions, content flag, and hashes.
+
+**Record hash root**: The SHA-256 of the ordered per-record hashes. It detects reordering as well as edits.
+
+**Replay**: An offline, deterministic re-run of checked-in or exported inputs against the tested harness version, producing a structural report. It never calls a provider.
+
+**Version drift**: The state where the dataset's source harness version differs from the version under test during replay. It is reported, not hidden.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
