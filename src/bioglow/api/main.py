@@ -7,6 +7,7 @@ in production FastAPI also serves the static Vite build from ``web/dist``.
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -31,6 +32,7 @@ from bioglow.app_settings import read_capture_state
 from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.coach_auth import CoachAuth
 from bioglow.config import Settings
+from bioglow.ops_pulse import PULSE_INTERVAL_SECONDS, compute_pulse
 from bioglow.packs import pack_status
 
 SERVICE_NAME = "bioglow-companion"
@@ -49,6 +51,8 @@ def _web_state(dist: Path) -> str:
     return "built" if (dist / "index.html").is_file() else "not built"
 
 
+logger = logging.getLogger(__name__)
+
 SECONDS_PER_DAY = 24 * 60 * 60
 
 
@@ -59,6 +63,17 @@ async def _daily_sweep(
         await asyncio.sleep(SECONDS_PER_DAY)
         if runtime.active:
             runtime.sweep(retention_days)
+
+
+async def _pulse_loop(settings: Settings, runtime: AssistanceRuntime) -> None:
+    while True:
+        await asyncio.sleep(PULSE_INTERVAL_SECONDS)
+        try:
+            await asyncio.to_thread(
+                compute_pulse, settings, runtime, record=True
+            )
+        except Exception:  # noqa: BLE001 - housekeeping never breaks serving
+            logger.warning("operational pulse failed")
 
 
 def create_app(
@@ -82,10 +97,12 @@ def create_app(
         sweeper = asyncio.create_task(
             _daily_sweep(runtime, settings.chat_retention_days)
         )
+        pulse = asyncio.create_task(_pulse_loop(settings, runtime))
         try:
             yield
         finally:
             sweeper.cancel()
+            pulse.cancel()
             runtime.stop()
 
     app = FastAPI(

@@ -17,6 +17,8 @@ Mode = Literal["sprout", "builder"]
 AgeBand = Literal["5-7", "8-12"]
 
 SESSION_LIFETIME = timedelta(hours=12)
+IDLE_TIMEOUT = timedelta(minutes=15)
+IDLE_TOUCH = timedelta(seconds=60)
 PBKDF2_ITERATIONS = 600_000
 MAX_MEMBERS = 12
 
@@ -55,7 +57,8 @@ CREATE TABLE IF NOT EXISTS kid_sessions (
   mode TEXT NOT NULL CHECK (mode IN ('sprout', 'builder')),
   age_band TEXT CHECK (age_band IN ('5-7', '8-12')),
   created_at TEXT NOT NULL,
-  expires_at TEXT NOT NULL
+  expires_at TEXT NOT NULL,
+  last_seen_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_kid_sessions_expiry ON kid_sessions(expires_at);
 """
@@ -66,6 +69,17 @@ _DEFAULT_MEMBERS = (
     ("Cora", "sky", "8-12", "builder"),
     ("Dev", "bolt", "8-12", "builder"),
 )
+
+
+def _ensure_session_columns(connection: sqlite3.Connection) -> None:
+    columns = {
+        str(row[1])
+        for row in connection.execute("PRAGMA table_info(kid_sessions)")
+    }
+    if "last_seen_at" not in columns:
+        connection.execute(
+            "ALTER TABLE kid_sessions ADD COLUMN last_seen_at TEXT"
+        )
 
 
 def hash_secret(secret: str) -> str:
@@ -199,6 +213,7 @@ class KidStore:
         now = datetime.now(UTC).isoformat()
         with self._connect() as connection:
             connection.executescript(_SCHEMA)
+            _ensure_session_columns(connection)
             row = connection.execute(
                 "SELECT id FROM teams WHERE name = ?", (self.team_name,)
             ).fetchone()
@@ -382,8 +397,8 @@ class KidStore:
                 """
                 INSERT INTO kid_sessions
                   (id, token_hash, team_id, member_id, account_kind, mode,
-                   age_band, created_at, expires_at)
-                VALUES (?, ?, ?, NULL, ?, ?, NULL, ?, ?)
+                   age_band, created_at, expires_at, last_seen_at)
+                VALUES (?, ?, ?, NULL, ?, ?, NULL, ?, ?, ?)
                 """,
                 (
                     f"session-{secrets.token_hex(8)}",
@@ -393,6 +408,7 @@ class KidStore:
                     mode,
                     now.isoformat(),
                     (now + SESSION_LIFETIME).isoformat(),
+                    now.isoformat(),
                 ),
             )
         return token
@@ -418,9 +434,24 @@ class KidStore:
         return cast(sqlite3.Row | None, row)
 
     def _principal(self, row: sqlite3.Row) -> Principal | None:
-        if datetime.fromisoformat(str(row["expires_at"])) <= datetime.now(UTC):
+        now = datetime.now(UTC)
+        if datetime.fromisoformat(str(row["expires_at"])) <= now:
             self._delete_session_id(str(row["id"]))
             return None
+        last_seen = datetime.fromisoformat(
+            str(row["last_seen_at"] or row["created_at"])
+        )
+        if now - last_seen > IDLE_TIMEOUT:
+            # Fifteen minutes of inactivity ends the session, even if the
+            # absolute 12-hour lifetime has not run out.
+            self._delete_session_id(str(row["id"]))
+            return None
+        if now - last_seen > IDLE_TOUCH:
+            with self._connect() as connection:
+                connection.execute(
+                    "UPDATE kid_sessions SET last_seen_at = ? WHERE id = ?",
+                    (now.isoformat(), str(row["id"])),
+                )
         team = Team(id=str(row["team_id"]), name=str(row["team_name"]))
         member = None
         if row["member_id"] is not None:

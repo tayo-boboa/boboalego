@@ -506,3 +506,25 @@ def test_deletion_works_while_capture_is_off(tmp_path: Path) -> None:
 
     assert response.status_code == 200
     assert response.json()["deleted"]["runs"] == 1
+
+
+def test_review_note_is_saved_and_returned(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    _seed(settings, [dict(run_id="run-note")])
+
+    with _client(settings) as client:
+        _coach(client)
+        saved = client.put(
+            "/api/coach/traces/run-note/review",
+            json={
+                "action": "save",
+                "accuracy": 1,
+                "relevancy": 2,
+                "reason": "tone",
+                "note": "Too long for a five year old.",
+            },
+        )
+        body = client.get("/api/coach/traces/run-note").json()
+
+    assert saved.status_code == 200
+    assert body["reviews"][0]["note"] == "Too long for a five year old."

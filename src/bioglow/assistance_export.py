@@ -19,6 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
+from bioglow.assistance_trace import redact_text
 from bioglow.coach_traces import TraceFilters, TraceStoreBusy, _window
 
 SCHEMA_VERSION = 1
@@ -281,6 +282,7 @@ def _record(
         },
         "content": content,
         "feedback": feedback,
+        "notes": _notes(connection, run_ids),
         "review": review,
         "occurrence": {
             "count": len(group),
@@ -366,7 +368,7 @@ def build_dataset(
             feedback_counts[thumb] += record["feedback"][thumb]
         if record["replayable"]:
             replayable += 1
-        if record["content"]:
+        if record["content"] or any(record["notes"].values()):
             contains_content = "redacted"
 
     created_at = _iso(now_ms)
@@ -436,6 +438,36 @@ def _harden(directory: Path) -> None:
     for path in directory.iterdir():
         with contextlib.suppress(OSError):
             path.chmod(0o600)
+
+
+def _notes(
+    connection: sqlite3.Connection, run_ids: list[str]
+) -> dict[str, str | None]:
+    """Redacted child and coach notes; the only free text in an export."""
+    result: dict[str, str | None] = {"child": None, "coach": None}
+    if not run_ids:
+        return result
+    placeholders = ",".join("?" for _ in run_ids)
+    child = connection.execute(
+        "SELECT note FROM assistance_feedback "
+        f"WHERE source = 'child' AND run_id IN ({placeholders}) "
+        "AND note IS NOT NULL AND note != '' "
+        "ORDER BY created_at_ms DESC LIMIT 1",
+        run_ids,
+    ).fetchone()
+    if child is not None and child["note"]:
+        # Notes are redacted at write, and again at export for old rows.
+        result["child"] = redact_text(str(child["note"])).text.strip()
+    coach = connection.execute(
+        "SELECT note FROM run_reviews "
+        f"WHERE reviewer_kind = 'coach' AND run_id IN ({placeholders}) "
+        "AND note IS NOT NULL AND note != '' "
+        "ORDER BY updated_at_ms DESC LIMIT 1",
+        run_ids,
+    ).fetchone()
+    if coach is not None and coach["note"]:
+        result["coach"] = redact_text(str(coach["note"])).text.strip()
+    return result
 
 
 # --- replay --------------------------------------------------------------

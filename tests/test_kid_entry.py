@@ -206,7 +206,7 @@ def test_coach_pin_login_sets_http_only_cookie(tmp_path: Path) -> None:
     assert rejected.status_code == 401
     assert accepted.status_code == 200
     assert accepted.json()["account"] == "coach"
-    assert accepted.json()["expires_in"] == 7200
+    assert accepted.json()["expires_in"] == 900
     _assert_secure_cookie(accepted.headers["set-cookie"])
 
 
@@ -229,3 +229,70 @@ def test_member_projects_placeholder_is_available(tmp_path: Path) -> None:
     )
 
     assert client.get("/api/projects").json() == {"projects": []}
+
+
+def test_idle_kid_session_expires_after_fifteen_minutes(
+    tmp_path: Path,
+) -> None:
+    import sqlite3
+    from datetime import UTC, datetime, timedelta
+
+    client, _store, settings = _school(tmp_path)
+    client.post("/api/enter", json={"team_code": "TEAM1234"})
+    assert client.get("/api/session").status_code == 200
+
+    idle = (datetime.now(UTC) - timedelta(minutes=16)).isoformat()
+    connection = sqlite3.connect(str(settings.db_path))
+    try:
+        connection.execute(
+            "UPDATE kid_sessions SET last_seen_at = ?", (idle,)
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    expired = client.get("/api/session")
+
+    assert expired.status_code == 401
+    connection = sqlite3.connect(str(settings.db_path))
+    try:
+        remaining = connection.execute(
+            "SELECT COUNT(*) FROM kid_sessions"
+        ).fetchone()[0]
+    finally:
+        connection.close()
+    assert remaining == 0
+
+
+def test_idle_visitor_session_expires_too(tmp_path: Path) -> None:
+    import sqlite3
+    from datetime import UTC, datetime, timedelta
+
+    client, _store, settings = _school(tmp_path)
+    client.post("/api/enter", json={"team_code": "TEAM1234"})
+    visitor = client.post(
+        "/api/enter/visitor", json={"mode": "builder"}
+    )
+    assert visitor.status_code == 200
+    assert visitor.json()["account"] == "visitor"
+
+    idle = (datetime.now(UTC) - timedelta(minutes=15, seconds=5)).isoformat()
+    connection = sqlite3.connect(str(settings.db_path))
+    try:
+        connection.execute(
+            "UPDATE kid_sessions SET last_seen_at = ?", (idle,)
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    assert client.get("/api/session").status_code == 401
+
+    connection = sqlite3.connect(str(settings.db_path))
+    try:
+        remaining = connection.execute(
+            "SELECT COUNT(*) FROM kid_sessions"
+        ).fetchone()[0]
+    finally:
+        connection.close()
+    assert remaining == 0

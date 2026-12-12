@@ -28,7 +28,7 @@ Record the exact commands and their final result. There is no CI; this record is
 | AC-1 | Coverage | `test_assistance_registry.py` (nine keys, routes exist); `test_assistance_trace.py::test_all_nine_harness_keys_are_captured`, `test_registry_routes_exist_on_the_app` | ✅ Pass |
 | AC-2 | Thumbs | `test_assistance_feedback.py` (9): 409 when off, 404 unknown/foreign, 422 invalid, up→down→clear, idempotent delete, last-write-wins, 503 storage failure, cascade, response path unaffected | ✅ Pass |
 | AC-3 | Off | `test_assistance_trace.py::test_capture_off_has_no_identifiers_and_no_store`; `test_assistance_switch.py::test_off_stops_the_writer_thread`, `test_delete_restores_environment_defaults`, `test_off_keeps_existing_traces` | ✅ Pass |
-| AC-4 | Content | `test_assistance_trace.py::test_default_content_mode_stores_no_text`, `test_redacted_mode_stores_only_redacted_text`, `test_refusals_store_no_text_even_when_redacted`, `test_redaction_removes_links_names_and_places`; `test_assistance_switch.py::test_raw_content_mode_is_rejected` | ✅ Pass |
+| AC-4 | Content | `test_assistance_trace.py::test_default_content_mode_stores_no_text`, `test_redacted_mode_stores_only_redacted_text`, `test_refusals_store_no_text_even_when_redacted`, `test_redaction_removes_links_names_and_places`; `test_assistance_switch.py::test_raw_content_mode_is_rejected`; feedback notes are short, redacted at write and again at export (ADR-0027, `test_assistance_feedback.py`, `test_assistance_export.py`) | ✅ Pass |
 | AC-5 | Privacy | Automated: `test_assistance_export.py::test_export_contains_no_forbidden_fields`, redaction cases above. Human export review still owed. | ⚠️ Automated pass; manual owed |
 | AC-6 | Overhead | `test_assistance_overhead.py`: worst key 0.63 ms p95 / 1.23 ms p99 (median of five batches of 40) against the 10 ms / 25 ms gate, both content modes; `test_capture_never_calls_a_model` proves no network client on the capture path | ✅ Pass |
 | AC-7 | Export/replay | `test_assistance_export.py` (13): dedup + aggregation, manifest/verify, redacted content, tamper detection, reorder detection, deterministic replay, version drift, regression-case match, list/prune, coach-only endpoint, filters. `test_assistance_replay_smoke.py` (3) replays the checked-in synthetic fixture across slide, Ask, and Game Lab, deterministically, and fails on a flipped byte. CLI smoke on a throwaway store: export exit 0 (2 records, `contains_content=redacted`), `--list` exit 0, replay exit 0 (0 fail, 2 needs_review, report written), `--prune` without `--confirm` exit 2. | ✅ Pass |
@@ -40,7 +40,7 @@ Record the exact commands and their final result. There is no CI; this record is
 
 | Check | Tester | Date | Result |
 |---|---|---|---|
-| PII review of one export (record count, `contains_content`, file hash) | _pending_ | _pending_ | _pending_ |
+| PII review of one export (record count, `contains_content`, file hash, notes) | _pending_ | _pending_ | _pending_ |
 | Startup with capture off (no DB file, no writer thread) | _pending_ | _pending_ | _pending_ |
 | One real offline session (not a mocked socket) | _pending_ | _pending_ | _pending_ |
 | Rollback drill: toggle off, then corrupt-store recovery | _pending_ | _pending_ | _pending_ |

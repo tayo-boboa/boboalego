@@ -132,6 +132,17 @@ def test_bumping_the_epoch_invalidates_old_tokens(tmp_path: Path) -> None:
     assert fresh.status_code == 200
 
 
+def test_session_probe_reflects_the_cookie(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    with _client(settings) as client:
+        assert client.get("/api/coach/session").status_code == 403
+        _login(client)
+        response = client.get("/api/coach/session")
+
+    assert response.status_code == 200
+    assert response.json() == {"account": "coach"}
+
+
 def test_logout_clears_the_cookie(tmp_path: Path) -> None:
     settings = _settings(tmp_path)
     with _client(settings) as client:
@@ -174,3 +185,36 @@ def test_valid_token_survives_a_process_restart(tmp_path: Path) -> None:
         response = client.get("/api/coach/traces")
 
     assert response.status_code == 200
+
+
+def test_an_idle_coach_token_expires_after_fifteen_minutes(
+    tmp_path: Path,
+) -> None:
+    settings = _settings(tmp_path)
+    with _client(settings) as client:
+        auth: CoachAuth = client.app.state.coach_auth
+        idle = auth.issue_token(now=time.time() - 16 * 60)
+        response = client.get(
+            "/api/coach/traces",
+            headers={"Cookie": f"{COACH_COOKIE}={idle}"},
+        )
+
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "COACH_EXPIRED"
+
+
+def test_active_requests_slide_the_coach_window(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    with _client(settings) as client:
+        _login(client)
+        first = client.cookies.get(COACH_COOKIE)
+        session = client.get("/api/coach/session")
+        second = client.cookies.get(COACH_COOKIE)
+        old_still_valid = client.get(
+            "/api/coach/session",
+            headers={"Cookie": f"{COACH_COOKIE}={first}"},
+        )
+
+    assert session.status_code == 200
+    assert first and second and first != second
+    assert old_still_valid.status_code == 200

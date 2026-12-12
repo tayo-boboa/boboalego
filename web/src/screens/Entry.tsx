@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import {
   ApiRequestError,
   coachLogin,
@@ -19,9 +19,13 @@ type HealthState = 'loading' | 'online' | 'offline'
 type EntryProps = {
   healthState: HealthState
   onSession: (session: Session) => void
+  coachAuthed?: boolean
+  onCoachAuthed?: () => void
+  onExitCoach?: () => void
   onOpenCoach?: () => void
   onOpenApprovals?: () => void
   onOpenLogs?: () => void
+  onOpenPulse?: () => void
 }
 
 function errorMessage(error: unknown): string {
@@ -34,9 +38,13 @@ function errorMessage(error: unknown): string {
 export default function Entry({
   healthState,
   onSession,
+  coachAuthed = false,
+  onCoachAuthed,
+  onExitCoach,
   onOpenCoach,
   onOpenApprovals,
   onOpenLogs,
+  onOpenPulse,
 }: EntryProps) {
   const [teamCode, setTeamCode] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -64,6 +72,34 @@ export default function Entry({
   const [credError, setCredError] = useState<string | null>(null)
   const [credMessage, setCredMessage] = useState<string | null>(null)
   const [urgentOpen, setUrgentOpen] = useState(0)
+
+  useEffect(() => {
+    if (!coachAuthed || trace) {
+      return
+    }
+    let cancelled = false
+    Promise.all([
+      getAssistanceTrace(),
+      getCoachCredentials(),
+      getSafetyEvents({ acknowledged: false, limit: 1 }),
+    ])
+      .then(([state, creds, safety]) => {
+        if (cancelled) return
+        setTrace(state)
+        setTraceDraft({
+          enabled: state.enabled,
+          content_mode: state.content_mode,
+        })
+        setCredentials(creds)
+        setUrgentOpen(safety.counts.urgent_unacknowledged)
+      })
+      .catch((caught) => {
+        if (!cancelled) setTraceError(errorMessage(caught))
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [coachAuthed, trace])
 
   const statusLabel =
     healthState === 'online'
@@ -109,6 +145,7 @@ export default function Entry({
         getSafetyEvents({ acknowledged: false, limit: 1 }),
       ])
       setUrgentOpen(safety.counts.urgent_unacknowledged)
+      onCoachAuthed?.()
       setTrace(state)
       setTraceDraft({
         enabled: state.enabled,
@@ -483,6 +520,24 @@ export default function Entry({
                       onClick={onOpenLogs}
                     >
                       Safety log →
+                    </button>
+                  ) : null}
+                  {onOpenPulse ? (
+                    <button
+                      className="button button--quiet"
+                      type="button"
+                      onClick={onOpenPulse}
+                    >
+                      Pulse →
+                    </button>
+                  ) : null}
+                  {onExitCoach ? (
+                    <button
+                      className="button button--quiet"
+                      type="button"
+                      onClick={onExitCoach}
+                    >
+                      Exit coach
                     </button>
                   ) : null}
                 </div>

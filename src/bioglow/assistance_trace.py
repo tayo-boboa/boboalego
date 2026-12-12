@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS assistance_feedback (
     REFERENCES assistance_runs(run_id) ON DELETE CASCADE,
   source TEXT NOT NULL,
   value INTEGER NOT NULL,
+  note TEXT,
   created_at_ms INTEGER NOT NULL,
   PRIMARY KEY (run_id, source)
 );
@@ -127,6 +128,7 @@ CREATE TABLE IF NOT EXISTS run_reviews (
   accuracy INTEGER,
   relevancy INTEGER,
   reason TEXT,
+  note TEXT,
   judge_model TEXT,
   judge_manifest TEXT,
   created_at_ms INTEGER NOT NULL,
@@ -298,6 +300,17 @@ _LOW_CONFIDENCE_HARNESSES = frozenset({"ask", "project-recall"})
 _FALLBACK_FLAGS = frozenset(
     {"provider_error", "timeout", "validation_failed"}
 )
+
+
+def _ensure_note_columns(connection: sqlite3.Connection) -> None:
+    """Additive note columns for stores created before feedback notes."""
+    for table in ("assistance_feedback", "run_reviews"):
+        columns = {
+            str(row[1])
+            for row in connection.execute(f"PRAGMA table_info({table})")
+        }
+        if "note" not in columns:
+            connection.execute(f"ALTER TABLE {table} ADD COLUMN note TEXT")
 
 
 def initial_review_state(
@@ -637,8 +650,13 @@ class AssistanceRuntime:
         value: int,
         session_key: str,
         member_key: str | None,
+        note: str | None = None,
     ) -> str:
-        """Upsert one vote; return ok, missing, foreign, unavailable, error."""
+        """Upsert one vote; return ok, missing, foreign, unavailable, error.
+
+        ``note=None`` leaves any stored note untouched; an empty string clears
+        it. Notes are redacted by the caller before they reach this store.
+        """
         if not self.active:
             return "unavailable"
         try:
@@ -655,12 +673,13 @@ class AssistanceRuntime:
                     return "foreign"
                 connection.execute(
                     "INSERT INTO assistance_feedback "
-                    "(run_id, source, value, created_at_ms) "
-                    "VALUES (?, ?, ?, ?) "
+                    "(run_id, source, value, note, created_at_ms) "
+                    "VALUES (?, ?, ?, ?, ?) "
                     "ON CONFLICT(run_id, source) DO UPDATE SET "
                     "value=excluded.value, "
+                    "note=COALESCE(excluded.note, note), "
                     "created_at_ms=excluded.created_at_ms",
-                    (run_id, source, value, int(time.time() * 1000)),
+                    (run_id, source, value, note, int(time.time() * 1000)),
                 )
                 if value == 0:
                     connection.execute(
@@ -679,6 +698,24 @@ class AssistanceRuntime:
                 self._counters["write_errors"] += 1
                 self._last_error_class = "busy"
             return "error"
+
+    def feedback_note(self, *, run_id: str, source: str) -> str | None:
+        """Return the stored note so the UI can echo the effective value."""
+        if not self.active:
+            return None
+        try:
+            connection = self._feedback_connection()
+            try:
+                row = connection.execute(
+                    "SELECT note FROM assistance_feedback "
+                    "WHERE run_id = ? AND source = ?",
+                    (run_id, source),
+                ).fetchone()
+            finally:
+                connection.close()
+        except sqlite3.Error:
+            return None
+        return None if row is None else row[0]
 
     def clear_feedback(
         self,
@@ -755,6 +792,7 @@ class AssistanceRuntime:
             # Additive tables are created idempotently, so an existing
             # store picks them up without a schema-version bump.
             connection.executescript(TRACE_SCHEMA_SQL)
+            _ensure_note_columns(connection)
             if current < TRACE_SCHEMA_VERSION:
                 connection.execute(
                     f"PRAGMA user_version={TRACE_SCHEMA_VERSION}"

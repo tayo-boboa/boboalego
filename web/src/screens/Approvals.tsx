@@ -118,7 +118,7 @@ export default function Approvals({ onClose }: ApprovalsProps) {
         </div>
         <div className="coach-head__actions">
           <button className="button button--quiet" type="button" onClick={onClose}>
-            Back to entry
+            Workspace
           </button>
           <button
             className="button button--quiet"

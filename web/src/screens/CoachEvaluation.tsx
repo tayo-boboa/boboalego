@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import PushToTalkButton from '../components/PushToTalkButton'
 import {
   ApiRequestError,
   deleteCoachTrace,
@@ -22,6 +23,7 @@ type CoachEvaluationProps = {
   onClose: () => void
   onOpenApprovals?: () => void
   onOpenLogs?: () => void
+  onOpenPulse?: () => void
 }
 
 const HARNESSES: { value: string; label: string }[] = [
@@ -74,6 +76,7 @@ export default function CoachEvaluation({
   onClose,
   onOpenApprovals,
   onOpenLogs,
+  onOpenPulse,
 }: CoachEvaluationProps) {
   const [tab, setTab] = useState<Tab>('queue')
   const [filters, setFilters] = useState<CoachTraceFilters>({})
@@ -90,7 +93,9 @@ export default function CoachEvaluation({
     accuracy: number | null
     relevancy: number | null
     reason: string | null
-  }>({ accuracy: null, relevancy: null, reason: null })
+    note: string
+  }>({ accuracy: null, relevancy: null, reason: null, note: '' })
+  const [micError, setMicError] = useState<string | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<
     | { kind: 'run'; runId: string }
     | { kind: 'filter' }
@@ -210,6 +215,7 @@ export default function CoachEvaluation({
           accuracy: coach?.accuracy ?? null,
           relevancy: coach?.relevancy ?? null,
           reason: coach?.reason ?? null,
+          note: coach?.note ?? '',
         })
       })
       .catch((caught) => {
@@ -285,6 +291,7 @@ export default function CoachEvaluation({
         accuracy: action === 'save' ? reviewDraft.accuracy : null,
         relevancy: action === 'save' ? reviewDraft.relevancy : null,
         reason: reviewDraft.reason,
+        note: reviewDraft.note.trim() || null,
       })
       setNotice(
         body.review_state === 'reviewed'
@@ -386,8 +393,17 @@ export default function CoachEvaluation({
               ) : null}
             </button>
           ) : null}
+          {onOpenPulse ? (
+            <button
+              className="button button--quiet"
+              type="button"
+              onClick={onOpenPulse}
+            >
+              Pulse
+            </button>
+          ) : null}
           <button className="button button--quiet" type="button" onClick={onClose}>
-            Back to entry
+            Exit coach
           </button>
           <button
             className="button button--quiet"
@@ -831,6 +847,43 @@ export default function CoachEvaluation({
                     </select>
                   </label>
                 </div>
+                <label className="coach-review__note">
+                  Coach note (optional, local only)
+                  <textarea
+                    value={reviewDraft.note}
+                    maxLength={2000}
+                    rows={3}
+                    placeholder="What should change, in your words? Do not include a child's name."
+                    onChange={(event) =>
+                      setReviewDraft((current) => ({
+                        ...current,
+                        note: event.target.value,
+                      }))
+                    }
+                  />
+                </label>
+                <div className="coach-review__microw">
+                  <PushToTalkButton
+                    onTranscript={(text) =>
+                      setReviewDraft((current) => ({
+                        ...current,
+                        note: `${current.note}${current.note ? ' ' : ''}${text}`,
+                      }))
+                    }
+                    onError={setMicError}
+                    disabled={busy}
+                    label="Hold to speak your note"
+                  />
+                  <span className="capture-meta">
+                    Voice fills the note using this browser's speech
+                    recognition.
+                  </span>
+                </div>
+                {micError ? (
+                  <p className="assistant-mic-note" role="alert">
+                    {micError}
+                  </p>
+                ) : null}
                 <div className="coach-review__actions">
                   <button
                     className="button button--primary"

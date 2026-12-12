@@ -1,10 +1,10 @@
 # Assistance evaluation runbook
 
-Operational source for runtime assistance capture. The decisions live in ADR-0018 through ADR-0026; this page is the procedure. Update it when a step changes. The coach-facing one-pager is [`coach-assistance-note.md`](coach-assistance-note.md).
+Operational source for runtime assistance capture. The decisions live in ADR-0018 through ADR-0027; this page is the procedure. Update it when a step changes. The coach-facing one-pager is [`coach-assistance-note.md`](coach-assistance-note.md).
 
 ## What is stored
 
-One row per assistance run in `data/assistance-traces.sqlite3`: harness id/phase/version, status, mode, latency, provider attempt metadata, evidence IDs and scores, and an HMAC of the team/member/session. Text is **not** stored by default. With `redacted` content mode, the final input and child-facing output are stored after local redaction; refusals never store text.
+One row per assistance run in `data/assistance-traces.sqlite3`: harness id/phase/version, status, mode, latency, provider attempt metadata, evidence IDs and scores, and an HMAC of the team/member/session. Prompt and answer text is **not** stored by default. With `redacted` content mode, the final input and child-facing output are stored after local redaction; refusals never store them. The one exception is the optional feedback note (ADR-0027): it is capped, off unless capture is on, and redacted at write and export.
 
 Never stored: API keys, provider payloads, raw prompts, stack traces, raw opaque IDs, audio.
 
@@ -29,6 +29,8 @@ Delete the keys in the DB (or use **Use defaults**) to restore these. Off stops 
 
 ## Coach access and sign-in codes
 
+Child, visitor, and pending sessions end after **15 minutes of inactivity** (the 12-hour absolute cap still applies). Coach sessions use the same 15-minute idle window, refreshed by any coach request and ended by **Exit coach**.
+
 The coach PIN is `BIOGLOW_COACH_PIN`, default **`coach-me`**. The team code is `BIOGLOW_TEAM_CODE`, default `change-me`. Both are weak defaults: change them before a club session.
 
 Only a coach can change either code. Open the coach panel, sign in, and use **Sign-in codes** below the capture panel:
@@ -42,17 +44,27 @@ Effects:
 - A **team code** change signs out every child session; children must enter the new code. The stored hash is authoritative, so restarting with the old `.env` value does not undo it.
 - A **coach PIN** change signs out every other coach browser and keeps this one signed in. A warning appears while the weak default PIN is still in use.
 - The new coach PIN is stored as a PBKDF2 hash in the auth database, never in plain text. The environment PIN stays the default until a coach sets one.
-- Session cookies are HMAC-signed, expire after 2 hours, and are `HttpOnly` + `SameSite=Strict`. The old fixed `bioglow_coach=coach` cookie no longer works.
+- Session cookies are HMAC-signed, slide on each coach request, and expire after **15 minutes of inactivity**. They are `HttpOnly` + `SameSite=Strict`. The old fixed `bioglow_coach=coach` cookie no longer works.
 - `data/coach-auth.key` is the local signing key (mode `0600`, gitignored). Deleting it silently signs out every coach; that is the recovery path if a laptop is lost.
 
 Forgotten coach PIN: set `BIOGLOW_COACH_PIN` in `.env`, delete the `coach_pin_hash` row from the auth database (`app_settings`), restart, then sign in with the env value. Five wrong PINs lock sign-in for about a minute.
 
+## Feedback notes
+
+A child can add a short note after a thumb: **Add a note** appears once a vote is chosen, and the note can be typed or spoken with the mic. Notes are capped at 140 characters, redacted on the server before storage, and redacted again at export. They are only available while capture is on.
+
+- Identity is still just the avatar nickname, coach, or visitor. Never ask for a name, school, or address; the help text says so too.
+- A coach note on a reviewed run is stored locally (`run_reviews.note`, up to 2000 characters) and is redacted when a dataset is exported.
+- Redaction reduces risk; it is not a guarantee. Delete the run if a note contains a personal detail.
+- Exports carry `notes: {child, coach}` and set `contains_content=redacted` when any note exists. The manual PII review covers notes.
+
 ## Daily review (about 10 minutes)
 
 1. Coach modal → **Open evaluation**.
+2. The coach bar stays on every coach page: **Workspace**, **Approvals**, **Safety log**, **Exit coach**. Sign in once; page changes do not return you to the PIN.
 2. **Review queue** is ordered: errors → provider/timeout/validation fallbacks → down votes → low confidence → control sample, oldest first.
 3. Select a card. The detail pane shows version, latency, provider, evidence, the redacted preview (if captured), and the child's thumb.
-4. Score accuracy 0–2 and relevancy 0–2, pick one reason tag, and choose **Save review**. **Save** never advances the queue; use **Next in queue** when ready.
+4. Score accuracy 0–2 and relevancy 0–2, pick one reason tag, and add a note if it helps (typed or spoken). Choose **Save review**. **Save** never advances the queue; use **Next in queue** when ready.
 5. Use **Skip** only with a reason; it moves the run to Skipped and it stays visible in All runs.
 6. Use **All runs** to search by filter rather than by memory. Search is by filter and request ID only; there is no name search.
 
@@ -106,7 +118,7 @@ Deletion works while capture is off. There is no undo and no tombstone.
 | `schema` | The store is newer than the code. Update the app; never migrate inside a request. |
 | Feedback returns 503 | The store is busy; retry. The child UI reverts the thumb. |
 | Inspector 503 | SQLite is locked; wait and refresh. |
-| Coach panel returns 403 `COACH_EXPIRED` | The 2-hour coach token expired or the PIN changed. Enter the PIN again. |
+| Coach panel returns 403 `COACH_EXPIRED` | The coach was idle for 15 minutes, or the PIN changed. Enter the PIN again. |
 | Coach sign-in returns 429 | Five wrong PINs inside a minute. Wait for the message's countdown, then retry. |
 | `settings_ok=false` | A stored or environment value is invalid. Save a valid value or **Use defaults**. |
 

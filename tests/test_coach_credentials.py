@@ -87,7 +87,7 @@ def test_default_state_warns_about_the_default_pin(tmp_path: Path) -> None:
     assert body["coach_pin_source"] == "env"
     assert body["team_code_source"] == "env"
     assert body["uses_default_pin"] is True
-    assert body["token_ttl_seconds"] == 7200
+    assert body["token_ttl_seconds"] == 900
     assert "coach_pin" not in body
     assert "team_code" not in body
     assert "hash" not in str(body).lower()

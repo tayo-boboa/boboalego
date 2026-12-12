@@ -4,12 +4,16 @@ from __future__ import annotations
 
 from typing import Annotated, cast
 
-from fastapi import Depends, Request
+from fastapi import Depends, Request, Response
 
 from bioglow.api.auth import KidStore, Principal
 from bioglow.api.errors import ApiError
 from bioglow.assistance_trace import AssistanceRuntime
-from bioglow.coach_auth import CoachAuth
+from bioglow.coach_auth import (
+    COACH_TOKEN_TTL_SECONDS,
+    CoachAuth,
+    CoachAuthError,
+)
 from bioglow.config import Settings
 from bioglow.media.memory import ProjectStore
 
@@ -84,7 +88,7 @@ def get_coach_auth(request: Request) -> CoachAuth:
     return auth
 
 
-def require_coach(request: Request) -> None:
+def require_coach(request: Request, response: Response) -> None:
     token = request.cookies.get(COACH_COOKIE)
     if token is None:
         raise ApiError(
@@ -92,12 +96,28 @@ def require_coach(request: Request) -> None:
             "FORBIDDEN",
             "Coach sign-in is required for that action.",
         )
-    if not get_coach_auth(request).verify_token(token):
+    auth = get_coach_auth(request)
+    if not auth.verify_token(token):
         raise ApiError(
             403,
             "COACH_EXPIRED",
             "Your coach sign-in expired. Enter the PIN again.",
         )
+    # Sliding 15-minute idle window: an active coach keeps the session, an
+    # inactive one expires. Refreshing is best effort and never blocks.
+    try:
+        fresh = auth.issue_token()
+    except CoachAuthError:
+        return
+    response.set_cookie(
+        COACH_COOKIE,
+        fresh,
+        max_age=COACH_TOKEN_TTL_SECONDS,
+        httponly=True,
+        samesite="strict",
+        secure=request.url.scheme == "https",
+        path="/",
+    )
 
 
 def get_principal(

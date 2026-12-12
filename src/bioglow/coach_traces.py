@@ -374,21 +374,22 @@ def get_trace(db_path: Path, run_id: str) -> dict[str, Any] | None:
             else None
         )
         feedback = connection.execute(
-            "SELECT source, value, created_at_ms FROM assistance_feedback "
-            "WHERE run_id = ?",
+            "SELECT source, value, note, created_at_ms "
+            "FROM assistance_feedback WHERE run_id = ?",
             (run_id,),
         ).fetchall()
         run["feedback"] = [
             {
                 "source": item["source"],
                 "value": "up" if int(item["value"]) == 1 else "down",
+                "note": item["note"],
                 "created_at_ms": item["created_at_ms"],
             }
             for item in feedback
         ]
         reviews = connection.execute(
             "SELECT reviewer_kind, rubric_version, accuracy, relevancy, "
-            "reason, judge_model, updated_at_ms FROM run_reviews "
+            "reason, note, judge_model, updated_at_ms FROM run_reviews "
             "WHERE run_id = ?",
             (run_id,),
         ).fetchall()
@@ -408,6 +409,7 @@ def save_review(
     accuracy: int | None,
     relevancy: int | None,
     reason: str | None,
+    note: str | None = None,
 ) -> dict[str, Any] | None:
     connection = _connect(db_path)
     if connection is None:
@@ -424,13 +426,14 @@ def save_review(
         with connection:
             connection.execute(
                 "INSERT INTO run_reviews (run_id, reviewer_kind, "
-                "rubric_version, accuracy, relevancy, reason, judge_model, "
-                "judge_manifest, created_at_ms, updated_at_ms) "
-                "VALUES (?, 'coach', ?, ?, ?, ?, NULL, NULL, ?, ?) "
+                "rubric_version, accuracy, relevancy, reason, note, "
+                "judge_model, judge_manifest, created_at_ms, updated_at_ms) "
+                "VALUES (?, 'coach', ?, ?, ?, ?, ?, NULL, NULL, ?, ?) "
                 "ON CONFLICT(run_id, reviewer_kind) DO UPDATE SET "
                 "rubric_version=excluded.rubric_version, "
                 "accuracy=excluded.accuracy, "
                 "relevancy=excluded.relevancy, reason=excluded.reason, "
+                "note=COALESCE(excluded.note, note), "
                 "updated_at_ms=excluded.updated_at_ms",
                 (
                     run_id,
@@ -438,6 +441,7 @@ def save_review(
                     None if action == "skip" else accuracy,
                     None if action == "skip" else relevancy,
                     reason,
+                    note,
                     now,
                     now,
                 ),

@@ -440,3 +440,44 @@ def test_export_filters_apply(tmp_path: Path) -> None:
         .splitlines()[0]
     )
     assert record["harness"]["id"] == "game-lab"
+
+
+def test_export_includes_redacted_notes(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    db_path = _db(settings)
+    _insert(db_path, run_id="run-notes")
+    connection = sqlite3.connect(str(db_path))
+    connection.execute("PRAGMA foreign_keys=ON")
+    try:
+        connection.execute(
+            "INSERT INTO assistance_feedback (run_id, source, value, note, "
+            "created_at_ms) VALUES ('run-notes', 'child', 0, ?, ?)",
+            (
+                "Call my mum on 07700 900123 and my name is Ada",
+                int(time.time() * 1000),
+            ),
+        )
+        connection.execute(
+            "INSERT INTO run_reviews (run_id, reviewer_kind, "
+            "rubric_version, accuracy, relevancy, reason, note, "
+            "created_at_ms, updated_at_ms) VALUES "
+            "('run-notes', 'coach', 1, 1, 1, 'tone', ?, 0, 0)",
+            ("My name is Sam and this is too long.",),
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    result = build_dataset(db_path, output_root=tmp_path / "sets")
+    record = json.loads(
+        (result.directory / "runs.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()[0]
+    )
+
+    child = record["notes"]["child"] or ""
+    coach = record["notes"]["coach"] or ""
+    assert "Ada" not in child
+    assert "07700 900123" not in child
+    assert "Sam" not in coach
+    assert child and coach

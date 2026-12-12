@@ -276,6 +276,70 @@ export async function acknowledgeUrgentSafety(): Promise<number> {
   return body.acknowledged
 }
 
+export async function getCoachSession(): Promise<boolean> {
+  try {
+    await request<{ account: string }>('/api/coach/session', undefined, 5000)
+    return true
+  } catch (error) {
+    if (error instanceof ApiRequestError && error.status === 403) {
+      return false
+    }
+    throw error
+  }
+}
+
+export async function coachLogout(): Promise<void> {
+  await request<{ status: string }>('/api/coach/logout', { method: 'POST' })
+}
+
+export type PulseWarning = {
+  code: string
+  severity: 'info' | 'warn' | 'urgent'
+  message: string
+}
+
+export type Pulse = {
+  schema_version: number
+  generated_at: string
+  app: { version: string; python: string; platform: string }
+  capture: CaptureHealth & {
+    last_write_ms: number | null
+    last_write_age_seconds: number | null
+    deltas: Record<string, number | null>
+  }
+  storage: {
+    data_dir: string
+    disk_free_bytes: number | null
+    disk_total_bytes: number | null
+    trace_db_bytes: number | null
+    trace_wal_bytes: number | null
+    safety_db_bytes: number | null
+    datasets_bytes: number | null
+    reports_bytes: number | null
+  }
+  safety: {
+    counts: {
+      total: number
+      unacknowledged: number
+      urgent_unacknowledged: number
+    }
+    last_24h: { info: number; warn: number; urgent: number }
+  }
+  evaluation: {
+    path: string
+    generated_at: string | null
+    passed: boolean | null
+    failures: string[]
+    pending: string[]
+  } | null
+  ingest: Record<string, unknown> | null
+  warnings: PulseWarning[]
+}
+
+export async function getPulse(): Promise<Pulse> {
+  return request<Pulse>('/api/coach/pulse')
+}
+
 export type CoachCredentials = {
   coach_pin_source: 'env' | 'coach'
   team_code_source: 'env' | 'coach'
@@ -352,10 +416,22 @@ export type FeedbackValue = 'up' | 'down'
 export async function saveFeedback(
   requestId: string,
   value: FeedbackValue,
-): Promise<void> {
-  await request<{ request_id: string; value: FeedbackValue; source: string }>(
+  note?: string,
+): Promise<{ note: string | null }> {
+  return request<{
+    request_id: string
+    value: FeedbackValue
+    note: string | null
+    source: string
+  }>(
     `/api/assistance/feedback/${encodeURIComponent(requestId)}`,
-    { method: 'PUT', body: JSON.stringify({ value }) },
+    {
+      method: 'PUT',
+      body: JSON.stringify({
+        value,
+        ...(note === undefined ? {} : { note }),
+      }),
+    },
     8000,
   )
 }
@@ -422,6 +498,7 @@ export type CoachReview = {
   accuracy: number | null
   relevancy: number | null
   reason: string | null
+  note: string | null
   judge_model: string | null
   updated_at_ms: number
 }
@@ -451,7 +528,12 @@ export type CoachTraceDetail = CoachRun & {
     output: string | null
     redactions: Record<string, number> | null
   } | null
-  feedback: { source: string; value: string; created_at_ms: number }[]
+  feedback: {
+    source: string
+    value: string
+    note: string | null
+    created_at_ms: number
+  }[]
   reviews: CoachReview[]
 }
 
@@ -487,6 +569,7 @@ export async function saveCoachReview(
     accuracy: number | null
     relevancy: number | null
     reason: string | null
+    note: string | null
   },
 ): Promise<{ run_id: string; review_state: string }> {
   return request<{ run_id: string; review_state: string }>(

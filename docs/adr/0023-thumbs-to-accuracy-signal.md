@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-12
 - **Map:** #195 — Assistance evaluation, feedback, and trace map
+- **Amended by:** ADR-0027 (short feedback notes)
 - **Builds on:** ADR-0019 (run trace), ADR-0022 (thumbs feedback)
 
 ## Context

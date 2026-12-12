@@ -62,7 +62,7 @@ from bioglow.config import Settings
 
 router = APIRouter(prefix="/api/coach", tags=["coach"])
 
-COACH_MAX_AGE = 2 * 60 * 60
+COACH_MAX_AGE = 15 * 60
 
 
 class CoachLoginRequest(BaseModel):
@@ -112,6 +112,14 @@ def login(
     auth.reset_failures()
     _issue_token_cookie(response, request, auth)
     return {"account": "coach", "expires_in": COACH_MAX_AGE}
+
+
+@router.get("/session")
+def coach_session(
+    _coach: Annotated[None, Depends(require_coach)],
+) -> dict[str, str]:
+    """Cheap session probe so the UI can keep coach navigation open."""
+    return {"account": "coach"}
 
 
 @router.post("/logout")
@@ -334,6 +342,7 @@ class ReviewUpdate(BaseModel):
     accuracy: Literal[0, 1, 2] | None = None
     relevancy: Literal[0, 1, 2] | None = None
     reason: str | None = Field(default=None, max_length=32)
+    note: str | None = Field(default=None, max_length=2000)
 
 
 class TraceFiltersBody(BaseModel):
@@ -459,6 +468,7 @@ def put_review(
             accuracy=payload.accuracy,
             relevancy=payload.relevancy,
             reason=payload.reason,
+            note=payload.note,
         )
     except TraceStoreBusy as error:
         raise _store_error(error) from error

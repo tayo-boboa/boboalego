@@ -20,6 +20,7 @@ from bioglow.assistance_registry import canonical_json
 from bioglow.assistance_trace import (
     AssistanceRuntime,
     principal_keys,
+    redact_text,
 )
 from bioglow.assistant_generator import (
     build_curriculum_generator,
@@ -456,6 +457,7 @@ def ask_build(
 
 class FeedbackRequest(BaseModel):
     value: Literal["up", "down"]
+    note: str | None = Field(default=None, max_length=200)
 
 
 _FEEDBACK_VALUE = {"up": 1, "down": 0}
@@ -501,18 +503,27 @@ def put_feedback(
 ) -> dict[str, object]:
     check_rate(principal)
     session_key, member_key = _feedback_owner(principal, runtime)
+    note: str | None = None
+    if payload.note is not None:
+        # The note is the child's own words: always redact, always cap, and
+        # never store raw text.
+        note = redact_text(payload.note).text.strip()[:140]
     outcome = runtime.set_feedback(
         run_id=request_id,
         source=_FEEDBACK_SOURCE,
         value=_FEEDBACK_VALUE[payload.value],
         session_key=session_key,
         member_key=member_key,
+        note=note,
     )
     if outcome != "ok":
         raise _feedback_failure(outcome)
     return {
         "request_id": request_id,
         "value": payload.value,
+        "note": runtime.feedback_note(
+            run_id=request_id, source=_FEEDBACK_SOURCE
+        ),
         "source": _FEEDBACK_SOURCE,
     }
 

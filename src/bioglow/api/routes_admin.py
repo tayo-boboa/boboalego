@@ -12,10 +12,17 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
-from bioglow.api.deps import get_project_store, get_settings, require_coach
+from bioglow.api.deps import (
+    get_assistance_runtime,
+    get_project_store,
+    get_settings,
+    require_coach,
+)
 from bioglow.api.errors import ApiError
+from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.config import Settings
 from bioglow.media.memory import ProjectStore
+from bioglow.ops_pulse import PulsePaths, compute_pulse, history
 from bioglow.safety_log import (
     RETENTION_DAYS as SAFETY_RETENTION_DAYS,
 )
@@ -147,3 +154,23 @@ def acknowledge_urgent(
         event_db_path(settings.data_dir)
     )
     return {"acknowledged": updated}
+
+
+@router.get("/pulse")
+def app_pulse(
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
+) -> dict[str, object]:
+    return compute_pulse(settings, runtime, record=False)
+
+
+@router.get("/pulse/history")
+def app_pulse_history(
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, object]:
+    paths = PulsePaths.from_settings(settings)
+    return {"entries": history(paths)}

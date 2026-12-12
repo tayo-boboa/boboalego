@@ -23,7 +23,8 @@ from bioglow.app_settings import APP_SETTINGS_DDL
 from bioglow.config import Settings
 
 TOKEN_VERSION = "v1"
-COACH_TOKEN_TTL_SECONDS = 2 * 60 * 60
+# Sliding idle window: every coach request reissues the cookie.
+COACH_TOKEN_TTL_SECONDS = 15 * 60
 COACH_TOKEN_MAX_AGE = COACH_TOKEN_TTL_SECONDS
 
 PIN_MIN_LENGTH = 6

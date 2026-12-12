@@ -141,6 +141,7 @@ def test_vote_changes_and_clears(tmp_path: Path) -> None:
         assert up.json() == {
             "request_id": request_id,
             "value": "up",
+            "note": None,
             "source": "child",
         }
 
@@ -264,3 +265,68 @@ def test_feedback_does_not_block_the_response_path(
         elapsed = time.perf_counter() - started
 
     assert elapsed < 5.0
+
+
+def test_note_is_redacted_and_stored_with_the_vote(
+    tmp_path: Path,
+) -> None:
+    settings = _settings(tmp_path, assistance_trace=True)
+    db_path = settings.data_dir / "assistance-traces.sqlite3"
+    with _client(settings) as client:
+        _member(client)
+        request_id = _ask(client)
+        response = client.put(
+            f"/api/assistance/feedback/{request_id}",
+            json={
+                "value": "down",
+                "note": "My name is Ada and the answer was confusing",
+            },
+        )
+        assert response.status_code == 200
+        assert "Ada" not in response.json()["note"]
+        assert "[name]" in response.json()["note"]
+
+    connection = sqlite3.connect(str(db_path))
+    try:
+        stored = connection.execute(
+            "SELECT note FROM assistance_feedback WHERE run_id = ?",
+            (request_id,),
+        ).fetchone()[0]
+    finally:
+        connection.close()
+    assert "Ada" not in (stored or "")
+    assert stored
+
+
+def test_note_is_kept_when_the_thumb_changes_and_can_be_cleared(
+    tmp_path: Path,
+) -> None:
+    settings = _settings(tmp_path, assistance_trace=True)
+    db_path = settings.data_dir / "assistance-traces.sqlite3"
+    with _client(settings) as client:
+        _member(client)
+        request_id = _ask(client)
+        client.put(
+            f"/api/assistance/feedback/{request_id}",
+            json={"value": "down", "note": "too long"},
+        )
+        changed = client.put(
+            f"/api/assistance/feedback/{request_id}",
+            json={"value": "up"},
+        )
+        cleared = client.put(
+            f"/api/assistance/feedback/{request_id}",
+            json={"value": "up", "note": ""},
+        )
+
+    assert changed.json()["note"] == "too long"
+    assert cleared.json()["note"] == ""
+    connection = sqlite3.connect(str(db_path))
+    try:
+        stored = connection.execute(
+            "SELECT note FROM assistance_feedback WHERE run_id = ?",
+            (request_id,),
+        ).fetchone()[0]
+    finally:
+        connection.close()
+    assert stored == ""

@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
-import { exitSession, getSession, type Session } from './api'
+import { useEffect, useRef, useState } from 'react'
+import {
+  coachLogout,
+  exitSession,
+  getCoachSession,
+  getSession,
+  type Session,
+} from './api'
 import Ask from './screens/Ask'
 import AvatarPicker from './screens/AvatarPicker'
 import BuildBoard from './screens/BuildBoard'
@@ -7,6 +13,7 @@ import BuildLibrary from './screens/BuildLibrary'
 import Approvals from './screens/Approvals'
 import CoachEvaluation from './screens/CoachEvaluation'
 import Logs from './screens/Logs'
+import PulsePanel from './screens/Pulse'
 import Entry from './screens/Entry'
 import FooterDancer from './components/FooterDancer'
 import GameLab from './screens/GameLab'
@@ -49,6 +56,7 @@ type View =
   | 'coach'
   | 'approvals'
   | 'logs'
+  | 'pulse'
 type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
@@ -81,6 +89,13 @@ function App() {
   const [buildId, setBuildId] = useState<string | null>(null)
   const [buildMode, setBuildMode] = useState<BuildMode>('curriculum')
   const [buildReturnView, setBuildReturnView] = useState<View>('session')
+  const [coachAuthed, setCoachAuthed] = useState(false)
+
+  const isCoachView =
+    view === 'coach' ||
+    view === 'approvals' ||
+    view === 'logs' ||
+    view === 'pulse'
 
   useEffect(() => {
     let cancelled = false
@@ -90,6 +105,14 @@ function App() {
         setHealthState(state)
       }
     })
+
+    getCoachSession()
+      .then((authed) => {
+        if (!cancelled) {
+          setCoachAuthed(authed)
+        }
+      })
+      .catch(() => {})
 
     getSession()
       .then((restored) => {
@@ -109,6 +132,60 @@ function App() {
       cancelled = true
     }
   }, [])
+
+  // Idle logout: only real user input counts. A background poll must not
+  // keep an abandoned session alive; the server enforces the same 15 minutes.
+  const lastActivity = useRef(Date.now())
+
+  useEffect(() => {
+    const touch = () => {
+      lastActivity.current = Date.now()
+    }
+    window.addEventListener('pointerdown', touch, { passive: true })
+    window.addEventListener('keydown', touch)
+    window.addEventListener('touchstart', touch, { passive: true })
+    document.addEventListener('visibilitychange', touch)
+
+    const timer = window.setInterval(() => {
+      if (Date.now() - lastActivity.current < 15 * 60 * 1000) {
+        return
+      }
+      if (coachAuthed) {
+        void coachLogout()
+          .catch(() => {})
+          .finally(() => {
+            setCoachAuthed(false)
+            setView(session ? 'home' : 'entry')
+          })
+      } else if (session) {
+        void exitSession()
+          .catch(() => {})
+          .finally(() => {
+            setSession(null)
+            setSessionNumber(null)
+            setBuildId(null)
+            setView('entry')
+          })
+      }
+    }, 60000)
+
+    return () => {
+      window.removeEventListener('pointerdown', touch)
+      window.removeEventListener('keydown', touch)
+      window.removeEventListener('touchstart', touch)
+      document.removeEventListener('visibilitychange', touch)
+      window.clearInterval(timer)
+    }
+  }, [coachAuthed, session])
+
+  async function exitCoach() {
+    try {
+      await coachLogout()
+    } finally {
+      setCoachAuthed(false)
+      setView(session ? 'home' : 'entry')
+    }
+  }
 
   function acceptSession(next: Session) {
     setSession(next)
@@ -193,30 +270,80 @@ function App() {
         </main>
       ) : null}
 
-      {view === 'entry' ? (
+      {isCoachView && coachAuthed ? (
+        <nav className="coach-nav site-width" aria-label="Coach pages">
+          <span className="coach-nav__label">Coach</span>
+          <button
+            type="button"
+            aria-current={view === 'coach' ? 'page' : undefined}
+            onClick={() => setView('coach')}
+          >
+            Workspace
+          </button>
+          <button
+            type="button"
+            aria-current={view === 'approvals' ? 'page' : undefined}
+            onClick={() => setView('approvals')}
+          >
+            Approvals
+          </button>
+          <button
+            type="button"
+            aria-current={view === 'logs' ? 'page' : undefined}
+            onClick={() => setView('logs')}
+          >
+            Safety log
+          </button>
+          <button
+            type="button"
+            aria-current={view === 'pulse' ? 'page' : undefined}
+            onClick={() => setView('pulse')}
+          >
+            Pulse
+          </button>
+          <button
+            className="coach-nav__exit"
+            type="button"
+            onClick={() => void exitCoach()}
+          >
+            Exit coach
+          </button>
+        </nav>
+      ) : null}
+
+      {view === 'entry' || (isCoachView && !coachAuthed) ? (
         <Entry
           healthState={healthState}
+          coachAuthed={coachAuthed}
           onSession={acceptSession}
+          onCoachAuthed={() => setCoachAuthed(true)}
+          onExitCoach={() => void exitCoach()}
           onOpenCoach={() => setView('coach')}
           onOpenApprovals={() => setView('approvals')}
           onOpenLogs={() => setView('logs')}
+          onOpenPulse={() => setView('pulse')}
         />
       ) : null}
 
-      {view === 'coach' ? (
+      {view === 'coach' && coachAuthed ? (
         <CoachEvaluation
-          onClose={() => setView('entry')}
+          onClose={() => void exitCoach()}
           onOpenApprovals={() => setView('approvals')}
           onOpenLogs={() => setView('logs')}
+          onOpenPulse={() => setView('pulse')}
         />
       ) : null}
 
-      {view === 'approvals' ? (
-        <Approvals onClose={() => setView('entry')} />
+      {view === 'approvals' && coachAuthed ? (
+        <Approvals onClose={() => setView('coach')} />
       ) : null}
 
-      {view === 'logs' ? (
-        <Logs onClose={() => setView('entry')} />
+      {view === 'logs' && coachAuthed ? (
+        <Logs onClose={() => setView('coach')} />
+      ) : null}
+
+      {view === 'pulse' && coachAuthed ? (
+        <PulsePanel onClose={() => setView('coach')} />
       ) : null}
 
       {view === 'avatars' && session ? (
