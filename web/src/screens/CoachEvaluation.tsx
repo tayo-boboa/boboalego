@@ -773,6 +773,28 @@ export default function CoachEvaluation({
                 </div>
               </dl>
 
+              <div className="coach-child-note">
+                <h3>Child feedback</h3>
+                <p>
+                  <strong>
+                    {detail.feedback.length
+                      ? detail.feedback[0].value === 'up'
+                        ? '👍 Helped me'
+                        : '👎 Not quite'
+                      : 'No vote'}
+                  </strong>
+                </p>
+                {detail.feedback.find((item) => item.note)?.note ? (
+                  <p className="coach-child-note__text">
+                    “{detail.feedback.find((item) => item.note)?.note}”
+                  </p>
+                ) : (
+                  <p className="capture-meta">
+                    No written note with this vote.
+                  </p>
+                )}
+              </div>
+
               <div className="coach-preview">
                 <h3>Redacted preview</h3>
                 {detail.content ? (

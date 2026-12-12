@@ -6939,3 +6939,33 @@ h3,
   gap: 6px;
   font-size: 0.88rem;
 }
+
+/* Child feedback note in the run detail */
+.coach-child-note {
+  background: #fff9ea;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.coach-child-note h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.coach-child-note p {
+  font-size: 0.9rem;
+}
+
+.coach-child-note__text {
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  border-left: 4px solid var(--leaf);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
