@@ -3,9 +3,12 @@ import {
   ApiRequestError,
   deleteCoachTrace,
   deleteCoachTraces,
+  getAssistanceTrace,
   getCoachTrace,
   getCoachTraces,
+  saveAssistanceTrace,
   saveCoachReview,
+  type AssistanceTraceState,
   type CoachRun,
   type CoachTraceDetail,
   type CoachTraceFilters,
@@ -91,6 +94,44 @@ export default function CoachEvaluation({
   >(null)
   const [confirmText, setConfirmText] = useState('')
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const [capture, setCapture] = useState<AssistanceTraceState | null>(null)
+  const [captureBusy, setCaptureBusy] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    getAssistanceTrace()
+      .then((state) => {
+        if (!cancelled) setCapture(state)
+      })
+      .catch(() => {
+        if (!cancelled) setCapture(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  async function toggleCapture() {
+    if (!capture || captureBusy) return
+    setCaptureBusy(true)
+    setError(null)
+    try {
+      const next = await saveAssistanceTrace({
+        enabled: !capture.enabled,
+      })
+      setCapture(next)
+      setNotice(
+        next.enabled
+          ? 'Capture is on. New answers now show thumbs to children.'
+          : 'Capture is off. No new runs are recorded and thumbs are hidden.',
+      )
+      await load(null)
+    } catch (caught) {
+      setError(errorMessage(caught))
+    } finally {
+      setCaptureBusy(false)
+    }
+  }
 
   const load = useCallback(
     async (nextCursor: string | null = null) => {
@@ -267,6 +308,38 @@ export default function CoachEvaluation({
           </p>
         </div>
         <div className="coach-head__actions">
+          {capture ? (
+            <span
+              className={`coach-capture coach-capture--${
+                capture.enabled ? 'on' : 'off'
+              }`}
+              role="status"
+            >
+              <span
+                className="coach-capture__dot"
+                aria-hidden="true"
+              />
+              Capture {capture.enabled ? 'on' : 'off'}
+            </span>
+          ) : null}
+          {capture ? (
+            <button
+              className={
+                capture.enabled
+                  ? 'button button--quiet'
+                  : 'button button--primary'
+              }
+              type="button"
+              onClick={() => void toggleCapture()}
+              disabled={captureBusy}
+            >
+              {captureBusy
+                ? 'Saving…'
+                : capture.enabled
+                  ? 'Turn capture off'
+                  : 'Turn capture on'}
+            </button>
+          ) : null}
           <button className="button button--quiet" type="button" onClick={onClose}>
             Back to entry
           </button>
@@ -287,6 +360,24 @@ export default function CoachEvaluation({
           </button>
         </div>
       </div>
+
+      {capture && !capture.enabled ? (
+        <div className="coach-off-banner" role="status">
+          <strong>Capture is off.</strong> New answers are not recorded, they
+          carry no request ID, and children do not see thumbs. Existing traces
+          stay readable and exportable. Use <em>Turn capture on</em> above to
+          start recording — the same switch lives in the Entry coach panel.
+        </div>
+      ) : null}
+
+      {capture && capture.enabled && !capture.capture.healthy ? (
+        <div className="coach-off-banner coach-off-banner--warn" role="alert">
+          <strong>Capture is on but the writer is unhealthy.</strong>{' '}
+          {capture.capture.last_error_class ?? 'unknown error'}. Assistance
+          still works; toggle capture off and on to reset the circuit, then
+          check the runbook.
+        </div>
+      ) : null}
 
       <div className="coach-tabs" role="tablist" aria-label="Trace views">
         <button

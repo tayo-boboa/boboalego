@@ -16,6 +16,8 @@ Never stored: API keys, provider payloads, raw prompts, stack traces, raw opaque
 4. Choose **Save**. Changes apply immediately; no restart.
 5. **Use defaults** removes the coach override and returns to the environment values.
 
+The same switch is also in the evaluation workspace header (**Turn capture on / off**), with a persistent banner whenever capture is off or the writer is unhealthy. The Entry panel and the workspace write the same setting.
+
 Environment defaults live in `.env`:
 
 ```
