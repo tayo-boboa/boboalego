@@ -1,0 +1,57 @@
+{
+  "note": "Synthetic assistance trace used by tests/test_assistance_replay_smoke.py. IDs, timestamps, versions, hashes, and text are invented. No child data.",
+  "anchor_ms": 1796000000000,
+  "runs": [
+    {
+      "run_id": "01920000-0000-7000-8000-000000000001",
+      "created_at_ms": 1795999997000,
+      "harness_id": "slide-helper",
+      "harness_phase": "chat",
+      "harness_version": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "status": "answered",
+      "generation_mode": "deterministic",
+      "route": "/api/assistance/curriculum",
+      "http_method": "POST",
+      "latency_ms": 12,
+      "input_hash": "aaaa000000000000000000000000000000000000000000000000000000000001",
+      "output_hash": "bbbb000000000000000000000000000000000000000000000000000000000001",
+      "input_redacted": "how do the [name] sensors work on this slide",
+      "output_redacted": "The sensor watches for movement on the model.",
+      "citations_json": "[\"S1-SL5\"]"
+    },
+    {
+      "run_id": "01920000-0000-7000-8000-000000000002",
+      "created_at_ms": 1795999998000,
+      "harness_id": "ask",
+      "harness_phase": "answer",
+      "harness_version": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "status": "answered",
+      "generation_mode": "deterministic",
+      "route": "/api/voice/ask",
+      "http_method": "POST",
+      "latency_ms": 21,
+      "input_hash": "aaaa000000000000000000000000000000000000000000000000000000000002",
+      "output_hash": "bbbb000000000000000000000000000000000000000000000000000000000002",
+      "input_redacted": "what is a habitat",
+      "output_redacted": "A habitat is the place an animal lives.",
+      "citations_json": "[\"S2-U004\"]"
+    },
+    {
+      "run_id": "01920000-0000-7000-8000-000000000003",
+      "created_at_ms": 1795999999000,
+      "harness_id": "game-lab",
+      "harness_phase": "plan",
+      "harness_version": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "status": "candidates",
+      "generation_mode": "deterministic",
+      "route": "/api/game-lab/plan",
+      "http_method": "POST",
+      "latency_ms": 34,
+      "input_hash": "aaaa000000000000000000000000000000000000000000000000000000000003",
+      "output_hash": "bbbb000000000000000000000000000000000000000000000000000000000003",
+      "input_redacted": "a game that sorts leaves by colour",
+      "output_redacted": "Here are three builds that can sort by colour.",
+      "citations_json": "[]"
+    }
+  ]
+}
