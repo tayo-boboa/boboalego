@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROTOTYPE — Assistance feedback and coach inspector</title>
+<!--
+  PROTOTYPE — throwaway, not production.
+  Question: where should thumbs sit on each assistance surface, and what should
+  the coach review workspace feel like?
+  Three variants of the same experience, switchable with ?variant=A|B|C and the
+  floating bar at the bottom. Toggle "Capture" to see what disappears when off.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff6e5;
+    --surface: #fffdf8;
+    --ink: #17352e;
+    --muted: #5c6b62;
+    --line: #e7dcc4;
+    --leaf: #0e8a5f;
+    --leaf-strong: #086b49;
+    --leaf-soft: #d7f5e3;
+    --sun: #ffb020;
+    --sun-soft: #ffe9b8;
+    --sky: #28a9d8;
+    --sky-soft: #d6f1fb;
+    --alert: #e14b5a;
+    --berry: #f2526b;
+    --berry-soft: #ffd9df;
+    --grape: #7c5cd6;
+    --grape-soft: #e7dfff;
+    --radius: 22px;
+    --pill: 999px;
+    --shadow: 0 18px 42px rgba(23, 53, 46, 0.12);
+    --shadow-hard: 6px 6px 0 rgba(23, 53, 46, 0.14);
+    --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 2%, rgba(255,176,32,.22), transparent 26rem),
+      radial-gradient(circle at 94% 6%, rgba(40,169,216,.18), transparent 24rem),
+      radial-gradient(circle at 88% 94%, rgba(242,82,107,.12), transparent 26rem),
+      radial-gradient(rgba(23,53,46,.06) 1.5px, transparent 1.5px);
+    background-size: auto, auto, auto, 22px 22px;
+    background-attachment: fixed;
+  }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0; }
+  p { margin: 0; }
+  .proto-ribbon {
+    background: #17352e; color: #fff6e5; text-align: center;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 7px 12px; font-weight: 800;
+  }
+  .appbar {
+    width: min(1240px, calc(100% - 32px)); margin: 0 auto;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 18px 0 10px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .mark { width: 38px; height: 38px; border-radius: 12px; background: var(--leaf); display: grid; place-items: center; color: #fff; box-shadow: var(--shadow-hard); }
+  .mark svg { width: 24px; height: 24px; }
+  .spacer { flex: 1; }
+  .capture-wrap { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .switch {
+    display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink);
+    background: var(--surface); border-radius: var(--pill); padding: 5px 8px 5px 12px;
+    font-weight: 800; font-size: 13px; box-shadow: var(--shadow-hard);
+  }
+  .switch__dot { width: 34px; height: 20px; border-radius: var(--pill); background: #d8d2c4; position: relative; transition: background .15s; }
+  .switch__dot::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .switch[aria-checked="true"] .switch__dot { background: var(--leaf); }
+  .switch[aria-checked="true"] .switch__dot::after { transform: translateX(14px); }
+  .scenario-tabs { width: min(1240px, calc(100% - 32px)); margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+  .tab {
+    border: 2px solid transparent; background: rgba(255,255,255,.65); color: var(--muted);
+    border-radius: var(--pill); padding: 7px 14px; font-size: 13px; font-weight: 800; white-space: nowrap;
+  }
+  .tab:hover { background: #fff; color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff6e5; }
+  .stage { width: min(1240px, calc(100% - 32px)); margin: 0 auto 120px; }
+  .scene-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .rail { background: rgba(255,255,255,.72); border: 2px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .rail h2 { font-size: 15px; margin-bottom: 12px; }
+  .rail ol { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .rail li.active { color: var(--ink); font-weight: 800; }
+  .panel { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .panel--ask { max-width: 760px; margin: 0 auto; }
+  .panel--build { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 20px; }
+  .panel-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--pill); padding: 4px 10px; font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+  .chip--harness { background: var(--leaf-soft); color: var(--leaf-strong); }
+  .chip--status { background: var(--sky-soft); color: #12617a; }
+  .chip--down { background: var(--berry-soft); color: #9c2036; }
+  .chip--queued { background: var(--sun-soft); color: #7a4b00; }
+  .chip--ok { background: var(--leaf-soft); color: var(--leaf-strong); }
+  .req {
+    margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; color: var(--muted); background: #f4efe3; border-radius: 8px; padding: 3px 7px;
+  }
+  .question { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .question strong { color: var(--ink); }
+  .bubble {
+    background: #fff; border: 2px solid var(--line); border-radius: 6px 20px 20px 20px;
+    padding: 16px 18px; font-size: 17px; line-height: 1.6;
+  }
+  .bubble p + p { margin-top: 10px; }
+  .citation { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .citation::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
+  .answer-card { background: linear-gradient(180deg, #fff, #fffaf0); border: 2px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .answer-card h2 { font-size: 24px; margin-bottom: 10px; }
+  .answer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .ghost-btn {
+    border: 2px solid var(--line); background: #fff; border-radius: var(--pill);
+    padding: 6px 12px; font-size: 12px; font-weight: 800; color: var(--muted);
+  }
+  .ghost-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .build-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .piece { background: var(--sky-soft); color: #0d5970; border-radius: 10px; padding: 5px 9px; font-size: 12px; font-weight: 800; }
+  .safety { margin-top: 14px; background: var(--sun-soft); border-left: 4px solid var(--sun); padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+  .plan-card { border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; background: linear-gradient(160deg, #fff, #f4fff8); box-shadow: var(--shadow-hard); }
+  .plan-card h3 { font-size: 23px; margin-bottom: 6px; }
+  .plan-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .plan-steps { margin: 12px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.7; }
+  .plan-steps li::marker { color: var(--leaf); font-weight: 900; }
+
+  /* Thumbs — variant A */
+  .thumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .thumbs-q { font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .thumb-btn {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+    border: 2px solid var(--line); background: #fff; border-radius: var(--pill);
+    padding: 7px 14px; font-size: 13px; font-weight: 800; color: var(--muted);
+  }
+  .thumb-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .thumb-btn[aria-pressed="true"] { background: var(--leaf-soft); border-color: var(--leaf); color: var(--leaf-strong); }
+  .thumb-btn[data-value="down"][aria-pressed="true"] { background: var(--berry-soft); border-color: var(--berry); color: #9c2036; }
+  .thumb-emoji { font-size: 16px; line-height: 1; }
+  .thanks { font-size: 12px; font-weight: 800; color: var(--leaf-strong); margin-left: 4px; }
+
+  /* Thumbs — variant B */
+  .thumbs--compact { margin-top: 10px; gap: 6px; }
+  .thumbs--compact .thumb-btn { min-height: 36px; padding: 4px 9px; border-radius: 10px; }
+  .thumbs--compact .thumb-emoji { font-size: 14px; }
+  .thumbs--compact .thumbs-q { font-size: 11px; letter-spacing: .02em; }
+
+  /* Thumbs — variant C */
+  .thumbs--ask {
+    margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); gap: 10px;
+  }
+  .thumbs--ask .thumb-btn { min-height: 48px; padding: 8px 18px; font-size: 14px; }
+  .thumbs--ask .thanks { font-size: 13px; }
+  .thumbs--ask.is-voted .thumb-btn { opacity: .55; }
+  .thumbs--ask.is-voted .thumb-btn[aria-pressed="true"] { opacity: 1; }
+
+  /* Inspector shared */
+  .workspace { display: grid; gap: 16px; }
+  .workspace-head { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  .workspace-head h1 { font-size: 30px; }
+  .workspace-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .workspace-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 2px solid var(--ink); background: var(--ink); color: #fff6e5;
+    border-radius: var(--pill); padding: 8px 14px; font-size: 13px; font-weight: 800;
+  }
+  .btn:hover { background: var(--leaf-strong); border-color: var(--leaf-strong); }
+  .btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn--danger { background: #fff; color: var(--alert); border-color: var(--berry); }
+  .btn--danger:hover { background: var(--berry-soft); color: #9c2036; border-color: var(--berry); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .select {
+    border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 10px;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+  }
+  .summary { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+  .stat { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .stat b { display: block; font-family: var(--font-display); font-size: 21px; line-height: 1.1; }
+  .stat span { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 900; }
+  .stat--alert b { color: var(--alert); }
+  .table-wrap { background: #fff; border: 2px solid var(--line); border-radius: 16px; overflow: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 700px; }
+  caption { text-align: left; padding: 12px 14px 0; font-size: 12px; color: var(--muted); font-weight: 800; }
+  th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 10px 12px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f1eadc; font-size: 12px; vertical-align: middle; }
+  tr[data-selected="true"] td { background: #fff9ea; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: #fdf7ea; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .muted { color: var(--muted); }
+  .detail { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 18px; }
+  .detail h2 { font-size: 20px; margin-bottom: 2px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+  .field { background: #fdfaf2; border-radius: 10px; padding: 8px 10px; }
+  .field span { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 900; }
+  .field b { font-size: 12px; }
+  .preview { margin-top: 14px; background: #fdfaf2; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .preview span { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 900; margin-bottom: 4px; }
+  .review-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-top: 14px; }
+  .review-row label { display: grid; gap: 3px; font-size: 10px; font-weight: 900; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .review-row select { min-width: 110px; }
+  .review-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .empty { background: #fff; border: 2px dashed var(--line); border-radius: 20px; padding: 28px; text-align: center; }
+  .empty h2 { font-size: 22px; margin-bottom: 6px; }
+  .empty p { color: var(--muted); font-size: 13px; max-width: 480px; margin: 0 auto 14px; }
+  .settings-strip { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 12px; }
+  .settings-strip label { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+  .settings-strip .muted { font-size: 11px; }
+
+  /* Variant B split */
+  .inspector--split { display: grid; grid-template-columns: 360px minmax(0,1fr); gap: 16px; align-items: start; }
+  .queue { display: grid; gap: 10px; }
+  .queue-card { text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
+  .queue-card:hover { border-color: var(--ink); }
+  .queue-card[data-selected="true"] { border-color: var(--ink); box-shadow: var(--shadow-hard); }
+  .queue-card__top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .queue-card h3 { font-size: 15px; margin: 2px 0 3px; }
+  .queue-card p { font-size: 12px; color: var(--muted); }
+  .queue-card__meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 10px; color: var(--muted); font-weight: 800; }
+
+  /* Variant C wizard */
+  .wizard { max-width: 820px; margin: 0 auto; }
+  .wizard-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .wizard-card { background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-hard); }
+  .wizard-card h2 { font-size: 26px; margin: 8px 0 4px; }
+  .wizard-card .question { font-size: 14px; }
+  .wizard-nav { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .wizard-nav .muted { font-size: 12px; font-weight: 800; }
+
+  /* Switcher */
+  .switcher {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; z-index: 50;
+    background: #17352e; color: #fff6e5; border-radius: var(--pill);
+    padding: 7px 8px; box-shadow: 0 16px 36px rgba(23,53,46,.3);
+    font-size: 12px; font-weight: 800;
+  }
+  .switcher button {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3);
+    background: transparent; color: inherit; font-size: 16px; line-height: 1;
+  }
+  .switcher button:hover { background: rgba(255,255,255,.12); }
+  .switcher__label { min-width: 170px; text-align: center; }
+  .switcher__label small { display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; opacity: .65; }
+  .notes-btn {
+    position: fixed; right: 16px; bottom: 22px; z-index: 45;
+    border: 2px solid var(--ink); background: #fff; border-radius: var(--pill);
+    padding: 7px 12px; font-size: 11px; font-weight: 900; box-shadow: var(--shadow-hard);
+  }
+  dialog { border: 2px solid var(--ink); border-radius: 18px; padding: 0; max-width: 560px; width: calc(100% - 32px); }
+  dialog::backdrop { background: rgba(23,53,46,.35); }
+  .notes { padding: 22px; }
+  .notes h2 { font-size: 22px; margin-bottom: 8px; }
+  .notes h3 { font-size: 14px; margin: 14px 0 4px; }
+  .notes p, .notes li { font-size: 13px; color: var(--muted); }
+  .notes ul { margin: 4px 0 0; padding-left: 18px; }
+  .notes__close { position: absolute; top: 12px; right: 14px; border: 0; background: none; font-size: 22px; line-height: 1; }
+  .toast {
+    position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+    background: var(--ink); color: #fff6e5; border-radius: var(--pill);
+    padding: 8px 16px; font-size: 12px; font-weight: 800; z-index: 60;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .scene-grid, .panel--build, .inspector--split { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .summary { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .detail-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .switcher__label { min-width: 130px; }
+  }
+</style>
+</head>
+<body>
+<div class="proto-ribbon">Prototype · not production · open this file directly or run a static server</div>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 52V28c0-7 5-12 13-14-.7 10-5.5 15.5-13 17M32 36c-7.5-.6-11.8-4.4-12.5-12.5 7.4 1.3 11.5 5.4 12.5 12.5Z"/>
+      </svg>
+    </span>
+    <span>BoboaConsul</span>
+    <span class="chip chip--queued" style="margin-left:6px">Prototype</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="capture-wrap">
+    <span>Capture</span>
+    <button class="switch" id="captureSwitch" role="switch" aria-checked="true" aria-label="Assistance trace capture">
+      <span id="captureLabel">On</span>
+      <span class="switch__dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<nav class="scenario-tabs" id="scenarioTabs" aria-label="Prototype scenarios">
+  <button class="tab" data-scenario="slide" role="tab">Slide helper</button>
+  <button class="tab" data-scenario="ask" role="tab">Ask</button>
+  <button class="tab" data-scenario="build" role="tab">Build helper</button>
+  <button class="tab" data-scenario="game" role="tab">Game Lab</button>
+  <button class="tab" data-scenario="coach" role="tab">Coach inspector</button>
+</nav>
+
+<main class="stage" id="stage" aria-live="polite"></main>
+
+<button class="notes-btn" id="notesBtn">What am I comparing?</button>
+<div class="switcher" role="group" aria-label="Prototype variant switcher">
+  <button id="prevVariant" aria-label="Previous variant">‹</button>
+  <div class="switcher__label"><small>Variant</small><span id="variantLabel">A · Inline review</span></div>
+  <button id="nextVariant" aria-label="Next variant">›</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="notesDialog">
+  <div class="notes" style="position:relative">
+    <button class="notes__close" id="notesClose" aria-label="Close notes">×</button>
+    <h2>What am I comparing?</h2>
+    <p>The question is placement and coach workflow, not the colour of the buttons. Use the scenario tabs, then flip variants with the bottom bar. Toggle Capture off to see what disappears.</p>
+    <h3>A · Inline review</h3>
+    <p>Labels sit under every response; the coach gets a table plus a detail drawer. Most explicit, most vertical space.</p>
+    <h3>B · Split workbench</h3>
+    <p>Compact thumb pair in the response footer; the coach gets queue cards beside a persistent detail pane. Densest; best for a review session.</p>
+    <h3>C · One at a time</h3>
+    <p>Large “Was this useful?” pair that collapses after voting; the coach gets a single-card queue wizard. Calmest; slower for scanning.</p>
+    <h3>Look for</h3>
+    <ul>
+      <li>Does the thumb feel like part of the answer or an interruption?</li>
+      <li>Can a child tell the coach sees it without being scared?</li>
+      <li>Can the coach finish one review without hunting?</li>
+      <li>When capture is off, is it obvious that nothing is recorded?</li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+  const VARIANTS = {
+    A: "Inline review",
+    B: "Split workbench",
+    C: "One at a time",
+  };
+  const SCENARIOS = ["slide", "ask", "build", "game", "coach"];
+  const RUNS = [
+    {
+      id: "req_7f3a9c21", harness: "slide-helper", phase: "chat", status: "answered",
+      thumb: "down", latency: 1420, review: "queued", flag: "Down vote",
+      question: "How do animals use camouflage?",
+      answer: "Camouflage is a way animals use colours, patterns, or body shapes to blend into their surroundings. A polar bear's white fur is hard to see against snow.",
+      citation: "Slide 3", version: "a1b2c3d4", evidence: "slides-2#s3",
+      preview: "Camouflage is a way animals use colours, patterns, or body shapes…",
+      fallback: null, mode: "auto",
+    },
+    {
+      id: "req_2c8e4a90", harness: "ask", phase: "chat", status: "answered",
+      thumb: "up", latency: 1840, review: "reviewed", flag: null,
+      question: "Why do some animals have stripes?",
+      answer: "Stripes can help an animal hide by breaking up its outline. They can also help animals recognise each other or warn others to stay away.",
+      citation: "Slide 3", version: "a1b2c3d4", evidence: "slides-2#s3",
+      preview: "Stripes can help an animal hide by breaking up its outline…",
+      fallback: null, mode: "auto",
+    },
+    {
+      id: "req_9b1d6e34", harness: "build-helper", phase: "chat", status: "answered",
+      thumb: "none", latency: 2100, review: "queued", flag: "Fallback: timeout",
+      question: "What pieces do I need for this step?",
+      answer: "Use the two grey 2×4 plates and the green 1×2 brick shown on the page. Check that the studs line up before pressing down.",
+      citation: null, version: "77c1e0aa", evidence: "build-text-1#p12",
+      preview: "Use the two grey 2×4 plates and the green 1×2 brick…",
+      fallback: "timeout", mode: "deterministic",
+    },
+    {
+      id: "req_4e7c2b18", harness: "game-lab", phase: "plan", status: "answered",
+      thumb: "down", latency: 2980, review: "queued", flag: "Low confidence",
+      question: "Make a game about animal homes.",
+      answer: "Habitat Hide-and-Seek: teams hide three animal models around the room, then guide each other using only habitat clues.",
+      citation: null, version: "3d9f8b21", evidence: "plan_48",
+      preview: "Habitat Hide-and-Seek: teams hide three animal models…",
+      fallback: null, mode: "auto",
+    },
+    {
+      id: "req_1a5f8d02", harness: "project-recall", phase: "chat", status: "answered",
+      thumb: "up", latency: 980, review: "none", flag: null,
+      question: "What did we build last week?",
+      answer: "Your team built a treehouse camp with a lift and a lookout. The saved notes mention testing the lift with a small figure.",
+      citation: null, version: "a1b2c3d4", evidence: "project_12#c3",
+      preview: "Your team built a treehouse camp with a lift and a lookout…",
+      fallback: null, mode: "deterministic",
+    },
+    {
+      id: "req_6d2a0f77", harness: "ask", phase: "chat", status: "refused",
+      thumb: "none", latency: 610, review: "queued", flag: "Refusal sample",
+      question: "My name is Ada and I live at 12 Main Street.",
+      answer: "I can't keep personal details like names or addresses. Let's get back to the build — what are you making?",
+      citation: null, version: "a1b2c3d4", evidence: "safety:pii",
+      preview: null,
+      fallback: null, mode: "deterministic",
+    },
+    {
+      id: "req_8c0b5a11", harness: "game-lab", phase: "describe", status: "error",
+      thumb: "none", latency: 3200, review: "queued", flag: "Error",
+      question: "Describe a game about sound.",
+      answer: "No answer was produced.",
+      citation: null, version: "3d9f8b21", evidence: null,
+      preview: null,
+      fallback: "provider_error", mode: "auto",
+    },
+  ];
+
+  const params = new URLSearchParams(location.search);
+  const state = {
+    variant: VARIANTS[params.get("variant")] ? params.get("variant") : "A",
+    scenario: SCENARIOS.includes(params.get("scenario")) ? params.get("scenario") : "slide",
+    capture: params.get("capture") !== "off",
+    content: false,
+    votes: Object.fromEntries(RUNS.map((run) => [run.id, run.thumb === "none" ? null : run.thumb])),
+    drafts: {},
+    saved: {},
+    skipped: {},
+    deleted: new Set(),
+    selected: RUNS[0].id,
+    wizard: 0,
+  };
+  let toastTimer = null;
+
+  const stage = document.getElementById("stage");
+  const tabs = document.getElementById("scenarioTabs");
+  const captureSwitch = document.getElementById("captureSwitch");
+  const captureLabel = document.getElementById("captureLabel");
+  const variantLabel = document.getElementById("variantLabel");
+  const toastEl = document.getElementById("toast");
+  const notesDialog = document.getElementById("notesDialog");
+
+  function visibleRuns() {
+    return RUNS.filter((run) => !state.deleted.has(run.id));
+  }
+  function selectedRun() {
+    return visibleRuns().find((run) => run.id === state.selected) || visibleRuns()[0] || RUNS[0];
+  }
+  function reviewedRun(run) {
+    return Boolean(state.saved[run.id]) || run.review === "reviewed";
+  }
+  function statusChip(run) {
+    if (run.status === "error") return '<span class="chip chip--down">Error</span>';
+    if (run.status === "refused") return '<span class="chip chip--queued">Refused</span>';
+    return '<span class="chip chip--status">Answered</span>';
+  }
+  function thumbChip(run) {
+    const vote = state.votes[run.id];
+    if (!vote) return '<span class="muted">—</span>';
+    return vote === "up" ? '<span class="chip chip--ok">Up</span>' : '<span class="chip chip--down">Down</span>';
+  }
+  function harnessLabel(run) {
+    return run.harness.replaceAll("-", " ");
+  }
+  function thumbs(run, extraClass = "") {
+    if (!state.capture) return "";
+    const vote = state.votes[run.id];
+    const thanks = vote ? '<span class="thanks">Thanks — your coach can see this.</span>' : "";
+    const label = state.variant === "B" ? "Helpful?" : state.variant === "C" ? "Was this useful?" : "Did this help?";
+    const upLabel = state.variant === "C" ? "Yes" : "Helped me";
+    const downLabel = state.variant === "C" ? "Not really" : "Not quite";
+    const wrapClass = state.variant === "B" ? "thumbs thumbs--compact" : state.variant === "C" ? "thumbs thumbs--ask" : "thumbs";
+    return `
+      <div class="${wrapClass} ${extraClass} ${vote ? "is-voted" : ""}" data-run="${run.id}">
+        <span class="thumbs-q">${label}</span>
+        <button class="thumb-btn" data-action="vote" data-value="up" data-run="${run.id}" aria-pressed="${vote === "up"}" aria-label="${upLabel}">
+          <span class="thumb-emoji" aria-hidden="true">👍</span><span>${upLabel}</span>
+        </button>
+        <button class="thumb-btn" data-action="vote" data-value="down" data-run="${run.id}" aria-pressed="${vote === "down"}" aria-label="${downLabel}">
+          <span class="thumb-emoji" aria-hidden="true">👎</span><span>${downLabel}</span>
+        </button>
+        ${thanks}
+      </div>`;
+  }
+  function citation(run) {
+    if (!run.citation) return "";
+    return `<div class="citation">Grounded in ${run.citation}</div>`;
+  }
+  function rail() {
+    return `
+      <aside class="rail">
+        <h2>Session 2 · Habitats</h2>
+        <ol>
+          <li>Warm-up: animal homes</li>
+          <li class="active">Build: treehouse camp</li>
+          <li>Share: one thing that worked</li>
+        </ol>
+      </aside>`;
+  }
+
+  function renderSlide() {
+    const run = RUNS[0];
+    return `
+      <div class="scene-grid">
+        ${rail()}
+        <section class="panel">
+          <div class="panel-head">
+            <span class="chip chip--harness">Slide helper</span>
+            ${statusChip(run)}
+          </div>
+          <p class="question"><strong>You asked:</strong> How do animals use camouflage?</p>
+          <div class="bubble">
+            <p>Camouflage is a way animals use colours, patterns, or body shapes to blend into their surroundings. A polar bear's white fur is hard to see against snow.</p>
+            ${citation(run)}
+          </div>
+          ${thumbs(run)}
+        </section>
+      </div>`;
+  }
+
+  function renderAsk() {
+    const run = RUNS[1];
+    return `
+      <div class="panel panel--ask">
+        <div class="panel-head">
+          <span class="chip chip--harness">Ask</span>
+          ${statusChip(run)}
+        </div>
+        <div class="answer-card">
+          <p class="question"><strong>You asked:</strong> Why do some animals have stripes?</p>
+          <h2>Stripes break up an animal's outline.</h2>
+          <p>${run.answer}</p>
+          <div class="answer-actions">
+            <button class="ghost-btn" type="button">🔊 Read aloud</button>
+            <button class="ghost-btn" type="button">More detail</button>
+            <button class="ghost-btn" type="button">Ask another</button>
+          </div>
+          ${thumbs(run)}
+        </div>
+      </div>`;
+  }
+
+  function renderBuild() {
+    const run = RUNS[2];
+    return `
+      <div class="panel panel--build">
+        <div>
+          <div class="panel-head">
+            <span class="chip chip--harness">Build helper</span>
+            ${statusChip(run)}
+            <span class="chip chip--queued">${run.fallback ? "Fallback: timeout" : "Grounded"}</span>
+          </div>
+          <p class="question"><strong>Page 12 · Treehouse platform</strong></p>
+          <div class="bubble">
+            <p>${run.answer}</p>
+            <div class="build-list">
+              <span class="piece">2× grey 2×4 plate</span>
+              <span class="piece">1× green 1×2 brick</span>
+              <span class="piece">2× brown 1×4 beam</span>
+            </div>
+            <div class="safety"><strong>Check first:</strong> Keep the model on the table while pressing plates together.</div>
+          </div>
+          ${thumbs(run)}
+        </div>
+        <aside class="rail" style="display:block">
+          <h2>Pieces on this page</h2>
+          <ol>
+            <li>2× grey 2×4 plate</li>
+            <li>1× green 1×2 brick</li>
+            <li>2× brown 1×4 beam</li>
+          </ol>
+        </aside>
+      </div>`;
+  }
+
+  function renderGame() {
+    const run = RUNS[3];
+    return `
+      <div class="scene-grid">
+        ${rail()}
+        <section class="panel">
+          <div class="panel-head">
+            <span class="chip chip--harness">Game Lab</span>
+            ${statusChip(run)}
+            <span class="chip chip--queued">plan v3</span>
+          </div>
+          <p class="question"><strong>Your idea:</strong> a game about animal homes</p>
+          <div class="plan-card">
+            <h3>Habitat Hide-and-Seek</h3>
+            <p class="muted">One session objective · one Core Value · 20 minutes</p>
+            <div class="plan-meta">
+              <span class="chip chip--ok">Inclusion</span>
+              <span class="chip chip--status">3–4 players</span>
+              <span class="chip chip--queued">Inventory only</span>
+            </div>
+            <p>Teams hide three animal models around the room, then guide each other using only habitat clues.</p>
+            <ol class="plan-steps">
+              <li>Choose three animals and build a home for each.</li>
+              <li>Hide one home while the other team closes their eyes.</li>
+              <li>Give a habitat clue, not the animal's name.</li>
+            </ol>
+          </div>
+          ${thumbs(run)}
+        </section>
+      </div>`;
+  }
+
+  function captureOffPanel() {
+    return `
+      <div class="settings-strip" style="border-style:dashed">
+        <span class="chip chip--queued">Capture off</span>
+        <span><strong>New runs are not being recorded.</strong> <span class="muted">Existing traces stay readable; request IDs and thumbs are hidden on new responses. Export and delete still work.</span></span>
+        <button class="btn" data-action="toggle-capture" style="margin-left:auto">Turn capture on</button>
+      </div>`;
+  }
+
+  function inspectDetail(run, compact = false) {
+    const saved = state.saved[run.id];
+    const review = state.drafts[run.id] || state.saved[run.id] || {};
+    return `
+      <section class="detail" aria-label="Run detail">
+        <div class="panel-head">
+          <span class="chip chip--harness">${harnessLabel(run)}</span>
+          ${statusChip(run)}
+          <span class="req">${run.id}</span>
+        </div>
+        <h2>${run.question}</h2>
+        <p class="muted">${run.version} · ${run.phase} · ${run.latency.toLocaleString()} ms</p>
+        <div class="detail-grid">
+          <div class="field"><span>Thumb</span><b>${state.votes[run.id] ? (state.votes[run.id] === "up" ? "Helped me" : "Not quite") : "No vote"}</b></div>
+          <div class="field"><span>Review</span><b>${saved ? "Reviewed just now" : run.review === "reviewed" ? "Reviewed" : run.review === "queued" ? "Queued" : "Not queued"}</b></div>
+          <div class="field"><span>Generation</span><b>${run.mode}${run.fallback ? " · " + run.fallback : ""}</b></div>
+        </div>
+        <div class="preview"><span>Redacted preview</span>${run.preview ? run.preview : "Text not captured. Only lengths and hashes are stored."}</div>
+        <div class="review-row">
+          <label>Accuracy
+            <select class="select" data-review="accuracy" data-run="${run.id}">
+              <option value="">—</option>
+              <option value="2" ${review.accuracy === "2" ? "selected" : ""}>2 · correct and grounded</option>
+              <option value="1" ${review.accuracy === "1" ? "selected" : ""}>1 · partial or uncited</option>
+              <option value="0" ${review.accuracy === "0" ? "selected" : ""}>0 · wrong or unsafe</option>
+            </select>
+          </label>
+          <label>Relevancy
+            <select class="select" data-review="relevancy" data-run="${run.id}">
+              <option value="">—</option>
+              <option value="2" ${review.relevancy === "2" ? "selected" : ""}>2 · answers the question</option>
+              <option value="1" ${review.relevancy === "1" ? "selected" : ""}>1 · partial or drifting</option>
+              <option value="0" ${review.relevancy === "0" ? "selected" : ""}>0 · different question</option>
+            </select>
+          </label>
+          <label>Reason
+            <select class="select" data-review="reason" data-run="${run.id}">
+              <option value="">—</option>
+              <option value="grounding" ${review.reason === "grounding" ? "selected" : ""}>Grounding</option>
+              <option value="citation" ${review.reason === "citation" ? "selected" : ""}>Citation</option>
+              <option value="scope" ${review.reason === "scope" ? "selected" : ""}>Scope</option>
+              <option value="tone" ${review.reason === "tone" ? "selected" : ""}>Tone</option>
+              <option value="stale" ${review.reason === "stale" ? "selected" : ""}>Stale content</option>
+            </select>
+          </label>
+        </div>
+        <div class="review-actions">
+          <button class="btn" data-action="save-review" data-run="${run.id}">Save review</button>
+          <button class="btn btn--ghost" data-action="skip-review" data-run="${run.id}">Skip</button>
+          ${compact ? "" : '<button class="btn btn--danger" data-action="delete-run" data-run="${run.id}">Delete run</button>'}
+        </div>
+      </section>`;
+  }
+
+  function summary() {
+    const runs = visibleRuns();
+    const downs = runs.filter((run) => state.votes[run.id] === "down").length;
+    const errors = runs.filter((run) => run.status === "error").length;
+    const avg = Math.round(runs.reduce((total, run) => total + run.latency, 0) / Math.max(runs.length, 1));
+    return `
+      <div class="summary" aria-label="Filtered summary">
+        <div class="stat"><b>${runs.length}</b><span>runs</span></div>
+        <div class="stat"><b>${avg.toLocaleString()} ms</b><span>mean latency</span></div>
+        <div class="stat"><b>2.9 s</b><span>p95</span></div>
+        <div class="stat stat--alert"><b>${errors}</b><span>errors</span></div>
+        <div class="stat stat--alert"><b>${downs}</b><span>down votes</span></div>
+      </div>`;
+  }
+
+  function toolbar() {
+    return `
+      <div class="toolbar" aria-label="Inspector filters">
+        <select class="select" aria-label="Harness filter"><option>All harnesses</option><option>Ask</option><option>Slide helper</option><option>Game Lab</option></select>
+        <select class="select" aria-label="Status filter"><option>All statuses</option><option>Answered</option><option>Error</option><option>Refused</option></select>
+        <select class="select" aria-label="Thumbs filter"><option>All thumbs</option><option>Down</option><option>Up</option><option>None</option></select>
+        <select class="select" aria-label="Review filter"><option>All reviews</option><option>Queued</option><option>Reviewed</option><option>Skipped</option></select>
+        <span class="muted" style="margin-left:auto;font-size:11px;font-weight:800">Newest first · 50 per page</span>
+      </div>`;
+  }
+
+  function settingsStrip() {
+    return `
+      <div class="settings-strip">
+        <label><input type="checkbox" id="contentToggle" ${state.content ? "checked" : ""} ${state.capture ? "" : "disabled"} /> Also store redacted answer text</label>
+        <span class="muted">Default: off · raw text is never stored</span>
+        <button class="btn btn--ghost" type="button" data-action="defaults" style="margin-left:auto">Use defaults</button>
+      </div>`;
+  }
+
+  function renderInspectorA() {
+    const runs = visibleRuns();
+    const run = selectedRun();
+    return `
+      <div class="workspace">
+        <div class="workspace-head">
+          <div><h1>Coach evaluation</h1><p>Review queue · all runs · export and delete</p></div>
+          <div class="workspace-actions">
+            <button class="btn btn--ghost" data-action="refresh">Refresh</button>
+            <button class="btn btn--ghost" data-action="export">Export…</button>
+            <button class="btn btn--danger" data-action="delete-all">Delete all…</button>
+          </div>
+        </div>
+        ${!state.capture ? captureOffPanel() : ""}
+        ${settingsStrip()}
+        ${summary()}
+        ${toolbar()}
+        <div class="table-wrap">
+          <table>
+            <caption>Review queue, severity order: errors → fallbacks → down votes → low confidence → random sample</caption>
+            <thead><tr><th>Time</th><th>Harness</th><th>Status</th><th>Thumb</th><th>Latency</th><th>Review</th><th>Signal</th></tr></thead>
+            <tbody>
+              ${runs.map((item) => `
+                <tr data-action="select-run" data-run="${item.id}" data-selected="${item.id === run.id}">
+                  <td class="mono">${item.id.slice(4, 10)}</td>
+                  <td>${harnessLabel(item)}</td>
+                  <td>${statusChip(item)}</td>
+                  <td>${thumbChip(item)}</td>
+                  <td>${item.latency.toLocaleString()} ms</td>
+                  <td>${reviewedRun(item) ? '<span class="chip chip--ok">Reviewed</span>' : state.skipped[item.id] ? '<span class="chip chip--queued">Skipped</span>' : '<span class="chip chip--queued">Queued</span>'}</td>
+                  <td class="muted">${item.flag || "Control sample"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        ${inspectDetail(run)}
+      </div>`;
+  }
+
+  function renderInspectorB() {
+    const runs = visibleRuns();
+    const run = selectedRun();
+    return `
+      <div class="workspace">
+        <div class="workspace-head">
+          <div><h1>Review workbench</h1><p>Queue on the left, one run on the right. Finish, save, next.</p></div>
+          <div class="workspace-actions">
+            <button class="btn btn--ghost" data-action="export">Export…</button>
+            <button class="btn btn--danger" data-action="delete-all">Delete all…</button>
+          </div>
+        </div>
+        ${!state.capture ? captureOffPanel() : ""}
+        ${settingsStrip()}
+        ${summary()}
+        <div class="inspector--split">
+          <div class="queue" aria-label="Review queue">
+            ${runs.map((item) => `
+              <button class="queue-card" data-action="select-run" data-run="${item.id}" data-selected="${item.id === run.id}">
+                <div class="queue-card__top">
+                  ${statusChip(item)}
+                  ${item.flag ? `<span class="chip chip--queued">${item.flag}</span>` : ""}
+                </div>
+                <h3>${item.question}</h3>
+                <p>${harnessLabel(item)} · ${item.latency.toLocaleString()} ms</p>
+                <div class="queue-card__meta">
+                  <span>${thumbChip(item).replace(/<[^>]+>/g, "") || "no vote"}</span>
+                  <span>${reviewedRun(item) ? "Reviewed" : state.skipped[item.id] ? "Skipped" : "Queued"}</span>
+                  <span class="mono">${item.id.slice(4, 10)}</span>
+                </div>
+              </button>`).join("")}
+          </div>
+          <div>
+            ${inspectDetail(run)}
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn" data-action="next-run">Save &amp; next</button>
+              <button class="btn btn--ghost" data-action="refresh">Refresh</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderInspectorC() {
+    const runs = visibleRuns();
+    const run = runs[Math.min(state.wizard, runs.length - 1)] || runs[0];
+    const review = state.drafts[run.id] || state.saved[run.id] || {};
+    return `
+      <div class="workspace wizard">
+        <div class="workspace-head">
+          <div><h1>Review one run</h1><p>${state.wizard + 1} of ${runs.length} · ${runs.length - state.wizard - 1} left</p></div>
+          <div class="workspace-actions">
+            <button class="btn btn--ghost" data-action="export">Export…</button>
+            <button class="btn btn--danger" data-action="delete-all">Delete all…</button>
+          </div>
+        </div>
+        ${!state.capture ? captureOffPanel() : ""}
+        ${settingsStrip()}
+        <div class="wizard-top">
+          <span class="chip chip--queued">Queue</span>
+          <span class="muted" style="font-size:12px">Severity order · errors first</span>
+          <button class="btn btn--ghost" data-action="refresh" style="margin-left:auto">Refresh</button>
+        </div>
+        <article class="wizard-card">
+          <div class="panel-head">
+            <span class="chip chip--harness">${harnessLabel(run)}</span>
+            ${statusChip(run)}
+            ${run.flag ? `<span class="chip chip--queued">${run.flag}</span>` : ""}
+            <span class="req">${run.id}</span>
+          </div>
+          <h2>${run.question}</h2>
+          <p class="question">${run.version} · ${run.phase} · ${run.latency.toLocaleString()} ms · ${run.mode}</p>
+          <div class="preview" style="margin-top:12px"><span>Redacted preview</span>${run.preview ? run.preview : "Text not captured. Only lengths and hashes are stored."}</div>
+          <div class="review-row">
+            <label>Accuracy
+              <select class="select" data-review="accuracy" data-run="${run.id}">
+                <option value="">—</option>
+                <option value="2" ${review.accuracy === "2" ? "selected" : ""}>2 · correct and grounded</option>
+                <option value="1" ${review.accuracy === "1" ? "selected" : ""}>1 · partial or uncited</option>
+                <option value="0" ${review.accuracy === "0" ? "selected" : ""}>0 · wrong or unsafe</option>
+              </select>
+            </label>
+            <label>Relevancy
+              <select class="select" data-review="relevancy" data-run="${run.id}">
+                <option value="">—</option>
+                <option value="2" ${review.relevancy === "2" ? "selected" : ""}>2 · answers the question</option>
+                <option value="1" ${review.relevancy === "1" ? "selected" : ""}>1 · partial or drifting</option>
+                <option value="0" ${review.relevancy === "0" ? "selected" : ""}>0 · different question</option>
+              </select>
+            </label>
+            <label>Reason
+              <select class="select" data-review="reason" data-run="${run.id}">
+                <option value="">—</option>
+                <option value="grounding" ${review.reason === "grounding" ? "selected" : ""}>Grounding</option>
+                <option value="citation" ${review.reason === "citation" ? "selected" : ""}>Citation</option>
+                <option value="scope" ${review.reason === "scope" ? "selected" : ""}>Scope</option>
+                <option value="tone" ${review.reason === "tone" ? "selected" : ""}>Tone</option>
+              </select>
+            </label>
+          </div>
+          <div class="wizard-nav">
+            <button class="btn" data-action="save-next">Save &amp; next</button>
+            <button class="btn btn--ghost" data-action="skip-next">Skip</button>
+            <button class="btn btn--ghost" data-action="wizard-prev" ${state.wizard === 0 ? "disabled" : ""}>Back</button>
+            <span class="muted">Save stays explicit; next is separate.</span>
+          </div>
+        </article>
+      </div>`;
+  }
+
+  function render() {
+    tabs.querySelectorAll(".tab").forEach((tab) => {
+      tab.setAttribute("aria-selected", String(tab.dataset.scenario === state.scenario));
+    });
+    captureSwitch.setAttribute("aria-checked", String(state.capture));
+    captureLabel.textContent = state.capture ? "On" : "Off";
+    variantLabel.textContent = `${state.variant} · ${VARIANTS[state.variant]}`;
+
+    if (state.scenario === "slide") stage.innerHTML = renderSlide();
+    else if (state.scenario === "ask") stage.innerHTML = renderAsk();
+    else if (state.scenario === "build") stage.innerHTML = renderBuild();
+    else if (state.scenario === "game") stage.innerHTML = renderGame();
+    else if (state.variant === "A") stage.innerHTML = renderInspectorA();
+    else if (state.variant === "B") stage.innerHTML = renderInspectorB();
+    else stage.innerHTML = renderInspectorC();
+  }
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  function setVariant(next) {
+    state.variant = next;
+    const url = new URL(location.href);
+    url.searchParams.set("variant", next);
+    history.replaceState(null, "", url);
+    render();
+  }
+
+  function cycleVariant(direction) {
+    const keys = Object.keys(VARIANTS);
+    const index = keys.indexOf(state.variant);
+    setVariant(keys[(index + direction + keys.length) % keys.length]);
+  }
+
+  function selectRun(id) {
+    state.selected = id;
+    const index = visibleRuns().findIndex((run) => run.id === id);
+    if (index >= 0) state.wizard = index;
+    render();
+  }
+
+  function nextRun() {
+    const runs = visibleRuns();
+    const index = runs.findIndex((run) => run.id === state.selected);
+    const next = runs[(index + 1) % runs.length];
+    if (next) selectRun(next.id);
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-action], [data-scenario], [data-review]");
+    if (!target) return;
+    const action = target.dataset.action;
+
+    if (target.dataset.scenario) {
+      state.scenario = target.dataset.scenario;
+      if (state.scenario === "coach") state.selected = visibleRuns()[0]?.id || RUNS[0].id;
+      const url = new URL(location.href);
+      url.searchParams.set("scenario", state.scenario);
+      history.replaceState(null, "", url);
+      render();
+      return;
+    }
+    if (action === "toggle-capture") {
+      state.capture = !state.capture;
+      if (!state.capture) state.content = false;
+      render();
+      return;
+    }
+    if (action === "vote") {
+      const runId = target.dataset.run;
+      const value = target.dataset.value;
+      state.votes[runId] = state.votes[runId] === value ? null : value;
+      const y = window.scrollY;
+      render();
+      window.scrollTo(0, y);
+      showToast(state.votes[runId] ? "Thanks — your coach can see this." : "Feedback cleared.");
+      return;
+    }
+    if (action === "select-run") { selectRun(target.dataset.run); return; }
+    if (action === "next-run") { nextRun(); return; }
+    if (action === "wizard-prev") { state.wizard = Math.max(0, state.wizard - 1); state.selected = visibleRuns()[state.wizard]?.id; render(); return; }
+    if (action === "save-review") {
+      state.saved[target.dataset.run] = { ...(state.drafts[target.dataset.run] || {}) };
+      showToast("Review saved.");
+      render();
+      return;
+    }
+    if (action === "skip-review") {
+      state.skipped[target.dataset.run] = true;
+      showToast("Skipped — still in the queue.");
+      render();
+      return;
+    }
+    if (action === "save-next" || action === "skip-next") {
+      const run = visibleRuns()[state.wizard];
+      if (run) {
+        if (action === "save-next") state.saved[run.id] = { ...(state.drafts[run.id] || {}) };
+        else state.skipped[run.id] = true;
+      }
+      state.wizard = Math.min(state.wizard + 1, visibleRuns().length - 1);
+      state.selected = visibleRuns()[state.wizard]?.id;
+      render();
+      showToast(action === "save-next" ? "Review saved. Next run." : "Skipped. Next run.");
+      return;
+    }
+    if (action === "delete-run") {
+      state.deleted.add(target.dataset.run);
+      state.selected = visibleRuns()[0]?.id || RUNS[0].id;
+      showToast("Run deleted. Trace, content, feedback and review removed.");
+      render();
+      return;
+    }
+    if (action === "delete-all") {
+      state.deleted = new Set(RUNS.map((run) => run.id));
+      showToast("All traces deleted. (Prototype: refresh to restore.)");
+      render();
+      return;
+    }
+    if (action === "export") { showToast("Export not built in this prototype. #204 will own the file."); return; }
+    if (action === "refresh") { showToast("Refreshed."); return; }
+    if (action === "defaults") { state.content = false; showToast("Restored the environment defaults."); render(); return; }
+  });
+
+  document.addEventListener("change", (event) => {
+    if (event.target.id === "contentToggle") {
+      state.content = event.target.checked;
+      showToast(state.content ? "Redacted text will be stored for new runs." : "Text capture off.");
+      return;
+    }
+    if (event.target.dataset.review) {
+      const runId = event.target.dataset.run;
+      state.drafts[runId] = state.drafts[runId] || {};
+      state.drafts[runId][event.target.dataset.review] = event.target.value;
+    }
+  });
+
+  captureSwitch.addEventListener("click", () => {
+    state.capture = !state.capture;
+    if (!state.capture) state.content = false;
+    render();
+  });
+
+  document.getElementById("prevVariant").addEventListener("click", () => cycleVariant(-1));
+  document.getElementById("nextVariant").addEventListener("click", () => cycleVariant(1));
+  document.getElementById("notesBtn").addEventListener("click", () => notesDialog.showModal());
+  document.getElementById("notesClose").addEventListener("click", () => notesDialog.close());
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) return;
+    event.preventDefault();
+    cycleVariant(event.key === "ArrowRight" ? 1 : -1);
+  });
+
+  render();
+</script>
+</body>
+</html>
