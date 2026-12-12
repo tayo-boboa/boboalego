@@ -205,7 +205,8 @@ def test_coach_pin_login_sets_http_only_cookie(tmp_path: Path) -> None:
 
     assert rejected.status_code == 401
     assert accepted.status_code == 200
-    assert accepted.json() == {"account": "coach"}
+    assert accepted.json()["account"] == "coach"
+    assert accepted.json()["expires_in"] == 7200
     _assert_secure_cookie(accepted.headers["set-cookie"])
 
 
