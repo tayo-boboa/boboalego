@@ -21,6 +21,16 @@ Every answer can end with **“Did this help?”** and two buttons: **Helped me*
 
 Traces stay on this laptop for 30 days, then age out. Turning capture off does not delete anything.
 
+## Your codes
+
+The coach PIN starts as **`coach-me`** and the team code starts as **`change-me`**. Change both before a club session:
+
+1. Same coach panel → **Sign-in codes**.
+2. Enter the **current coach PIN**, then a new team code and/or new coach PIN.
+3. **Change codes**.
+
+Changing the team code signs out every child; they must enter the new code. Changing the coach PIN signs out other coach browsers and keeps this one signed in. There is no self-service reset for children — only you can change these codes.
+
 ## What to review
 
 Open **Open evaluation** from the same panel. Ten minutes is enough.
