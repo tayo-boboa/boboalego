@@ -14,9 +14,12 @@ from bioglow.api.deps import (
     get_principal,
     get_project_store,
     get_session_token,
+    get_settings,
     require_member,
 )
 from bioglow.api.errors import ApiError
+from bioglow.api.rate_limit import check_anon_rate
+from bioglow.config import Settings
 from bioglow.media.memory import ProjectStore
 
 router = APIRouter(prefix="/api", tags=["kid"])
@@ -94,6 +97,37 @@ def enter(
         raise ApiError(500, "INTERNAL", "Could not start the team session.")
     _set_session_cookie(request, response, token)
     return _public(principal, store, include_avatars=True)
+
+
+@router.post("/visitor")
+def start_visitor(
+    payload: VisitorRequest,
+    request: Request,
+    response: Response,
+    store: Annotated[KidStore, Depends(get_kid_store)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, Any]:
+    """Start a guest session without the team code.
+
+    Visitors can open session boards, games, and builds. Avatars, profiles,
+    projects, and coach surfaces stay behind the team code and PIN.
+    """
+    client_key = request.client.host if request.client else "unknown"
+    check_anon_rate(client_key)
+    team = store.team_by_name(settings.team_name) or store.first_team()
+    if team is None:
+        raise ApiError(
+            409, "NOT_READY", "The team is not set up yet."
+        )
+    store.prune_expired_sessions()
+    token = store.create_visitor_session(team.id, payload.mode)
+    principal = store.principal_for_token(token)
+    if principal is None:
+        raise ApiError(
+            500, "INTERNAL", "Could not start the visitor session."
+        )
+    _set_session_cookie(request, response, token)
+    return _public(principal, store)
 
 
 @router.post("/select-member")

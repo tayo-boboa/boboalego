@@ -302,6 +302,36 @@ class KidStore:
             active=bool(row["active"]),
         )
 
+    def team_by_name(self, name: str) -> Team | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM teams WHERE name = ?", (name,)
+            ).fetchone()
+        return (
+            None
+            if row is None
+            else Team(id=str(row["id"]), name=str(row["name"]))
+        )
+
+    def first_team(self) -> Team | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM teams ORDER BY created_at LIMIT 1"
+            ).fetchone()
+        return (
+            None
+            if row is None
+            else Team(id=str(row["id"]), name=str(row["name"]))
+        )
+
+    def prune_expired_sessions(self) -> int:
+        now = datetime.now(UTC).isoformat()
+        with self._connect() as connection:
+            cursor = connection.execute(
+                "DELETE FROM kid_sessions WHERE expires_at <= ?", (now,)
+            )
+            return int(cursor.rowcount or 0)
+
     def team_for_code(self, code: str) -> Team | None:
         with self._connect() as connection:
             rows = connection.execute("SELECT * FROM teams").fetchall()

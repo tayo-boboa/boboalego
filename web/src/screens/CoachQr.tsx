@@ -78,8 +78,8 @@ export default function CoachQr({ onClose }: CoachQrProps) {
           <p className="eyebrow">Coach</p>
           <h1>Share this app</h1>
           <p className="coach-sub">
-            Open the address on a room device. Children still need the team
-            code; coaches still need the PIN.
+            Open the address on a room device. Members need the team code;
+            guests can join without one; coaches still need the PIN.
           </p>
         </div>
         <div className="coach-head__actions">
@@ -171,8 +171,10 @@ export default function CoachQr({ onClose }: CoachQrProps) {
             networks should warn and be avoided.
           </li>
           <li>
-            A tunnel exposes the app to the internet. Rotate the team code after
-            sharing it, and turn the tunnel off when the session ends.
+            A tunnel exposes the app to the internet, including guest mode. It
+            does not expose avatars, profiles, or projects, but anyone with the
+            URL can browse sessions and builds. Turn it off when the session
+            ends and rotate the team code if it was shared.
           </li>
           <li>
             Rate limits and no-index headers are always on; they are not a

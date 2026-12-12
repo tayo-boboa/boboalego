@@ -177,7 +177,7 @@ The harness is implemented and the gate is currently **red**: golden and safety 
 
 `.\scripts\serve.ps1` binds `0.0.0.0:8000` for room devices and prints the LAN addresses plus the one-time Windows Firewall rule (private networks only). Coach → **Share** shows those addresses and a locally generated QR code. `.\scripts\tunnel.ps1` wraps ngrok for testing; pass `-Domain <reserved>.ngrok-free.dev` for a stable address, otherwise regenerate the QR after each restart. Tunnel port must be 8000, matching `serve.ps1`. To close the terminal while it keeps serving, use `start-background.ps1` and stop it with `stop-background.ps1`; logs land in `data/status/`.
 
-Security headers (no-index, no-frame, CSP, HSTS through a trusted proxy), 30 questions/minute per kid session, coach PIN lockout, and idle logout (15 minutes; 2 hours for visitors) are always on. The full runbook is [`docs/ops/remote-access.md`](docs/ops/remote-access.md).
+Security headers (no-index, no-frame, CSP, HSTS through a trusted proxy), 30 questions/minute per kid session, coach PIN lockout, and idle logout (15 minutes; 2 hours for visitors) are always on. Guests join without a code and see sessions, games, and builds only; member data and coach pages stay gated. The full runbook is [`docs/ops/remote-access.md`](docs/ops/remote-access.md).
 
 ## Repository layout
 

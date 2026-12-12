@@ -87,9 +87,10 @@ Rotate the team code after sharing a tunnel URL (coach panel → **Sign-in codes
 - **Proxy awareness**: `serve.ps1` runs uvicorn with `--proxy-headers --forwarded-allow-ips=127.0.0.1`, so `X-Forwarded-Proto: https` from ngrok produces HTTPS cookies and HSTS.
 - **Rate limits**: 30 questions per minute per kid session; five wrong coach PINs lock sign-in for about a minute.
 - **Idle logout**: 15 minutes without real user input for members, pending sessions, and coaches; 2 hours for visitors.
+- **Guest entry**: visitors join without a code and can open session boards, games, and builds. Avatars, profiles, projects, and every coach surface stay behind the team code and PIN. Guest creation is limited to 10 per minute per client.
 - **No-store** on the HTML shell and every `/api/` response.
 
-A tunnel does not weaken the team code or coach PIN; it only widens who can reach the login screen.
+A tunnel does not weaken the team code or coach PIN, but it does publish guest mode: anyone with the URL can browse sessions and builds without a code, while member data stays gated. Stop the tunnel after testing.
 
 ## Manual acceptance
 

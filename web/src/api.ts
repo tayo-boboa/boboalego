@@ -122,6 +122,15 @@ export async function selectMember(memberId: string): Promise<Session> {
   })
 }
 
+export async function startVisitor(
+  mode: Mode = 'builder',
+): Promise<Session> {
+  return request<Session>('/api/visitor', {
+    method: 'POST',
+    body: JSON.stringify({ mode }),
+  })
+}
+
 export async function enterVisitorFromPending(
   mode: Mode = 'builder',
 ): Promise<Session> {

@@ -9,6 +9,7 @@ import {
   resetAssistanceTrace,
   saveAssistanceTrace,
   saveCoachCredentials,
+  startVisitor,
   type AssistanceTraceState,
   type CoachCredentials,
   type Session,
@@ -109,6 +110,19 @@ export default function Entry({
       : healthState === 'offline'
         ? 'Offline mode'
         : 'Checking API'
+
+  async function submitVisitor() {
+    setError(null)
+    setBusy('visitor')
+    try {
+      const session = await startVisitor('builder')
+      onSession(session)
+    } catch (caught) {
+      setError(errorMessage(caught))
+    } finally {
+      setBusy(null)
+    }
+  }
 
   async function submit(visitor: boolean) {
     const code = teamCode.trim()
@@ -327,13 +341,13 @@ export default function Entry({
             className="button button--visitor button--wide"
             type="button"
             disabled={busy !== null}
-            onClick={() => void submit(true)}
+            onClick={() => void submitVisitor()}
           >
             {busy === 'visitor' ? 'Opening visitor mode…' : 'Visit as a guest'}
           </button>
           <p className="visitor-note">
-            Visitor mode opens session boards, games, and builds. Avatars,
-            profiles, and saved projects stay with the team.
+            No code needed. Visitor mode opens session boards, games, and
+            builds. Avatars, profiles, and saved projects stay with the team.
           </p>
 
           <div className={`entry-status entry-status--${healthState}`}>
