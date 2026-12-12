@@ -4,6 +4,7 @@ import Ask from './screens/Ask'
 import AvatarPicker from './screens/AvatarPicker'
 import BuildBoard from './screens/BuildBoard'
 import BuildLibrary from './screens/BuildLibrary'
+import CoachEvaluation from './screens/CoachEvaluation'
 import Entry from './screens/Entry'
 import FooterDancer from './components/FooterDancer'
 import GameLab from './screens/GameLab'
@@ -43,6 +44,7 @@ type View =
   | 'gameLab'
   | 'buildLibrary'
   | 'ask'
+  | 'coach'
 type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
@@ -188,7 +190,15 @@ function App() {
       ) : null}
 
       {view === 'entry' ? (
-        <Entry healthState={healthState} onSession={acceptSession} />
+        <Entry
+          healthState={healthState}
+          onSession={acceptSession}
+          onOpenCoach={() => setView('coach')}
+        />
+      ) : null}
+
+      {view === 'coach' ? (
+        <CoachEvaluation onClose={() => setView('entry')} />
       ) : null}
 
       {view === 'avatars' && session ? (

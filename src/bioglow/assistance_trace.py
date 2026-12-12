@@ -118,6 +118,21 @@ CREATE TABLE IF NOT EXISTS assistance_feedback (
   PRIMARY KEY (run_id, source)
 );
 
+CREATE TABLE IF NOT EXISTS run_reviews (
+  run_id TEXT NOT NULL
+    REFERENCES assistance_runs(run_id) ON DELETE CASCADE,
+  reviewer_kind TEXT NOT NULL,
+  rubric_version INTEGER NOT NULL,
+  accuracy INTEGER,
+  relevancy INTEGER,
+  reason TEXT,
+  judge_model TEXT,
+  judge_manifest TEXT,
+  created_at_ms INTEGER NOT NULL,
+  updated_at_ms INTEGER NOT NULL,
+  PRIMARY KEY (run_id, reviewer_kind)
+);
+
 CREATE INDEX IF NOT EXISTS idx_assistance_runs_created
   ON assistance_runs(created_at_ms);
 CREATE INDEX IF NOT EXISTS idx_assistance_runs_harness
@@ -276,6 +291,43 @@ def content_version(data_dir: str) -> str:
     if not parts:
         return "unknown"
     return sha256_hex(canonical_json(parts).encode("utf-8"))
+
+
+_LOW_CONFIDENCE_HARNESSES = frozenset({"ask", "project-recall"})
+_FALLBACK_FLAGS = frozenset(
+    {"provider_error", "timeout", "validation_failed"}
+)
+
+
+def initial_review_state(
+    entry: HarnessEntry,
+    *,
+    run_id: str,
+    status: str,
+    generation_mode: str,
+    fallback_reason: str | None,
+    confidence: float | None,
+    citations: list[str] | tuple[str, ...],
+) -> str:
+    """Apply the ADR-0023 queue rules at insert time."""
+    if status == "refused":
+        return "none"
+    if status == "error":
+        return "queued"
+    if fallback_reason in _FALLBACK_FLAGS:
+        return "queued"
+    if (
+        confidence is not None
+        and entry.harness_id in _LOW_CONFIDENCE_HARNESSES
+        and confidence < 0.45
+    ):
+        return "queued"
+    if generation_mode == "auto" and not citations:
+        return "queued"
+    # Deterministic ~10% control sample of otherwise unflagged answers.
+    if status == "answered" and run_id and ord(run_id[-1]) % 10 == 0:
+        return "queued"
+    return "none"
 
 
 def _override_snapshot() -> dict[str, str]:
@@ -609,6 +661,14 @@ class AssistanceRuntime:
                     "created_at_ms=excluded.created_at_ms",
                     (run_id, source, value, int(time.time() * 1000)),
                 )
+                if value == 0:
+                    connection.execute(
+                        "UPDATE assistance_runs SET review_state = 'queued' "
+                        "WHERE run_id = ? AND "
+                        "COALESCE(review_state, 'none') IN "
+                        "('none', 'queued')",
+                        (run_id,),
+                    )
                 connection.commit()
                 return "ok"
             finally:
@@ -1115,7 +1175,15 @@ class AssistanceRun:
             "candidate_count": candidate_count,
             "plan_id": plan_id,
             "plan_version": plan_version,
-            "review_state": None,
+            "review_state": initial_review_state(
+                entry,
+                run_id=run_id,
+                status=status,
+                generation_mode=generation_mode,
+                fallback_reason=fallback_reason,
+                confidence=confidence,
+                citations=citations,
+            ),
             "manifest_json": canonical_json(entry.manifest()),
             "attempts_json": canonical_json(attempts),
             "citations_json": canonical_json(list(citations)),

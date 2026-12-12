@@ -10,7 +10,7 @@ from __future__ import annotations
 import hmac
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, Field
 
 from bioglow.api.deps import (
@@ -29,6 +29,20 @@ from bioglow.app_settings import (
     read_capture_state,
 )
 from bioglow.assistance_trace import AssistanceRuntime
+from bioglow.coach_traces import (
+    REASONS,
+    REVIEW_STATES,
+    STATUSES,
+    THUMB_FILTERS,
+    TraceCursorError,
+    TraceFilters,
+    TraceStoreBusy,
+    delete_run,
+    delete_traces,
+    get_trace,
+    list_traces,
+    save_review,
+)
 from bioglow.config import Settings
 
 router = APIRouter(prefix="/api/coach", tags=["coach"])
@@ -167,3 +181,195 @@ def delete_assistance_trace(
         enabled=state.enabled, content_mode=state.content_mode
     )
     return _state_body(state, settings, runtime)
+
+
+class ReviewUpdate(BaseModel):
+    action: Literal["save", "skip"]
+    accuracy: Literal[0, 1, 2] | None = None
+    relevancy: Literal[0, 1, 2] | None = None
+    reason: str | None = Field(default=None, max_length=32)
+
+
+class TraceFiltersBody(BaseModel):
+    harness: str | None = None
+    phase: str | None = None
+    status: str | None = None
+    thumbs: str | None = None
+    review: str | None = None
+    from_ms: int | None = None
+    before_ms: int | None = None
+
+
+class BulkDeleteRequest(BaseModel):
+    scope: Literal["filter", "all"]
+    filters: TraceFiltersBody = Field(default_factory=TraceFiltersBody)
+    confirm: str | None = None
+
+
+def _filters(
+    harness: str | None,
+    phase: str | None,
+    status: str | None,
+    thumbs: str | None,
+    review: str | None,
+    from_ms: int | None,
+    before_ms: int | None,
+) -> TraceFilters:
+    if status is not None and status not in STATUSES:
+        raise ApiError(422, "INVALID_FILTER", "Unknown status filter.")
+    if review is not None and review not in REVIEW_STATES:
+        raise ApiError(422, "INVALID_FILTER", "Unknown review filter.")
+    if thumbs is not None and thumbs not in THUMB_FILTERS:
+        raise ApiError(422, "INVALID_FILTER", "Unknown thumbs filter.")
+    return TraceFilters(
+        harness=harness,
+        phase=phase,
+        status=status,
+        thumbs=thumbs,
+        review=review,
+        from_ms=from_ms,
+        before_ms=before_ms,
+    )
+
+
+def _store_error(error: Exception) -> ApiError:
+    if isinstance(error, TraceStoreBusy):
+        return ApiError(
+            503,
+            "TRACE_STORE_BUSY",
+            "The trace store is busy. Try again in a moment.",
+        )
+    if isinstance(error, TraceCursorError):
+        return ApiError(
+            422, "INVALID_CURSOR", "That page link is not valid."
+        )
+    return ApiError(500, "TRACE_STORE_ERROR", "The trace store failed.")
+
+
+@router.get("/traces")
+def get_traces(
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    harness: str | None = None,
+    phase: str | None = None,
+    status: str | None = None,
+    thumbs: str | None = None,
+    review: str | None = None,
+    from_ms: int | None = Query(default=None),
+    before_ms: int | None = Query(default=None),
+    cursor: str | None = None,
+    view: Literal["queue", "all"] = "queue",
+) -> dict[str, object]:
+    filters = _filters(
+        harness, phase, status, thumbs, review, from_ms, before_ms
+    )
+    try:
+        return list_traces(
+            settings.data_dir / "assistance-traces.sqlite3",
+            filters,
+            retention_days=settings.chat_retention_days,
+            queue=view == "queue",
+            cursor=cursor,
+        )
+    except (TraceStoreBusy, TraceCursorError) as error:
+        raise _store_error(error) from error
+
+
+@router.get("/traces/{request_id}")
+def get_trace_detail(
+    request_id: str,
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, object]:
+    try:
+        run = get_trace(
+            settings.data_dir / "assistance-traces.sqlite3", request_id
+        )
+    except TraceStoreBusy as error:
+        raise _store_error(error) from error
+    if run is None:
+        raise ApiError(404, "NOT_FOUND", "That run is not available.")
+    return run
+
+
+@router.put("/traces/{request_id}/review")
+def put_review(
+    request_id: str,
+    payload: ReviewUpdate,
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, object]:
+    if payload.reason is not None and payload.reason not in REASONS:
+        raise ApiError(422, "INVALID_REASON", "Unknown reason tag.")
+    if payload.action == "skip" and payload.reason is None:
+        raise ApiError(
+            422, "REASON_REQUIRED", "Pick a reason before skipping."
+        )
+    try:
+        result = save_review(
+            settings.data_dir / "assistance-traces.sqlite3",
+            request_id,
+            action=payload.action,
+            accuracy=payload.accuracy,
+            relevancy=payload.relevancy,
+            reason=payload.reason,
+        )
+    except TraceStoreBusy as error:
+        raise _store_error(error) from error
+    if result is None:
+        raise ApiError(
+            409,
+            "RUN_GONE",
+            "That run was removed by retention or another coach.",
+        )
+    return result
+
+
+@router.delete("/traces/{request_id}")
+def delete_trace(
+    request_id: str,
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, object]:
+    try:
+        counts = delete_run(
+            settings.data_dir / "assistance-traces.sqlite3", request_id
+        )
+    except TraceStoreBusy as error:
+        raise _store_error(error) from error
+    if counts is None:
+        raise ApiError(404, "NOT_FOUND", "That run is not available.")
+    return {"deleted": counts}
+
+
+@router.post("/traces/delete")
+def delete_trace_bulk(
+    payload: BulkDeleteRequest,
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, object]:
+    if payload.scope == "all" and payload.confirm != "DELETE":
+        raise ApiError(
+            422,
+            "CONFIRM_REQUIRED",
+            "Type DELETE to remove every trace.",
+        )
+    filters = _filters(
+        payload.filters.harness,
+        payload.filters.phase,
+        payload.filters.status,
+        payload.filters.thumbs,
+        payload.filters.review,
+        payload.filters.from_ms,
+        payload.filters.before_ms,
+    )
+    try:
+        counts = delete_traces(
+            settings.data_dir / "assistance-traces.sqlite3",
+            filters,
+            retention_days=settings.chat_retention_days,
+            scope=payload.scope,
+        )
+    except TraceStoreBusy as error:
+        raise _store_error(error) from error
+    return {"deleted": counts}

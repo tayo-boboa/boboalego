@@ -15,6 +15,7 @@ type HealthState = 'loading' | 'online' | 'offline'
 type EntryProps = {
   healthState: HealthState
   onSession: (session: Session) => void
+  onOpenCoach?: () => void
 }
 
 function errorMessage(error: unknown): string {
@@ -24,7 +25,11 @@ function errorMessage(error: unknown): string {
   return 'The app could not reach the server. Ask your coach.'
 }
 
-export default function Entry({ healthState, onSession }: EntryProps) {
+export default function Entry({
+  healthState,
+  onSession,
+  onOpenCoach,
+}: EntryProps) {
   const [teamCode, setTeamCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState<'member' | 'visitor' | null>(null)
@@ -390,6 +395,15 @@ export default function Entry({ healthState, onSession }: EntryProps) {
                   >
                     Use defaults
                   </button>
+                  {onOpenCoach ? (
+                    <button
+                      className="button button--quiet"
+                      type="button"
+                      onClick={onOpenCoach}
+                    >
+                      Open evaluation →
+                    </button>
+                  ) : null}
                 </div>
               </div>
             ) : (

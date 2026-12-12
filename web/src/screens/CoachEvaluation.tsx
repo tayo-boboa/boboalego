@@ -1,0 +1,778 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  ApiRequestError,
+  deleteCoachTrace,
+  deleteCoachTraces,
+  getCoachTrace,
+  getCoachTraces,
+  saveCoachReview,
+  type CoachRun,
+  type CoachTraceDetail,
+  type CoachTraceFilters,
+  type CoachTraceList,
+} from '../api'
+
+type Tab = 'queue' | 'all'
+
+type CoachEvaluationProps = {
+  onClose: () => void
+}
+
+const HARNESSES: { value: string; label: string }[] = [
+  { value: 'slide-helper', label: 'Slide helper' },
+  { value: 'build-helper', label: 'Build helper' },
+  { value: 'ask', label: 'Ask' },
+  { value: 'project-recall', label: 'Project recall' },
+  { value: 'game-lab', label: 'Game Lab' },
+]
+
+const REASONS = [
+  'grounding',
+  'citation',
+  'scope',
+  'tone',
+  'verbosity',
+  'stale-content',
+  'other',
+]
+
+function when(ms: number): string {
+  return new Date(ms).toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+function harnessLabel(run: CoachRun): string {
+  return `${run.harness_id} · ${run.harness_phase}`
+}
+
+function reviewLabel(run: CoachRun): string {
+  const state = run.review_state ?? 'none'
+  if (state === 'queued') return 'Queued'
+  if (state === 'reviewed') return 'Reviewed'
+  if (state === 'skipped') return 'Skipped'
+  return 'Not queued'
+}
+
+function errorMessage(error: unknown): string {
+  if (error instanceof ApiRequestError) {
+    return error.message
+  }
+  return 'The evaluation workspace could not load. Try again.'
+}
+
+export default function CoachEvaluation({
+  onClose,
+}: CoachEvaluationProps) {
+  const [tab, setTab] = useState<Tab>('queue')
+  const [filters, setFilters] = useState<CoachTraceFilters>({})
+  const [list, setList] = useState<CoachTraceList | null>(null)
+  const [cursor, setCursor] = useState<string | null>(null)
+  const [detail, setDetail] = useState<CoachTraceDetail | null>(null)
+  const [selected, setSelected] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [showLater, setShowLater] = useState(false)
+  const [reviewDraft, setReviewDraft] = useState<{
+    accuracy: number | null
+    relevancy: number | null
+    reason: string | null
+  }>({ accuracy: null, relevancy: null, reason: null })
+  const [confirmDelete, setConfirmDelete] = useState<
+    | { kind: 'run'; runId: string }
+    | { kind: 'filter' }
+    | { kind: 'all' }
+    | null
+  >(null)
+  const [confirmText, setConfirmText] = useState('')
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  const load = useCallback(
+    async (nextCursor: string | null = null) => {
+      setLoading(true)
+      setError(null)
+      try {
+        const body = await getCoachTraces({
+          view: tab,
+          filters,
+          cursor: nextCursor,
+        })
+        setList(body)
+        setCursor(nextCursor)
+        if (!nextCursor) {
+          const first = body.runs[0]?.run_id ?? null
+          if (!first) {
+            setSelected(null)
+            setDetail(null)
+          } else if (!body.runs.some((run) => run.run_id === selected)) {
+            setSelected(first)
+          }
+        }
+      } catch (caught) {
+        setError(errorMessage(caught))
+      } finally {
+        setLoading(false)
+      }
+    },
+    [filters, selected, tab],
+  )
+
+  useEffect(() => {
+    void load(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, filters])
+
+  useEffect(() => {
+    if (!selected) {
+      setDetail(null)
+      return
+    }
+    let cancelled = false
+    getCoachTrace(selected)
+      .then((body) => {
+        if (cancelled) return
+        setDetail(body)
+        const coach = body.reviews.find(
+          (review) => review.reviewer_kind === 'coach',
+        )
+        setReviewDraft({
+          accuracy: coach?.accuracy ?? null,
+          relevancy: coach?.relevancy ?? null,
+          reason: coach?.reason ?? null,
+        })
+      })
+      .catch((caught) => {
+        if (!cancelled) setError(errorMessage(caught))
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [selected])
+
+  function openConfirm(
+    kind: 'run' | 'filter' | 'all',
+    runId?: string,
+  ) {
+    setConfirmText('')
+    setConfirmDelete(kind === 'run' ? { kind, runId: runId ?? '' } : { kind })
+    setShowLater(true)
+  }
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (showLater && !dialog.open) {
+      dialog.showModal()
+    }
+    if (!showLater && dialog.open) {
+      dialog.close()
+    }
+  }, [showLater])
+
+  async function confirmDeleteNow() {
+    if (!confirmDelete) return
+    setBusy(true)
+    setError(null)
+    try {
+      if (confirmDelete.kind === 'run') {
+        const body = await deleteCoachTrace(confirmDelete.runId)
+        setNotice(
+          `Deleted ${body.deleted.runs} run, ${body.deleted.feedback} votes, ${body.deleted.reviews} reviews.`,
+        )
+      } else {
+        const body = await deleteCoachTraces({
+          scope: confirmDelete.kind === 'all' ? 'all' : 'filter',
+          filters: confirmDelete.kind === 'filter' ? filters : undefined,
+          confirm: confirmDelete.kind === 'all' ? confirmText : undefined,
+        })
+        setNotice(
+          `Deleted ${body.deleted.runs} runs, ${body.deleted.feedback} votes, ${body.deleted.reviews} reviews.`,
+        )
+      }
+      setSelected(null)
+      setDetail(null)
+      setShowLater(false)
+      await load(null)
+    } catch (caught) {
+      setError(errorMessage(caught))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function saveReview(action: 'save' | 'skip') {
+    if (!selected) return
+    if (action === 'skip' && !reviewDraft.reason) {
+      setError('Pick a reason before skipping.')
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      const body = await saveCoachReview(selected, {
+        action,
+        accuracy: action === 'save' ? reviewDraft.accuracy : null,
+        relevancy: action === 'save' ? reviewDraft.relevancy : null,
+        reason: reviewDraft.reason,
+      })
+      setNotice(
+        body.review_state === 'reviewed'
+          ? 'Review saved.'
+          : 'Run skipped and still available in All runs.',
+      )
+      const refreshed = await getCoachTrace(selected)
+      setDetail(refreshed)
+      await load(cursor)
+    } catch (caught) {
+      setError(errorMessage(caught))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function nextInQueue() {
+    if (!list) return
+    const index = list.runs.findIndex((run) => run.run_id === selected)
+    const next = list.runs[index + 1]
+    if (next) {
+      setSelected(next.run_id)
+    } else {
+      setNotice('End of this page. Load more or refresh.')
+    }
+  }
+
+  function setFilter(key: keyof CoachTraceFilters, value: string) {
+    setFilters((current) => ({
+      ...current,
+      [key]: value || undefined,
+    }))
+  }
+
+  const summary = list?.summary
+  const runs = list?.runs ?? []
+
+  return (
+    <main className="site-width coach-main">
+      <div className="coach-head">
+        <div>
+          <p className="eyebrow">Coach</p>
+          <h1>Evaluation workspace</h1>
+          <p className="coach-sub">
+            Runs are local to this laptop. Retention applies to every query.
+          </p>
+        </div>
+        <div className="coach-head__actions">
+          <button className="button button--quiet" type="button" onClick={onClose}>
+            Back to entry
+          </button>
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={() => void load(cursor)}
+            disabled={loading}
+          >
+            Refresh
+          </button>
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={() => openConfirm('all')}
+          >
+            Delete all traces…
+          </button>
+        </div>
+      </div>
+
+      <div className="coach-tabs" role="tablist" aria-label="Trace views">
+        <button
+          role="tab"
+          type="button"
+          aria-selected={tab === 'queue'}
+          className={tab === 'queue' ? 'is-active' : ''}
+          onClick={() => setTab('queue')}
+        >
+          Review queue
+          {list ? <span className="coach-count">{list.queue_depth}</span> : null}
+        </button>
+        <button
+          role="tab"
+          type="button"
+          aria-selected={tab === 'all'}
+          className={tab === 'all' ? 'is-active' : ''}
+          onClick={() => setTab('all')}
+        >
+          All runs
+        </button>
+        <span className="coach-cap">
+          {list
+            ? `${list.weekly_cap.reviewed}/${list.weekly_cap.limit} reviews this week`
+            : ''}
+        </span>
+      </div>
+
+      <div className="coach-filters">
+        <label>
+          Harness
+          <select
+            value={filters.harness ?? ''}
+            onChange={(event) => setFilter('harness', event.target.value)}
+          >
+            <option value="">All harnesses</option>
+            {HARNESSES.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Status
+          <select
+            value={filters.status ?? ''}
+            onChange={(event) => setFilter('status', event.target.value)}
+          >
+            <option value="">All statuses</option>
+            <option value="answered">Answered</option>
+            <option value="candidates">Candidates</option>
+            <option value="refused">Refused</option>
+            <option value="error">Error</option>
+          </select>
+        </label>
+        <label>
+          Thumbs
+          <select
+            value={filters.thumbs ?? ''}
+            onChange={(event) => setFilter('thumbs', event.target.value)}
+          >
+            <option value="">All thumbs</option>
+            <option value="up">Up</option>
+            <option value="down">Down</option>
+            <option value="none">No vote</option>
+          </select>
+        </label>
+        <label>
+          Review
+          <select
+            value={filters.review ?? ''}
+            onChange={(event) => setFilter('review', event.target.value)}
+          >
+            <option value="">All reviews</option>
+            <option value="queued">Queued</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="skipped">Skipped</option>
+            <option value="none">Not queued</option>
+          </select>
+        </label>
+        {tab === 'all' ? (
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={() => openConfirm('filter')}
+          >
+            Delete filtered…
+          </button>
+        ) : null}
+      </div>
+
+      {summary ? (
+        <dl className="coach-summary" aria-label="Summary for the current filter">
+          <div>
+            <dt>Runs</dt>
+            <dd>{summary.runs}</dd>
+          </div>
+          <div>
+            <dt>p50</dt>
+            <dd>{summary.latency_ms.p50 ?? '—'} ms</dd>
+          </div>
+          <div>
+            <dt>p95</dt>
+            <dd>{summary.latency_ms.p95 ?? '—'} ms</dd>
+          </div>
+          <div>
+            <dt>p99</dt>
+            <dd>{summary.latency_ms.p99 ?? '—'} ms</dd>
+          </div>
+          <div>
+            <dt>Errors</dt>
+            <dd>{summary.errors}</dd>
+          </div>
+          <div>
+            <dt>Fallbacks</dt>
+            <dd>{summary.fallbacks}</dd>
+          </div>
+          <div>
+            <dt>Up / down</dt>
+            <dd>
+              {summary.thumbs_up} / {summary.thumbs_down}
+            </dd>
+          </div>
+        </dl>
+      ) : null}
+
+      {error ? (
+        <p className="error-banner" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <p className="sr-only" role="status" aria-live="polite">
+        {notice}
+      </p>
+      {notice ? <p className="success-banner">{notice}</p> : null}
+
+      <div className="coach-split">
+        <section aria-label={tab === 'queue' ? 'Review queue' : 'All runs'}>
+          {loading ? <p className="coach-empty">Loading runs…</p> : null}
+          {!loading && runs.length === 0 ? (
+            <p className="coach-empty">
+              Nothing matches this filter. {tab === 'queue'
+                ? 'New flagged runs show up here after the next assistance call.'
+                : ''}
+            </p>
+          ) : null}
+
+          {tab === 'queue' ? (
+            <div className="coach-queue">
+              {runs.map((run) => (
+                <button
+                  key={run.run_id}
+                  type="button"
+                  className="queue-card"
+                  data-selected={run.run_id === selected}
+                  onClick={() => setSelected(run.run_id)}
+                >
+                  <span className="queue-card__top">
+                    <span className={`coach-chip coach-chip--${run.status}`}>
+                      {run.status}
+                    </span>
+                    {run.thumb ? (
+                      <span className={`coach-chip coach-chip--${run.thumb}`}>
+                        {run.thumb === 'up' ? 'Up' : 'Down'}
+                      </span>
+                    ) : null}
+                    {run.fallback_reason ? (
+                      <span className="coach-chip coach-chip--queued">
+                        {run.fallback_reason}
+                      </span>
+                    ) : null}
+                  </span>
+                  <strong>{harnessLabel(run)}</strong>
+                  <span className="queue-card__meta">
+                    {when(run.created_at_ms)} · {run.latency_ms} ms ·{' '}
+                    {reviewLabel(run)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="coach-table-wrap">
+              <table>
+                <caption>All runs, newest first</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">When</th>
+                    <th scope="col">Harness</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Thumb</th>
+                    <th scope="col">Latency</th>
+                    <th scope="col">Review</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {runs.map((run) => (
+                    <tr
+                      key={run.run_id}
+                      data-selected={run.run_id === selected}
+                    >
+                      <td>
+                        <button
+                          type="button"
+                          className="coach-row-button"
+                          onClick={() => setSelected(run.run_id)}
+                        >
+                          {when(run.created_at_ms)}
+                        </button>
+                      </td>
+                      <td>{harnessLabel(run)}</td>
+                      <td>{run.status}</td>
+                      <td>{run.thumb ?? '—'}</td>
+                      <td>{run.latency_ms} ms</td>
+                      <td>{reviewLabel(run)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {list?.next_cursor ? (
+            <button
+              className="button button--quiet coach-more"
+              type="button"
+              onClick={() => void load(list.next_cursor)}
+              disabled={loading}
+            >
+              Load next page
+            </button>
+          ) : null}
+        </section>
+
+        <section className="coach-detail" aria-label="Run detail">
+          {detail ? (
+            <>
+              <div className="coach-detail__head">
+                <div>
+                  <p className="eyebrow">{harnessLabel(detail)}</p>
+                  <h2>{detail.status}</h2>
+                  <p className="coach-mono">{detail.run_id}</p>
+                </div>
+                <button
+                  className="button button--danger"
+                  type="button"
+                  onClick={() => openConfirm('run', detail.run_id)}
+                >
+                  Delete this run…
+                </button>
+              </div>
+
+              <dl className="coach-facts">
+                <div>
+                  <dt>When</dt>
+                  <dd>{when(detail.created_at_ms)}</dd>
+                </div>
+                <div>
+                  <dt>Version</dt>
+                  <dd className="coach-mono">{detail.harness_version}</dd>
+                </div>
+                <div>
+                  <dt>Code</dt>
+                  <dd className="coach-mono">{detail.code_revision}</dd>
+                </div>
+                <div>
+                  <dt>Content</dt>
+                  <dd className="coach-mono">{detail.content_version}</dd>
+                </div>
+                <div>
+                  <dt>Latency</dt>
+                  <dd>{detail.latency_ms} ms</dd>
+                </div>
+                <div>
+                  <dt>Fallback</dt>
+                  <dd>{detail.fallback_reason ?? 'none'}</dd>
+                </div>
+                <div>
+                  <dt>Provider</dt>
+                  <dd>{detail.provider ?? 'deterministic'}</dd>
+                </div>
+                <div>
+                  <dt>Model</dt>
+                  <dd>{detail.model ?? '—'}</dd>
+                </div>
+                <div>
+                  <dt>Audience</dt>
+                  <dd>
+                    {detail.audience ?? '—'} · {detail.age_mode ?? '—'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Plan</dt>
+                  <dd>
+                    {detail.plan_id
+                      ? `${detail.plan_id} v${detail.plan_version ?? '?'}`
+                      : '—'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Child thumb</dt>
+                  <dd>
+                    {detail.feedback.length
+                      ? detail.feedback[0].value
+                      : 'No vote'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Safety</dt>
+                  <dd>{detail.safety_category ?? 'none'}</dd>
+                </div>
+              </dl>
+
+              <div className="coach-preview">
+                <h3>Redacted preview</h3>
+                {detail.content ? (
+                  <>
+                    <p className="coach-preview__label">Input</p>
+                    <p>{detail.content.input ?? '—'}</p>
+                    <p className="coach-preview__label">Output</p>
+                    <p>{detail.content.output ?? '—'}</p>
+                  </>
+                ) : (
+                  <p>
+                    Text not captured. Only lengths and hashes are stored.
+                  </p>
+                )}
+              </div>
+
+              <form
+                className="coach-review"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  void saveReview('save')
+                }}
+              >
+                <h3>Review</h3>
+                <div className="coach-review__row">
+                  <label>
+                    Accuracy
+                    <select
+                      value={reviewDraft.accuracy ?? ''}
+                      onChange={(event) =>
+                        setReviewDraft((current) => ({
+                          ...current,
+                          accuracy:
+                            event.target.value === ''
+                              ? null
+                              : Number(event.target.value),
+                        }))
+                      }
+                    >
+                      <option value="">—</option>
+                      <option value="2">2 · correct and grounded</option>
+                      <option value="1">1 · partial or uncited</option>
+                      <option value="0">0 · wrong or unsafe</option>
+                    </select>
+                  </label>
+                  <label>
+                    Relevancy
+                    <select
+                      value={reviewDraft.relevancy ?? ''}
+                      onChange={(event) =>
+                        setReviewDraft((current) => ({
+                          ...current,
+                          relevancy:
+                            event.target.value === ''
+                              ? null
+                              : Number(event.target.value),
+                        }))
+                      }
+                    >
+                      <option value="">—</option>
+                      <option value="2">2 · answers the question</option>
+                      <option value="1">1 · partial or drifting</option>
+                      <option value="0">0 · different question</option>
+                    </select>
+                  </label>
+                  <label>
+                    Reason
+                    <select
+                      value={reviewDraft.reason ?? ''}
+                      onChange={(event) =>
+                        setReviewDraft((current) => ({
+                          ...current,
+                          reason: event.target.value || null,
+                        }))
+                      }
+                    >
+                      <option value="">—</option>
+                      {REASONS.map((reason) => (
+                        <option key={reason} value={reason}>
+                          {reason}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="coach-review__actions">
+                  <button
+                    className="button button--primary"
+                    type="submit"
+                    disabled={busy}
+                  >
+                    Save review
+                  </button>
+                  <button
+                    className="button button--quiet"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void saveReview('skip')}
+                  >
+                    Skip
+                  </button>
+                  <button
+                    className="button button--quiet"
+                    type="button"
+                    disabled={busy}
+                    onClick={nextInQueue}
+                  >
+                    Next in queue
+                  </button>
+                </div>
+                {detail.reviews.some((r) => r.reviewer_kind === 'judge') ? (
+                  <p className="coach-judge-note">
+                    A judge pre-filled this run. Confirming writes a coach
+                    label.
+                  </p>
+                ) : null}
+              </form>
+            </>
+          ) : (
+            <p className="coach-empty">
+              Select a run to see its evidence, performance, and review.
+            </p>
+          )}
+        </section>
+      </div>
+
+      <dialog ref={dialogRef} className="coach-dialog">
+        <h2>
+          {confirmDelete?.kind === 'all'
+            ? 'Delete every trace?'
+            : confirmDelete?.kind === 'filter'
+              ? 'Delete filtered runs?'
+              : 'Delete this run?'}
+        </h2>
+        <p>
+          {confirmDelete?.kind === 'all'
+            ? 'This removes all runs, votes, and reviews. It cannot be undone.'
+            : confirmDelete?.kind === 'filter'
+              ? `This removes ${summary?.runs ?? 0} runs that match the current filter, with their votes and reviews. It cannot be undone.`
+              : 'This removes the run, its votes, and its reviews. It cannot be undone.'}
+        </p>
+        {confirmDelete?.kind === 'all' ? (
+          <label className="field">
+            <span>Type DELETE to confirm</span>
+            <input
+              className="input"
+              value={confirmText}
+              onChange={(event) => setConfirmText(event.target.value)}
+              autoComplete="off"
+            />
+          </label>
+        ) : null}
+        <div className="coach-review__actions">
+          <button
+            className="button button--danger"
+            type="button"
+            disabled={
+              busy ||
+              (confirmDelete?.kind === 'all' && confirmText !== 'DELETE')
+            }
+            onClick={() => void confirmDeleteNow()}
+          >
+            {busy ? 'Deleting…' : 'Delete'}
+          </button>
+          <button
+            className="button button--quiet"
+            type="button"
+            onClick={() => setShowLater(false)}
+          >
+            Cancel
+          </button>
+        </div>
+      </dialog>
+    </main>
+  )
+}

@@ -208,6 +208,156 @@ export async function clearFeedback(requestId: string): Promise<void> {
   )
 }
 
+
+export type CoachTraceFilters = {
+  harness?: string
+  phase?: string
+  status?: string
+  thumbs?: string
+  review?: string
+  from_ms?: number
+  before_ms?: number
+}
+
+export type CoachRun = {
+  run_id: string
+  created_at_ms: number
+  harness_id: string
+  harness_phase: string
+  harness_version: string
+  status: string
+  generation_mode: string
+  content_mode: string
+  latency_ms: number
+  fallback_reason: string | null
+  review_state: string | null
+  confidence: number | null
+  safety_category: string | null
+  plan_id: string | null
+  plan_version: number | null
+  thumb: 'up' | 'down' | null
+  severity?: number
+}
+
+export type CoachSummary = {
+  runs: number
+  errors: number
+  fallbacks: number
+  thumbs_up: number
+  thumbs_down: number
+  latency_ms: { p50: number | null; p95: number | null; p99: number | null }
+}
+
+export type CoachTraceList = {
+  runs: CoachRun[]
+  next_cursor: string | null
+  summary: CoachSummary
+  queue_depth: number
+  weekly_cap: { limit: number; reviewed: number; remaining: number }
+}
+
+export type CoachReview = {
+  reviewer_kind: 'coach' | 'judge'
+  rubric_version: number
+  accuracy: number | null
+  relevancy: number | null
+  reason: string | null
+  judge_model: string | null
+  updated_at_ms: number
+}
+
+export type CoachTraceDetail = CoachRun & {
+  code_revision: string
+  content_version: string
+  app_version: string
+  intent: string | null
+  audience: string | null
+  age_mode: string | null
+  hint_level: number | null
+  modality: string | null
+  provider: string | null
+  model: string | null
+  fallback_used: number | null
+  error_class: string | null
+  deterministic_ms: number | null
+  model_ms: number | null
+  input_length: number
+  output_length: number
+  citations: string[] | null
+  evidence: Record<string, unknown> | null
+  attempts: Record<string, unknown>[] | null
+  content: {
+    input: string | null
+    output: string | null
+    redactions: Record<string, number> | null
+  } | null
+  feedback: { source: string; value: string; created_at_ms: number }[]
+  reviews: CoachReview[]
+}
+
+export async function getCoachTraces(params: {
+  view: 'queue' | 'all'
+  filters?: CoachTraceFilters
+  cursor?: string | null
+}): Promise<CoachTraceList> {
+  const query = new URLSearchParams({ view: params.view })
+  for (const [key, value] of Object.entries(params.filters ?? {})) {
+    if (value !== undefined && value !== null && value !== '') {
+      query.set(key, String(value))
+    }
+  }
+  if (params.cursor) {
+    query.set('cursor', params.cursor)
+  }
+  return request<CoachTraceList>(`/api/coach/traces?${query}`)
+}
+
+export async function getCoachTrace(
+  requestId: string,
+): Promise<CoachTraceDetail> {
+  return request<CoachTraceDetail>(
+    `/api/coach/traces/${encodeURIComponent(requestId)}`,
+  )
+}
+
+export async function saveCoachReview(
+  requestId: string,
+  body: {
+    action: 'save' | 'skip'
+    accuracy: number | null
+    relevancy: number | null
+    reason: string | null
+  },
+): Promise<{ run_id: string; review_state: string }> {
+  return request<{ run_id: string; review_state: string }>(
+    `/api/coach/traces/${encodeURIComponent(requestId)}/review`,
+    { method: 'PUT', body: JSON.stringify(body) },
+  )
+}
+
+export async function deleteCoachTrace(
+  requestId: string,
+): Promise<{ deleted: { runs: number; feedback: number; reviews: number } }> {
+  return request<{
+    deleted: { runs: number; feedback: number; reviews: number }
+  }>(`/api/coach/traces/${encodeURIComponent(requestId)}`, {
+    method: 'DELETE',
+  })
+}
+
+export async function deleteCoachTraces(body: {
+  scope: 'filter' | 'all'
+  filters?: CoachTraceFilters
+  confirm?: string
+}): Promise<{ deleted: { runs: number; feedback: number; reviews: number } }> {
+  return request<{
+    deleted: { runs: number; feedback: number; reviews: number }
+  }>('/api/coach/traces/delete', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+}
+
 export async function exitSession(): Promise<void> {
   await request<{ status: string }>('/api/exit', { method: 'POST' })
 }
