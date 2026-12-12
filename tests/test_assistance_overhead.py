@@ -20,8 +20,10 @@ from bioglow.config import Settings
 
 pytestmark = pytest.mark.eval
 
-P95_BUDGET_MS = 60.0
-P99_BUDGET_MS = 120.0
+# AC-6: p95 <= 10 ms and p99 <= 25 ms of added route time. Measured capture
+# preparation is ~0.6 ms p95, so this is the real gate, not a loose guard.
+P95_BUDGET_MS = 10.0
+P99_BUDGET_MS = 25.0
 
 
 class _Team:
@@ -68,11 +70,37 @@ def test_capture_preparation_stays_within_budget(
 ) -> None:
     runtime = _runtime(tmp_path, mode)
     timings: dict[str, list[float]] = {key: [] for key in REGISTRY}
+    body = "Mrs Patel asked about the treehouse sensors " * 2
+
+    def _one(entry_key: str) -> None:
+        entry = REGISTRY[entry_key]
+        run = runtime.begin(
+            principal=_Principal(),
+            harness_id=entry.harness_id,
+            phase=entry.phase,
+            route=entry.route,
+            method=entry.method,
+            input_text=body,
+            audience="student",
+            age_mode="builder",
+        )
+        run.finish(
+            {"reply": "A safe answer."},
+            _Response(),
+            output_text="A safe answer.",
+            evidence={"warmup": True},
+        )
+
     try:
+        # Warm the writer thread, WAL, and first-use caches so the gate
+        # measures steady-state preparation rather than cold start.
+        for key in REGISTRY:
+            _one(key)
+            _one(key)
+
         for key, entry in REGISTRY.items():
             harness_id, phase = entry.harness_id, entry.phase
             for index in range(40):
-                body = "Mrs Patel asked about the treehouse sensors " * 2
                 run = runtime.begin(
                     principal=_Principal(),
                     harness_id=harness_id,
