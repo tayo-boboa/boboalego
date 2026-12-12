@@ -108,6 +108,8 @@ One `ThumbFeedback` component serves all surfaces. Requirements:
 
 The component takes `requestId`, an optional initial value, and a save callback, and renders nothing when `requestId` is absent. That absence is the single gate that hides feedback while capture is off.
 
+**Prototype note (2026-12-12):** the #207 split-workbench variant won with a **compact** version of this control. The buttons look smaller, but the hit target stays at least 44 px and both labels stay visible. The confirmation copy moves from “your coach can see this” toward “this helps your coach”, which is less surveillance-flavoured; the coach-visibility facts and the accessible description are unchanged.
+
 ## Consequences
 
 - The dataset gets one comparable usefulness signal per run with minimal child effort.

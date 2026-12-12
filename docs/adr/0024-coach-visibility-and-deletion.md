@@ -19,12 +19,20 @@ Add a dedicated `coach` view, entered from the Entry coach modal after the PIN s
 
 The workspace has two tabs:
 
-- **Review queue** — the default, ordered by the ADR-0023 severity rules with **Next in queue**.
-- **All runs** — the same table without queue ordering.
+- **Review queue** — the default, ordered by the ADR-0023 severity rules, rendered as a vertical stack of queue cards beside a persistent detail pane, with **Next in queue**.
+- **All runs** — a cursor-paginated table without queue ordering.
 
-Both share the same filters.
+Both share the same filters and summary.
 
-### Run list
+### Review queue layout
+
+- A queue card shows the question or plan title, harness/phase, status, thumb, latency, queue signal, and review state.
+- The selected card is visually distinct, and its run stays visible in the detail pane on the right.
+- On narrow widths the pane collapses to list-then-detail, with focus moving into detail and back to the card.
+- The card is the primary affordance; the detail is never a modal.
+- The queue pages at 50 items like the table; the weekly cap keeps it far smaller.
+
+### All runs
 
 A cursor-paginated table, **50 rows per page**, newest first. Filters:
 
@@ -123,6 +131,25 @@ A single **Export** action passes the current filters to the #204 endpoint. The 
 ### Boundary to future analytics
 
 The workspace is operational: review, inspect, delete, and trigger export. It has no trend charts, cross-team views, scheduled reports, alerting, live monitoring, or experiments. The performance summary describes the current filter only. Richer analytics is a separate effort; #206 owns acceptance.
+
+### Prototype outcome
+
+The #207 prototype compared three variants: inline review, split workbench, and one-at-a-time. **The split workbench won** on 2026-12-12.
+
+Adopted from the prototype:
+
+- **Queue cards plus a persistent detail pane** for the Review queue. The table remains for All runs.
+- **Compact, labelled thumbs** in response footers. The visual size shrinks, but the hit target stays at least 44 px; labels remain visible in Sprout and Builder.
+- **Request IDs stay out of child surfaces.** They appear only in coach detail.
+- **Off shows existing traces** with a “new runs are not recorded” banner, rather than an empty inspector.
+- **Delete all moves away from Export**, behind the typed `DELETE` confirmation already required.
+- Copy softens “your coach can see this” toward “this helps your coach”, pending a child-eye check.
+
+Not adopted:
+
+- The prototype’s combined **Save & next**. This ADR keeps explicit **Save** and a separate **Next in queue**, so a save never moves the coach by surprise.
+
+The full prototype and losing variants remain on the `prototype/assistance-feedback` branch as the primary source; main keeps only this decision.
 
 ## Consequences
 
