@@ -47,8 +47,22 @@ Then, with `serve.ps1` running in another terminal:
 The free tier:
 
 - shows an ngrok interstitial warning page;
-- rotates the public URL on every restart;
+- rotates the public URL on every restart unless you reserve a free static domain;
 - is acceptable for testing, **not** for a session with children.
+
+### Reserved free domain
+
+Free ngrok includes one static domain. Pass it to the script and the public
+address stops changing:
+
+```powershell
+.\scripts\tunnel.ps1 -Domain tattle-bonnet-chapter.ngrok-free.dev
+# equivalent to: ngrok http 8000 --url https://tattle-bonnet-chapter.ngrok-free.dev
+```
+
+The port must match the server. This app listens on **8000**; `ngrok http 8080`
+tunnels an empty port. With a reserved domain the QR is stable: open the coach
+**Share** page once through the public URL and reuse that code.
 
 Rotate the team code after sharing a tunnel URL (coach panel → **Sign-in codes**), and stop ngrok when the test ends. For regular remote use, use a paid reserved domain or Cloudflare Tunnel with Access; the requirements are the same: HTTPS only, team code + coach PIN, rate limits, no indexing.
 
@@ -77,6 +91,7 @@ These need a human and devices:
 | Symptom | Action |
 |---|---|
 | Phone cannot reach the LAN address | Check the laptop and phone are on the same network; allow Python on Private; disable client isolation on guest Wi-Fi. |
+| Tunnel returns 502 | ngrok is pointed at the wrong port. The app listens on 8000, not 8080. |
 | `serve.ps1` warns Public | Switch the network profile to Private; do not continue on Public. |
 | QR scans to the wrong host | Pick the LAN address in **Share**, or reopen Share after a tunnel restart. |
 | Tunnel page shows an ngrok warning | Expected on the free tier; continue through it for testing. |

@@ -175,7 +175,7 @@ The harness is implemented and the gate is currently **red**: golden and safety 
 
 ## Room and remote access
 
-`.\scripts\serve.ps1` binds `0.0.0.0:8000` for room devices and prints the LAN addresses plus the one-time Windows Firewall rule (private networks only). Coach → **Share** shows those addresses and a locally generated QR code. `.\scripts	unnel.ps1` wraps ngrok for testing; the free tier shows an interstitial and rotates the URL, so regenerate the QR after a restart.
+`.\scripts\serve.ps1` binds `0.0.0.0:8000` for room devices and prints the LAN addresses plus the one-time Windows Firewall rule (private networks only). Coach → **Share** shows those addresses and a locally generated QR code. `.\scripts\tunnel.ps1` wraps ngrok for testing; pass `-Domain <reserved>.ngrok-free.dev` for a stable address, otherwise regenerate the QR after each restart. Tunnel port must be 8000, matching `serve.ps1`.
 
 Security headers (no-index, no-frame, CSP, HSTS through a trusted proxy), 30 questions/minute per kid session, coach PIN lockout, and a 15-minute idle logout are always on. The full runbook is [`docs/ops/remote-access.md`](docs/ops/remote-access.md).
 
