@@ -65,6 +65,58 @@ _SESSION_NOTEBOOK_PAGES = {
     10: (26, 27),
 }
 
+# Slides that should carry a specific engineering-notebook page even when the
+# slide text does not spell out the page number. The notebook page image and
+# the child's notepad are shown together.
+_SLIDE_NOTEBOOK_PAGES: dict[int, dict[int, tuple[int, ...]]] = {
+    1: {2: (7,), 5: (4,), 7: (30,), 8: (9,), 9: (9,), 10: (9,), 12: (5,)},
+    2: {
+        6: (10,),
+        7: (10,),
+        8: (10,),
+        9: (11,),
+        10: (11,),
+        11: (11,),
+        12: (11,),
+    },
+    3: {6: (12,), 7: (12,), 9: (13,), 10: (13,)},
+    4: {
+        5: (14,),
+        6: (14,),
+        7: (14,),
+        8: (15,),
+        9: (15,),
+        10: (15,),
+    },
+    5: {5: (16,), 6: (16,), 7: (16,), 9: (17,), 10: (17,)},
+    6: {6: (18,), 7: (18,), 9: (19,), 10: (19,)},
+    7: {6: (5,), 13: (20,), 14: (21,), 15: (21,)},
+    8: {6: (23,), 7: (22,), 8: (22,), 9: (22,)},
+    9: {6: (24,), 7: (24,), 8: (25,), 9: (25,), 10: (25,)},
+    10: {
+        3: (26,),
+        4: (26,),
+        6: (27,),
+        7: (27,),
+        8: (26,),
+        9: (26,),
+        10: (27,),
+    },
+}
+
+# Slides that should offer the notepad even when no scanned page is needed.
+_SLIDE_NOTEPAD: dict[int, set[int]] = {
+    2: {12},
+    3: {7, 11},
+    4: {7, 11},
+    5: {11},
+    6: {13},
+    7: {16},
+    8: {10, 11},
+    9: {9, 10},
+    10: {10},
+}
+
 _SESSION_BUILDS = {
     1: (("bioglow-book-1", "guided"),),
     2: (
@@ -516,7 +568,11 @@ def session_detail(number: int) -> dict[str, Any] | None:
                 str(raw.get("notes") or ""),
             ]
         )
-        raw_pages = _notebook_numbers(text)
+        raw_pages = sorted(
+            set(_notebook_numbers(text))
+            | set(_SLIDE_NOTEBOOK_PAGES.get(number, {}).get(slide_number, ()))
+        )
+        notepad = slide_number in _SLIDE_NOTEPAD.get(number, set())
         notebook.update(raw_pages)
         activity = activity_by_slide.get(slide_number)
         kind = _slide_kind(raw, index, len(raw_slides))
@@ -552,6 +608,7 @@ def session_detail(number: int) -> dict[str, Any] | None:
                     else None
                 ),
                 "notebook_pages": raw_pages,
+                "notepad": notepad,
                 "activity_id": activity.get("unit_id") if activity else None,
                 "build_relevant": build_relevant,
             }

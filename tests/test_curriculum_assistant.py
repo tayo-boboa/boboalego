@@ -44,7 +44,7 @@ def test_activity_brief_uses_tasks_intent_and_notebook() -> None:
     assert brief.role == "activity"
     assert "Explore Story" in brief.goal
     assert any("Explore story" in task for task in brief.activity_tasks)
-    assert brief.notebook_pages == (6,)
+    assert brief.notebook_pages == (4, 6)
     assert "outcome-1-1" in brief.citations
     assert "slides-1#s05" in brief.citations
     assert len(brief.hints) == 3

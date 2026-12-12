@@ -4,9 +4,9 @@
   "session": 1,
   "mode": "sprout",
   "title": "Canopy Connections",
-  "content_version": "1bb0699e8d936b3f",
+  "content_version": "cb0d41fff9696bf4",
   "profile_hash": "0a392b8430e4",
-  "generated_at": "2026-12-11T21:40:37.171955+00:00",
+  "generated_at": "2026-12-12T00:20:24.506604+00:00",
   "plan": {
     "session": 1,
     "title": "Canopy Connections",
@@ -31,7 +31,7 @@
       "Optional: Literary Randomizer",
       "Engineering Notebook",
       "Explore Mat",
-      "Engineering Notebook pages 8, 9"
+      "Engineering Notebook pages 4, 5, 7, 8, 9, 30"
     ],
     "timeline": [
       {
@@ -160,7 +160,7 @@
           "Optional: Literary Randomizer",
           "Engineering Notebook",
           "Explore Mat",
-          "Engineering Notebook pages 8, 9"
+          "Engineering Notebook pages 4, 5, 7, 8, 9, 30"
         ],
         "minutes": 5,
         "audience": "all",
@@ -255,7 +255,7 @@
         "Optional: Literary Randomizer",
         "Engineering Notebook",
         "Explore Mat",
-        "Engineering Notebook pages 8, 9"
+        "Engineering Notebook pages 4, 5, 7, 8, 9, 30"
       ],
       "steps": [
         "Choose the pieces you need from the team inventory.",
@@ -279,7 +279,7 @@
         "Optional: Literary Randomizer",
         "Engineering Notebook",
         "Explore Mat",
-        "Engineering Notebook pages 8, 9"
+        "Engineering Notebook pages 4, 5, 7, 8, 9, 30"
       ],
       "steps": [
         "Choose the pieces you need from the team inventory.",
@@ -303,7 +303,7 @@
         "Optional: Literary Randomizer",
         "Engineering Notebook",
         "Explore Mat",
-        "Engineering Notebook pages 8, 9"
+        "Engineering Notebook pages 4, 5, 7, 8, 9, 30"
       ],
       "steps": [
         "Choose the pieces you need from the team inventory.",

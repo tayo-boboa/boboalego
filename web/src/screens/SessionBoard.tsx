@@ -37,7 +37,6 @@ export default function SessionBoard({
   const [index, setIndex] = useState(0)
   const [view, setView] = useState<ViewMode>('deck')
   const [projector, setProjector] = useState(false)
-  const [notebookPage, setNotebookPage] = useState<number | null>(null)
   const [seconds, setSeconds] = useState(0)
   const [timerRunning, setTimerRunning] = useState(false)
 
@@ -65,13 +64,6 @@ export default function SessionBoard({
       cancelled = true
     }
   }, [sessionNumber])
-
-  useEffect(() => {
-    if (!detail) {
-      return
-    }
-    setNotebookPage(detail.slides[index]?.notebook_pages[0] ?? null)
-  }, [detail, index])
 
   useEffect(() => {
     if (!timerRunning) {
@@ -268,8 +260,14 @@ export default function SessionBoard({
             </div>
           )}
 
-          {notebookPage !== null ? (
-            <Notebook sessionNumber={sessionNumber} page={notebookPage} />
+          {current &&
+          (current.notebook_pages.length > 0 || current.notepad) ? (
+            <Notebook
+              sessionNumber={sessionNumber}
+              slideNumber={current.number}
+              page={current.notebook_pages[0] ?? null}
+              notepad={current.notepad}
+            />
           ) : null}
 
           {detail.supplemental_builds.length > 0 ? (

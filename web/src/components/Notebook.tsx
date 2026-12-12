@@ -8,16 +8,31 @@ import PageReader from './PageReader'
 
 type NotebookProps = {
   sessionNumber: number
-  page: number
+  slideNumber: number
+  page: number | null
+  notepad?: boolean
 }
 
-export default function Notebook({ sessionNumber, page }: NotebookProps) {
+export default function Notebook({
+  sessionNumber,
+  slideNumber,
+  page,
+  notepad = false,
+}: NotebookProps) {
   const [detail, setDetail] = useState<NotebookPage | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [notes, setNotes] = useState('')
-  const storageKey = `bioglow.notebook.${sessionNumber}.${page}`
+  const storageKey =
+    page !== null
+      ? `bioglow.notebook.${sessionNumber}.${page}`
+      : `bioglow.notepad.${sessionNumber}.${slideNumber}`
 
   useEffect(() => {
+    if (page === null) {
+      setDetail(null)
+      setError(null)
+      return
+    }
     let cancelled = false
     setDetail(null)
     setError(null)
@@ -50,6 +65,10 @@ export default function Notebook({ sessionNumber, page }: NotebookProps) {
     localStorage.setItem(storageKey, value)
   }
 
+  const showPage = page !== null && detail !== null
+  const showWriter = page === null || detail !== null
+  const heading = page !== null ? `Page ${page}` : 'Notepad'
+
   return (
     <section className="notebook-panel" aria-labelledby="notebook-title">
       <div className="notebook-copy">
@@ -58,11 +77,12 @@ export default function Notebook({ sessionNumber, page }: NotebookProps) {
           <span className="notebook-emoji" aria-hidden="true">
             ✏️
           </span>{' '}
-          Page {page}
+          {heading}
         </h2>
         <p className="lede">
-          Look at the page, then type your own notes on the ruled lines. Your
-          draft stays on this device.
+          {page !== null
+            ? 'Look at the page, then type your own notes on the ruled lines. Your draft stays on this device.'
+            : 'Capture your ideas, questions, or plan here. Your draft stays on this device.'}
         </p>
       </div>
 
@@ -72,33 +92,41 @@ export default function Notebook({ sessionNumber, page }: NotebookProps) {
         </p>
       ) : null}
 
-      {detail ? (
-        <div className="notebook-layout">
-          <figure className="notebook-page">
-            <PageReader
-              src={detail.image_url}
-              alt={`Engineering notebook page ${detail.page}`}
-            />
-            <figcaption>{detail.title}</figcaption>
-          </figure>
-          <div className="notebook-writer">
-            <label className="field" htmlFor="notebook-notes">
-              <span>Type your notes</span>
-            </label>
-            <textarea
-              id="notebook-notes"
-              className="notebook-lines"
-              value={notes}
-              onChange={(event) => updateNotes(event.target.value)}
-              placeholder="Write or type what you notice…"
-              rows={12}
-              spellCheck
-            />
-            <p className="notebook-count">
-              {notes.trim().length} characters · {notes.split(/\s+/).filter(Boolean).length}{' '}
-              words
-            </p>
-          </div>
+      {showPage || showWriter ? (
+        <div
+          className={`notebook-layout ${
+            showPage ? '' : 'notebook-layout--notes'
+          }`}
+        >
+          {showPage ? (
+            <figure className="notebook-page">
+              <PageReader
+                src={detail.image_url}
+                alt={`Engineering notebook page ${detail.page}`}
+              />
+              <figcaption>{detail.title}</figcaption>
+            </figure>
+          ) : null}
+          {showWriter ? (
+            <div className="notebook-writer">
+              <label className="field" htmlFor="notebook-notes">
+                <span>{notepad && !showPage ? 'Notepad' : 'Type your notes'}</span>
+              </label>
+              <textarea
+                id="notebook-notes"
+                className="notebook-lines"
+                value={notes}
+                onChange={(event) => updateNotes(event.target.value)}
+                placeholder="Write or type what you notice…"
+                rows={12}
+                spellCheck
+              />
+              <p className="notebook-count">
+                {notes.trim().length} characters ·{' '}
+                {notes.split(/\s+/).filter(Boolean).length} words
+              </p>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </section>

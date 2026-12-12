@@ -163,6 +163,7 @@ export type Slide = {
   images: { url: string; alt: string }[]
   image_url?: string | null
   notebook_pages: number[]
+  notepad: boolean
   activity_id: string | null
   build_relevant?: boolean
 }

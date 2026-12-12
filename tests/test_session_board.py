@@ -82,7 +82,9 @@ def test_session_detail_has_slides_builds_and_notebook(tmp_path: Path) -> None:
     detail = response.json()
     assert detail["title"] == "Canopy Connections"
     assert len(detail["slides"]) >= 10
-    assert detail["notebook_pages"] == [8, 9]
+    assert detail["notebook_pages"] == [4, 5, 7, 8, 9, 30]
+    assert detail["slides"][4]["notebook_pages"] == [4]
+    assert detail["slides"][11]["notebook_pages"] == [5]
     assert detail["slides"][1]["build_relevant"] is False
     assert detail["slides"][7]["build_relevant"] is True
     assert detail["slides"][9]["build_relevant"] is True
@@ -93,6 +95,24 @@ def test_session_detail_has_slides_builds_and_notebook(tmp_path: Path) -> None:
         "trash-monster-machine",
         "weightlifter",
     ]
+
+
+def test_specific_slides_carry_pages_and_notepads(tmp_path: Path) -> None:
+    client = _member(tmp_path)
+
+    session2 = client.get("/api/sessions/2").json()
+    assert session2["slides"][9]["notebook_pages"] == [11]
+    assert session2["slides"][9]["notepad"] is False
+
+    session3 = client.get("/api/sessions/3").json()
+    assert session3["slides"][6]["notebook_pages"] == [12]
+    assert session3["slides"][6]["notepad"] is True
+    assert session3["slides"][10]["notebook_pages"] == []
+    assert session3["slides"][10]["notepad"] is True
+
+    session4 = client.get("/api/sessions/4").json()
+    assert session4["slides"][6]["notebook_pages"] == [14]
+    assert session4["slides"][6]["notepad"] is True
 
 
 @pytest.mark.skipif(

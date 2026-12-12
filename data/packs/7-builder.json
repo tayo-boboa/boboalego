@@ -4,9 +4,9 @@
   "session": 7,
   "mode": "builder",
   "title": "Dream Treehouse",
-  "content_version": "ed252a3c46cb31da",
+  "content_version": "3deba53181704e98",
   "profile_hash": "a8a73a8f345c",
-  "generated_at": "2026-12-11T21:40:37.954282+00:00",
+  "generated_at": "2026-12-12T00:20:25.145230+00:00",
   "plan": {
     "session": 7,
     "title": "Dream Treehouse",
@@ -27,7 +27,7 @@
       "Optional: The Fast Lane",
       "Engineering Notebook",
       "Explore Mat",
-      "Engineering Notebook pages 20, 21"
+      "Engineering Notebook pages 5, 20, 21"
     ],
     "timeline": [
       {
@@ -173,7 +173,7 @@
           "Optional: The Fast Lane",
           "Engineering Notebook",
           "Explore Mat",
-          "Engineering Notebook pages 20, 21"
+          "Engineering Notebook pages 5, 20, 21"
         ],
         "minutes": 5,
         "audience": "all",
@@ -282,7 +282,7 @@
         "Optional: The Fast Lane",
         "Engineering Notebook",
         "Explore Mat",
-        "Engineering Notebook pages 20, 21"
+        "Engineering Notebook pages 5, 20, 21"
       ],
       "steps": [
         "Choose the pieces you need from the team inventory.",
@@ -306,7 +306,7 @@
         "Optional: The Fast Lane",
         "Engineering Notebook",
         "Explore Mat",
-        "Engineering Notebook pages 20, 21"
+        "Engineering Notebook pages 5, 20, 21"
       ],
       "steps": [
         "Choose the pieces you need from the team inventory.",
@@ -330,7 +330,7 @@
         "Optional: The Fast Lane",
         "Engineering Notebook",
         "Explore Mat",
-        "Engineering Notebook pages 20, 21"
+        "Engineering Notebook pages 5, 20, 21"
       ],
       "steps": [
         "Choose the pieces you need from the team inventory.",

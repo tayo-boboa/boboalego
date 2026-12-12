@@ -29,6 +29,17 @@ export default function Slide({
       </div>
       <h2 id={`slide-title-${slide.number}`}>{slide.title}</h2>
 
+      {!projector &&
+      (slide.notebook_pages.length > 0 || slide.notepad) ? (
+        <p className="slide-notebook-hint">
+          ✏️{' '}
+          {slide.notebook_pages.length > 0
+            ? `Engineering Notebook page ${slide.notebook_pages.join(', ')}`
+            : 'Notepad'}{' '}
+          below
+        </p>
+      ) : null}
+
       {slide.bullets.length > 0 ? (
         <ul className="slide-bullets">
           {slide.bullets.map((bullet) => (

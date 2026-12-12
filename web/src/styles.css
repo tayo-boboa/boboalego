@@ -1593,6 +1593,20 @@ a {
   color: var(--leaf);
 }
 
+.slide-notebook-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill-radius);
+  background: var(--sun-soft);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
 .slide-card h2 {
   margin: 20px 0 18px;
   font-size: clamp(2rem, 4.6vw, 4.2rem);
@@ -2605,6 +2619,11 @@ a {
 
 .notebook-writer {
   min-width: 0;
+}
+
+.notebook-layout--notes {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
 }
 
 .notebook-lines {
