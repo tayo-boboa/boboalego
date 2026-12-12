@@ -151,7 +151,7 @@ Assistance traces and thumbs are **off by default**. A coach enables them from t
 - Coaches review, label, delete, and export from the evaluation workspace behind the coach PIN.
 - `GET /api/health` reports a `capture` object with counters and the last error class.
 
-Operational steps, troubleshooting, and rollback are in [`docs/ops/assistance-evaluation.md`](docs/ops/assistance-evaluation.md). The release gate is ADR-0026 and its record is [`docs/ops/assistance-evaluation-acceptance.md`](docs/ops/assistance-evaluation-acceptance.md).
+Operational steps, troubleshooting, and rollback are in [`docs/ops/assistance-evaluation.md`](docs/ops/assistance-evaluation.md); the coach one-pager is [`docs/ops/coach-assistance-note.md`](docs/ops/coach-assistance-note.md). The release gate is ADR-0026 and its record is [`docs/ops/assistance-evaluation-acceptance.md`](docs/ops/assistance-evaluation-acceptance.md).
 
 ## Repository layout
 

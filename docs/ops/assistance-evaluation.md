@@ -1,6 +1,6 @@
 # Assistance evaluation runbook
 
-Operational source for runtime assistance capture. The decisions live in ADR-0018 through ADR-0026; this page is the procedure. Update it when a step changes.
+Operational source for runtime assistance capture. The decisions live in ADR-0018 through ADR-0026; this page is the procedure. Update it when a step changes. The coach-facing one-pager is [`coach-assistance-note.md`](coach-assistance-note.md).
 
 ## What is stored
 
