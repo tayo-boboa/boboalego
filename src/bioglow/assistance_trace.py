@@ -751,8 +751,10 @@ class AssistanceRuntime:
                 raise _SchemaTooNew(
                     f"trace schema {current} is newer than supported"
                 )
+            # Additive tables are created idempotently, so an existing
+            # store picks them up without a schema-version bump.
+            connection.executescript(TRACE_SCHEMA_SQL)
             if current < TRACE_SCHEMA_VERSION:
-                connection.executescript(TRACE_SCHEMA_SQL)
                 connection.execute(
                     f"PRAGMA user_version={TRACE_SCHEMA_VERSION}"
                 )

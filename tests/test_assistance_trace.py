@@ -567,6 +567,34 @@ def test_unknown_harness_does_not_issue_identifiers(
     assert "request_id" not in body
 
 
+def test_additive_review_table_is_recreated_for_existing_stores(
+    tmp_path: Path,
+) -> None:
+    settings = _settings(tmp_path, assistance_trace=True)
+    runtime = AssistanceRuntime.from_settings(settings)
+    assert runtime.start() is True
+    runtime.stop()
+    connection = sqlite3.connect(str(runtime.db_path))
+    try:
+        connection.execute("DROP TABLE run_reviews")
+        connection.commit()
+    finally:
+        connection.close()
+
+    again = AssistanceRuntime.from_settings(settings)
+    assert again.start() is True
+    again.stop()
+    connection = sqlite3.connect(str(again.db_path))
+    try:
+        row = connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' "
+            "AND name='run_reviews'"
+        ).fetchone()
+    finally:
+        connection.close()
+    assert row is not None
+
+
 def test_registry_routes_exist_on_the_app() -> None:
     from bioglow.api.routes_assistance import router as assistance_router
     from bioglow.api.routes_game_lab import router as game_lab_router

@@ -28,6 +28,10 @@ from bioglow.app_settings import (
     CaptureState,
     read_capture_state,
 )
+from bioglow.assistance_export import (
+    ExportError,
+    build_dataset,
+)
 from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.coach_traces import (
     REASONS,
@@ -373,3 +377,46 @@ def delete_trace_bulk(
     except TraceStoreBusy as error:
         raise _store_error(error) from error
     return {"deleted": counts}
+
+
+class ExportRequest(BaseModel):
+    filters: TraceFiltersBody = Field(default_factory=TraceFiltersBody)
+
+
+@router.post("/datasets/export")
+def export_dataset(
+    _coach: Annotated[None, Depends(require_coach)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    payload: ExportRequest | None = None,
+) -> dict[str, object]:
+    body = payload or ExportRequest()
+    filters = _filters(
+        body.filters.harness,
+        body.filters.phase,
+        body.filters.status,
+        body.filters.thumbs,
+        body.filters.review,
+        body.filters.from_ms,
+        body.filters.before_ms,
+    )
+    try:
+        result = build_dataset(
+            settings.data_dir / "assistance-traces.sqlite3",
+            filters=filters,
+            retention_days=settings.chat_retention_days,
+        )
+    except ExportError as error:
+        raise ApiError(
+            400, "EXPORT_FAILED", str(error) or "The export failed."
+        ) from error
+    except TraceStoreBusy as error:
+        raise _store_error(error) from error
+    manifest = result.manifest
+    return {
+        "path": str(result.directory),
+        "dataset_version": manifest["dataset_version"],
+        "record_count": manifest["record_count"],
+        "contains_content": manifest["contains_content"],
+        "record_hash_root": manifest["record_hash_root"],
+        "created_at": manifest["created_at"],
+    }

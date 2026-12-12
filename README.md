@@ -141,6 +141,18 @@ npm run build
 
 The health endpoint is `GET /api/health` (`GET /health` is also available for probes).
 
+## Assistance evaluation
+
+Assistance traces and thumbs are **off by default**. A coach enables them from the Entry coach dialog (or `BIOGLOW_ASSISTANCE_TRACE`), and the switch applies at runtime.
+
+- `BIOGLOW_ASSISTANCE_TRACE` — `false` by default; a DB coach override wins per field.
+- `BIOGLOW_ASSISTANCE_TRACE_CONTENT` — `none` by default; `redacted` is a separate opt-in. Raw text is never stored.
+- Traces live in `data/assistance-traces.sqlite3`; retention follows `BIOGLOW_CHAT_RETENTION_DAYS` (30 days).
+- Coaches review, label, delete, and export from the evaluation workspace behind the coach PIN.
+- `GET /api/health` reports a `capture` object with counters and the last error class.
+
+Operational steps, troubleshooting, and rollback are in [`docs/ops/assistance-evaluation.md`](docs/ops/assistance-evaluation.md). The release gate is ADR-0026 and its record is [`docs/ops/assistance-evaluation-acceptance.md`](docs/ops/assistance-evaluation-acceptance.md).
+
 ## Repository layout
 
 ```

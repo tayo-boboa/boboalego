@@ -25,6 +25,7 @@ data/media/
 data/raw/
 data/chunks/
 data/reports/
+data/datasets/
 data/cache/
 data/status/
 data/*.sqlite3
