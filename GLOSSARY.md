@@ -238,6 +238,14 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Trace schema version**: The integer version of the run-trace record contract.
 
+**Trace sink**: The local background writer that persists run traces and feedback without blocking the child-facing path.
+
+**Capture overhead**: The added route time needed to prepare and enqueue a trace. It excludes the asynchronous database write.
+
+**Dropped trace**: A run trace that was not persisted because capture was inactive, the queue was full, preparation failed, or shutdown timed out.
+
+**Capture health**: The enabled, healthy, and counter state the health surface reports for the trace sink.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
