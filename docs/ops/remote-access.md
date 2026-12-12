@@ -22,6 +22,21 @@ Four clients is the supported room size. There is no WebSocket requirement; each
 
 Never expose port 8000 on a public network. If `serve.ps1` warns about a Public profile, switch the network to Private before continuing.
 
+## Run detached
+
+For a session where you want to close the terminal, start everything in the background:
+
+```powershell
+.\scripts\start-background.ps1 -Domain tattle-bonnet-chapter.ngrok-free.dev
+```
+
+- Starts uvicorn and ngrok detached, with logs and PID files under `data\status\`.
+- The server survives closing the terminal window.
+- Check `data\status\server.log` and `data\status\ngrok.log` if something looks wrong.
+- Stop both with `.\scripts\stop-background.ps1`.
+
+It does **not** survive a Windows logoff or reboot. If you want that, register `start-background.ps1` with Task Scheduler at logon (or run uvicorn under a service wrapper such as NSSM). Auto-start the LAN server, not the tunnel: a public URL should exist only while you are deliberately testing.
+
 ## Share page and QR
 
 Coach → **Share** lists the current origin and every private LAN address, and generates the QR **on this laptop**; nothing is uploaded.

@@ -11,7 +11,7 @@ import argparse
 import subprocess
 from pathlib import Path
 
-import fitz
+import pymupdf
 
 from bioglow.config import REPO_ROOT
 
@@ -72,7 +72,7 @@ def convert(pptx: Path, binary: Path) -> Path:
 def render(pdf: Path, deck: str, dpi: int) -> int:
     target = IMAGE_DIR / deck
     target.mkdir(parents=True, exist_ok=True)
-    document = fitz.open(pdf)
+    document = pymupdf.open(pdf)
     try:
         for index, page in enumerate(document, start=1):
             pixmap = page.get_pixmap(dpi=dpi)

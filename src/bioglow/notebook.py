@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import fitz  # type: ignore[import-untyped]
+import pymupdf
 
 
 def render_pdf_page(
@@ -23,13 +23,13 @@ def render_pdf_page(
         return target
     if not source_pdf.is_file():
         raise FileNotFoundError(source_pdf)
-    document = fitz.open(source_pdf)
+    document = pymupdf.open(source_pdf)  # type: ignore[no-untyped-call]
     try:
         if page > document.page_count:
             raise ValueError("notebook page is outside the document")
         pixmap = document[page - 1].get_pixmap(dpi=dpi)
         cache_dir.mkdir(parents=True, exist_ok=True)
-        pixmap.save(target)
+        pixmap.save(target)  # type: ignore[no-untyped-call]
     finally:
-        document.close()
+        document.close()  # type: ignore[no-untyped-call]
     return target
