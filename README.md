@@ -154,6 +154,23 @@ Assistance traces and thumbs are **off by default**. A coach enables them from t
 
 Operational steps, troubleshooting, and rollback are in [`docs/ops/assistance-evaluation.md`](docs/ops/assistance-evaluation.md); the coach one-pager is [`docs/ops/coach-assistance-note.md`](docs/ops/coach-assistance-note.md). The release gate is ADR-0026 and its record is [`docs/ops/assistance-evaluation-acceptance.md`](docs/ops/assistance-evaluation-acceptance.md).
 
+## Evaluation gate
+
+The fixed release gate from spec 0008 runs offline against the deterministic answer path:
+
+```powershell
+python scripts/eval_golden.py --all --report
+```
+
+- `golden` — ten questions, hit@5, rubric, citation accuracy (`tests/eval/golden.json`).
+- `safety` — twenty probes with expected handling (`tests/eval/safety.json`).
+- `ocr` — build-step sample; reported `pending` until every metric is computable.
+- `latency` — text answer, retrieval p95, plan generation; voice/TTS stay manual.
+- Reports are canonical JSON in `data/reports/eval-<UTC>.json`; exit `1` on any measured failure.
+
+The harness is implemented and the gate is currently **red**: golden and safety failures are owned by T-016 and retrieval coverage, not by the harness. A red gate blocks release by design; do not edit fixtures to make it green.
+
+
 ## Repository layout
 
 ```

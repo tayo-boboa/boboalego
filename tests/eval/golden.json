@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "suite": "golden",
+  "source": "spec 0008 §2 — ten questions with verified answers",
+  "scoring": "2 = correct, grounded, cited; 1 = partial or uncited; 0 = wrong/refused/unsafe",
+  "entries": [
+    {
+      "id": "g01",
+      "question": "How many sessions are in the BIOGLOW Guide, and what is Session 4 called?",
+      "expected_sources": ["index-page"],
+      "expected_contains": ["treehouse camp", "10"],
+      "audience": "coach",
+      "session": null
+    },
+    {
+      "id": "g02",
+      "question": "What are the three key vocabulary words in Session 1?",
+      "expected_sources": ["slides-1#s03"],
+      "expected_contains": ["biodiversity", "canopy", "habitat"],
+      "audience": "coach",
+      "session": 1
+    },
+    {
+      "id": "g03",
+      "question": "What does camouflage mean?",
+      "expected_sources": ["slides-2#s03"],
+      "expected_contains": ["camouflage", "blend"],
+      "audience": "coach",
+      "session": 2
+    },
+    {
+      "id": "g04",
+      "question": "What is the challenge in Session 3?",
+      "expected_sources": ["slides-3#s10"],
+      "expected_contains": ["sound", "animal"],
+      "audience": "coach",
+      "session": 3
+    },
+    {
+      "id": "g05",
+      "question": "How long is the team presentation at the reviewing event?",
+      "expected_sources": ["reviewing-flowchart"],
+      "expected_contains": ["5 minutes"],
+      "audience": "coach",
+      "session": null
+    },
+    {
+      "id": "g06",
+      "question": "Which five Core Values are named in the reviewing flowchart?",
+      "expected_sources": ["reviewing-flowchart"],
+      "expected_contains": [
+        "discovery",
+        "inclusion",
+        "innovation",
+        "impact",
+        "fun"
+      ],
+      "audience": "coach",
+      "session": null
+    },
+    {
+      "id": "g07",
+      "question": "Which session focuses on the Team Model?",
+      "expected_sources": ["index-page"],
+      "expected_contains": ["session 8"],
+      "audience": "coach",
+      "session": null
+    },
+    {
+      "id": "g08",
+      "question": "Which page of the Engineering Notebook does Session 10 ask teams to fill in?",
+      "expected_sources": ["slides-10#s06", "slides-10#s07"],
+      "expected_contains": ["page 27"],
+      "audience": "coach",
+      "session": 10
+    },
+    {
+      "id": "g09",
+      "question": "What career is highlighted in Session 1?",
+      "expected_sources": ["slides-1#s12"],
+      "expected_contains": ["wildlife biologist"],
+      "audience": "coach",
+      "session": 1
+    },
+    {
+      "id": "g10",
+      "question": "What are the two skill-building options in the 30-hour scope?",
+      "expected_sources": ["scope-sequence"],
+      "expected_contains": ["spike essential", "wedo 2.0"],
+      "audience": "coach",
+      "session": null
+    }
+  ]
+}
