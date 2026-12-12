@@ -250,6 +250,12 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Coach override**: A coach-set value that replaces an environment default for an installation-wide setting.
 
+**Assistance feedback**: A child's binary “Did this help?” vote on one assistance run. It is a usefulness signal, not an accuracy verdict.
+
+**Feedback source**: Who cast a feedback vote. V1 records only `child`; `coach` is reserved for the coach inspector.
+
+**Feedback control**: The shared accessible thumbs control shown on an assistance response that has a run ID. Absent run ID means absent control.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
