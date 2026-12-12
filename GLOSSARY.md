@@ -270,6 +270,14 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Regression case**: A version-agnostic expected outcome in the replay set, with expected evidence or refusal and a minimum rubric score.
 
+**Coach workspace**: The PIN-gated, operational view where a coach reviews the queue, inspects runs, deletes traces, and triggers export. It is not a dashboard.
+
+**Trace inspector**: The list-and-detail part of the coach workspace that shows one run's identity, outcome, performance, feedback, review, and redacted content.
+
+**Filtered delete**: A hard delete of exactly the runs matching the current inspector filters, after showing the count.
+
+**Retention window**: The `chat_retention_days` period enforced both by the sweep and by inspector queries, so old traces cannot be shown even if the sweep lags.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
