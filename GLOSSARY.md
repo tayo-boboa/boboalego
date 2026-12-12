@@ -246,6 +246,10 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Capture health**: The enabled, healthy, and counter state the health surface reports for the trace sink.
 
+**Capture switch**: The coach-controlled, installation-wide on/off state for trace capture and feedback.
+
+**Coach override**: A coach-set value that replaces an environment default for an installation-wide setting.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
