@@ -256,6 +256,20 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Feedback control**: The shared accessible thumbs control shown on an assistance response that has a run ID. Absent run ID means absent control.
 
+**Run review**: A coach or judge label of one run's accuracy and relevancy against evidence. It is separate from thumbs.
+
+**Review rubric**: The versioned 0–2 accuracy and 0–2 relevancy scale, plus one reason tag, used to label runs.
+
+**Review queue**: The derived, severity-ordered list of runs awaiting coach review. It is not a stored table.
+
+**Response fingerprint**: The identity of one reviewed behavior: harness, phase, version, input hash, and output hash. Accuracy denominators count fingerprints, not runs.
+
+**Down-vote precision and recall**: Triage-quality measures of how often thumbs-down marks low-accuracy fingerprints, and how many low-accuracy fingerprints received a down vote.
+
+**Advisory judge label**: An offline LLM label marked as advisory. It never counts as coach truth or a release gate.
+
+**Regression case**: A version-agnostic expected outcome in the replay set, with expected evidence or refusal and a minimum rubric score.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
