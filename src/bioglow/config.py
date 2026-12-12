@@ -83,6 +83,8 @@ class Settings:
     monthly_cap_usd: float
     chat_retention_days: int
     offline: bool = False
+    assistance_trace: bool = False
+    assistance_trace_content: str = "none"
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -111,6 +113,10 @@ class Settings:
             monthly_cap_usd=_env_float("BIOGLOW_MONTHLY_CAP_USD", 15.0),
             chat_retention_days=_env_int("BIOGLOW_CHAT_RETENTION_DAYS", 30),
             offline=_env_bool("BIOGLOW_OFFLINE", False),
+            assistance_trace=_env_bool("BIOGLOW_ASSISTANCE_TRACE", False),
+            assistance_trace_content=_env_str(
+                "BIOGLOW_ASSISTANCE_TRACE_CONTENT", "none"
+            ),
         )
 
     def ensure_dirs(self) -> None:

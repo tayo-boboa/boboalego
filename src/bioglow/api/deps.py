@@ -8,6 +8,7 @@ from fastapi import Depends, Request
 
 from bioglow.api.auth import KidStore, Principal
 from bioglow.api.errors import ApiError
+from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.config import Settings
 from bioglow.media.memory import ProjectStore
 
@@ -53,6 +54,16 @@ def get_project_store(
         )
         request.app.state.project_store = store
     return store
+
+
+def get_assistance_runtime(request: Request) -> AssistanceRuntime:
+    runtime: AssistanceRuntime | None = getattr(
+        request.app.state, "assistance_runtime", None
+    )
+    if runtime is None:
+        runtime = AssistanceRuntime.from_settings(request.app.state.settings)
+        request.app.state.assistance_runtime = runtime
+    return runtime
 
 
 def get_session_token(request: Request) -> str | None:

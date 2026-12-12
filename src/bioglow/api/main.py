@@ -6,6 +6,8 @@ in production FastAPI also serves the static Vite build from ``web/dist``.
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +25,7 @@ from bioglow.api.routes_packs import router as packs_router
 from bioglow.api.routes_projects import router as projects_router
 from bioglow.api.routes_sessions import router as sessions_router
 from bioglow.api.routes_voice import router as voice_router
+from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.config import Settings
 from bioglow.packs import pack_status
 
@@ -50,12 +53,26 @@ def create_app(
 ) -> FastAPI:
     """Create the API, optionally pointing static serving at another build."""
     dist = WEB_DIST if web_dist is None else web_dist
+    settings = settings or Settings.from_env()
+    runtime = AssistanceRuntime.from_settings(settings)
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        if runtime.enabled and runtime.start():
+            runtime.sweep(settings.chat_retention_days)
+        try:
+            yield
+        finally:
+            runtime.stop()
+
     app = FastAPI(
         title="BIOGLOW Companion",
         description="Local-first club companion for the BIOGLOW season.",
         version=SERVICE_VERSION,
+        lifespan=lifespan,
     )
-    app.state.settings = settings or Settings.from_env()
+    app.state.settings = settings
+    app.state.assistance_runtime = runtime
     app.state.kid_store = kid_store
     install_error_handlers(app)
     app.include_router(kid_router)
@@ -86,6 +103,7 @@ def create_app(
             "web": _web_state(dist),
             "offline": app.state.settings.offline,
             "packs": pack_status(),
+            "capture": app.state.assistance_runtime.health(),
         }
 
     if not (dist / "index.html").is_file():

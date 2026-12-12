@@ -5,11 +5,12 @@ from __future__ import annotations
 from dataclasses import asdict
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field, field_validator
 
 from bioglow.api.auth import Principal
-from bioglow.api.deps import require_kid
+from bioglow.api.deps import get_assistance_runtime, require_kid
+from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.build_lab import (
     LearnerProfile,
     PlanQuestion,
@@ -28,6 +29,7 @@ GameStrategy = Literal["core", "split", "simple", "bigger"]
 
 class GameIdeaRequest(BaseModel):
     text: str = Field(min_length=1, max_length=500)
+    conversation_id: str | None = Field(default=None, max_length=64)
 
     @field_validator("text")
     @classmethod
@@ -45,6 +47,7 @@ class GamePlanRequest(BaseModel):
     selected_builds: dict[str, str] = Field(default_factory=dict)
     include_household: bool = True
     approved: bool = False
+    conversation_id: str | None = Field(default=None, max_length=64)
 
     @field_validator("text")
     @classmethod
@@ -63,8 +66,23 @@ def _age_band(principal: Principal) -> AgeBand:
 def describe(
     payload: GameIdeaRequest,
     principal: Annotated[Principal, Depends(require_kid)],
+    response: Response,
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
 ) -> dict[str, object]:
     age_band = _age_band(principal)
+    run = runtime.begin(
+        principal=principal,
+        harness_id="game-lab",
+        phase="describe",
+        route="/api/game-lab/describe",
+        method="POST",
+        input_text=payload.text,
+        conversation_id=payload.conversation_id,
+        audience="child",
+        age_mode=age_band,
+    )
     child = LearnerProfile(kind="child", age_band=age_band)
     candidates = rank_grounded_games(
         payload.text,
@@ -72,7 +90,7 @@ def describe(
         child,
         limit=5,
     )
-    return {
+    body: dict[str, object] = {
         "text": payload.text,
         "candidates": [
             {
@@ -98,16 +116,50 @@ def describe(
             for game in candidates
         ],
     }
+    return run.finish(
+        body,
+        response,
+        status="candidates" if candidates else "refused",
+        generation_mode="deterministic",
+        output_text=str(body["text"]),
+        candidate_count=len(candidates),
+        evidence={
+            "candidate_build_ids": [
+                game.segment.build_id for game in candidates
+            ],
+            "component_ids": [
+                blueprint_id
+                for game in candidates
+                for blueprint_id in [game.segment.blueprint.blueprint_id]
+            ],
+        },
+    )
 
 
 @router.post("/plan")
 def plan(
     payload: GamePlanRequest,
     principal: Annotated[Principal, Depends(require_kid)],
+    response: Response,
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
 ) -> dict[str, object]:
     age_band = _age_band(principal)
+    run = runtime.begin(
+        principal=principal,
+        harness_id="game-lab",
+        phase="plan",
+        route="/api/game-lab/plan",
+        method="POST",
+        input_text=payload.text,
+        conversation_id=payload.conversation_id,
+        audience="child",
+        age_mode=age_band,
+    )
     child = LearnerProfile(kind="child", age_band=age_band)
     answers = dict(payload.answers)
+    strategy = payload.strategy or "core"
     if payload.strategy is not None:
         answers["strategy"] = payload.strategy
     game_plan = build_game_plan(
@@ -116,31 +168,80 @@ def plan(
         child=child,
         age_band=age_band,
         answers=answers,
-        strategy=payload.strategy or "core",
+        strategy=strategy,
         selected_builds=payload.selected_builds,
         include_household=payload.include_household,
         approved=payload.approved,
     )
     next_question: PlanQuestion | None = game_plan.next_question
-    return {
+    body: dict[str, object] = {
         "plan": asdict(game_plan),
         "reply": plan_reply(game_plan),
         "next_question": (
             asdict(next_question) if next_question is not None else None
         ),
     }
+    component_ids = [
+        component.build_id
+        for component in getattr(game_plan, "components", ())
+    ]
+    return run.finish(
+        body,
+        response,
+        status="answered",
+        generation_mode="deterministic",
+        output_text=str(body["reply"]),
+        plan_id=getattr(game_plan, "plan_id", None),
+        plan_version=getattr(game_plan, "version", None),
+        evidence={
+            "component_ids": component_ids,
+            "next_question_id": (
+                next_question.kind if next_question is not None else None
+            ),
+            "strategy": strategy,
+            "include_household": payload.include_household,
+        },
+    )
 
 
 @router.post("/intent")
 def intent(
     payload: GameIdeaRequest,
     principal: Annotated[Principal, Depends(require_kid)],
+    response: Response,
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
 ) -> dict[str, object]:
     """Expose the parse-and-query step for the facilitator view."""
     age_band = _age_band(principal)
+    run = runtime.begin(
+        principal=principal,
+        harness_id="game-lab",
+        phase="intent",
+        route="/api/game-lab/intent",
+        method="POST",
+        input_text=payload.text,
+        conversation_id=payload.conversation_id,
+        audience="child",
+        age_mode=age_band,
+    )
     parsed = parse_game_request(
         payload.text,
         inventory=inventory_from_availability(),
         age_band=age_band,
     )
-    return asdict(parsed)
+    body = asdict(parsed)
+    queries = body.get("queries", [])
+    return run.finish(
+        body,
+        response,
+        status="answered",
+        generation_mode="deterministic",
+        output_text=str(body.get("strategy", "")),
+        evidence={
+            "strategy": body.get("strategy"),
+            "include_household": body.get("include_household"),
+            "query_count": len(queries) if isinstance(queries, list) else None,
+        },
+    )

@@ -223,6 +223,7 @@ class AssistantReply:
     citations: tuple[str, ...]
     provider: str = "guide"
     safety_category: str | None = None
+    model: str | None = None
 
 
 @cache

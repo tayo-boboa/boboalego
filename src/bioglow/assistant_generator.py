@@ -13,6 +13,7 @@ import logging
 import os
 import re
 import time
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -43,6 +44,66 @@ class GeneratedReply:
     suggestions: tuple[str, ...]
     provider: str
     model: str
+
+
+_ATTEMPTS: ContextVar[list[dict[str, object]] | None] = ContextVar(
+    "assistant_attempts", default=None
+)
+
+
+def _record_attempt(
+    *,
+    provider: str,
+    model: str,
+    outcome: str,
+    error_class: str | None = None,
+    duration_ms: int | None = None,
+    http_status: int | None = None,
+    finish_reason: str | None = None,
+    input_tokens: int | None = None,
+    output_tokens: int | None = None,
+    cost_usd: float | None = None,
+) -> None:
+    """Append one model attempt to the active capture sink (ADR-0019)."""
+    sink = _ATTEMPTS.get()
+    if sink is None:
+        return
+    sink.append(
+        {
+            "provider": provider,
+            "model": model,
+            "outcome": outcome,
+            "error_class": error_class,
+            "duration_ms": duration_ms,
+            "http_status": http_status,
+            "finish_reason": finish_reason,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "cost_usd": cost_usd,
+        }
+    )
+
+
+def _attempt_outcome(error: BaseException) -> str:
+    if isinstance(error, TimeoutError):
+        return "timeout"
+    if isinstance(error, ValueError):
+        return "validation_failed"
+    if isinstance(error, httpx.TimeoutException):
+        return "timeout"
+    return "error"
+
+
+def _attempt_error_class(error: BaseException) -> str:
+    if isinstance(error, httpx.TimeoutException):
+        return "timeout"
+    if isinstance(error, httpx.HTTPStatusError):
+        return "provider_http"
+    if isinstance(error, ValueError):
+        return "validation"
+    if isinstance(error, (json.JSONDecodeError, KeyError, IndexError)):
+        return "provider_parse"
+    return "unknown"
 
 
 class CurriculumGenerator(Protocol):
@@ -422,6 +483,7 @@ class GeminiCurriculumGenerator:
                 if remaining <= 0.5:
                     break
                 try:
+                    attempt_start = time.monotonic()
                     response = self._post(
                         model,
                         self._payload(
@@ -443,6 +505,18 @@ class GeminiCurriculumGenerator:
                     text = str(
                         data["candidates"][0]["content"]["parts"][0]["text"]
                     )
+                    _record_attempt(
+                        provider="gemini",
+                        model=model,
+                        outcome="success",
+                        duration_ms=int(
+                            (time.monotonic() - attempt_start) * 1000
+                        ),
+                        http_status=response.status_code,
+                        finish_reason=data["candidates"][0].get(
+                            "finishReason"
+                        ),
+                    )
                     return _parse_reply(
                         text,
                         provider="gemini",
@@ -458,6 +532,20 @@ class GeminiCurriculumGenerator:
                     IndexError,
                 ) as error:
                     last_error = error
+                    _record_attempt(
+                        provider="gemini",
+                        model=model,
+                        outcome=_attempt_outcome(error),
+                        error_class=_attempt_error_class(error),
+                        duration_ms=int(
+                            (time.monotonic() - attempt_start) * 1000
+                        ),
+                        http_status=getattr(
+                            getattr(error, "response", None),
+                            "status_code",
+                            None,
+                        ),
+                    )
                     if (
                         isinstance(error, httpx.HTTPStatusError)
                         and error.response.status_code
@@ -522,13 +610,38 @@ class OpenAICurriculumGenerator:
             timeout=min(TIMEOUT_SECONDS, remaining),
             transport=self._transport,
         ) as client:
-            response = client.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers={"Authorization": f"Bearer {self.api_key}"},
-                json=payload,
-            )
-            response.raise_for_status()
+            attempt_start = time.monotonic()
+            try:
+                response = client.post(
+                    "https://api.openai.com/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {self.api_key}"},
+                    json=payload,
+                )
+                response.raise_for_status()
+            except (httpx.HTTPStatusError, httpx.TimeoutException) as error:
+                _record_attempt(
+                    provider="openai",
+                    model=self.model,
+                    outcome=_attempt_outcome(error),
+                    error_class=_attempt_error_class(error),
+                    duration_ms=int(
+                        (time.monotonic() - attempt_start) * 1000
+                    ),
+                    http_status=getattr(
+                        getattr(error, "response", None),
+                        "status_code",
+                        None,
+                    ),
+                )
+                raise
         text = str(response.json()["choices"][0]["message"]["content"])
+        _record_attempt(
+            provider="openai",
+            model=self.model,
+            outcome="success",
+            duration_ms=int((time.monotonic() - attempt_start) * 1000),
+            http_status=response.status_code,
+        )
         return _parse_reply(
             text,
             provider="openai",
@@ -621,6 +734,7 @@ class ChatCompletionsCurriculumGenerator:
                 if json_mode:
                     payload["response_format"] = {"type": "json_object"}
                 try:
+                    attempt_start = time.monotonic()
                     response = self._post(
                         payload,
                         timeout=min(TIMEOUT_SECONDS, remaining),
@@ -632,6 +746,24 @@ class ChatCompletionsCurriculumGenerator:
                     content = data["choices"][0]["message"].get("content")
                     if not isinstance(content, str) or not content.strip():
                         raise ValueError("provider returned no content")
+                    _record_attempt(
+                        provider=self.provider,
+                        model=model,
+                        outcome="success",
+                        duration_ms=int(
+                            (time.monotonic() - attempt_start) * 1000
+                        ),
+                        http_status=response.status_code,
+                        finish_reason=data["choices"][0].get(
+                            "finish_reason"
+                        ),
+                        input_tokens=(data.get("usage") or {}).get(
+                            "prompt_tokens"
+                        ),
+                        output_tokens=(data.get("usage") or {}).get(
+                            "completion_tokens"
+                        ),
+                    )
                     return _parse_reply(
                         content,
                         provider=self.provider,
@@ -648,6 +780,20 @@ class ChatCompletionsCurriculumGenerator:
                     TypeError,
                 ) as error:
                     last_error = error
+                    _record_attempt(
+                        provider=self.provider,
+                        model=model,
+                        outcome=_attempt_outcome(error),
+                        error_class=_attempt_error_class(error),
+                        duration_ms=int(
+                            (time.monotonic() - attempt_start) * 1000
+                        ),
+                        http_status=getattr(
+                            getattr(error, "response", None),
+                            "status_code",
+                            None,
+                        ),
+                    )
                     if (
                         isinstance(error, httpx.HTTPStatusError)
                         and error.response.status_code not in _RETRY_STATUS
@@ -820,7 +966,7 @@ def build_curriculum_generator(
         return _provider_generator(mode, settings, override)
     generators = [
         generator
-        for provider in ("groq", "openrouter", "openai", "gemini")
+        for provider in ("groq", "openrouter", "gemini")
         if (generator := _provider_generator(provider, settings, override))
     ]
     if not generators:
@@ -1064,9 +1210,14 @@ def generate_with_fallback(
     hint_level: int,
     fallback: AssistantReply,
     history: tuple[dict[str, str], ...] = (),
+    attempts: list[dict[str, object]] | None = None,
+    outcome: dict[str, str] | None = None,
 ) -> AssistantReply:
     if generator is None:
+        if outcome is not None:
+            outcome["fallback_reason"] = "not_model_backed"
         return fallback
+    token = _ATTEMPTS.set(attempts) if attempts is not None else None
     try:
         generated = generator.generate(
             brief,
@@ -1084,10 +1235,19 @@ def generate_with_fallback(
             audience=audience,
             age_mode=age_mode,
         ):
+            if outcome is not None:
+                outcome["fallback_reason"] = "validation_failed"
+                outcome["error_class"] = "validation"
             return fallback
     except Exception as error:  # noqa: BLE001 - provider failure must not break chat
         logger.warning("curriculum generator failed: %s", error)
+        if outcome is not None:
+            outcome["fallback_reason"] = "provider_error"
+            outcome["error_class"] = _attempt_error_class(error)
         return fallback
+    finally:
+        if token is not None:
+            _ATTEMPTS.reset(token)
     return AssistantReply(
         text=generated.text,
         suggestions=generated.suggestions,
@@ -1097,4 +1257,5 @@ def generate_with_fallback(
         role=fallback.role,
         citations=fallback.citations,
         provider=generated.provider,
+        model=generated.model,
     )

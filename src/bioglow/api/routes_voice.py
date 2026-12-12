@@ -7,15 +7,20 @@ receives text, so audio is never uploaded or written to disk.
 from __future__ import annotations
 
 import re
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field, field_validator
 
 from bioglow.answer_builder import answer_question
 from bioglow.api.auth import Principal
-from bioglow.api.deps import get_project_store, require_kid
+from bioglow.api.deps import (
+    get_assistance_runtime,
+    get_project_store,
+    require_kid,
+)
 from bioglow.api.rate_limit import check_rate
+from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.assistant_safety import redact_reply, screen_message, validate_reply
 from bioglow.media.memory import ProjectStore, project_summary
 from bioglow.orchestrator import RoutedRequest, route_request
@@ -73,6 +78,7 @@ class AskRequest(BaseModel):
     message: str = Field(min_length=1, max_length=600)
     age_mode: AgeMode | None = None
     session_number: int | None = Field(default=None, ge=1, le=10)
+    conversation_id: str | None = Field(default=None, max_length=64)
 
     @field_validator("message")
     @classmethod
@@ -268,19 +274,66 @@ def ask(
     payload: AskRequest,
     principal: Annotated[Principal, Depends(require_kid)],
     store: Annotated[ProjectStore, Depends(get_project_store)],
+    response: Response,
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
 ) -> dict[str, object]:
     check_rate(principal)
+    run = runtime.begin(
+        principal=principal,
+        harness_id="ask",
+        phase="answer",
+        route="/api/voice/ask",
+        method="POST",
+        input_text=payload.message,
+        conversation_id=payload.conversation_id,
+        age_mode=payload.age_mode,
+        modality="text",
+    )
+    body, detail = _compose(payload, principal, store)
+    harness_id = detail.pop("harness_id", None)
+    phase = detail.pop("phase", None)
+    if isinstance(harness_id, str) and isinstance(phase, str):
+        run.set_harness(harness_id, phase)
+    return run.finish(
+        body,
+        response,
+        **detail,
+    )
+
+
+def _compose(
+    payload: AskRequest,
+    principal: Principal,
+    store: ProjectStore,
+) -> tuple[dict[str, object], dict[str, Any]]:
     decision = screen_message(payload.message, audience="student")
     if not decision.allowed:
-        return _response(
+        body = _response(
             decision.reply or FALLBACK,
             status="refused",
             suggestions=TAP_QUESTIONS,
             safety=decision.category,
         )
+        return body, {
+            "status": "refused",
+            "generation_mode": "deterministic",
+            "output_text": str(body["reply"]),
+            "safety_category": decision.category,
+            "fallback_used": False,
+            "fallback_reason": "refusal",
+            "evidence": {},
+            "citations": [],
+        }
 
     routed = _route(payload, principal)
     intent = routed.decision.intent if routed is not None else None
+    intent_source = (
+        "rule"
+        if routed is not None
+        else ("default" if payload.session_number is None else None)
+    )
     age_mode = _resolved_age_mode(payload, routed)
     session_number = _resolved_session(payload, routed)
 
@@ -293,13 +346,29 @@ def ask(
             payload.message, session=session_number, limit=1
         )
         if matches:
-            record, _score = matches[0]
-            return _response(
+            record, score = matches[0]
+            body = _response(
                 project_summary(record, age_mode),
                 status="answered",
                 suggestions=TAP_QUESTIONS,
                 intent=intent,
             )
+            return body, {
+                "harness_id": "project-recall",
+                "status": "answered",
+                "generation_mode": "deterministic",
+                "output_text": str(body["reply"]),
+                "intent": intent,
+                "intent_source": intent_source,
+                "evidence": {
+                    "project_id": getattr(record, "id", None),
+                    "project_updated_at": getattr(
+                        record, "updated_at", None
+                    ),
+                    "score": round(float(score), 4),
+                },
+                "citations": [],
+            }
 
     try:
         result = answer_question(
@@ -308,12 +377,36 @@ def ask(
             session_number=session_number,
         )
     except Exception:  # noqa: BLE001 - a grounded refusal beats a broken screen
-        return _response(
+        body = _response(
             FALLBACK,
             status="refused",
             suggestions=TAP_QUESTIONS,
             intent=intent,
         )
+        return body, {
+            "status": "refused",
+            "generation_mode": "deterministic",
+            "output_text": str(body["reply"]),
+            "intent": intent,
+            "intent_source": intent_source,
+            "fallback_used": None,
+            "evidence": {"session_number": session_number},
+            "citations": [],
+        }
+
+    evidence: dict[str, object] = {
+        "session_number": session_number,
+        "confidence": round(float(result.confidence), 4),
+        "candidate_count": len(result.candidates),
+        "nearest_unit_ids": [
+            unit.label for unit in result.nearest_units
+        ][:10],
+        "claim_citation_ids": [
+            citation
+            for claim in result.claims
+            for citation in claim.citations
+        ][:20],
+    }
 
     if result.status == "answered":
         best = _best_answer(result, payload.message, age_mode)
@@ -323,29 +416,66 @@ def ask(
             age_mode,
             limit=6,
         )
-        return _response(
+        body = _response(
             _cap(best, 520) or _preview(full, age_mode),
             full_text=full or best,
             status="answered",
             suggestions=TAP_QUESTIONS,
             intent=intent,
         )
+        return body, {
+            "status": "answered",
+            "generation_mode": "deterministic",
+            "output_text": str(body["reply"]),
+            "intent": intent,
+            "intent_source": intent_source,
+            "confidence": round(float(result.confidence), 4),
+            "candidate_count": len(result.candidates),
+            "evidence": evidence,
+            "citations": [
+                citation
+                for claim in result.claims
+                for citation in claim.citations
+            ],
+        }
 
     if result.status == "candidates" and result.candidates:
         choices = tuple(
             _candidate_label(candidate.label)
             for candidate in result.candidates[:3]
         )
-        return _response(
+        body = _response(
             CANDIDATE_PROMPT,
             status="candidates",
             suggestions=choices,
             intent=intent,
         )
+        return body, {
+            "status": "candidates",
+            "generation_mode": "deterministic",
+            "output_text": str(body["reply"]),
+            "intent": intent,
+            "intent_source": intent_source,
+            "confidence": round(float(result.confidence), 4),
+            "candidate_count": len(result.candidates),
+            "evidence": evidence,
+            "citations": [],
+        }
 
-    return _response(
+    body = _response(
         FALLBACK,
         status="refused",
         suggestions=TAP_QUESTIONS,
         intent=intent,
     )
+    return body, {
+        "status": "refused",
+        "generation_mode": "deterministic",
+        "output_text": str(body["reply"]),
+        "intent": intent,
+        "intent_source": intent_source,
+        "confidence": round(float(result.confidence), 4),
+        "candidate_count": len(result.candidates),
+        "evidence": evidence,
+        "citations": [],
+    }
