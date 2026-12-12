@@ -173,6 +173,12 @@ python scripts/eval_golden.py --all --report
 The harness is implemented and the gate is currently **red**: golden and safety failures are owned by T-016 and retrieval coverage, not by the harness. A red gate blocks release by design; do not edit fixtures to make it green.
 
 
+## Room and remote access
+
+`.\scripts\serve.ps1` binds `0.0.0.0:8000` for room devices and prints the LAN addresses plus the one-time Windows Firewall rule (private networks only). Coach → **Share** shows those addresses and a locally generated QR code. `.\scripts	unnel.ps1` wraps ngrok for testing; the free tier shows an interstitial and rotates the URL, so regenerate the QR after a restart.
+
+Security headers (no-index, no-frame, CSP, HSTS through a trusted proxy), 30 questions/minute per kid session, coach PIN lockout, and a 15-minute idle logout are always on. The full runbook is [`docs/ops/remote-access.md`](docs/ops/remote-access.md).
+
 ## Repository layout
 
 ```

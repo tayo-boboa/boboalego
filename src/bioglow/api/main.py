@@ -28,6 +28,7 @@ from bioglow.api.routes_packs import router as packs_router
 from bioglow.api.routes_projects import router as projects_router
 from bioglow.api.routes_sessions import router as sessions_router
 from bioglow.api.routes_voice import router as voice_router
+from bioglow.api.security import install_security_headers
 from bioglow.app_settings import read_capture_state
 from bioglow.assistance_trace import AssistanceRuntime
 from bioglow.coach_auth import CoachAuth
@@ -111,6 +112,7 @@ def create_app(
         version=SERVICE_VERSION,
         lifespan=lifespan,
     )
+    install_security_headers(app)
     app.state.settings = settings
     app.state.assistance_runtime = runtime
     app.state.coach_auth = CoachAuth(

@@ -7,6 +7,7 @@ unfinished admin surface.
 
 from __future__ import annotations
 
+import socket
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -112,6 +113,62 @@ def login(
     auth.reset_failures()
     _issue_token_cookie(response, request, auth)
     return {"account": "coach", "expires_in": COACH_MAX_AGE}
+
+
+def _lan_addresses() -> list[str]:
+    """Private IPv4 addresses this laptop can be reached on (LAN mode)."""
+    found: set[str] = set()
+    try:
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            probe.connect(("8.8.8.8", 80))
+            found.add(str(probe.getsockname()[0]))
+        finally:
+            probe.close()
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(
+            socket.gethostname(), None, socket.AF_INET
+        ):
+            found.add(str(info[4][0]))
+    except OSError:
+        pass
+
+    def private(address: str) -> bool:
+        if address.startswith(("10.", "192.168.")):
+            return True
+        if address.startswith("172."):
+            try:
+                second = int(address.split(".")[1])
+            except (IndexError, ValueError):
+                return False
+            return 16 <= second <= 31
+        return False
+
+    return sorted(address for address in found if private(address))
+
+
+@router.get("/network")
+def coach_network(
+    request: Request,
+    _coach: Annotated[None, Depends(require_coach)],
+) -> dict[str, object]:
+    scheme = (
+        request.headers.get("x-forwarded-proto", "").split(",")[0].strip()
+        or request.url.scheme
+    )
+    host = request.headers.get("host") or request.url.netloc
+    port = request.url.port or 8000
+    return {
+        "origin": f"{scheme}://{host}",
+        "host": host,
+        "scheme": scheme,
+        "port": port,
+        "lan_urls": [
+            f"http://{address}:{port}" for address in _lan_addresses()
+        ],
+    }
 
 
 @router.get("/session")

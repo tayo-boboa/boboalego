@@ -26,6 +26,7 @@ type EntryProps = {
   onOpenApprovals?: () => void
   onOpenLogs?: () => void
   onOpenPulse?: () => void
+  onOpenShare?: () => void
 }
 
 function errorMessage(error: unknown): string {
@@ -45,6 +46,7 @@ export default function Entry({
   onOpenApprovals,
   onOpenLogs,
   onOpenPulse,
+  onOpenShare,
 }: EntryProps) {
   const [teamCode, setTeamCode] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -529,6 +531,15 @@ export default function Entry({
                       onClick={onOpenPulse}
                     >
                       Pulse →
+                    </button>
+                  ) : null}
+                  {onOpenShare ? (
+                    <button
+                      className="button button--quiet"
+                      type="button"
+                      onClick={onOpenShare}
+                    >
+                      Share →
                     </button>
                   ) : null}
                   {onExitCoach ? (

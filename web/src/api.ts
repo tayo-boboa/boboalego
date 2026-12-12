@@ -340,6 +340,18 @@ export async function getPulse(): Promise<Pulse> {
   return request<Pulse>('/api/coach/pulse')
 }
 
+export type CoachNetwork = {
+  origin: string
+  host: string
+  scheme: string
+  port: number
+  lan_urls: string[]
+}
+
+export async function getCoachNetwork(): Promise<CoachNetwork> {
+  return request<CoachNetwork>('/api/coach/network', undefined, 5000)
+}
+
 export type CoachCredentials = {
   coach_pin_source: 'env' | 'coach'
   team_code_source: 'env' | 'coach'

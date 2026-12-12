@@ -12,6 +12,7 @@ import BuildBoard from './screens/BuildBoard'
 import BuildLibrary from './screens/BuildLibrary'
 import Approvals from './screens/Approvals'
 import CoachEvaluation from './screens/CoachEvaluation'
+import CoachQr from './screens/CoachQr'
 import Logs from './screens/Logs'
 import PulsePanel from './screens/Pulse'
 import Entry from './screens/Entry'
@@ -57,6 +58,7 @@ type View =
   | 'approvals'
   | 'logs'
   | 'pulse'
+  | 'share'
 type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
@@ -95,7 +97,8 @@ function App() {
     view === 'coach' ||
     view === 'approvals' ||
     view === 'logs' ||
-    view === 'pulse'
+    view === 'pulse' ||
+    view === 'share'
 
   useEffect(() => {
     let cancelled = false
@@ -302,6 +305,13 @@ function App() {
             Pulse
           </button>
           <button
+            type="button"
+            aria-current={view === 'share' ? 'page' : undefined}
+            onClick={() => setView('share')}
+          >
+            Share
+          </button>
+          <button
             className="coach-nav__exit"
             type="button"
             onClick={() => void exitCoach()}
@@ -322,6 +332,7 @@ function App() {
           onOpenApprovals={() => setView('approvals')}
           onOpenLogs={() => setView('logs')}
           onOpenPulse={() => setView('pulse')}
+          onOpenShare={() => setView('share')}
         />
       ) : null}
 
@@ -331,6 +342,7 @@ function App() {
           onOpenApprovals={() => setView('approvals')}
           onOpenLogs={() => setView('logs')}
           onOpenPulse={() => setView('pulse')}
+          onOpenShare={() => setView('share')}
         />
       ) : null}
 
@@ -344,6 +356,10 @@ function App() {
 
       {view === 'pulse' && coachAuthed ? (
         <PulsePanel onClose={() => setView('coach')} />
+      ) : null}
+
+      {view === 'share' && coachAuthed ? (
+        <CoachQr onClose={() => setView('coach')} />
       ) : null}
 
       {view === 'avatars' && session ? (

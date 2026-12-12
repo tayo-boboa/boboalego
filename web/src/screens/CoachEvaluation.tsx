@@ -24,6 +24,7 @@ type CoachEvaluationProps = {
   onOpenApprovals?: () => void
   onOpenLogs?: () => void
   onOpenPulse?: () => void
+  onOpenShare?: () => void
 }
 
 const HARNESSES: { value: string; label: string }[] = [
@@ -77,6 +78,7 @@ export default function CoachEvaluation({
   onOpenApprovals,
   onOpenLogs,
   onOpenPulse,
+  onOpenShare,
 }: CoachEvaluationProps) {
   const [tab, setTab] = useState<Tab>('queue')
   const [filters, setFilters] = useState<CoachTraceFilters>({})
@@ -400,6 +402,15 @@ export default function CoachEvaluation({
               onClick={onOpenPulse}
             >
               Pulse
+            </button>
+          ) : null}
+          {onOpenShare ? (
+            <button
+              className="button button--quiet"
+              type="button"
+              onClick={onOpenShare}
+            >
+              Share
             </button>
           ) : null}
           <button className="button button--quiet" type="button" onClick={onClose}>

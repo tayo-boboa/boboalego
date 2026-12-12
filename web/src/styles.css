@@ -6888,3 +6888,54 @@ h3,
 .pulse-summary {
   margin-bottom: 16px;
 }
+
+/* Share / QR page */
+.share-addresses {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.share-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf6;
+  font-size: 0.86rem;
+}
+
+.share-address code {
+  overflow-wrap: anywhere;
+}
+
+.share-address input {
+  accent-color: var(--leaf);
+}
+
+.share-qr {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.share-qr img {
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: #fff;
+  padding: 8px;
+}
+
+.share-notes {
+  margin-top: 16px;
+}
+
+.share-notes ul {
+  margin: 8px 0 0 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+}
