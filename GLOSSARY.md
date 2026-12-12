@@ -226,6 +226,18 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Assistance run**: One request through one assistance harness phase, from input to final response. It is the unit a trace and a thumbs response attach to.
 
+**Run trace**: The local record of one assistance run: identity, outcome, evidence, and timing, with optional redacted content. It is not a chat log.
+
+**Run ID**: The opaque identifier for one assistance run, used to attach feedback and find its trace.
+
+**Conversation ID**: An opaque client-generated identifier that links successive runs in one assistant panel. It is not a person or provider identifier.
+
+**Content mode**: Whether a trace stores no text (`none`) or coach-approved redacted text (`redacted`). Raw child text is never a mode.
+
+**Redacted text**: Text passed through the local PII redactor before storage. It is lower risk, not guaranteed safe.
+
+**Trace schema version**: The integer version of the run-trace record contract.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
