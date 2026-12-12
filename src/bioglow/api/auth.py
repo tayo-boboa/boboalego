@@ -18,6 +18,9 @@ AgeBand = Literal["5-7", "8-12"]
 
 SESSION_LIFETIME = timedelta(hours=12)
 IDLE_TIMEOUT = timedelta(minutes=15)
+# Guests get a longer window so a demo table does not lose its session while
+# the coach is helping someone else; members and pending sessions stay at 15.
+VISITOR_IDLE_TIMEOUT = timedelta(hours=2)
 IDLE_TOUCH = timedelta(seconds=60)
 PBKDF2_ITERATIONS = 600_000
 MAX_MEMBERS = 12
@@ -441,9 +444,14 @@ class KidStore:
         last_seen = datetime.fromisoformat(
             str(row["last_seen_at"] or row["created_at"])
         )
-        if now - last_seen > IDLE_TIMEOUT:
-            # Fifteen minutes of inactivity ends the session, even if the
-            # absolute 12-hour lifetime has not run out.
+        idle_limit = (
+            VISITOR_IDLE_TIMEOUT
+            if str(row["account_kind"]) == "visitor"
+            else IDLE_TIMEOUT
+        )
+        if now - last_seen > idle_limit:
+            # Idle expiry ends the session even if the absolute 12-hour
+            # lifetime has not run out.
             self._delete_session_id(str(row["id"]))
             return None
         if now - last_seen > IDLE_TOUCH:

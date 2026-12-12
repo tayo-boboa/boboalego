@@ -2,7 +2,7 @@
 
 Two coach screens: **Approvals** (sources and projects) and **Safety log** (blocked events). Both require the coach PIN.
 
-Once you sign in, a coach bar stays at the top of every coach page with **Workspace**, **Approvals**, **Safety log**, and **Exit coach**. Moving between them never returns you to the login screen. The session ends after **15 minutes of inactivity** and slides while you keep using it; **Exit coach** clears it immediately. Child, visitor, and pending sessions use the same 15-minute idle rule.
+Once you sign in, a coach bar stays at the top of every coach page with **Workspace**, **Approvals**, **Safety log**, and **Exit coach**. Moving between them never returns you to the login screen. The session ends after **15 minutes of inactivity** and slides while you keep using it; **Exit coach** clears it immediately. Members and pending sessions use the 15-minute rule; visitors get 2 hours.
 
 ## Sources
 

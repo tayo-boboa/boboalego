@@ -149,8 +149,12 @@ function App() {
     window.addEventListener('touchstart', touch, { passive: true })
     document.addEventListener('visibilitychange', touch)
 
+    const idleLimitMs =
+      session?.account === 'visitor'
+        ? 2 * 60 * 60 * 1000
+        : 15 * 60 * 1000
     const timer = window.setInterval(() => {
-      if (Date.now() - lastActivity.current < 15 * 60 * 1000) {
+      if (Date.now() - lastActivity.current < idleLimitMs) {
         return
       }
       if (coachAuthed) {

@@ -86,7 +86,7 @@ Rotate the team code after sharing a tunnel URL (coach panel → **Sign-in codes
 - **Security headers**: `X-Robots-Tag: noindex, nofollow`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, a restrictive CSP, `Permissions-Policy` (microphone only for this origin), and HSTS when the request arrives over HTTPS.
 - **Proxy awareness**: `serve.ps1` runs uvicorn with `--proxy-headers --forwarded-allow-ips=127.0.0.1`, so `X-Forwarded-Proto: https` from ngrok produces HTTPS cookies and HSTS.
 - **Rate limits**: 30 questions per minute per kid session; five wrong coach PINs lock sign-in for about a minute.
-- **Idle logout**: 15 minutes without real user input for members, visitors, pending sessions, and coaches.
+- **Idle logout**: 15 minutes without real user input for members, pending sessions, and coaches; 2 hours for visitors.
 - **No-store** on the HTML shell and every `/api/` response.
 
 A tunnel does not weaken the team code or coach PIN; it only widens who can reach the login screen.

@@ -29,7 +29,7 @@ Delete the keys in the DB (or use **Use defaults**) to restore these. Off stops 
 
 ## Coach access and sign-in codes
 
-Child, visitor, and pending sessions end after **15 minutes of inactivity** (the 12-hour absolute cap still applies). Coach sessions use the same 15-minute idle window, refreshed by any coach request and ended by **Exit coach**.
+Members and pending sessions end after **15 minutes of inactivity**; visitors get **2 hours** so a demo table is not kicked while a coach helps elsewhere. The 12-hour absolute cap still applies. Coach sessions use the same 15-minute idle window, refreshed by any coach request and ended by **Exit coach**.
 
 The coach PIN is `BIOGLOW_COACH_PIN`, default **`coach-me`**. The team code is `BIOGLOW_TEAM_CODE`, default `change-me`. Both are weak defaults: change them before a club session.
 

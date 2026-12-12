@@ -264,7 +264,9 @@ def test_idle_kid_session_expires_after_fifteen_minutes(
     assert remaining == 0
 
 
-def test_idle_visitor_session_expires_too(tmp_path: Path) -> None:
+def test_idle_visitor_session_expires_after_two_hours(
+    tmp_path: Path,
+) -> None:
     import sqlite3
     from datetime import UTC, datetime, timedelta
 
@@ -276,7 +278,7 @@ def test_idle_visitor_session_expires_too(tmp_path: Path) -> None:
     assert visitor.status_code == 200
     assert visitor.json()["account"] == "visitor"
 
-    idle = (datetime.now(UTC) - timedelta(minutes=15, seconds=5)).isoformat()
+    idle = (datetime.now(UTC) - timedelta(hours=2, seconds=5)).isoformat()
     connection = sqlite3.connect(str(settings.db_path))
     try:
         connection.execute(
@@ -296,3 +298,30 @@ def test_idle_visitor_session_expires_too(tmp_path: Path) -> None:
     finally:
         connection.close()
     assert remaining == 0
+
+
+def test_visitor_survives_fifteen_idle_minutes(tmp_path: Path) -> None:
+    import sqlite3
+    from datetime import UTC, datetime, timedelta
+
+    client, _store, settings = _school(tmp_path)
+    client.post("/api/enter", json={"team_code": "TEAM1234"})
+    assert (
+        client.post(
+            "/api/enter/visitor", json={"mode": "builder"}
+        ).status_code
+        == 200
+    )
+
+    idle = (datetime.now(UTC) - timedelta(minutes=20)).isoformat()
+    connection = sqlite3.connect(str(settings.db_path))
+    try:
+        connection.execute(
+            "UPDATE kid_sessions SET last_seen_at = ?", (idle,)
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    assert client.get("/api/session").status_code == 200
+    assert client.get("/api/session").json()["account"] == "visitor"
