@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   ApiRequestError,
   askQuestion,
@@ -7,6 +7,7 @@ import {
 } from '../api'
 import ThumbFeedback from '../components/ThumbFeedback'
 import { usePushToTalk } from '../hooks/usePushToTalk'
+import { useSpeech } from '../hooks/useSpeech'
 
 type AskProps = {
   ageMode: Mode
@@ -51,12 +52,6 @@ export default function Ask({ ageMode, onBack }: AskProps) {
     },
   })
 
-  useEffect(() => {
-    return () => {
-      window.speechSynthesis?.cancel()
-    }
-  }, [])
-
   function cancelListening() {
     cancel()
     setTranscript('')
@@ -89,13 +84,13 @@ export default function Ask({ ageMode, onBack }: AskProps) {
     }
   }
 
+  const speech = useSpeech()
+
   function readAloud() {
-    if (!answer || !window.speechSynthesis) {
+    if (!answer) {
       return
     }
-    const text = expanded ? answer.full_reply : answer.reply
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(new SpeechSynthesisUtterance(text))
+    speech.speak(expanded ? answer.full_reply : answer.reply)
   }
 
   function askAnother() {
@@ -268,9 +263,11 @@ export default function Ask({ ageMode, onBack }: AskProps) {
                 <button
                   className="button button--quiet"
                   type="button"
-                  onClick={readAloud}
+                  onClick={() =>
+                    speech.speaking ? speech.stop() : readAloud()
+                  }
                 >
-                  Read aloud
+                  {speech.speaking ? 'Stop reading' : 'Read aloud'}
                 </button>
                 {canExpand ? (
                   <button
@@ -289,6 +286,11 @@ export default function Ask({ ageMode, onBack }: AskProps) {
                   Ask another
                 </button>
               </div>
+              {speech.hint ? (
+                <p className="assistant-mic-note" role="status">
+                  {speech.hint}
+                </p>
+              ) : null}
               <ThumbFeedback requestId={answer.request_id} />
             </section>
           ) : null}

@@ -13,6 +13,7 @@ import {
   type Mode,
 } from '../api'
 import PushToTalkButton from './PushToTalkButton'
+import { useSpeech } from '../hooks/useSpeech'
 import ThumbFeedback from './ThumbFeedback'
 
 type Audience = 'student' | 'facilitator'
@@ -170,22 +171,17 @@ export default function BuildAssistant({
     endRef.current?.scrollIntoView({ block: 'nearest' })
   }, [messages, busy])
 
-  useEffect(() => {
-    return () => {
-      window.speechSynthesis?.cancel()
-    }
-  }, [])
+  const speech = useSpeech()
 
   function readLast() {
     const last = [...messages]
       .reverse()
       .find((message) => message.role === 'assistant')
-    if (!last || !window.speechSynthesis) {
-      return
+    if (last) {
+      speech.speak(last.text)
     }
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(new SpeechSynthesisUtterance(last.text))
   }
+
 
   async function send(text: string) {
     const message = text.trim()
@@ -402,6 +398,11 @@ export default function BuildAssistant({
               </span>
             ) : null}
           </div>
+          {speech.hint ? (
+            <p className="assistant-mic-note" role="status">
+              {speech.hint}
+            </p>
+          ) : null}
 
           <div className="assistant-chips" aria-label="Suggested questions">
             {suggestions.map((prompt) => (

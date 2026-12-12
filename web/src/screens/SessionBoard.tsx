@@ -6,6 +6,7 @@ import {
   type SessionDetail,
 } from '../api'
 import CurriculumAssistant from '../components/CurriculumAssistant'
+import { useSpeech } from '../hooks/useSpeech'
 import Notebook from '../components/Notebook'
 import Slide from '../components/Slide'
 import Projector from './Projector'
@@ -75,24 +76,18 @@ export default function SessionBoard({
     return () => window.clearInterval(timer)
   }, [timerRunning])
 
-  useEffect(() => {
-    return () => {
-      window.speechSynthesis?.cancel()
-    }
-  }, [])
-
   const current = detail?.slides[index] ?? null
   const buildForSlide = detail?.builds[0] ?? null
   const slideBuild =
     current?.build_relevant && buildForSlide ? buildForSlide : null
 
+  const speech = useSpeech()
+
   function readCurrent() {
-    if (!current || !window.speechSynthesis) {
+    if (!current) {
       return
     }
-    const text = [current.title, ...current.bullets].join('. ')
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(new SpeechSynthesisUtterance(text))
+    speech.speak([current.title, ...current.bullets].join('. '))
   }
 
   function go(next: number) {
@@ -197,6 +192,11 @@ export default function SessionBoard({
                   }
                 />
 
+                {speech.hint ? (
+                  <p className="assistant-mic-note" role="status">
+                    {speech.hint}
+                  </p>
+                ) : null}
                 <div className="deck-nav">
                   <button
                     className="button button--ghost"
