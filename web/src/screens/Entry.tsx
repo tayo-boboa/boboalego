@@ -5,6 +5,7 @@ import {
   enterTeam,
   getAssistanceTrace,
   getCoachCredentials,
+  getSafetyEvents,
   resetAssistanceTrace,
   saveAssistanceTrace,
   saveCoachCredentials,
@@ -19,6 +20,8 @@ type EntryProps = {
   healthState: HealthState
   onSession: (session: Session) => void
   onOpenCoach?: () => void
+  onOpenApprovals?: () => void
+  onOpenLogs?: () => void
 }
 
 function errorMessage(error: unknown): string {
@@ -32,6 +35,8 @@ export default function Entry({
   healthState,
   onSession,
   onOpenCoach,
+  onOpenApprovals,
+  onOpenLogs,
 }: EntryProps) {
   const [teamCode, setTeamCode] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -58,6 +63,7 @@ export default function Entry({
   const [credBusy, setCredBusy] = useState(false)
   const [credError, setCredError] = useState<string | null>(null)
   const [credMessage, setCredMessage] = useState<string | null>(null)
+  const [urgentOpen, setUrgentOpen] = useState(0)
 
   const statusLabel =
     healthState === 'online'
@@ -97,10 +103,12 @@ export default function Entry({
     try {
       await coachLogin(pin)
       setPin('')
-      const [state, creds] = await Promise.all([
+      const [state, creds, safety] = await Promise.all([
         getAssistanceTrace(),
         getCoachCredentials(),
+        getSafetyEvents({ acknowledged: false, limit: 1 }),
       ])
+      setUrgentOpen(safety.counts.urgent_unacknowledged)
       setTrace(state)
       setTraceDraft({
         enabled: state.enabled,
@@ -459,7 +467,41 @@ export default function Entry({
                       Open evaluation →
                     </button>
                   ) : null}
+                  {onOpenApprovals ? (
+                    <button
+                      className="button button--quiet"
+                      type="button"
+                      onClick={onOpenApprovals}
+                    >
+                      Approvals →
+                    </button>
+                  ) : null}
+                  {onOpenLogs ? (
+                    <button
+                      className="button button--quiet"
+                      type="button"
+                      onClick={onOpenLogs}
+                    >
+                      Safety log →
+                    </button>
+                  ) : null}
                 </div>
+
+                {urgentOpen > 0 ? (
+                  <p className="error-banner" role="alert">
+                    {urgentOpen} urgent safety event
+                    {urgentOpen === 1 ? '' : 's'} need acknowledgement.
+                    {onOpenLogs ? (
+                      <button
+                        className="button button--danger"
+                        type="button"
+                        onClick={onOpenLogs}
+                      >
+                        Review now
+                      </button>
+                    ) : null}
+                  </p>
+                ) : null}
 
                 {credentials ? (
                   <form

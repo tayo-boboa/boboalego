@@ -150,6 +150,7 @@ Assistance traces and thumbs are **off by default**. A coach enables them from t
 - Traces live in `data/assistance-traces.sqlite3`; retention follows `BIOGLOW_CHAT_RETENTION_DAYS` (30 days).
 - Coaches review, label, delete, and export from the evaluation workspace behind the coach PIN.
 - Only a coach can rotate the team code or coach PIN, from the same panel. Coach sessions use short-lived signed cookies; the default PIN is `coach-me` until changed.
+- **Approvals** (sources and projects) and the **Safety log** live behind the same PIN; the runbook is [`docs/ops/coach-approvals.md`](docs/ops/coach-approvals.md).
 - `GET /api/health` reports a `capture` object with counters and the last error class.
 
 Operational steps, troubleshooting, and rollback are in [`docs/ops/assistance-evaluation.md`](docs/ops/assistance-evaluation.md); the coach one-pager is [`docs/ops/coach-assistance-note.md`](docs/ops/coach-assistance-note.md). The release gate is ADR-0026 and its record is [`docs/ops/assistance-evaluation-acceptance.md`](docs/ops/assistance-evaluation-acceptance.md).

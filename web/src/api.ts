@@ -142,6 +142,140 @@ export async function coachLogin(pin: string): Promise<void> {
   })
 }
 
+export type AdminProjectStatus = 'pending' | 'approved' | 'rejected'
+
+export type AdminProject = {
+  id: string
+  title: string
+  session: number | null
+  description: string
+  status: AdminProjectStatus | 'deleted'
+  video_url: string | null
+}
+
+export async function getAdminProjects(
+  status: AdminProjectStatus | 'all',
+): Promise<{ projects: AdminProject[]; count: number }> {
+  const query = new URLSearchParams({ status })
+  return request<{ projects: AdminProject[]; count: number }>(
+    `/api/coach/projects?${query}`,
+  )
+}
+
+export async function approveProject(id: string): Promise<AdminProject> {
+  return request<AdminProject>(
+    `/api/projects/${encodeURIComponent(id)}/approve`,
+    { method: 'POST' },
+  )
+}
+
+export async function rejectProject(id: string): Promise<AdminProject> {
+  return request<AdminProject>(
+    `/api/projects/${encodeURIComponent(id)}/reject`,
+    { method: 'POST' },
+  )
+}
+
+export async function unpublishProject(id: string): Promise<AdminProject> {
+  return request<AdminProject>(
+    `/api/coach/projects/${encodeURIComponent(id)}/unpublish`,
+    { method: 'POST' },
+  )
+}
+
+export async function deleteProject(id: string): Promise<void> {
+  await request<{ status: string }>(
+    `/api/projects/${encodeURIComponent(id)}`,
+    { method: 'DELETE' },
+  )
+}
+
+export type SourceRow = {
+  chunk_id: string
+  doc_id: string | null
+  session: string | null
+  visibility: string | null
+  approved: boolean
+  snippet: string | null
+}
+
+export async function getSources(
+  status: 'pending' | 'approved' | 'all',
+  limit = 50,
+): Promise<{
+  sources: SourceRow[]
+  counts: { pending: number; approved: number }
+}> {
+  const query = new URLSearchParams({ status, limit: String(limit) })
+  return request<{
+    sources: SourceRow[]
+    counts: { pending: number; approved: number }
+  }>(`/api/coach/sources?${query}`)
+}
+
+export async function setSourcesApproved(
+  chunkIds: string[],
+  approved: boolean,
+): Promise<{ updated: number; approved: boolean }> {
+  return request<{ updated: number; approved: boolean }>(
+    '/api/coach/sources/approval',
+    {
+      method: 'POST',
+      body: JSON.stringify({ chunk_ids: chunkIds, approved }),
+    },
+  )
+}
+
+export type SafetyEvent = {
+  event_id: string
+  created_at_ms: number
+  severity: 'info' | 'warn' | 'urgent'
+  category: string
+  harness_id: string | null
+  route: string | null
+  run_id: string | null
+  acknowledged_at_ms: number | null
+  acknowledged_by: string | null
+}
+
+export type SafetyEvents = {
+  events: SafetyEvent[]
+  counts: {
+    total: number
+    unacknowledged: number
+    urgent_unacknowledged: number
+  }
+}
+
+export async function getSafetyEvents(params?: {
+  severity?: 'info' | 'warn' | 'urgent'
+  acknowledged?: boolean
+  limit?: number
+}): Promise<SafetyEvents> {
+  const query = new URLSearchParams()
+  if (params?.severity) query.set('severity', params.severity)
+  if (params?.acknowledged !== undefined) {
+    query.set('acknowledged', String(params.acknowledged))
+  }
+  if (params?.limit) query.set('limit', String(params.limit))
+  return request<SafetyEvents>(`/api/coach/safety/events?${query}`)
+}
+
+export async function acknowledgeSafetyEvent(id: string): Promise<void> {
+  await request<{ event_id: string; acknowledged: boolean }>(
+    `/api/coach/safety/events/${encodeURIComponent(id)}/ack`,
+    { method: 'POST' },
+  )
+}
+
+export async function acknowledgeUrgentSafety(): Promise<number> {
+  const body = await request<{ acknowledged: number }>(
+    '/api/coach/safety/ack-urgent',
+    { method: 'POST' },
+  )
+  return body.acknowledged
+}
+
 export type CoachCredentials = {
   coach_pin_source: 'env' | 'coach'
   team_code_source: 'env' | 'coach'

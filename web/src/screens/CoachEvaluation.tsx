@@ -6,6 +6,7 @@ import {
   getAssistanceTrace,
   getCoachTrace,
   getCoachTraces,
+  getSafetyEvents,
   saveAssistanceTrace,
   saveCoachReview,
   type AssistanceTraceState,
@@ -19,6 +20,8 @@ type Tab = 'queue' | 'all'
 
 type CoachEvaluationProps = {
   onClose: () => void
+  onOpenApprovals?: () => void
+  onOpenLogs?: () => void
 }
 
 const HARNESSES: { value: string; label: string }[] = [
@@ -69,6 +72,8 @@ function errorMessage(error: unknown): string {
 
 export default function CoachEvaluation({
   onClose,
+  onOpenApprovals,
+  onOpenLogs,
 }: CoachEvaluationProps) {
   const [tab, setTab] = useState<Tab>('queue')
   const [filters, setFilters] = useState<CoachTraceFilters>({})
@@ -96,6 +101,7 @@ export default function CoachEvaluation({
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [capture, setCapture] = useState<AssistanceTraceState | null>(null)
   const [captureBusy, setCaptureBusy] = useState(false)
+  const [urgent, setUrgent] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -108,6 +114,25 @@ export default function CoachEvaluation({
       })
     return () => {
       cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    const poll = () => {
+      getSafetyEvents({ acknowledged: false, limit: 1 })
+        .then((body) => {
+          if (!cancelled) {
+            setUrgent(body.counts.urgent_unacknowledged)
+          }
+        })
+        .catch(() => {})
+    }
+    poll()
+    const timer = window.setInterval(poll, 15000)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
     }
   }, [])
 
@@ -340,6 +365,27 @@ export default function CoachEvaluation({
                   : 'Turn capture on'}
             </button>
           ) : null}
+          {onOpenApprovals ? (
+            <button
+              className="button button--quiet"
+              type="button"
+              onClick={onOpenApprovals}
+            >
+              Approvals
+            </button>
+          ) : null}
+          {onOpenLogs ? (
+            <button
+              className="button button--quiet"
+              type="button"
+              onClick={onOpenLogs}
+            >
+              Safety log
+              {urgent > 0 ? (
+                <span className="coach-count">{urgent}</span>
+              ) : null}
+            </button>
+          ) : null}
           <button className="button button--quiet" type="button" onClick={onClose}>
             Back to entry
           </button>
@@ -360,6 +406,15 @@ export default function CoachEvaluation({
           </button>
         </div>
       </div>
+
+      {urgent > 0 ? (
+        <div className="coach-off-banner coach-off-banner--warn" role="alert">
+          <strong>
+            {urgent} urgent safety event{urgent === 1 ? '' : 's'} open.
+          </strong>{' '}
+          Open the safety log and acknowledge them.
+        </div>
+      ) : null}
 
       {capture && !capture.enabled ? (
         <div className="coach-off-banner" role="status">

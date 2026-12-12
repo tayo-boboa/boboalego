@@ -4,7 +4,9 @@ import Ask from './screens/Ask'
 import AvatarPicker from './screens/AvatarPicker'
 import BuildBoard from './screens/BuildBoard'
 import BuildLibrary from './screens/BuildLibrary'
+import Approvals from './screens/Approvals'
 import CoachEvaluation from './screens/CoachEvaluation'
+import Logs from './screens/Logs'
 import Entry from './screens/Entry'
 import FooterDancer from './components/FooterDancer'
 import GameLab from './screens/GameLab'
@@ -45,6 +47,8 @@ type View =
   | 'buildLibrary'
   | 'ask'
   | 'coach'
+  | 'approvals'
+  | 'logs'
 type BuildMode = 'curriculum' | 'game'
 
 function LeafMark() {
@@ -194,11 +198,25 @@ function App() {
           healthState={healthState}
           onSession={acceptSession}
           onOpenCoach={() => setView('coach')}
+          onOpenApprovals={() => setView('approvals')}
+          onOpenLogs={() => setView('logs')}
         />
       ) : null}
 
       {view === 'coach' ? (
-        <CoachEvaluation onClose={() => setView('entry')} />
+        <CoachEvaluation
+          onClose={() => setView('entry')}
+          onOpenApprovals={() => setView('approvals')}
+          onOpenLogs={() => setView('logs')}
+        />
+      ) : null}
+
+      {view === 'approvals' ? (
+        <Approvals onClose={() => setView('entry')} />
+      ) : null}
+
+      {view === 'logs' ? (
+        <Logs onClose={() => setView('entry')} />
       ) : null}
 
       {view === 'avatars' && session ? (

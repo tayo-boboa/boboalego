@@ -36,6 +36,7 @@ from bioglow.assistance_registry import (
 )
 from bioglow.assistant_safety import EMAIL_PATTERN, URL_PATTERN
 from bioglow.config import Settings
+from bioglow.safety_log import event_db_path, record_event, severity_for
 
 logger = logging.getLogger(__name__)
 
@@ -980,10 +981,12 @@ class AssistanceRun:
                 identity_payload["version"]
             )
 
+        recorded_run_id: str | None = None
         if self.runtime.active and entry is not None:
             run_id = new_run_id()
             conversation_id = self.conversation_id or new_conversation_id()
             payload["request_id"] = run_id
+            recorded_run_id = run_id
             payload["conversation_id"] = conversation_id
             with contextlib.suppress(AttributeError):
                 response.headers["X-Request-Id"] = run_id
@@ -1016,6 +1019,21 @@ class AssistanceRun:
                 model_ms=model_ms,
             )
             self.runtime.enqueue(record)
+
+        if safety_category:
+            # The safety log is independent of capture: it stores only the
+            # category, severity, harness, route, and optional trace id.
+            try:
+                record_event(
+                    event_db_path(self.runtime.settings.data_dir),
+                    severity=severity_for(safety_category),
+                    category=safety_category,
+                    harness_id=self.harness_id,
+                    route=self.route,
+                    run_id=recorded_run_id,
+                )
+            except Exception:  # noqa: BLE001 - never break a refusal
+                logger.warning("safety event was not recorded")
         return payload
 
     def __enter__(self) -> AssistanceRun:

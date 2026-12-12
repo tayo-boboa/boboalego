@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 
 from bioglow.api.auth import KidStore
 from bioglow.api.errors import install_error_handlers
+from bioglow.api.routes_admin import router as admin_router
 from bioglow.api.routes_assistance import router as assistance_router
 from bioglow.api.routes_coach import router as coach_router
 from bioglow.api.routes_game_lab import router as game_lab_router
@@ -102,6 +103,7 @@ def create_app(
     install_error_handlers(app)
     app.include_router(kid_router)
     app.include_router(coach_router)
+    app.include_router(admin_router)
     app.include_router(sessions_router)
     app.include_router(assistance_router)
     app.include_router(voice_router)

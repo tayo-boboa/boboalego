@@ -489,10 +489,14 @@ class ProjectStore:
         *,
         approved_only: bool = True,
         session: int | None = None,
+        status: str | None = None,
     ) -> list[ProjectRecord]:
         clauses = ["status != 'deleted'"]
         values: list[object] = []
-        if approved_only:
+        if status is not None:
+            clauses.append("status = ?")
+            values.append(status)
+        elif approved_only:
             clauses.append("status = 'approved'")
         if session is not None:
             clauses.append("session = ?")
@@ -505,6 +509,20 @@ class ProjectStore:
                 values,
             ).fetchall()
         return [_record(row) for row in rows]
+
+    def unpublish(self, project_id: str) -> ProjectRecord | None:
+        """Return an approved project to pending without deleting its media."""
+        now = _now()
+        with contextlib.closing(self._connect()) as connection, connection:
+            connection.execute(
+                """
+                    UPDATE projects
+                    SET status = 'pending', approved_at = NULL, updated_at = ?
+                    WHERE id = ? AND status = 'approved'
+                """,
+                (now, project_id),
+            )
+        return self.get(project_id)
 
     def approve(self, project_id: str) -> ProjectRecord | None:
         now = _now()

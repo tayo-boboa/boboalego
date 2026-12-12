@@ -6677,3 +6677,68 @@ h3,
 .credentials-panel .success-banner {
   margin: 0;
 }
+
+/* Approvals and safety log */
+.approval-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.approval-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.approval-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.approval-card p {
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.approval-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+  align-self: center;
+}
+
+.coach-chip--urgent,
+.coach-chip--rejected {
+  background: var(--berry-soft);
+  color: #9c2036;
+}
+
+.coach-chip--warn,
+.coach-chip--pending {
+  background: var(--sun-soft);
+  color: #7a4b00;
+}
+
+.coach-chip--info {
+  background: var(--sky-soft);
+  color: #12617a;
+}
+
+.coach-chip--approved {
+  background: var(--leaf-soft);
+  color: var(--leaf-strong);
+}
+
+.error-banner .button {
+  margin-top: 8px;
+}
