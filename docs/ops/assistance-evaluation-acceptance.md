@@ -4,7 +4,7 @@
 - **Plan:** [ADR-0026](../adr/0026-evaluation-acceptance-and-rollout.md)
 - **Map:** [#195](https://github.com/tayo-boboa/boboalego/issues/195)
 - **Record date:** 2026-12-12
-- **Commit:** `67edb5a` (automated run); feature work landed in `88ae98f`, `4ffb684`, `5483bd7`, `1c0bbd0`, `85dae5f`
+- **Commit:** `c620d06` (automated run); feature work landed in `88ae98f`, `4ffb684`, `5483bd7`, `1c0bbd0`, `85dae5f`, `02ec508`
 - **Tester / initials:** automated run, local Windows laptop, Python 3.12
 
 A blank cell is a failure. Do not paste partial evidence; rerun the command.
@@ -15,8 +15,8 @@ Record the exact commands and their final result. There is no CI; this record is
 
 | Command | Result | Notes |
 |---|---|---|
-| `pytest` | ✅ `1397 passed, 1 skipped, 162 subtests passed` in 358 s | Covers AC-1–AC-5, AC-8, AC-9, replay smoke. The one skip is pre-existing and unrelated. |
-| `pytest -m eval` | ✅ `16 passed, 1382 deselected` in 31 s | AC-6 overhead gate, the checked-in replay fixture, and the no-network proof |
+| `pytest` | ✅ `1413 passed, 1 skipped, 162 subtests passed` in 343 s | Covers AC-1–AC-5, AC-8, AC-9, replay smoke. The one skip is pre-existing and unrelated. |
+| `pytest -m eval` | ✅ `16 passed, 1398 deselected` in 32 s | AC-6 overhead gate, the checked-in replay fixture, and the no-network proof |
 | `ruff check .` | ✅ `All checks passed!` | Strict configuration |
 | `mypy src/bioglow` | ❌ `40 errors in 13 files` | All 40 are pre-existing in unrelated ingest/ontology/supplement modules. Every module touched by this work is clean under `mypy`. Open item, see below. |
 | `npm run lint && npm run typecheck && npm run build` | ✅ clean | Coach workspace and thumbs UI |
