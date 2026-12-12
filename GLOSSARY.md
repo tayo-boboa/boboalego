@@ -288,6 +288,14 @@ Shared vocabulary for the club learning companion. Terms describe this product, 
 
 **Version drift**: The state where the dataset's source harness version differs from the version under test during replay. It is reported, not hidden.
 
+**Release acceptance**: The hard, testable gate that must pass before capture runs on the club laptop, covering function, privacy, performance, and offline behavior.
+
+**Pilot success**: The soft, two-week assessment of review workload, export/replay use, and coach usability. It extends the pilot rather than failing release.
+
+**Stop condition**: A condition that requires capture to be switched off immediately, such as a PII finding or an assistance regression.
+
+**Acceptance record**: The checked-in record mapping each acceptance criterion to a named test or manual step, with commands, commit, artifacts, and sign-off.
+
 ## Knowledge base
 
 **Chunk**: A retrievable unit of content. Its unit depends on the source: heading section, slide, spreadsheet row, transcript window, or build step.
