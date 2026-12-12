@@ -113,5 +113,5 @@ These need a human and devices:
 | Tunnel page shows an ngrok warning | Expected on the free tier; continue through it for testing. |
 | Cookies rejected over the tunnel | Confirm uvicorn is running with `--proxy-headers`; the `secure` flag follows `X-Forwarded-Proto`. |
 | HSTS missing | Requests are arriving over HTTP; HSTS is only sent for HTTPS. |
-| No read-aloud audio on iPhone | Check the ring/silent switch and media volume, disconnect Bluetooth, and tap the button again. Safari only speaks from a tap and needs a moment to load voices. |
+| No read-aloud audio on iPhone | The app claims a playback audio session on tap, which normally bypasses the ringer switch. If it is still silent: turn the side switch off silent, raise media volume, disconnect Bluetooth, and confirm another video plays sound in Safari. Older iOS versions may still mute Web Speech. |
 | 429 during a demo | That is the per-session rate limit; wait a minute or use another session. |

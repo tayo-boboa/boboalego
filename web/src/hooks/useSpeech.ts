@@ -1,5 +1,43 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+const IS_IOS =
+  typeof navigator !== 'undefined' &&
+  /iPad|iPhone|iPod/.test(navigator.userAgent)
+
+// 0.1 s of silence. Playing it from a tap claims a playback audio session on
+// iOS so speech is not muted by the ringer switch.
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+
+type AudioSessionNavigator = Navigator & {
+  audioSession?: { type: string }
+}
+
+function claimPlaybackSession(primer: { current: HTMLAudioElement | null }) {
+  const session = (navigator as AudioSessionNavigator).audioSession
+  if (session) {
+    try {
+      session.type = 'playback'
+    } catch {
+      // Older Safari: no audio session API.
+    }
+  }
+  if (!IS_IOS) return
+  if (!primer.current) {
+    const audio = new Audio(SILENT_WAV)
+    audio.preload = 'auto'
+    audio.setAttribute('playsinline', '')
+    primer.current = audio
+  }
+  try {
+    primer.current.currentTime = 0
+    const played = primer.current.play()
+    if (played) void played.catch(() => {})
+  } catch {
+    // The silent primer is best effort.
+  }
+}
+
 function pickVoice(
   voices: SpeechSynthesisVoice[],
 ): SpeechSynthesisVoice | null {
@@ -32,6 +70,7 @@ export function useSpeech() {
   const [hint, setHint] = useState<string | null>(null)
   const voice = useRef<SpeechSynthesisVoice | null>(null)
   const hintTimer = useRef<number | null>(null)
+  const primer = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
     if (!supported) return
@@ -63,6 +102,7 @@ export function useSpeech() {
       const value = text.trim()
       if (!value) return
       const synth = window.speechSynthesis
+      claimPlaybackSession(primer)
       setHint(null)
 
       // Only cancel when something is queued; cancel-then-speak in one tick
