@@ -12,6 +12,7 @@ import {
   type GamePlanQuestion,
   type GameStrategy,
 } from '../api'
+import ThumbFeedback from '../components/ThumbFeedback'
 
 type GameLabProps = {
   onBack: () => void
@@ -289,6 +290,7 @@ export default function GameLab({
   const [idea, setIdea] = useState('')
   const [plan, setPlan] = useState<GameBuildPlan | null>(null)
   const [reply, setReply] = useState('')
+  const [planRequestId, setPlanRequestId] = useState<string | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [selectedBuilds, setSelectedBuilds] = useState<Record<string, string>>({})
   const [strategy, setStrategy] = useState<GameStrategy | undefined>()
@@ -372,6 +374,7 @@ export default function GameLab({
       })
       setPlan(response.plan)
       setReply(response.reply)
+      setPlanRequestId(response.request_id ?? null)
       setAnswers(response.plan.answers)
       setExpanded(
         (current) =>
@@ -529,6 +532,7 @@ export default function GameLab({
   function reset() {
     setPlan(null)
     setReply('')
+    setPlanRequestId(null)
     setAnswers({})
     setSelectedBuilds({})
     setStrategy(undefined)
@@ -1070,6 +1074,10 @@ export default function GameLab({
             </div>
           </section>
         </section>
+      ) : null}
+
+      {plan ? (
+        <ThumbFeedback requestId={planRequestId} className="plan-feedback" />
       ) : null}
 
       {plan ? null : (

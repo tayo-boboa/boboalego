@@ -13,6 +13,7 @@ import {
   type Mode,
 } from '../api'
 import PushToTalkButton from './PushToTalkButton'
+import ThumbFeedback from './ThumbFeedback'
 
 type Audience = 'student' | 'facilitator'
 
@@ -22,6 +23,7 @@ type Message = {
   text: string
   intent?: string
   citations?: string[]
+  requestId?: string
 }
 
 type CurriculumAssistantProps = {
@@ -130,6 +132,7 @@ export default function CurriculumAssistant({
             role: 'assistant',
             text: data.starter,
             intent: 'start',
+            requestId: data.request_id ?? undefined,
           },
         ])
       })
@@ -198,6 +201,7 @@ export default function CurriculumAssistant({
         text: reply.reply,
         intent: reply.intent,
         citations: reply.citations,
+        requestId: reply.request_id ?? undefined,
       })
       setSuggestions(reply.suggestions)
       setProvider(reply.provider)
@@ -329,6 +333,9 @@ export default function CurriculumAssistant({
                     Grounded in:{' '}
                     {message.citations.map(citationLabel).join(' · ')}
                   </p>
+                ) : null}
+                {message.role === 'assistant' && message.requestId ? (
+                  <ThumbFeedback requestId={message.requestId} />
                 ) : null}
               </div>
             ))}

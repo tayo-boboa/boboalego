@@ -17,7 +17,10 @@ from bioglow.api.deps import (
 from bioglow.api.errors import ApiError
 from bioglow.api.rate_limit import check_rate
 from bioglow.assistance_registry import canonical_json
-from bioglow.assistance_trace import AssistanceRuntime
+from bioglow.assistance_trace import (
+    AssistanceRuntime,
+    principal_keys,
+)
 from bioglow.assistant_generator import (
     build_curriculum_generator,
     generate_with_fallback,
@@ -449,3 +452,91 @@ def ask_build(
         deterministic_ms=deterministic_ms,
         model_ms=model_ms,
     )
+
+
+class FeedbackRequest(BaseModel):
+    value: Literal["up", "down"]
+
+
+_FEEDBACK_VALUE = {"up": 1, "down": 0}
+_FEEDBACK_SOURCE = "child"
+
+
+def _feedback_owner(
+    principal: Principal,
+    runtime: AssistanceRuntime,
+) -> tuple[str, str | None]:
+    _, member_key, session_key = principal_keys(runtime, principal)
+    return session_key, member_key
+
+
+def _feedback_failure(outcome: str) -> ApiError:
+    if outcome == "unavailable":
+        return ApiError(
+            409,
+            "CAPTURE_OFF",
+            "Feedback is unavailable while evaluation capture is off.",
+        )
+    if outcome == "error":
+        return ApiError(
+            503,
+            "FEEDBACK_UNAVAILABLE",
+            "That did not save. Try again in a moment.",
+        )
+    return ApiError(
+        404,
+        "NOT_FOUND",
+        "That answer is no longer available.",
+    )
+
+
+@router.put("/assistance/feedback/{request_id}")
+def put_feedback(
+    request_id: str,
+    payload: FeedbackRequest,
+    principal: Annotated[Principal, Depends(require_kid)],
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
+) -> dict[str, object]:
+    check_rate(principal)
+    session_key, member_key = _feedback_owner(principal, runtime)
+    outcome = runtime.set_feedback(
+        run_id=request_id,
+        source=_FEEDBACK_SOURCE,
+        value=_FEEDBACK_VALUE[payload.value],
+        session_key=session_key,
+        member_key=member_key,
+    )
+    if outcome != "ok":
+        raise _feedback_failure(outcome)
+    return {
+        "request_id": request_id,
+        "value": payload.value,
+        "source": _FEEDBACK_SOURCE,
+    }
+
+
+@router.delete("/assistance/feedback/{request_id}")
+def delete_feedback(
+    request_id: str,
+    principal: Annotated[Principal, Depends(require_kid)],
+    runtime: Annotated[
+        AssistanceRuntime, Depends(get_assistance_runtime)
+    ],
+) -> dict[str, object]:
+    check_rate(principal)
+    session_key, member_key = _feedback_owner(principal, runtime)
+    outcome = runtime.clear_feedback(
+        run_id=request_id,
+        source=_FEEDBACK_SOURCE,
+        session_key=session_key,
+        member_key=member_key,
+    )
+    if outcome != "ok":
+        raise _feedback_failure(outcome)
+    return {
+        "request_id": request_id,
+        "value": None,
+        "source": _FEEDBACK_SOURCE,
+    }

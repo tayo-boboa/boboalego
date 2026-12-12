@@ -570,6 +570,93 @@ class AssistanceRuntime:
             logger.warning("assistance trace retention sweep failed")
             return 0
 
+    def _feedback_connection(self) -> sqlite3.Connection:
+        connection = sqlite3.connect(str(self.db_path), timeout=1.0)
+        connection.execute("PRAGMA busy_timeout=1000")
+        connection.execute("PRAGMA foreign_keys=ON")
+        return connection
+
+    def set_feedback(
+        self,
+        *,
+        run_id: str,
+        source: str,
+        value: int,
+        session_key: str,
+        member_key: str | None,
+    ) -> str:
+        """Upsert one vote; return ok, missing, foreign, unavailable, error."""
+        if not self.active:
+            return "unavailable"
+        try:
+            connection = self._feedback_connection()
+            try:
+                row = connection.execute(
+                    "SELECT session_key, member_key FROM assistance_runs "
+                    "WHERE run_id = ?",
+                    (run_id,),
+                ).fetchone()
+                if row is None:
+                    return "missing"
+                if row[0] != session_key or row[1] != member_key:
+                    return "foreign"
+                connection.execute(
+                    "INSERT INTO assistance_feedback "
+                    "(run_id, source, value, created_at_ms) "
+                    "VALUES (?, ?, ?, ?) "
+                    "ON CONFLICT(run_id, source) DO UPDATE SET "
+                    "value=excluded.value, "
+                    "created_at_ms=excluded.created_at_ms",
+                    (run_id, source, value, int(time.time() * 1000)),
+                )
+                connection.commit()
+                return "ok"
+            finally:
+                connection.close()
+        except sqlite3.Error:
+            with self._lock:
+                self._counters["write_errors"] += 1
+                self._last_error_class = "busy"
+            return "error"
+
+    def clear_feedback(
+        self,
+        *,
+        run_id: str,
+        source: str,
+        session_key: str,
+        member_key: str | None,
+    ) -> str:
+        """Delete one vote; return ok, missing, foreign, unavailable, error."""
+        if not self.active:
+            return "unavailable"
+        try:
+            connection = self._feedback_connection()
+            try:
+                row = connection.execute(
+                    "SELECT session_key, member_key FROM assistance_runs "
+                    "WHERE run_id = ?",
+                    (run_id,),
+                ).fetchone()
+                if row is None:
+                    return "missing"
+                if row[0] != session_key or row[1] != member_key:
+                    return "foreign"
+                connection.execute(
+                    "DELETE FROM assistance_feedback "
+                    "WHERE run_id = ? AND source = ?",
+                    (run_id, source),
+                )
+                connection.commit()
+                return "ok"
+            finally:
+                connection.close()
+        except sqlite3.Error:
+            with self._lock:
+                self._counters["write_errors"] += 1
+                self._last_error_class = "busy"
+            return "error"
+
     def _open_circuit(self, error_class: str) -> None:
         with self._lock:
             self._circuit_open = True
@@ -711,6 +798,28 @@ class AssistanceRuntime:
                 f"({content_columns}) VALUES ({content_placeholders})",
                 tuple(content.values()),
             )
+
+
+def principal_keys(
+    runtime: AssistanceRuntime, principal: Any
+) -> tuple[str, str | None, str]:
+    """HMAC the opaque team, member, and session ids (ADR-0019)."""
+    salt = runtime._salt or b""
+    team_id = getattr(getattr(principal, "team", None), "id", "")
+    session_id = getattr(principal, "session_id", "")
+    member = getattr(principal, "member", None)
+    member_id = getattr(member, "id", None)
+
+    def digest(value: str) -> str:
+        return hmac.new(
+            salt, value.encode("utf-8"), hashlib.sha256
+        ).hexdigest()
+
+    return (
+        digest(team_id),
+        digest(member_id) if member_id else None,
+        digest(session_id),
+    )
 
 
 def _registry_entries() -> list[HarnessEntry]:
@@ -891,23 +1000,7 @@ class AssistanceRun:
         return False
 
     def _keys(self) -> tuple[str, str | None, str]:
-        salt = self.runtime._salt or b""
-        principal = self.principal
-        team_id = getattr(getattr(principal, "team", None), "id", "")
-        session_id = getattr(principal, "session_id", "")
-        member = getattr(principal, "member", None)
-        member_id = getattr(member, "id", None)
-
-        def digest(value: str) -> str:
-            return hmac.new(
-                salt, value.encode("utf-8"), hashlib.sha256
-            ).hexdigest()
-
-        return (
-            digest(team_id),
-            digest(member_id) if member_id else None,
-            digest(session_id),
-        )
+        return principal_keys(self.runtime, self.principal)
 
     def _content_row(
         self,

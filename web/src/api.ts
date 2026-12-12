@@ -186,6 +186,28 @@ export async function resetAssistanceTrace(): Promise<AssistanceTraceState> {
   })
 }
 
+
+export type FeedbackValue = 'up' | 'down'
+
+export async function saveFeedback(
+  requestId: string,
+  value: FeedbackValue,
+): Promise<void> {
+  await request<{ request_id: string; value: FeedbackValue; source: string }>(
+    `/api/assistance/feedback/${encodeURIComponent(requestId)}`,
+    { method: 'PUT', body: JSON.stringify({ value }) },
+    8000,
+  )
+}
+
+export async function clearFeedback(requestId: string): Promise<void> {
+  await request<{ request_id: string; value: null; source: string }>(
+    `/api/assistance/feedback/${encodeURIComponent(requestId)}`,
+    { method: 'DELETE' },
+    8000,
+  )
+}
+
 export async function exitSession(): Promise<void> {
   await request<{ status: string }>('/api/exit', { method: 'POST' })
 }
@@ -322,12 +344,14 @@ export type CurriculumBrief = {
 }
 
 export type CurriculumAssistance = {
+  request_id?: string | null
   brief: CurriculumBrief
   suggestions: string[]
   starter: string
 }
 
 export type CurriculumReply = {
+  request_id?: string | null
   reply: string
   suggestions: string[]
   hint_level: number
@@ -363,12 +387,14 @@ export type BuildBrief = {
 }
 
 export type BuildAssistance = {
+  request_id?: string | null
   brief: BuildBrief
   suggestions: string[]
   starter: string
 }
 
 export type BuildReply = {
+  request_id?: string | null
   reply: string
   suggestions: string[]
   hint_level: number
@@ -440,6 +466,7 @@ export async function askCurriculum(payload: {
 }
 
 export type AskReply = {
+  request_id?: string | null
   reply: string
   full_reply: string
   status: 'answered' | 'candidates' | 'refused'
@@ -643,6 +670,7 @@ export type GameBuildPlan = {
 }
 
 export type GamePlanResponse = {
+  request_id?: string | null
   plan: GameBuildPlan
   reply: string
   next_question: GamePlanQuestion | null

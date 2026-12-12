@@ -5,6 +5,7 @@ import {
   type AskReply,
   type Mode,
 } from '../api'
+import ThumbFeedback from '../components/ThumbFeedback'
 import { usePushToTalk } from '../hooks/usePushToTalk'
 
 type AskProps = {
@@ -288,6 +289,7 @@ export default function Ask({ ageMode, onBack }: AskProps) {
                   Ask another
                 </button>
               </div>
+              <ThumbFeedback requestId={answer.request_id} />
             </section>
           ) : null}
         </section>
